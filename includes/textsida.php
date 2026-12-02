@@ -15,6 +15,19 @@ $c = (array)dr_get($p);
 $parent = $sidor[$sida]['parent'] ?? '';
 $gallery = array_filter((array)($c['gallery'] ?? []), fn($g) => ($g['image'] ?? '') !== '');
 
+// Toppbilden över hela bredden bara om bilden är bred (minst 3:2). En logga, affisch eller ett stående foto
+// beskars annars till en smal remsa (t.ex. "Schysta villkor" på Jobba hos oss); den visas i stället hel överst i texten.
+$heroWide = false;
+if (($c['image'] ?? '') !== '') {
+  $sz = @getimagesize(dirname(__DIR__) . '/' . ltrim((string)$c['image'], '/'));
+  $heroWide = !$sz || $sz[0] / max(1, $sz[1]) >= 1.5;
+}
+// En första rad som bara upprepar sidans rubrik visas inte (vanligt i de flyttade texterna). Syns i redigeringsläget.
+$skipDup = function (string $body) use ($c): string {
+  if (isset($_GET['edit'])) return $body;
+  $parts = preg_split('/\n{2,}/', trim($body), 2);
+  return mb_strtolower(trim($parts[0])) === mb_strtolower(trim((string)($c['title'] ?? ''))) ? (string)($parts[1] ?? '') : $body;
+};
 $photos = [];
 if (($c['image'] ?? '') !== '') $photos[] = ['src' => '/' . ltrim($c['image'], '/'), 'alt' => (string)($c['imageAlt'] ?? '')];
 $secIdx = [];
@@ -31,7 +44,7 @@ foreach ($gallery as $i => $g) { $idx[$i] = count($photos); $photos[] = ['src' =
 <body>
 <?php require __DIR__ . '/partials/header.php'; ?>
 <main id="innehall">
-  <?php if (($c['image'] ?? '') !== ''): ?>
+  <?php if (($c['image'] ?? '') !== '' && $heroWide): ?>
   <div class="cabin-hero">
     <?= dr_img("$p.image", ' fetchpriority="high"', false) ?>
     <?php if (count($photos) > 1): ?><div class="hero-knappar"><button type="button" class="hero-knapp" data-bild="0"><?= dr_t('ui.photos') ?> (<?= count($photos) ?>)</button></div><?php endif; ?>
@@ -48,13 +61,16 @@ foreach ($gallery as $i => $g) { $idx[$i] = count($photos); $photos[] = ['src' =
   </div>
   <div class="wrap sida">
     <div class="sida-main">
+      <?php if (($c['image'] ?? '') !== '' && !$heroWide): ?>
+      <button type="button" class="sida-bild sida-bild-topp" data-bild="0"><?= dr_img("$p.image", '', false, '(max-width: 920px) 100vw, 760px') ?></button>
+      <?php endif; ?>
       <?php foreach ((array)($c['sections'] ?? []) as $i => $s): $s_ = "$p.sections.$i"; ?>
       <section<?= isset($secIdx[$i]) ? ' class="sida-avsnitt-bild"' : '' ?>>
         <?php if (($s['title'] ?? '') !== ''): ?><?= dr_text("$s_.title", 'h2') ?><?php endif; ?>
         <?php if (isset($secIdx[$i])): ?>
         <button type="button" class="sida-bild" data-bild="<?= $secIdx[$i] ?>"><?= dr_img("$s_.image", '', true, '(max-width: 920px) 100vw, 760px') ?></button>
         <?php endif; ?>
-        <div class="prose"<?= dr_attr("$s_.body", true) ?>><?= dr_body_html((string)($s['body'] ?? '')) ?></div>
+        <div class="prose"<?= dr_attr("$s_.body", true) ?>><?= dr_body_html($i === 0 ? $skipDup((string)($s['body'] ?? '')) : (string)($s['body'] ?? '')) ?></div>
       </section>
       <?php endforeach; ?>
       <?php if ($gallery || isset($_GET['edit'])): // data-cms-gallery: knappen "Ändra bilderna" i redigeringsläget ?>
@@ -83,7 +99,7 @@ foreach ($gallery as $i => $g) { $idx[$i] = count($photos); $photos[] = ['src' =
   </div>
 </main>
 <?php require __DIR__ . '/partials/footer.php'; ?>
-<?php if (count($photos) > 1): ?>
+<?php if (count($photos) > 1 || ($photos && !$heroWide)): ?>
 <script type="application/json" id="bild-data"><?= json_encode([
   'photos' => $photos, 'tours' => [],
   'ui' => ['close' => dr_get('ui.close'), 'prev' => dr_get('ui.prevPhoto'), 'next' => dr_get('ui.nextPhoto'), 'tour' => dr_get('ui.tour360'), 'title' => dr_get("$p.title")],

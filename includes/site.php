@@ -182,13 +182,22 @@ function dr_notices(): array {
 }
 
 // Texten i ett avsnitt som HTML: stycken, listor och tabeller. Allt går genom h().
+// E-postadresser och telefonnummer i löptext blir länkar (2026-12-02; i flyttade texter stod de som vanlig text).
+// Tar emot redan säker (h()) text. Inte i redigeringsläget, där texten ändras som den står.
+function dr_link_text(string $safe): string {
+  if (isset($_GET['edit'])) return $safe;
+  $safe = preg_replace('/(?<![\w.@\/-])([\w.+-]+@[\w-]+(?:\.[\w-]+)+)(?![\w@])/u', '<a href="mailto:$1">$1</a>', $safe);
+  return preg_replace_callback('/(?<![\w+\/.-])((?:\+46\s?|0)\d{1,3}(?:[\s-]?\d{2,3}){2,3})(?![\w-])/u',
+    fn($m) => '<a href="' . h(str_starts_with($m[1], '+') ? 'tel:+' . preg_replace('/\D+/', '', $m[1]) : dr_tel($m[1])) . '">' . $m[1] . '</a>', $safe);
+}
+
 function dr_body_html(string $text): string {
   $out = '';
   foreach (preg_split('/\n{2,}/', trim($text)) as $block) {
     $lines = array_values(array_filter(array_map('trim', explode("\n", $block)), fn($l) => $l !== ''));
     if (!$lines) continue;
     if (count(array_filter($lines, fn($l) => str_starts_with($l, '• '))) === count($lines)) {
-      $out .= '<ul>' . implode('', array_map(fn($l) => '<li>' . h(substr($l, strlen('• '))) . '</li>', $lines)) . '</ul>';
+      $out .= '<ul>' . implode('', array_map(fn($l) => '<li>' . dr_link_text(h(substr($l, strlen('• ')))) . '</li>', $lines)) . '</ul>';
     } elseif (count($lines) >= 2 && count(array_filter($lines, fn($l) => str_contains($l, ' | '))) === count($lines)) {
       $out .= '<div class="tabell"><table>';
       foreach ($lines as $i => $l) {
@@ -197,7 +206,7 @@ function dr_body_html(string $text): string {
       }
       $out .= '</table></div>';
     } else {
-      $out .= '<p>' . implode('<br>', array_map('h', $lines)) . '</p>';
+      $out .= '<p>' . implode('<br>', array_map(fn($l) => dr_link_text(h($l)), $lines)) . '</p>';
     }
   }
   return $out;

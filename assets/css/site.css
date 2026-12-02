@@ -1003,3 +1003,6 @@ html { scroll-behavior: smooth; }
 .sida-bild img { display: block; width: 100%; height: auto; }
 @media (max-width: 700px) { .sida-avsnitt-bild { padding: 16px; } }
 .sida-avsnitt-bild .prose > p:first-child { font-weight: 600; }   /* ålder och pris */
+/* Toppbild som inte är bred (logga, affisch, stående foto): hel, överst i texten, inte högre än så här. */
+.sida-bild-topp { width: auto; max-width: 100%; justify-self: start; }
+.sida-bild-topp img { max-height: 440px; width: auto; max-width: 100%; }
