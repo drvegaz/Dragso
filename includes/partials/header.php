@@ -31,7 +31,7 @@ $langs = cms_languages();
         <?php endforeach; ?>
       </nav>
       <?php endif; ?>
-      <a class="btn btn-boka" href="<?= h(dr_url('boka')) ?>"<?= dr_attr('ui.book') ?>><?= dr_t('ui.book') ?></a>
+      <a class="btn btn-boka" href="<?= h(dr_url('boka')) ?>" data-stat="Boka"<?= dr_attr('ui.book') ?>><?= dr_t('ui.book') ?></a>
     </div>
   </div>
 </header>

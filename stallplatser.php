@@ -21,7 +21,7 @@ $p = 'pages.stallplatser';
       <?= dr_text("$p.place.title", 'h2') ?>
       <?= dr_text("$p.place.text", 'p') ?>
       <?= dr_text("$p.place.note", 'p', ' class="aside-note"') ?>
-      <p><a class="btn btn-boka" href="<?= h(dr_url('boka')) ?>"<?= dr_attr('ui.bookPitch') ?>><?= dr_t('ui.bookPitch') ?></a></p>
+      <p><a class="btn btn-boka" href="<?= h(dr_url('boka')) ?>" data-stat="Boka"<?= dr_attr('ui.bookPitch') ?>><?= dr_t('ui.bookPitch') ?></a></p>
     </div>
     <div class="prose">
       <?= dr_text("$p.service.title", 'h2') ?>

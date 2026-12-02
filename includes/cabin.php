@@ -106,7 +106,7 @@ $tag360 = '<span class="tag360" aria-hidden="true">360°</span>';
       <a class="btn btn-boka" href="<?= h(dr_tel((string)dr_get('contact.phone'))) ?>"<?= dr_attr('ui.bookByPhone') ?>><?= dr_t('ui.bookByPhone') ?></a>
       <?= dr_text('ui.bookByPhoneNote', 'small') ?>
       <?php else: ?>
-      <a class="btn btn-boka" href="<?= h(dr_url('boka')) ?>"<?= dr_attr('ui.book') ?>><?= dr_t('ui.book') ?></a>
+      <a class="btn btn-boka" href="<?= h(dr_url('boka')) ?>" data-stat="Boka"<?= dr_attr('ui.book') ?>><?= dr_t('ui.book') ?></a>
       <?php if ($calendar): ?><a class="aside-datum" href="#lediga"<?= dr_attr('ui.seeDates') ?>><?= dr_t('ui.seeDates') ?></a><?php endif; ?>
       <?php endif; ?>
       <small><?= dr_fill(dr_t("$p.facts.note")) ?></small>

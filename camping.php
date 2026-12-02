@@ -47,7 +47,7 @@ $p = 'pages.camping';
       </div>
       <div class="help">
         <p><?= dr_text("$p.help.text") ?> <a class="num" href="<?= h(dr_tel((string)dr_get('contact.phone'))) ?>"><?= dr_t('contact.phone') ?></a> · <a href="mailto:<?= dr_t('contact.email') ?>"><?= dr_t('contact.email') ?></a></p>
-        <a class="btn btn-boka" href="<?= h(dr_url('boka')) ?>"<?= dr_attr("$p.help.label") ?>><?= dr_t("$p.help.label") ?></a>
+        <a class="btn btn-boka" href="<?= h(dr_url('boka')) ?>" data-stat="Boka"<?= dr_attr("$p.help.label") ?>><?= dr_t("$p.help.label") ?></a>
       </div>
     </div>
   </div>
