@@ -1,6 +1,10 @@
 """Flyttar in sidorna som ska behållas från gamla dragso.se (WordPress) till nya sajten, med samma adress.
 
-    python tools/hamta-sidor.py            (kör tools/flyttlista.py först, sidorna läses från dess cache)
+    python tools/hamta-sidor.py                        alla sidor (skriver också sidfilerna, sidor.php och .htaccess)
+    python tools/hamta-sidor.py --bara jobba-hos-oss,…  bara de sidorna: uppdaterar dem i tools/sidor-import.json
+Gamla sidor och bilder sparas i tools/.flytt-cache/ (hämtas en gång).
+2026-12-02: rubrikmoduler (<h3><p>…</p></h3>), helt fetstilta stycken (lista eller underrubrik), en fetstilt
+första rad ("Vad ingår?", "Allmänt:") som underrubrik och bakgrundsbilder i CSS (vc_custom_…) följer med.
 
 För varje sida i SIDOR: rubriker, stycken, listor och tabellrader blir avsnitt (sections: [{title, body}]), bilderna
 huvudbild (image) och galleri (gallery), PDF:er, filmer och kartor länkar (links), och Yoast-titeln och beskrivningen
@@ -72,6 +76,17 @@ SKIP_TEXT = re.compile(r"^(tillbaka( till)?|läs mer|klicka här|boka (här|nu|o
 
 
 def get(url, binary=False):
+    f = CACHE / (("bin-" if binary else "txt-") + hashlib.sha1(url.encode()).hexdigest()[:20])
+    if f.exists():
+        data = f.read_bytes()
+        return (data or None) if binary else (data.decode("utf-8") if data else None)
+    data = _get(url, binary)
+    CACHE.mkdir(parents=True, exist_ok=True)
+    f.write_bytes((data or b"") if binary else (data or "").encode("utf-8"))
+    return data
+
+
+def _get(url, binary=False):
     url = urllib.parse.quote(url, safe=":/?=&%#")
     for i in range(3):
         try:
@@ -103,20 +118,57 @@ def ahash(data):
 
 class Blocks(HTMLParser):
     """Sidans innehåll i ordning: ('h', text), ('p', text), ('li', text), ('row', text), ('img', src), ('a', href, text), ('iframe', src)."""
-    def __init__(self):
+    def __init__(self, bg=None):
         super().__init__(convert_charrefs=True)
         self.out, self.buf, self.stack, self.skip, self.cells, self.link = [], [], [], 0, None, None
+        self.bg = bg or {}   # CSS-klass (vc_custom_…) → bakgrundsbild
+        self.btn = None      # pågående knapp/länk som ska bli en länkknapp: (href, position i buf)
 
     def flush(self, kind):
-        t = re.sub(r"[ \t ]+", " ", "".join(self.buf)).strip()
+        t = re.sub(r"[ \t\u00a0]+", " ", "".join(self.buf)).strip()
         t = re.sub(r" *\n *", "\n", t).strip("\n ")
         self.buf = []
-        if t: self.out.append((kind, t))
+        if not t.replace("\x01", "").replace("\x02", "").strip(): return
+        if kind != "p":
+            self.out.append((kind, t.replace("\x01", "").replace("\x02", "")))
+            return
+        # Fetstil (\x01 … \x02): vilka rader är helt fetstilta?
+        lines, bold, on = [], [], False
+        for raw in t.split("\n"):
+            states = []
+            for ch in raw:
+                if ch == "\x01": on = True
+                elif ch == "\x02": on = False
+                elif not ch.isspace(): states.append(on)
+            plain = raw.replace("\x01", "").replace("\x02", "").strip()
+            if not plain: continue
+            lines.append(plain); bold.append(bool(states) and all(states))
+        if not lines: return
+        short = lambda x: len(x) <= 70 and not x.endswith((".", "!"))   # en fråga ("Vad ingår?") går bra som rubrik
+        if all(bold) and len(lines) >= 2 and all(len(x) <= 80 for x in lines):
+            for x in lines: self.out.append(("li", x))                     # t.ex. yrkena på Jobba hos oss
+        elif all(bold) and len(lines) == 1 and short(lines[0]):
+            self.out.append(("h", lines[0].rstrip(":")))                   # fetstilt rad = underrubrik
+        elif bold[0] and short(lines[0]) and len(lines) >= 2 and not any(bold[1:]):
+            self.out.append(("h", lines[0].rstrip(":")))                   # "Vad ingår?" + rader, "Allmänt:" + text
+            rest = lines[1:]
+            if len(rest) >= 3 and all(len(x) <= 100 for x in rest):
+                for x in rest: self.out.append(("li", x))
+            else:
+                self.out.append(("p", "\n".join(rest)))
+        else:
+            self.out.append(("p", "\n".join(lines)))
 
     def handle_starttag(self, tag, a):
         a = dict(a)
         if tag in ("script", "style", "noscript", "svg"): self.skip += 1; return
         if self.skip: return
+        for c in (a.get("class") or "").split():   # bakgrundsbild via CSS-klass, där raden börjar
+            if c in self.bg: self.out.append(("img", original(self.bg[c])))
+        m = re.search(r"background-image:\s*url\(['\"]?([^'\")]+/wp-content/uploads/[^'\")]+)", a.get("style") or "")
+        if m: self.out.append(("img", original(m.group(1))))
+        if tag == "p" and self.stack and self.stack[-1][0] == "h": return   # <h3><p>Rubrik</p></h3> (temats rubrikmodul)
+        if tag in ("strong", "b"): self.buf.append("\x01"); return
         if tag in ("h1", "h2", "h3", "h4", "h5", "h6", "p", "li"):
             self.flush("p"); self.stack.append(tag)
         elif tag == "tr": self.cells = []
@@ -127,6 +179,10 @@ class Blocks(HTMLParser):
             src = a.get("data-lazy-src") or a.get("data-src") or srcset or a.get("src") or ""
             if "/wp-content/uploads/" in src: self.out.append(("img", original(src)))
         elif tag == "a":
+            # WordPress-knappar (dfd-button, vc_btn) och länkar som är en uppmaning ("Till havsvikens hemsida") blir
+            # länkknappar (links); avgörs för länkar i texten när texten är känd (handle_endtag).
+            cls = a.get("class") or ""
+            self.btn = (a.get("href") or "", len(self.buf), "dfd-button" in cls or "vc_btn" in cls)
             self.link = (a.get("href") or "", len(self.buf))
             if re.search(r"/wp-content/uploads/.+\.(?:jpe?g|png|webp)$", a.get("href") or "", re.I):   # länk till en större bild
                 self.out.append(("img", original(a.get("href"))))
@@ -137,12 +193,23 @@ class Blocks(HTMLParser):
     def handle_endtag(self, tag):
         if tag in ("script", "style", "noscript", "svg"): self.skip = max(0, self.skip - 1); return
         if self.skip: return
+        if tag in ("strong", "b"): self.buf.append("\x02"); return
+        if tag == "p" and self.stack and self.stack[-1][0] == "h": return
+        if tag == "a" and self.btn:
+            href, start, knapp = self.btn; self.btn = None
+            text = re.sub(r"\s+", " ", "".join(self.buf[start:]).replace("\x01", "").replace("\x02", "")).strip()
+            if text and not re.search(r"\.pdf($|\?)", href, re.I) and not href.startswith(("mailto:", "tel:", "#")) and \
+                    (knapp or re.match(r"(till |läs mer|besök |boka |gå till |se |klicka )", text, re.I)):
+                del self.buf[start:]
+                self.out.append(("btn", href, text))
+                self.link = None
+                return
         if tag == "a" and self.link:
             href, start = self.link; self.link = None
-            text = "".join(self.buf[start:]).strip()
+            text = "".join(self.buf[start:]).replace("\x01", "").replace("\x02", "").strip()
             if re.search(r"\.pdf($|\?)", href, re.I): self.out.append(("a", original(href), text))
         elif tag in ("td", "th") and self.cells is not None:
-            t = re.sub(r"\s+", " ", "".join(self.buf)).strip(); self.buf = []
+            t = re.sub(r"\s+", " ", "".join(self.buf).replace("\x01", "").replace("\x02", "")).strip(); self.buf = []
             if t: self.cells.append(t)
         elif tag == "tr" and self.cells is not None:
             if self.cells: self.out.append(("row", " | ".join(self.cells)))
@@ -166,7 +233,7 @@ def nice(t):
 
 def textlike(t):
     """En "rubrik" som egentligen är text: lång, en hel mening eller flera rader."""
-    return len(t) > 48 or t.rstrip().endswith((".", "!", "?")) or "\n" in t
+    return len(t) > 48 or t.rstrip().endswith((".", "!")) or "\n" in t   # en kort fråga ("Vad ingår?") får vara rubrik
 
 
 def tidy(sections):
@@ -200,6 +267,27 @@ def tidy(sections):
     return [s for s in res if s["title"] or s["body"]]
 
 
+# Huvudsidorna på gamla sajten → sidorna på den nya (för knappar och länkar).
+HUVUDSIDOR = {"": "", "kontakta-oss": "kontakt", "boka-online": "boka", "stugor": "boende", "camping-karlskrona": "camping",
+              "aktiviteter": "aktiviteter", "hitta-hit": "hitta-hit", "information": "information", "jul-nyar": "jul-nyar",
+              "stallplatser": "stallplatser", "omradeskarta": "omradeskarta"}
+
+
+def new_href(h):
+    """Adressen på gamla sajten → nya sajten: sidans namn (dr_url), "boka", eller en extern adress som den är."""
+    h = html.unescape(h or "").strip()
+    if not h or h.startswith(("mailto:", "tel:", "#", "javascript:")): return ""
+    if "boka.dragso.se" in h: return "boka"
+    m = re.match(r"^(?:https?://(?:www\.)?dragso\.se)?/(.*?)/?(?:[?#].*)?$", h)
+    if m and (h.startswith("/") or "dragso.se" in h):
+        path = m.group(1)
+        if path in SIDOR: return SIDOR[path][0]
+        if path in HUVUDSIDOR: return HUVUDSIDOR[path]
+        if path.startswith(("form/", "kontakta-oss/")): return "kontakt"
+        return "https://www.dragso.se/" + path + ("/" if path else "")
+    return h if h.startswith("http") else ""
+
+
 def pdf_label(label, src):
     fn = urllib.parse.unquote(src.split("?")[0].rsplit("/", 1)[-1])
     if not label or label.lower().endswith(".pdf") or label.lower().startswith("http") or "?" in label:
@@ -209,6 +297,8 @@ def pdf_label(label, src):
 
 
 def main():
+    bara = set()
+    if "--bara" in sys.argv: bara = set(sys.argv[sys.argv.index("--bara") + 1].split(","))
     flytt = json.loads((ROOT / "tools/flyttlista.json").read_text(encoding="utf-8"))
     meta = {r["path"]: r for r in flytt["sidor"]}
     new_hash = []
@@ -219,10 +309,13 @@ def main():
 
     out, sidor_php = {}, {}
     for old, (name, parent) in SIDOR.items():
+        if bara and name not in bara: continue
         cache = CACHE / ("sida-" + re.sub(r"\W+", "_", old) + ".html")
         h = cache.read_text(encoding="utf-8") if cache.exists() else get(f"{OLD}/{old}/")
         m = re.search(r'<div[^>]*id="main-wrap".*?(?=<div[^>]*id="footer-wrap")', h, re.S)
-        p = Blocks(); p.feed(m.group(0) if m else h); p.close()
+        css = "\n".join(re.findall(r"<style[^>]*>(.*?)</style>", h, re.S))
+        bg = dict(re.findall(r"\.(vc_custom_\d+)\{[^}]*background-image:\s*url\(['\"]?([^'\")]+/wp-content/uploads/[^'\")?]+)", css))
+        p = Blocks(bg); p.feed(m.group(0) if m else h); p.close()
         r = meta.get(old, {})
         title = TITLAR.get(name) or nice(html.unescape(r.get("title") or name))
         sections, images, links = [], [], []
@@ -256,6 +349,12 @@ def main():
             elif k == "img":
                 if not re.search(r"logo|loggo|icon|ikon|campers|booking_|hotels_|swedish_welcome|/EN\.png", b[1], re.I) and b[1] not in images:
                     images.append(b[1])
+            elif k == "btn":
+                href = new_href(b[1])
+                label = nice(b[2]).strip(" →».")
+                label = label[0].upper() + label[1:] if label else label
+                if href and label and not any(l.get("href") == href for l in links):
+                    links.append({"label": label, "href": href})
             elif k == "a":
                 if not any(l.get("src") == b[1] for l in links): links.append({"label": pdf_label(nice(b[2]), b[1]), "src": b[1]})
             elif k == "iframe":
@@ -266,6 +365,11 @@ def main():
                 elif "boka.dragso.se" in src: links.append({"label": "Sök datum och se priser i bokningen", "href": "boka"})
         push()
         sections = tidy(sections)
+        # En ensam första rad som bara är sidans namn ("Bokningsregler", "Bastuflotte med badtunna") är en rubrik från
+        # WordPress-mallen, inte text.
+        if sections and not sections[0]["title"] and "\n" not in sections[0]["body"] and len(sections[0]["body"]) <= 60 \
+                and sections[0]["body"].lower().startswith(title.lower()):
+            sections.pop(0)
 
         # Bilder: återanvänd det som redan finns, annars hämta.
         img_dir = ROOT / "assets/img/sidor" / name
@@ -314,6 +418,11 @@ def main():
         sidor_php[name] = {"path": old, "parent": parent}
         print(f"{name:24} avsnitt {len(sections):2}  bilder {len(gallery) + (1 if hero else 0):2}  länkar {len(links)}  /{old}")
 
+    if bara:   # bara några sidor: uppdatera dem i den befintliga filen, rör inte sidfiler, sidor.php eller .htaccess
+        allt = json.loads((ROOT / "tools/sidor-import.json").read_text(encoding="utf-8"))
+        allt.update(out)
+        (ROOT / "tools/sidor-import.json").write_text(json.dumps(allt, ensure_ascii=False, indent=1), encoding="utf-8")
+        return
     (ROOT / "tools/sidor-import.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
 
     write_files(out)
