@@ -99,9 +99,17 @@
     "required": true,
     "options": [
      "Toalett",
+     "Urinoar",
      "Dusch",
+     "Handfat",
+     "Bastu",
      "Tvättmaskin",
      "Torktumlare",
+     "Kök",
+     "Diskrum",
+     "Diskmaskin",
+     "Ugn",
+     "Latrin",
      "Kortläsare",
      "El",
      "Vatten eller avlopp",
@@ -117,8 +125,14 @@
     "required": true,
     "options": [
      "Toalettpapper slut",
+     "Hushållspapper slut",
      "Behöver städas",
      "Inget varmvatten",
+     "Inget vatten",
+     "Munstycket är trasigt",
+     "Kortläsarens lampa är svart",
+     "Luckan går inte att öppna",
+     "Fungerar inte",
      "Något är trasigt",
      "Annat"
     ]

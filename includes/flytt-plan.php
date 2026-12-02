@@ -56,6 +56,7 @@ Vill du ha mer än så, till exempel land för varje besökare eller kopplingen 
     ['id' => 'dragsocamping', 'rubrik' => 'dragsocamping.com', 'text' => 'Förslaget är att dragsocamping.com skickar besökarna till den engelska delen av nya sajten (dragso.se/en/). Låter det bra?'],
     ['id' => 'jul', 'rubrik' => 'Julerbjudande', 'text' => 'Har du ett erbjudande för i år som ska med på sidan om jul och nyår?'],
     ['id' => 'tid', 'rubrik' => 'När vill du göra bytet?', 'text' => 'Gärna under lågsäsongen, så att Google hinner vänja sig vid nya sajten före sommaren.'],
+    ['id' => 'utrustning', 'rubrik' => 'Felanmälan: vad finns i varje servicehus?', 'text' => 'Felanmälan visar nu bara det som finns i servicehuset gästen står vid (från dina gamla formulär): Östra 1 toalett, dusch, handfat, bastu · Östra 2 toalett, dusch, tvättmaskin, torktumlare, diskrum, kök · Östra 4 toalett, urinoar · Centrala FC1 toalett, dusch · Centrala FC2 kök, diskmaskin, ugn · Västra 1 toalett, dusch · Västra 2 toalett, dusch, tvättmaskin, torktumlare · Västra 3 toalett, tvättmaskin, torktumlare · Västra 4 kök, diskmaskin, ugn, latrin. "Annat" går alltid att välja. Stämmer det? Och vad finns i Östra 3? (Det gamla formuläret frågade om vatten och munstycke, är det latrintömningen?) Prova: dragso.arcticweb.se/FO1'],
     ['id' => 'farg', 'rubrik' => 'Färg', 'text' => 'Vilken av färgvarianterna vill du ha?', 'svar' => ['text' => 'Dragsöblå, men med blå sidfot också.', 'av' => 'Mattias (från Andreas)', 'tid' => '2026-12-02T14:40:00+01:00']],
   ],
 ];
