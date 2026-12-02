@@ -3290,13 +3290,21 @@
         "skattjakt": {
             "title": "Skattjakt",
             "seoTitle": "Skattjakt - Dragsö Camping & Stugby i Karlskrona skärgård",
-            "summary": "Jakten på Kapten Grims skatt För barn 5 år och uppåt. För länge sedan gömde den fruktade piraten Kapten Grim en skatt någonstans på Dragsö. För att skydda",
+            "summary": "Två skattjakter för barn på Dragsö: Jakten på Kapten Grims skatt från 5 år och Ubbe och Smillas skattmysterium för barn 3–7 år. Gratis för incheckade gäster.",
             "image": "",
             "imageAlt": "",
             "sections": [
                 {
-                    "title": "",
-                    "body": "Jakten på Kapten Grims skatt\n\nFör barn 5 år och uppåt.\n\nFör länge sedan gömde den fruktade piraten Kapten Grim en skatt någonstans på Dragsö.\n\nFör att skydda sitt guld gömde han hemliga tecken och bokstäver runt om på ön.\n\nLegenden säger:\n\n”Den som hittar alla mina tecken får ta del av min skatt!”\n\nKan ni hitta dem alla?\n\nLös mysteriet!\n\nHitta skatten!\n\nÄventyret börjar nu – lycka till, modiga skattjägare!\n\nVälkomna till receptionen\n\nUbbe & Smillas Skattmysterium\n\nFör barn 3-7 år.\n\nUbbe och Smillas bilder har försvunnit!\n\nKan ni hitta alla borttappade bilder som finns gömda runt om på ön och lösa mysteriet?\n\nKartan hjälper er på vägen!\n\nVid varje ledtråd väntar också en utmaning.\n\nHittar ni alla de borttappade bilderna får ni ta del av skatten!\n\nVälkomna till receptionen."
+                    "title": "Jakten på Kapten Grims skatt",
+                    "body": "För barn från 5 år. Gratis för alla incheckade gäster, ej incheckade gäster betalar 20 kr.\n\nFör länge sedan gömde den fruktade piraten Kapten Grim en skatt någonstans på Dragsö. För att skydda sitt guld gömde han hemliga tecken och bokstäver runt om på ön.\n\nLegenden säger: ”Den som hittar alla mina tecken får ta del av min skatt!”\n\nKan ni hitta dem alla? Lös mysteriet och hitta skatten!\n\nÄventyret börjar nu – lycka till, modiga skattjägare! Välkomna till receptionen.",
+                    "image": "assets/img/sidor/skattjakt/kapten-grims-skatt.jpg",
+                    "imageAlt": "Skattkarta över Dragsö: Jakten på Kapten Grims skatt, för barn från 5 år"
+                },
+                {
+                    "title": "Ubbe och Smillas skattmysterium",
+                    "body": "För barn 3–7 år. Gratis för alla incheckade gäster, annars 20 kr.\n\nUbbe och Smillas bilder har försvunnit! Kan ni hitta alla borttappade bilder som finns gömda runt om på ön och lösa mysteriet?\n\nKartan hjälper er på vägen, och vid varje ledtråd väntar också en utmaning.\n\nHittar ni alla de borttappade bilderna får ni ta del av skatten! Välkomna till receptionen.",
+                    "image": "assets/img/sidor/skattjakt/ubbe-och-smillas-skattmysterium.jpg",
+                    "imageAlt": "Karta över Dragsö med Ubbe och Smilla: skattmysteriet för barn 3–7 år"
                 }
             ],
             "gallery": [],

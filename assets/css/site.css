@@ -996,3 +996,10 @@ html { scroll-behavior: smooth; }
 .hitta-topp { display: grid; gap: 10px; }
 /* Dator: kartrutan har kartbildens form och samma höjd vid alla zoomsteg. */
 @media (min-width: 961px) { .hitta-sida .sok-karta, .lediga-sida .sok-karta { aspect-ratio: 2400 / 1694; } }
+
+/* Textsidor: avsnitt med egen bild (t.ex. affischerna på Skattjakt). Bilden under rubriken, klick = bildvisaren. */
+.sida-avsnitt-bild { padding: 22px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+.sida-bild { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: var(--r); overflow: hidden; }
+.sida-bild img { display: block; width: 100%; height: auto; }
+@media (max-width: 700px) { .sida-avsnitt-bild { padding: 16px; } }
+.sida-avsnitt-bild .prose > p:first-child { font-weight: 600; }   /* ålder och pris */

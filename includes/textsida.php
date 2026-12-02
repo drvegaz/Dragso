@@ -2,7 +2,8 @@
 // Mall för sidorna som flyttats från gamla dragso.se (tools/hamta-sidor.py). Sidfilen sätter $sida:
 //   <?php $sida = 'kajak'; require __DIR__ . '/includes/textsida.php';
 // Innehållet i pages.<sida>: title, seoTitle (Google-titel, ändras med knappen Google i redigeringsläget), summary,
-// image/imageAlt, sections [{ title, body }], gallery [{ image, imageAlt }], links [{ label, href }].
+// image/imageAlt, sections [{ title, body, image?, imageAlt? }], gallery [{ image, imageAlt }], links [{ label, href }].
+// Ett avsnitt med image (t.ex. en affisch, Skattjakt 2026-12-02) visar bilden överst i avsnittet; klick öppnar bildvisaren.
 // Adressen kommer från includes/sidor.php (samma som i WordPress, t.ex. /aktiviteter/sommarprogram).
 // I texten (body): tom rad = nytt stycke, rader som börjar med "• " = lista, rader med " | " mellan delarna = tabell.
 declare(strict_types=1);
@@ -16,6 +17,10 @@ $gallery = array_filter((array)($c['gallery'] ?? []), fn($g) => ($g['image'] ?? 
 
 $photos = [];
 if (($c['image'] ?? '') !== '') $photos[] = ['src' => '/' . ltrim($c['image'], '/'), 'alt' => (string)($c['imageAlt'] ?? '')];
+$secIdx = [];
+foreach ((array)($c['sections'] ?? []) as $i => $s) if (($s['image'] ?? '') !== '') {
+  $secIdx[$i] = count($photos); $photos[] = ['src' => '/' . ltrim($s['image'], '/'), 'alt' => (string)($s['imageAlt'] ?? '')];
+}
 $idx = [];
 foreach ($gallery as $i => $g) { $idx[$i] = count($photos); $photos[] = ['src' => '/' . ltrim($g['image'], '/'), 'alt' => (string)($g['imageAlt'] ?? '')]; }
 ?><!doctype html>
@@ -44,8 +49,11 @@ foreach ($gallery as $i => $g) { $idx[$i] = count($photos); $photos[] = ['src' =
   <div class="wrap sida">
     <div class="sida-main">
       <?php foreach ((array)($c['sections'] ?? []) as $i => $s): $s_ = "$p.sections.$i"; ?>
-      <section>
+      <section<?= isset($secIdx[$i]) ? ' class="sida-avsnitt-bild"' : '' ?>>
         <?php if (($s['title'] ?? '') !== ''): ?><?= dr_text("$s_.title", 'h2') ?><?php endif; ?>
+        <?php if (isset($secIdx[$i])): ?>
+        <button type="button" class="sida-bild" data-bild="<?= $secIdx[$i] ?>"><?= dr_img("$s_.image", '', true, '(max-width: 920px) 100vw, 760px') ?></button>
+        <?php endif; ?>
         <div class="prose"<?= dr_attr("$s_.body", true) ?>><?= dr_body_html((string)($s['body'] ?? '')) ?></div>
       </section>
       <?php endforeach; ?>
