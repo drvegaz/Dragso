@@ -44,6 +44,12 @@ ul.extra li::before { content:"+"; color:var(--blue-d); }
 .box p:first-child { margin-top:0; }
 .rule { font-weight:600; }
 .thanks { border-left:4px solid var(--blue); padding:4px 0 4px 16px; margin-top:22px; color:var(--ink); }
+.thanks p:first-child { margin-top:0; }
+.sign { display:flex; align-items:center; gap:12px; margin-top:14px; line-height:1.3; }
+.sign svg { width:38px; height:38px; flex:none; }
+.sign a { color:var(--muted); text-decoration:none; font-size:.92rem; } .sign a:hover { color:var(--blue-d); }
+.aw { display:inline-flex; align-items:center; gap:9px; margin-bottom:22px; color:#fff; text-decoration:none; font:700 18px/1 "Familjen Grotesk",system-ui,sans-serif; letter-spacing:-.01em; opacity:.95; }
+.aw svg { width:28px; height:28px; } .aw:hover { opacity:1; }
 .ja { margin-top:40px; background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:22px 24px; display:flex; flex-wrap:wrap; align-items:center; gap:14px 20px; }
 .ja .btn { font:600 1.05rem "Figtree",sans-serif; padding:13px 24px; border:0; border-radius:10px; background:var(--blue-d); color:#fff; cursor:pointer; }
 .ja .btn:disabled { opacity:.5; cursor:default; }
@@ -55,6 +61,7 @@ footer a { color:var(--blue-d); }
 </head>
 <body>
 <header class="top"><div class="in">
+  <a class="aw" href="https://www.arcticweb.se/" aria-label="Arctic Web"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 26 13 7l5 9 3-5 8 15Z" fill="#ffffff"/><path d="m13 7 3.2 5.8-3.2 2-3-2Z" fill="#035a92"/><path d="M21 11 29 26h-4.6l-5.9-11Z" fill="#ff6a3d"/></svg><span>Arctic Web</span></a>
   <h1>Nya dragso.se</h1>
   <p>Pris och vad som ingår, som vi pratade om. Dagens sajt går på en gammal PHP-version och kan inte uppdateras utan att något går sönder, och det är en säkerhetsrisk. Nya sajten löser det, och ger samtidigt mer: lediga datum på stugorna, bilder och 360° inifrån, tysk och engelsk version och ett CMS där du ändrar allt själv.</p>
 </div></header>
@@ -93,7 +100,8 @@ footer a { color:var(--blue-d); }
   <h2>Betalning och tidplan</h2>
   <p>Faktura när nya sajten är ute på dragso.se. Bytet gör vi gärna under lågsäsongen, så att Google hinner vänja sig före sommaren. Hur långt vi har kommit ser du på <a href="/flytt">sidan om flytten</a>, där också frågorna till dig finns.</p>
 
-  <p class="thanks">Tack för att du vill köra det här tillsammans – det blir riktigt bra.<br>/Mattias</p>
+  <div class="thanks"><p>Tack för att du vill köra det här tillsammans – det blir riktigt bra.</p>
+    <p class="sign"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 26 13 7l5 9 3-5 8 15Z" fill="#0f1d24"/><path d="m13 7 3.2 5.8-3.2 2-3-2Z" fill="#f3f6f6"/><path d="M21 11 29 26h-4.6l-5.9-11Z" fill="#d4471a"/></svg><span><b>Mattias</b><br><a href="https://www.arcticweb.se/">Arctic Web</a></span></p></div>
 
   <div class="ja<?= $ok ? ' done' : '' ?>" id="ja">
     <?php if ($ok): ?>
