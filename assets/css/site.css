@@ -553,3 +553,6 @@ body { margin: 0; }
 .fel-plats b { font-size: 1.15rem; }
 .fel-plats .link-btn { background: none; border: 0; padding: 4px 0; font: inherit; color: var(--hav); text-decoration: underline; cursor: pointer; }
 .fel-tips { max-width: 640px; margin: 0 0 18px; color: var(--muted); }
+.fel-sprak { display: inline-flex; gap: 4px; margin: 4px 0 10px; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
+.fel-sprak button { border: 0; background: none; padding: 5px 12px; border-radius: 999px; font: inherit; font-size: 0.9rem; color: var(--ink); cursor: pointer; }
+.fel-sprak button[aria-pressed="true"] { background: var(--hav); color: #fff; }
