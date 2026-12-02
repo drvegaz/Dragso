@@ -90,6 +90,25 @@ function dr_img(string $path, string $attrs = '', bool $lazy = true, string $siz
     . ' data-cms-img="' . h($path) . '" data-cms-alt="' . h($path . 'Alt') . '"' . $attrs . '>';
 }
 
+// Som dr_img(), men bilden (och beskrivningen) hämtas från $fromPath medan redigeringsläget byter bilden på $path.
+// Används när ett fält saknar egen bild och en annan sidas bild visas i stället (korten på Boende, 2026-12-02).
+function dr_img_from(string $path, string $fromPath, string $attrs = '', bool $lazy = true, string $sizes = '100vw'): string {
+  $src = (string)(dr_get($fromPath) ?? '');
+  $alt = (string)(dr_get($fromPath . 'Alt') ?? '');
+  $set = dr_srcset($src);
+  return '<img src="/' . h(ltrim($src, '/')) . '"' . ($set !== '' ? ' srcset="' . h($set) . '" sizes="' . h($sizes) . '"' : '')
+    . ' alt="' . h($alt) . '"' . ($lazy ? ' loading="lazy"' : '')
+    . ' data-cms-img="' . h($path) . '" data-cms-alt="' . h($path . 'Alt') . '"' . $attrs . '>';
+}
+
+// Bilden högst upp på en sida: pages.<sida>.image, annars första bilden i galleriet (samma val som includes/cabin.php).
+function dr_page_image_path(string $page): ?string {
+  if ($page === '') return null;
+  if ((string)(dr_get("pages.$page.image") ?? '') !== '') return "pages.$page.image";
+  foreach ((array)(dr_get("pages.$page.gallery") ?? []) as $i => $g) if ((string)($g['image'] ?? '') !== '') return "pages.$page.gallery.$i.image";
+  return null;
+}
+
 // "från 700 kr" på sidans språk (ui.priceFrom med {pris}). Tusental som språket skriver dem: 2 000, 2,000, 2.000.
 // $path = priset i innehållet (t.ex. "pages.orlogsbyn.price"): då blir siffran redigerbar i redigeringsläget.
 // (Under redigeringen visas siffran utan mellanrum, t.ex. 2000; efter publicering som vanligt.)

@@ -28,8 +28,12 @@ $p = 'pages.boende';
       <div class="stays">
         <?php foreach ($group['items'] as $i => $s): $s_ = "$g_.items.$i"; ?>
         <article class="stay">
-          <?php if ($s['image'] !== ''): ?>
+          <?php // Utan egen bild på kortet: stugsidans bild (dr_page_image_path), som går att byta här i redigeringsläget.
+          $fran = ($s['image'] ?? '') === '' ? dr_page_image_path((string)($s['page'] ?? '')) : null; ?>
+          <?php if (($s['image'] ?? '') !== ''): ?>
           <div class="pic"><?= dr_img("$s_.image", '', true, '(max-width: 700px) 100vw, 420px') ?></div>
+          <?php elseif ($fran): ?>
+          <div class="pic"><?= dr_img_from("$s_.image", $fran, '', true, '(max-width: 700px) 100vw, 420px') ?></div>
           <?php else: ?>
           <div class="pic none"><?= dr_ui('noImage') ?></div>
           <?php endif; ?>
