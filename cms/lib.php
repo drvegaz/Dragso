@@ -239,10 +239,16 @@ function valid_image_path(string $v): bool {
 // Jämför ny version mot nuvarande. Strukturen (nycklar, listlängder, typer) måste vara identisk
 // och bara redigerbara fält får skilja sig. Kastar InvalidArgumentException med en läsbar sökväg.
 function validate_change($old, $new, array $path = []): void {
-  foreach (free_lists() as $pattern => $validator) {
-    if (path_matches($path, $pattern)) { $validator($new); return; }
-  }
   $where = $path ? implode('.', $path) : '(roten)';
+  foreach (free_lists() as $pattern => $validator) {
+    if (!path_matches($path, $pattern)) continue;
+    // En lista som inte har ändrats kontrolleras inte igen (1.19.1): gammalt innehåll, t.ex. ett galleri vars bilder
+    // har tagits bort från servern, ska inte stoppa en publicering av något annat.
+    if ($old === $new) return;
+    try { $validator($new); }
+    catch (InvalidArgumentException $e) { throw new InvalidArgumentException($e->getMessage() . " vid $where", 0, $e); }
+    return;
+  }
   // Ett objekt som saknar en fri lista får en (redaktören har t.ex. lagt till sin första länk).
   if (is_array($old) && is_array($new) && $old && !array_is_list($old)) {
     foreach (array_keys(free_lists()) as $pattern) {
