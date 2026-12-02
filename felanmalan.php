@@ -37,7 +37,26 @@ $title = $form['title'] ?? 'Felanmälan';
   </div>
   <div class="wrap form-wrap felanmalan" style="padding-bottom:72px">
     <?php if ($form && $form['active']): ?>
+    <?php if (isset($values['plats'])): // Från QR-koden: platsen är redan rätt, så den visas som fakta och inte som ett val. ?>
+    <div class="fel-plats" id="felPlats">
+      <p><span class="eyebrow">Du står vid</span><b><?= h($values['plats']) ?></b></p>
+      <button type="button" class="link-btn" id="felPlatsAndra">Fel plats? Ändra</button>
+    </div>
+    <?php else: ?>
+    <p class="fel-tips">Står du i ett servicehus? Skanna QR-koden på väggen, så fylls rätt servicehus i åt dig.</p>
+    <?php endif; ?>
     <?= cms_form_html('felanmalan', $opt) ?>
+    <?php if (isset($values['plats'])): ?>
+    <script>
+    (() => {
+      const f = document.getElementById('f-felanmalan-plats')?.closest('.field');
+      const b = document.getElementById('felPlatsAndra');
+      if (!f || !b) return;
+      f.hidden = true;
+      b.addEventListener('click', () => { f.hidden = false; document.getElementById('felPlats').hidden = true; f.querySelector('select').focus(); });
+    })();
+    </script>
+    <?php endif; ?>
     <?php else: ?>
     <p class="lead">Ring receptionen på <a class="num" href="<?= h(dr_tel((string)dr_get('contact.phone'))) ?>"><?= dr_t('contact.phone') ?></a> eller mejla <a href="mailto:<?= dr_t('contact.email') ?>"><?= dr_t('contact.email') ?></a>.</p>
     <?php endif; ?>

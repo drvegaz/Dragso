@@ -546,3 +546,10 @@ body { margin: 0; }
 .mer .prose ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
 .mer .sida-lankar { margin-top: 28px; }
 .mer-bild { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--r); margin-bottom: 6px; }
+
+/* Felanmälan: platsen från QR-koden visas som fakta, med möjlighet att ändra (felanmalan.php). */
+.fel-plats { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; max-width: 640px; margin-bottom: 20px; padding: 14px 18px; border: 1.5px solid var(--hav); border-radius: var(--r); background: var(--surface); }
+.fel-plats p { margin: 0; display: grid; gap: 2px; }
+.fel-plats b { font-size: 1.15rem; }
+.fel-plats .link-btn { background: none; border: 0; padding: 4px 0; font: inherit; color: var(--hav); text-decoration: underline; cursor: pointer; }
+.fel-tips { max-width: 640px; margin: 0 0 18px; color: var(--muted); }
