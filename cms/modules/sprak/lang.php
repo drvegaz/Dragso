@@ -30,8 +30,11 @@ function cms_languages_all(): array {
   return $l;
 }
 
-// Sidan som körs: "camping" för camping.php, '' för index.php.
+// Sidan som körs: "camping" för camping.php, '' för index.php. En sida med en adress i flera led (t.ex. en gammal
+// adress som ska behållas, /aktiviteter/sommarprogram) sätter define('CMS_PAGE', 'aktiviteter/sommarprogram') innan
+// något skrivs ut; då bygger cms_url(), hreflang och språkväljaren på den adressen (1.17.1).
 function cms_page(): string {
+  if (defined('CMS_PAGE')) return (string)CMS_PAGE;
   $p = basename((string)($_SERVER['SCRIPT_NAME'] ?? ''), '.php');
   return $p === 'index' ? '' : $p;
 }

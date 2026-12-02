@@ -78,9 +78,15 @@ function dr_price(int $price, string $path = ''): string {
   return h($before) . '<span class="price-num"' . dr_attr($path) . '>' . h($num) . '</span>' . h($after);
 }
 
-// Adress till en sida på samma språk. Sidor som inte är byggda än får "#".
+// Sidorna som flyttats från gamla sajten med samma adress: namn → ['path' => 'aktiviteter/sommarprogram', 'parent' => …].
+function dr_sidor(): array {
+  static $s = null;
+  return $s ??= (is_file(__DIR__ . '/sidor.php') ? require __DIR__ . '/sidor.php' : []);
+}
+
+// Adress till en sida på samma språk. Sidor som inte är byggda än får "#". Flyttade sidor får sin gamla adress.
 function dr_url(string $page): string {
-  return in_array($page, dr_pages(), true) ? cms_url($page) : '#';
+  return in_array($page, dr_pages(), true) ? cms_url(dr_sidor()[$page]['path'] ?? $page) : '#';
 }
 
 function dr_tel(string $phone): string {
@@ -125,19 +131,22 @@ const DR_HIDDEN_PAGES = ['felanmalan'];
 
 // <head> på alla sidor. $titlePath och $summaryPath pekar på sidans titel och beskrivning i innehållet. En sida
 // utan egen text i innehållet (t.ex. felanmälan, där texten finns i formuläret) skickar med texterna direkt.
-function dr_head(string $titlePath, string $summaryPath, ?string $titleText = null, ?string $summaryText = null): void {
+// $seoPath (t.ex. "pages.kajak.seoTitle"): egen Google-titel. Finns fältet blir titeln och beskrivningen redigerbara
+// med knappen Google i redigeringsläget (cms-core 1.12).
+function dr_head(string $titlePath, string $summaryPath, ?string $titleText = null, ?string $summaryText = null, ?string $seoPath = null): void {
   $title = $titleText ?? (string)dr_get($titlePath);
   $summary = $summaryText ?? (string)dr_get($summaryPath);
   $name = (string)dr_get('contact.name');
-  $full = str_contains($title, 'Dragsö') ? $title : "$title – $name";
+  $seo = $seoPath !== null && is_string(dr_get($seoPath)) ? trim((string)dr_get($seoPath)) : null;
+  $full = $seo !== null && $seo !== '' ? $seo : (str_contains($title, 'Dragsö') ? $title : "$title – $name");
   $canonical = rtrim(config()['site_url'], '/') . cms_url();
   ?>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title><?= h($full) ?></title>
+<title<?= $seo !== null ? dr_attr($seoPath) : '' ?>><?= h($full) ?></title>
 <?php if (!dr_is_live() || in_array(basename((string)($_SERVER['SCRIPT_NAME'] ?? ''), '.php'), DR_HIDDEN_PAGES, true)): ?><meta name="robots" content="noindex, nofollow">
 <?php endif; ?>
-<meta name="description" content="<?= h($summary) ?>">
+<meta name="description" content="<?= h($summary) ?>"<?= $seo !== null ? dr_attr($summaryPath) : '' ?>>
 <link rel="canonical" href="<?= h($canonical) ?>">
 <?= cms_hreflang() ?>
 <meta property="og:title" content="<?= h($full) ?>">

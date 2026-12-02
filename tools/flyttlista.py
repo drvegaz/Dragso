@@ -125,8 +125,14 @@ def redirects():
     return rules
 
 
+def moved_paths():
+    """Adresserna för sidorna som flyttats med samma adress (includes/sidor.php)."""
+    f = ROOT / "includes/sidor.php"
+    return set(re.findall(r"'path' => '([^']+)'", f.read_text(encoding="utf-8"))) if f.exists() else set()
+
+
 def target(path, rules, pages):
-    if path in pages or path == "": return "/" + path, "samma"
+    if path in pages or path == "" or path in moved_paths(): return "/" + path, "samma"
     for alt, to in rules:
         if alt.endswith("/.+"):
             if path.startswith(alt[:-3] + "/"): return to, "301"
@@ -219,7 +225,7 @@ def main():
     for path, (p, body) in sorted(rendered.items(), key=lambda kv: -gsc.get(kv[0], 0)):
         if path.split("/")[-1] in SKIP or path in SKIP: continue
         y = p.get("yoast_head_json") or {}
-        old_t = text_of(body)
+        old_t = re.sub(r"(Warning|Notice|Deprecated): .*? on line \d+", " ", text_of(body))   # PHP-varningar från WordPress
         to, how = target(path, rules, new_pages)
         imgs = [u for u in per_page.get(path, []) if u not in common and not re.search(r"logo|loggo|icon|ikon", u, re.I)]
         found, missing = [], []
@@ -228,7 +234,8 @@ def main():
             if hv is None: continue
             hit = next((n for hh, n in new_hash if near(hv, hh)), None)
             (found if hit else missing).append({"old": u, "new": hit})
-        pdfs = sorted(set(original(u) for u in re.findall(r'href="(https?://[^"]+\.pdf)"', body, re.I)))
+        pdfs = sorted(set(original(u) for u in re.findall(r'href="(https?://[^"]+\.pdf)', body, re.I)))
+        pdfs = [u for u in pdfs if not (ROOT / "assets/pdf" / urllib.parse.unquote(u.rsplit("/", 1)[-1])).exists()]   # redan kopierade
         tours = sorted(set(re.findall(r"ipanorama/virtualtour/(\d+)", body)))
         forms = bool(re.search(r"sureforms|srfm-|wpforms|<form(?![^>]*role=\"search\")", body, re.I))
         video = bool(re.search(r"youtube\.com/embed|youtu\.be|vimeo\.com", body, re.I))
@@ -243,7 +250,7 @@ def main():
         # som inte har flyttats. Sidor som ska ha egen adress är "Ska flyttas" tills sidan finns.
         text_ok = cover is None or len(ow) < 15 or cover >= 40   # sidor nästan utan text (t.ex. en inbäddning) räknas som klara
         done = not missing and text_ok and not pdfs
-        if how == "samma" and path in new_pages: status = "klar" if done else "delvis"
+        if how == "samma" and (path in new_pages or path in moved_paths()): status = "klar" if done else "delvis"
         elif cat in ("behalls", "qr"): status = "bygga"
         elif to is None: status = "saknas"
         elif to.startswith("http"): status = "extern"

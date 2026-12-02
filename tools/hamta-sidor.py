@@ -1,0 +1,332 @@
+"""Flyttar in sidorna som ska behållas från gamla dragso.se (WordPress) till nya sajten, med samma adress.
+
+    python tools/hamta-sidor.py            (kör tools/flyttlista.py först, sidorna läses från dess cache)
+
+För varje sida i SIDOR: rubriker, stycken, listor och tabellrader blir avsnitt (sections: [{title, body}]), bilderna
+huvudbild (image) och galleri (gallery), PDF:er, filmer och kartor länkar (links), och Yoast-titeln och beskrivningen
+blir seoTitle och summary. Bilder som redan finns på nya sajten återanvänds (bildavtryck), övriga sparas i
+assets/img/sidor/<sida>/, PDF:er i assets/pdf/.
+Skriver:
+  <sida>.php                    sidfilen (tre rader, mallen är includes/textsida.php)
+  includes/sidor.php            sidorna: namn → adress, föräldersida (läses av site.php och router.php)
+  tools/sidor-import.json       innehållet, som läggs in i site.json med tools/sidor-in.php
+  .htaccess                     blocket mellan "# Sidor från gamla sajten" och "# /Sidor från gamla sajten"
+Innehållet skrivs inte direkt i site.json (det lever på servern); se tools/sidor-in.php.
+"""
+import hashlib, html, io, json, re, sys, time, urllib.parse, urllib.request
+from html.parser import HTMLParser
+from pathlib import Path
+from PIL import Image, ImageOps
+
+ROOT = Path(__file__).resolve().parent.parent
+CACHE = ROOT / "tools/.flytt-cache"
+OLD = "https://www.dragso.se"
+UA = {"User-Agent": "Mozilla/5.0 (dragso-flytt)"}
+
+# Gammal adress → (sidans namn = filnamn, föräldersida på nya sajten för brödsmulorna).
+SIDOR = {
+    "omradeskarta": ("omradeskarta", "camping"), "camping-karlskrona/priser-camping": ("priser-camping", "camping"),
+    "aktiviteter/aventyrsminigolf": ("aventyrsminigolf", "aktiviteter"), "bastuflotte": ("bastuflotte", "aktiviteter"),
+    "camping-karlskrona/midsommar": ("midsommar", "camping"), "motorbat": ("motorbat", "aktiviteter"),
+    "skargardstrafiken": ("skargardstrafiken", "hitta-hit"), "pasklov": ("pasklov", ""),
+    "information/restaurang-butik": ("restaurang-butik", "information"), "ankomst-pa-dragso": ("ankomst-pa-dragso", "hitta-hit"),
+    "aktiviteter/sommarprogram": ("sommarprogram", "aktiviteter"), "infor-ankomst": ("infor-ankomst", "hitta-hit"),
+    "information/bokningsregler": ("bokningsregler", "information"), "kanot": ("kanot", "aktiviteter"),
+    "trampbat": ("trampbat", "aktiviteter"), "kontakta-oss/jobba-hos-oss": ("jobba-hos-oss", "kontakt"),
+    "information/ordningsregler": ("ordningsregler", "information"), "aktiviteter/gaddsafari": ("gaddsafari", "aktiviteter"),
+    "aktiviteter/biljardgolf": ("biljardgolf", "aktiviteter"), "camping-karlskrona/for-eftersasong": ("for-eftersasong", "camping"),
+    "aktiviteter/uthyrning": ("uthyrning", "aktiviteter"), "cykel": ("cykel", "aktiviteter"), "information": ("information", ""),
+    "obokningsbara-platser": ("obokningsbara-platser", "camping"), "kajak": ("kajak", "aktiviteter"),
+    "utflyktsmal-i-narheten": ("utflyktsmal-i-narheten", "hitta-hit"), "aktiviteter/sportfiske": ("sportfiske", "aktiviteter"),
+    "shuffleboard": ("shuffleboard", "aktiviteter"), "returnofgrim": ("returnofgrim", "aktiviteter"), "baddsoffa": ("baddsoffa", "boende"),
+}
+# Rättade sidtitlar (WordPress-titeln är ibland versaler eller har stavfel).
+TITLAR = {"information": "Information", "skargardstrafiken": "Skärgårdstrafiken", "ankomst-pa-dragso": "Ankomst på Dragsö",
+          "for-eftersasong": "För- och eftersäsong", "returnofgrim": "Return of Grim", "baddsoffa": "Bäddsoffan",
+          "priser-camping": "Priser camping", "restaurang-butik": "Restaurang och butik", "motorbat": "Motorbåt"}
+MANUELLT = {k: v for k, v in json.loads((Path(__file__).resolve().parent / "sidor-manuellt.json").read_text(encoding="utf-8")).items() if not k.startswith("_")}
+JUNK = re.compile(r"Warning:|Notice:|Deprecated:|Undefined (variable|index|array key)|/customers/\d|wp-content/plugins", re.I)
+SKIP_TEXT = re.compile(r"^(tillbaka( till)?|läs mer|klicka här|boka (här|nu|online))\b.*$", re.I)
+
+
+def get(url, binary=False):
+    url = urllib.parse.quote(url, safe=":/?=&%#")
+    for i in range(3):
+        try:
+            data = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60).read()
+            time.sleep(0.25)
+            return data if binary else data.decode("utf-8", "replace")
+        except urllib.error.HTTPError as e:
+            if e.code == 404: return None
+            if i == 2: raise
+        except Exception:
+            if i == 2: raise
+        time.sleep(2)
+
+
+def original(u):
+    u = html.unescape(u)
+    if u.startswith("//"): u = "https:" + u
+    u = re.sub(r"^https://usercontent\.one/wp/www\.dragso\.se", OLD, u)
+    u = re.sub(r"^https?://(www\.)?dragso\.se", OLD, u)
+    u = re.sub(r"(?<=dragso\.se)/(?:\.\./)+", "/", u)
+    return re.sub(r"-\d{2,4}x\d{2,4}(?=\.(?:jpe?g|png|webp)$)", "", u, flags=re.I)
+
+
+def ahash(data):
+    im = Image.open(io.BytesIO(data)).convert("L").resize((16, 16), Image.LANCZOS)
+    px = list(im.tobytes()); avg = sum(px) / len(px)
+    return sum(1 << i for i, v in enumerate(px) if v > avg)
+
+
+class Blocks(HTMLParser):
+    """Sidans innehåll i ordning: ('h', text), ('p', text), ('li', text), ('row', text), ('img', src), ('a', href, text), ('iframe', src)."""
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.out, self.buf, self.stack, self.skip, self.cells, self.link = [], [], [], 0, None, None
+
+    def flush(self, kind):
+        t = re.sub(r"[ \t ]+", " ", "".join(self.buf)).strip()
+        t = re.sub(r" *\n *", "\n", t).strip("\n ")
+        self.buf = []
+        if t: self.out.append((kind, t))
+
+    def handle_starttag(self, tag, a):
+        a = dict(a)
+        if tag in ("script", "style", "noscript", "svg"): self.skip += 1; return
+        if self.skip: return
+        if tag in ("h1", "h2", "h3", "h4", "h5", "h6", "p", "li"):
+            self.flush("p"); self.stack.append(tag)
+        elif tag == "tr": self.cells = []
+        elif tag in ("td", "th") and self.cells is not None: self.buf = []
+        elif tag == "br": self.buf.append("\n")
+        elif tag == "img":
+            srcset = (a.get("data-lazy-srcset") or a.get("srcset") or "").split(",")[0].strip().split(" ")[0]
+            src = a.get("data-lazy-src") or a.get("data-src") or srcset or a.get("src") or ""
+            if "/wp-content/uploads/" in src: self.out.append(("img", original(src)))
+        elif tag == "a":
+            self.link = (a.get("href") or "", len(self.buf))
+            if re.search(r"/wp-content/uploads/.+\.(?:jpe?g|png|webp)$", a.get("href") or "", re.I):   # länk till en större bild
+                self.out.append(("img", original(a.get("href"))))
+        elif tag == "iframe":
+            src = a.get("data-lazy-src") or a.get("src") or ""
+            if src and not src.startswith("about:"): self.out.append(("iframe", src))
+
+    def handle_endtag(self, tag):
+        if tag in ("script", "style", "noscript", "svg"): self.skip = max(0, self.skip - 1); return
+        if self.skip: return
+        if tag == "a" and self.link:
+            href, start = self.link; self.link = None
+            text = "".join(self.buf[start:]).strip()
+            if re.search(r"\.pdf($|\?)", href, re.I): self.out.append(("a", original(href), text))
+        elif tag in ("td", "th") and self.cells is not None:
+            t = re.sub(r"\s+", " ", "".join(self.buf)).strip(); self.buf = []
+            if t: self.cells.append(t)
+        elif tag == "tr" and self.cells is not None:
+            if self.cells: self.out.append(("row", " | ".join(self.cells)))
+            self.cells = None
+        elif tag in ("h1", "h2", "h3", "h4", "h5", "h6", "p", "li") and self.stack:
+            self.stack.pop()
+            self.flush("h" if tag.startswith("h") else tag)
+
+    def handle_data(self, d):
+        if not self.skip: self.buf.append(d)
+
+
+def nice(t):
+    """VERSALER → Versaler (rubriker i WordPress är ofta skrivna med versaler)."""
+    letters = [c for c in t if c.isalpha()]
+    if letters and sum(c.isupper() for c in letters) / len(letters) > 0.8 and len(letters) > 3:
+        t = t.lower()
+        t = t[0].upper() + t[1:]
+    return t
+
+
+def textlike(t):
+    """En "rubrik" som egentligen är text: lång, en hel mening eller flera rader."""
+    return len(t) > 48 or t.rstrip().endswith((".", "!", "?")) or "\n" in t
+
+
+def tidy(sections):
+    """WordPress-sidorna använder ofta rubrikformat för vanlig text. Rubriker som ser ut som text blir text, och
+    korta rader utan egen text under en rubrik (t.ex. "Campingplats 13:00" under "Utcheckning") blir rader där."""
+    out = []
+    for s in sections:
+        title, body = s["title"].strip(), s["body"].strip()
+        if "\n" in title:   # rubrik på flera rader: första raden är rubriken, resten text
+            first, rest = title.split("\n", 1)
+            title, body = first.strip(), (rest.strip() + ("\n\n" + body if body else "")).strip()
+        if title and textlike(title):
+            body = (title + ("\n\n" + body if body else "")).strip()
+            title = ""
+        if not title and out:
+            prev = out[-1]
+            if body:
+                sep = "\n" if prev["title"] and not prev["body"] else "\n\n"
+                prev["body"] = (prev["body"] + sep + body).strip()
+            continue
+        out.append({"title": title, "body": body})
+    # En rubrik utan text följd av korta rubriker utan text: de korta är rader under den första.
+    res = []
+    for s in out:
+        if res and res[-1]["title"] and s["title"] and not s["body"] and len(s["title"]) <= 40 \
+                and (not res[-1]["body"] or all(len(l) <= 48 for l in res[-1]["body"].split("\n"))):
+            res[-1]["body"] = (res[-1]["body"] + "\n" + s["title"]).strip()
+            continue
+        res.append(s)
+    return [s for s in res if s["title"] or s["body"]]
+
+
+def pdf_label(label, src):
+    fn = urllib.parse.unquote(src.split("?")[0].rsplit("/", 1)[-1])
+    if not label or label.lower().endswith(".pdf") or label.lower().startswith("http") or "?" in label:
+        label = re.sub(r"[_-]+", " ", re.sub(r"\.pdf$", "", fn, flags=re.I)).strip()
+        label = re.sub(r"(?<=[a-zåäö])(?=\d{4})", " ", label)
+    return label + " (PDF)"
+
+
+def main():
+    flytt = json.loads((ROOT / "tools/flyttlista.json").read_text(encoding="utf-8"))
+    meta = {r["path"]: r for r in flytt["sidor"]}
+    new_hash = []
+    for f in (ROOT / "assets/img").rglob("*"):
+        if f.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp") and f.is_file() and "/360/" not in f.as_posix():
+            try: new_hash.append((ahash(f.read_bytes()), f.relative_to(ROOT).as_posix()))
+            except Exception: pass
+
+    out, sidor_php = {}, {}
+    for old, (name, parent) in SIDOR.items():
+        cache = CACHE / ("sida-" + re.sub(r"\W+", "_", old) + ".html")
+        h = cache.read_text(encoding="utf-8") if cache.exists() else get(f"{OLD}/{old}/")
+        m = re.search(r'<div[^>]*id="main-wrap".*?(?=<div[^>]*id="footer-wrap")', h, re.S)
+        p = Blocks(); p.feed(m.group(0) if m else h); p.close()
+        r = meta.get(old, {})
+        title = TITLAR.get(name) or nice(html.unescape(r.get("title") or name))
+        sections, images, links = [], [], []
+        cur = {"title": "", "body": []}
+        def push():
+            # Listpunkter och tabellrader i följd hålls ihop (en rad var), annat blir egna stycken.
+            if cur["title"] or cur["body"]:
+                text, prev = "", None
+                for kind, t in cur["body"]:
+                    sep = "" if not text else ("\n" if kind == prev and kind in ("li", "row") else "\n\n")
+                    text += sep + t
+                    prev = kind
+                sections.append({"title": cur["title"], "body": text})
+        for b in p.out:
+            k = b[0]
+            if k in ("h", "p", "li", "row") and JUNK.search(b[1]): continue   # PHP-varningar från WordPress-tillägg
+            if k == "h":
+                t = nice(b[1])
+                if t.lower() == title.lower() and not sections and not cur["body"]: continue   # samma som sidans rubrik
+                if cur["title"] and not cur["body"]:   # rubrik direkt efter rubrik: den andra är text
+                    cur["body"].append(("p", b[1])); continue
+                push(); cur = {"title": t, "body": []}
+            elif k in ("p", "li", "row"):
+                t = b[1]
+                if SKIP_TEXT.match(t) or len(t) < 2: continue
+                if len(t) < 60: t = nice(t)   # korta rader i versaler, t.ex. "PRIS KAJAK SINGEL"
+                cur["body"].append((k, ("• " if k == "li" else "") + t))
+            elif k == "img":
+                if not re.search(r"logo|loggo|icon|ikon|campers|booking_|hotels_|swedish_welcome|/EN\.png", b[1], re.I) and b[1] not in images:
+                    images.append(b[1])
+            elif k == "a":
+                if not any(l.get("src") == b[1] for l in links): links.append({"label": pdf_label(nice(b[2]), b[1]), "src": b[1]})
+            elif k == "iframe":
+                src = b[1]
+                yt = re.search(r"youtube(?:-nocookie)?\.com/embed/([\w-]+)", src)
+                if yt: links.append({"label": "Se filmen på YouTube", "href": f"https://www.youtube.com/watch?v={yt.group(1)}"})
+                elif "google.com/maps" in src: links.append({"label": "Öppna kartan i Google Maps", "href": "https://maps.google.com/?q=Dragsö+Camping+Karlskrona"})
+                elif "boka.dragso.se" in src: links.append({"label": "Sök datum och se priser i bokningen", "href": "boka"})
+        push()
+        sections = tidy(sections)
+
+        # Bilder: återanvänd det som redan finns, annars hämta.
+        img_dir = ROOT / "assets/img/sidor" / name
+        gallery = []
+        for i, u in enumerate(images, 1):
+            data = get(u, True)
+            if not data: continue
+            try: hv = ahash(data)
+            except Exception: continue
+            hit = next((n for hh, n in new_hash if bin(hv ^ hh).count("1") <= 20), None)
+            if not hit:
+                img_dir.mkdir(parents=True, exist_ok=True)
+                im = ImageOps.exif_transpose(Image.open(io.BytesIO(data))).convert("RGB")
+                im.thumbnail((1600, 1600), Image.LANCZOS)
+                hit = f"assets/img/sidor/{name}/{len(list(img_dir.glob('*.jpg'))) + 1:02d}.jpg"
+                im.save(ROOT / hit, "JPEG", quality=80, optimize=True, progressive=True)
+                new_hash.append((hv, hit))
+            if hit not in [g["image"] for g in gallery]:
+                gallery.append({"image": hit, "imageAlt": f"{title}, bild {len(gallery) + 1}"})
+        # PDF:er: kopiera till assets/pdf/ (gamla WordPress försvinner vid bytet).
+        for l in links:
+            src = l.pop("src", None)
+            if not src: continue
+            fn = urllib.parse.unquote(src.split("?")[0].split("#")[0].rsplit("/", 1)[-1])
+            dest = ROOT / "assets/pdf" / fn
+            if not dest.exists():
+                data = get(src, True)
+                if data:
+                    dest.parent.mkdir(parents=True, exist_ok=True)
+                    dest.write_bytes(data)
+            l["href"] = "assets/pdf/" + fn
+
+        hero = gallery.pop(0) if gallery else None
+        y_title = (r.get("seoTitle") or "").strip()
+        y_desc = (r.get("seoDesc") or "").strip()
+        first_text = next((s["body"] for s in sections if s["body"]), "")
+        summary = y_desc if y_desc and not y_desc.startswith("[") else re.sub(r"\s+", " ", first_text)[:155].rsplit(" ", 1)[0]
+        page = {"title": title, "seoTitle": y_title if y_title and "[vc_" not in y_title else "", "summary": summary,
+                "image": hero["image"] if hero else "", "imageAlt": hero["imageAlt"] if hero else "",
+                "sections": sections or [{"title": "", "body": ""}], "gallery": gallery, "links": links}
+        manual = MANUELLT.get(name, {})
+        page.update({k: v for k, v in manual.items() if k in page})   # handgjort innehåll (tools/sidor-manuellt.json)
+        if manual.get("sections") and not y_desc:
+            page["summary"] = re.sub(r"\s+", " ", manual["sections"][0]["body"])[:155]
+        out[name] = {"path": old, "parent": parent, "page": page}
+        sidor_php[name] = {"path": old, "parent": parent}
+        print(f"{name:24} avsnitt {len(sections):2}  bilder {len(gallery) + (1 if hero else 0):2}  länkar {len(links)}  /{old}")
+
+    (ROOT / "tools/sidor-import.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+
+    write_files(out)
+
+
+def write_files(out):
+    nl = "\n"
+    # Sidfilerna
+    for name in out:
+        (ROOT / f"{name}.php").write_text(
+            "<?php" + nl + f"// Sida från gamla dragso.se (tools/hamta-sidor.py). Innehållet: pages.{name} i site.json." + nl
+            + f"$sida = '{name}';" + nl + "require __DIR__ . '/includes/textsida.php';" + nl, encoding="utf-8")
+    # includes/sidor.php: namn → adress och föräldersida
+    rows = nl.join(f"  '{n}' => ['path' => '{d['path']}', 'parent' => '{d['parent']}']," for n, d in out.items())
+    (ROOT / "includes/sidor.php").write_text(
+        "<?php" + nl + "// Sidorna som flyttats från gamla dragso.se med samma adress (tools/hamta-sidor.py skriver filen)." + nl
+        + "// namn (= sidfil och pages.<namn>) => adress på sajten och föräldersida för brödsmulorna." + nl
+        + "return [" + nl + rows + nl + "];" + nl, encoding="utf-8")
+    # .htaccess: adresser i flera led skrivs om till sidfilen (adressen i webbläsaren ändras inte), också med språkkod.
+    # Den korta adressen (/sommarprogram) skickas till den långa, så att det bara finns en adress per sida.
+    rules = ["# Sidor från gamla sajten (tools/hamta-sidor.py skriver blocket). Samma adress som i WordPress."]
+    for n, d in out.items():
+        if "/" in d["path"]:
+            rules.append(f"RewriteRule ^{d['path']}/?$ {n}.php [QSA,L]")
+            rules.append(f"RewriteRule ^([a-z]{{2}})/{d['path']}/?$ {n}.php?lang=$1 [QSA,L]")
+            rules.append(f"RewriteRule ^{n}/?$ /{d['path']} [R=301,L]")
+            rules.append(f"RewriteRule ^([a-z]{{2}})/{n}/?$ /$1/{d['path']} [R=301,L]")
+    rules.append("# /Sidor från gamla sajten")
+    ht = (ROOT / ".htaccess").read_text(encoding="utf-8")
+    ht = re.sub(r"# Sidor från gamla sajten.*?# /Sidor från gamla sajten\n", "", ht, flags=re.S)
+    i = ht.index("RewriteRule ^(?:test|exempelsida")
+    ht = ht[:i] + nl.join(rules) + nl + ht[i:]
+    # Ta bort sidorna ur de gamla omdirigeringarna (de skickades till en allmän sida innan de flyttades).
+    for old in out.values():
+        esc = old["path"].replace("-", "\\-")
+        ht = re.sub(r"(?<=\(\?:)" + re.escape(esc) + r"\|", "", ht)
+        ht = re.sub(r"\|" + re.escape(esc) + r"(?=[|)])", "", ht)
+    (ROOT / ".htaccess").write_text(ht, encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()

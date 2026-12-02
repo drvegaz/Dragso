@@ -10,6 +10,13 @@ if ($uri !== '/' && is_file(__DIR__ . rtrim($uri, '/') . '/index.php')) {
   if (!str_ends_with($uri, '/')) { header('Location: ' . $uri . '/', true, 301); exit; }
   return false;
 }
+// Sidor som flyttats från gamla sajten med adresser i flera led (includes/sidor.php), t.ex. /aktiviteter/sommarprogram.
+foreach ((require __DIR__ . '/includes/sidor.php') as $n => $d) {
+  if (str_contains($d['path'], '/') && preg_match('#^(?:/([a-z]{2}))?/' . preg_quote($d['path'], '#') . '/?$#', $uri, $m)) {
+    if (!empty($m[1])) $_GET['lang'] = $m[1];
+    $_SERVER['SCRIPT_NAME'] = "/$n.php"; chdir(__DIR__); require __DIR__ . "/$n.php"; return true;
+  }
+}
 if (preg_match('#^/([a-z]{2})(?:/([a-z0-9-]*))?/?$#', $uri, $m)) { $_GET['lang'] = $m[1]; $page = ($m[2] ?? '') ?: 'index'; }
 elseif (preg_match('#^/([a-z0-9-]*)/?$#', $uri, $m)) $page = $m[1] ?: 'index';
 else $page = '';

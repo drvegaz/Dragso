@@ -1,0 +1,25 @@
+{
+ "_om": "Handgjort innehåll för sidor där den automatiska tolkningen av WordPress inte räcker (länksidor med rutor). tools/hamta-sidor.py ersätter fälten här (sections, links) men behåller bilderna. Text från gamla dragso.se.",
+ "ankomst-pa-dragso": {
+  "sections": [
+   {"title": "", "body": "Välkommen till Dragsö Camping & Stugby! Här hittar ni bra information under er vistelse."},
+   {"title": "Utcheckning", "body": "Campingplats | 13:00\nStugor och rum | 12:00\nStugor med tillköpt slutstädning | 10:00\n\nHar ni förhandsbokat en plats och vill stanna längre behöver ni byta plats till en obokningsbar plats."},
+   {"title": "Mat och butik", "body": "• Restaurang Havsviken: menyer och öppettider\n• Food Truck: menyer och öppettider\n• Kiosk och butik: öppettider"},
+   {"title": "Aktiviteter", "body": "Bastuflotte, sommarprogram, uthyrning av kajak, kanot, SUP, båt och cykel, äventyrsminigolf och biljardgolf. Se länkarna nedan."},
+   {"title": "Båt till stan", "body": "Alla båtar går från och till Dragsö och centrum. Affärsverken kör på uppdrag av Blekingetrafiken."}
+  ],
+  "links": [
+   {"label": "Obokningsbara platser", "href": "obokningsbara-platser"},
+   {"label": "Restaurang Havsviken", "href": "https://www.havsviken.se/a-la-carte-lagsasong-2/"},
+   {"label": "Food Truck", "href": "https://www.havsviken.se/beach-lounge/"},
+   {"label": "Kiosk och butik", "href": "https://www.havsviken.se/kioskbutik/"},
+   {"label": "Bastuflotte", "href": "bastuflotte"},
+   {"label": "Sommarprogram 2026 (PDF)", "href": "assets/pdf/Sommarprogram2026.pdf"},
+   {"label": "Uthyrning", "href": "uthyrning"},
+   {"label": "Äventyrsminigolf", "href": "aventyrsminigolf"},
+   {"label": "Biljardgolf", "href": "biljardgolf"},
+   {"label": "Båttider till och från stan", "href": "skargardstrafiken"},
+   {"label": "Utflyktsmål i närheten", "href": "utflyktsmal-i-narheten"}
+  ]
+ }
+}

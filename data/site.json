@@ -94,7 +94,7 @@
             "hero": {
                 "eyebrow": "Camping & Stugby · Karlskrona",
                 "title": "En egen ö mitt i Karlskronas skärgård",
-                "text": "Camping, stugor och rum med havet runt hela ön. Sandstrand, klippbad och 20 minuters promenad till Stortorget.",
+                "text": "Camping, stugor och rum med havet runt hela ön. Sandstrand, klippbad och 20 minuters promenad till Stortorget",
                 "image": "assets/img/hero-on.jpg",
                 "imageAlt": "Flygbild över Dragsö med badstranden och Karlskrona i bakgrunden"
             },
@@ -2204,6 +2204,822 @@
                     "text": "Du har rätt att få veta vilka uppgifter vi har om dig och att få dem rättade eller borttagna. Hör av dig till oss, så hjälper vi dig. Är du inte nöjd kan du vända dig till Integritetsskyddsmyndigheten (IMY)."
                 }
             ]
+        },
+        "omradeskarta": {
+            "title": "Områdeskarta",
+            "seoTitle": "Områdeskarta - Dragsö Camping & Stugby i Karlskrona skärgård",
+            "summary": "Områdeskarta Se vår områdeskarta Tänk på att vi enbart förhandsbokar platser i grön, blå, lila och orange zon. De platser som ej går att förhandsbokar är",
+            "image": "",
+            "imageAlt": "",
+            "sections": [
+                {
+                    "title": "",
+                    "body": "Områdeskarta\n\nSe vår områdeskarta\n\nTänk på att vi enbart förhandsbokar platser i grön, blå, lila och orange zon.\n\nDe platser som ej går att förhandsbokar är den röda zonen även kallade obokningsbara platser, dessa kan endast erhållas vid byte och i mån av ledighet vid ankomst eller under er vistelse."
+                }
+            ],
+            "gallery": [],
+            "links": [
+                {
+                    "label": "Se vår områdeskarta (PDF)",
+                    "href": "assets/pdf/Omradeskarta-2026v2_hemsidan.pdf"
+                }
+            ]
+        },
+        "priser-camping": {
+            "title": "Priser camping",
+            "seoTitle": "Priser Camping - Dragsö Camping & Stugby i Karlskrona skärgård",
+            "summary": "Sök på önskat datum för att se pris. Försäsong: 1/4 - 13/6 2026. Eftersäsong 22/8 - 12/10",
+            "image": "",
+            "imageAlt": "",
+            "sections": [
+                {
+                    "title": "",
+                    "body": "Sök på önskat datum för att se pris.\n\nFörsäsong: 1/4 - 13/6 2026. Eftersäsong 22/8 - 12/10 2026."
+                },
+                {
+                    "title": "Övrig information",
+                    "body": "Avbeställningsskydd kan köpas till på alla bokningar för 250:-/enhet (200:- via vår onlinebokning). Vid förhandsbokning tillkommer alltid en bokningsavgift om 80:-/bokning (40:- via vår onlinebokning). Vid förhandsbokning erläggs likvid senast 30 dagar före ankomst."
+                }
+            ],
+            "gallery": [],
+            "links": [
+                {
+                    "label": "Sök datum och se priser i bokningen",
+                    "href": "boka"
+                }
+            ]
+        },
+        "aventyrsminigolf": {
+            "title": "Äventyrsminigolf",
+            "seoTitle": "Minigolf på Dragsö Camping i Karlskrona. Äventyrsminigolfbana. Välkomna",
+            "summary": "Välkomna att spela minigolf! Äventyrsminigolfbana på Dragsö Camping i Karlskrona är en miniatyr av Karlskronas världsarv. Banan har 18 hål.",
+            "image": "assets/img/minigolf.jpg",
+            "imageAlt": "Äventyrsminigolf, bild 1",
+            "sections": [
+                {
+                    "title": "",
+                    "body": "Välkomna och spela\nÄventyrsminigolf hos oss!\n\n\n\nMiniatyr av\nKarlskronas världsarv.\n\n\n\n18 banor i en härlig miljö!\n\nMinigolf / Äventyrsminigolf\n\nVälkommen att spela minigolf / äventyrsminigolf på Dragsö Camping i karlskrona!\n\nMinigolfbanan består av 18 hål och är en miniatyr av Karlskronas världsarv.\n\nHär kan ni se vår träfigur Rosenbom samt Kung Karl den XI och kända byggnader t.ex Kungsholms fort, Repslagarbanan, Grevagården med flera. Kom och spela äventyrsminigolf hos oss!\n\nKanske kan du slå vårt banrekord på endast 34 slag på röd bana?\n\nPris:\n\nVuxna och barn tolv år och uppåt 80:-\n\nBarn under 12 år 60:-\n\nVi har även paketpris för grupper över 20 personer.\n\nKommer ni 15 eller fler personer ring gärna och boka på telefon 0455 – 153 54\n\nPassa på att även testa vår Biljardgolf kombinerat med minigolf!"
+                }
+            ],
+            "gallery": [
+                {
+                    "image": "assets/img/sidor/aventyrsminigolf/01.jpg",
+                    "imageAlt": "Äventyrsminigolf, bild 2"
+                },
+                {
+                    "image": "assets/img/sidor/aventyrsminigolf/02.jpg",
+                    "imageAlt": "Äventyrsminigolf, bild 3"
+                }
+            ],
+            "links": []
+        },
+        "bastuflotte": {
+            "title": "Bastuflotte",
+            "seoTitle": "Bastuflotte på Dragsö Camping & Stugby i Karlskrona. Välkomna!",
+            "summary": "Hyr en egen bastuflotte i närhet till Karlskrona. Ge dig och vännerna en oförglömlig upplevelse. Upplev varmt bastubad i en unik miljö.",
+            "image": "assets/img/sidor/bastuflotte/01.jpg",
+            "imageAlt": "Bastuflotte, bild 1",
+            "sections": [
+                {
+                    "title": "",
+                    "body": "Bastuflotte med badtunna"
+                },
+                {
+                    "title": "Bastuflotte med badtunna i Karlskrona",
+                    "body": "Bokningsbar året runt\n\nNjut av en värmande bastu och badtunna i Karlskrona skärgård. Hyr vår fina bastuflotte med familj, vänner eller företaget och njut av doften av vedeldad bastu tillsammans med den friska havsbrisen. Bastuflotten ligger belägen vid brygga på Dragsö för enkel åtkomst och parkeringsmöjlighet. Kombinera ert bastubad med boende eller andra aktiviteter såsom gäddsafari, konferens och restaurangbesök.\n\nVad ingår?\n\nLån av badrock, tofflor och handduk.\n\nUppvärmning av bastu och badtunna till behaglig temperatur inför er ankomst.\n\nVed att fylla på brasorna med.\n\nEtt par flaskor med isvatten.\n\nTillgång till dusch och WC i servicebyggnad.\n\nPris för upp till 11 personer\n\n3 timmar 2800 kr\n\n4 timmar 3200 kr\n\nFörsta tiden från kl. 13:00\n\nHeldag kl. 09:00-21:00. Uppvärmning till ankomst ingår ej,\n\nved för heldag ingår. 6000 kr\n\nMat och dryck\n\nCharkbricka (159:-/per person)\n\nHavsvikens ostbricka (159:-/per person)\n\nChark & Ostbricka (179:- /per person)\n\nNär Restaurang Havsviken är öppen går det även beställa Pizza till bastuflotten. Till havsvikens hemsida\n\nBastuflotten är bokningsbar online mellan 1/5 -31/8\n\nAndra datum görs bokningsförfrågan nedan.\n\nBoka bastuflotten onlinebokningsförfrågan bastuflotte\n\nEller välkomna att kontakta oss\n\nBokningsvillkor\n\nPriserna ovan är inklusive moms. Betalning sker i förskott (faktura skickas till din e-post). Om ni har otur och måste avboka så är det fri avbokning fram till 15 dagar innan uthyrningstillfället. 14 dagar och fram till dagen före uthyrningen återbetalas 50% (måste avbokas senast kl. 16:00). Vid senare avbokning gäller ingen återbetalning. Ni städar själva efter er och lämnar bastuflotten i det skick ni fann den. Sopor sorteras och slängs i miljöstationen på området. Det går bra att ta med egen dryck men det tillåts inga glasflaskor i badet eller bastun (plastglas finns tillgängliga).\n\nBeställaren ansvarar för att samtliga deltagare är försäkrade. Bastuflotten används på eget ansvar. Dragsö camping och stugby avsäger sig allt ansvar för eventuella skador eller olyckor. Vid eventuell skadegörelse debiteras beställaren en kostnad av arbetstimmar och materialkostnad för att reparera skadan/skadorna. Dessa bokningsvillkor har tillhandahållits beställaren vid bokningsbekräftelsen och beställaren ansvarar för att deltagarna tillhandahållits informationen. Under uthyrningen har beställaren ansvar för bastuflotten och samtliga deltagare."
+                }
+            ],
+            "gallery": [],
+            "links": []
+        },
+        "midsommar": {
+            "title": "Midsommar",
+            "seoTitle": "Midsommar i Karlskrona på traditionellt vis på Dragsö Camping & Stugby",
+            "summary": "Dragsö Camping är en populärt besöksmål under midsommar. Vi anordnar traditionell midsfommarfirande dans kring midsommarstången med aktiviteter. Välkomna!",
+            "image": "assets/img/sidor/midsommar/01.jpg",
+            "imageAlt": "Midsommar, bild 1",
+            "sections": [
+                {
+                    "title": "",
+                    "body": "Midsommar\nfira med oss\npå traditionellt vis\n\nUpplev ett traditionellt midsommarfirande hos oss!\n\nVårt midsommarfirande är mycket välbesökt och uppskattat av stora som små.\n\nMidsommar\n\nDragsö Camping är ett populärt besöksmål under midsommar. Vi har ett brett utbud av aktiviteter på campingen, bland annat så klär vi under förmiddagen midsommarstången där alla är välkomna att hjälpa till. På eftermiddagen samlas vi igen då det är dags att damma av de klassiska midsommarvisorna och dansa kring midsommarstången!\n\nKarlskronas Nationaldag\n\nPå torsdagen midsommarveckan inträffar alltid Karlskronas berömda Lövmarknad som har fortgått sedan 1900-talets början. En tradition då Stortorget och stadens gator fylls med marknadshandlare, mat och underhållning för hela familjen i en uppsluppen folkfest. Missa inte detta!\n\nViktig information\n\nUnder midsommar utökar vi våra bokningsbara campingplatser med ett fåtal platser i röd zon (röd zon bokas endast över telefon).\n\nFörhandsbokning bokas minimum torsdag – söndag.\n\nFörmån\n\nGäster som besöker oss under midsommar har förtur att boka samma plats till nästa år. Denna förmån gäller enbart om man bokar senast söndagen midsommarveckan.\n\nTänk på att Dragsö Camping är en familjecamping därav är den rekommenderade åldern från 23 år.\n\nBoka camping Torsdag-SöndagBoka camping Onsdag-SöndagBoka stuga Torsdag-SöndagBoka stuga Onsdag-Söndag\n\nMidsommar\n\nDragsö Camping är ett populärt besöksmål under midsommar. Vi har ett brett utbud av aktiviteter på campingen, bland annat så klär vi under förmiddagen midsommarstången där alla är välkomna att hjälpa till. På eftermiddagen samlas vi igen då det är dags att damma av de klassiska midsommarvisorna och dansa kring midsommarstången!\n\nKarlskronas Nationaldag\n\nPå torsdagen midsommarveckan inträffar alltid Karlskronas berömda Lövmarknad som har fortgått sedan 1900-talets början. En tradition då Stortorget och stadens gator fylls med marknadshandlare, mat och underhållning för hela familjen i en uppsluppen folkfest. Missa inte detta!\n\nViktig information\n\nVi utökar vi våra bokningsbara campingplatser! Alla platser i lila zon blir bokningsbara samt ett fåtal platser i röd zon (röd zon bokas endast över telefon).\n\nFörhandsbokning bokas minimum torsdag – söndag.\n\nFörmån\n\nGäster som besöker oss under midsommar har förtur att boka samma plats till nästa år. Denna förmån gäller enbart om man bokar senast söndagen midsommarveckan.\n\nTänk på att Dragsö Camping är en familjecamping därav är den rekommenderade åldern från 23 år.\n\nCamping Torsdag-SöndagCamping Onsdag-SöndagStuga Torsdag-Söndag FULLBOKATStuga Onsdag-Söndag FULLBOKAT"
+                },
+                {
+                    "title": "Aktiviteter",
+                    "body": "Midsommarafton11:00 Vi klär midsommarstången.\n\n15:00 Dans kring midsommarstången.\n\n20:00 Dans till Olofsson & Wernersson med Angelica.\n\n\n\nSe hela vårt aktivitetsprogram"
+                },
+                {
+                    "title": "Besökare",
+                    "body": ""
+                }
+            ],
+            "gallery": [],
+            "links": []
+        },
+        "motorbat": {
+            "title": "Motorbåt",
+            "seoTitle": "Hyr Exklusiv Båt eller Motorbåt i Karlskrona Skärgård Blekinge.",
+            "summary": "Välkomna att hyra en båt eller motorbåt i Karlskronas vackra skärgård i Blekinge. Exklusiv aluminiumbåt med upp till 50 hästkrafter.",
+            "image": "assets/img/sidor/motorbat/01.jpg",
+            "imageAlt": "Motorbåt, bild 1",
+            "sections": [
+                {
+                    "title": "",
+                    "body": "Hyr en motorbåt hos oss under semestern\n\n\n\nMaster 500 den perfekta uthyrningsbåten\n\n\n\nKontakta receptionen\nför mer information\n\nVälkomna att hyra en båt eller motorbåt i Karlskronas vackra skärgård i Blekinge. Exklusiv aluminiumbåt med upp till 50 hästkrafter.\n\nDet finns två typer av uthyrningsbåtar:\n\nMaster 500 Pro med 50 hästkrafter samt Watersnake/Minn Kota frontmonterad elmotor.\n\nMaster 500 med 30-50 hästkrafter.\n\nAlla båtar är utrustade med Lowrance plotter (GPS) och givetvis spöhållare!\n\nVarje uthyrning inkluderar även lån av inplastat sjökort, flytvästar och ankare.\n\n*Exklusive bensin (man betalar för vad man förbrukar). Båtarna är ej försäkrade, uppstår skada på båt betalas detta av kund enligt offert ifrån marina. Ifylld kreditkortsfullmakt är obligatoriskt vid hyra av motorbåtarna, detta görs vid uthyrningstillfället.\n\nMotorbåt samt havskajaker måste bokas senast en dag i förväg. Utlämning sker 08:15-10:00 och inlämning innan 18:00 (sommarsäsongen).\n\nNi som älskar att fiska ta gärna en titt på vår sportfiskesida!\n\nDragsosportfishing\n\nMaster 500 Pro 2230:- 50 Hästkrafter\n(Endast incheckade gäster) Master 500 1630:- 40-50 Hästkrafter\n(Endast incheckade gäster) Master 500 1390:- 30 Hästkrafter\n\nFör frågor eller om ni vill boka.\n\nKontakta receptionen 0455-15354 info@dragso.se"
+                }
+            ],
+            "gallery": [
+                {
+                    "image": "assets/img/sidor/motorbat/02.jpg",
+                    "imageAlt": "Motorbåt, bild 2"
+                },
+                {
+                    "image": "assets/img/sidor/motorbat/03.jpg",
+                    "imageAlt": "Motorbåt, bild 3"
+                },
+                {
+                    "image": "assets/img/sidor/motorbat/04.jpg",
+                    "imageAlt": "Motorbåt, bild 4"
+                }
+            ],
+            "links": []
+        },
+        "skargardstrafiken": {
+            "title": "Skärgårdstrafiken",
+            "seoTitle": "Skårgårdstrafiken - Dragsö Camping & Stugby i Karlskrona skärgård",
+            "summary": "Något vi lägger väldigt mycket tid på i receptionen är att förklara hur man läser skärgårdstrafikens tidtabeller. Därför har vi sammanställt dessa",
+            "image": "",
+            "imageAlt": "",
+            "sections": [
+                {
+                    "title": "",
+                    "body": "Något vi lägger väldigt mycket tid på i receptionen är att förklara hur man läser skärgårdstrafikens tidtabeller.\n\nDärför har vi sammanställt dessa tidtabeller så att de passar dig som ska resa till eller från Dragsö.\nNedan hittar du fyra olika tidtabeller med varierande turer och sevärdheter, så att du enkelt kan välja den resa som passar dig bäst."
+                },
+                {
+                    "title": "22/6-16/8 - 2026",
+                    "body": "Hop-on Hop-off\n\n\na) 1tim 40min, g) 1tim 55min\n\nBryggstopp | Tur 1a) | Tur 2g) | Tur 3a) | Tur 4g) | Tur 5a) | Tur 6g) | Tur 7a)\nKarlskrona centrum | – | 09.30 (KTD) | 11.10 (KTD) | 12.30 (KTD) | 13.55 (KTD) | 14.50 (KTD) | 16.00 (KTD)\nPottholmen | – | 09.35 | 11.15 | 12.35 | 14.00 | 14.55 | 16.05\nDragsö Avgång rundtur | – | 09.40 | 11.20 | 12.40 | 14.05 | 15.00 | 16.10\nBrändaholm | – | 09.45 | 11.25 | 12.45 | 14.10 | 15.05 | 16.15\nSaltö Fiskhamn | – | 09.50 | 11.30 | 12.50 | 14.15 | 15.10 | 16.20\nBjörkholmen | – | 09.50 | 11.30 | 12.50 | 14.15 | 15.10 | 16.20\nKungsbrotrappan | – | 10.10 | 11.50 | 13.10 | 14.35 | 15.30 | 16.40\nMarinmuseum | – | 10.20 | 12.00 | 13.20 | 14.45 | 15.40 | 16.50\nHandelshamnen | – | 10.25 | 12.05 | 13.25 | 14.50 | 15.45 | 16.55\nWämöparken | – | 10.40 | – | 13.40 | – | 16.00 | –\nSkeppsbron | – | – | 12.15 | – | 15.00 | – | 17.05\nHandelshamnen | 10.15 | 10.55 | 12.20 | 13.55 | 15.05 | 16.15 | 17.10\nMarinmuseum | 10.20 | 11.00 | 12.25 | 14.00 | 15.10 | 16.20 | –\nKungsbrotrappan | 10.30 | 11.10 | 12.35 | 14.10 | 15.20 | 16.30 | –\nBjörkholmen | 10.50 | 11.30 | 12.55 | 14.30 | 15.40 | 16.50 | –\nSaltö Fiskhamn | 10.50 | 11.30 | 12.55 | 14.30 | 15.40 | 16.50 | –\nBrändaholm | 10.55 | 11.35 | 13.00 | 14.35 | 15.45 | 16.55 | –\nDragsö Ankomst rundtur | 11.00 (KTK) | 11.40 (KTK) | 13.05 (KTK) | 14.40 (KTK) | 15.50 (KTK) | 17.00 (KTK) | –\nPottholmen | 11.05 | 11.45 | 13.10 | 14.45 | 15.55 | 17.05 | –\nKarlskrona centrum | 11.10 | 11.50 | 13.15 | 14.50 | 16.00 | 17.10 | –\nBiljettyp | Vuxen | Barn | Barn under 7 år*\n(KTK) Kort tur Dragsö-Karlskrona centrum (KTD) Kort tur Karlskrona centrum-Dragsö | 32 kr | 19,20 kr | Gratis\nKarlskrona centrum - Björkholmen | 32 kr | 19,20 kr | Gratis\nKarlskrona centrum - Kungsbrotrappan | 80 kr | 48 kr | Gratis\nKungsbrotrappan - Wämöparken | 32 kr | 19,20 kr | Gratis\nDagsbiljett | 128 kr | 76,80 kr | Gratis\n\nHop-on Hop-off körs av två båtar.\n\n\ng) M/F Gåsefjärden sitter du ute eller inne, och det finns en kiosk och toalett.\n\n\na) M/F Annaskär är en öppen elbåt utan faciliteter.\n\n\n\nHär kan du läsa mer om skärgårdsbåtarna.\n\n\n\n\n\n\n\n* Två barn till och med 6 år reser gratis i sällskap med vuxen. Barnpris gäller för barn och ungdomar mellan 7–19 år.\n\n\nKontrollera alltid aktuell tidtabell före avresa."
+                },
+                {
+                    "title": "Dragsö – Aspö Kastell 22/6-16/8 - 2026",
+                    "body": "(40 minuter)\n\nBryggstopp | Tur 1 | Tur 2 | Tur 3 | Tur 4\nKarlskrona centrum | 08.40 (KTD) | 10.45 (KTD) | 13.40 (KTD) | 15.45 (KTD)\nDragsö Avgång rundtur | 08.50 | 10.55 | 13.50 | 15.55\nFinskan | – | 11.35 | – | 16.35\nKungsholmen | 09.30a) | 11.40a) | 14.30a) | 16.40a)\nFinskan | 09.35 | – | 14.35 | –\nAspö kastell | 09.45 | 11.50 | 14.45 | 16.50\nDragsö Ankomst rundtur | 10.30 (KTK) | 12.35 (KTK) | 15.30 (KTK) | 17.35 (KTK)\nKarlskrona centrum | 10.40 | 12.45 | 15.40 | 17.45\nBiljettyp | Vuxen | Barn | Barn under 7 år*\nEnkelbiljett | 80 kr | 48 kr | Gratis\nRundtur | 160 kr | 96 kr | Gratis\n(KTK) Kort tur Dragsö-Karlskrona centrum (KTD) Kort tur Karlskrona centrum-Dragsö | 32 kr | 19,20 kr | Gratis\n\nNi reser med M/F Ljungskär här kan man sitta ute eller inne, toalett finns ombord.\n\n\n\n\nHär kan du läsa mer om skärgårdsbåtarna.\n\n\n\n\n\n\n\n* Två barn till och med 6 år reser gratis i sällskap med vuxen. Barnpris gäller för barn och ungdomar mellan 7–19 år.\n\n\nKontrollera alltid aktuell tidtabell före avresa."
+                },
+                {
+                    "title": "Dragsö – Nättraby 22/6-16/8 - 2026",
+                    "body": "(70 minuter)\n\nBryggstopp | Tur 1 Mån-Sön | Tur 2 Mån-Sön | Tur 3 Mån-Sön | Tur 4 Mån-Fre\nKarlskrona centrum | 10.20 (KTD) | 12.00 (KTD) | 14.30 (KTD) | 16.00 (KTD)\nDragsö Avgång rundtur | 10.25 | 12.05 | 14.35 | 16.05\nSjuhalla | 10.40 | 12.20 | 14.50 | 16.20\nÅslätten | 10.50 | 12.30 | 15.00 | 16.30\nWrängö | 10.50 | 12.30 | 15.00 | 16.30\nNättraby | 11.00 | 12.40 | 15.10 | 16.40\nNättraby | 11.10 | 12.50 | 15.20 | 16.50\nWrängö | 11.15 | 12.55 | 15.25 | 16.55\nÅslätten | 11.15 | 12.55 | 15.25 | 16.55\nSjuhalla | 11.25 | 13.05 | 15.35 | 17.05\nDragsö Ankomst rundtur | 11.35 (KTK) | 13.15 (KTK) | 15.45 (KTK) | 17.15 (KTK)\nKarlskrona centrum | 11.50 | 13.30 | 16.00 | 17.30\nBiljettyp | Vuxen | Barn | Barn under 7 år*\nEnkelbiljett | 80 kr | 48 kr | Gratis\nRundtur | 160 kr | 96 kr | Gratis\n(KTK) Kort tur Karlskrona centrum-Dragsö (KTD) Kort tur Dragsö-Karlskrona centrum | 32 kr | 19,20 kr | Gratis\n\nNi reser med M/F Axel, toalett finns ombord.\n\n\n\n\nHär kan du läsa mer om skärgårdsbåtarna.\n\n\n\n\n\n\n\n* Två barn till och med 6 år reser gratis i sällskap med vuxen. Barnpris gäller för barn och ungdomar mellan 7–19 år.\n\n\nKontrollera alltid aktuell tidtabell före avresa."
+                },
+                {
+                    "title": "29/7-1/8 - 2026",
+                    "body": "Skärgårdsfesten\n\nBryggstopp | Tur 1 | Tur 2 | Tur 3 | Tur 4 | Tur 5 | Tur 6 | Tur 7 | Tur 8 | Tur 9\nKarlskrona centrum | – | 18.00(TD) | 18.30(TD) | 19.00(TD) | 19.30(TD) | 20.00(TD) | 20.30(TD) | 21.00(TD) | 21.30(TD)\nDragsö | 17.40(TK) | 18.10(TK) | 18.40(TK) | 19.10(TK) | 19.40(TK) | 20.10(TK) | 20.40(TK) | 21.10(TK) | 21.40(TK)\nPottholmen | 17.50 | 18.20 | 18.50 | 19.20 | 19.50 | 20.20 | 20.50 | 21.20 | 21.50\nKarlskrona centrum | 17.55 | 18.25 | 18.55 | 19.25 | 19.55 | 20.25 | 20.55 | 21.25 | 21.55\nBiljettyp | Vuxen | Barn | Barn under 7 år*\n(TK) Till Karlskrona centrum. Dragsö-Karlskrona centrum (TD) Tillbaka till Dragsö. Karlskrona centrum-Dragsö | 32 kr | 19,20 kr | Gratis"
+                }
+            ],
+            "gallery": [],
+            "links": []
+        },
+        "pasklov": {
+            "title": "Påsklov",
+            "seoTitle": "'Påsklov i Karlskrona med mängder av aktiviteter för er och barnen.",
+            "summary": "Påsklov i Karlskrona kom med familjen och ta vara på påsklovet i vackra Karlskrona på Dragsö Camping. Vi erhåller massor av aktiviteter!",
+            "image": "assets/img/sidor/pasklov/01.jpg",
+            "imageAlt": "Påsklov, bild 1",
+            "sections": [
+                {
+                    "title": "",
+                    "body": "Missa inte den stora påskjakten på våra sociala medier\n\nVälkomna till ägg-stra roliga veckor på Dragsö!"
+                },
+                {
+                    "title": "2 - 6 April 2026",
+                    "body": "Efter att ha ruvat ett tag kläckte vi den ägg-celenta idén om påsk på Dragsö.\n\nUnder påsklovet pyntas Dragsö med fjädrar, ris, påskägg och kaniner.\n\nMed en påskinspirerad tipsrunda och klurigt påskbingo finns aktiviteter för hela familjen.\n\nMen det verkar vara någon som försöker förstöra påsken. Hjälp oss hitta alla äggen!\n\nDetta blir också vår-premiären för biljardgolfen!\n\nLös Ubbe och Smillas skattmysterie genom att gå runt på ön och hitta de borttappade ledtrådarna! När mysteriet är löst får man en del av skatten. (hämtas i receptionen)\n\nVisa gärna ditt intresse för vårt evenemang här för att ta del av alla uppdateringar.\n\nBoka påsken direkt via vår onlinebokning!\n\nUpp till 90:- rabatt om ni bokar online\n\nBoka påsken online"
+                },
+                {
+                    "title": "Program för påsken 2026",
+                    "body": "Ubbe och Smillas skattmysterium\n\nHitta de borttappade ledtrådarna på ön, svara på frågor och lös Ubbe och Smillas mysterium! När mysteriet är löst får du en del av skatten att ta med hem! (hämtas i receptionen) Aktiviteten köps via golfluckan under receptionens öppettider!\n\nÄggjakt\n\nLångfredag och påskafton kl 11-15 är det äggjakt för alla barn. Påskharen har blivit av med sina påskägg och han behöver hjälp att hitta dem igen! Pris 20kr/barn, gratis för barn boende på campingen. Köps och lämnas in via minigolfluckan under receptionens öppettider. Där erhålls även er belöning!\n\nPåskbingo\n\nKan du hitta 5 ting på ön på rad med vårtema och få BINGO? Gå varvet runt ön och spana efter sakerna på bingobrickan. Var det en ekorre som sprang förbi…? Eller kanske en hare? Vad är det för färgglatt som syns i busken? Aktiviteten lämpar sig för de yngre med skarp syn.\n\nKöps och lämnas in via minigolfluckan under receptionens öppettider. Där erhålls även er belöning! Pris: 20kr.\n\nBiljardgolf\n\nVår-premiär den 2 april! Premiären till ära har vi gjort biljardgolfbanan påskfin. Pris för vuxna och barn från 12 år 60 kr, barn under 12 år 40 kr. Ni kan också köpa vårt påskpass och få spela så mycket biljardgolf ni vill den 2 april- 6 april. Påskpass för vuxna och barn från 12 år 150 kr, barn under 12 år 100 kr. Påskpasset är personligt och uppvisas i minigolfluckan inför varje spel.\n\nMinigolfbanan öppnar upp om reparationsarbetet hunnit bli färdigt.\n\nTipspromenad\n\nEn påskinspirerad tipspromenad runt hela Dragsö. Ett quiz för barn och ett för vuxna. Tipslapp kan köpas i minigolfluckan under receptionens öppettider. Vinnaren dras efter Påsklovets slut och presenteras på vår Facebooksida. Pris 20kr/tipslapp.\n\nFör att få notiser följ gärna vårt Facebook evenemang här.\n\nPÅSK öppettider Restaurang Havsviken"
+                },
+                {
+                    "title": "2 -6 April 2026",
+                    "body": "Haru hoppat middagen?\n\n\n\n2 April\n\nÀ la carte 17:00 – 20:30\n\n3-5 April\n\nLunch 12:00 – 14:30\n\nÀ la carte 17:00 – 21:00\n\n6 April\n\nLunch 12:00 – 14:30\n\nÁ la carte meny Klicka Här!\n\nLunch meny Klicka Här!\n\nÖppettider kiosk"
+                },
+                {
+                    "title": "2-6 April 2026",
+                    "body": "Kiosken håller påsköppet med försäljning av grillad & kokt korv, glass, dricka mm.\n\nÖppettider påsk\n\n2/4 Skärtorsdag 11:00-17:00\n\n3/4 Långfredag 08:00-17:00\n\n4/4 Påskafton 08:00-17:00\n\n5/4 Påskdagen 08:00-1700\n\n6/4 Annandag påsk 08:00-15:00\n\n7/4 – 11/4 11:00-15:00 (Endast öppet vid bra väder)\n\nLångfredag-Annandag påsk går det att förbeställa nybakade frallor i kiosken med avhämtning från kl. 08:00."
+                }
+            ],
+            "gallery": [
+                {
+                    "image": "assets/img/sidor/pasklov/02.jpg",
+                    "imageAlt": "Påsklov, bild 2"
+                }
+            ],
+            "links": []
+        },
+        "restaurang-butik": {
+            "title": "Restaurang och butik",
+            "seoTitle": "Restaurang & Butik - Dragsö Camping & Stugby i Karlskrona skärgård",
+            "summary": "Restaurang Havsviken På anläggningen finns Restaurang Havsviken. Restaurangen har en unik placering precis vid entrén av campingen med utsikt över",
+            "image": "",
+            "imageAlt": "",
+            "sections": [
+                {
+                    "title": "",
+                    "body": "Restaurang Havsviken\n\nPå anläggningen finns Restaurang Havsviken.\n\nRestaurangen har en unik placering precis vid entrén av campingen med utsikt över Killingaviken som är Dragsös stora badstrand.\n\nHavsviken har endast råvaror med hög kvalitet för att kunna servera er en välsmakande måltid.\n\nVänligen se Havsvikens egna hemsida för mer information."
+                },
+                {
+                    "title": "Kiosk & Butik",
+                    "body": "Under sommartid är vår butik och kiosk öppen.\n\nBörja dagen hos oss med nybakade frallor och nybryggt kaffe!\nNär ni behöver något läskande eller bara tar en paus i strandhänget, kom då in till oss!\nVi har fikabröd, läsk, färsk frukt och “stauns” godaste mjukglass, styckglass och kulglass i olika smaker mm.\n\n\nVi har det ni behöver under er vistelse här hos oss:\nMejeri, bröd, basvaror, konfektyr, hygien, leksaker, fiskedrag och allt för er grillafton.\n\nHär finns också tillbehören till dig som har husvagn, husbil och tält.\n\nVälkommen in och besök oss!"
+                }
+            ],
+            "gallery": [],
+            "links": []
+        },
+        "ankomst-pa-dragso": {
+            "title": "Ankomst på Dragsö",
+            "seoTitle": "Ankomst på Dragsö - Dragsö Camping & Stugby i Karlskrona skärgård",
+            "summary": "Välkommen till Dragsö Camping & Stugby! Här hittar ni bra information under er vistelse.",
+            "image": "assets/img/sidor/ankomst-pa-dragso/01.jpg",
+            "imageAlt": "Ankomst på Dragsö, bild 1",
+            "sections": [
+                {
+                    "title": "",
+                    "body": "Välkommen till Dragsö Camping & Stugby! Här hittar ni bra information under er vistelse."
+                },
+                {
+                    "title": "Utcheckning",
+                    "body": "Campingplats | 13:00\nStugor och rum | 12:00\nStugor med tillköpt slutstädning | 10:00\n\nHar ni förhandsbokat en plats och vill stanna längre behöver ni byta plats till en obokningsbar plats."
+                },
+                {
+                    "title": "Mat och butik",
+                    "body": "• Restaurang Havsviken: menyer och öppettider\n• Food Truck: menyer och öppettider\n• Kiosk och butik: öppettider"
+                },
+                {
+                    "title": "Aktiviteter",
+                    "body": "Bastuflotte, sommarprogram, uthyrning av kajak, kanot, SUP, båt och cykel, äventyrsminigolf och biljardgolf. Se länkarna nedan."
+                },
+                {
+                    "title": "Båt till stan",
+                    "body": "Alla båtar går från och till Dragsö och centrum. Affärsverken kör på uppdrag av Blekingetrafiken."
+                }
+            ],
+            "gallery": [
+                {
+                    "image": "assets/img/sidor/ankomst-pa-dragso/02.jpg",
+                    "imageAlt": "Ankomst på Dragsö, bild 2"
+                },
+                {
+                    "image": "assets/img/sidor/ankomst-pa-dragso/03.jpg",
+                    "imageAlt": "Ankomst på Dragsö, bild 3"
+                },
+                {
+                    "image": "assets/img/sidor/ankomst-pa-dragso/04.jpg",
+                    "imageAlt": "Ankomst på Dragsö, bild 4"
+                },
+                {
+                    "image": "assets/img/sidor/ankomst-pa-dragso/05.jpg",
+                    "imageAlt": "Ankomst på Dragsö, bild 5"
+                },
+                {
+                    "image": "assets/img/sidor/ankomst-pa-dragso/06.jpg",
+                    "imageAlt": "Ankomst på Dragsö, bild 6"
+                },
+                {
+                    "image": "assets/img/sidor/ankomst-pa-dragso/07.jpg",
+                    "imageAlt": "Ankomst på Dragsö, bild 7"
+                },
+                {
+                    "image": "assets/img/sidor/ankomst-pa-dragso/08.jpg",
+                    "imageAlt": "Ankomst på Dragsö, bild 8"
+                },
+                {
+                    "image": "assets/img/minigolf.jpg",
+                    "imageAlt": "Ankomst på Dragsö, bild 9"
+                },
+                {
+                    "image": "assets/img/sidor/ankomst-pa-dragso/09.jpg",
+                    "imageAlt": "Ankomst på Dragsö, bild 10"
+                },
+                {
+                    "image": "assets/img/sidor/ankomst-pa-dragso/10.jpg",
+                    "imageAlt": "Ankomst på Dragsö, bild 11"
+                },
+                {
+                    "image": "assets/img/sidor/ankomst-pa-dragso/11.jpg",
+                    "imageAlt": "Ankomst på Dragsö, bild 12"
+                }
+            ],
+            "links": [
+                {
+                    "label": "Obokningsbara platser",
+                    "href": "obokningsbara-platser"
+                },
+                {
+                    "label": "Restaurang Havsviken",
+                    "href": "https://www.havsviken.se/a-la-carte-lagsasong-2/"
+                },
+                {
+                    "label": "Food Truck",
+                    "href": "https://www.havsviken.se/beach-lounge/"
+                },
+                {
+                    "label": "Kiosk och butik",
+                    "href": "https://www.havsviken.se/kioskbutik/"
+                },
+                {
+                    "label": "Bastuflotte",
+                    "href": "bastuflotte"
+                },
+                {
+                    "label": "Sommarprogram 2026 (PDF)",
+                    "href": "assets/pdf/Sommarprogram2026.pdf"
+                },
+                {
+                    "label": "Uthyrning",
+                    "href": "uthyrning"
+                },
+                {
+                    "label": "Äventyrsminigolf",
+                    "href": "aventyrsminigolf"
+                },
+                {
+                    "label": "Biljardgolf",
+                    "href": "biljardgolf"
+                },
+                {
+                    "label": "Båttider till och från stan",
+                    "href": "skargardstrafiken"
+                },
+                {
+                    "label": "Utflyktsmål i närheten",
+                    "href": "utflyktsmal-i-narheten"
+                }
+            ]
+        },
+        "sommarprogram": {
+            "title": "Sommarprogram",
+            "seoTitle": "Sommarprogram - Dragsö Camping & Stugby i Karlskrona skärgård",
+            "summary": "Sommarprogram Under sommaren fyller vi upp vårt sommarprogram med mängder av aktiviteter för hela familjen! Det kan vara allt från musikquiz, karaoke,",
+            "image": "assets/img/sidor/sommarprogram/01.jpg",
+            "imageAlt": "Sommarprogram, bild 1",
+            "sections": [
+                {
+                    "title": "",
+                    "body": "Sommarprogram\n\nUnder sommaren fyller vi upp vårt sommarprogram med mängder av aktiviteter för hela familjen! Det kan vara allt från musikquiz, karaoke, allsångskvällar, spökjakter, after beach for kids, jakten på Glassmaja, clownbesök och mycket mer. Aktuellt sommarprogram finner ni via länken nedan eller i receptionen.\n\nTvå dagar i veckan under peaksäsong kan barnen leka och ha kul i Dragsös egna Kids Club. Alltid två pass om dagen, ett för barn under 7 år och ett för barn 7 år och över. Kids Club är anpassat för barn i åldrarna 4-12 år men självklart får alla som vill vara med och leka!\n\nAlla barn som är incheckade får ett aktivitetsband som ges vid inchecknings tillfället. Vid ledarledda aktiviteter krävs ett aktivitets arband. Armbandet är kopplat till era kunduppgifter så om något skulle hända så finns era kontaktuppgifter tillgängliga. Andra fördelar med bandet är att man kan öppna till exempel servicehuset med dem."
+                }
+            ],
+            "gallery": [],
+            "links": [
+                {
+                    "label": "2026 års sommarprogram klicka här! (PDF)",
+                    "href": "assets/pdf/Sommarprogram2026.pdf"
+                }
+            ]
+        },
+        "infor-ankomst": {
+            "title": "Inför ankomst",
+            "seoTitle": "Inför ankomst - Dragsö Camping & Stugby i Karlskrona skärgård",
+            "summary": "Inför ankomst Det är snart dags för er vistelse hos oss, här kommer därför lite information inför er incheckning. • Parkera i incheckningsfickan på",
+            "image": "assets/img/sidor/infor-ankomst/01.jpg",
+            "imageAlt": "Inför ankomst, bild 1",
+            "sections": [
+                {
+                    "title": "",
+                    "body": "Inför ankomst\n\nDet är snart dags för er vistelse hos oss, här kommer därför lite information inför er incheckning.\n\n• Parkera i incheckningsfickan på högersidan när ni anländer. Viktigt att inte köra fram till bommen då detta är enda inpassagen.\n• Incheckning är från kl. 15:00. Ibland har vi möjlighet att ta emot er tidigare men ring oss samma dag för att få besked.\n• Högsäsong: Anländer ni efter kl. 22:00 meddela receptionen i förväg. (Receptionen har öppet till 22:00)\n• Lågsäsong: Anländer ni efter kl. 16:30 meddela receptionen i förväg. (Receptionen har öppet till 16:30)\n• För att minska köbildning vid utcheckning, vänligen checka ut i receptionen innan ni flyttar ert fordon.\n• Vid incheckning av campingplats ha gärna ditt Camping Key Europe, Camping-ID eller legitimation redo.\n\nDet är snart dags för er vistelse hos oss, här kommer därför lite information inför er incheckning.\n\n• Parkera i incheckningsfickan på högersidan när ni anländer. Viktigt att inte köra fram till bommen då detta är enda inpassagen.\n• Incheckning är från kl. 15:00. Ibland har vi möjlighet att ta emot er tidigare men ring oss samma dag för att få besked.\n• Högsäsong: Anländer ni efter kl. 22:00 meddela receptionen i förväg. (Receptionen har öppet till 22:00)\n• Lågsäsong: Anländer ni efter kl. 16:30 meddela receptionen i förväg. (Receptionen har öppet till 16:30)\n• För att minska köbildning vid utcheckning, vänligen checka ut i receptionen innan ni flyttar ert fordon.\n• Vid incheckning av campingplats ha gärna ditt Camping Key Europe, Camping-ID eller legitimation redo."
+                },
+                {
+                    "title": "Restaurang",
+                    "body": "HÄNDER HOS OSS"
+                },
+                {
+                    "title": "Aktiviteter",
+                    "body": "UTFLYKTSMÅL"
+                },
+                {
+                    "title": "Restaurang",
+                    "body": "HÄNDER HOS OSS"
+                },
+                {
+                    "title": "Aktiviteter",
+                    "body": "UTFLYKTSMÅL"
+                }
+            ],
+            "gallery": [
+                {
+                    "image": "assets/img/sidor/ankomst-pa-dragso/03.jpg",
+                    "imageAlt": "Inför ankomst, bild 2"
+                },
+                {
+                    "image": "assets/img/sidor/infor-ankomst/02.jpg",
+                    "imageAlt": "Inför ankomst, bild 3"
+                },
+                {
+                    "image": "assets/img/sidor/infor-ankomst/03.jpg",
+                    "imageAlt": "Inför ankomst, bild 4"
+                },
+                {
+                    "image": "assets/img/sidor/infor-ankomst/04.jpg",
+                    "imageAlt": "Inför ankomst, bild 5"
+                },
+                {
+                    "image": "assets/img/sidor/infor-ankomst/05.jpg",
+                    "imageAlt": "Inför ankomst, bild 6"
+                }
+            ],
+            "links": []
+        },
+        "bokningsregler": {
+            "title": "Bokningsregler",
+            "seoTitle": "Bokningsregler - Dragsö Camping & Stugby i Karlskrona skärgård",
+            "summary": "Bokningsregler Allmänt: Dragsö Camping & Stugby är medlemmar i SCR Svensk Camping. Därför behöver ni ett Camping Key Europe eller ett Camping ID för att",
+            "image": "assets/img/sidor/bokningsregler/01.jpg",
+            "imageAlt": "Bokningsregler, bild 1",
+            "sections": [
+                {
+                    "title": "",
+                    "body": "Bokningsregler\n\nAllmänt:\n\nDragsö Camping & Stugby är medlemmar i SCR Svensk Camping. Därför behöver ni ett Camping Key Europe eller ett Camping ID för att bo hos oss (gäller ej stugor/rum). Camping Key Europe är ett premium kort med årsavgift som ger olika rabatter, mer information hittar ni här. Camping ID är helt gratis och används endast för incheckning. Läs mer om Camping ID.\n\nInnehar man ej Camping Key Europe eller Camping ID kan man lösa detta på plats vid incheckning.\n\nVid oförutsedda händelser förbehåller vi oss rätten att byta ditt bokade boende till likvärdigt boende eller campingplats.\n\nVid bokning:\n\nVid bokning utfärdas i regel en bokningsbekräftelse som sändes till gästen via e-post, alternativt post om e-post saknas.\n\nOm ni inte har mottagit bokningsbekräftelsen eller fakturan måste detta meddelas snarast.\n\nFör att bokningen skall gälla krävs att anmälningsavgift jämte bokningsavgift och eventuellt avbeställningsskydd inbetalats senast 14 dagar efter bokningen gjorts. Anmälningsavgiften är 30% av totalbeloppet dock lägst 500 kronor. Är det totala värdet av bokningen lägre, skall hela beloppet inbetalas.\n\nSenast 30 dagar innan ankomst skall slutlikvid erläggas för hela bokningen. Bokning närmre än 30 dagar innan ankomst skall betalas till fullo direkt vid bokningstillfället och avbeställningsskydd kan ej läggas till i efterhand. Bokningsavgift tillkommer med 80:- eller 40:- om man bokar via vår online-bokning.\n\nVid avbokning:\n\nAvbeställningsskyddet gäller per enhet och kostar 250:- eller 200:- om man bokar via vår online-bokning och gäller vid sjukdom/olycksfall fram till dagen innan ankomst senast klockan 13:00. Återbetalning sker mot uppvisande av läkarintyg med avdrag för avbeställningsskydd och expeditionsavgift. Avbokning med avbeställningsskydd återbetalas med avdrag om avbokning sker senast 15 dagar innan ankomst utan krav på läkarintyg (avdrag vid online-bokning 490:- annars 580:-). Vid påbörjad vistelse sker ingen återbetalning. Sker ingen avbeställning och det bokade objektet inte tas i anspråk av gästen har campingplatsen rätt att tillgodoräkna sig den totala inbetalningen för bokningen och objektet kan nyttjas av anläggningen till annan kund. Sent bokat, ej betalt objekt hålles för kunden såvitt annat inte avtalats, till klockan 18.00 tillträdesdagen.\n\nAvbokning sker skriftligt via formuläret https://www.dragso.se/avbokning/\n\nHar du inget avbeställningsskydd gäller ingen återbetalning.\n\nIncheckningstider:\n\nIncheckningstiden är tidigast kl. 15.00.\n\nAnkomster senare än 16:30 skall meddelas under låg och mellansäsong.\n\nAlla ankomster senare än 20:00 skall meddelas under hög och peaksäsong.\n\nTänk på att stugor alltid måste vara betalda innan tillträde ges, det går bra att betala vid ankomst enligt våra öppettider för sen bokning.\n\nVid sent bokat och ankomst efter stängning kan betalning ske via Swish efter överenskommelse med receptionen för att få tillträde till enheten.\n\nUtcheckningstider:\n\nUtcheckningstiden för campingtomter är senast kl. 13:00. För stugor, rum och båt sker utcheckning senast kl. 12:00. Vid tillagd slutstädning av stuga gäller utcheckningstid senast kl. 10:00.\n\nVid försenad utcheckning äger campingplatsen rätt att erlägga ytterligare en dygnsavgift.\n\nStorlek på ekipage:\n\nVåra platser varierar i storlek. Det åligger er som kund att tillse att platsen är tillräckligt stor för ert ekipage.\n\nFår ekipaget inte plats på bokad tomt enligt personalen erbjuds annan plats om möjlighet finns, eventuell mellanskillnad betalas av gästen. Är vi fullbokade och byte av plats inte är möjligt avbokas platsen med återbetalning. Se våra platsstorlekar här.\n\nObservera att orange zon är för mindre ekipage. Kontakta oss för att hitta rätt plats.\n\nOrdningsregler:\n\nPå campingplatsen tillämpas SCR Svensk Campings ordningsregler. Lokalt finns dessutom vissa tilläggsbestämmelser vad gäller placering av enhet på tomt, bilparkering, elkablars dragning, avloppstankar med mera som grundar sig på myndigheters påbud. Informationen finns i broschyren som ges vid\n\nincheckningstillfället.\n\nAvsteg mot ordningsreglerna innebär att gästen kan avvisas från platsen.\n\nFörsäkringar:\n\nGästen ombesörjer själv det skydd hen anser erforderligt såsom ansvars-, fordons-, olycksfalls- och resgodsförsäkring.\n\nFör incheckad gäst med giltigt Camping Key Europe gäller särskild försäkring vid olycksfall på platsen.\n\nCampingplatsens ansvar:\n\nCampingplatsen är ansvarig för skada som åsamkas gästen genom bevisad vårdslöshet av campingvärden eller av denne anställd personal inom ramen för dessas tjänsteåligganden.\n\nCampingplatsen ansvarar inte för skada som drabbat gäst av utomstående eller annan gäst. Ej heller för skada som legat utanför campingplatsens kontroll.\n\nParkering:\n\nEndast en bil per incheckad plats eller stuga är tillåtet, undantag stugorna i Världsarvsbyn samt Örlogsbyn där två bilar per stuga är tillåtet. Extra bilar hänvisas till gästparkeringen utanför campingområdet. Gällande gäster med båttrailer: parkering för båttrailer måste bokas i förväg mot en tilläggsavgift.\n\nFiskeregler:\n\nFiskepaketen är generellt för tre personer, vid extra personer tillkommer en kostnad och detta måste meddelas senast vid ankomst.\n\n(Våra rekommendationer är att man inte är fler än tre personer i båtarna då transportsträckorna tar för lång tid pga. att båten blir för tung för planing.)\n\nFör att gäddbeståndet skall bevaras är det Catch and Release fiske som gäller. En gädda per person och båt är tillåtet att ta upp för att äta. Denna måste vara mellan 40-75cm. Rovfiske är absolut förbjudet. Man kan därmed avvisas från båt utan återbetalning om detta upptäcks.\n\nOBS båtarna är inte försäkrade:\n\nSkulle skada på båt eller motor uppstå får man stå för hela kostnaden själv. Allt efter offert ifrån Marina. Alla som hyr båt på Dragsö Camping & Stugby AB fyller i en kreditkortsfullmakt som infattar betalning vid eventuell skada. Denna fullmakt kan delas upp på max två personer.\n\nNär anmälningsavgiften är betalad eller kunden incheckad godkänns bokningsregler ovan."
+                }
+            ],
+            "gallery": [],
+            "links": []
+        },
+        "kanot": {
+            "title": "Kanot",
+            "seoTitle": "Kanot hyr ni på Dragsö Camping i Karlskrona skärgård. Välkomna!",
+            "summary": "Kanot uthyrning i Karlskrona skärgård. Vi erbjuder Linder kanoter av högsta kvalité. Välkommen att paddla kanot hos oss på Dragsö Camping!",
+            "image": "assets/img/sidor/kanot/01.jpg",
+            "imageAlt": "Kanot, bild 1",
+            "sections": [
+                {
+                    "title": "",
+                    "body": "Paddla kanot i Karlskronas härliga skärgård!\n\nVälkommen att paddla kanot i Karlskrona skärgård hos oss på Dragsö Camping! Att paddla kanot I Karlskrona och framför allt i Borgmästarefjärden är en fantastiskt upplevelse!\n\nDet finns fem kanoter för uthyrning och är av märker Linder.\n\nRekommenderat antal i kanoten är tre vuxna eller två vuxna med två barn.\n\nKanoterna finns nere vid den stora badstranden vid entrén till campingen.\n\nEndast heldag kan förhandsbokas.\n\nVill ni hyra för timmar så är det bara att komma till receptionen när ni behöver kanoten. (i mån av ledighet.)\n\nHeldag 300:- Kan förhandsbokas Per timme 90:-\n\nVid frågor eller om ni vill boka.\n\nKontakta receptionen 0455-15354 info@dragso.se"
+                }
+            ],
+            "gallery": [],
+            "links": []
+        },
+        "trampbat": {
+            "title": "Trampbåt",
+            "seoTitle": "Trampbåt i Karlskrona skärgård hyr på Dragsö Camping.",
+            "summary": "Hyr exklusiv trampbåt i Karlskrona skärgård på Dragsö Camping. Exklusiva Trampbåtar för upp till fyra personer. Välkomna! Nyhet 2024,",
+            "image": "assets/img/sidor/trampbat/01.jpg",
+            "imageAlt": "Trampbåt, bild 1",
+            "sections": [
+                {
+                    "title": "",
+                    "body": "Trampbåt\n\nHyr en trampbåt hos oss i sommar! Exklusiv trampbåt för familjen, par eller vänner.\n\nDet finns fem stycken trampbåtar. Tre utav dem kommer finnas vid den stora badplatsen vid sidan om entrén till campingen och de andra två är på vår stora brygga som ligger i Borgmästare fjärden.\n\nRekommenderat antal i trampbåten är max fyra personer.\n\nVid hyra inkluderas även lån av sjökort och flytvästar.\n\nHeldag 800:- Kan förhandsbokas 4 timmar 680:- 2 timmar 550:- 1 timme 350:-\n\nFör frågor eller om ni vill boka.\n\nKontakta receptionen 0455-15354 info@dragso.se"
+                }
+            ],
+            "gallery": [],
+            "links": []
+        },
+        "jobba-hos-oss": {
+            "title": "Jobba hos oss",
+            "seoTitle": "Jobba hos oss - Dragsö Camping & Stugby i Karlskrona skärgård",
+            "summary": "Jobba hos oss Inför varje säsong söker vi ett visst antal nyanställda. Vi har fyra olika kategorier av arbeten som vi oftast söker personal till.",
+            "image": "assets/img/sidor/jobba-hos-oss/01.jpg",
+            "imageAlt": "Jobba hos oss, bild 1",
+            "sections": [
+                {
+                    "title": "",
+                    "body": "Jobba hos oss\n\nInför varje säsong söker vi ett visst antal nyanställda.\n\nVi har fyra olika kategorier av arbeten som vi oftast söker personal till.\n\nReceptionist\n\nHusmor – Städare\n\nUnderhållare med ansvar för barnklubb och aktiviteter\n\nVaktmästare\n\nNär det gäller dessa säsongsanställningar erhåller man utbildning på plats.\n\nHar man gått eller går turismutbildning är detta ett plus. Körkort krävs i de flesta fall. Myndig ålder är ett krav.\n\nSpråk: Svenska och Engelska är ett krav. Tyska tungt vägande vid ansökan.\n\nDe flesta tjänster erbjuds under tiden mitten av juni till slutet av augusti men en del under längre tid.\n\nLedighet utöver normal avtalad ledighet under denna tid beviljas ej.\n\nOm ni önskar söka jobb hos oss så vill vi att ni enbart skickar Ert CV och personliga brev per E-post.\n\nAnsökan bör skickas in mellan November-Mars.\n\ninfo@dragso.se\n\nVi är medlemmar i Visita och använder oss av Hotell- och restaurangfacket HRF´s kollektivavtal."
+                }
+            ],
+            "gallery": [],
+            "links": []
+        },
+        "ordningsregler": {
+            "title": "Ordningsregler",
+            "seoTitle": "Ordningsregler - Dragsö Camping & Stugby i Karlskrona skärgård",
+            "summary": "Ordningsregler • En generell regel är att visa hänsyn. Klockan 23:00-07:00 ska det vara tyst på campingplatsen. • Stör inte lugnet på campingplatsen, kör",
+            "image": "assets/img/sidor/infor-ankomst/01.jpg",
+            "imageAlt": "Ordningsregler, bild 1",
+            "sections": [
+                {
+                    "title": "",
+                    "body": "Ordningsregler\n\n• En generell regel är att visa hänsyn. Klockan 23:00-07:00 ska det vara tyst på campingplatsen.\n• Stör inte lugnet på campingplatsen, kör i gånghastighet och så lite som möjligt.\n• Bommen hålls stängd kl. 23:00-06:00. Den som kommer till campingplatsen efter kl. 23:00 måste\n\ndärför parkera bilen på gästparkeringen utanför området.\n• En bil per incheckad enhet är tillåten innanför campingens bommar (undantag för stugorna i Världsarvsbyn samt Örlogsbyn, där gäller två bilar per stuga).\n• Besökare är endast välkomna dagtid. Gästen ansvarar för att besökaren följer de regler och anvisningar som finns.\n\nBesökare ska parkera sina bilar på gästparkeringen utanför campingen.\n• Biltvätt endast tillåten på avsedd plats.\n• Husvagnstoaletter eller spillvattenlungor tömmes endast i servicebyggnadens utslagsback.\n• Öppen eld på mark samt engångsgrillar är förbjudna. Grillar måste ha minst 30 cm höga ben och de ska vara släckta senast 23:00.\n• Husvagnar samt husbilar ska ha fungerande brandvarnare samt handbrandsläckare.\n• Grillning endast med kol eller gasol. I campingens murade grillar är endast kol tillåtet.\n• Båtar och surfingbrädor får ej användas inom avbojat strandområde.\n• Hjälp barnen att hitta platser som är lämpliga för lek och bollspel. Att kasta eller sparka boll bland tält och husvagnar accepteras inte.\n• Hjälp oss att hålla campingen ren och fri från skräp. Använd miljöstationen och sortera dina sopor där.\n• All form av försäljning eller marknadsföring inom campingområdet är förbjudet.\n• Campingvärden eller personal ansvarar inte för skador på eller förlust av campinggästernas ägodelar."
+                }
+            ],
+            "gallery": [],
+            "links": []
+        },
+        "gaddsafari": {
+            "title": "Gäddsafari",
+            "seoTitle": "Gäddsafari - Dragsö Camping & Stugby i Karlskrona skärgård",
+            "summary": "Sportfiske Visste du att Dragsö Camping har ett av Sveriges största fiskecamp? Vi har specialiserat oss på gäddfiske från motorbåt. Vår fiskeverksamhet",
+            "image": "assets/img/sidor/gaddsafari/01.jpg",
+            "imageAlt": "Gäddsafari, bild 1",
+            "sections": [
+                {
+                    "title": "",
+                    "body": "Sportfiske\n\nVisste du att Dragsö Camping har ett av Sveriges största fiskecamp?\n\nVi har specialiserat oss på gäddfiske från motorbåt. Vår fiskeverksamhet startade 1995 och vi växer för varje år. Till dagens datum består vår camp av 39 uthyrningsstugor och 18 motorbåtar av varierande klass och storlekar.\n\nVåra fiskepaket kan hyras under vår och höst då ingår det båt och stuga för tre personer. Man kan boka minimum torsdag-söndag .\n\nVi använder oss av Masterbåtar i modellerna 500 samt 500 PLUS med moderna och miljövänliga 4-taktsmotorer som har 30-50hk.\n\nNi som bor hos oss under sommar har som förmån att även hyra de större båtarna."
+                }
+            ],
+            "gallery": [],
+            "links": []
+        },
+        "biljardgolf": {
+            "title": "Biljardgolf",
+            "seoTitle": "Biljardgolf på Dragsö Camping i Karlskrona. Biljardgolfen har 18 banor.",
+            "summary": "Välkomna till Dragsö Camping och prova på Biljardgolf som är en miniatyr av en golfbana i ståhöjd som man spelar med biljardkö.",
+            "image": "assets/img/sidor/biljardgolf/01.jpg",
+            "imageAlt": "Biljardgolf, bild 1",
+            "sections": [
+                {
+                    "title": "",
+                    "body": "Utmana familj eller vänner\npå Biljardgolf!\n\n\n\n18 banor med olika\nsvårighetsgrader!\n\n\n\nBanorna spelas med olika bollar\nsom har varierade egenskaper.\n\nBiljardgolfen är öppen. Välkomna!\n\nBiljardgolf är en miniatyr av en golfbana i ståhöjd som man spelar med biljardkö.\n\nBanan har 18 hål med olika hinder från bana till bana.\n\nPris:\n\nVuxna och barn tolv år och uppåt 70:-\n\nBarn under 12 år 50:-\n\nMissa inte kombopriset ihop med äventyrsminigolfbanan, 100 kr respektive 130kr!\n\nVi har även paketpris för grupper över 20 personer.\n\nKommer ni 15 eller fler personer ring gärna och boka på telefon 0455 – 153 54"
+                }
+            ],
+            "gallery": [
+                {
+                    "image": "assets/img/sidor/biljardgolf/02.jpg",
+                    "imageAlt": "Biljardgolf, bild 2"
+                },
+                {
+                    "image": "assets/img/sidor/biljardgolf/03.jpg",
+                    "imageAlt": "Biljardgolf, bild 3"
+                },
+                {
+                    "image": "assets/img/sidor/biljardgolf/04.jpg",
+                    "imageAlt": "Biljardgolf, bild 4"
+                }
+            ],
+            "links": []
+        },
+        "for-eftersasong": {
+            "title": "För- och eftersäsong",
+            "seoTitle": "För- Eftersäsong - Dragsö Camping & Stugby i Karlskrona skärgård",
+            "summary": "Njut av naturen upplev lugnet och Karlskrona har härliga vår- och höstdagar! Vi har förmånliga för- och eftersäsongspriser för er som vill besöka oss",
+            "image": "assets/img/sidor/for-eftersasong/01.jpg",
+            "imageAlt": "För- och eftersäsong, bild 1",
+            "sections": [
+                {
+                    "title": "",
+                    "body": "Njut av naturen\nupplev lugnet och\n\nKarlskrona har härliga vår- och höstdagar!\n\nVi har förmånliga för- och eftersäsongspriser för er som vill besöka oss under våren eller hösten.\n\nFör- och eftersäsong\n\nVår och höst är underbara årstider med allt vad naturen har att erbjuda och framför allt det fina fisket i Karlskrona skärgård.\n\nDragsö Camping erbjuder för- och eftersäsongsplatser till konkurrenskraftiga priser.\n\nFörsäsong grön och blå zon 24/3 – 19/6 2027, 8000:- exklusive el.\n\nEftersäsong grön och blå zon 21/8 – 11/10 2027, 6000:- exklusive el.\n\nElpris 2026: 3,50kr/kWh\n\nFrån 2022 tillåts inte försäsongsgäster använda golv, presenningar, plast eller mattor i förtältet. Detta för att hålla ytorna intakta under hela campingsäsongen. Kontakta oss för mer information.\n\nKiosk och restaurang håller öppet större delen av både för- och eftersäsongen.\n\nBoka för- eller eftersäsong online\n\nPlatserna 101-153 och 301-341, 401-430 (undantag 409,419,429 & 440) och 501-544 (undantag 505 och 528) går att förhandsboka genom vår onlinebokning.\n\nBoka FörsäsongBoka Eftersäsong\n\nBokning av övriga platser för för- eller eftersäsong\n\nkan endast göras via telefon 0455-153 54 eller e-post info@dragso.se\n\nFör- och eftersäsong\n\nVår och höst är underbara årstider med allt vad naturen har att erbjuda och framför allt det fina fisket i Karlskrona skärgård.\n\nDragsö Camping erbjuder för- och eftersäsongsplatser till konkurrenskraftiga priser.\n\nFörsäsong grön och blå zon 24/3 – 19/6 2027, 8000:- exklusive el.\n\nEftersäsong grön och blå zon 21/8 – 11/10 2027, 6000:- exklusive el.\n\nElpris 2026: 3,50kr/kWh\n\nFrån 2022 tillåts inte försäsongsgäster använda golv, presenningar, plast eller mattor i förtältet. Detta för att hålla ytorna intakta under hela campingsäsongen. Kontakta oss för mer information.\n\nKiosk och restaurang håller öppet större delen av både för- och eftersäsongen.\n\nBoka för- eller eftersäsong online\n\nPlatserna 101-153 och 301-341, 401-430 (undantag 409,419,429 & 440) och 501-544 (undantag 505 och 528) går att förhandsboka genom vår onlinebokning.\n\nBoka FörsäsongBoka Eftersäsong\n\nBokning av övriga platser för för- eller eftersäsong\n\nkan endast göras via telefon 0455-153 54 eller e-post info@dragso.se"
+                }
+            ],
+            "gallery": [],
+            "links": []
+        },
+        "uthyrning": {
+            "title": "Uthyrning",
+            "seoTitle": "Hyr ett äventyr! Uthyrning av SUP, Kajak, Kanot, cykel eller motorbåt.",
+            "summary": "Dragsö Camping har ett brett utbud av aktiviteter för uthyrning. Paddelbräda (SUP), cykel, motorbåt, Fiskekajak samt singel och duo kajak.",
+            "image": "assets/img/sidor/uthyrning/01.jpg",
+            "imageAlt": "Uthyrning, bild 1",
+            "sections": [
+                {
+                    "title": "",
+                    "body": "Hyr ett äventyr\nhos oss!\n\n\n\nCykla, paddla eller trampa!\n\n\n\nHyr en av Dragsös exklusiva motorbåtar\nunder er vistelse!\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nMOTORBÅTHeldagSEK1390 / 2230Aluminiumbåt med upp till 50 hästkrafter.\n\n• Måste bokas en dag innan\n\nLäs mer\n\n\n\n\nTRAMPBÅTPris frånSEK350Vid hyra inkluderas även lån av sjökort och flytvästar.\n\nLÄS MER\n\n\n\n\nVATTENCYKELPris frånSEK150Flytvästar samt sjökort ingår om så önskas.\n\nLäs mer\n\n\n\n\nCYKEL4 timmar eller heldagSEK100 / 150Cykel från märken Monark med pakethållare och korg fram.\n\nLäs mer\n\n\n\n\n\n\n\n\n\nKANOTPer timme / DagSEK90 / 300Flytvästar samt paddlar ingår. Samt sjökort om så önskas.\n\nLäs mer\n\n\n\n\nKAJAK SINGELPer timme / DagSEK90 / 300Flytväst samt paddel ingår. Samt sjökort om så önskas.\n\nLäs mer\n\n\n\n\nKAJAK DUOPer timme / DagSEK130 / 400Flytvästar samt paddlar ingår. Samt sjökort om så önskas.\n\nLäs mer\n\n\n\n\nSUPPer timme / DagSEK125 / 350Flytväst samt SUP paddel ingår.\n\nLäs mer\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nHAVSKAJAK SINGELPris frånSEK350Flytvästar samt paddlar ingår. Samt sjökort om så önskas.\n\n• Måste bokas en dag innan"
+                }
+            ],
+            "gallery": [
+                {
+                    "image": "assets/img/sidor/kanot/01.jpg",
+                    "imageAlt": "Uthyrning, bild 2"
+                },
+                {
+                    "image": "assets/img/sidor/uthyrning/02.jpg",
+                    "imageAlt": "Uthyrning, bild 3"
+                },
+                {
+                    "image": "assets/img/sidor/motorbat/02.jpg",
+                    "imageAlt": "Uthyrning, bild 4"
+                },
+                {
+                    "image": "assets/img/sidor/trampbat/01.jpg",
+                    "imageAlt": "Uthyrning, bild 5"
+                },
+                {
+                    "image": "assets/img/sidor/uthyrning/03.jpg",
+                    "imageAlt": "Uthyrning, bild 6"
+                },
+                {
+                    "image": "assets/img/sidor/uthyrning/04.jpg",
+                    "imageAlt": "Uthyrning, bild 7"
+                },
+                {
+                    "image": "assets/img/sidor/uthyrning/05.jpg",
+                    "imageAlt": "Uthyrning, bild 8"
+                },
+                {
+                    "image": "assets/img/sidor/uthyrning/06.jpg",
+                    "imageAlt": "Uthyrning, bild 9"
+                },
+                {
+                    "image": "assets/img/sidor/uthyrning/07.jpg",
+                    "imageAlt": "Uthyrning, bild 10"
+                },
+                {
+                    "image": "assets/img/sidor/uthyrning/08.jpg",
+                    "imageAlt": "Uthyrning, bild 11"
+                }
+            ],
+            "links": []
+        },
+        "cykel": {
+            "title": "Cykel",
+            "seoTitle": "Cykel hyr ni hos oss på Dragsö Camping i Karlskrona skärgård!",
+            "summary": "Cykel Välkommen att hyra din cykel hos oss på Dragsö. Vi har 20 uthyrning cyklar av märket Monark. Alla har pakethållare samt korg fram.",
+            "image": "assets/img/sidor/ankomst-pa-dragso/08.jpg",
+            "imageAlt": "Cykel, bild 1",
+            "sections": [
+                {
+                    "title": "",
+                    "body": "Cykel hyr ni hos oss på Dragsö i Karlskronas härliga skärgård!\n\nCykel är det perfekta transportmedlet att ta sig fram och tillbaka in till Karlskrona centrum . Det finns en cykelväg hela vägen från oss in till centrum och det är endast cirka 3km till stadskärnan.\n\nVi erhåller 20 stycken cyklar för uthyrning.\n\nMärket är av Crescent med 3 växlar, korg fram och pakethållare bak.\n\nEndast heldag kan förhandsbokas.\n\nVill ni hyra för fyra timmar så är det bara att komma till receptionen när ni behöver cykeln i mån av ledighet.\n\nHeldag 150:- Kan förhandsbokas 4 timmar 100:-\n\nVid frågor eller om ni vill boka.\n\nKontakta receptionen 0455-15354 info@dragso.se"
+                }
+            ],
+            "gallery": [],
+            "links": []
+        },
+        "information": {
+            "title": "Information",
+            "seoTitle": "Information på Dragsö Camping & Stugby Wifi, områdeskarta, kösystem",
+            "summary": "Information om områdeskarta eller läs mer om vårt kösystem under sommaren om ni inte bokat plats! Har platsen ni vill boka internet? Läs mer här!",
+            "image": "assets/img/sidor/information/01.jpg",
+            "imageAlt": "Information, bild 1",
+            "sections": [
+                {
+                    "title": "",
+                    "body": "Information\n\nOmrådeskarta\n\nSe vår områdeskarta\n\nTänk på att vi enbart förhandsbokar platser i grön, blå eller orange zon.\n\nDe platser som ej går att förhandsbokar kallar vi obokningsbara platser, dessa kan endast erhållas vid byte och i mån av ledighet vid ankomst eller under er vistelse."
+                },
+                {
+                    "title": "Kösystem",
+                    "body": "Vill ni besöka oss en längre tid fast det går inte att boka hela vistelsen på samma plats? Då har vi lösningen för er här! Dragsö Camping erbjuder nämligen både bokningsbara och obokningsbara platser. Våra rekommendationer om ni inte har bokat är att komma hit runt klockan 13:00 eftersom utcheckning pågår fram till dess. Vid eventuell väntetid är detta ett perfekt tillfälle att ta en fika!\n\nObokningsbara platser\n\nPlatserna i röd och lila zon, alltså en fjärdedel av våra campingtomter är obokningsbara. Obokningsbara platser är platser som man själv väljer hur länge man vill stanna på, och dessa går ej att förhandsboka.\n\nFörhandsbokar ni exempelvis tre nätter på en bokningsbar plats är ni då garanterade en specifik plats dessa nätter. Vill man sedan stanna längre än det som varit möjligt att boka är det viktigt att vid ankomst säga till att ni är intresserade av att stanna längre. Finns lediga obokningsbara platser vid ankomst finns då möjlighet att byta direkt. Om inte kommer vi skriva upp er på vår El-kölista som vi dagen efter i turordning delar ut de platser som blivit lediga på våra obokningsbara områden.\n\nKösystem högsäsong\n\nUnder högsäsong är campingen ofta fullbelagd men för att alla ska ha chansen att besöka oss även när man inte har bokat så har vi obokningsbar platser.\n\nVi har två olika kösystem som vi tillämpar. En för de som övernattat utan el och/eller som har en plats bokad för färre antal dagar än planerad längd på sin vistelse. Den andra kön är för gäster som står och väntar på att få komma in utanför campingen.\n\nObservera att man inte kan sätta upp sig på kölistan innan man är på campingen!\n\nViktigt är att man är kontaktbar på det telefonnummer man angett i kölistan. När det blir er tur och ingen svarar går platsen vidare automatiskt.\n\nInternet Access\n\nBehöver du arbeta eller betala dina räkningar på semestern?\n\nPå Dragsö ingår internet kostnadsfritt och nätverket är öppet.\n\nLogga in på SSID “Cloud Dragso FREE” för att få tillgång till internet.\n\nInformation\n\nFREE nätverket är bara att logga in på och hastigheten är cirka 5/5 Mbit/s\n\nVi arbetar ständigt med att utöka internet på campingen just nu har hela 95% av anläggningen internet access.\n\n* Observera att internethastigheten kan variera beroende på vilken stuga/plats ni bor på. 5 Mbit kan variera, vänligen se hur stark WiFi-förbindelse du har för att säkerställa att du får hela 5 Mbit.\n\nDrömmen om sommaren upplevs hos oss!\n\nVisste du att Karlskrona är en av Sveriges mest solsäkra platser?"
+                }
+            ],
+            "gallery": [],
+            "links": [
+                {
+                    "label": "Se vår områdeskarta (PDF)",
+                    "href": "assets/pdf/Omradeskarta_DragsoCamping.pdf"
+                }
+            ]
+        },
+        "obokningsbara-platser": {
+            "title": "Obokningsbara platser",
+            "seoTitle": "Obokningsbara platser - Dragsö Camping & Stugby i Karlskrona skärgård",
+            "summary": "Priser camping Information obokningsbara platser För att alla ska få chansen att besöka oss även utan förbokad plats har vi därför obokninsbara platser.",
+            "image": "assets/img/sidor/obokningsbara-platser/01.jpg",
+            "imageAlt": "Obokningsbara platser, bild 1",
+            "sections": [
+                {
+                    "title": "",
+                    "body": "Priser camping\n\nInformation obokningsbara platser\n\nFör att alla ska få chansen att besöka oss även utan förbokad plats har vi därför obokninsbara platser.\n\nTänkt på att man enbart kan erhålla en obokningsbar plats när man är på anläggningen och i mån av tillgång.\n\nPlatserna är i röd zon är obokningsbara (med delvis undantag för midsommar). Obokningsbara platser är platser som man själv väljer hur länge man vill stanna på, och dessa går ej att förhandsboka.\n\nFörhandsbokar ni exempelvis tre nätter på en bokningsbar plats är ni då garanterade en specifik plats dessa nätter. Vill man sedan stanna längre än det som varit möjligt att boka är det viktigt att vid ankomst säga till att ni är intresserade av att stanna längre. Finns lediga obokningsbara platser vid ankomst finns då möjlighet att byta direkt. Om inte kommer vi skriva upp er på vår El-kölista som vi dagen efter i turordning delar ut de platser som blivit lediga på våra obokningsbara områden.\n\nCamping | Lågsäsong | Mellansäsong | Högsäsong | Peaksäsong | Midsommar\nPriser är per dygn och inklusive ström. | 1/1 - 25/3 29/3 - 5/5 9/5 - 15/5 5/9 - 22/10 31/10 - 31/12 | 25/3 - 29/3 15/5 - 18/6 22/8 - 5/9 | 5/5 - 9/5 18/6 - 24/6 27/6 - 2/7 8/8 - 22/8 22/10 - 31/10 | 2/7 - 8/8 | 24/6 - 27/6 Skärgårdsfesten 4/8 - 8/8\n● Röd zon | 270:- | 470:- | 540:- | 640:- | 820:-\nPriserna är per dygn och inklusive ström och moms i svenska kronor.\n\nPriser är per dygn och inklusive ström.\n\n\n\n\n\n\n\nLågsäsong\n\n\n\n1/1 - 25/3\n\n\n29/3 - 5/5\n\n\n9/5 - 15/5\n\n\n5/9 - 22/10\n\n\n31/10 - 31/12\n\n\n\n\n\n● Röd zon\n\n270:-\n\n\n\n\n\n\n\n\n\nMellansäsong\n\n\n\n25/3 - 29/3\n\n\n15/5 - 18/6\n\n\n22/8 - 5/9\n\n\n\n\n\n● Röd zon\n\n470:-\n\n\n\n\n\n\n\n\n\nHögsäsong\n\n\n\n5/5 - 9/5\n\n\n18/6 - 24/6\n\n\n27/6 - 2/7\n\n\n8/8 - 22/8\n\n\n22/10 - 31/10\n\n\n\n\n\n● Röd zon\n\n540:-\n\n\n\n\n\n\n\n\n\nPeaksäsong\n\n\n\n2/7 - 8/8\n\n\n\n\n\n● Röd zon\n\n640:-\n\n\n\n\n\n\n\n\n\nMidsommar\n\n\n\n24/6 - 27/6\n\n\n\n\n\n\n\nEnstaka dygn\n\n820:-\n\n\n\n\n\n\n\n\n\nSkärgårdsfesten\n\n\n\n4/8 - 8/8\n\n\n\n\n\nEnstaka dygn\n\n820:-\n\n\n\n\n\n\n\n\n\nPriserna är per dygn och inklusive ström och moms i svenska kronor."
+                },
+                {
+                    "title": "Priser camping",
+                    "body": "Aktuella prisuppgifter hittar ni alltid via vår onlinebokning.\n\nFörsäsong grön och blå zon 1/4 – 13/6 2026, 7500:- exklusive el.\n\nEftersäsong grön och blå zon 22/8 – 12/10 2026, 5500:- exklusive el.\n\nElpris: 3,50kr/kwh"
+                },
+                {
+                    "title": "Övrig information",
+                    "body": ""
+                }
+            ],
+            "gallery": [],
+            "links": []
+        },
+        "kajak": {
+            "title": "Kajak",
+            "seoTitle": "Kajak hyr ni på Dragsö i Karlskrona skärgård, Välkomna!",
+            "summary": "Kajak uthyrning i Karlskrona skärgård. Vi erbjuder flera olika kajak alternativ. Välkommen att paddla kanot hos oss på Dragsö Camping!",
+            "image": "assets/img/sidor/uthyrning/06.jpg",
+            "imageAlt": "Kajak, bild 1",
+            "sections": [
+                {
+                    "title": "",
+                    "body": "Paddla kajak i Karlskronas härliga skärgård!\n\nVälkommen att paddla kajak i Karlskrona skärgård hos oss på Dragsö Camping! Att paddla kajak i Karlskrona och framför allt inne i Borgmästarefjärden är en fantastiskt upplevelse!\n\nVi hyr ut två typer av “sit on top” kajaker singel och duo.\n\nKajakerna finns nere vid den stora badstranden vid entrén till campingen.\n\nEndast heldag kan förhandsbokas.\n\nVill ni hyra i timmar så är det bara att komma till receptionen när ni behöver kajaken så hjälper vi er. (i mån av ledighet.)\n\nPris kajak singel\n\nHeldag 300:- Kan förhandsbokas Per timme 90:-\n\nPris kajak duo\n\nHeldag 400:- Kan förhandsbokas Per timme 130:-\n\nVid frågor eller om ni vill boka.\n\nKontakta receptionen 0455-15354 info@dragso.se"
+                }
+            ],
+            "gallery": [],
+            "links": []
+        },
+        "utflyktsmal-i-narheten": {
+            "title": "Utflyktsmål i närheten",
+            "seoTitle": "Utflyktsmål i närheten - Dragsö Camping & Stugby i Karlskrona skärgård",
+            "summary": "Här finns alltid något att göra App eller karta med checkpoints. Ta med kartan på promenaden, cykelturen eller löprundan så aktiverar du både kropp och",
+            "image": "assets/img/sidor/utflyktsmal-i-narheten/01.jpg",
+            "imageAlt": "Utflyktsmål i närheten, bild 1",
+            "sections": [
+                {
+                    "title": "",
+                    "body": "Här finns alltid\nnågot att göra\n\nApp eller karta med checkpoints. Ta med kartan på promenaden, cykelturen eller löprundan så aktiverar du både kropp och knopp och kanske upptäcker några nya platser. Vid varje checkpoint finns en kod som du kan registrera på ditt konto, med chans att vinna fina priser. Hittaut samordnas av Svenska Orienteringsförbundet och arrangeras av lokala orienteringsföreningar.\n\nARK56 är ett nätverk av leder i Biosfärområde Blekinge Arkipelag, utsett av UNESCO för sina unika natur- och kulturvärden. Lederna guidar till på cykel, till fots, i kajak eller med båt och möts vid 13 nav där du hittar service och kan byta färdsätt. Appen hjälper dig hitta allt från toaletter och grillplatser till gourmetrestauranger och spa."
+                },
+                {
+                    "title": "Ta dig runt på cykel",
+                    "body": "Det finns väldigt bra cykelleder i Karlskrona och med hjälp av dessa tar du dig enkelt från Dragsö till Karlskrona city. Vi kan även varmt rekommendera en utflykt till Wämöparken som ligger en bit utanför Karlskrona, där hittar ni ett mini-zoo och härliga promenadstigar i parken."
+                },
+                {
+                    "title": "Fiske & Friluftsliv",
+                    "body": "Vi har flera äventyrsalternativ här på Dragsö! Hyr en kanot, kajak eller motorbåt och ge dig ut för att upptäcka Karlskronas härliga skärgård. Har du fiskespöt med dig, ta med dig det på utflykten. Karlskrona skärgård har nämligen ett av Sveriges gäddtätaste vatten."
+                },
+                {
+                    "title": "Lek- & äventyrsland",
+                    "body": "Karlskrona Sommarland – Barnens gård\n\nVattenland, lekland och massor av djur från svenska bondgårdar. Perfekt utflykt när vädret tillåter.\n\nFunplays\n\nHär kan barnen hoppa, leka, busa, stoja, springa, pyssla, mysa och knasa sig så mycket de vill!\n\nBoda Borg\n\nBoda Borg består av questar, fyllda med nervkittlande utmaningar som du och ditt lag på tre till fem personer ska klara er igenom.\n\nCyberzone\n\nEtt stenkast från Dragsö ligger Cyberzone som erbjuder bowling, lasergame, spel, lekhall m.m.\n\nMuseum\n\nMarinmuseum\n\nPå Marinmuseum har både stora och små chansen att uppleva den svenska marinens spännande historia. Ett måste när ni besöker Karlskrona!\n\nPorslinsmuseum\n\nEtt intressant museum med utställningar som visar den gamla porslinsfabrikens tillverkning under fem decennier.\n\nBlekinge museum\n\nBlekinge museum har spännande utställningar om länets historia, Blekinges kustkultur och Blekingska rötter.\n\nBilmuseum\n\nPå Albinssson & Sjöbergs bilmuseum finns flera av Bilsports mest populära projektbilar, klassiker kända från tidningen Nostalgia och mycket mer.\n\nDagsutflykter\n\nVisitblekinge\n\nHär finns en mer komplett sida med allt vad Karlskrona och Blekinge har att erbjuda!\n\nWämöparken\n\nBesök Wämöpaken med dess vackra natur. Här finns ett mini-zoo med djur som grisar, getter, kaniner, höns, m.m. På lördagar under sommaren hålls loppis i parken.\n\nAspö\n\nÅk skärgårdsbåt eller vägfärja ut till Aspö. Här är perfekt att cykla runt för att utforska ön. Ta en paus vid en badstrand och varför inte en picknick vid Drottningskärs kastell som uppfördes så tidigt som på 1600-talet.\n\nSkärgårdstrafiken\n\nUnder sommaren kör skärgårdstrafiken flera olika turer varje dag och många av dem stannar vid Dragsös brygga. Köp en Hop-On/Hop-Off-biljett och åk som ni vill mellan öarna. Eller varför inte åka på en rundtur i skärgården!"
+                }
+            ],
+            "gallery": [
+                {
+                    "image": "assets/img/sidor/utflyktsmal-i-narheten/02.jpg",
+                    "imageAlt": "Utflyktsmål i närheten, bild 2"
+                },
+                {
+                    "image": "assets/img/sidor/utflyktsmal-i-narheten/03.jpg",
+                    "imageAlt": "Utflyktsmål i närheten, bild 3"
+                },
+                {
+                    "image": "assets/img/sidor/utflyktsmal-i-narheten/04.jpg",
+                    "imageAlt": "Utflyktsmål i närheten, bild 4"
+                },
+                {
+                    "image": "assets/img/sidor/utflyktsmal-i-narheten/05.jpg",
+                    "imageAlt": "Utflyktsmål i närheten, bild 5"
+                }
+            ],
+            "links": []
+        },
+        "sportfiske": {
+            "title": "Sportfiske",
+            "seoTitle": "Sportfiske - Dragsö Camping & Stugby i Karlskrona skärgård",
+            "summary": "Sportfiske Visste du att Dragsö Camping har ett av Sveriges största fiskecamp? Vi har specialiserat oss på gäddfiske från motorbåt. Vår fiskeverksamhet",
+            "image": "",
+            "imageAlt": "",
+            "sections": [
+                {
+                    "title": "",
+                    "body": "Sportfiske\n\nVisste du att Dragsö Camping har ett av Sveriges största fiskecamp?\n\nVi har specialiserat oss på gäddfiske från motorbåt. Vår fiskeverksamhet startade 1995 och vi växer för varje år. Till dagens datum består vår camp av 31 uthyrningsstugor och 18 motorbåtar av varierande klass och storlekar.\n\nVåra fiskepaket kan hyras under vår och höst då ingår det båt och stuga för tre personer. Man kan boka minimum torsdag-söndag .\n\nVi använder oss av Masterbåtar i modellerna 500 samt 410 utrustade med moderna och miljövänliga 4-taktsmotorer som har 25-50hk.\n\nNi som bor hos oss under sommar har som förmån att även hyra de större båtarna."
+                }
+            ],
+            "gallery": [],
+            "links": []
+        },
+        "shuffleboard": {
+            "title": "Shuffleboard",
+            "seoTitle": "Shuffleboard - Dragsö Camping & Stugby i Karlskrona skärgård",
+            "summary": "Välkomna till Havsvikens underbara terrass! Havsvikens restaurangs terrass erbjuder en härlig miljö precis vi Dragsös stora badplats. Här kan ni spela",
+            "image": "assets/img/shuffleboard.jpg",
+            "imageAlt": "Shuffleboard, bild 1",
+            "sections": [
+                {
+                    "title": "",
+                    "body": "Välkomna till Havsvikens underbara terrass!\n\nHavsvikens restaurangs terrass erbjuder en härlig miljö precis vi Dragsös stora badplats.\n\nHär kan ni spela Shuffleboard, Dart och Beer Pong som aktiviteter.\n\nHär kan ni även köpa mat eller lättare tilltugg både från Restaurangen och Beach Loungen.\n\nHavsvikens Restaurang har fullständiga rättigheter även på Terrassen."
+                },
+                {
+                    "title": "Shuffleboard",
+                    "body": "55 Minuter 295:- Förhandsbokas hela timmar.\nPriset är per bana."
+                },
+                {
+                    "title": "Dart",
+                    "body": "55 Minuter 100:- Förhandsbokas hela timmar."
+                },
+                {
+                    "title": "Beer pong",
+                    "body": "55 Minuter 100:- Förhandsbokas hela timmar.\n\nVid frågor eller om ni vill boka.\n\nKontakta Havsvikens Restaurang +46 (0) 733 777 670 info@havsviken.se\n\nVälkomna till Havsvikens underbara terrass!\n\nHavsvikens restaurangs terrass erbjuder en härlig miljö precis vi Dragsös stora badplats.\n\nHär kan ni spela Shuffleboard, Dart och Beer Pong som aktiviteter.\n\nHär kan ni även köpa mat eller lättare tilltugg både från Restaurangen och Beach Loungen.\n\nHavsvikens Restaurang har fullständiga rättigheter även på Terrassen."
+                },
+                {
+                    "title": "Shuffleboard",
+                    "body": "55 Minuter 295:- Förhandsbokas hela timmar.\nPriset är per bana."
+                },
+                {
+                    "title": "Dart",
+                    "body": "55 Minuter 100:- Förhandsbokas hela timmar."
+                },
+                {
+                    "title": "Beer pong",
+                    "body": "55 Minuter 100:- Förhandsbokas hela timmar.\n\nVid frågor eller om ni vill boka.\n\nKontakta Havsvikens Restaurang +46 (0) 733 777 670 info@havsviken.se"
+                }
+            ],
+            "gallery": [],
+            "links": []
+        },
+        "returnofgrim": {
+            "title": "Return of Grim",
+            "seoTitle": "ReturnOfGrim - Dragsö Camping & Stugby i Karlskrona skärgård",
+            "summary": "For hundreds of years, Captain Grim’s treasure has lain hidden on Dragsö. But no one knew that the treasure concealed an ancient secret… It is said that",
+            "image": "",
+            "imageAlt": "",
+            "sections": [
+                {
+                    "title": "The return of Captain Grim",
+                    "body": "For hundreds of years, Captain Grim’s treasure has lain hidden on Dragsö.\n\nBut no one knew that the treasure concealed an ancient secret…\n\nIt is said that every year, when the autumn fog rolls in over Karlskrona\n\nand Halloweek arrives, the old curse awakens.\n\nJust as darkness falls, the deep blast of a ship’s horn echoes across the sea.\n\nOut of the mist, Captain Grim’s two black pirate ships sail forth, silent as shadows. Their sails flutter even though the wind is still, and Grim’s old pirate crew paces along the railings. At the bow of the largest ship stands Captain Grim himself.\n\nHis long black beard has turned silver-grey from the sea mist, his gold\n\nrings gleam in the moonlight, and the scar across his eye glows a faint green. No one knows if he is alive or a ghost, but his dark laughter can be heard across the entire island.\n\n“My treasure remains hidden…\n\nBut no one shall take it without first proving their courage!”\n\nDuring Halloweek, Captain Grim scatters new secret symbols across Dragsö. Mysterious letters, strange marks, and enigmatic clues appear where no one has seen them before.\n\nBut the night is also full of danger…\n\nGrim’s ghost pirates patrol the island with flickering lanterns, searching for anyone daring enough to challenge their captain. If you hear the rattling of their sabers or see a faint green light among the trees, you must be brave and press on. Captain Grim has promised that whoever manages to find all the secret signs before sunrise will get to open the magical treasure chest once more.\n\nBut anyone who gives up will have to wait until the next Halloweek for the chance to return. So gather your courage, keep your eyes open, and follow the clues through the fog. Perhaps you will be the treasure hunters who manage to break Captain Grim’s curse and find his legendary treasure.\n\nThe Halloweek adventure begins now… if you dare!"
+                }
+            ],
+            "gallery": [],
+            "links": []
+        },
+        "baddsoffa": {
+            "title": "Bäddsoffan",
+            "seoTitle": "Baddsoffa - Dragsö Camping & Stugby i Karlskrona skärgård",
+            "summary": "",
+            "image": "assets/img/sidor/baddsoffa/01.jpg",
+            "imageAlt": "Bäddsoffan, bild 1",
+            "sections": [
+                {
+                    "title": "",
+                    "body": ""
+                }
+            ],
+            "gallery": [
+                {
+                    "image": "assets/img/sidor/baddsoffa/02.jpg",
+                    "imageAlt": "Bäddsoffan, bild 2"
+                }
+            ],
+            "links": []
         }
     },
     "footer": {

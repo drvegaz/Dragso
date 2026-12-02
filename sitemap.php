@@ -10,10 +10,11 @@ require __DIR__ . '/includes/site.php';
 $pages = array_diff(array_map(fn($f) => $f === 'index.php' ? '' : basename($f, '.php'), array_keys(config()['pages'])), DR_HIDDEN_PAGES);
 echo "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\" xmlns:xhtml=\"http://www.w3.org/1999/xhtml\">\n";
 foreach ($pages as $page) {
+  $path = dr_sidor()[$page]['path'] ?? $page;   // flyttade sidor har kvar sin gamla adress
   foreach ($langs as $l) {
-    echo '  <url><loc>' . h($base . cms_url($page, $l['code'])) . "</loc>\n";
+    echo '  <url><loc>' . h($base . cms_url($path, $l['code'])) . "</loc>\n";
     if (count($langs) > 1) foreach ($langs as $a)
-      echo '    <xhtml:link rel="alternate" hreflang="' . h($a['code']) . '" href="' . h($base . cms_url($page, $a['code'])) . "\"/>\n";
+      echo '    <xhtml:link rel="alternate" hreflang="' . h($a['code']) . '" href="' . h($base . cms_url($path, $a['code'])) . "\"/>\n";
     echo "  </url>\n";
   }
 }

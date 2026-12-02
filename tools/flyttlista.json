@@ -1,5 +1,5 @@
 {
- "skapad": "2026-12-02 15:09",
+ "skapad": "2026-12-02 15:36",
  "sidor": [
   {
    "path": "",
@@ -75,19 +75,15 @@
    "seoTitle": "Områdeskarta - Dragsö Camping & Stugby i Karlskrona skärgård",
    "seoDesc": "",
    "ord": 60,
-   "till": "/camping",
-   "hur": "301",
-   "andel": 35,
+   "till": "/omradeskarta",
+   "hur": "samma",
+   "andel": 94,
    "kat": "behalls",
-   "status": "bygga",
-   "kvar": [
-    "1 PDF"
-   ],
+   "status": "klar",
+   "kvar": [],
    "bilder": [],
    "saknas": [],
-   "pdf": [
-    "https://www.dragso.se/wp-content/uploads/2025/09/Omradeskarta-2026v2_hemsidan.pdf"
-   ],
+   "pdf": [],
    "360": [],
    "formular": false,
    "video": false,
@@ -100,11 +96,11 @@
    "seoTitle": "Priser Camping - Dragsö Camping & Stugby i Karlskrona skärgård",
    "seoDesc": "",
    "ord": 54,
-   "till": "/camping",
-   "hur": "301",
-   "andel": 10,
+   "till": "/camping-karlskrona/priser-camping",
+   "hur": "samma",
+   "andel": 100,
    "kat": "behalls",
-   "status": "bygga",
+   "status": "klar",
    "kvar": [],
    "bilder": [],
    "saknas": [],
@@ -181,30 +177,27 @@
    "seoTitle": "Minigolf på Dragsö Camping i Karlskrona. Äventyrsminigolfbana. Välkomna",
    "seoDesc": "Välkomna att spela minigolf! Äventyrsminigolfbana på Dragsö Camping i Karlskrona är en miniatyr av Karlskronas världsarv. Banan har 18 hål.",
    "ord": 132,
-   "till": "/aktiviteter",
-   "hur": "301",
-   "andel": 46,
+   "till": "/aktiviteter/aventyrsminigolf",
+   "hur": "samma",
+   "andel": 100,
    "kat": "behalls",
-   "status": "bygga",
-   "kvar": [
-    "2 bilder"
-   ],
+   "status": "klar",
+   "kvar": [],
    "bilder": [
     {
      "old": "https://www.dragso.se/wp-content/uploads/2022/02/DSC_7892-1.jpg",
      "new": "assets/img/minigolf.jpg"
-    }
-   ],
-   "saknas": [
+    },
     {
      "old": "https://www.dragso.se/wp-content/uploads/2020/08/IMG_20200827_114541.jpg",
-     "new": null
+     "new": "assets/img/sidor/aventyrsminigolf/01.jpg"
     },
     {
      "old": "https://www.dragso.se/wp-content/uploads/2020/08/IMG_20200827_114726.jpg",
-     "new": null
+     "new": "assets/img/sidor/aventyrsminigolf/02.jpg"
     }
    ],
+   "saknas": [],
    "pdf": [],
    "360": [],
    "formular": false,
@@ -283,21 +276,19 @@
    "seoTitle": "Bastuflotte på Dragsö Camping & Stugby i Karlskrona. Välkomna!",
    "seoDesc": "Hyr en egen bastuflotte i närhet till Karlskrona. Ge dig och vännerna en oförglömlig upplevelse. Upplev varmt bastubad i en unik miljö.",
    "ord": 352,
-   "till": "/aktiviteter",
-   "hur": "301",
-   "andel": 24,
+   "till": "/bastuflotte",
+   "hur": "samma",
+   "andel": 100,
    "kat": "behalls",
-   "status": "bygga",
-   "kvar": [
-    "1 bild"
-   ],
-   "bilder": [],
-   "saknas": [
+   "status": "klar",
+   "kvar": [],
+   "bilder": [
     {
      "old": "https://www.dragso.se/wp-content/uploads/2022/01/image00125.jpeg",
-     "new": null
+     "new": "assets/img/sidor/bastuflotte/01.jpg"
     }
    ],
+   "saknas": [],
    "pdf": [],
    "360": [],
    "formular": false,
@@ -311,21 +302,19 @@
    "seoTitle": "Midsommar i Karlskrona på traditionellt vis på Dragsö Camping & Stugby",
    "seoDesc": "Dragsö Camping är en populärt besöksmål under midsommar. Vi anordnar traditionell midsfommarfirande dans kring midsommarstången med aktiviteter. Välkomna!",
    "ord": 444,
-   "till": "/camping",
-   "hur": "301",
-   "andel": 9,
+   "till": "/camping-karlskrona/midsommar",
+   "hur": "samma",
+   "andel": 90,
    "kat": "behalls",
-   "status": "bygga",
-   "kvar": [
-    "1 bild"
-   ],
-   "bilder": [],
-   "saknas": [
+   "status": "klar",
+   "kvar": [],
+   "bilder": [
     {
      "old": "https://www.dragso.se/wp-content/uploads/2026/03/DJI_20250620150531_0011_D.png",
-     "new": null
+     "new": "assets/img/sidor/midsommar/01.jpg"
     }
    ],
+   "saknas": [],
    "pdf": [],
    "360": [],
    "formular": false,
@@ -339,33 +328,31 @@
    "seoTitle": "Hyr Exklusiv Båt eller Motorbåt i Karlskrona Skärgård Blekinge.",
    "seoDesc": "Välkomna att hyra en båt eller motorbåt i Karlskronas vackra skärgård i Blekinge. Exklusiv aluminiumbåt med upp till 50 hästkrafter.",
    "ord": 185,
-   "till": "/aktiviteter",
-   "hur": "301",
-   "andel": 14,
+   "till": "/motorbat",
+   "hur": "samma",
+   "andel": 97,
    "kat": "behalls",
-   "status": "bygga",
-   "kvar": [
-    "4 bilder"
-   ],
-   "bilder": [],
-   "saknas": [
+   "status": "klar",
+   "kvar": [],
+   "bilder": [
     {
      "old": "https://www.dragso.se/wp-content/uploads/2023/12/IMG_3119-1.jpg",
-     "new": null
+     "new": "assets/img/sidor/motorbat/01.jpg"
     },
     {
      "old": "https://www.dragso.se/wp-content/uploads/2023/12/MarcusHaaster6.jpg",
-     "new": null
+     "new": "assets/img/sidor/motorbat/02.jpg"
     },
     {
      "old": "https://www.dragso.se/wp-content/uploads/2023/12/IMG_4663.jpeg",
-     "new": null
+     "new": "assets/img/sidor/motorbat/03.jpg"
     },
     {
      "old": "https://www.dragso.se/wp-content/uploads/2023/12/IMG_0562-1-scaled-1.jpeg",
-     "new": null
+     "new": "assets/img/sidor/motorbat/04.jpg"
     }
    ],
+   "saknas": [],
    "pdf": [],
    "360": [],
    "formular": false,
@@ -385,14 +372,11 @@
    "kat": "ny",
    "status": "delvis",
    "kvar": [
-    "1 PDF",
     "text 37 %"
    ],
    "bilder": [],
    "saknas": [],
-   "pdf": [
-    "https://www.dragso.se/wp-content/uploads/2022/04/Omradeskarta_DragsoCamping.pdf"
-   ],
+   "pdf": [],
    "360": [],
    "formular": false,
    "video": false,
@@ -405,11 +389,11 @@
    "seoTitle": "Skårgårdstrafiken - Dragsö Camping & Stugby i Karlskrona skärgård",
    "seoDesc": "",
    "ord": 844,
-   "till": "/hitta-hit",
-   "hur": "301",
-   "andel": 15,
+   "till": "/skargardstrafiken",
+   "hur": "samma",
+   "andel": 100,
    "kat": "behalls",
-   "status": "bygga",
+   "status": "klar",
    "kvar": [],
    "bilder": [],
    "saknas": [],
@@ -425,26 +409,24 @@
    "klick": 504,
    "seoTitle": "'Påsklov i Karlskrona med mängder av aktiviteter för er och barnen.",
    "seoDesc": "Påsklov i Karlskrona kom med familjen och ta vara på påsklovet i vackra Karlskrona på Dragsö Camping. Vi erhåller massor av aktiviteter!",
-   "ord": 576,
-   "till": "/",
-   "hur": "301",
-   "andel": 7,
+   "ord": 540,
+   "till": "/pasklov",
+   "hur": "samma",
+   "andel": 100,
    "kat": "behalls",
-   "status": "bygga",
-   "kvar": [
-    "2 bilder"
-   ],
-   "bilder": [],
-   "saknas": [
+   "status": "klar",
+   "kvar": [],
+   "bilder": [
     {
      "old": "https://www.dragso.se/wp-content/uploads/2025/02/4f21ac3ed299cb17ed95feb45a4e00b5.jpg",
-     "new": null
+     "new": "assets/img/sidor/pasklov/01.jpg"
     },
     {
      "old": "https://www.dragso.se/wp-content/uploads/2021/01/gabe-pierce-2w46Lv6EYT4-unsplash-scaled.jpg",
-     "new": null
+     "new": "assets/img/sidor/pasklov/02.jpg"
     }
    ],
+   "saknas": [],
    "pdf": [],
    "360": [],
    "formular": false,
@@ -458,11 +440,11 @@
    "seoTitle": "Restaurang & Butik - Dragsö Camping & Stugby i Karlskrona skärgård",
    "seoDesc": "",
    "ord": 152,
-   "till": "/kontakt",
-   "hur": "301",
-   "andel": 28,
+   "till": "/information/restaurang-butik",
+   "hur": "samma",
+   "andel": 97,
    "kat": "behalls",
-   "status": "bygga",
+   "status": "klar",
    "kvar": [],
    "bilder": [],
    "saknas": [],
@@ -478,68 +460,68 @@
    "klick": 339,
    "seoTitle": "Ankomst på Dragsö - Dragsö Camping & Stugby i Karlskrona skärgård",
    "seoDesc": "",
-   "ord": 120,
-   "till": "/hitta-hit",
-   "hur": "301",
-   "andel": 19,
+   "ord": 93,
+   "till": "/ankomst-pa-dragso",
+   "hur": "samma",
+   "andel": 93,
    "kat": "behalls",
-   "status": "bygga",
+   "status": "delvis",
    "kvar": [
-    "12 bilder"
+    "1 bild"
    ],
    "bilder": [
     {
+     "old": "https://www.dragso.se/wp-content/uploads/2021/01/DSC_0290-kopia-2-2-scaled.jpg",
+     "new": "assets/img/sidor/ankomst-pa-dragso/01.jpg"
+    },
+    {
+     "old": "https://www.dragso.se/wp-content/uploads/2026/07/Ankomst-hemsidan-2026.png",
+     "new": "assets/img/sidor/ankomst-pa-dragso/02.jpg"
+    },
+    {
+     "old": "https://www.dragso.se/wp-content/uploads/2020/08/Restaurang-entre-2020-2-e1668411390178.jpg",
+     "new": "assets/img/sidor/ankomst-pa-dragso/03.jpg"
+    },
+    {
+     "old": "https://www.dragso.se/wp-content/uploads/2023/07/PXL_20230625_132130231-e1689250701393.jpg",
+     "new": "assets/img/sidor/ankomst-pa-dragso/04.jpg"
+    },
+    {
+     "old": "https://www.dragso.se/wp-content/uploads/2020/08/Butik-Havsviken-2020-2-e1668411428184.jpg",
+     "new": "assets/img/sidor/ankomst-pa-dragso/05.jpg"
+    },
+    {
+     "old": "https://www.dragso.se/wp-content/uploads/2022/01/20220118_114805-scaled.jpg",
+     "new": "assets/img/sidor/ankomst-pa-dragso/06.jpg"
+    },
+    {
+     "old": "https://www.dragso.se/wp-content/uploads/2025/05/PXL_20240807_133213828.MP_.png",
+     "new": "assets/img/sidor/ankomst-pa-dragso/07.jpg"
+    },
+    {
+     "old": "https://www.dragso.se/wp-content/uploads/2018/12/DSC_7889-1-e1544175151314.jpg",
+     "new": "assets/img/sidor/ankomst-pa-dragso/08.jpg"
+    },
+    {
      "old": "https://www.dragso.se/wp-content/uploads/2022/02/DSC_7892-1.jpg",
      "new": "assets/img/minigolf.jpg"
+    },
+    {
+     "old": "https://www.dragso.se/wp-content/uploads/2020/07/IMG_0413-1-e1596614201954.jpg",
+     "new": "assets/img/sidor/ankomst-pa-dragso/09.jpg"
+    },
+    {
+     "old": "https://www.dragso.se/wp-content/uploads/2024/07/Skargardsbatar2024v2.png",
+     "new": "assets/img/sidor/ankomst-pa-dragso/10.jpg"
+    },
+    {
+     "old": "https://www.dragso.se/wp-content/uploads/2025/05/Skargardstur-affarsverken.png",
+     "new": "assets/img/sidor/ankomst-pa-dragso/11.jpg"
     }
    ],
    "saknas": [
     {
-     "old": "https://www.dragso.se/wp-content/uploads/2021/01/DSC_0290-kopia-2-2-scaled.jpg",
-     "new": null
-    },
-    {
      "old": "https://www.dragso.se/wp-content/uploads/2020/02/EN.png",
-     "new": null
-    },
-    {
-     "old": "https://www.dragso.se/wp-content/uploads/2026/07/Ankomst-hemsidan-2026.png",
-     "new": null
-    },
-    {
-     "old": "https://www.dragso.se/wp-content/uploads/2020/08/Restaurang-entre-2020-2-e1668411390178.jpg",
-     "new": null
-    },
-    {
-     "old": "https://www.dragso.se/wp-content/uploads/2023/07/PXL_20230625_132130231-e1689250701393.jpg",
-     "new": null
-    },
-    {
-     "old": "https://www.dragso.se/wp-content/uploads/2020/08/Butik-Havsviken-2020-2-e1668411428184.jpg",
-     "new": null
-    },
-    {
-     "old": "https://www.dragso.se/wp-content/uploads/2022/01/20220118_114805-scaled.jpg",
-     "new": null
-    },
-    {
-     "old": "https://www.dragso.se/wp-content/uploads/2025/05/PXL_20240807_133213828.MP_.png",
-     "new": null
-    },
-    {
-     "old": "https://www.dragso.se/wp-content/uploads/2018/12/DSC_7889-1-e1544175151314.jpg",
-     "new": null
-    },
-    {
-     "old": "https://www.dragso.se/wp-content/uploads/2020/07/IMG_0413-1-e1596614201954.jpg",
-     "new": null
-    },
-    {
-     "old": "https://www.dragso.se/wp-content/uploads/2024/07/Skargardsbatar2024v2.png",
-     "new": null
-    },
-    {
-     "old": "https://www.dragso.se/wp-content/uploads/2025/05/Skargardstur-affarsverken.png",
      "new": null
     }
    ],
@@ -556,25 +538,20 @@
    "seoTitle": "Sommarprogram - Dragsö Camping & Stugby i Karlskrona skärgård",
    "seoDesc": "",
    "ord": 156,
-   "till": "/aktiviteter",
-   "hur": "301",
-   "andel": 35,
+   "till": "/aktiviteter/sommarprogram",
+   "hur": "samma",
+   "andel": 100,
    "kat": "behalls",
-   "status": "bygga",
-   "kvar": [
-    "1 bild",
-    "1 PDF"
-   ],
-   "bilder": [],
-   "saknas": [
+   "status": "klar",
+   "kvar": [],
+   "bilder": [
     {
      "old": "https://www.dragso.se/wp-content/uploads/2025/05/Armband.png",
-     "new": null
+     "new": "assets/img/sidor/sommarprogram/01.jpg"
     }
    ],
-   "pdf": [
-    "https://www.dragso.se/wp-content/uploads/2025/05/Sommarprogram2026.pdf"
-   ],
+   "saknas": [],
+   "pdf": [],
    "360": [],
    "formular": false,
    "video": false,
@@ -616,15 +593,15 @@
    "klick": 269,
    "seoTitle": "Jul/Nyår - Dragsö Camping & Stugby i Karlskrona skärgård",
    "seoDesc": "",
-   "ord": 333,
+   "ord": 297,
    "till": "/jul-nyar",
    "hur": "samma",
-   "andel": 34,
+   "andel": 38,
    "kat": "ny",
    "status": "delvis",
    "kvar": [
     "1 bild",
-    "text 34 %"
+    "text 38 %"
    ],
    "bilder": [
     {
@@ -651,41 +628,39 @@
    "seoTitle": "Inför ankomst - Dragsö Camping & Stugby i Karlskrona skärgård",
    "seoDesc": "",
    "ord": 254,
-   "till": "/hitta-hit",
-   "hur": "301",
-   "andel": 46,
+   "till": "/infor-ankomst",
+   "hur": "samma",
+   "andel": 100,
    "kat": "behalls",
-   "status": "bygga",
-   "kvar": [
-    "6 bilder"
-   ],
-   "bilder": [],
-   "saknas": [
+   "status": "klar",
+   "kvar": [],
+   "bilder": [
     {
      "old": "https://www.dragso.se/wp-content/uploads/2021/02/IMG_8288-2-scaled.jpg",
-     "new": null
+     "new": "assets/img/sidor/infor-ankomst/01.jpg"
     },
     {
      "old": "https://www.dragso.se/wp-content/uploads/2020/08/Restaurang-entre-2020-2-e1668411390178.jpg",
-     "new": null
+     "new": "assets/img/sidor/ankomst-pa-dragso/03.jpg"
     },
     {
      "old": "https://www.dragso.se/wp-content/uploads/2021/01/IMG_6638-scaled.jpg",
-     "new": null
+     "new": "assets/img/sidor/infor-ankomst/02.jpg"
     },
     {
      "old": "https://www.dragso.se/wp-content/uploads/2021/02/IMG_6663-scaled.jpg",
-     "new": null
+     "new": "assets/img/sidor/infor-ankomst/03.jpg"
     },
     {
      "old": "https://www.dragso.se/wp-content/uploads/2021/02/IMG_6631-2-2-scaled.jpg",
-     "new": null
+     "new": "assets/img/sidor/infor-ankomst/04.jpg"
     },
     {
      "old": "https://www.dragso.se/wp-content/uploads/2021/02/IMG_6631-scaled.jpg",
-     "new": null
+     "new": "assets/img/sidor/infor-ankomst/05.jpg"
     }
    ],
+   "saknas": [],
    "pdf": [],
    "360": [],
    "formular": false,
@@ -699,21 +674,19 @@
    "seoTitle": "Bokningsregler - Dragsö Camping & Stugby i Karlskrona skärgård",
    "seoDesc": "",
    "ord": 869,
-   "till": "/boende",
-   "hur": "301",
-   "andel": 2,
+   "till": "/information/bokningsregler",
+   "hur": "samma",
+   "andel": 100,
    "kat": "behalls",
-   "status": "bygga",
-   "kvar": [
-    "1 bild"
-   ],
-   "bilder": [],
-   "saknas": [
+   "status": "klar",
+   "kvar": [],
+   "bilder": [
     {
      "old": "https://www.dragso.se/wp-content/uploads/2018/12/DSC_7888-1.jpg",
-     "new": null
+     "new": "assets/img/sidor/bokningsregler/01.jpg"
     }
    ],
+   "saknas": [],
    "pdf": [],
    "360": [],
    "formular": false,
@@ -727,21 +700,19 @@
    "seoTitle": "Kanot hyr ni på Dragsö Camping i Karlskrona skärgård. Välkomna!",
    "seoDesc": "Kanot uthyrning i Karlskrona skärgård. Vi erbjuder Linder kanoter av högsta kvalité. Välkommen att paddla kanot hos oss på Dragsö Camping!",
    "ord": 114,
-   "till": "/aktiviteter",
-   "hur": "301",
-   "andel": 31,
+   "till": "/kanot",
+   "hur": "samma",
+   "andel": 95,
    "kat": "behalls",
-   "status": "bygga",
-   "kvar": [
-    "1 bild"
-   ],
-   "bilder": [],
-   "saknas": [
+   "status": "klar",
+   "kvar": [],
+   "bilder": [
     {
      "old": "https://www.dragso.se/wp-content/uploads/2018/12/DSC_7980-1-e1550052375993.jpg",
-     "new": null
+     "new": "assets/img/sidor/kanot/01.jpg"
     }
    ],
+   "saknas": [],
    "pdf": [],
    "360": [],
    "formular": false,
@@ -755,21 +726,19 @@
    "seoTitle": "Trampbåt i Karlskrona skärgård hyr på Dragsö Camping.",
    "seoDesc": "Hyr exklusiv trampbåt i Karlskrona skärgård på Dragsö Camping. Exklusiva Trampbåtar för upp till fyra personer. Välkomna! Nyhet 2024,",
    "ord": 95,
-   "till": "/aktiviteter",
-   "hur": "301",
-   "andel": 39,
+   "till": "/trampbat",
+   "hur": "samma",
+   "andel": 95,
    "kat": "behalls",
-   "status": "bygga",
-   "kvar": [
-    "1 bild"
-   ],
-   "bilder": [],
-   "saknas": [
+   "status": "klar",
+   "kvar": [],
+   "bilder": [
     {
      "old": "https://www.dragso.se/wp-content/uploads/2024/03/Trampbat.jpg",
-     "new": null
+     "new": "assets/img/sidor/trampbat/01.jpg"
     }
    ],
+   "saknas": [],
    "pdf": [],
    "360": [],
    "formular": false,
@@ -806,21 +775,19 @@
    "seoTitle": "Jobba hos oss - Dragsö Camping & Stugby i Karlskrona skärgård",
    "seoDesc": "",
    "ord": 151,
-   "till": "/kontakt",
-   "hur": "301",
-   "andel": 6,
+   "till": "/kontakta-oss/jobba-hos-oss",
+   "hur": "samma",
+   "andel": 100,
    "kat": "behalls",
-   "status": "bygga",
-   "kvar": [
-    "1 bild"
-   ],
-   "bilder": [],
-   "saknas": [
+   "status": "klar",
+   "kvar": [],
+   "bilder": [
     {
      "old": "https://www.dragso.se/wp-content/uploads/2018/12/Schysta-villkor.jpg",
-     "new": null
+     "new": "assets/img/sidor/jobba-hos-oss/01.jpg"
     }
    ],
+   "saknas": [],
    "pdf": [],
    "360": [],
    "formular": false,
@@ -834,21 +801,19 @@
    "seoTitle": "Ordningsregler - Dragsö Camping & Stugby i Karlskrona skärgård",
    "seoDesc": "",
    "ord": 231,
-   "till": "/camping",
-   "hur": "301",
-   "andel": 9,
+   "till": "/information/ordningsregler",
+   "hur": "samma",
+   "andel": 100,
    "kat": "behalls",
-   "status": "bygga",
-   "kvar": [
-    "1 bild"
-   ],
-   "bilder": [],
-   "saknas": [
+   "status": "klar",
+   "kvar": [],
+   "bilder": [
     {
      "old": "https://www.dragso.se/wp-content/uploads/2021/02/IMG_8288-2.jpg",
-     "new": null
+     "new": "assets/img/sidor/infor-ankomst/01.jpg"
     }
    ],
+   "saknas": [],
    "pdf": [],
    "360": [],
    "formular": false,
@@ -862,21 +827,19 @@
    "seoTitle": "Gäddsafari - Dragsö Camping & Stugby i Karlskrona skärgård",
    "seoDesc": "",
    "ord": 108,
-   "till": "/aktiviteter",
-   "hur": "301",
-   "andel": 14,
+   "till": "/aktiviteter/gaddsafari",
+   "hur": "samma",
+   "andel": 98,
    "kat": "behalls",
-   "status": "bygga",
-   "kvar": [
-    "1 bild"
-   ],
-   "bilder": [],
-   "saknas": [
+   "status": "klar",
+   "kvar": [],
+   "bilder": [
     {
      "old": "https://www.dragso.se/wp-content/uploads/2020/08/2019d.jpg",
-     "new": null
+     "new": "assets/img/sidor/gaddsafari/01.jpg"
     }
    ],
+   "saknas": [],
    "pdf": [],
    "360": [],
    "formular": false,
@@ -890,33 +853,31 @@
    "seoTitle": "Biljardgolf på Dragsö Camping i Karlskrona. Biljardgolfen har 18 banor.",
    "seoDesc": "Välkomna till Dragsö Camping och prova på Biljardgolf som är en miniatyr av en golfbana i ståhöjd som man spelar med biljardkö.",
    "ord": 99,
-   "till": "/aktiviteter",
-   "hur": "301",
-   "andel": 44,
+   "till": "/aktiviteter/biljardgolf",
+   "hur": "samma",
+   "andel": 100,
    "kat": "behalls",
-   "status": "bygga",
-   "kvar": [
-    "4 bilder"
-   ],
-   "bilder": [],
-   "saknas": [
+   "status": "klar",
+   "kvar": [],
+   "bilder": [
     {
      "old": "https://www.dragso.se/wp-content/uploads/2020/08/IMG_20200805_102201.jpg",
-     "new": null
+     "new": "assets/img/sidor/biljardgolf/01.jpg"
     },
     {
      "old": "https://www.dragso.se/wp-content/uploads/2020/08/IMG_20200805_102059.jpg",
-     "new": null
+     "new": "assets/img/sidor/biljardgolf/02.jpg"
     },
     {
      "old": "https://www.dragso.se/wp-content/uploads/2020/08/IMG_20200805_102025.jpg",
-     "new": null
+     "new": "assets/img/sidor/biljardgolf/03.jpg"
     },
     {
      "old": "https://www.dragso.se/wp-content/uploads/2020/04/Biljardgolf-Loggav3.png",
-     "new": null
+     "new": "assets/img/sidor/biljardgolf/04.jpg"
     }
    ],
+   "saknas": [],
    "pdf": [],
    "360": [],
    "formular": false,
@@ -930,21 +891,19 @@
    "seoTitle": "För- Eftersäsong - Dragsö Camping & Stugby i Karlskrona skärgård",
    "seoDesc": "",
    "ord": 324,
-   "till": "/camping",
-   "hur": "301",
-   "andel": 13,
+   "till": "/camping-karlskrona/for-eftersasong",
+   "hur": "samma",
+   "andel": 100,
    "kat": "behalls",
-   "status": "bygga",
-   "kvar": [
-    "1 bild"
-   ],
-   "bilder": [],
-   "saknas": [
+   "status": "klar",
+   "kvar": [],
+   "bilder": [
     {
      "old": "https://www.dragso.se/wp-content/uploads/2018/12/DSC_7943-1.jpg",
-     "new": null
+     "new": "assets/img/sidor/for-eftersasong/01.jpg"
     }
    ],
+   "saknas": [],
    "pdf": [],
    "360": [],
    "formular": false,
@@ -958,65 +917,63 @@
    "seoTitle": "Hyr ett äventyr! Uthyrning av SUP, Kajak, Kanot, cykel eller motorbåt.",
    "seoDesc": "Dragsö Camping har ett brett utbud av aktiviteter för uthyrning. Paddelbräda (SUP), cykel, motorbåt, Fiskekajak samt singel och duo kajak.",
    "ord": 187,
-   "till": "/aktiviteter",
-   "hur": "301",
-   "andel": 62,
+   "till": "/aktiviteter/uthyrning",
+   "hur": "samma",
+   "andel": 84,
    "kat": "behalls",
-   "status": "bygga",
-   "kvar": [
-    "12 bilder"
-   ],
-   "bilder": [],
-   "saknas": [
+   "status": "klar",
+   "kvar": [],
+   "bilder": [
     {
      "old": "https://www.dragso.se/wp-content/uploads/2023/03/Kajaker-kanoter-pa-stranden.jpg",
-     "new": null
+     "new": "assets/img/sidor/uthyrning/01.jpg"
     },
     {
      "old": "https://www.dragso.se/wp-content/uploads/2018/12/DSC_7980-1-e1550052375993.jpg",
-     "new": null
+     "new": "assets/img/sidor/kanot/01.jpg"
     },
     {
      "old": "https://www.dragso.se/wp-content/uploads/2020/08/IMG_8092-e1597308129673.jpg",
-     "new": null
+     "new": "assets/img/sidor/uthyrning/02.jpg"
     },
     {
      "old": "https://www.dragso.se/wp-content/uploads/2023/12/MarcusHaaster6.jpg",
-     "new": null
+     "new": "assets/img/sidor/motorbat/02.jpg"
     },
     {
      "old": "https://www.dragso.se/wp-content/uploads/2024/03/Trampbat.jpg",
-     "new": null
+     "new": "assets/img/sidor/trampbat/01.jpg"
     },
     {
      "old": "https://www.dragso.se/wp-content/uploads/2023/12/Cykelbat.png",
-     "new": null
+     "new": "assets/img/sidor/uthyrning/03.jpg"
     },
     {
      "old": "https://www.dragso.se/wp-content/uploads/2023/12/Cykel.jpg",
-     "new": null
+     "new": "assets/img/sidor/uthyrning/04.jpg"
     },
     {
      "old": "https://www.dragso.se/wp-content/uploads/2021/07/Kanot.png",
-     "new": null
+     "new": "assets/img/sidor/uthyrning/05.jpg"
     },
     {
      "old": "https://www.dragso.se/wp-content/uploads/2021/07/Kajak-Single.png",
-     "new": null
+     "new": "assets/img/sidor/uthyrning/06.jpg"
     },
     {
      "old": "https://www.dragso.se/wp-content/uploads/2021/07/Kajak-Dubbel.png",
-     "new": null
+     "new": "assets/img/sidor/uthyrning/06.jpg"
     },
     {
      "old": "https://www.dragso.se/wp-content/uploads/2024/02/SUP.png",
-     "new": null
+     "new": "assets/img/sidor/uthyrning/07.jpg"
     },
     {
      "old": "https://www.dragso.se/wp-content/uploads/2021/07/Havskajak-Singel.png",
-     "new": null
+     "new": "assets/img/sidor/uthyrning/08.jpg"
     }
    ],
+   "saknas": [],
    "pdf": [],
    "360": [],
    "formular": false,
@@ -1030,21 +987,19 @@
    "seoTitle": "Cykel hyr ni hos oss på Dragsö Camping i Karlskrona skärgård!",
    "seoDesc": "Cykel Välkommen att hyra din cykel hos oss på Dragsö. Vi har 20 uthyrning cyklar av märket Monark. Alla har pakethållare samt korg fram.",
    "ord": 113,
-   "till": "/aktiviteter",
-   "hur": "301",
-   "andel": 27,
+   "till": "/cykel",
+   "hur": "samma",
+   "andel": 97,
    "kat": "behalls",
-   "status": "bygga",
-   "kvar": [
-    "1 bild"
-   ],
-   "bilder": [],
-   "saknas": [
+   "status": "klar",
+   "kvar": [],
+   "bilder": [
     {
      "old": "https://www.dragso.se/wp-content/uploads/2018/12/DSC_7889-1-e1544175151314.jpg",
-     "new": null
+     "new": "assets/img/sidor/ankomst-pa-dragso/08.jpg"
     }
    ],
+   "saknas": [],
    "pdf": [],
    "360": [],
    "formular": false,
@@ -1058,25 +1013,20 @@
    "seoTitle": "Information på Dragsö Camping & Stugby Wifi, områdeskarta, kösystem",
    "seoDesc": "Information om områdeskarta eller läs mer om vårt kösystem under sommaren om ni inte bokat plats! Har platsen ni vill boka internet? Läs mer här!",
    "ord": 479,
-   "till": "/kontakt",
-   "hur": "301",
-   "andel": 8,
+   "till": "/information",
+   "hur": "samma",
+   "andel": 99,
    "kat": "behalls",
-   "status": "bygga",
-   "kvar": [
-    "1 bild",
-    "1 PDF"
-   ],
-   "bilder": [],
-   "saknas": [
+   "status": "klar",
+   "kvar": [],
+   "bilder": [
     {
      "old": "https://www.dragso.se/wp-content/uploads/2018/12/DSC_7796-1.jpg",
-     "new": null
+     "new": "assets/img/sidor/information/01.jpg"
     }
    ],
-   "pdf": [
-    "https://www.dragso.se/wp-content/uploads/2022/04/Omradeskarta_DragsoCamping.pdf"
-   ],
+   "saknas": [],
+   "pdf": [],
    "360": [],
    "formular": false,
    "video": false,
@@ -1089,21 +1039,19 @@
    "seoTitle": "Obokningsbara platser - Dragsö Camping & Stugby i Karlskrona skärgård",
    "seoDesc": "",
    "ord": 418,
-   "till": "/camping",
-   "hur": "301",
-   "andel": 14,
+   "till": "/obokningsbara-platser",
+   "hur": "samma",
+   "andel": 82,
    "kat": "behalls",
-   "status": "bygga",
-   "kvar": [
-    "1 bild"
-   ],
-   "bilder": [],
-   "saknas": [
+   "status": "klar",
+   "kvar": [],
+   "bilder": [
     {
      "old": "https://www.dragso.se/wp-content/uploads/2018/12/DSC_7814-1.jpg",
-     "new": null
+     "new": "assets/img/sidor/obokningsbara-platser/01.jpg"
     }
    ],
+   "saknas": [],
    "pdf": [],
    "360": [],
    "formular": false,
@@ -1124,7 +1072,6 @@
    "status": "delvis",
    "kvar": [
     "1 bild",
-    "1 PDF",
     "text 38 %"
    ],
    "bilder": [],
@@ -1134,9 +1081,7 @@
      "new": null
     }
    ],
-   "pdf": [
-    "https://www.dragso.se/wp-content/uploads/2022/04/Omradeskarta_DragsoCamping.pdf"
-   ],
+   "pdf": [],
    "360": [],
    "formular": false,
    "video": false,
@@ -1149,21 +1094,19 @@
    "seoTitle": "Kajak hyr ni på Dragsö i Karlskrona skärgård, Välkomna!",
    "seoDesc": "Kajak uthyrning i Karlskrona skärgård. Vi erbjuder flera olika kajak alternativ. Välkommen att paddla kanot hos oss på Dragsö Camping!",
    "ord": 121,
-   "till": "/aktiviteter",
-   "hur": "301",
-   "andel": 31,
+   "till": "/kajak",
+   "hur": "samma",
+   "andel": 95,
    "kat": "behalls",
-   "status": "bygga",
-   "kvar": [
-    "1 bild"
-   ],
-   "bilder": [],
-   "saknas": [
+   "status": "klar",
+   "kvar": [],
+   "bilder": [
     {
      "old": "https://www.dragso.se/wp-content/uploads/2021/07/Kajak-Dubbel.png",
-     "new": null
+     "new": "assets/img/sidor/uthyrning/06.jpg"
     }
    ],
+   "saknas": [],
    "pdf": [],
    "360": [],
    "formular": false,
@@ -1177,37 +1120,35 @@
    "seoTitle": "Utflyktsmål i närheten - Dragsö Camping & Stugby i Karlskrona skärgård",
    "seoDesc": "",
    "ord": 521,
-   "till": "/hitta-hit",
-   "hur": "301",
-   "andel": 13,
+   "till": "/utflyktsmal-i-narheten",
+   "hur": "samma",
+   "andel": 99,
    "kat": "behalls",
-   "status": "bygga",
-   "kvar": [
-    "5 bilder"
-   ],
-   "bilder": [],
-   "saknas": [
+   "status": "klar",
+   "kvar": [],
+   "bilder": [
     {
      "old": "https://www.dragso.se/wp-content/uploads/2018/12/IMG_4280.jpg",
-     "new": null
+     "new": "assets/img/sidor/utflyktsmal-i-narheten/01.jpg"
     },
     {
      "old": "https://www.dragso.se/wp-content/uploads/2020/08/Hittautpng.png",
-     "new": null
+     "new": "assets/img/sidor/utflyktsmal-i-narheten/02.jpg"
     },
     {
      "old": "https://www.dragso.se/wp-content/uploads/2020/08/google-play_15879ec2.png",
-     "new": null
+     "new": "assets/img/sidor/utflyktsmal-i-narheten/03.jpg"
     },
     {
      "old": "https://www.dragso.se/wp-content/uploads/2020/08/app-store_146a9841.png",
-     "new": null
+     "new": "assets/img/sidor/utflyktsmal-i-narheten/04.jpg"
     },
     {
      "old": "https://www.dragso.se/wp-content/uploads/2020/08/ark56png.png",
-     "new": null
+     "new": "assets/img/sidor/utflyktsmal-i-narheten/05.jpg"
     }
    ],
+   "saknas": [],
    "pdf": [],
    "360": [],
    "formular": false,
@@ -1221,11 +1162,11 @@
    "seoTitle": "Sportfiske - Dragsö Camping & Stugby i Karlskrona skärgård",
    "seoDesc": "",
    "ord": 108,
-   "till": "/aktiviteter",
-   "hur": "301",
-   "andel": 14,
+   "till": "/aktiviteter/sportfiske",
+   "hur": "samma",
+   "andel": 98,
    "kat": "behalls",
-   "status": "bygga",
+   "status": "klar",
    "kvar": [],
    "bilder": [],
    "saknas": [],
@@ -1272,10 +1213,8 @@
    "hur": "samma",
    "andel": 59,
    "kat": "ny",
-   "status": "delvis",
-   "kvar": [
-    "1 PDF"
-   ],
+   "status": "klar",
+   "kvar": [],
    "bilder": [
     {
      "old": "https://www.dragso.se/wp-content/uploads/2025/07/Orlogsbyn.jpg",
@@ -1323,9 +1262,7 @@
     }
    ],
    "saknas": [],
-   "pdf": [
-    "https://www.dragso.se/wp-content/uploads/2022/04/Omradeskarta_DragsoCamping.pdf"
-   ],
+   "pdf": [],
    "360": [
     "12"
    ],
@@ -1344,10 +1281,8 @@
    "hur": "301",
    "andel": 50,
    "kat": "ihop",
-   "status": "delvis",
-   "kvar": [
-    "1 PDF"
-   ],
+   "status": "klar",
+   "kvar": [],
    "bilder": [
     {
      "old": "https://www.dragso.se/wp-content/uploads/2018/12/IMG_3948.jpg",
@@ -1387,9 +1322,7 @@
     }
    ],
    "saknas": [],
-   "pdf": [
-    "https://www.dragso.se/wp-content/uploads/2022/04/Omradeskarta_DragsoCamping.pdf"
-   ],
+   "pdf": [],
    "360": [
     "7"
    ],
@@ -1403,15 +1336,15 @@
    "klick": 66,
    "seoTitle": "Friskvard - Dragsö Camping & Stugby i Karlskrona skärgård",
    "seoDesc": "",
-   "ord": 440,
+   "ord": 296,
    "till": "/aktiviteter",
    "hur": "301",
-   "andel": 23,
+   "andel": 27,
    "kat": "ihop",
    "status": "delvis",
    "kvar": [
     "5 bilder",
-    "text 23 %"
+    "text 27 %"
    ],
    "bilder": [
     {
@@ -1485,10 +1418,8 @@
    "hur": "samma",
    "andel": 59,
    "kat": "ny",
-   "status": "delvis",
-   "kvar": [
-    "1 PDF"
-   ],
+   "status": "klar",
+   "kvar": [],
    "bilder": [
     {
      "old": "https://www.dragso.se/wp-content/uploads/2018/12/DSC_0160-2.jpg",
@@ -1516,9 +1447,7 @@
     }
    ],
    "saknas": [],
-   "pdf": [
-    "https://www.dragso.se/wp-content/uploads/2022/04/Omradeskarta_DragsoCamping.pdf"
-   ],
+   "pdf": [],
    "360": [],
    "formular": false,
    "video": false,
@@ -1535,10 +1464,8 @@
    "hur": "301",
    "andel": 43,
    "kat": "ihop",
-   "status": "delvis",
-   "kvar": [
-    "1 PDF"
-   ],
+   "status": "klar",
+   "kvar": [],
    "bilder": [
     {
      "old": "https://www.dragso.se/wp-content/uploads/2018/12/DSC_7793-1-1.jpg",
@@ -1578,9 +1505,7 @@
     }
    ],
    "saknas": [],
-   "pdf": [
-    "https://www.dragso.se/wp-content/uploads/2022/04/Omradeskarta_DragsoCamping.pdf"
-   ],
+   "pdf": [],
    "360": [
     "8"
    ],
@@ -1731,10 +1656,8 @@
    "hur": "301",
    "andel": 48,
    "kat": "ihop",
-   "status": "delvis",
-   "kvar": [
-    "1 PDF"
-   ],
+   "status": "klar",
+   "kvar": [],
    "bilder": [
     {
      "old": "https://www.dragso.se/wp-content/uploads/2019/06/20190602_132432.jpg",
@@ -1762,9 +1685,7 @@
     }
    ],
    "saknas": [],
-   "pdf": [
-    "https://www.dragso.se/wp-content/uploads/2022/04/Omradeskarta_DragsoCamping.pdf"
-   ],
+   "pdf": [],
    "360": [],
    "formular": false,
    "video": false,
@@ -1811,16 +1732,15 @@
    "kat": "ihop",
    "status": "delvis",
    "kvar": [
-    "1 bild",
     "text 31 %"
    ],
-   "bilder": [],
-   "saknas": [
+   "bilder": [
     {
      "old": "https://www.dragso.se/wp-content/uploads/2023/12/Cykelbat.png",
-     "new": null
+     "new": "assets/img/sidor/uthyrning/03.jpg"
     }
    ],
+   "saknas": [],
    "pdf": [],
    "360": [],
    "formular": false,
@@ -1841,7 +1761,6 @@
    "status": "delvis",
    "kvar": [
     "1 bild",
-    "1 PDF",
     "text 20 %"
    ],
    "bilder": [],
@@ -1851,9 +1770,7 @@
      "new": null
     }
    ],
-   "pdf": [
-    "https://www.dragso.se/wp-content/uploads/2022/04/Omradeskarta_DragsoCamping.pdf"
-   ],
+   "pdf": [],
    "360": [],
    "formular": false,
    "video": false,
@@ -1872,16 +1789,15 @@
    "kat": "ihop",
    "status": "delvis",
    "kvar": [
-    "1 bild",
     "text 17 %"
    ],
-   "bilder": [],
-   "saknas": [
+   "bilder": [
     {
      "old": "https://www.dragso.se/wp-content/uploads/2021/01/DSC_0290-kopia-2-2-scaled.jpg",
-     "new": null
+     "new": "assets/img/sidor/ankomst-pa-dragso/01.jpg"
     }
    ],
+   "saknas": [],
    "pdf": [],
    "360": [],
    "formular": false,
@@ -1899,10 +1815,8 @@
    "hur": "samma",
    "andel": 59,
    "kat": "ny",
-   "status": "delvis",
-   "kvar": [
-    "1 PDF"
-   ],
+   "status": "klar",
+   "kvar": [],
    "bilder": [
     {
      "old": "https://www.dragso.se/wp-content/uploads/2021/03/dragsostugan2.jpg",
@@ -1926,9 +1840,7 @@
     }
    ],
    "saknas": [],
-   "pdf": [
-    "https://www.dragso.se/wp-content/uploads/2022/04/Omradeskarta_DragsoCamping.pdf"
-   ],
+   "pdf": [],
    "360": [],
    "formular": false,
    "video": false,
@@ -1966,10 +1878,8 @@
    "hur": "301",
    "andel": 55,
    "kat": "ihop",
-   "status": "delvis",
-   "kvar": [
-    "1 PDF"
-   ],
+   "status": "klar",
+   "kvar": [],
    "bilder": [
     {
      "old": "https://www.dragso.se/wp-content/uploads/2018/12/DSC_7997-1-1-e1550050971204.jpg",
@@ -1997,9 +1907,7 @@
     }
    ],
    "saknas": [],
-   "pdf": [
-    "https://www.dragso.se/wp-content/uploads/2022/04/Omradeskarta_DragsoCamping.pdf"
-   ],
+   "pdf": [],
    "360": [
     "1",
     "3",
@@ -2113,10 +2021,8 @@
    "hur": "301",
    "andel": 49,
    "kat": "ihop",
-   "status": "delvis",
-   "kvar": [
-    "1 PDF"
-   ],
+   "status": "klar",
+   "kvar": [],
    "bilder": [
     {
      "old": "https://www.dragso.se/wp-content/uploads/2021/05/image00004.jpeg",
@@ -2148,9 +2054,7 @@
     }
    ],
    "saknas": [],
-   "pdf": [
-    "https://www.dragso.se/wp-content/uploads/2022/04/Omradeskarta_DragsoCamping.pdf"
-   ],
+   "pdf": [],
    "360": [
     "5"
    ],
@@ -2169,10 +2073,8 @@
    "hur": "301",
    "andel": 51,
    "kat": "ihop",
-   "status": "delvis",
-   "kvar": [
-    "1 PDF"
-   ],
+   "status": "klar",
+   "kvar": [],
    "bilder": [
     {
      "old": "https://www.dragso.se/wp-content/uploads/2021/05/image00004.jpeg",
@@ -2192,9 +2094,7 @@
     }
    ],
    "saknas": [],
-   "pdf": [
-    "https://www.dragso.se/wp-content/uploads/2022/04/Omradeskarta_DragsoCamping.pdf"
-   ],
+   "pdf": [],
    "360": [
     "4"
    ],
@@ -2208,12 +2108,12 @@
    "klick": 15,
    "seoTitle": "Shuffleboard - Dragsö Camping & Stugby i Karlskrona skärgård",
    "seoDesc": "",
-   "ord": 212,
-   "till": "/aktiviteter",
-   "hur": "301",
-   "andel": 35,
+   "ord": 194,
+   "till": "/shuffleboard",
+   "hur": "samma",
+   "andel": 94,
    "kat": "qr",
-   "status": "bygga",
+   "status": "klar",
    "kvar": [],
    "bilder": [
     {
@@ -2411,10 +2311,8 @@
    "hur": "301",
    "andel": 52,
    "kat": "ihop",
-   "status": "delvis",
-   "kvar": [
-    "1 PDF"
-   ],
+   "status": "klar",
+   "kvar": [],
    "bilder": [
     {
      "old": "https://www.dragso.se/wp-content/uploads/2019/01/I6A4131.jpg",
@@ -2442,9 +2340,7 @@
     }
    ],
    "saknas": [],
-   "pdf": [
-    "https://www.dragso.se/wp-content/uploads/2022/04/Omradeskarta_DragsoCamping.pdf"
-   ],
+   "pdf": [],
    "360": [],
    "formular": false,
    "video": false,
@@ -2485,14 +2381,14 @@
    "klick": 7,
    "seoTitle": "Fishing Packages in Sweden, Fishing Camp, Sea fishing, Jerkbait fishing",
    "seoDesc": "We have different fishing packages! We offer exclusive fishing packages in Sweden with cabin and boat. Here will your pike fishing dream come true.",
-   "ord": 533,
+   "ord": 341,
    "till": "/kontakt",
    "hur": "301",
-   "andel": 2,
+   "andel": 1,
    "kat": "ihop",
    "status": "delvis",
    "kvar": [
-    "text 2 %"
+    "text 1 %"
    ],
    "bilder": [],
    "saknas": [],
@@ -2678,11 +2574,11 @@
    "seoTitle": "ReturnOfGrim - Dragsö Camping & Stugby i Karlskrona skärgård",
    "seoDesc": "",
    "ord": 332,
-   "till": "/aktiviteter",
-   "hur": "301",
-   "andel": 1,
+   "till": "/returnofgrim",
+   "hur": "samma",
+   "andel": 100,
    "kat": "qr",
-   "status": "bygga",
+   "status": "klar",
    "kvar": [],
    "bilder": [],
    "saknas": [],
@@ -2789,26 +2685,24 @@
    "klick": 0,
    "seoTitle": "Baddsoffa - Dragsö Camping & Stugby i Karlskrona skärgård",
    "seoDesc": "",
-   "ord": 36,
-   "till": "/boende",
-   "hur": "301",
-   "andel": 0,
+   "ord": 0,
+   "till": "/baddsoffa",
+   "hur": "samma",
+   "andel": null,
    "kat": "qr",
-   "status": "bygga",
-   "kvar": [
-    "2 bilder"
-   ],
-   "bilder": [],
-   "saknas": [
+   "status": "klar",
+   "kvar": [],
+   "bilder": [
     {
      "old": "https://www.dragso.se/wp-content/uploads/2023/07/Baddsoffa_Upp.jpg",
-     "new": null
+     "new": "assets/img/sidor/baddsoffa/01.jpg"
     },
     {
      "old": "https://www.dragso.se/wp-content/uploads/2023/07/Baddsoffa_Ned.jpg",
-     "new": null
+     "new": "assets/img/sidor/baddsoffa/02.jpg"
     }
    ],
+   "saknas": [],
    "pdf": [],
    "360": [],
    "formular": false,
