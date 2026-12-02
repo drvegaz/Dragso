@@ -11,12 +11,19 @@
   const $ = (s) => root.querySelector(s);
   const form = $('.sok-form'), list = $('.sok-lista'), dots = $('.sok-prickar'), card = $('.sok-kort');
   const mapBox = $('.sok-karta'), img = $('.sok-bild');
+  // Texterna på sidans språk (includes/karta-sprak.php via data-texter). t('natter_n', {n: 3}) → "3 nätter".
+  // tr() översätter bokningens svenska kategorinamn och orsaker med listan termer (hela ord).
+  const T = JSON.parse(root.dataset.texter || '{}');
+  const t = (k, v = {}) => String(T[k] ?? k).replace(/\{(\w+)\}/g, (_, x) => v[x] ?? '');
+  const TERMER = (T.termer || []).map(([sv, ny]) => [new RegExp('(?<!\\p{L})' + sv.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?!\\p{L})', 'gu'), ny]);
+  const tr = (s) => TERMER.reduce((a, [re, ny]) => a.replace(re, ny), String(s ?? ''));
+  const LOC = T.locale || 'sv-SE';
   const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const kr = (n) => n.toLocaleString('sv-SE') + ' kr';
+  const kr = (n) => t('kr', { n: n.toLocaleString(LOC) });
   const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   const parse = (s) => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
   const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
-  const fmt = (s) => parse(s).toLocaleDateString('sv-SE', { weekday: 'short', day: 'numeric', month: 'short' });
+  const fmt = (s) => parse(s).toLocaleDateString(LOC, { weekday: 'short', day: 'numeric', month: 'short' });
 
   // Zonens färg, som på områdeskartan.
   const color = (p) => /lila/i.test(p.title) ? 'lila' : /blå/i.test(p.title) ? 'bla' : /grön/i.test(p.title) ? 'gron'
@@ -46,18 +53,18 @@
     const q = new URLSearchParams(new FormData(form));
     history.replaceState(null, '', '?' + q);
     const my = ++seq;
-    list.innerHTML = '<p class="sok-msg">Söker…</p>';
+    list.innerHTML = `<p class="sok-msg">${esc(t('soker'))}</p>`;
     dots.innerHTML = ''; card.hidden = true; only = null;
     try {
       const r = await fetch('/api/sok.php?' + q);
       const j = await r.json();
       if (my !== seq) return;
-      if (!r.ok) throw new Error(j.fel || 'Något gick fel.');
+      if (!r.ok) throw new Error(j.kod && T[j.kod] ? t(j.kod) : (j.fel || t('fel')));
       data = j;
       root.querySelector('.sok-typer').hidden = false;
       render();
     } catch (e) {
-      if (my === seq) list.innerHTML = `<p class="sok-msg sok-fel">${esc(e.message === 'Failed to fetch' ? 'Bokningen svarar inte just nu.' : e.message)}</p>`;
+      if (my === seq) list.innerHTML = `<p class="sok-msg sok-fel">${esc(e instanceof TypeError ? t('svarar') : e.message)}</p>`;
     }
   };
 
@@ -66,27 +73,27 @@
   const render = () => {
     if (!data) return;
     const { arrival, departure } = data.q;
-    const n = data.nights, nights = n === 1 ? '1 natt' : `${n} nätter`;
+    const n = data.nights, nights = n === 1 ? t('natt1') : t('natter_n', { n });
     const pools = data.pools.filter((p) => !typ || p.type === typ);
     const free = pools.filter((p) => p.price !== null).sort((a, b) => a.price - b.price);
     const no = pools.filter((p) => p.price === null);
-    let html = `<p class="sok-sum">${fmt(arrival)} – ${fmt(departure)} · ${nights} · ${free.length} av ${pools.length} lediga</p>`;
+    let html = `<p class="sok-sum">${fmt(arrival)} – ${fmt(departure)} · ${nights} · ${esc(t('avLediga', { a: free.length, b: pools.length }))}</p>`;
     html += free.map((p) => `
       <button type="button" class="sok-pool${only === p.id ? ' on' : ''}" data-id="${esc(p.id)}" aria-pressed="${only === p.id}">
         <span class="sok-dot z-${color(p)}" aria-hidden="true"></span>
-        <span class="sok-namn"><b>${esc(p.title)}</b>${p.sub ? `<small>${esc(p.sub)}</small>` : ''}</span>
-        <span class="sok-pris"><b>${kr(p.price)}</b><small>${p.objects.length ? `${p.objects.length} lediga på kartan` : 'ledigt'}</small></span>
+        <span class="sok-namn"><b>${esc(tr(p.title))}</b>${p.sub ? `<small>${esc(tr(p.sub))}</small>` : ''}</span>
+        <span class="sok-pris"><b>${kr(p.price)}</b><small>${esc(p.objects.length ? t('paKartan', { n: p.objects.length }) : t('ledigt'))}</small></span>
       </button>`).join('');
     if (no.length) {
-      html += `<p class="sok-rubrik">Går inte de här datumen</p>`;
+      html += `<p class="sok-rubrik">${esc(t('garInte'))}</p>`;
       html += no.map((p) => {
         const sat = /lör-lör/i.test(p.reason || '');
         return `<div class="sok-pool av"><span class="sok-dot z-${color(p)}" aria-hidden="true"></span>
-          <span class="sok-namn"><b>${esc(p.title)}</b><small>${esc(p.reason || 'Fullbokat')}</small></span>
-          ${sat ? '<button type="button" class="sok-lor">Sök lördag–lördag</button>' : ''}</div>`;
+          <span class="sok-namn"><b>${esc(tr(p.title))}</b><small>${esc(p.reason ? tr(p.reason) : t('fullbokat'))}</small></span>
+          ${sat ? `<button type="button" class="sok-lor">${esc(t('lorLor'))}</button>` : ''}</div>`;
       }).join('');
     }
-    html += `<p class="sok-not">Priset gäller hela vistelsen för ${data.q.adults} vuxna${data.q.childs ? ` och ${data.q.childs} barn` : ''}. Det slutliga priset ser du i bokningen.</p>`;
+    html += `<p class="sok-not">${esc(t('prisVuxna', { n: data.q.adults }) + (data.q.childs ? t('prisBarn', { n: data.q.childs }) : '') + t('prisSlut'))}</p>`;
     list.innerHTML = html;
     drawDots();
   };
@@ -95,7 +102,7 @@
     card.hidden = true;
     dots.innerHTML = data.pools.filter(visible).flatMap((p) => p.objects.map((o) =>
       `<button type="button" class="sok-prick z-${color(p)}" style="left:${o.x}%;top:${o.y}%" data-id="${esc(p.id)}" data-n="${esc(o.n)}"
-        aria-label="Plats ${esc(o.n)}, ${esc(p.title)}, ${kr(p.price)}"></button>`)).join('');
+        aria-label="${esc(t('plats'))} ${esc(o.n)}, ${esc(tr(p.title))}, ${kr(p.price)}"></button>`)).join('');
     mapBox.classList.toggle('har-urval', !!data);
   };
 
@@ -106,15 +113,15 @@
     btn.classList.add('vald');
     const n = data.nights;
     card.innerHTML = `
-      <button type="button" class="sok-stang" aria-label="Stäng">×</button>
-      <p class="eyebrow"><span class="sok-dot z-${color(p)}"></span> ${p.type === 'stuga' ? 'Stuga' : p.type === 'rum' ? 'Rum' : 'Plats'} ${esc(btn.dataset.n)}</p>
-      <h3>${esc(p.title)}</h3>
-      ${p.sub ? `<p class="sok-sub">${esc(p.sub)}</p>` : ''}
-      <p class="sok-kpris"><b>${kr(p.price)}</b> för ${n === 1 ? '1 natt' : `${n} nätter`}</p>
-      ${p.fee ? `<p class="sok-sub">Vill du ha just den här platsen: +${kr(p.fee)} för platsval.</p>` : ''}
-      <a class="btn btn-boka" href="${esc(BOOK)}" data-stat="Boka"${BOOK_EXT ? ' target="_blank" rel="noopener"' : ''}>Boka</a>
-      <p class="sok-sub">Öppnar bokningen. Välj ${fmt(data.q.arrival)} – ${fmt(data.q.departure)} där${p.fee ? ` och plats ${esc(btn.dataset.n)} på kartan` : ''}.</p>
-      ${p.page ? `<a class="sok-las" href="/${esc(p.page)}">Läs mer om ${esc(p.title)} →</a>` : ''}`;
+      <button type="button" class="sok-stang" aria-label="${esc(t('stang'))}">×</button>
+      <p class="eyebrow"><span class="sok-dot z-${color(p)}"></span> ${esc(t(p.type === 'stuga' ? 'stuga' : p.type === 'rum' ? 'rumEtt' : 'plats'))} ${esc(btn.dataset.n)}</p>
+      <h3>${esc(tr(p.title))}</h3>
+      ${p.sub ? `<p class="sok-sub">${esc(tr(p.sub))}</p>` : ''}
+      <p class="sok-kpris"><b>${kr(p.price)}</b> ${esc(t('for'))} ${esc(n === 1 ? t('natt1') : t('natter_n', { n }))}</p>
+      ${p.fee ? `<p class="sok-sub">${esc(t('platsval', { n: kr(p.fee) }))}</p>` : ''}
+      <a class="btn btn-boka" href="${esc(BOOK)}" data-stat="Boka"${BOOK_EXT ? ' target="_blank" rel="noopener"' : ''}>${esc(t('boka'))}</a>
+      <p class="sok-sub">${esc(t('oppnar', { d: `${fmt(data.q.arrival)} – ${fmt(data.q.departure)}` }) + (p.fee ? t('ochPlats', { n: btn.dataset.n }) : ''))}.</p>
+      ${p.page ? `<a class="sok-las" href="${esc((T.sidor || {})[p.page] || '/' + p.page)}">${esc(t('lasMer', { n: tr(p.title) }))}</a>` : ''}`;
     card.hidden = false;
   };
 

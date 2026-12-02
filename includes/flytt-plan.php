@@ -27,7 +27,7 @@ return [
       ['nasta', 'Bilderna i rätt storlek för mobil och dator', 'Mindre filer och snabbare sidor.', ''],
       ['nasta', 'Fakta om campingen till Google', 'Adress, telefon och öppettider i ett format som Google läser direkt.', ''],
       ['vantar', 'Tysk version', 'Hela sajten är översatt till tyska som utkast (1 374 texter) och syns här på testsidan under /de/. Den behöver läsas igenom av någon med tyska som modersmål innan den visas på dragso.se (se offerten).', '/de/'],
-      ['vantar', 'Nya Google-titlar för de stora sidorna', '14 förslag utifrån Search Console. Godkänn eller ändra dem längre upp på sidan.', '/flytt#titlar'],
+      ['pagar', 'Nya Google-titlar för de stora sidorna', 'Dina 13 godkända titlar och beskrivningar är inlagda på svenska, engelska och tyska (2 december). Kvar: startsidan, som du inte har svarat på än.', '/flytt#titlar'],
       ['nasta', 'Gallerier som du kan ändra själv', 'Lägga till, ta bort och flytta bilder på stugsidorna i redigeringsläget.', ''],
     ]],
     ['rubrik' => 'Bytet', 'punkter' => [

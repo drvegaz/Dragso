@@ -40,14 +40,13 @@ skarpt. Skriv till Mattias på svenska.
 - **14 förslag på Google-titlar** (`includes/titlar.php`) som Andreas godkänner på `/flytt`.
 - **Tyska:** hela sajten som AI-utkast, synlig på testsidan under /de/. **Ska döljas vid bytet** tills den är granskad.
 - **Engelska:** komplett.
+- **Andreas sa ja till offerten.** Google-titlarna (13) inlagda på sv/en/de, kartsökningen på tre språk.
 - **Session 2 (kväll):** jullänk i menyn nov–dec, menyn viker ihop sig när den inte får plats, dragsocamping.com → /en/
   (alla 60 gamla adresser), saknat typsnitt (IBM Plex Mono 500) tillagt. Svar till Andreas på jul, tid och dragsocamping.
 
 ## Väntar på Andreas (svaren kommer på /flytt, lagras i `cms/storage/flytt/svar.json` på testsidan)
 
-- Ja till offerten.
-- Google-titlarna. Lägg sedan in dem som `pages.<sida>.seoTitle` och `summary`, och gör tyska och engelska titlar till
-  huvudsidorna.
+- Startsidans Google-titel (de andra 13 är inlagda på tre språk 2026-12-02).
 - Genomgång av de flyttade sidorna: priser och datum för 2027, och motsägelser som Monark/Crescent.
 - Utrustningen i servicehusen och vad Östra 3 är (`DR_FEL_UTRUSTNING` i `felanmalan.php`).
 - Att felanmälans mejl kommer fram, eller SMTP-uppgifter.
@@ -58,9 +57,8 @@ Läs svaren så här: hämta `cms/storage/flytt/svar.json` från testsidan och s
 
 ## Nästa steg utan Andreas
 
-1. Kartsökningens texter på engelska och tyska (`omradeskarta.php`, `assets/js/boka-karta.js` har svenska inskrivet).
-2. Gallerier som går att ändra i redigeringsläget (cms-core steg 2, `C:\Web\cms-core\PLAN-bilder.md`). Synka sedan med
+1. Gallerier som går att ändra i redigeringsläget (cms-core steg 2, `C:\Web\cms-core\PLAN-bilder.md`). Synka sedan med
    `php C:\Web\cms-core\sync.php "C:\Web\Dragsö"`.
-3. Mindre versioner av bilder som laddas upp i CMS:et (cms-core).
+2. Mindre versioner av bilder som laddas upp i CMS:et (cms-core).
 
 Commit och push bara när Mattias ber om det. Ladda aldrig upp skarpt utan hans uttryckliga ja för just den uppladdningen.

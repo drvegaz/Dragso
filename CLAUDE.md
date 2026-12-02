@@ -115,6 +115,11 @@ därifrån. Ny sida: lägg till filen + `pages.<namn>` i site.json + raderna i b
     `cms/storage/i18n/languages.json`) tills Andreas har sagt ja och texten är granskad.
   - **Engelska** för de flyttade sidorna och "Mer om …" (468 texter, AI) inlagd 2026-12-02. Kopia i
     `tools/oversattning-en.json`. Hela sajten finns nu på engelska.
+  - **Andreas sa ja till offerten** (20 000 kr + moms) 2026-12-02.
+  - **Google-titlarna** (13 av 14, Andreas valde förslaget på alla) ligger som `seoTitle`/`summary` på testsidan, med engelska
+    och tyska versioner (godkända översättningar). Startsidans titel väntar på svar.
+  - **Kartsökningen på tre språk:** texterna i `includes/karta-sprak.php` (sidan + skriptet via `data-texter`). Bokningens
+    kategorinamn och orsaker är svenska från paxess och översätts med listan `termer` (hela ord). API:t ger `kod` vid fel.
   - **Jul i menyn:** "Jul & nyår" i julröd färg från 1 november till 31 december (`DR_JUL` i `includes/site.php`, ?jul visar
     den). Menyn byter till menyknappen när länkarna inte får plats (`.smal`, `assets/js/site.js`), t.ex. på engelska/tyska.
   - **dragsocamping.com** (egen engelsk WordPress, 54 sidor) ska bort (Andreas 2026-12-02). `dragsocamping.php` ger varje
