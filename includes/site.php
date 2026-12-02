@@ -102,11 +102,21 @@ function dr_img_from(string $path, string $fromPath, string $attrs = '', bool $l
 }
 
 // Bilden högst upp på en sida: pages.<sida>.image, annars första bilden i galleriet (samma val som includes/cabin.php).
-function dr_page_image_path(string $page): ?string {
+// $used = bilder som redan visas (dr_img_key): då väljs nästa bild ur galleriet, så att två kort inte får samma foto
+// (Skärgårdsbyn 4 och 3 har samma första bild, i två olika mappar). Finns ingen annan blir det den första ändå.
+function dr_page_image_path(string $page, array $used = []): ?string {
   if ($page === '') return null;
-  if ((string)(dr_get("pages.$page.image") ?? '') !== '') return "pages.$page.image";
-  foreach ((array)(dr_get("pages.$page.gallery") ?? []) as $i => $g) if ((string)($g['image'] ?? '') !== '') return "pages.$page.gallery.$i.image";
-  return null;
+  $paths = [];
+  if ((string)(dr_get("pages.$page.image") ?? '') !== '') $paths[] = "pages.$page.image";
+  foreach ((array)(dr_get("pages.$page.gallery") ?? []) as $i => $g) if ((string)($g['image'] ?? '') !== '') $paths[] = "pages.$page.gallery.$i.image";
+  foreach ($paths as $path) if (!in_array(dr_img_key((string)dr_get($path)), $used, true)) return $path;
+  return $paths[0] ?? null;
+}
+
+// Vad en bild är, för att se om två bilder är samma: filens innehåll om filen finns här, annars adressen.
+function dr_img_key(string $src): string {
+  $f = __DIR__ . '/../' . ltrim($src, '/');
+  return is_file($f) ? 'md5:' . md5_file($f) : $src;
 }
 
 // "från 700 kr" på sidans språk (ui.priceFrom med {pris}). Tusental som språket skriver dem: 2 000, 2,000, 2.000.
