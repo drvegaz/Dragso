@@ -63,7 +63,7 @@ footer a { color:var(--blue-d); }
 <header class="top"><div class="in">
   <a class="aw" href="https://www.arcticweb.se/" aria-label="Arctic Web"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 26 13 7l5 9 3-5 8 15Z" fill="#ffffff"/><path d="m13 7 3.2 5.8-3.2 2-3-2Z" fill="#035a92"/><path d="M21 11 29 26h-4.6l-5.9-11Z" fill="#ff6a3d"/></svg><span>Arctic Web</span></a>
   <h1>Nya dragso.se</h1>
-  <p>Pris och vad som ingår, som vi pratade om. Dagens sajt går på en gammal PHP-version och kan inte uppdateras utan att något går sönder, och det är en säkerhetsrisk. Nya sajten löser det, och ger samtidigt mer: lediga datum på stugorna, bilder och 360° inifrån, tysk och engelsk version och ett CMS där du ändrar allt själv.</p>
+  <p>Pris och vad som ingår, som vi pratade om. Dagens sajt går på en gammal PHP-version och kan inte uppdateras utan att något går sönder, och det är en säkerhetsrisk. Nya sajten löser det, och ger samtidigt mer: lediga datum på stugorna, mycket snabbare sidor på mobilen, tysk och engelsk version och ett CMS där du ändrar allt själv.</p>
 </div></header>
 <main>
   <div class="price">
@@ -78,6 +78,7 @@ footer a { color:var(--blue-d); }
     <li>QR-koderna fungerar som förut<small>Samma korta adresser. Felanmälan blir ett formulär i stället för 14, med servicehuset ifyllt från koden och möjlighet att bifoga foto.</small></li>
     <li>Lediga datum och priser på varje stugsida<small>Direkt från bokningen, tolv månader framåt.</small></li>
     <li>Bilder, planlösningar och 360° inifrån stugorna<small>Allt från dagens sajt följer med.</small></li>
+    <li>Snabb och säker utan tillägg att hålla uppdaterade<small>En stugsida laddar idag 39 skript och 38 stilmallar, på nya sajten 3 och 2, och sidan är en femtondel så stor. Det märks på mobilen, och Google ger snabba sidor en fördel. Inga WordPress-tillägg som behöver uppdateras eller kan bli en säkerhetslucka.</small></li>
     <li>Engelska och tyska<small>Hela sajten översatt till båda språken. Tyska är den största chansen till fler besök från Google.</small></li>
     <li>CMS där du ändrar allt själv<small>Texter, bilder (med bildbibliotek), gallerier, formulär, Google-titlar, banners och översättningar. Besöksstatistik utan cookies.</small></li>
     <li>Egen sökning på sajten när paxess API kommer<small>Datum och gäster, och en karta över området med lediga platser och stugor.</small></li>
