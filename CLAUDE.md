@@ -77,7 +77,9 @@ därifrån. Ny sida: lägg till filen + `pages.<namn>` i site.json + raderna i b
 - QR-koder och felanmälan (2026-12-02): Andreas kortlänkar (FV1–4, FO1–4, FC1–2, DU, FT, FTT, TF, ankomst, so, sb, ba, HG, icj1, review, c) är 302-regler i .htaccess, före språkreglerna (flera koder har två bokstäver). Felanmälan är ett formulär (felanmalan i formular-start.json) på `felanmalan.php`, som fyller i plats/vad från ?plats=v2 / ?vad=dusch; ersätter 14 SureForms-formulär. Sidan är dold för Google och sitemap (DR_HIDDEN_PAGES). Mottagare saknas tills Andreas svarat. /1 (skärmbild från WP) flyttas inte.
 - Omgjord import (2026-12-02 kväll): `hamta-sidor.py` tar nu med temats rubrikmoduler, fetstil (lista/underrubrik),
   bakgrundsbilder i CSS, knappar som länkknappar (`new_href`), hoppar över mobilkopior (vc_hidden-lg) och dubbletter.
-  `--bara a,b` gör bara de sidorna. Alla 49 textsidor är omgjorda på testsidan med engelska och tyska (gamla översättningar
+  `--bara a,b` gör bara de sidorna. Länkar i texten och bildrutor (dfd-info-banner) blir länkknappar; vaga länktexter
+  ("här", "Läs mer") får text efter adressen/sidan (`ETIKETT_ADRESS`, `ETIKETT_SIDA`, `SIDTITEL`); mobilkopior
+  (vc_hidden-lg, dfd_vc_hidden-lg) hoppas över men deras bilder behålls. Alla 49 textsidor är omgjorda på testsidan med engelska och tyska (gamla översättningar
   återanvända rad för rad där de passade, resten nyöversatt). Google-titlar/beskrivningar behölls från servern.
   Mallen: smal toppbild visas hel i texten, upprepad rubrik döljs, e-post/telefon blir länkar (`dr_link_text`).
 - Flyttade sidor (2026-12-02): 30 sidor från gamla dragso.se med samma adress (`tools/hamta-sidor.py` → sidfiler `<namn>.php`, `includes/sidor.php`, .htaccess-blocket "# Sidor från gamla sajten", `tools/sidor-import.json`; innehållet läggs in med `php tools/sidor-in.php <in> <ut> [ersätt,sidor]`). Mall `includes/textsida.php`: sections [{title, body, image?, imageAlt?}] (avsnitt med bild = ruta med bilden under

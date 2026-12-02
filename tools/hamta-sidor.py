@@ -129,6 +129,8 @@ class Blocks(HTMLParser):
         # Rader som är dolda på stor skärm (vc_hidden-lg) är mobilversionen av samma innehåll: hoppas över, annars kommer
         # texten två gånger (Midsommar, Inför ankomst m.fl.). depth = antal öppna element, hidden_at = där döljandet började.
         self.depth, self.hidden_at = 0, None
+        # Bildruta (dfd-info-banner: bild, rubrik som "RESTAURANG", osynlig länk över rutan) → en länkknapp.
+        self.banner = None
 
     def flush(self, kind):
         t = re.sub(r"[ \t\u00a0]+", " ", "".join(self.buf)).strip()
@@ -169,9 +171,35 @@ class Blocks(HTMLParser):
         a = dict(a)
         if tag not in VOID:
             self.depth += 1
-            if self.hidden_at is None and "vc_hidden-lg" in (a.get("class") or "").split():
+            if self.hidden_at is None and {"vc_hidden-lg", "dfd_vc_hidden-lg"} & set((a.get("class") or "").split()):
                 self.hidden_at = self.depth
-        if self.hidden_at is not None: return
+        if self.hidden_at is not None:
+            # Mobilkopian: texten hoppas över, men bilderna behålls (datorversionen kan sakna dem, t.ex. tidtabellen på
+            # Ankomst). Samma bild två gånger sorteras bort med bildavtrycket.
+            if tag == "img":
+                src = a.get("data-lazy-src") or a.get("data-src") or a.get("src") or ""
+                if "/wp-content/uploads/" in src: self.out.append(("img", original(src)))
+            if tag == "a" and re.search(r"/wp-content/uploads/.+\.(?:jpe?g|png|webp)$", a.get("href") or "", re.I):
+                self.out.append(("img", original(a.get("href"))))
+            for c in (a.get("class") or "").split():
+                if c in self.bg: self.out.append(("img", original(self.bg[c])))
+            return
+        if self.banner is None and tag == "div" and "dfd-info-banner" in (a.get("class") or "").split():
+            self.banner = {"depth": self.depth, "fields": {"title": [], "sub": [], "desc": []}, "field": None,
+                           "field_depth": 0, "href": "", "links": [], "link": None}
+            return
+        if self.banner is not None:
+            b, cls = self.banner, (a.get("class") or "").split()
+            if tag == "a":
+                if "full-box-link" in cls: b["href"] = a.get("href") or ""
+                else: b["link"] = [a.get("href") or "", []]
+            elif tag == "br" and b["field"]: b["fields"][b["field"]].append("\n")
+            elif tag == "img":
+                src = a.get("data-lazy-src") or a.get("data-src") or a.get("src") or ""
+                if "/wp-content/uploads/" in src: b["img"] = original(src)
+            for key, c in (("title", "info-box-title"), ("sub", "info-box-subtitle"), ("desc", "description")):
+                if c in cls and tag not in VOID: b["field"], b["field_depth"] = key, self.depth
+            return
         if tag in ("script", "style", "noscript", "svg"): self.skip += 1; return
         if self.skip: return
         for c in (a.get("class") or "").split():   # bakgrundsbild via CSS-klass, där raden börjar
@@ -207,6 +235,28 @@ class Blocks(HTMLParser):
             if was_hidden and self.depth == self.hidden_at: self.hidden_at = None
             self.depth = max(0, self.depth - 1)
             if was_hidden: return
+            if self.banner is not None and self.depth < self.banner["depth"]:
+                b, self.banner = self.banner, None
+                f = {k: re.sub(r"[ \t]+", " ", "".join(v)).strip() for k, v in b["fields"].items()}
+                if f["sub"] or f["desc"]:   # ruta med text: rubrik, text och länkarna
+                    if b.get("img"): self.out.append(("img", b["img"]))
+                    if f["title"]: self.out.append(("h", f["title"]))
+                    self.out.append(("p", "\n".join(x for x in (f["sub"], f["desc"]) if x)))
+                    for href, text in b["links"]: self.out.append(("btn", href, text))
+                    if b["href"]: self.out.append(("btn", b["href"], f["title"]))
+                elif b["href"]:   # bildruta: en länkknapp (utan rubrik, t.ex. appbutiker: knapptext efter adressen)
+                    self.out.append(("btn", b["href"], f["title"]))
+                return
+            if self.banner is not None:
+                b = self.banner
+                if tag == "a" and b["link"] is not None:
+                    href, text = b["link"]; b["link"] = None
+                    t = re.sub(r"\s+", " ", "".join(text)).strip()
+                    if href and t: b["links"].append((href, t))
+                if b["field"] and self.depth < b["field_depth"]: b["field"] = None
+                return
+        if self.banner is not None:
+            return
         if tag in ("script", "style", "noscript", "svg"): self.skip = max(0, self.skip - 1); return
         if self.skip: return
         if tag in ("strong", "b"): self.buf.append("\x02"); return
@@ -220,6 +270,11 @@ class Blocks(HTMLParser):
                 self.out.append(("btn", href, text))
                 self.link = None
                 return
+            # Övriga länkar i texten ("mer information hittar ni här", "Biljardgolf"): texten står kvar och länken
+            # blir också en länkknapp, så att adressen inte försvinner.
+            if text and href and not re.search(r"\.(pdf|jpe?g|png|webp)($|\?)", href, re.I) \
+                    and not href.startswith(("mailto:", "tel:", "#", "javascript:")):
+                self.out.append(("btn", href, text))
         if tag == "a" and self.link:
             href, start = self.link; self.link = None
             text = "".join(self.buf[start:]).replace("\x01", "").replace("\x02", "").strip()
@@ -235,6 +290,11 @@ class Blocks(HTMLParser):
             self.flush("h" if tag.startswith("h") else tag)
 
     def handle_data(self, d):
+        if self.banner is not None:
+            b = self.banner
+            if b["link"] is not None: b["link"][1].append(d)
+            elif b["field"]: b["fields"][b["field"]].append(d)
+            return
         if not self.skip and self.hidden_at is None: self.buf.append(d)
 
 
@@ -289,16 +349,80 @@ HUVUDSIDOR = {"": "", "kontakta-oss": "kontakt", "boka-online": "boka", "stugor"
               "stallplatser": "stallplatser", "omradeskarta": "omradeskarta"}
 
 
+# Knapptexter för länkar vars egen text inte säger något ("här", "HÄR", "Klicka Här!", hela meningar).
+ETIKETT_ADRESS = [(r"camping\.se/.*camping-key", "Om Camping Key Europe"), (r"fb\.me/|facebook\.com/events", "Evenemanget på Facebook"),
+                  (r"havsviken\.se/a-la-carte", "À la carte-meny (Havsviken)"), (r"havsviken\.se/lunch", "Lunchmeny (Havsviken)"),
+                  (r"blekingetrafiken\.se", "Skärgårdsbåtarna (Blekingetrafiken)"), (r"karlskrona\.se/.*idrott", "Idrott och motion i Karlskrona"),
+                  (r"dragsosportfishing", "Dragsö Sportfishing"), (r"havsviken\.se/?$", "Havsvikens hemsida"),
+                  (r"barnensgard", "Barnens gård"), (r"funplays", "Funplays"), (r"bodaborg", "Boda Borg"),
+                  (r"cyberzone", "Cyberzone"), (r"marinmuseum", "Marinmuseum"), (r"fabas\.se", "Fabas museer"),
+                  (r"blekingemuseum", "Blekinge museum"), (r"visitblekinge", "Visit Blekinge"), (r"wamoparken", "Wämöparken"),
+                  (r"xn--asp-una|aspö\.nu", "Aspö"), (r"blekingetrafiken\.se/reseinformation/skargardstrafik", "Skärgårdstrafiken"),
+                  (r"play\.google\.com.*hittaut", "Hitta ut i Google Play"), (r"apps\.apple\.com.*hittaut", "Hitta ut i App Store"),
+                  (r"play\.google\.com.*ark56", "ARK56 i Google Play"), (r"apple\.com.*ark56", "ARK56 i App Store")]
+ETIKETT_SIDA = {"uthyrning": "Alla uthyrningsobjekt", "kontakt": "Kontakta receptionen", "platsstorlekar": "Platsstorlekar",
+                "obokningsbara-platser": "Obokningsbara platser", "avbokning": "Avbokning", "information": "Information",
+                "biljardgolf": "Biljardgolf", "aventyrsminigolf": "Äventyrsminigolf", "sommarprogram": "Händer hos oss",
+                "aktiviteter": "Aktiviteter", "utflyktsmal-i-narheten": "Utflyktsmål i närheten"}
+
+
+# Sidornas namn (för knappar till dem): de flyttade sidorna och de egna.
+SIDTITEL = {"motorbat": "Motorbåt", "trampbat": "Trampbåt", "vattencykel": "Vattencykel", "cykel": "Cykel", "kanot": "Kanot",
+            "kajak": "Kajak", "sup": "SUP", "orlogsbyn": "Örlogsbyn", "stugsviter": "Stugsviter", "varldsarvsbyn": "Världsarvsbyn",
+            "fiskebyn": "Fiskebyn", "boende": "Boende", "camping": "Camping", "hitta-hit": "Hitta hit", "boka": "Boka"}
+
+
+def link_label(old, href, text):
+    """Texten på länkknappen: den egna texten om den är tydlig, annars efter adressen eller sidan."""
+    t = re.sub(r"\s+", " ", nice(text)).strip(" →».!")
+    vag = (not t or re.fullmatch(r"(klicka )?här|läs mer( här)?|tillbaka.*|.*klicka här|för frågor.*|kontakta (oss|receptionen)|https?://.*",
+                                  t, re.I) or len(t) > 45)
+    for pat, lab in ETIKETT_ADRESS:
+        if re.search(pat, old, re.I): return lab
+    if vag and href in ETIKETT_SIDA: return ETIKETT_SIDA[href]
+    if vag and href and not href.startswith("http"): return SIDTITEL.get(href, href.replace("-", " ").capitalize())
+    if vag and href.startswith("http"): return re.sub(r"^www\.", "", urllib.parse.urlparse(href).netloc)
+    if vag: return ""
+    return t[0].upper() + t[1:]
+
+
+def htaccess_map():
+    """Exakta omdirigeringar i .htaccess: gammal adress → ny sida (utan /)."""
+    out, wild = {}, []
+    for pat, dest in re.findall(r"^RewriteRule \^\(\?:([^)]*)\)/\?\$ /(\S*) \[R=30[12]", (ROOT / ".htaccess").read_text(encoding="utf-8"), re.M):
+        for alt in pat.split("|"):
+            alt = alt.replace("\\-", "-")
+            if alt.endswith("/.+"): wild.append((alt[:-3], dest))
+            else: out.setdefault(alt, dest)
+    return out, wild
+
+
+def resolve_path(path):
+    path = re.sub(r"^(?:\.\./)+", "", path.strip("/")).strip("/")
+    if path.startswith(("form/", "kontakta-oss/form")): return "kontakt"   # formulären → Kontakt
+    exact, wild = htaccess_map()
+    names = {n for n, _ in SIDOR.values()}
+    if path in SIDOR: return SIDOR[path][0]
+    for cand in (path, path.rsplit("/", 1)[-1]):
+        if cand in HUVUDSIDOR: return HUVUDSIDOR[cand]
+        if cand in exact: return exact[cand].strip("/").split("/")[-1] or ""
+        if cand in names or (ROOT / f"{cand}.php").exists(): return cand   # en sida på nya sajten
+    for pre, dest in wild:
+        if path.startswith(pre + "/"): return dest.strip("/")
+    return None
+
+
 def new_href(h):
     """Adressen på gamla sajten → nya sajten: sidans namn (dr_url), "boka", eller en extern adress som den är."""
     h = html.unescape(h or "").strip()
     if not h or h.startswith(("mailto:", "tel:", "#", "javascript:")): return ""
     if "boka.dragso.se" in h: return "boka"
+    h = re.sub(r"^(?:\.\./)+/*", "/", h)   # relativa adresser i WordPress, t.ex. "..//orlogsbyn/"
     m = re.match(r"^(?:https?://(?:www\.)?dragso\.se)?/(.*?)/?(?:[?#].*)?$", h)
     if m and (h.startswith("/") or "dragso.se" in h):
         path = m.group(1)
-        if path in SIDOR: return SIDOR[path][0]
-        if path in HUVUDSIDOR: return HUVUDSIDOR[path]
+        hit = resolve_path(path)
+        if hit is not None: return hit
         if path.startswith(("form/", "kontakta-oss/")): return "kontakt"
         return "https://www.dragso.se/" + path + ("/" if path else "")
     return h if h.startswith("http") else ""
@@ -367,9 +491,8 @@ def main():
                     images.append(b[1])
             elif k == "btn":
                 href = new_href(b[1])
-                label = nice(b[2]).strip(" →».")
-                label = label[0].upper() + label[1:] if label else label
-                if href and label and not any(l.get("href") == href for l in links):
+                label = link_label(b[1], href, b[2])
+                if href and label and href != name and not any(l.get("href") == href or l.get("label") == label for l in links):
                     links.append({"label": label, "href": href})
             elif k == "a":
                 if not any(l.get("src") == b[1] for l in links): links.append({"label": pdf_label(nice(b[2]), b[1]), "src": b[1]})

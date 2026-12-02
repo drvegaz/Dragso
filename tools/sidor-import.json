@@ -88,7 +88,12 @@
      "imageAlt": "Äventyrsminigolf, bild 4"
     }
    ],
-   "links": []
+   "links": [
+    {
+     "label": "Biljardgolf",
+     "href": "biljardgolf"
+    }
+   ]
   }
  },
  "bastuflotte": {
@@ -142,7 +147,7 @@
    ],
    "links": [
     {
-     "label": "Till havsvikens hemsida",
+     "label": "Havsvikens hemsida",
      "href": "https://www.havsviken.se/"
     },
     {
@@ -246,7 +251,16 @@
      "imageAlt": "Motorbåt, bild 4"
     }
    ],
-   "links": []
+   "links": [
+    {
+     "label": "Dragsö Sportfishing",
+     "href": "https://www.dragsosportfishing.se/"
+    },
+    {
+     "label": "Alla uthyrningsobjekt",
+     "href": "uthyrning"
+    }
+   ]
   }
  },
  "skargardstrafiken": {
@@ -281,7 +295,12 @@
     }
    ],
    "gallery": [],
-   "links": []
+   "links": [
+    {
+     "label": "Skärgårdsbåtarna (Blekingetrafiken)",
+     "href": "https://www.blekingetrafiken.se/om-oss/var-trafik/#skargardstrafik"
+    }
+   ]
   }
  },
  "pasklov": {
@@ -351,8 +370,20 @@
    ],
    "links": [
     {
+     "label": "Evenemanget på Facebook",
+     "href": "https://fb.me/e/2A5s5q2Va"
+    },
+    {
      "label": "Boka påsken online",
      "href": "boka"
+    },
+    {
+     "label": "À la carte-meny (Havsviken)",
+     "href": "https://www.havsviken.se/a-la-carte-lagsasong-2/"
+    },
+    {
+     "label": "Lunchmeny (Havsviken)",
+     "href": "https://www.havsviken.se/lunch/"
     }
    ]
   }
@@ -384,7 +415,7 @@
    ],
    "links": [
     {
-     "label": "Klicka här för att komma till Havsvikens hemsida!",
+     "label": "Havsvikens hemsida",
      "href": "https://www.havsviken.se/"
     }
    ]
@@ -439,32 +470,12 @@
      "imageAlt": "Ankomst på Dragsö, bild 5"
     },
     {
-     "image": "assets/img/sidor/ankomst-pa-dragso/06.jpg",
+     "image": "assets/img/sidor/ankomst-pa-dragso/10.jpg",
      "imageAlt": "Ankomst på Dragsö, bild 6"
     },
     {
-     "image": "assets/img/sidor/ankomst-pa-dragso/07.jpg",
-     "imageAlt": "Ankomst på Dragsö, bild 7"
-    },
-    {
-     "image": "assets/img/sidor/ankomst-pa-dragso/08.jpg",
-     "imageAlt": "Ankomst på Dragsö, bild 8"
-    },
-    {
-     "image": "assets/img/minigolf.jpg",
-     "imageAlt": "Ankomst på Dragsö, bild 9"
-    },
-    {
-     "image": "assets/img/sidor/ankomst-pa-dragso/09.jpg",
-     "imageAlt": "Ankomst på Dragsö, bild 10"
-    },
-    {
-     "image": "assets/img/sidor/ankomst-pa-dragso/10.jpg",
-     "imageAlt": "Ankomst på Dragsö, bild 11"
-    },
-    {
      "image": "assets/img/sidor/ankomst-pa-dragso/11.jpg",
-     "imageAlt": "Ankomst på Dragsö, bild 12"
+     "imageAlt": "Ankomst på Dragsö, bild 7"
     }
    ],
    "links": [
@@ -556,15 +567,7 @@
    "sections": [
     {
      "title": "",
-     "body": "Inför ankomst\n\nDet är snart dags för er vistelse hos oss, här kommer därför lite information inför er incheckning.\n\n• Parkera i incheckningsfickan på högersidan när ni anländer. Viktigt att inte köra fram till bommen då detta är enda inpassagen.\n• Incheckning är från kl. 15:00. Ibland har vi möjlighet att ta emot er tidigare men ring oss samma dag för att få besked.\n• Högsäsong: Anländer ni efter kl. 22:00 meddela receptionen i förväg. (Receptionen har öppet till 22:00)\n• Lågsäsong: Anländer ni efter kl. 16:30 meddela receptionen i förväg. (Receptionen har öppet till 16:30)\n• För att minska köbildning vid utcheckning, vänligen checka ut i receptionen innan ni flyttar ert fordon.\n• Vid incheckning av campingplats ha gärna ditt Camping Key Europe, Camping-ID eller legitimation redo.\n\nDet är snart dags för er vistelse hos oss, här kommer därför lite information inför er incheckning.\n\n• Parkera i incheckningsfickan på högersidan när ni anländer. Viktigt att inte köra fram till bommen då detta är enda inpassagen.\n• Incheckning är från kl. 15:00. Ibland har vi möjlighet att ta emot er tidigare men ring oss samma dag för att få besked.\n• Högsäsong: Anländer ni efter kl. 22:00 meddela receptionen i förväg. (Receptionen har öppet till 22:00)\n• Lågsäsong: Anländer ni efter kl. 16:30 meddela receptionen i förväg. (Receptionen har öppet till 16:30)\n• För att minska köbildning vid utcheckning, vänligen checka ut i receptionen innan ni flyttar ert fordon.\n• Vid incheckning av campingplats ha gärna ditt Camping Key Europe, Camping-ID eller legitimation redo."
-    },
-    {
-     "title": "Restaurang",
-     "body": "HÄNDER HOS OSS"
-    },
-    {
-     "title": "Aktiviteter",
-     "body": "UTFLYKTSMÅL"
+     "body": "Inför ankomst\n\nDet är snart dags för er vistelse hos oss, här kommer därför lite information inför er incheckning.\n\n• Parkera i incheckningsfickan på högersidan när ni anländer. Viktigt att inte köra fram till bommen då detta är enda inpassagen.\n• Incheckning är från kl. 15:00. Ibland har vi möjlighet att ta emot er tidigare men ring oss samma dag för att få besked.\n• Högsäsong: Anländer ni efter kl. 22:00 meddela receptionen i förväg. (Receptionen har öppet till 22:00)\n• Lågsäsong: Anländer ni efter kl. 16:30 meddela receptionen i förväg. (Receptionen har öppet till 16:30)\n• För att minska köbildning vid utcheckning, vänligen checka ut i receptionen innan ni flyttar ert fordon.\n• Vid incheckning av campingplats ha gärna ditt Camping Key Europe, Camping-ID eller legitimation redo."
     }
    ],
    "gallery": [
@@ -581,15 +584,28 @@
      "imageAlt": "Inför ankomst, bild 4"
     },
     {
-     "image": "assets/img/sidor/infor-ankomst/04.jpg",
-     "imageAlt": "Inför ankomst, bild 5"
-    },
-    {
      "image": "assets/img/sidor/infor-ankomst/05.jpg",
-     "imageAlt": "Inför ankomst, bild 6"
+     "imageAlt": "Inför ankomst, bild 5"
     }
    ],
-   "links": []
+   "links": [
+    {
+     "label": "Havsvikens hemsida",
+     "href": "https://www.havsviken.se/"
+    },
+    {
+     "label": "Händer hos oss",
+     "href": "sommarprogram"
+    },
+    {
+     "label": "Aktiviteter",
+     "href": "aktiviteter"
+    },
+    {
+     "label": "Utflyktsmål",
+     "href": "utflyktsmal-i-narheten"
+    }
+   ]
   }
  },
  "bokningsregler": {
@@ -650,8 +666,20 @@
    "gallery": [],
    "links": [
     {
+     "label": "Om Camping Key Europe",
+     "href": "https://www.camping.se/sv/Camping-Key-Europe/Allt-om-Camping-Key-Europe/"
+    },
+    {
      "label": "Läs mer om Camping ID",
      "href": "https://www.camping.se/sv/Info-Gastservice/Info/Camping-ID/"
+    },
+    {
+     "label": "Avbokning",
+     "href": "avbokning"
+    },
+    {
+     "label": "Platsstorlekar",
+     "href": "platsstorlekar"
     }
    ]
   }
@@ -672,7 +700,16 @@
     }
    ],
    "gallery": [],
-   "links": []
+   "links": [
+    {
+     "label": "Kontakta receptionen",
+     "href": "kontakt"
+    },
+    {
+     "label": "Alla uthyrningsobjekt",
+     "href": "uthyrning"
+    }
+   ]
   }
  },
  "trampbat": {
@@ -691,7 +728,16 @@
     }
    ],
    "gallery": [],
-   "links": []
+   "links": [
+    {
+     "label": "Kontakta receptionen",
+     "href": "kontakt"
+    },
+    {
+     "label": "Alla uthyrningsobjekt",
+     "href": "uthyrning"
+    }
+   ]
   }
  },
  "jobba-hos-oss": {
@@ -755,7 +801,7 @@
    ],
    "links": [
     {
-     "label": "Till vår fiskesida",
+     "label": "Dragsö Sportfishing",
      "href": "http://www.dragsosportfishing.se"
     }
    ]
@@ -798,7 +844,12 @@
      "imageAlt": "Biljardgolf, bild 5"
     }
    ],
-   "links": []
+   "links": [
+    {
+     "label": "Äventyrsminigolfbanan",
+     "href": "aventyrsminigolf"
+    }
+   ]
   }
  },
  "for-eftersasong": {
@@ -897,36 +948,36 @@
    ],
    "links": [
     {
-     "label": "Läs mer",
+     "label": "Motorbåt",
      "href": "motorbat"
     },
     {
-     "label": "Läs mer",
+     "label": "Trampbåt",
      "href": "trampbat"
     },
     {
-     "label": "Läs mer",
+     "label": "Vattencykel",
      "href": "vattencykel"
     },
     {
-     "label": "Läs mer",
+     "label": "Cykel",
      "href": "cykel"
     },
     {
-     "label": "Läs mer",
+     "label": "Kanot",
      "href": "kanot"
     },
     {
-     "label": "Läs mer",
+     "label": "Kajak",
      "href": "kajak"
     },
     {
-     "label": "Läs mer",
+     "label": "SUP",
      "href": "sup"
     },
     {
-     "label": "Läs mer",
-     "href": "https://www.dragso.se/havskajak/"
+     "label": "Aktiviteter",
+     "href": "aktiviteter"
     }
    ]
   }
@@ -947,7 +998,16 @@
     }
    ],
    "gallery": [],
-   "links": []
+   "links": [
+    {
+     "label": "Kontakta receptionen",
+     "href": "kontakt"
+    },
+    {
+     "label": "Alla uthyrningsobjekt",
+     "href": "uthyrning"
+    }
+   ]
   }
  },
  "information": {
@@ -1063,7 +1123,16 @@
     }
    ],
    "gallery": [],
-   "links": []
+   "links": [
+    {
+     "label": "Kontakta receptionen",
+     "href": "kontakt"
+    },
+    {
+     "label": "Alla uthyrningsobjekt",
+     "href": "uthyrning"
+    }
+   ]
   }
  },
  "utflyktsmal-i-narheten": {
@@ -1119,19 +1188,27 @@
      "imageAlt": "Utflyktsmål i närheten, bild 2"
     },
     {
-     "image": "assets/img/sidor/utflyktsmal-i-narheten/03.jpg",
-     "imageAlt": "Utflyktsmål i närheten, bild 3"
-    },
-    {
-     "image": "assets/img/sidor/utflyktsmal-i-narheten/04.jpg",
-     "imageAlt": "Utflyktsmål i närheten, bild 4"
-    },
-    {
      "image": "assets/img/sidor/utflyktsmal-i-narheten/05.jpg",
-     "imageAlt": "Utflyktsmål i närheten, bild 5"
+     "imageAlt": "Utflyktsmål i närheten, bild 3"
     }
    ],
    "links": [
+    {
+     "label": "Hitta ut i Google Play",
+     "href": "https://play.google.com/store/apps/details?id=se.oringen.hittaut&hl=sv"
+    },
+    {
+     "label": "Hitta ut i App Store",
+     "href": "https://apps.apple.com/se/app/hittaut/id1001572453"
+    },
+    {
+     "label": "ARK56 i Google Play",
+     "href": "https://play.google.com/store/apps/details?id=se.naturkartan.android.ark56&hl=sv"
+    },
+    {
+     "label": "ARK56 i App Store",
+     "href": "https://itunes.apple.com/us/app/ark56/id1374913581?l=sv&ls=1&mt=8"
+    },
     {
      "label": "Läs mer om att cykla",
      "href": "https://www.karlskrona.se/samhallsplanering-och-trafik/att-resa-till-fr%C3%A5n-och-inom-karlskrona/cykla-i-karlskrona/cykelvagar-och-parkeringar/"
@@ -1141,51 +1218,47 @@
      "href": "uthyrning"
     },
     {
-     "label": "Läs mer",
+     "label": "Barnens gård",
      "href": "http://www.barnensgard.se"
     },
     {
-     "label": "Läs mer",
+     "label": "Funplays",
      "href": "https://funplays.com/sv/karlskrona"
     },
     {
-     "label": "Läs mer",
+     "label": "Boda Borg",
      "href": "http://bodaborg.se/anlaggningar/karlskrona/"
     },
     {
-     "label": "Läs mer",
+     "label": "Cyberzone",
      "href": "https://cyberzone.se/"
     },
     {
-     "label": "Läs mer",
+     "label": "Marinmuseum",
      "href": "https://www.marinmuseum.se/"
     },
     {
-     "label": "Läs mer",
+     "label": "Fabas museer",
      "href": "https://www.fabas.se/vara-museer/"
     },
     {
-     "label": "Läs mer",
+     "label": "Blekinge museum",
      "href": "http://www.blekingemuseum.se/"
     },
     {
-     "label": "Läs mer",
-     "href": "http://www.fabas.se/vara-museer/"
-    },
-    {
-     "label": "Läs mer",
+     "label": "Visit Blekinge",
      "href": "https://www.visitblekinge.se/utforska-blekinge"
     },
     {
-     "label": "Läs mer",
+     "label": "Wämöparken",
      "href": "https://www.karlskrona.se/kultur-fritid-och-turism/natur-och-friluftsliv/wamoparken/"
     },
     {
-     "label": "Läs mer",
+     "label": "Aspö",
      "href": "http://xn--asp-una.nu/"
     },
     {
-     "label": "Läs mer",
+     "label": "Skärgårdsbåtarna (Blekingetrafiken)",
      "href": "https://www.blekingetrafiken.se/reseinformation/skargardstrafik/"
     }
    ]
@@ -1209,7 +1282,7 @@
    "gallery": [],
    "links": [
     {
-     "label": "Till vår fiskesida",
+     "label": "Dragsö Sportfishing",
      "href": "http://www.dragsosportfishing.se"
     }
    ]
@@ -1239,15 +1312,16 @@
     },
     {
      "title": "Beer pong",
-     "body": "55 Minuter 100:- Förhandsbokas hela timmar.\n\nVid frågor eller om ni vill boka.\nKontakta Havsvikens Restaurang +46 (0) 733 777 670  info@havsviken.se\n\nVälkomna till Havsvikens underbara terrass!\n\nHavsvikens restaurangs terrass erbjuder en härlig miljö precis vi Dragsös stora badplats.\nHär kan ni spela Shuffleboard, Dart och Beer Pong som aktiviteter.\nHär kan ni även köpa mat eller lättare tilltugg både från Restaurangen och Beach Loungen.\nHavsvikens Restaurang har fullständiga rättigheter även på Terrassen."
-    },
-    {
-     "title": "Beer pong",
      "body": "55 Minuter 100:- Förhandsbokas hela timmar.\n\nVid frågor eller om ni vill boka.\nKontakta Havsvikens Restaurang +46 (0) 733 777 670  info@havsviken.se"
     }
    ],
    "gallery": [],
-   "links": []
+   "links": [
+    {
+     "label": "Alla uthyrningsobjekt",
+     "href": "uthyrning"
+    }
+   ]
   }
  },
  "returnofgrim": {
@@ -1345,14 +1419,14 @@
    "links": [
     {
      "label": "Bokningsförfrågan",
-     "href": "https://www.dragso.se/../form/konferens/"
+     "href": "kontakt"
     },
     {
      "label": "Boka online",
      "href": "boka"
     },
     {
-     "label": "Se Havsvikens hemsida",
+     "label": "Havsvikens hemsida",
      "href": "http://havsviken.se"
     }
    ]
@@ -1397,7 +1471,7 @@
      "href": "kontakt"
     },
     {
-     "label": "Se Havsvikens hemsida",
+     "label": "Havsvikens hemsida",
      "href": "http://havsviken.se"
     }
    ]
@@ -1440,6 +1514,22 @@
     {
      "title": "Gör en förfrågan",
      "body": "Priserna varierar beroende på stugtyp, för aktuell tillgänglighet och prisuppgift maila till info@dragso.se eller ring 0455-15354. Du kan hyra per månad, vecka eller dygn.\n\nFör att hyra företagsboende behöver man ha ett organisationsnummer.\n\nHar vi fullt? Se våra andra boendealternativ för företag!\n\nHotell På Hörnet ligger i Karlskrona centrum, med väl tilltagna rum och med trevlig atmosfär.\n\nÄr ni flera som behöver boende? Då är detta det perfekta alternativet! En hel villa med upp till 8 sovplatser.\nVillan ligger i Nättraby nära E22:an. Med ett riktigt förmånligt pris. Kontakta oss för mer information."
+    },
+    {
+     "title": "Örlogsbyn",
+     "body": "Åtta toppmoderna stugor med smart planlösning Elbilsladdare mm.\nStugorna har allt som kan tänkas att behövas. Dusch och toalett, Fullutrustat kök tv,tvättmaskin mm. Sovplaterna är fördelade med ett master bedroom med dubbelsäng eller två singelsängar på andra våningen. Elbils laddning ingår."
+    },
+    {
+     "title": "Stugsvit",
+     "body": "Fem designade stugsviter. Retro, SvartVit, Berg, Glas och Skärgård\nStugorna har allt som kan tänkas att behövas. Dusch och toalett, Fullutrustat kök tv mm. Sovplaterna är fördelade med ett master bedroom med dubbelsäng eller två singelsängar. Sovloft med två singelsängar samt bäddsoffa i vardagsrummet ."
+    },
+    {
+     "title": "Luxusstuga",
+     "body": "Stugby med tio stycken självhushållsstugor.\nI varje sovrum finns två sängar och två nedfällbara pullmansängar. I varje vardagsrum finns en bäddsoffa. Stugorna har dusch, toalett, TV, fullutrustat kök med diskmaskin, m.m."
+    },
+    {
+     "title": "Självhushållsstuga",
+     "body": "Stugby med fem självhushållsstugor\nI varje sovrum finns två våningssängar och i varje vardagsrum en bäddsoffa. Stugorna har dusch och toalett, TV, fullutrustat kök, m.m."
     }
    ],
    "gallery": [
@@ -1466,12 +1556,20 @@
      "href": "https://www,pahornet.se/"
     },
     {
+     "label": "Läs mer om Örlogsbyn",
+     "href": "orlogsbyn"
+    },
+    {
+     "label": "Läs mer om stugsviten",
+     "href": "stugsviter"
+    },
+    {
      "label": "Läs mer om luxusstugan",
-     "href": "https://www.dragso.se/luxus-sjalvhushallsstuga/"
+     "href": "varldsarvsbyn"
     },
     {
      "label": "Läs mer om självhushållsstugan",
-     "href": "https://www.dragso.se/sjalvhushallsstuga/"
+     "href": "fiskebyn"
     }
    ]
   }
@@ -1539,7 +1637,7 @@
      "href": "bastuflotte"
     },
     {
-     "label": "Läs mer om Sportfisket här!",
+     "label": "Dragsö Sportfishing",
      "href": "https://www.dragsosportfishing.se/"
     },
     {
@@ -1601,7 +1699,16 @@
     }
    ],
    "gallery": [],
-   "links": []
+   "links": [
+    {
+     "label": "Kontakta receptionen",
+     "href": "kontakt"
+    },
+    {
+     "label": "Alla uthyrningsobjekt",
+     "href": "uthyrning"
+    }
+   ]
   }
  },
  "skattjakt": {
@@ -1667,7 +1774,11 @@
     },
     {
      "label": "För & eftersäsong",
-     "href": "https://www.dragso.se/camping/for-eftersasong/"
+     "href": "for-eftersasong"
+    },
+    {
+     "label": "Information",
+     "href": "information"
     }
    ]
   }
@@ -1760,7 +1871,12 @@
      "imageAlt": "Seniorläger, bild 5"
     }
    ],
-   "links": []
+   "links": [
+    {
+     "label": "Kontakta receptionen",
+     "href": "kontakt"
+    }
+   ]
   }
  },
  "stadning": {
@@ -1917,11 +2033,15 @@
    ],
    "links": [
     {
+     "label": "Idrott och motion i Karlskrona",
+     "href": "https://www.karlskrona.se/kultur-fritid-och-turism/idrott-och-motion/"
+    },
+    {
      "label": "Bokningsförfrågan",
      "href": "kontakt"
     },
     {
-     "label": "Se Havsvikens hemsida",
+     "label": "Havsvikens hemsida",
      "href": "http://havsviken.se"
     }
    ]
