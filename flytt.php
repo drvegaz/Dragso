@@ -69,6 +69,9 @@ h1 { font-size:clamp(2rem,5vw,2.8rem); } h2 { font-size:1.55rem; margin:52px 0 6
 .saved { font-size:.88rem; color:var(--muted); } .saved.err { color:#a33224; }
 .files { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; } .files a { display:block; } .files img { width:120px; height:90px; object-fit:cover; border-radius:6px; border:1px solid var(--line); }
 .files .pdf { display:inline-flex; align-items:center; height:90px; padding:0 14px; border:1px solid var(--line); border-radius:6px; color:var(--blue-d); }
+.reply { background:var(--blue-s); border-radius:8px; padding:12px 16px; margin-top:10px; }
+.reply b { font-size:.85rem; color:var(--blue-d); } .reply p { margin:4px 0 0; color:var(--ink); }
+.reply a { color:var(--blue-d); }
 footer { max-width:980px; margin:56px auto 0; padding:20px 20px 60px; color:var(--muted); font-size:.88rem; border-top:1px solid var(--line); }
 </style>
 </head>
@@ -99,6 +102,7 @@ footer { max-width:980px; margin:56px auto 0; padding:20px 20px 60px; color:var(
     <div class="files"><?php foreach ((array)($s['filer'] ?? []) as $f): $u = '/api/flytt.php?fil=' . rawurlencode($f); ?>
       <?= str_ends_with($f, '.pdf') ? '<a class="pdf" href="' . h($u) . '" target="_blank">PDF</a>' : '<a href="' . h($u) . '" target="_blank"><img src="' . h($u) . '" alt="Uppladdad bild"></a>' ?>
     <?php endforeach; ?></div>
+    <?php if (!empty($q['mattias'])): ?><div class="reply"><b>Mattias svarar</b><?php foreach (preg_split('/\n\s*\n/', $q['mattias']) as $para): ?><p><?= nl2br(h(trim($para)), false) ?></p><?php endforeach; ?></div><?php endif; ?>
     <div class="q-foot">
       <button type="button" class="btn" data-save disabled>Spara</button>
       <?php if (!empty($q['bild'])): ?><label class="btn ghost">Ladda upp bild<input type="file" accept="image/*,application/pdf" hidden data-file></label><?php endif; ?>

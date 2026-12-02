@@ -21,6 +21,7 @@ $langs = cms_languages();
       <?php foreach ((array)dr_get('nav') as $i => $item): ?>
       <a href="<?= h(dr_url($item['page'])) ?>"<?= $item['page'] === $current || ($item['page'] === 'boende' && $current === 'orlogsbyn') ? ' aria-current="page"' : '' ?><?= dr_attr("nav.$i.label") ?>><?= dr_t("nav.$i.label") ?></a>
       <?php endforeach; ?>
+      <?php if (dr_halloweek()): ?><a href="<?= h(DR_HALLOWEEK['url']) ?>" class="nav-halloweek">Halloweek</a><?php endif; ?>
     </nav>
     <div class="head-tools">
       <?php if (count($langs) > 1): ?>

@@ -126,6 +126,14 @@ function dr_notices(): array {
   return $out;
 }
 
+// Halloweek har en egen sajt. Länken syns sist i menyn från 1 september till och med 7 november (Andreas önskemål
+// 2026-12-02). ?halloweek visar den när som helst, för att se hur det ser ut.
+const DR_HALLOWEEK = ['url' => 'https://halloweek.se/', 'from' => '09-01', 'to' => '11-07'];
+function dr_halloweek(): bool {
+  $md = date('m-d');
+  return isset($_GET['halloweek']) || ($md >= DR_HALLOWEEK['from'] && $md <= DR_HALLOWEEK['to']);
+}
+
 // Sidor som inte ska synas i Google eller i sitemap (t.ex. felanmälan, som man når via QR-koder).
 const DR_HIDDEN_PAGES = ['felanmalan'];
 

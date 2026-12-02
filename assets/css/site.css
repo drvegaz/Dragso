@@ -532,3 +532,6 @@ body { margin: 0; }
 .sida-lankar a:hover { border-color: var(--hav); }
 .sida-aside .num a { font-size: 1.05rem; }
 @media (max-width: 920px) { .sida { grid-template-columns: 1fr; gap: 32px; } .sida .aside { position: static; } }
+
+/* Halloweek i menyn (1 sep–7 nov, se DR_HALLOWEEK i includes/site.php). */
+.mainnav .nav-halloweek::before { content: "🎃"; margin-right: .3em; }
