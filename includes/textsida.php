@@ -49,7 +49,7 @@ foreach ($gallery as $i => $g) { $idx[$i] = count($photos); $photos[] = ['src' =
       <section>
         <div class="bild-rutor">
           <?php foreach ($gallery as $i => $g): ?>
-          <button type="button" class="bild-ruta" data-bild="<?= $idx[$i] ?>"><?= dr_img("$p.gallery.$i.image") ?></button>
+          <button type="button" class="bild-ruta" data-bild="<?= $idx[$i] ?>"><?= dr_img("$p.gallery.$i.image", '', true, '(max-width: 700px) 50vw, 260px') ?></button>
           <?php endforeach; ?>
         </div>
       </section>

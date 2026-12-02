@@ -48,7 +48,7 @@ $p = 'pages.aktiviteter';
   <?php foreach (['sauna', 'golf', 'terrace'] as $n => $s): $s_ = "$p.$s"; ?>
   <div class="band<?= $n % 2 ? ' band-alt' : '' ?>">
     <div class="wrap split<?= $n % 2 ? ' flip' : '' ?>">
-      <?= dr_img("$s_.image") ?>
+      <?= dr_img("$s_.image", '', true, '(max-width: 700px) 100vw, 420px') ?>
       <div class="prose">
         <?= dr_text("$s_.eyebrow", 'p', ' class="eyebrow"') ?>
         <?= dr_text("$s_.title", 'h2') ?>

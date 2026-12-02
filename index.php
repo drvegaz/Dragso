@@ -47,7 +47,7 @@ $p = 'pages.start';
       <div class="paths">
         <?php foreach ((array)dr_get("$p.stay.cards") as $i => $c): $c_ = "$p.stay.cards.$i"; ?>
         <a class="path" href="<?= h(dr_url($c['page'])) ?>">
-          <div class="ph"><?= dr_img("$c_.image") ?></div>
+          <div class="ph"><?= dr_img("$c_.image", '', true, '(max-width: 700px) 100vw, 420px') ?></div>
           <div class="body"><?= dr_text("$c_.tag", 'p', ' class="from"') ?><?= dr_text("$c_.name", 'h3') ?><?= dr_text("$c_.text", 'p') ?><?= dr_text("$c_.label", 'span', ' class="go"') ?></div>
         </a>
         <?php endforeach; ?>
@@ -64,7 +64,7 @@ $p = 'pages.start';
       </div>
       <div class="mosaic">
         <?php foreach ((array)dr_get("$p.life.tiles") as $i => $t): $t_ = "$p.life.tiles.$i"; ?>
-        <figure class="tile<?= ['big', '', '', 'wide'][$i % 4] ? ' ' . ['big', '', '', 'wide'][$i % 4] : '' ?>"><?= dr_img("$t_.image") ?><figcaption><?= dr_text("$t_.name", 'b') ?><?= dr_text("$t_.text") ?></figcaption></figure>
+        <figure class="tile<?= ['big', '', '', 'wide'][$i % 4] ? ' ' . ['big', '', '', 'wide'][$i % 4] : '' ?>"><?= dr_img("$t_.image", '', true, '(max-width: 700px) 100vw, 50vw') ?><figcaption><?= dr_text("$t_.name", 'b') ?><?= dr_text("$t_.text") ?></figcaption></figure>
         <?php endforeach; ?>
       </div>
     </div>

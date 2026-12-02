@@ -29,7 +29,7 @@ $p = 'pages.boende';
         <?php foreach ($group['items'] as $i => $s): $s_ = "$g_.items.$i"; ?>
         <article class="stay">
           <?php if ($s['image'] !== ''): ?>
-          <div class="pic"><?= dr_img("$s_.image") ?></div>
+          <div class="pic"><?= dr_img("$s_.image", '', true, '(max-width: 700px) 100vw, 420px') ?></div>
           <?php else: ?>
           <div class="pic none"><?= dr_ui('noImage') ?></div>
           <?php endif; ?>

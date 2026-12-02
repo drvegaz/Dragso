@@ -58,11 +58,33 @@ function dr_ui(string $key, string $tag = 'span', string $attrs = ''): string {
   return dr_text("ui.$key", $tag, $attrs);
 }
 
+// Mindre versioner av bilderna i assets/img (tools/bildstorlekar.py): assets/storlek/<sökväg>-<bredd>.webp.
+const DR_IMG_WIDTHS = [480, 960, 1600];
+
+// srcset för en bild i assets/img, om de mindre versionerna finns. Originalet är största steget. Tom sträng för
+// uppladdade bilder och i redigeringsläget (där byts src när man väljer en ny bild, och då får srcset inte stå kvar).
+function dr_srcset(string $src): string {
+  static $w = [];
+  $src = ltrim($src, '/');
+  if (!str_starts_with($src, 'assets/img/') || isset($_GET['edit'])) return '';
+  $base = dirname(__DIR__);
+  $stem = 'assets/storlek/' . preg_replace('/\.[a-z]+$/i', '', substr($src, strlen('assets/img/')));
+  $set = [];
+  foreach (DR_IMG_WIDTHS as $x) if (is_file("$base/$stem-$x.webp")) $set[] = "/$stem-$x.webp {$x}w";
+  if (!$set) return '';
+  $w[$src] ??= (int)(@getimagesize("$base/$src")[0] ?? 0);
+  if ($w[$src] > 0) $set[] = '/' . $src . ' ' . $w[$src] . 'w';
+  return implode(', ', $set);
+}
+
 // Bild med utbytbar källa och bildbeskrivning. $path = sökvägen till bilden; beskrivningen ligger i <sökväg>Alt.
-function dr_img(string $path, string $attrs = '', bool $lazy = true): string {
+// $sizes = hur bred bilden visas (för srcset), t.ex. "(max-width: 700px) 50vw, 320px" för en liten ruta.
+function dr_img(string $path, string $attrs = '', bool $lazy = true, string $sizes = '100vw'): string {
   $src = (string)(dr_get($path) ?? '');
   $alt = (string)(dr_get($path . 'Alt') ?? '');
-  return '<img src="/' . h(ltrim($src, '/')) . '" alt="' . h($alt) . '"' . ($lazy ? ' loading="lazy"' : '')
+  $set = dr_srcset($src);
+  return '<img src="/' . h(ltrim($src, '/')) . '"' . ($set !== '' ? ' srcset="' . h($set) . '" sizes="' . h($sizes) . '"' : '')
+    . ' alt="' . h($alt) . '"' . ($lazy ? ' loading="lazy"' : '')
     . ' data-cms-img="' . h($path) . '" data-cms-alt="' . h($path . 'Alt') . '"' . $attrs . '>';
 }
 

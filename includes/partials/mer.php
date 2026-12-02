@@ -14,7 +14,7 @@ if (empty($mer['sections'])) return;
     <div class="mer-grid">
       <?php foreach ($mer['sections'] as $i => $s): $s_ = "$m.sections.$i"; ?>
       <article>
-        <?php if (($s['image'] ?? '') !== ''): ?><?= dr_img("$s_.image", ' class="mer-bild"') ?><?php endif; ?>
+        <?php if (($s['image'] ?? '') !== ''): ?><?= dr_img("$s_.image", ' class="mer-bild"', true, '(max-width: 700px) 100vw, 420px') ?><?php endif; ?>
         <?php if (($s['title'] ?? '') !== ''): ?><?= dr_text("$s_.title", 'h3') ?><?php endif; ?>
         <div class="prose"<?= dr_attr("$s_.body", true) ?>><?= dr_fill(dr_body_html((string)($s['body'] ?? ''))) ?></div>
       </article>

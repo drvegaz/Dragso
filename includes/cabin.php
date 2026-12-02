@@ -64,13 +64,13 @@ $tag360 = '<span class="tag360" aria-hidden="true">360°</span>';
         if ($rest || $plan || $tours): $shown = array_slice($rest, 0, 6, true); $more = count($rest) - count($shown); ?>
         <div class="bild-rutor">
           <?php foreach ($shown as $i => $g): $last = $more > 0 && $i === array_key_last($shown); ?>
-          <button type="button" class="bild-ruta<?= $last ? ' mer' : '' ?>" data-bild="<?= $idx[$i] ?>"><?= dr_img("$p.gallery.$i.image") ?><?php if ($last): ?><span class="ruta-text">+<?= $more ?></span><?php endif; ?></button>
+          <button type="button" class="bild-ruta<?= $last ? ' mer' : '' ?>" data-bild="<?= $idx[$i] ?>"><?= dr_img("$p.gallery.$i.image", '', true, '(max-width: 700px) 50vw, 260px') ?><?php if ($last): ?><span class="ruta-text">+<?= $more ?></span><?php endif; ?></button>
           <?php endforeach; ?>
           <?php if ($plan): ?>
-          <button type="button" class="bild-ruta plan" data-bild="<?= $planIdx ?>"><?= dr_img("$p.plan.image") ?><span class="ruta-text"><?= dr_t('ui.floorPlan') ?></span></button>
+          <button type="button" class="bild-ruta plan" data-bild="<?= $planIdx ?>"><?= dr_img("$p.plan.image", '', true, '(max-width: 700px) 50vw, 260px') ?><span class="ruta-text"><?= dr_t('ui.floorPlan') ?></span></button>
           <?php endif; ?>
           <?php if ($tours): $first = $tours[0]['scenes'][0]; ?>
-          <button type="button" class="bild-ruta v360" data-360="0"><img src="/<?= h(ltrim((string)$first['image'], '/')) ?>" alt="" loading="lazy"><span class="ruta-text"><?= $tag360 ?><?= dr_t('ui.tour360') ?></span></button>
+          <button type="button" class="bild-ruta v360" data-360="0"><?php $set360 = dr_srcset((string)$first['image']); ?><img src="/<?= h(ltrim((string)$first['image'], '/')) ?>"<?= $set360 !== '' ? ' srcset="' . h($set360) . '" sizes="(max-width: 700px) 50vw, 260px"' : '' ?> alt="" loading="lazy"><span class="ruta-text"><?= $tag360 ?><?= dr_t('ui.tour360') ?></span></button>
           <?php endif; ?>
         </div>
         <?php endif; ?>
