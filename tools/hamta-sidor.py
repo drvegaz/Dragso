@@ -116,6 +116,9 @@ def ahash(data):
     return sum(1 << i for i, v in enumerate(px) if v > avg)
 
 
+VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
+
+
 class Blocks(HTMLParser):
     """Sidans innehåll i ordning: ('h', text), ('p', text), ('li', text), ('row', text), ('img', src), ('a', href, text), ('iframe', src)."""
     def __init__(self, bg=None):
@@ -123,6 +126,9 @@ class Blocks(HTMLParser):
         self.out, self.buf, self.stack, self.skip, self.cells, self.link = [], [], [], 0, None, None
         self.bg = bg or {}   # CSS-klass (vc_custom_…) → bakgrundsbild
         self.btn = None      # pågående knapp/länk som ska bli en länkknapp: (href, position i buf)
+        # Rader som är dolda på stor skärm (vc_hidden-lg) är mobilversionen av samma innehåll: hoppas över, annars kommer
+        # texten två gånger (Midsommar, Inför ankomst m.fl.). depth = antal öppna element, hidden_at = där döljandet började.
+        self.depth, self.hidden_at = 0, None
 
     def flush(self, kind):
         t = re.sub(r"[ \t\u00a0]+", " ", "".join(self.buf)).strip()
@@ -161,6 +167,11 @@ class Blocks(HTMLParser):
 
     def handle_starttag(self, tag, a):
         a = dict(a)
+        if tag not in VOID:
+            self.depth += 1
+            if self.hidden_at is None and "vc_hidden-lg" in (a.get("class") or "").split():
+                self.hidden_at = self.depth
+        if self.hidden_at is not None: return
         if tag in ("script", "style", "noscript", "svg"): self.skip += 1; return
         if self.skip: return
         for c in (a.get("class") or "").split():   # bakgrundsbild via CSS-klass, där raden börjar
@@ -191,6 +202,11 @@ class Blocks(HTMLParser):
             if src and not src.startswith("about:"): self.out.append(("iframe", src))
 
     def handle_endtag(self, tag):
+        if tag not in VOID:
+            was_hidden = self.hidden_at is not None
+            if was_hidden and self.depth == self.hidden_at: self.hidden_at = None
+            self.depth = max(0, self.depth - 1)
+            if was_hidden: return
         if tag in ("script", "style", "noscript", "svg"): self.skip = max(0, self.skip - 1); return
         if self.skip: return
         if tag in ("strong", "b"): self.buf.append("\x02"); return
@@ -219,7 +235,7 @@ class Blocks(HTMLParser):
             self.flush("h" if tag.startswith("h") else tag)
 
     def handle_data(self, d):
-        if not self.skip: self.buf.append(d)
+        if not self.skip and self.hidden_at is None: self.buf.append(d)
 
 
 def nice(t):
@@ -365,6 +381,9 @@ def main():
                 elif "boka.dragso.se" in src: links.append({"label": "Sök datum och se priser i bokningen", "href": "boka"})
         push()
         sections = tidy(sections)
+        # Samma avsnitt två gånger (WordPress visade olika kopior på olika skärmstorlekar): bara det första.
+        seen = set()
+        sections = [x for x in sections if not ((x["title"], x["body"]) in seen or seen.add((x["title"], x["body"])))]
         # En ensam första rad som bara är sidans namn ("Bokningsregler", "Bastuflotte med badtunna") är en rubrik från
         # WordPress-mallen, inte text.
         if sections and not sections[0]["title"] and "\n" not in sections[0]["body"] and len(sections[0]["body"]) <= 60 \

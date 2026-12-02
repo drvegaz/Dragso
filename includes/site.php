@@ -187,8 +187,10 @@ function dr_notices(): array {
 function dr_link_text(string $safe): string {
   if (isset($_GET['edit'])) return $safe;
   $safe = preg_replace('/(?<![\w.@\/-])([\w.+-]+@[\w-]+(?:\.[\w-]+)+)(?![\w@])/u', '<a href="mailto:$1">$1</a>', $safe);
-  return preg_replace_callback('/(?<![\w+\/.-])((?:\+46\s?|0)\d{1,3}(?:[\s-]?\d{2,3}){2,3})(?![\w-])/u',
-    fn($m) => '<a href="' . h(str_starts_with($m[1], '+') ? 'tel:+' . preg_replace('/\D+/', '', $m[1]) : dr_tel($m[1])) . '">' . $m[1] . '</a>', $safe);
+  // Inte efter ett kolon eller en siffra (klockslag som 08:00-1700) och minst 8 siffror, annars är det inget nummer.
+  return preg_replace_callback('/(?<![\w+\/.:-])((?:\+46\s?|0)\d{1,3}(?:(?:\s?[-–]\s?|\s)?\d{2,3}){2,3})(?![\w:-])/u',
+    fn($m) => strlen((string)preg_replace('/\D+/', '', $m[1])) < 8 ? $m[1]
+      : '<a href="' . h(str_starts_with($m[1], '+') ? 'tel:+' . preg_replace('/\D+/', '', $m[1]) : dr_tel($m[1])) . '">' . $m[1] . '</a>', $safe);
 }
 
 function dr_body_html(string $text): string {
