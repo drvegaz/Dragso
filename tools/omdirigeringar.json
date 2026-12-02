@@ -2290,13 +2290,17 @@
    "adress": "/husbaten/",
    "källa": "sida",
    "resultat": "ok",
-   "steg": 0,
-   "slut": "/husbaten/",
+   "steg": 1,
+   "slut": "/boende",
    "fel": "",
    "kedja": [
     [
-     200,
+     301,
      "/husbaten/"
+    ],
+    [
+     200,
+     "/boende"
     ]
    ]
   },

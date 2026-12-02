@@ -1367,52 +1367,6 @@
    "karta": false
   },
   {
-   "path": "husbaten",
-   "title": "Husbåten",
-   "klick": 55,
-   "seoTitle": "Husbåten - Dragsö Camping & Stugby i Karlskrona skärgård",
-   "seoDesc": "",
-   "ord": 178,
-   "till": "/husbaten",
-   "hur": "samma",
-   "andel": 59,
-   "kat": "ny",
-   "status": "klar",
-   "kvar": [],
-   "bilder": [
-    {
-     "old": "https://www.dragso.se/wp-content/uploads/2018/12/DSC_0160-2.jpg",
-     "new": "assets/img/stugor/husbaten/02.jpg"
-    },
-    {
-     "old": "https://www.dragso.se/wp-content/uploads/2018/12/DSC_0158-e1550050940382.jpg",
-     "new": "assets/img/stugor/husbaten/01.jpg"
-    },
-    {
-     "old": "https://www.dragso.se/wp-content/uploads/2018/12/DSC_0159-e1544536674297.jpg",
-     "new": "assets/img/stugor/husbaten/03.jpg"
-    },
-    {
-     "old": "https://www.dragso.se/wp-content/uploads/2018/12/DSC_0156-e1544536700740.jpg",
-     "new": "assets/img/stugor/husbaten/04.jpg"
-    },
-    {
-     "old": "https://www.dragso.se/wp-content/uploads/2018/12/DSC_0151-e1544536717563.jpg",
-     "new": "assets/img/stugor/husbaten/05.jpg"
-    },
-    {
-     "old": "https://www.dragso.se/wp-content/uploads/2018/12/DSC_0150-2-e1544536730123.jpg",
-     "new": "assets/img/stugor/husbaten/06.jpg"
-    }
-   ],
-   "saknas": [],
-   "pdf": [],
-   "360": [],
-   "formular": false,
-   "video": false,
-   "karta": false
-  },
-  {
    "path": "luxus-sjalvhushallsstuga",
    "title": "Världsarvsbyn",
    "klick": 50,

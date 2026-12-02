@@ -49,6 +49,8 @@ QR = {"ankomst-pa-dragso", "returnofgrim", "aktiviteter/sommarprogram", "shuffle
 SHORT = ["HG", "TF", "FC1", "FC2", "FO1", "FO2", "FO3", "FO4", "FV1", "FV2", "FV3", "FV4", "FTT", "FT", "DU", "so",
          "icj1", "review", "ankomst", "sb", "ba", "1", "c"]
 SKIP = {"test", "exempelsida", "footer", "360-2", "social-media"}   # sidor som inte är riktigt innehåll
+# Sidor som tagits bort med avsikt och inte ska flyttas (visas inte i listan). Adressen leder vidare enligt .htaccess.
+BORTTAGNA = {"husbaten"}   # såld 2026-12-02, /husbaten → /boende
 
 
 def get(url, binary=False, retries=3):
@@ -170,7 +172,16 @@ def main():
     ap.add_argument("--gsc", default="C:/Web/Dragso_Search-2026-12-02/Sidor.csv")
     ap.add_argument("--ny", default="http://localhost:8766")
     ap.add_argument("--fresh", action="store_true")
+    ap.add_argument("--fran-json", action="store_true", help="bygg om listan och siffrorna från tools/flyttlista.json utan att hämta något")
     a = ap.parse_args()
+    if a.fran_json:
+        data = json.loads((ROOT / "tools/flyttlista.json").read_text(encoding="utf-8"))
+        data["sidor"] = [r for r in data["sidor"] if r["path"] not in BORTTAGNA and r["path"].split("/")[-1] not in SKIP]
+        (ROOT / "tools/flyttlista.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+        write_html(data)
+        write_status(data)
+        print("ombyggd från tools/flyttlista.json:", len(data["sidor"]), "sidor")
+        return
 
     # Gamla sidor
     pages_raw = []
@@ -234,7 +245,7 @@ def main():
     texts = {}
     out = []
     for path, (p, body) in sorted(rendered.items(), key=lambda kv: -gsc.get(kv[0], 0)):
-        if path.split("/")[-1] in SKIP or path in SKIP: continue
+        if path.split("/")[-1] in SKIP or path in SKIP or path in BORTTAGNA: continue
         y = p.get("yoast_head_json") or {}
         old_t = re.sub(r"(Warning|Notice|Deprecated): .*? on line \d+", " ", text_of(body))   # PHP-varningar från WordPress
         to, how = target(path, rules, new_pages)
@@ -300,14 +311,19 @@ def main():
             "pdf": [{"url": d["source_url"], "titel": html.unescape(d["title"]["rendered"]), "datum": d["date"][:10]} for d in pdf_lib]}
     (ROOT / "tools/flyttlista.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
     write_html(data)
+    write_status(data)
+    c = Counter(r["status"] for r in out)
+    print("status:", dict(c), "| bilder hittade", sum(len(r["bilder"]) for r in out), "saknas", sum(len(r["saknas"]) for r in out), "| PDF i biblioteket", len(pdf_lib))
+
+
+def write_status(data):
     # Siffrorna till framstegssidan (flytt.php).
+    out, pdf_n = data["sidor"], len(data["pdf"])
     cs = Counter(r["status"] for r in out)
     (ROOT / "includes/flytt-status.json").write_text(json.dumps({
         "skapad": data["skapad"], "sidor": len(out), "klar": cs.get("klar", 0), "delvis": cs.get("delvis", 0),
         "bygga": cs.get("bygga", 0), "bilderOk": sum(len(r["bilder"]) for r in out),
-        "bilder": sum(len(r["bilder"]) + len(r["saknas"]) for r in out), "pdf": len(pdf_lib)}, ensure_ascii=False, indent=1), encoding="utf-8")
-    c = Counter(r["status"] for r in out)
-    print("status:", dict(c), "| bilder hittade", sum(len(r["bilder"]) for r in out), "saknas", sum(len(r["saknas"]) for r in out), "| PDF i biblioteket", len(pdf_lib))
+        "bilder": sum(len(r["bilder"]) + len(r["saknas"]) for r in out), "pdf": pdf_n}, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
 STATUS = {"klar": ("Klar", "ok"), "delvis": ("Delvis", "warn"), "bygga": ("Ska flyttas", "todo"), "saknas": ("Saknas", "bad"), "extern": ("Extern länk", "info")}
