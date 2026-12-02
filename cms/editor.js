@@ -364,7 +364,7 @@
     if (libCache) libCache.then(items => { const it = items.find(i => i.p === p); if (it) it.alt = v; }).catch(() => {});
   }
 
-  function openLibrary({ current, onPick }) {
+  function openLibrary({ current, onPick, onClose }) {
     closePop();
     const cur = plainPath(current);
     const back = document.createElement('div');
@@ -390,7 +390,7 @@
     const grid = $('.cms-lib-grid'), info = $('.cms-lib-info'), q = $('input[type=search]'), folder = $('select'), unused = $('input[type=checkbox]');
     const useBtn = $('[data-x=use]');
     let items = [], sel = null;
-    const close = () => { back.remove(); if (pop && pop.box === back) pop = null; };
+    const close = () => { back.remove(); if (pop && pop.box === back) pop = null; if (onClose) onClose(); };
     pop = { box: back, onClose: close };
     const dir = (p) => p.includes('/') ? p.slice(0, p.lastIndexOf('/')) : '';
     const name = (p) => p.slice(p.lastIndexOf('/') + 1);
@@ -463,6 +463,195 @@
       } catch (e) { toast(e.message, true); }
       finally { up.disabled = false; up.textContent = 'Ladda upp ny…'; file.value = ''; }
     };
+  }
+
+  // ---- Gallerier (bildlistor) ----
+  // 'image_lists' i config.php, t.ex. 'pages.*.gallery'. Webbplatsen märker galleriet med data-cms-gallery="<sökväg>";
+  // där visas knappen "Ändra bilderna". Rutan: dra eller flytta med pilarna, ta bort, skriv bildbeskrivningar, lägg
+  // till från webbplatsen eller ladda upp flera nya (också genom att dra in filer). Klar = en ändring (Ångra fungerar).
+  // Sidor som ritas av servern visar det nya galleriet först efter publicering, så det står i knappen och i toasten.
+  const IMAGE_LIST_MAX = 100;
+  let galleryPatterns = [];
+  const buildGalleryPatterns = () => {
+    galleryPatterns = (session.imageLists || []).map(p => new RegExp('^' + p.split('.')
+      .map(s => s === '*' ? '[^.]+' : s === '#' ? '\\d+' : s.replace(/[.*+?^${}()|[\]\\-]/g, '\\$&')).join('\\.') + '$'));
+  };
+  const isGallery = (path) => !!path && galleryPatterns.some(re => re.test(path));
+  const changedGalleries = new Set();
+
+  function galleryButtons() {
+    document.querySelectorAll('[data-cms-gallery]').forEach(el => {
+      const path = el.dataset.cmsGallery;
+      if (!isGallery(path)) return;
+      let b = el.querySelector(':scope > .cms-gallery-btn');
+      if (!b) {
+        if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
+        b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'cms-gallery-btn';
+        b.dataset.cmsGalleryBtn = path;
+        el.prepend(b);
+      }
+      const n = (get(path) || []).length;
+      b.textContent = (n ? `Ändra bilderna (${n})` : 'Lägg till bilder') + (changedGalleries.has(path) ? ' · syns efter publicering' : '');
+    });
+  }
+
+  function openGallery(path) {
+    closePop();
+    const old = Array.isArray(get(path)) ? get(path) : [];
+    let list = old.map(b => ({ image: String(b.image || ''), imageAlt: String(b.imageAlt || '') }));
+    const back = document.createElement('div');
+    back.className = 'cms-modal-back';
+    back.innerHTML = `
+      <div class="cms-modal cms-lib cms-gal" role="dialog" aria-modal="true" aria-labelledby="cms-gal-h">
+        <div class="cms-modal-head"><strong id="cms-gal-h">Bilderna i galleriet</strong><button class="cms-btn cms-ghost" data-x="cancel" aria-label="Stäng">✕</button></div>
+        <div class="cms-lib-tools">
+          <button class="cms-btn cms-pri" data-x="upload">Ladda upp bilder…</button>
+          <button class="cms-btn" data-x="lib">Välj från webbplatsen…</button>
+          <input type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
+          <span class="cms-hint">Dra bilderna för att ändra ordningen, eller dra in bilder från datorn. Den första bilden visas först.</span>
+        </div>
+        <div class="cms-gal-grid" role="list"></div>
+        <div class="cms-lib-foot"><span class="cms-lib-count"></span><button class="cms-btn" data-x="cancel">Avbryt</button><button class="cms-btn cms-pri" data-x="ok">Klar</button></div>
+      </div>`;
+    document.body.appendChild(back);
+    const $ = (s) => back.querySelector(s);
+    const grid = $('.cms-gal-grid'), file = $('input[type=file]'), up = $('[data-x=upload]');
+    const thumb = (p) => API + '?action=thumb&p=' + encodeURIComponent(plainPath(p));
+    const name = (p) => p.slice(p.lastIndexOf('/') + 1);
+    let busy = false, dragFrom = null;
+
+    const count = () => {
+      const missing = list.filter(b => !b.imageAlt.trim()).length;
+      $('.cms-lib-count').textContent = `${list.length} ${list.length === 1 ? 'bild' : 'bilder'}` + (missing ? ` · ${missing} utan bildbeskrivning` : '');
+    };
+    function render(focusIdx) {
+      count();
+      grid.innerHTML = list.length ? list.map((b, i) => `
+        <div class="cms-gal-item" role="listitem" data-i="${i}">
+          <div class="cms-gal-img" draggable="true" title="Dra för att flytta"><img src="${escapeHtml(thumb(b.image))}" alt="" loading="lazy" decoding="async"><span>${i + 1}</span></div>
+          <input class="cms-in${b.imageAlt.trim() ? '' : ' cms-gal-tom'}" type="text" maxlength="300" value="${escapeHtml(b.imageAlt)}" placeholder="Bildbeskrivning" aria-label="Bildbeskrivning för bild ${i + 1} (${escapeHtml(name(b.image))})" title="${escapeHtml(name(b.image))}">
+          <div class="cms-row">
+            <button class="cms-btn" data-x="left" title="Flytta fram"${i === 0 ? ' disabled' : ''}>←</button>
+            <button class="cms-btn" data-x="right" title="Flytta bak"${i === list.length - 1 ? ' disabled' : ''}>→</button>
+            <span class="cms-grow"></span>
+            <button class="cms-btn cms-danger" data-x="del" title="Ta bort ur galleriet (bilden finns kvar på webbplatsen)">Ta bort</button>
+          </div>
+        </div>`).join('') : '<p class="cms-hint">Galleriet är tomt. Ladda upp bilder eller välj bland bilderna på webbplatsen.</p>';
+      if (focusIdx !== undefined) grid.querySelector(`[data-i="${focusIdx}"] input`)?.focus();
+    }
+    const add = (items) => {
+      const have = new Set(list.map(b => b.image));
+      const fresh = items.filter(it => !have.has(it.image));
+      const room = IMAGE_LIST_MAX - list.length;
+      if (fresh.length > room) toast(`Max ${IMAGE_LIST_MAX} bilder i ett galleri.`, true);
+      list = list.concat(fresh.slice(0, Math.max(0, room)));
+      if (fresh.length < items.length) toast('Bilden finns redan i galleriet.');
+      render();
+      grid.lastElementChild?.scrollIntoView({ block: 'nearest' });
+    };
+    const move = (from, to) => { if (to < 0 || to >= list.length || from === to) return; const [b] = list.splice(from, 1); list.splice(to, 0, b); render(); };
+
+    async function uploadFiles(files) {
+      files = [...files].filter(f => /^image\/(jpeg|png|webp)$/.test(f.type));
+      if (!files.length) return toast('Endast JPG, PNG och WebP stöds.', true);
+      if (busy) return;
+      busy = true; up.disabled = true;
+      const done = [];
+      try {
+        for (let i = 0; i < files.length; i++) {
+          up.textContent = `Laddar upp ${i + 1} av ${files.length}…`;
+          const fd = new FormData();
+          fd.append('file', files[i]);
+          try { const d = await api('upload', null, fd); done.push({ image: plainPath(d.path), imageAlt: '' }); }
+          catch (e) { toast(`${files[i].name}: ${e.message}`, true); }
+        }
+      } finally {
+        busy = false; up.disabled = false; up.textContent = 'Ladda upp bilder…'; file.value = '';
+        libCache = null;
+      }
+      if (done.length) { add(done); toast(done.length === 1 ? 'Bilden är uppladdad. Skriv en bildbeskrivning.' : `${done.length} bilder är uppladdade. Skriv en bildbeskrivning till var och en.`); }
+    }
+
+    const close = () => back.remove();
+    const cancel = () => {
+      if (JSON.stringify(list) !== JSON.stringify(old.map(b => ({ image: String(b.image || ''), imageAlt: String(b.imageAlt || '') })))
+        && !confirm('Vill du stänga utan att spara ändringarna i galleriet?')) return;
+      close();
+    };
+    const ok = () => {
+      if (busy) return toast('Vänta tills uppladdningen är klar.', true);
+      const next = list.map(b => ({ image: b.image, imageAlt: b.imageAlt.replace(/\s+/g, ' ').trim() }));
+      close();
+      if (JSON.stringify(next) === JSON.stringify(old)) return;
+      const before = new Map(old.map(b => [b.image, b.imageAlt]));
+      next.forEach(b => { if (b.imageAlt && b.imageAlt !== before.get(b.image)) rememberAlt(b.image, b.imageAlt); });
+      changedGalleries.add(path);
+      change(path, old, next);
+      galleryButtons();
+      toast('Galleriet är ändrat. Det syns på sidan när du har publicerat.');
+    };
+
+    grid.addEventListener('input', (e) => {
+      const it = e.target.closest('.cms-gal-item');
+      if (!it) return;
+      list[+it.dataset.i].imageAlt = e.target.value;
+      e.target.classList.toggle('cms-gal-tom', !e.target.value.trim());
+      count();
+    });
+    grid.addEventListener('click', (e) => {
+      const b = e.target.closest('button[data-x]'), it = e.target.closest('.cms-gal-item');
+      if (!b || !it) return;
+      const i = +it.dataset.i;
+      if (b.dataset.x === 'left') move(i, i - 1);
+      if (b.dataset.x === 'right') move(i, i + 1);
+      if (b.dataset.x === 'del') { list.splice(i, 1); render(); }
+    });
+    // Dra och släpp: en bild i galleriet flyttas, filer från datorn laddas upp.
+    grid.addEventListener('dragstart', (e) => {
+      const it = e.target.closest('.cms-gal-item');
+      if (!it || !e.target.closest('.cms-gal-img')) return;
+      dragFrom = +it.dataset.i;
+      e.dataTransfer.effectAllowed = 'move';
+      e.dataTransfer.setData('text/plain', String(dragFrom));
+      it.classList.add('cms-gal-drag');
+    });
+    grid.addEventListener('dragend', () => { dragFrom = null; grid.querySelectorAll('.cms-gal-drag, .cms-gal-over').forEach(x => x.classList.remove('cms-gal-drag', 'cms-gal-over')); });
+    back.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      const it = e.target.closest('.cms-gal-item');
+      grid.querySelectorAll('.cms-gal-over').forEach(x => { if (x !== it) x.classList.remove('cms-gal-over'); });
+      if (it && dragFrom !== null) it.classList.add('cms-gal-over');
+      back.querySelector('.cms-gal').classList.toggle('cms-gal-filer', dragFrom === null);
+    });
+    back.addEventListener('dragleave', (e) => { if (e.target === back) back.querySelector('.cms-gal').classList.remove('cms-gal-filer'); });
+    back.addEventListener('drop', (e) => {
+      e.preventDefault();
+      back.querySelector('.cms-gal').classList.remove('cms-gal-filer');
+      if (dragFrom === null) { if (e.dataTransfer.files.length) uploadFiles(e.dataTransfer.files); return; }
+      const it = e.target.closest('.cms-gal-item');
+      const to = it ? +it.dataset.i : list.length - 1;
+      const from = dragFrom;
+      dragFrom = null;
+      move(from, to);
+    });
+
+    up.onclick = () => file.click();
+    file.onchange = () => uploadFiles(file.files);
+    $('[data-x=lib]').onclick = () => {
+      back.hidden = true;
+      openLibrary({ current: '', onPick: (it) => add([{ image: it.p, imageAlt: it.alt || '' }]), onClose: () => { back.hidden = false; } });
+    };
+    back.querySelectorAll('[data-x=cancel]').forEach(b => b.onclick = cancel);
+    $('[data-x=ok]').onclick = ok;
+    back.addEventListener('click', (e) => { if (e.target === back) cancel(); });
+    back.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); cancel(); }
+      if (e.key === 'Enter' && e.target.matches('.cms-gal-item input')) { e.preventDefault(); ok(); }
+    });
+    render();
+    up.focus();
   }
 
   // ---- Så syns sidan på Google ----
@@ -644,6 +833,14 @@
       // Alt+klick följer länken. Webbläsaren skulle annars ladda ner sidan (Alt+klick = spara länk).
       const a = e.target.closest('a[href]');
       if (a) { e.preventDefault(); e.stopPropagation(); followLink(a); }
+      return;
+    }
+    const gal = e.target.closest('[data-cms-gallery-btn]');
+    if (gal) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (editing) finishInline(true);
+      openGallery(gal.dataset.cmsGalleryBtn);
       return;
     }
     const add = e.target.closest('[data-cms-addlink]');
@@ -937,6 +1134,25 @@
         .cms-lib-big { width: 96px; flex: none; } .cms-lib-big img { max-height: 72px; }
         .cms-lib-info p { flex: 1 1 60%; font-size: 13px; }
       }
+      .cms-gallery-btn { position: absolute; top: 8px; right: 8px; z-index: 5; padding: 8px 14px; border: 0; border-radius: 8px; background: #2563EB; color: #fff;
+        font: 600 14px/1.2 system-ui, -apple-system, 'Segoe UI', sans-serif; box-shadow: 0 4px 14px rgba(0,0,0,.25); cursor: pointer; }
+      .cms-gallery-btn:hover { background: #1D4ED8; }
+      body:not(.cms-on) .cms-gallery-btn { display: none; }
+      [data-cms-gallery]:empty, [data-cms-gallery]:has(> .cms-gallery-btn:only-child) { min-height: 56px; }
+      .cms-gal-grid { flex: 1; min-height: 0; overflow: auto; padding: 14px 20px; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; align-content: start; }
+      .cms-gal-grid > p { grid-column: 1 / -1; }
+      .cms-gal-item { display: flex; flex-direction: column; gap: 6px; padding: 6px; border: 2px solid transparent; border-radius: 8px; background: #F9FAFB; }
+      .cms-gal-item .cms-row { margin: 0; gap: 4px; }
+      .cms-gal-item .cms-btn { padding: 4px 8px; }
+      .cms-gal-img { position: relative; cursor: grab; }
+      .cms-gal-img img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 5px; background: #E5E7EB; display: block; pointer-events: none; }
+      .cms-gal-img span { position: absolute; top: 6px; left: 6px; min-width: 22px; padding: 1px 6px; border-radius: 999px; background: rgba(17,24,39,.75); color: #fff; font-size: 12px; text-align: center; }
+      .cms-gal-tom { border-color: #F59E0B !important; background: #FFFBEB !important; }
+      .cms-gal-drag { opacity: .4; }
+      .cms-gal-over { border-color: #2563EB; background: #EFF6FF; }
+      .cms-gal-filer .cms-gal-grid { outline: 3px dashed #2563EB; outline-offset: -10px; background: #EFF6FF; }
+      .cms-gal .cms-lib-tools .cms-hint { flex: 1 1 260px; margin: 0; }
+      @media (max-width: 760px) { .cms-modal-back:has(.cms-gal) { padding: 0; } .cms-gal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 10px; gap: 8px; } }
       .cms-modal .ui { display: inline-block; padding: 0 6px; border: 1px solid #D1D5DB; border-radius: 4px; background: #F9FAFB; font-size: 13px; white-space: nowrap; }
       .cms-err { margin: 0; color: #B91C1C; font-size: 13px; }
       .cms-err:empty { display: none; }
@@ -981,6 +1197,7 @@
     user = s.user;
     csrf = s.csrf;
     buildLinkPatterns();
+    buildGalleryPatterns();
     const d = await api('load');
     window.SITE = d.site;
     version = d.version;
@@ -990,6 +1207,8 @@
     rerender();
     restoreDraft();
     focusFromUrl();
+    galleryButtons();
+    addEventListener('cms:change', galleryButtons);
 
     addEventListener('click', onClick, true);
     addEventListener('keydown', (e) => {

@@ -61,11 +61,13 @@ function dr_ui(string $key, string $tag = 'span', string $attrs = ''): string {
 // Mindre versioner av bilderna i assets/img (tools/bildstorlekar.py): assets/storlek/<sökväg>-<bredd>.webp.
 const DR_IMG_WIDTHS = [480, 960, 1600];
 
-// srcset för en bild i assets/img, om de mindre versionerna finns. Originalet är största steget. Tom sträng för
-// uppladdade bilder och i redigeringsläget (där byts src när man väljer en ny bild, och då får srcset inte stå kvar).
+// srcset för en bild i assets/img, om de mindre versionerna finns, och för bilder som laddats upp i CMS:et
+// (cms_srcset, cms-core 1.18). Originalet är största steget. Tom sträng för andra bilder och i redigeringsläget
+// (där byts src när man väljer en ny bild, och då får srcset inte stå kvar).
 function dr_srcset(string $src): string {
   static $w = [];
   $src = ltrim($src, '/');
+  if (str_starts_with($src, 'uploads/cms/')) return cms_srcset($src);
   if (!str_starts_with($src, 'assets/img/') || isset($_GET['edit'])) return '';
   $base = dirname(__DIR__);
   $stem = 'assets/storlek/' . preg_replace('/\.[a-z]+$/i', '', substr($src, strlen('assets/img/')));

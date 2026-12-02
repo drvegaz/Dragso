@@ -175,6 +175,7 @@ return [
   // Knappar och korta texter som syns på många sidor.
   'open_roots' => ['ui'],
   'link_lists' => ['footer.links'],
+  'image_lists' => ['pages.*.gallery'],   // gallerierna på stugsidorna och de flyttade sidorna
 
   // Språk: svenska är huvudspråket. "value" (t.ex. "2,8 km") översätts, så att decimaltecknet blir rätt.
   'language' => 'sv',

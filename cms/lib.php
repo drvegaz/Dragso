@@ -53,6 +53,9 @@ const CONFIG_DEFAULTS = [
   'open_roots' => [],
   // Länklistor som redaktören får lägga till, ändra, flytta och ta bort i. * = valfri nyckel, # = valfritt index.
   'link_lists' => [],
+  // Bildlistor (gallerier) där redaktören får lägga till, ta bort och flytta bilder, t.ex. 'pages.*.gallery'.
+  // Varje bild är { image, imageAlt }. Webbplatsen märker galleriet med data-cms-gallery="<sökväg till listan>".
+  'image_lists' => [],
   // Hämta förhandsbilder för YouTube-länkar vid publicering (sparas i uploads/cms/youtube/).
   'youtube_thumbs' => false,
   // Webbplatser med flera sidfiler (t.ex. PHP-sidor): ['index.php' => 'Startsida', 'om.php' => 'Om oss'].
@@ -220,7 +223,7 @@ function path_matches(array $path, string $pattern): bool {
 
 // Listor som redaktören får lägga till och ta bort i: länklistorna från config plus modulernas listor.
 function free_lists(): array {
-  $out = array_fill_keys(config()['link_lists'], 'validate_links');
+  $out = array_fill_keys(config()['link_lists'], 'validate_links') + array_fill_keys(config()['image_lists'], 'validate_image_list');
   foreach (modules() as $mod) $out += $mod['lists'] ?? [];
   return $out;
 }
@@ -299,6 +302,38 @@ function validate_links($list): void {
       throw new InvalidArgumentException("Ogiltig länktext i $where");
     if (!is_string($l['href']) || mb_strlen($l['href']) > 500 || !valid_href($l['href']))
       throw new InvalidArgumentException("Ogiltig adress i $where (använd t.ex. #/priser, https://…, mailto:… eller tel:…)");
+  }
+}
+
+// srcset för en bild som laddats upp i redigeringsläget (uploads/cms/), med de mindre versionerna som sparades vid
+// uppladdningen (UPLOAD_SIZES i upload.php) och originalet som största steg. Tom sträng för andra bilder, för bilder
+// som laddades upp innan versionerna fanns, och i redigeringsläget (där byts src och då får srcset inte stå kvar).
+// Exempel: echo '<img src="/' . h($src) . '" srcset="' . h(cms_srcset($src)) . '" sizes="100vw" alt="…">';
+function cms_srcset(string $src): string {
+  $src = ltrim($src, '/');
+  if (!preg_match('#^uploads/cms/([^/]+)\.(webp|jpe?g|png)$#i', $src, $m) || isset($_GET['edit'])) return '';
+  $set = [];
+  foreach ([480, 960, 1600] as $x) if (is_file(UPLOAD_DIR . "/storlek/{$m[1]}-$x.webp")) $set[] = "/uploads/cms/storlek/{$m[1]}-$x.webp {$x}w";
+  if (!$set) return '';
+  $w = (int)(@getimagesize(ROOT . '/' . $src)[0] ?? 0);
+  if ($w > 0) $set[] = "/$src {$w}w";
+  return implode(', ', $set);
+}
+
+const IMAGE_LIST_MAX = 100;
+
+// Ett galleri: en lista med { image, imageAlt }, där image är en bild på webbplatsen (valid_image_path) och
+// imageAlt bildbeskrivningen (får vara tom). Ordningen och antalet är fria.
+function validate_image_list($list): void {
+  if (!is_array($list) || !array_is_list($list)) throw new InvalidArgumentException('Ogiltig lista med bilder');
+  if (count($list) > IMAGE_LIST_MAX) throw new InvalidArgumentException('Max ' . IMAGE_LIST_MAX . ' bilder i ett galleri');
+  foreach ($list as $i => $b) {
+    $where = 'bild ' . ($i + 1);
+    if (!is_array($b) || array_is_list($b) || array_keys($b) !== ['image', 'imageAlt'])
+      throw new InvalidArgumentException("Felaktiga fält i $where");
+    if (!is_string($b['image']) || !valid_image_path($b['image'])) throw new InvalidArgumentException("Ogiltig bild i $where");
+    if (!is_string($b['imageAlt']) || mb_strlen($b['imageAlt']) > 300 || preg_match('/[\x00-\x1F\x7F]/', $b['imageAlt']))
+      throw new InvalidArgumentException("Ogiltig bildbeskrivning i $where");
   }
 }
 

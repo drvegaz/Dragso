@@ -40,6 +40,7 @@ skarpt. Skriv till Mattias på svenska.
 - **14 förslag på Google-titlar** (`includes/titlar.php`) som Andreas godkänner på `/flytt`.
 - **Tyska:** hela sajten som AI-utkast, synlig på testsidan under /de/. **Ska döljas vid bytet** tills den är granskad.
 - **Engelska:** komplett.
+- **cms-core 1.18.0:** gallerier som går att ändra och mindre versioner av uppladdade bilder (på testsidan).
 - **Andreas sa ja till offerten.** Google-titlarna (13) inlagda på sv/en/de, kartsökningen på tre språk.
 - **Session 2 (kväll):** jullänk i menyn nov–dec, menyn viker ihop sig när den inte får plats, dragsocamping.com → /en/
   (alla 60 gamla adresser), saknat typsnitt (IBM Plex Mono 500) tillagt. Svar till Andreas på jul, tid och dragsocamping.
@@ -57,8 +58,6 @@ Läs svaren så här: hämta `cms/storage/flytt/svar.json` från testsidan och s
 
 ## Nästa steg utan Andreas
 
-1. Gallerier som går att ändra i redigeringsläget (cms-core steg 2, `C:\Web\cms-core\PLAN-bilder.md`). Synka sedan med
-   `php C:\Web\cms-core\sync.php "C:\Web\Dragsö"`.
-2. Mindre versioner av bilder som laddas upp i CMS:et (cms-core).
+1. Förbered bytet: `tools/deploy.ps1` för one.com (aldrig provkört), tyskan dold, /wp-content/uploads kvar, checklista.
 
 Commit och push bara när Mattias ber om det. Ladda aldrig upp skarpt utan hans uttryckliga ja för just den uppladdningen.

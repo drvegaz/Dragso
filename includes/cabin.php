@@ -61,8 +61,9 @@ $tag360 = '<span class="tag360" aria-hidden="true">360°</span>';
         <?= dr_text("$p.living.title", 'h2') ?>
         <div class="prose"><?= dr_text("$p.living.body", 'p', '', true) ?></div>
         <?php $rest = $hasImage ? $gallery : array_slice($gallery, 1, null, true);
-        if ($rest || $plan || $tours): $shown = array_slice($rest, 0, 6, true); $more = count($rest) - count($shown); ?>
-        <div class="bild-rutor">
+        // data-cms-gallery: i redigeringsläget får galleriet knappen "Ändra bilderna" (image_lists i config.php).
+        if ($rest || $plan || $tours || isset($_GET['edit'])): $shown = array_slice($rest, 0, 6, true); $more = count($rest) - count($shown); ?>
+        <div class="bild-rutor" data-cms-gallery="<?= h("$p.gallery") ?>">
           <?php foreach ($shown as $i => $g): $last = $more > 0 && $i === array_key_last($shown); ?>
           <button type="button" class="bild-ruta<?= $last ? ' mer' : '' ?>" data-bild="<?= $idx[$i] ?>"><?= dr_img("$p.gallery.$i.image", '', true, '(max-width: 700px) 50vw, 260px') ?><?php if ($last): ?><span class="ruta-text">+<?= $more ?></span><?php endif; ?></button>
           <?php endforeach; ?>

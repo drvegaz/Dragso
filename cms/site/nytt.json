@@ -1,5 +1,14 @@
 [
   {
+    "version": "1.18",
+    "date": "2 december 2026",
+    "items": [
+      "<strong>Ändra bilderna på stugsidorna själv.</strong> I redigeringsläget har varje galleri knappen <span class=\"ui\">Ändra bilderna</span>. Där drar du bilderna i den ordning du vill, tar bort bilder, skriver bildbeskrivningar och lägger till nya.",
+      "Ladda upp flera bilder på en gång: tryck på <span class=\"ui\">Ladda upp bilder…</span> eller dra in bilderna från datorn. Det nya galleriet syns på sidan när du har publicerat.",
+      "Bilder du laddar upp sparas nu också i mindre storlekar, så att sidan laddar snabbt i mobilen. Du märker ingen skillnad."
+    ]
+  },
+  {
     "version": "1.17",
     "date": "2 december 2026",
     "items": [

@@ -89,7 +89,7 @@ därifrån. Ny sida: lägg till filen + `pages.<namn>` i site.json + raderna i b
   och `cms/site/config.server.php` (görs lokalt från config.exempel.php, tillfälligt lösenord + must_change, ej i git)
   som config.php. Testserver: **Strato** (2026-11-12: mappar /drvegaz, /labb, /arcticweb, /kunder/{dragso,trosso,pifast}, /privat; domänerna kopplade, https bara på huvuddomänerna än). Kräver PHP 8.1+; Strato kör PHP 8.5 (samma som lokalt).
 - Sökmotorer: sidorna säger noindex (rubrik + meta) så länge site_url inte är https://www.dragso.se (`dr_is_live()`).
-- cms-core 1.17.1 synkat in i `cms/` (i git, som PIFAST; bildbiblioteket 2026-12-02, nyheter i `cms/site/nytt.json`). `cms/site/config.php` är lokal och utanför git;
+- cms-core 1.18.0 synkat in i `cms/` (i git, som PIFAST; bildbiblioteket 2026-12-02, nyheter i `cms/site/nytt.json`). `cms/site/config.php` är lokal och utanför git;
   `cms/site/config.exempel.php` har samma inställningar utan lösenord. `cms/site/ordlista-start.json` = startordlistan.
 - **Köra lokalt:** `php -S localhost:8766 router.php` i mappen, CMS på `http://localhost:8766/cms/` (test / testlosen123,
   bara i den lokala config.php). `router.php` gör samma sak som `.htaccess` för PHP:s inbyggda server.
@@ -120,6 +120,10 @@ därifrån. Ny sida: lägg till filen + `pages.<namn>` i site.json + raderna i b
     och tyska versioner (godkända översättningar). Startsidans titel väntar på svar.
   - **Kartsökningen på tre språk:** texterna i `includes/karta-sprak.php` (sidan + skriptet via `data-texter`). Bokningens
     kategorinamn och orsaker är svenska från paxess och översätts med listan `termer` (hela ord). API:t ger `kod` vid fel.
+  - **Gallerier i CMS:et (cms-core 1.18.0):** `'image_lists' => ['pages.*.gallery']` (båda config-filerna och testsidans). Stugsidorna
+    och textsidorna märker galleriet med `data-cms-gallery` (också tomt i ?edit). Knappen "Ändra bilderna": flytta, ta bort,
+    beskrivningar, ladda upp flera. Uppladdade bilder får 480/960/1600 px i `uploads/cms/storlek/`; `dr_srcset()` använder
+    `cms_srcset()` för dem. Ändringen syns på sidan efter publicering.
   - **Jul i menyn:** "Jul & nyår" i julröd färg från 1 november till 31 december (`DR_JUL` i `includes/site.php`, ?jul visar
     den). Menyn byter till menyknappen när länkarna inte får plats (`.smal`, `assets/js/site.js`), t.ex. på engelska/tyska.
   - **dragsocamping.com** (egen engelsk WordPress, 54 sidor) ska bort (Andreas 2026-12-02). `dragsocamping.php` ger varje

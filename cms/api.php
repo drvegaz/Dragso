@@ -34,7 +34,7 @@ try {
   if ($action === 'session') {
     $user = current_user();
     json_out(['user' => $user, 'csrf' => $user ? csrf_token() : null,
-      'menu' => $user ? module_menu() : [], 'linkLists' => config()['link_lists'], 'pages' => (object)config()['pages'], 'help' => 'cms/hjalp.php',
+      'menu' => $user ? module_menu() : [], 'linkLists' => config()['link_lists'], 'imageLists' => config()['image_lists'], 'pages' => (object)config()['pages'], 'help' => 'cms/hjalp.php',
       'siteUrl' => config()['site_url'],
       'news' => $user ? ['items' => news(), 'seen' => news_seen($user)] : null]);
   }

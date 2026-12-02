@@ -45,9 +45,9 @@ foreach ($gallery as $i => $g) { $idx[$i] = count($photos); $photos[] = ['src' =
         <div class="prose"<?= dr_attr("$s_.body", true) ?>><?= dr_body_html((string)($s['body'] ?? '')) ?></div>
       </section>
       <?php endforeach; ?>
-      <?php if ($gallery): ?>
+      <?php if ($gallery || isset($_GET['edit'])): // data-cms-gallery: knappen "Ändra bilderna" i redigeringsläget ?>
       <section>
-        <div class="bild-rutor">
+        <div class="bild-rutor" data-cms-gallery="<?= h("$p.gallery") ?>">
           <?php foreach ($gallery as $i => $g): ?>
           <button type="button" class="bild-ruta" data-bild="<?= $idx[$i] ?>"><?= dr_img("$p.gallery.$i.image", '', true, '(max-width: 700px) 50vw, 260px') ?></button>
           <?php endforeach; ?>

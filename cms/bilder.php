@@ -23,7 +23,7 @@ function image_files(): array {
     if (!is_dir($dir)) continue;
     $it = new RecursiveIteratorIterator(
       new RecursiveCallbackFilterIterator(new RecursiveDirectoryIterator($dir, FilesystemIterator::SKIP_DOTS),
-        fn($f) => !str_starts_with($f->getFilename(), '.') && !($f->isDir() && $f->getFilename() === 'youtube' && str_ends_with(str_replace('\\', '/', $f->getPath()), 'uploads/cms'))),
+        fn($f) => !str_starts_with($f->getFilename(), '.') && !($f->isDir() && in_array($f->getFilename(), ['youtube', 'storlek'], true) && str_ends_with(str_replace('\\', '/', $f->getPath()), 'uploads/cms'))),
       RecursiveIteratorIterator::LEAVES_ONLY);
     foreach ($it as $f) {
       if (!$f->isFile() || !preg_match(IMAGE_EXT, $f->getFilename())) continue;

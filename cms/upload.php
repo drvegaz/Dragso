@@ -4,13 +4,16 @@ declare(strict_types=1);
 
 const UPLOAD_MAX_BYTES = 20 * 1024 * 1024;
 const UPLOAD_MAX_WIDTH = 2400;
+// Mindre versioner av bilder som laddas upp i redigeringsläget, för srcset (cms_srcset() i lib.php):
+// uploads/cms/storlek/<namn>-<bredd>.webp, bara bredder som är mindre än bilden. Syns inte i bildbiblioteket.
+const UPLOAD_SIZES = [480, 960, 1600];
 
 function handle_upload(?array $file): string {
-  return "uploads/cms/" . save_image($file, UPLOAD_DIR);
+  return "uploads/cms/" . save_image($file, UPLOAD_DIR, UPLOAD_MAX_WIDTH, true);
 }
 
-// Sparar en uppladdad bild i $dir och returnerar filnamnet.
-function save_image(?array $file, string $dir, int $maxWidth = UPLOAD_MAX_WIDTH): string {
+// Sparar en uppladdad bild i $dir och returnerar filnamnet. $sizes: spara också mindre versioner (UPLOAD_SIZES).
+function save_image(?array $file, string $dir, int $maxWidth = UPLOAD_MAX_WIDTH, bool $sizes = false): string {
   if (!$file || ($file['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK || !is_uploaded_file($file['tmp_name']))
     throw new InvalidArgumentException('Ingen bild kom fram. Försök igen.');
   if ($file['size'] > UPLOAD_MAX_BYTES) throw new InvalidArgumentException('Bilden är för stor (max 20 MB).');
@@ -58,5 +61,22 @@ function save_image(?array $file, string $dir, int $maxWidth = UPLOAD_MAX_WIDTH)
     $ok = imagejpeg($img, $dir . "/$name", 85);
   }
   if (!$ok) throw new RuntimeException('Kunde inte spara bilden.');
+  if ($sizes && function_exists('imagewebp')) save_image_sizes($img, $dir . '/storlek', $base);
   return $name;
+}
+
+// Mindre versioner (WebP) av en bild som redan är läst. Ett fel här stoppar inte uppladdningen.
+function save_image_sizes(GdImage $img, string $dir, string $base): void {
+  $w = imagesx($img);
+  foreach (UPLOAD_SIZES as $x) {
+    if ($x >= $w) continue;
+    try {
+      if (!is_dir($dir)) mkdir($dir, 0775, true);
+      $small = imagescale($img, $x, -1, IMG_BICUBIC);
+      if (!$small) continue;
+      imagealphablending($small, false);
+      imagesavealpha($small, true);
+      imagewebp($small, "$dir/$base-$x.webp", 80);
+    } catch (Throwable $e) { error_log("[cms] storlek $x för $base: $e"); }
+  }
 }
