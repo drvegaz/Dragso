@@ -97,6 +97,15 @@ footer a { color:var(--blue-d); }
     <li>Större nya funktioner som inte står ovan<small>Med pris klart i förväg, så det blir aldrig en överraskning.</small></li>
   </ul>
 
+  <h2>Om du vill byta senare</h2>
+  <p>Du blir inte inlåst. Sajten och allt innehåll är ditt, och vill du någon gång gå över till WordPress eller något annat hjälper jag dig med flytten.</p>
+  <ul class="list">
+    <li>Inga licenser eller månadsavgifter för CMS:et<small>Det finns inget avtal att säga upp och inget som slutar fungera om vi slutar samarbeta.</small></li>
+    <li>Innehållet ligger i öppna, vanliga format<small>Texterna i en enda JSON-fil (ett standardformat som alla system kan läsa), bilder och PDF:er som vanliga filer, och sidorna i vanlig PHP och HTML. Inget ligger inlåst i en databas som bara vi kan öppna.</small></li>
+    <li>Jag gör exporten åt dig<small>Till exempel en exportfil som WordPress läser in med sin vanliga importfunktion, eller CSV/XML till tillägg som WP All Import. Sidorna, texterna, Google-titlarna och bilderna följer med.</small></li>
+    <li>Adresserna följer med<small>Du får listan över alla adresser och omdirigeringar, så att Google och QR-koderna fortsätter att hitta rätt även efter ett byte.</small></li>
+  </ul>
+
   <h2>Betalning och tidplan</h2>
   <p>Faktura när nya sajten är ute på dragso.se. Bytet gör vi gärna under lågsäsongen, så att Google hinner vänja sig före sommaren. Hur långt vi har kommit ser du på <a href="/flytt">sidan om flytten</a>, där också frågorna till dig finns.</p>
 
