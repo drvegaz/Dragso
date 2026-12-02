@@ -42,7 +42,7 @@ $p = 'pages.jul-nyar';
         <?= dr_text("$p.stay.title", 'h2') ?>
         <?= dr_text("$p.stay.text", 'p') ?>
         <?= dr_text("$p.stay.note", 'p', ' class="aside-note"') ?>
-        <p><a class="btn btn-boka" href="<?= h(DR_BOOKING_URL) ?>" target="_blank" rel="noopener"<?= dr_attr('ui.bookCabin') ?>><?= dr_t('ui.bookCabin') ?></a>
+        <p><a class="btn btn-boka" href="<?= h(dr_url('boka')) ?>"<?= dr_attr('ui.bookCabin') ?>><?= dr_t('ui.bookCabin') ?></a>
           <a class="btn btn-ghost" href="<?= h(cms_url('boende')) ?>"><?= dr_t('pages.boende.title') ?></a></p>
       </div>
       <div class="prose">

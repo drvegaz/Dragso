@@ -21,7 +21,7 @@ $p = 'pages.start';
       <div class="book-card">
         <?= dr_text("$p.book.title", 'h2') ?>
         <?php foreach ((array)dr_get("$p.book.rows") as $i => $row): ?>
-        <a class="book-row" href="<?= h(DR_BOOKING_URL) ?>" target="_blank" rel="noopener">
+        <a class="book-row" href="<?= h(dr_url('boka')) ?>">
           <span><?= dr_text("$p.book.rows.$i.name", 'b') ?><?= dr_text("$p.book.rows.$i.sub", 'small') ?></span>
           <span class="price"><span><?= dr_price((int)$row['price'], "$p.book.rows.$i.price") ?></span></span>
         </a>

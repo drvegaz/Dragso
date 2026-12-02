@@ -37,6 +37,7 @@ return [
     'hitta-hit.php' => 'Hitta hit',
     'kontakt.php' => 'Kontakt',
     'jul-nyar.php' => 'Jul och nyår',
+    'boka.php' => 'Boka',
     'integritet.php' => 'Integritet och cookies',
   ],
   // Vilken del av site.json som hör till vilken sida (grupperna i översättningen).
@@ -59,6 +60,7 @@ return [
     'hitta-hit.php' => 'pages.hitta-hit',
     'kontakt.php' => 'pages.kontakt',
     'jul-nyar.php' => 'pages.jul-nyar',
+    'boka.php' => 'pages.boka',
     'integritet.php' => 'pages.integritet',
   ],
 

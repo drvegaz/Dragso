@@ -64,7 +64,8 @@ function cms_site(): array {
   $lang = cms_lang();
   $f = $lang === cms_main_lang() ? SITE_JSON : ROOT . "/data/site.$lang.json";
   if (!is_file($f)) $f = SITE_JSON;
-  return $s = json_decode((string)file_get_contents($f), true, 512, JSON_THROW_ON_ERROR);
+  require_once __DIR__ . '/../../standard.php';
+  return $s = cms_with_defaults(json_decode((string)file_get_contents($f), true, 512, JSON_THROW_ON_ERROR));
 }
 
 function cms_languages(): array {

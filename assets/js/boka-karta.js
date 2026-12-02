@@ -1,0 +1,162 @@
+// PROTOTYP: egen sökning med områdeskartan (boka-karta.php). Hämtar /api/sok.php och visar
+// - listan med kategorier: pris för hela vistelsen, antal lediga, eller varför det inte går (t.ex. "Lör-Lör"),
+// - de lediga platserna som prickar på kartan, i zonens färg. Klick på en prick visar platsen och Boka.
+// Typknapparna (Camping, Stugor, Rum) och klick på en kategori filtrerar kartan.
+(() => {
+  const root = document.querySelector('main.sok');
+  if (!root) return;
+  const BOOK = 'https://boka.dragso.se/';
+  const $ = (s) => root.querySelector(s);
+  const form = $('.sok-form'), list = $('.sok-lista'), dots = $('.sok-prickar'), card = $('.sok-kort');
+  const mapBox = $('.sok-karta'), img = $('.sok-bild');
+  const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const kr = (n) => n.toLocaleString('sv-SE') + ' kr';
+  const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const parse = (s) => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+  const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+  const fmt = (s) => parse(s).toLocaleDateString('sv-SE', { weekday: 'short', day: 'numeric', month: 'short' });
+
+  // Zonens färg, som på områdeskartan.
+  const color = (p) => /lila/i.test(p.title) ? 'lila' : /blå/i.test(p.title) ? 'bla' : /grön/i.test(p.title) ? 'gron'
+    : p.type === 'camping' ? 'orange' : p.type === 'rum' ? 'hav' : 'falu';
+
+  // Datum: från adressen, annars första lördagen i juli (en vecka) – så att det syns något direkt.
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const qs = new URLSearchParams(location.search);
+  let start = new Date(today.getFullYear(), 6, 1);
+  if (start < today) start = new Date(today.getFullYear() + 1, 6, 1);
+  while (start.getDay() !== 6) start = addDays(start, 1);
+  form.arrival.min = iso(today); form.arrival.max = iso(addDays(today, 395));
+  form.arrival.value = qs.get('arrival') || iso(start);
+  form.departure.value = qs.get('departure') || iso(addDays(start, 7));
+  if (qs.get('adults')) form.adults.value = qs.get('adults');
+  if (qs.get('childs')) form.childs.value = qs.get('childs');
+  const syncMin = () => { form.departure.min = form.arrival.value ? iso(addDays(parse(form.arrival.value), 1)) : ''; };
+  form.arrival.addEventListener('change', () => {
+    syncMin();
+    if (form.arrival.value && (!form.departure.value || form.departure.value <= form.arrival.value)) form.departure.value = iso(addDays(parse(form.arrival.value), 2));
+  });
+  syncMin();
+
+  let data = null, typ = '', only = null, seq = 0;
+
+  const search = async () => {
+    const q = new URLSearchParams(new FormData(form));
+    history.replaceState(null, '', '?' + q);
+    const my = ++seq;
+    list.innerHTML = '<p class="sok-msg">Söker…</p>';
+    dots.innerHTML = ''; card.hidden = true; only = null;
+    try {
+      const r = await fetch('/api/sok.php?' + q);
+      const j = await r.json();
+      if (my !== seq) return;
+      if (!r.ok) throw new Error(j.fel || 'Något gick fel.');
+      data = j;
+      render();
+    } catch (e) {
+      if (my === seq) list.innerHTML = `<p class="sok-msg sok-fel">${esc(e.message === 'Failed to fetch' ? 'Bokningen svarar inte just nu.' : e.message)}</p>`;
+    }
+  };
+
+  const visible = (p) => (!typ || p.type === typ) && (!only || p.id === only);
+
+  const render = () => {
+    if (!data) return;
+    const { arrival, departure } = data.q;
+    const n = data.nights, nights = n === 1 ? '1 natt' : `${n} nätter`;
+    const pools = data.pools.filter((p) => !typ || p.type === typ);
+    const free = pools.filter((p) => p.price !== null).sort((a, b) => a.price - b.price);
+    const no = pools.filter((p) => p.price === null);
+    let html = `<p class="sok-sum">${fmt(arrival)} – ${fmt(departure)} · ${nights} · ${free.length} av ${pools.length} lediga</p>`;
+    html += free.map((p) => `
+      <button type="button" class="sok-pool${only === p.id ? ' on' : ''}" data-id="${esc(p.id)}" aria-pressed="${only === p.id}">
+        <span class="sok-dot z-${color(p)}" aria-hidden="true"></span>
+        <span class="sok-namn"><b>${esc(p.title)}</b>${p.sub ? `<small>${esc(p.sub)}</small>` : ''}</span>
+        <span class="sok-pris"><b>${kr(p.price)}</b><small>${p.objects.length ? `${p.objects.length} lediga på kartan` : 'ledigt'}</small></span>
+      </button>`).join('');
+    if (no.length) {
+      html += `<p class="sok-rubrik">Går inte de här datumen</p>`;
+      html += no.map((p) => {
+        const sat = /lör-lör/i.test(p.reason || '');
+        return `<div class="sok-pool av"><span class="sok-dot z-${color(p)}" aria-hidden="true"></span>
+          <span class="sok-namn"><b>${esc(p.title)}</b><small>${esc(p.reason || 'Fullbokat')}</small></span>
+          ${sat ? '<button type="button" class="sok-lor">Sök lördag–lördag</button>' : ''}</div>`;
+      }).join('');
+    }
+    html += `<p class="sok-not">Priset gäller hela vistelsen för ${data.q.adults} vuxna${data.q.childs ? ` och ${data.q.childs} barn` : ''}. Det slutliga priset ser du i bokningen.</p>`;
+    list.innerHTML = html;
+    drawDots();
+  };
+
+  const drawDots = () => {
+    card.hidden = true;
+    dots.innerHTML = data.pools.filter(visible).flatMap((p) => p.objects.map((o) =>
+      `<button type="button" class="sok-prick z-${color(p)}" style="left:${o.x}%;top:${o.y}%" data-id="${esc(p.id)}" data-n="${esc(o.n)}"
+        aria-label="Plats ${esc(o.n)}, ${esc(p.title)}, ${kr(p.price)}"></button>`)).join('');
+    mapBox.classList.toggle('har-urval', !!data);
+  };
+
+  const showCard = (btn) => {
+    const p = data.pools.find((x) => x.id === btn.dataset.id);
+    if (!p) return;
+    dots.querySelectorAll('.vald').forEach((b) => b.classList.remove('vald'));
+    btn.classList.add('vald');
+    const n = data.nights;
+    card.innerHTML = `
+      <button type="button" class="sok-stang" aria-label="Stäng">×</button>
+      <p class="eyebrow"><span class="sok-dot z-${color(p)}"></span> ${p.type === 'stuga' ? 'Stuga' : p.type === 'rum' ? 'Rum' : 'Plats'} ${esc(btn.dataset.n)}</p>
+      <h3>${esc(p.title)}</h3>
+      ${p.sub ? `<p class="sok-sub">${esc(p.sub)}</p>` : ''}
+      <p class="sok-kpris"><b>${kr(p.price)}</b> för ${n === 1 ? '1 natt' : `${n} nätter`}</p>
+      ${p.fee ? `<p class="sok-sub">Vill du ha just den här platsen: +${kr(p.fee)} för platsval.</p>` : ''}
+      <a class="btn btn-boka" href="${BOOK}" target="_blank" rel="noopener">Boka</a>
+      <p class="sok-sub">Öppnar bokningen. Välj ${fmt(data.q.arrival)} – ${fmt(data.q.departure)} där${p.fee ? ` och plats ${esc(btn.dataset.n)} på kartan` : ''}.</p>
+      ${p.page ? `<a class="sok-las" href="/${esc(p.page)}">Läs mer om ${esc(p.title)} →</a>` : ''}`;
+    card.hidden = false;
+  };
+
+  form.addEventListener('submit', (e) => { e.preventDefault(); if (form.arrival.value && form.departure.value) search(); });
+  root.querySelectorAll('.sok-typer button').forEach((b) => b.addEventListener('click', () => {
+    typ = b.dataset.typ; only = null;
+    root.querySelectorAll('.sok-typer button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    render();
+  }));
+  list.addEventListener('click', (e) => {
+    const lor = e.target.closest('.sok-lor');
+    if (lor) {   // närmaste lördag från vald ankomst, en vecka
+      let d = parse(form.arrival.value);
+      while (d.getDay() !== 6) d = addDays(d, 1);
+      form.arrival.value = iso(d); form.departure.value = iso(addDays(d, 7)); syncMin(); search();
+      return;
+    }
+    const b = e.target.closest('.sok-pool[data-id]');
+    if (!b) return;
+    only = only === b.dataset.id ? null : b.dataset.id;
+    render();
+  });
+  list.addEventListener('mouseover', (e) => {
+    const b = e.target.closest('.sok-pool[data-id]');
+    dots.querySelectorAll('.sok-prick').forEach((d) => d.classList.toggle('lys', !!b && d.dataset.id === b.dataset.id));
+  });
+  list.addEventListener('mouseleave', () => dots.querySelectorAll('.lys').forEach((d) => d.classList.remove('lys')));
+  dots.addEventListener('click', (e) => { const b = e.target.closest('.sok-prick'); if (b) showCard(b); });
+  card.addEventListener('click', (e) => { if (e.target.closest('.sok-stang')) { card.hidden = true; dots.querySelectorAll('.vald').forEach((b) => b.classList.remove('vald')); } });
+
+  // Zoom: kartans bredd i steg; mitten av det som syns stannar kvar.
+  const zooms = [1, 1.6, 2.5, 4];
+  let z = matchMedia('(max-width: 700px)').matches ? 1 : 0;
+  const setZoom = (nz) => {
+    nz = Math.max(0, Math.min(zooms.length - 1, nz));
+    const cx = (mapBox.scrollLeft + mapBox.clientWidth / 2) / img.offsetWidth, cy = (mapBox.scrollTop + mapBox.clientHeight / 2) / img.offsetHeight;
+    z = nz;
+    img.style.width = zooms[z] * 100 + '%';
+    mapBox.scrollLeft = cx * img.offsetWidth - mapBox.clientWidth / 2;
+    mapBox.scrollTop = cy * img.offsetHeight - mapBox.clientHeight / 2;
+    root.style.setProperty('--prick', (zooms[z] >= 2.5 ? 16 : zooms[z] >= 1.6 ? 13 : 10) + 'px');
+  };
+  root.querySelectorAll('[data-zoom]').forEach((b) => b.addEventListener('click', () => setZoom(z + Number(b.dataset.zoom))));
+  setZoom(z);
+  if (z) { mapBox.scrollLeft = (img.offsetWidth - mapBox.clientWidth) * 0.35; mapBox.scrollTop = (img.offsetHeight - mapBox.clientHeight) * 0.6; }
+
+  search();
+})();

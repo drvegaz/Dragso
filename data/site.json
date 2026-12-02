@@ -34,7 +34,13 @@
         "bookPitch": "Boka ställplats",
         "bookCabin": "Boka stuga",
         "bookByPhone": "Boka via telefon",
-        "bookByPhoneNote": "Husbåten bokas via telefon eller e-post."
+        "bookByPhoneNote": "Husbåten bokas via telefon eller e-post.",
+        "photos": "Visa alla bilder",
+        "tour360": "Gå runt i stugan",
+        "floorPlan": "Planlösning",
+        "close": "Stäng",
+        "prevPhoto": "Föregående bild",
+        "nextPhoto": "Nästa bild"
     },
     "nav": [
         {
@@ -486,7 +492,76 @@
                     ]
                 ],
                 "note": "Frågor? Ring receptionen på {telefon}."
-            }
+            },
+            "gallery": [
+                {
+                    "image": "assets/img/stugor/orlogsbyn/01.jpg",
+                    "imageAlt": "Örlogsbyn, bild 1"
+                },
+                {
+                    "image": "assets/img/stugor/orlogsbyn/02.jpg",
+                    "imageAlt": "Örlogsbyn, bild 2"
+                },
+                {
+                    "image": "assets/img/stugor/orlogsbyn/03.jpg",
+                    "imageAlt": "Örlogsbyn, bild 3"
+                },
+                {
+                    "image": "assets/img/stugor/orlogsbyn/04.jpg",
+                    "imageAlt": "Örlogsbyn, bild 4"
+                },
+                {
+                    "image": "assets/img/stugor/orlogsbyn/05.jpg",
+                    "imageAlt": "Örlogsbyn, bild 5"
+                },
+                {
+                    "image": "assets/img/stugor/orlogsbyn/06.jpg",
+                    "imageAlt": "Örlogsbyn, bild 6"
+                },
+                {
+                    "image": "assets/img/stugor/orlogsbyn/07.jpg",
+                    "imageAlt": "Örlogsbyn, bild 7"
+                },
+                {
+                    "image": "assets/img/stugor/orlogsbyn/08.jpg",
+                    "imageAlt": "Örlogsbyn, bild 8"
+                },
+                {
+                    "image": "assets/img/stugor/orlogsbyn/09.jpg",
+                    "imageAlt": "Örlogsbyn, bild 9"
+                },
+                {
+                    "image": "assets/img/stugor/orlogsbyn/10.jpg",
+                    "imageAlt": "Örlogsbyn, bild 10"
+                }
+            ],
+            "tours": [
+                {
+                    "title": "Örlogsbyn",
+                    "scenes": [
+                        {
+                            "title": "Vardagsrum",
+                            "image": "assets/img/360/orlogsbyn/12-1.jpg"
+                        },
+                        {
+                            "title": "Loft",
+                            "image": "assets/img/360/orlogsbyn/12-2.jpg"
+                        },
+                        {
+                            "title": "Kök",
+                            "image": "assets/img/360/orlogsbyn/12-3.jpg"
+                        },
+                        {
+                            "title": "Sovrum",
+                            "image": "assets/img/360/orlogsbyn/12-4.jpg"
+                        },
+                        {
+                            "title": "Toalett",
+                            "image": "assets/img/360/orlogsbyn/12-5.jpg"
+                        }
+                    ]
+                }
+            ]
         },
         "camping": {
             "title": "Camping med havet runt hörnet",
@@ -979,7 +1054,248 @@
                     ]
                 ],
                 "note": "Frågor? Ring receptionen på {telefon}."
-            }
+            },
+            "gallery": [
+                {
+                    "image": "assets/img/stugor/stugsviter/01.jpg",
+                    "imageAlt": "Stugsviterna, bild 1"
+                },
+                {
+                    "image": "assets/img/stugor/stugsviter/02.jpg",
+                    "imageAlt": "Stugsviterna, bild 2"
+                },
+                {
+                    "image": "assets/img/stugor/stugsviter/03.jpg",
+                    "imageAlt": "Stugsviterna, bild 3"
+                },
+                {
+                    "image": "assets/img/stugor/stugsviter/04.jpg",
+                    "imageAlt": "Stugsviterna, bild 4"
+                },
+                {
+                    "image": "assets/img/stugor/stugsviter/05.jpg",
+                    "imageAlt": "Stugsviterna, bild 5"
+                },
+                {
+                    "image": "assets/img/stugor/stugsviter/06.jpg",
+                    "imageAlt": "Stugsviterna, bild 6"
+                },
+                {
+                    "image": "assets/img/stugor/stugsviter/07.jpg",
+                    "imageAlt": "Stugsviterna, bild 7"
+                },
+                {
+                    "image": "assets/img/stugor/stugsviter/08.jpg",
+                    "imageAlt": "Stugsviterna, bild 8"
+                },
+                {
+                    "image": "assets/img/stugor/stugsviter/09.jpg",
+                    "imageAlt": "Stugsviterna, bild 9"
+                },
+                {
+                    "image": "assets/img/stugor/stugsviter/10.jpg",
+                    "imageAlt": "Stugsviterna, bild 10"
+                },
+                {
+                    "image": "assets/img/stugor/stugsviter/11.jpg",
+                    "imageAlt": "Stugsviterna, bild 11"
+                },
+                {
+                    "image": "assets/img/stugor/stugsviter/12.jpg",
+                    "imageAlt": "Stugsviterna, bild 12"
+                },
+                {
+                    "image": "assets/img/stugor/stugsviter/13.jpg",
+                    "imageAlt": "Stugsviterna, bild 13"
+                },
+                {
+                    "image": "assets/img/stugor/stugsviter/14.jpg",
+                    "imageAlt": "Stugsviterna, bild 14"
+                },
+                {
+                    "image": "assets/img/stugor/stugsviter/15.jpg",
+                    "imageAlt": "Stugsviterna, bild 15"
+                },
+                {
+                    "image": "assets/img/stugor/stugsviter/16.jpg",
+                    "imageAlt": "Stugsviterna, bild 16"
+                },
+                {
+                    "image": "assets/img/stugor/stugsviter/17.jpg",
+                    "imageAlt": "Stugsviterna, bild 17"
+                },
+                {
+                    "image": "assets/img/stugor/stugsviter/18.jpg",
+                    "imageAlt": "Stugsviterna, bild 18"
+                },
+                {
+                    "image": "assets/img/stugor/stugsviter/19.jpg",
+                    "imageAlt": "Stugsviterna, bild 19"
+                },
+                {
+                    "image": "assets/img/stugor/stugsviter/20.jpg",
+                    "imageAlt": "Stugsviterna, bild 20"
+                },
+                {
+                    "image": "assets/img/stugor/stugsviter/21.jpg",
+                    "imageAlt": "Stugsviterna, bild 21"
+                },
+                {
+                    "image": "assets/img/stugor/stugsviter/22.jpg",
+                    "imageAlt": "Stugsviterna, bild 22"
+                },
+                {
+                    "image": "assets/img/stugor/stugsviter/23.jpg",
+                    "imageAlt": "Stugsviterna, bild 23"
+                },
+                {
+                    "image": "assets/img/stugor/stugsviter/24.jpg",
+                    "imageAlt": "Stugsviterna, bild 24"
+                },
+                {
+                    "image": "assets/img/stugor/stugsviter/25.jpg",
+                    "imageAlt": "Stugsviterna, bild 25"
+                },
+                {
+                    "image": "assets/img/stugor/stugsviter/26.jpg",
+                    "imageAlt": "Stugsviterna, bild 26"
+                },
+                {
+                    "image": "assets/img/stugor/stugsviter/27.jpg",
+                    "imageAlt": "Stugsviterna, bild 27"
+                }
+            ],
+            "plan": {
+                "image": "assets/img/stugor/stugsviter/plan.jpg",
+                "imageAlt": "Planlösning, Stugsviterna"
+            },
+            "tours": [
+                {
+                    "title": "Skärgård",
+                    "scenes": [
+                        {
+                            "title": "Vardagsrum",
+                            "image": "assets/img/360/stugsviter/1-1.jpg"
+                        },
+                        {
+                            "title": "Loft",
+                            "image": "assets/img/360/stugsviter/1-2.jpg"
+                        },
+                        {
+                            "title": "Mellanrum",
+                            "image": "assets/img/360/stugsviter/1-3.jpg"
+                        },
+                        {
+                            "title": "Sovrum",
+                            "image": "assets/img/360/stugsviter/1-4.jpg"
+                        },
+                        {
+                            "title": "Toalett",
+                            "image": "assets/img/360/stugsviter/1-5.jpg"
+                        }
+                    ]
+                },
+                {
+                    "title": "Berg",
+                    "scenes": [
+                        {
+                            "title": "Vardagsrum",
+                            "image": "assets/img/360/stugsviter/3-1.jpg"
+                        },
+                        {
+                            "title": "Loft",
+                            "image": "assets/img/360/stugsviter/3-2.jpg"
+                        },
+                        {
+                            "title": "Mellanrum",
+                            "image": "assets/img/360/stugsviter/3-3.jpg"
+                        },
+                        {
+                            "title": "Sovrum",
+                            "image": "assets/img/360/stugsviter/3-4.jpg"
+                        },
+                        {
+                            "title": "Toalett",
+                            "image": "assets/img/360/stugsviter/3-5.jpg"
+                        }
+                    ]
+                },
+                {
+                    "title": "Svart/vit",
+                    "scenes": [
+                        {
+                            "title": "Vardagsrum",
+                            "image": "assets/img/360/stugsviter/6-1.jpg"
+                        },
+                        {
+                            "title": "Loft",
+                            "image": "assets/img/360/stugsviter/6-2.jpg"
+                        },
+                        {
+                            "title": "Mellanrum",
+                            "image": "assets/img/360/stugsviter/6-3.jpg"
+                        },
+                        {
+                            "title": "Sovrum",
+                            "image": "assets/img/360/stugsviter/6-4.jpg"
+                        },
+                        {
+                            "title": "Toalett",
+                            "image": "assets/img/360/stugsviter/6-5.jpg"
+                        }
+                    ]
+                },
+                {
+                    "title": "Glas",
+                    "scenes": [
+                        {
+                            "title": "Vardagsrum",
+                            "image": "assets/img/360/stugsviter/9-1.jpg"
+                        },
+                        {
+                            "title": "Loft",
+                            "image": "assets/img/360/stugsviter/9-2.jpg"
+                        },
+                        {
+                            "title": "Mellanrum",
+                            "image": "assets/img/360/stugsviter/9-3.jpg"
+                        },
+                        {
+                            "title": "Sovrum",
+                            "image": "assets/img/360/stugsviter/9-4.jpg"
+                        },
+                        {
+                            "title": "Toalett",
+                            "image": "assets/img/360/stugsviter/9-5.jpg"
+                        }
+                    ]
+                },
+                {
+                    "title": "Retro",
+                    "scenes": [
+                        {
+                            "title": "Vardagsrum",
+                            "image": "assets/img/360/stugsviter/10-1.jpg"
+                        },
+                        {
+                            "title": "Loft",
+                            "image": "assets/img/360/stugsviter/10-2.jpg"
+                        },
+                        {
+                            "title": "Mellanrum",
+                            "image": "assets/img/360/stugsviter/10-3.jpg"
+                        },
+                        {
+                            "title": "Sovrum",
+                            "image": "assets/img/360/stugsviter/10-4.jpg"
+                        },
+                        {
+                            "title": "Toalett",
+                            "image": "assets/img/360/stugsviter/10-5.jpg"
+                        }
+                    ]
+                }
+            ]
         },
         "varldsarvsbyn": {
             "title": "Världsarvsbyn",
@@ -1059,7 +1375,64 @@
                     ]
                 ],
                 "note": "Frågor? Ring receptionen på {telefon}."
-            }
+            },
+            "gallery": [
+                {
+                    "image": "assets/img/stugor/varldsarvsbyn/01.jpg",
+                    "imageAlt": "Världsarvsbyn, bild 1"
+                },
+                {
+                    "image": "assets/img/stugor/varldsarvsbyn/02.jpg",
+                    "imageAlt": "Världsarvsbyn, bild 2"
+                },
+                {
+                    "image": "assets/img/stugor/varldsarvsbyn/03.jpg",
+                    "imageAlt": "Världsarvsbyn, bild 3"
+                },
+                {
+                    "image": "assets/img/stugor/varldsarvsbyn/04.jpg",
+                    "imageAlt": "Världsarvsbyn, bild 4"
+                },
+                {
+                    "image": "assets/img/stugor/varldsarvsbyn/05.jpg",
+                    "imageAlt": "Världsarvsbyn, bild 5"
+                },
+                {
+                    "image": "assets/img/stugor/varldsarvsbyn/06.jpg",
+                    "imageAlt": "Världsarvsbyn, bild 6"
+                },
+                {
+                    "image": "assets/img/stugor/varldsarvsbyn/07.jpg",
+                    "imageAlt": "Världsarvsbyn, bild 7"
+                },
+                {
+                    "image": "assets/img/stugor/varldsarvsbyn/08.jpg",
+                    "imageAlt": "Världsarvsbyn, bild 8"
+                }
+            ],
+            "plan": {
+                "image": "assets/img/stugor/varldsarvsbyn/plan.jpg",
+                "imageAlt": "Planlösning, Världsarvsbyn"
+            },
+            "tours": [
+                {
+                    "title": "Världsarvsbyn",
+                    "scenes": [
+                        {
+                            "title": "Vardagsrum",
+                            "image": "assets/img/360/varldsarvsbyn/8-1.jpg"
+                        },
+                        {
+                            "title": "Sovrum",
+                            "image": "assets/img/360/varldsarvsbyn/8-2.jpg"
+                        },
+                        {
+                            "title": "Toalett",
+                            "image": "assets/img/360/varldsarvsbyn/8-3.jpg"
+                        }
+                    ]
+                }
+            ]
         },
         "fiskebyn": {
             "title": "Fiskebyn",
@@ -1138,7 +1511,60 @@
                     ]
                 ],
                 "note": "Frågor? Ring receptionen på {telefon}."
-            }
+            },
+            "gallery": [
+                {
+                    "image": "assets/img/stugor/fiskebyn/01.jpg",
+                    "imageAlt": "Fiskebyn, bild 1"
+                },
+                {
+                    "image": "assets/img/stugor/fiskebyn/02.jpg",
+                    "imageAlt": "Fiskebyn, bild 2"
+                },
+                {
+                    "image": "assets/img/stugor/fiskebyn/03.jpg",
+                    "imageAlt": "Fiskebyn, bild 3"
+                },
+                {
+                    "image": "assets/img/stugor/fiskebyn/04.jpg",
+                    "imageAlt": "Fiskebyn, bild 4"
+                },
+                {
+                    "image": "assets/img/stugor/fiskebyn/05.jpg",
+                    "imageAlt": "Fiskebyn, bild 5"
+                },
+                {
+                    "image": "assets/img/stugor/fiskebyn/06.jpg",
+                    "imageAlt": "Fiskebyn, bild 6"
+                },
+                {
+                    "image": "assets/img/stugor/fiskebyn/07.jpg",
+                    "imageAlt": "Fiskebyn, bild 7"
+                }
+            ],
+            "plan": {
+                "image": "assets/img/stugor/fiskebyn/plan.jpg",
+                "imageAlt": "Planlösning, Fiskebyn"
+            },
+            "tours": [
+                {
+                    "title": "Fiskebyn",
+                    "scenes": [
+                        {
+                            "title": "Vardagsrum",
+                            "image": "assets/img/360/fiskebyn/7-1.jpg"
+                        },
+                        {
+                            "title": "Sovrum",
+                            "image": "assets/img/360/fiskebyn/7-2.jpg"
+                        },
+                        {
+                            "title": "Toalett",
+                            "image": "assets/img/360/fiskebyn/7-3.jpg"
+                        }
+                    ]
+                }
+            ]
         },
         "skargardsbyn-4": {
             "title": "Skärgårdsbyn, fyra bäddar",
@@ -1210,7 +1636,48 @@
                     ]
                 ],
                 "note": "Frågor? Ring receptionen på {telefon}."
-            }
+            },
+            "gallery": [
+                {
+                    "image": "assets/img/stugor/skargardsbyn-4/01.jpg",
+                    "imageAlt": "Skärgårdsbyn, fyra bäddar, bild 1"
+                },
+                {
+                    "image": "assets/img/stugor/skargardsbyn-4/02.jpg",
+                    "imageAlt": "Skärgårdsbyn, fyra bäddar, bild 2"
+                },
+                {
+                    "image": "assets/img/stugor/skargardsbyn-4/03.jpg",
+                    "imageAlt": "Skärgårdsbyn, fyra bäddar, bild 3"
+                },
+                {
+                    "image": "assets/img/stugor/skargardsbyn-4/04.jpg",
+                    "imageAlt": "Skärgårdsbyn, fyra bäddar, bild 4"
+                },
+                {
+                    "image": "assets/img/stugor/skargardsbyn-4/05.jpg",
+                    "imageAlt": "Skärgårdsbyn, fyra bäddar, bild 5"
+                },
+                {
+                    "image": "assets/img/stugor/skargardsbyn-4/06.jpg",
+                    "imageAlt": "Skärgårdsbyn, fyra bäddar, bild 6"
+                }
+            ],
+            "plan": {
+                "image": "assets/img/stugor/skargardsbyn-4/plan.jpg",
+                "imageAlt": "Planlösning, Skärgårdsbyn, fyra bäddar"
+            },
+            "tours": [
+                {
+                    "title": "Skärgårdsbyn, fyra bäddar",
+                    "scenes": [
+                        {
+                            "title": "Vardagsrum",
+                            "image": "assets/img/360/skargardsbyn-4/5-1.jpg"
+                        }
+                    ]
+                }
+            ]
         },
         "skargardsbyn-3": {
             "title": "Skärgårdsbyn, tre bäddar",
@@ -1282,7 +1749,36 @@
                     ]
                 ],
                 "note": "Frågor? Ring receptionen på {telefon}."
-            }
+            },
+            "gallery": [
+                {
+                    "image": "assets/img/stugor/skargardsbyn-3/01.jpg",
+                    "imageAlt": "Skärgårdsbyn, tre bäddar, bild 1"
+                },
+                {
+                    "image": "assets/img/stugor/skargardsbyn-3/02.jpg",
+                    "imageAlt": "Skärgårdsbyn, tre bäddar, bild 2"
+                },
+                {
+                    "image": "assets/img/stugor/skargardsbyn-3/03.jpg",
+                    "imageAlt": "Skärgårdsbyn, tre bäddar, bild 3"
+                },
+                {
+                    "image": "assets/img/stugor/skargardsbyn-3/04.jpg",
+                    "imageAlt": "Skärgårdsbyn, tre bäddar, bild 4"
+                }
+            ],
+            "tours": [
+                {
+                    "title": "Skärgårdsbyn, tre bäddar",
+                    "scenes": [
+                        {
+                            "title": "Vardagsrum",
+                            "image": "assets/img/360/skargardsbyn-3/4-1.jpg"
+                        }
+                    ]
+                }
+            ]
         },
         "strandstugan": {
             "title": "Strandstugan",
@@ -1353,6 +1849,32 @@
                     ]
                 ],
                 "note": "Frågor? Ring receptionen på {telefon}."
+            },
+            "gallery": [
+                {
+                    "image": "assets/img/stugor/strandstugan/01.jpg",
+                    "imageAlt": "Strandstugan, bild 1"
+                },
+                {
+                    "image": "assets/img/stugor/strandstugan/02.jpg",
+                    "imageAlt": "Strandstugan, bild 2"
+                },
+                {
+                    "image": "assets/img/stugor/strandstugan/03.jpg",
+                    "imageAlt": "Strandstugan, bild 3"
+                },
+                {
+                    "image": "assets/img/stugor/strandstugan/04.jpg",
+                    "imageAlt": "Strandstugan, bild 4"
+                },
+                {
+                    "image": "assets/img/stugor/strandstugan/05.jpg",
+                    "imageAlt": "Strandstugan, bild 5"
+                }
+            ],
+            "plan": {
+                "image": "assets/img/stugor/strandstugan/plan.jpg",
+                "imageAlt": "Planlösning, Strandstugan"
             }
         },
         "dragsostugan": {
@@ -1425,6 +1947,28 @@
                     ]
                 ],
                 "note": "Frågor? Ring receptionen på {telefon}."
+            },
+            "gallery": [
+                {
+                    "image": "assets/img/stugor/dragsostugan/01.jpg",
+                    "imageAlt": "Dragsöstugan, bild 1"
+                },
+                {
+                    "image": "assets/img/stugor/dragsostugan/02.jpg",
+                    "imageAlt": "Dragsöstugan, bild 2"
+                },
+                {
+                    "image": "assets/img/stugor/dragsostugan/03.jpg",
+                    "imageAlt": "Dragsöstugan, bild 3"
+                },
+                {
+                    "image": "assets/img/stugor/dragsostugan/04.jpg",
+                    "imageAlt": "Dragsöstugan, bild 4"
+                }
+            ],
+            "plan": {
+                "image": "assets/img/stugor/dragsostugan/plan.jpg",
+                "imageAlt": "Planlösning, Dragsöstugan"
             }
         },
         "husbaten": {
@@ -1499,7 +2043,33 @@
                     ]
                 ],
                 "note": "Frågor? Ring receptionen på {telefon}."
-            }
+            },
+            "gallery": [
+                {
+                    "image": "assets/img/stugor/husbaten/01.jpg",
+                    "imageAlt": "Husbåten, bild 1"
+                },
+                {
+                    "image": "assets/img/stugor/husbaten/02.jpg",
+                    "imageAlt": "Husbåten, bild 2"
+                },
+                {
+                    "image": "assets/img/stugor/husbaten/03.jpg",
+                    "imageAlt": "Husbåten, bild 3"
+                },
+                {
+                    "image": "assets/img/stugor/husbaten/04.jpg",
+                    "imageAlt": "Husbåten, bild 4"
+                },
+                {
+                    "image": "assets/img/stugor/husbaten/05.jpg",
+                    "imageAlt": "Husbåten, bild 5"
+                },
+                {
+                    "image": "assets/img/stugor/husbaten/06.jpg",
+                    "imageAlt": "Husbåten, bild 6"
+                }
+            ]
         },
         "rum": {
             "title": "Vandrarhemsrum",
@@ -1564,6 +2134,48 @@
                     ]
                 ],
                 "note": "Frågor? Ring receptionen på {telefon}."
+            },
+            "gallery": [
+                {
+                    "image": "assets/img/stugor/rum/01.jpg",
+                    "imageAlt": "Vandrarhemsrummet, bild 1"
+                },
+                {
+                    "image": "assets/img/stugor/rum/02.jpg",
+                    "imageAlt": "Vandrarhemsrummet, bild 2"
+                },
+                {
+                    "image": "assets/img/stugor/rum/03.jpg",
+                    "imageAlt": "Vandrarhemsrummet, bild 3"
+                },
+                {
+                    "image": "assets/img/stugor/rum/04.jpg",
+                    "imageAlt": "Vandrarhemsrummet, bild 4"
+                },
+                {
+                    "image": "assets/img/stugor/rum/05.jpg",
+                    "imageAlt": "Vandrarhemsrummet, bild 5"
+                }
+            ],
+            "plan": {
+                "image": "assets/img/stugor/rum/plan.jpg",
+                "imageAlt": "Planlösning, Vandrarhemsrummet"
+            }
+        },
+        "boka": {
+            "title": "Boka",
+            "summary": "Boka stuga, rum eller campingplats på Dragsö Camping i Karlskrona: välj datum och se vad som är ledigt och vad det kostar.",
+            "lead": "Välj datum och antal gäster, så ser du vad som är ledigt och vad det kostar. Du bokar direkt hos oss.",
+            "frame": {
+                "label": "Bokningen för Dragsö Camping"
+            },
+            "fallback": {
+                "text": "Syns inte bokningen?",
+                "label": "Öppna bokningen i ett eget fönster"
+            },
+            "help": {
+                "title": "Frågor om bokningen?",
+                "text": "Husbåten, grupper och längre vistelser bokar du enklast via receptionen. Ring eller mejla, så hjälper vi dig."
             }
         },
         "integritet": {

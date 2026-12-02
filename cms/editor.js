@@ -6,11 +6,25 @@
 // (data-cms-addlink="<sökväg till ägaren>" ger knappen för en ny länk).
 // Efter varje ändring skickas händelsen "cms:change" på window, så att sidan kan rita om sig från window.SITE.
 (() => {
-  const API = 'cms/api.php';
+  // Adresser räknas från var editor.js ligger (…/cms/editor.js), så att redigeringsläget fungerar även på adresser
+  // som /rum/ eller /en/rum, där en relativ adress som "cms/api.php" annars hamnar i fel mapp.
+  // url('cms/x') → CMS-mappen, url('rum.php') → webbplatsens rot.
+  const CMS = new URL('.', (document.currentScript && document.currentScript.src) || new URL('cms/', location.href)).href;
+  const ROOT = new URL('..', CMS).href;
+  const url = (p) => p.startsWith('cms/') ? CMS + p.slice(4) : new URL(p, ROOT).href;
+  const API = CMS + 'api.php';
   const DRAFT_KEY = 'cms-draft:' + location.pathname;
   let csrf = null, version = null, user = null;
   let session = { menu: [], linkLists: [], pages: {}, help: 'cms/hjalp.php' };
-  const thisFile = () => decodeURIComponent(location.pathname.split('/').pop());
+  // Sidfilen för den här adressen ('pages' i config.php), även när webbplatsen visar sidor utan .php (/rum → rum.php)
+  // eller med / på slutet. Startsidan (/) blir index.php eller index.html om den finns i listan.
+  const thisFile = () => {
+    const name = decodeURIComponent(location.pathname.replace(/\/+$/, '').split('/').pop());
+    const files = Object.keys(session.pages || {});
+    if (!files.length || files.includes(name)) return name;
+    if (name === '') return ['index.php', 'index.html'].find(f => files.includes(f)) || name;
+    return files.find(f => f === name + '.php' || f === name + '.html') || name;
+  };
   let undo = [];          // [{ path, old, val }] sedan senaste publicering
   let editing = null;     // pågående inline-redigering
   let pop = null;         // öppen popover
@@ -278,19 +292,41 @@
   }
 
   // ---- Bilder ----
-  function startImage(el) {
+  // Rutan när man klickar på en bild: välj bland bilderna på webbplatsen (biblioteket) eller ladda upp en ny.
+  // Bildbeskrivningen hör till bilden: den som skrivs här sparas också för bilden (image_alt) och fylls i
+  // nästa gång bilden väljs någon annanstans. Se PLAN-bilder.md.
+  function startImage(el, focusAlt) {
     const path = el.dataset.cmsImg;
     const altPath = el.dataset.cmsAlt;
     const hasAlt = altPath && typeof get(altPath) === 'string';
     const box = openPop(el, `
       <div class="cms-thumb"><img alt=""></div>
-      <button class="cms-btn cms-pri cms-wide" data-x="pick">Byt bild…</button>
+      <div class="cms-row cms-row-2"><button class="cms-btn cms-pri" data-x="lib">Välj bild…</button><button class="cms-btn" data-x="pick">Ladda upp ny…</button></div>
       <input type="file" accept="image/jpeg,image/png,image/webp" hidden>
-      <p class="cms-hint">JPG, PNG eller WebP. Stora bilder skalas ner automatiskt.</p>
+      <p class="cms-hint">Välj bland bilderna som redan finns på webbplatsen, eller ladda upp en ny (JPG, PNG eller WebP; stora bilder skalas ner).</p>
       ${hasAlt ? '<label class="cms-l">Bildbeskrivning (för skärmläsare och Google)</label><input class="cms-in" type="text">' : ''}
       <div class="cms-row"><button class="cms-btn" data-x="close">Klar</button></div>`);
     const img = box.querySelector('.cms-thumb img');
-    img.src = get(path);
+    img.src = url(get(path));
+    const alt = box.querySelector('input[type=text]');
+    if (alt) alt.value = get(altPath);
+    const saveAlt = () => {
+      if (!alt) return;
+      const v = alt.value.trim();
+      if (v && v !== get(altPath)) { change(altPath, get(altPath), v); rememberAlt(get(path), v); }
+    };
+    const done = () => { closePop(); saveAlt(); };
+    // En ny bild är vald: byt, och använd bildens egen beskrivning om den har en (den gamla beskrev den gamla bilden).
+    const use = (src, imgAlt) => {
+      change(path, get(path), src);
+      if (hasAlt && imgAlt) change(altPath, get(altPath), imgAlt);
+      toast(hasAlt && !imgAlt ? 'Bilden är bytt. Skriv en bildbeskrivning för den nya bilden.' : 'Bilden är bytt');
+      startImage(el, hasAlt && !imgAlt);
+    };
+    box.querySelector('[data-x=lib]').onclick = () => {
+      done();
+      openLibrary({ current: get(path), onPick: (it) => use(it.p, it.alt) });
+    };
     const file = box.querySelector('input[type=file]');
     const pick = box.querySelector('[data-x=pick]');
     pick.onclick = () => file.click();
@@ -302,26 +338,253 @@
       pick.textContent = 'Laddar upp…';
       try {
         const d = await api('upload', null, fd);
-        change(path, get(path), d.path);
-        img.src = d.path;
-        toast('Bilden är bytt');
+        libCache = null;
+        saveAlt();
+        use(d.path, '');
       } catch (e) {
         toast(e.message, true);
-      } finally {
         pick.disabled = false;
-        pick.textContent = 'Byt bild…';
+        pick.textContent = 'Ladda upp ny…';
         file.value = '';
       }
     };
-    const alt = box.querySelector('input[type=text]');
-    const oldAlt = hasAlt ? get(altPath) : null;
-    if (alt) alt.value = oldAlt;
-    const done = () => {
-      closePop();
-      if (alt && alt.value.trim() && alt.value.trim() !== oldAlt) change(altPath, oldAlt, alt.value.trim());
-    };
     box.querySelector('[data-x=close]').onclick = done;
     pop.onClose = done;
+    if (alt && focusAlt) { alt.focus(); alt.select(); }
+  }
+
+  // ---- Bildbiblioteket: alla bilder på webbplatsen ----
+  let libCache = null;
+  const loadLibrary = () => (libCache ||= api('images').then(d => d.items).catch(e => { libCache = null; throw e; }));
+  const plainPath = (p) => String(p || '').replace(/^\/+/, '');
+  function rememberAlt(src, v) {
+    const p = plainPath(src);
+    if (!p || /^(https?:|data:)/.test(p)) return;
+    api('image_alt', { path: p, alt: v }).catch(() => {});
+    if (libCache) libCache.then(items => { const it = items.find(i => i.p === p); if (it) it.alt = v; }).catch(() => {});
+  }
+
+  function openLibrary({ current, onPick }) {
+    closePop();
+    const cur = plainPath(current);
+    const back = document.createElement('div');
+    back.className = 'cms-modal-back';
+    back.innerHTML = `
+      <div class="cms-modal cms-lib" role="dialog" aria-modal="true" aria-labelledby="cms-lib-h">
+        <div class="cms-modal-head"><strong id="cms-lib-h">Välj bild</strong><button class="cms-btn cms-ghost" data-x="close" aria-label="Stäng">✕</button></div>
+        <div class="cms-lib-tools">
+          <input class="cms-in" type="search" placeholder="Sök på namn, beskrivning eller sida" aria-label="Sök bland bilderna">
+          <select class="cms-in" aria-label="Mapp"><option value="">Alla mappar</option></select>
+          <label class="cms-lib-check"><input type="checkbox"> Bara bilder som inte används</label>
+          <button class="cms-btn" data-x="upload">Ladda upp ny…</button>
+          <input type="file" accept="image/jpeg,image/png,image/webp" hidden>
+        </div>
+        <div class="cms-lib-main">
+          <div class="cms-lib-grid" role="listbox" aria-label="Bilder"><p class="cms-hint">Hämtar bilderna…</p></div>
+          <aside class="cms-lib-info" aria-live="polite"><p class="cms-hint">Klicka på en bild för att se den större och var den används. Dubbelklicka för att använda den direkt.</p></aside>
+        </div>
+        <div class="cms-lib-foot"><span class="cms-lib-count"></span><button class="cms-btn" data-x="close">Avbryt</button><button class="cms-btn cms-pri" data-x="use" disabled>Använd bilden</button></div>
+      </div>`;
+    document.body.appendChild(back);
+    const $ = (s) => back.querySelector(s);
+    const grid = $('.cms-lib-grid'), info = $('.cms-lib-info'), q = $('input[type=search]'), folder = $('select'), unused = $('input[type=checkbox]');
+    const useBtn = $('[data-x=use]');
+    let items = [], sel = null;
+    const close = () => { back.remove(); if (pop && pop.box === back) pop = null; };
+    pop = { box: back, onClose: close };
+    const dir = (p) => p.includes('/') ? p.slice(0, p.lastIndexOf('/')) : '';
+    const name = (p) => p.slice(p.lastIndexOf('/') + 1);
+    const thumb = (it) => API + '?action=thumb&p=' + encodeURIComponent(it.p) + '&t=' + it.t;
+    const usedText = (it) => it.used.length ? 'Används på ' + it.used.map(u => u.label).join(', ') : 'Används inte';
+    const hay = (it) => (it.p + ' ' + it.alt + ' ' + it.used.map(u => u.label).join(' ')).toLowerCase();
+
+    function render() {
+      const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+      const shown = items.filter(it => (!folder.value || dir(it.p) === folder.value) && (!unused.checked || !it.used.length)
+        && words.every(w => hay(it).includes(w)));
+      $('.cms-lib-count').textContent = shown.length === items.length ? `${items.length} bilder` : `${shown.length} av ${items.length} bilder`;
+      grid.innerHTML = shown.length ? shown.map(it => `
+        <button type="button" class="cms-lib-tile${it.p === cur ? ' cms-lib-cur' : ''}" role="option" aria-selected="${sel && sel.p === it.p}" data-p="${escapeHtml(it.p)}" title="${escapeHtml(name(it.p) + (it.alt ? ' – ' + it.alt : ''))}">
+          <img src="${escapeHtml(thumb(it))}" alt="" loading="lazy" decoding="async">
+          <span>${escapeHtml(name(it.p))}</span>${it.used.length ? '' : '<i>Används inte</i>'}${it.p === cur ? '<b>Nu</b>' : ''}
+        </button>`).join('') : '<p class="cms-hint">Inga bilder matchar.</p>';
+    }
+    function select(it) {
+      sel = it;
+      useBtn.disabled = !it || it.p === cur;
+      grid.querySelectorAll('.cms-lib-tile').forEach(b => b.setAttribute('aria-selected', String(!!it && b.dataset.p === it.p)));
+      if (!it) return;
+      info.innerHTML = `
+        <div class="cms-lib-big"><img src="${escapeHtml(url(it.p))}" alt=""></div>
+        <p class="cms-lib-name">${escapeHtml(name(it.p))}</p>
+        <p class="cms-hint">${escapeHtml(dir(it.p))}<br>${it.w && it.h ? `${it.w} × ${it.h} px · ` : ''}${it.kb} kB</p>
+        <p>${it.alt ? escapeHtml(it.alt) : '<span class="cms-hint">Ingen bildbeskrivning än.</span>'}</p>
+        <p class="cms-hint">${escapeHtml(it.used.length ? 'Används på: ' + it.used.map(u => u.label + (u.n > 1 ? ` (${u.n})` : '')).join(', ') : 'Används inte på webbplatsen.')}</p>`;
+    }
+    const pickIt = (it) => { if (!it || it.p === cur) return; close(); onPick(it); };
+
+    loadLibrary().then(list => {
+      items = list;
+      const dirs = [...new Set(items.map(it => dir(it.p)))].sort((a, b) => a.localeCompare(b, 'sv'));
+      folder.innerHTML += dirs.map(d => `<option value="${escapeHtml(d)}">${escapeHtml(d)} (${items.filter(it => dir(it.p) === d).length})</option>`).join('');
+      // Börja i mappen där den nuvarande bilden ligger, om det finns fler bilder där.
+      if (cur && dirs.includes(dir(cur)) && items.filter(it => dir(it.p) === dir(cur)).length > 1) folder.value = dir(cur);
+      render();
+      const now = items.find(it => it.p === cur);
+      if (now) { select(now); grid.querySelector('.cms-lib-cur')?.scrollIntoView({ block: 'nearest' }); }
+      q.focus();
+    }).catch(e => { grid.innerHTML = `<p class="cms-err">${escapeHtml(e.message)}</p>`; });
+
+    q.addEventListener('input', render);
+    folder.addEventListener('change', render);
+    unused.addEventListener('change', render);
+    grid.addEventListener('click', (e) => { const b = e.target.closest('.cms-lib-tile'); if (b) select(items.find(it => it.p === b.dataset.p)); });
+    grid.addEventListener('dblclick', (e) => { const b = e.target.closest('.cms-lib-tile'); if (b) pickIt(items.find(it => it.p === b.dataset.p)); });
+    grid.addEventListener('keydown', (e) => { if (e.key === 'Enter' && sel && e.target.closest('.cms-lib-tile')) { e.preventDefault(); pickIt(sel); } });
+    useBtn.onclick = () => pickIt(sel);
+    back.addEventListener('click', (e) => { if (e.target === back || e.target.closest('[data-x=close]')) close(); });
+    back.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); } });
+    const file = $('input[type=file]'), up = $('[data-x=upload]');
+    up.onclick = () => file.click();
+    file.onchange = async () => {
+      if (!file.files[0]) return;
+      const fd = new FormData();
+      fd.append('file', file.files[0]);
+      up.disabled = true; up.textContent = 'Laddar upp…';
+      try {
+        const d = await api('upload', null, fd);
+        libCache = null;
+        items = await loadLibrary();
+        folder.value = ''; q.value = ''; unused.checked = false;
+        render();
+        const it = items.find(i => i.p === plainPath(d.path));
+        if (it) { select(it); grid.querySelector(`[data-p="${CSS.escape(it.p)}"]`)?.scrollIntoView({ block: 'nearest' }); }
+        toast('Bilden är uppladdad. Tryck på Använd bilden.');
+      } catch (e) { toast(e.message, true); }
+      finally { up.disabled = false; up.textContent = 'Ladda upp ny…'; file.value = ''; }
+    };
+  }
+
+  // ---- Så syns sidan på Google ----
+  // <title data-cms="…"> och <meta name="description" data-cms="…"> i <head> syns inte på sidan, så de ändras
+  // i en ruta från verktygsraden (knappen Google) med en förhandsvisning av sökträffen. Lägger sidan till något
+  // runt titeln (t.ex. " – Företaget") anges det med data-cms-template="{} – Företaget".
+  const headField = (sel) => { const el = document.head.querySelector(sel); return el && isText(el.dataset.cms) ? el : null; };
+  const seoFields = () => ({ title: headField('title[data-cms]'), desc: headField('meta[name="description"][data-cms]') });
+  const fullTitle = (el, v) => (el.dataset.cmsTemplate || '{}').replace('{}', v);
+
+  function startSeo(anchor) {
+    const { title, desc } = seoFields();
+    if (!title && !desc) return;
+    let url;
+    try { url = new URL(location.pathname, session.siteUrl || location.origin); } catch (e) { url = new URL(location.href); }
+    const onPage = title && [...document.body.querySelectorAll('[data-cms]')].some(e => e.dataset.cms === title.dataset.cms);
+    const box = openPop(anchor, `
+      <label class="cms-l">Så syns sidan på Google</label>
+      <div class="cms-serp">
+        <div class="cms-serp-url">${escapeHtml(url.host + url.pathname.replace(/\/index\.(php|html?)$/, '/').replace(/\/$/, ''))}</div>
+        <div class="cms-serp-title"></div>
+        <div class="cms-serp-desc"></div>
+      </div>
+      ${title ? '<label class="cms-l">Titel <span class="cms-n" data-n="title"></span></label><input class="cms-in" data-f="title" type="text">' : ''}
+      ${title && onPage ? '<p class="cms-hint">Titeln är också rubriken på sidan och ändras på båda ställena.</p>' : ''}
+      ${desc ? '<label class="cms-l">Beskrivning <span class="cms-n" data-n="desc"></span></label><textarea class="cms-in" data-f="desc" rows="4"></textarea>' : ''}
+      <p class="cms-hint">Titeln blir bäst med högst 60 tecken och beskrivningen med 120–160. Google visar ibland en annan text från sidan i stället.</p>
+      <div class="cms-row"><button class="cms-btn" data-x="cancel">Avbryt</button><button class="cms-btn cms-pri" data-x="ok">Klar</button></div>`, 480);
+    const fields = { title, desc };
+    const inputs = {}, olds = {};
+    for (const k of ['title', 'desc']) {
+      if (!fields[k]) continue;
+      inputs[k] = box.querySelector(`[data-f=${k}]`);
+      olds[k] = String(get(fields[k].dataset.cms));
+      inputs[k].value = olds[k];
+    }
+    const preview = () => {
+      const t = title ? fullTitle(title, clean(inputs.title.value) || olds.title) : document.title;
+      const d = desc ? clean(inputs.desc.value) : '';
+      box.querySelector('.cms-serp-title').textContent = t;
+      box.querySelector('.cms-serp-desc').textContent = d;
+      const count = (k, n, lo, hi) => {
+        const el = box.querySelector(`[data-n=${k}]`);
+        if (!el) return;
+        el.textContent = n + ' tecken';
+        el.classList.toggle('cms-warn', n < lo || n > hi);
+      };
+      count('title', t.length, 1, 60);
+      if (desc) count('desc', d.length, 120, 160);
+    };
+    Object.values(inputs).forEach(i => i.addEventListener('input', preview));
+    preview();
+    (inputs.desc || inputs.title).focus();
+    const done = (keep) => {
+      closePop();
+      if (!keep) return;
+      for (const k of Object.keys(inputs)) {
+        const v = clean(inputs[k].value);
+        if (!v) { toast((k === 'title' ? 'Titeln' : 'Beskrivningen') + ' kan inte vara tom – den ändrades inte.', true); continue; }
+        change(fields[k].dataset.cms, get(fields[k].dataset.cms), v);
+      }
+    };
+    box.querySelector('[data-x=ok]').onclick = () => done(true);
+    box.querySelector('[data-x=cancel]').onclick = () => done(false);
+    box.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); done(true); }
+      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); done(false); }
+    });
+    pop.onClose = () => done(true);
+  }
+
+  // ---- Nytt i CMS:et ----
+  // Nyheterna kommer från cms/site/nytt.json (via session). Har användaren inte sett den senaste versionen visar knappen
+  // "Nytt i version X" med en prick, och den första nyheten som verktygstips. Rutan markerar den som sedd.
+  const plain = (html) => { const d = document.createElement('div'); d.innerHTML = html; return d.textContent.replace(/\s+/g, ' ').trim(); };
+  function updateNews() {
+    const btn = bar && bar.querySelector('[data-x=news]');
+    const n = session.news;
+    if (!btn || !n || !n.items || !n.items.length) return;
+    const latest = n.items[0];
+    const fresh = n.seen !== latest.version;
+    btn.hidden = false;
+    btn.classList.toggle('cms-news-fresh', fresh);
+    btn.textContent = fresh ? 'Nytt i version ' + latest.version : 'Nytt';
+    btn.title = fresh ? plain(latest.items[0] || '') : 'Vad är nytt i CMS:et';
+  }
+
+  function showNews() {
+    const n = session.news;
+    if (!n || !n.items.length) return;
+    closePop();
+    const back = document.createElement('div');
+    back.className = 'cms-modal-back';
+    back.innerHTML = `
+      <div class="cms-modal" role="dialog" aria-modal="true" aria-labelledby="cms-news-h">
+        <div class="cms-modal-head"><strong id="cms-news-h">Nytt i CMS:et</strong><button class="cms-btn cms-ghost" data-x="close" aria-label="Stäng">✕</button></div>
+        <div class="cms-modal-body">${n.items.map((e, i) => `
+          <section class="cms-news-v${i === 0 && n.seen !== e.version ? ' cms-news-latest' : ''}">
+            <h3>Version ${escapeHtml(e.version)}${e.date ? ' · ' + escapeHtml(e.date) : ''}</h3>
+            ${e.intro ? `<p>${e.intro}</p>` : ''}
+            <ul>${e.items.map(x => `<li>${x}</li>`).join('')}</ul>
+          </section>`).join('')}
+        </div>
+      </div>`;
+    // Länkar till avsnitt på hjälpsidan (#angra) öppnar hjälpsidan i en ny flik, andra länkar också i en ny flik.
+    back.querySelectorAll('.cms-modal-body a[href]').forEach(a => {
+      const h = a.getAttribute('href');
+      if (h.startsWith('#')) a.href = url(session.help) + h;
+      a.target = '_blank';
+      a.rel = 'noopener';
+    });
+    document.body.appendChild(back);
+    const close = () => { back.remove(); if (pop && pop.box === back) pop = null; };
+    back.addEventListener('click', (e) => { if (e.target === back || e.target.closest('[data-x=close]')) close(); });
+    pop = { box: back, onClose: close };
+    back.querySelector('[data-x=close]').focus();
+    const latest = n.items[0].version;
+    if (n.seen !== latest) {
+      n.seen = latest;
+      updateNews();
+      api('news_seen', {}).catch(() => {});
+    }
   }
 
   // ---- Popover-ram ----
@@ -336,8 +599,18 @@
     box.style.width = w + 'px';
     box.style.left = Math.max(16, Math.min(r.left, innerWidth - w - 16)) + 'px';
     // Förankra mot den sida som har mest plats, så att innehåll som fylls i senare växer inåt på skärmen.
-    const spaceBelow = innerHeight - r.bottom - 16, spaceAbove = r.top - 16;
-    if (spaceBelow >= 320 || spaceBelow >= spaceAbove) {
+    // Får rutan inte plats ovanför eller under (t.ex. en stor bild på en låg skärm) läggs den mitt på skärmen,
+    // över det man klickade på, i stället för att bli liten och behöva rullas.
+    // Nederkanten är verktygsraden (på mobilen är den hög), om ytan ovanför den räcker till.
+    const barTop = bar ? bar.getBoundingClientRect().top - 12 : innerHeight - 16;
+    const bottom = barTop - 16 >= 300 ? barTop : innerHeight - 16;
+    const spaceBelow = bottom - r.bottom, spaceAbove = r.top - 16;
+    const need = Math.min(420, bottom - 16);
+    if (Math.max(spaceBelow, spaceAbove) - 8 < need) {
+      box.style.left = Math.round((innerWidth - w) / 2) + 'px';
+      box.style.maxHeight = (bottom - 16) + 'px';
+      box.style.top = Math.round(16 + Math.max(0, (bottom - 16 - box.offsetHeight) / 2)) + 'px';
+    } else if (spaceBelow >= need || spaceBelow >= spaceAbove) {
       box.style.top = (r.bottom + 8) + 'px';
       box.style.maxHeight = (spaceBelow - 8) + 'px';
     } else {
@@ -364,7 +637,7 @@
 
   // ---- Klick på sidan ----
   function onClick(e) {
-    if (e.target.closest('.cms-bar, .cms-pop, .cms-toast')) return;
+    if (e.target.closest('.cms-bar, .cms-pop, .cms-toast, .cms-modal-back')) return;
     if (pop) { const p = pop; p.onClose ? p.onClose() : closePop(); e.preventDefault(); e.stopPropagation(); return; }
     if (editing && editing.span.contains(e.target)) { e.preventDefault(); e.stopPropagation(); return; }
     if (e.altKey) {
@@ -426,10 +699,12 @@
       <span class="cms-count"></span>
       <button class="cms-btn" data-x="undo" title="Ångra (Ctrl+Z)">Ångra</button>
       <button class="cms-btn" data-x="history">Historik</button>
+      <button class="cms-btn" data-x="seo" title="Så syns sidan på Google – ändra titel och beskrivning">Google</button>
       <button class="cms-btn cms-pri" data-x="publish">Publicera</button>
       <button class="cms-btn cms-ghost" data-x="exit">Avsluta</button>
       <button class="cms-btn cms-ghost" data-x="logout" title="Inloggad som ${escapeHtml(user)}">Logga ut</button>
-      <a class="cms-help-link" href="${escapeHtml(session.help)}" target="_blank" rel="noopener">Hjälp</a>
+      <button class="cms-news" data-x="news" hidden></button>
+      <a class="cms-help-link" href="${escapeHtml(url(session.help))}" target="_blank" rel="noopener">Hjälp</a>
       <span class="cms-help">Klicka på en text, bild eller länk för att ändra den. Alt+klick följer länkar och knappar.</span>`;
     document.body.appendChild(bar);
 
@@ -447,7 +722,7 @@
       sel.onchange = () => {
         const v = sel.value;
         if (cur) sel.value = cur;
-        location.href = v.startsWith('cms/') ? v : v + '?edit';
+        location.href = url(v.startsWith('cms/') ? v : v + '?edit');
       };
     } else {
     const pages = window.SITE.pages || {};
@@ -462,13 +737,19 @@
     addEventListener('hashchange', syncSel);
     sel.onchange = () => {
       const v = sel.value;
-      if (v.startsWith('cms/')) { syncSel(); location.href = v; return; }
+      if (v.startsWith('cms/')) { syncSel(); location.href = url(v); return; }
       location.hash = v === 'hem' ? '#/' : '#/' + v;
     };
     }
 
     bar.querySelector('[data-x=undo]').onclick = undoLast;
     bar.querySelector('[data-x=history]').onclick = (e) => showHistory(e.currentTarget);
+    bar.querySelector('[data-x=news]').onclick = showNews;
+    updateNews();
+    const seo = bar.querySelector('[data-x=seo]');
+    const { title, desc } = seoFields();
+    if (title || desc) seo.onclick = (e) => startSeo(e.currentTarget);
+    else seo.remove();
     bar.querySelector('[data-x=publish]').onclick = publish;
     bar.querySelector('[data-x=exit]').onclick = exit;
     bar.querySelector('[data-x=logout]').onclick = logout;
@@ -539,7 +820,7 @@
     if (undo.length && !confirm('Du har ändringar som inte är publicerade. Logga ut ändå? (De sparas som utkast i den här webbläsaren.)')) return;
     try { await api('logout', {}); } catch (e) { toast(e.message, true); return; }
     undo = [];
-    location.href = 'cms/index.php';
+    location.href = url('cms/index.php');
   }
 
   // ---- Notiser ----
@@ -597,8 +878,66 @@
       .cms-hint { margin: 0; color: #6B7280; font-size: 12px; }
       .cms-thumb { background: #F3F4F6; border-radius: 6px; overflow: hidden; aspect-ratio: 16/10; }
       .cms-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .cms-row-2 > .cms-btn { flex: 1; }
       .cms-hrow { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 0; border-top: 1px solid #F3F4F6; }
       .cms-hrow em { color: #6B7280; font-style: normal; margin-left: 4px; }
+      .cms-serp { padding: 12px 14px; border: 1px solid #E5E7EB; border-radius: 8px; font-family: Arial, sans-serif; }
+      .cms-serp-url { font-size: 12px; color: #4D5156; overflow-wrap: anywhere; }
+      .cms-serp-title { font-size: 19px; line-height: 1.3; color: #1A0DAB; margin: 2px 0 4px; }
+      .cms-serp-desc { font-size: 13px; line-height: 1.5; color: #4D5156; }
+      .cms-serp-desc:empty { display: none; }
+      .cms-n { font-weight: 400; color: #6B7280; margin-left: 4px; }
+      .cms-n.cms-warn { color: #B45309; }
+      .cms-news { height: 32px; padding: 0 10px; border: 1px solid transparent; border-radius: 6px; background: none; color: #2563EB; cursor: pointer; white-space: nowrap; text-decoration: underline; text-underline-offset: 2px; }
+      .cms-news:hover { color: #1D4ED8; }
+      .cms-news.cms-news-fresh { display: inline-flex; align-items: center; gap: 6px; background: #EFF6FF; border-color: #BFDBFE; color: #1D4ED8; font-weight: 600; text-decoration: none; }
+      .cms-news.cms-news-fresh::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #F59E0B; }
+      .cms-modal-back { position: fixed; inset: 0; z-index: 2147483003; background: rgba(17,24,39,.45); display: flex; align-items: center; justify-content: center; padding: 16px;
+        font: 14px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif; color: #1F2937; color-scheme: light; }
+      .cms-modal-back * { box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; letter-spacing: normal; text-transform: none; }
+      .cms-modal { width: min(560px, 100%); max-height: min(80vh, 720px); display: flex; flex-direction: column; background: #fff; border-radius: 12px; box-shadow: 0 20px 50px rgba(0,0,0,.3); }
+      .cms-modal-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px 10px 20px; border-bottom: 1px solid #F3F4F6; font-size: 16px; }
+      .cms-modal-body { overflow: auto; padding: 6px 20px 18px; }
+      .cms-news-v h3 { margin: 16px 0 6px; font-size: 14px; font-weight: 700; }
+      .cms-news-v p { margin: 0 0 6px; }
+      .cms-news-v ul { margin: 0; padding-left: 20px; }
+      .cms-modal a { color: #2563EB; }
+      .cms-news-v li { margin: 4px 0; }
+      .cms-news-latest { margin-top: 12px; padding: 2px 14px 12px; background: #EFF6FF; border-radius: 8px; }
+      .cms-news-latest h3::after { content: 'Nytt'; margin-left: 8px; padding: 1px 7px; border-radius: 999px; background: #F59E0B; color: #fff; font-size: 11px; font-weight: 700; vertical-align: 1px; }
+      .cms-lib { width: min(1120px, 100%); height: min(88vh, 900px); max-height: none; }
+      .cms-lib-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 20px; border-bottom: 1px solid #F3F4F6; }
+      .cms-lib-tools input[type=search] { flex: 1 1 240px; width: auto; }
+      .cms-lib-tools select { flex: 0 1 260px; width: auto; }
+      .cms-lib-check { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #374151; white-space: nowrap; }
+      .cms-lib-main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 300px; }
+      .cms-lib-grid { overflow: auto; padding: 14px 20px; display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; align-content: start; }
+      .cms-lib-grid > p { grid-column: 1 / -1; }
+      .cms-lib-tile { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 4px; border: 2px solid transparent; border-radius: 8px; background: #fff; cursor: pointer; text-align: left; }
+      .cms-lib-tile:hover { background: #F3F4F6; }
+      .cms-lib-tile[aria-selected=true] { border-color: #2563EB; background: #EFF6FF; }
+      .cms-lib-tile img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 5px; background: #F3F4F6; display: block; }
+      .cms-lib-tile span { font-size: 12px; color: #374151; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .cms-lib-tile i, .cms-lib-tile b { position: absolute; top: 8px; font-style: normal; font-size: 11px; font-weight: 600; padding: 1px 6px; border-radius: 999px; }
+      .cms-lib-tile i { left: 8px; background: rgba(255,255,255,.92); color: #92400E; }
+      .cms-lib-tile b { right: 8px; background: #2563EB; color: #fff; }
+      .cms-lib-info { overflow: auto; padding: 14px 20px; border-left: 1px solid #F3F4F6; display: flex; flex-direction: column; gap: 8px; }
+      .cms-lib-info p { margin: 0; overflow-wrap: anywhere; }
+      .cms-lib-big { background: #F3F4F6; border-radius: 8px; overflow: hidden; }
+      .cms-lib-big img { width: 100%; max-height: 260px; object-fit: contain; display: block; }
+      .cms-lib-name { font-weight: 600; }
+      .cms-lib-foot { display: flex; align-items: center; justify-content: flex-end; gap: 8px; padding: 12px 20px; border-top: 1px solid #F3F4F6; }
+      .cms-lib-count { margin-right: auto; color: #6B7280; font-size: 13px; }
+      @media (max-width: 760px) {
+        .cms-modal-back:has(.cms-lib) { padding: 0; }
+        .cms-lib { height: 100dvh; border-radius: 0; }
+        .cms-lib-main { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; }
+        .cms-lib-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 10px; gap: 6px; }
+        .cms-lib-info { border-left: 0; border-top: 1px solid #F3F4F6; max-height: 34vh; flex-direction: row; flex-wrap: wrap; }
+        .cms-lib-big { width: 96px; flex: none; } .cms-lib-big img { max-height: 72px; }
+        .cms-lib-info p { flex: 1 1 60%; font-size: 13px; }
+      }
+      .cms-modal .ui { display: inline-block; padding: 0 6px; border: 1px solid #D1D5DB; border-radius: 4px; background: #F9FAFB; font-size: 13px; white-space: nowrap; }
       .cms-err { margin: 0; color: #B91C1C; font-size: 13px; }
       .cms-err:empty { display: none; }
       .cms-toast { position: fixed; left: 50%; bottom: 110px; transform: translate(-50%, 12px); z-index: 2147483002; max-width: min(520px, calc(100vw - 32px)); padding: 10px 16px;
@@ -619,6 +958,8 @@
     const find = () => {
       const el = [...document.querySelectorAll('[data-cms], [data-cms-alt], [data-cms-img]')]
         .find(e => e.dataset.cms === path || e.dataset.cmsAlt === path || e.dataset.cmsImg === path);
+      // Titeln och beskrivningen i <head> syns inte på sidan: öppna Google-rutan i stället.
+      if (el && document.head.contains(el)) { const b = bar.querySelector('[data-x=seo]'); if (b) startSeo(b); return; }
       if (el) {
         el.scrollIntoView({ block: 'center', behavior: 'smooth' });
         el.classList.add('cms-focus');
@@ -635,10 +976,10 @@
   async function init() {
     let s;
     try { s = await api('session'); } catch (e) { s = {}; }
-    if (!s.user) { location.href = 'cms/index.php?hash=' + encodeURIComponent(location.hash) + '&page=' + encodeURIComponent(thisFile()); return; }
+    session = { ...session, ...s };   // pages behövs redan här, för att inloggningen ska leda tillbaka till rätt sida
+    if (!s.user) { location.href = url('cms/index.php') + '?hash=' + encodeURIComponent(location.hash) + '&page=' + encodeURIComponent(thisFile()); return; }
     user = s.user;
     csrf = s.csrf;
-    session = { ...session, ...s };
     buildLinkPatterns();
     const d = await api('load');
     window.SITE = d.site;

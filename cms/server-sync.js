@@ -5,6 +5,8 @@
 //   data-cms-img="sökväg"        <img> får ny src; annars den första <img> inuti, en CSS-variabel
 //                                (data-cms-bgvar="--hero-image") eller background-image
 //   data-cms-alt="sökväg"        alt-texten på bilden
+//   <title data-cms="sökväg">    sidans titel (med data-cms-template="{} – Företaget" runt texten)
+//   <meta data-cms="sökväg">     content, t.ex. <meta name="description">
 // Länkar och annat som servern räknar fram (t.ex. tel:-adresser) uppdateras vid nästa sidladdning.
 (() => {
   const parse = (p) => p.split('.').map(s => /^\d+$/.test(s) ? +s : s);
@@ -32,7 +34,10 @@
     document.querySelectorAll('[data-cms]').forEach(el => {
       if (el.isContentEditable) return;
       const v = get(el.dataset.cms);
-      if (typeof v === 'string' || typeof v === 'number') setText(el, v);
+      if (typeof v !== 'string' && typeof v !== 'number') return;
+      if (el.tagName === 'META') el.setAttribute('content', String(v));
+      else if (el.tagName === 'TITLE') document.title = (el.dataset.cmsTemplate || '{}').replace('{}', String(v));
+      else setText(el, v);
     });
     document.querySelectorAll('[data-cms-img]').forEach(el => {
       const v = get(el.dataset.cmsImg);

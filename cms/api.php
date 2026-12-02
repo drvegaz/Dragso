@@ -34,7 +34,9 @@ try {
   if ($action === 'session') {
     $user = current_user();
     json_out(['user' => $user, 'csrf' => $user ? csrf_token() : null,
-      'menu' => $user ? module_menu() : [], 'linkLists' => config()['link_lists'], 'pages' => (object)config()['pages'], 'help' => 'cms/hjalp.php']);
+      'menu' => $user ? module_menu() : [], 'linkLists' => config()['link_lists'], 'pages' => (object)config()['pages'], 'help' => 'cms/hjalp.php',
+      'siteUrl' => config()['site_url'],
+      'news' => $user ? ['items' => news(), 'seen' => news_seen($user)] : null]);
   }
 
   if ($action === 'forgot') {
@@ -87,11 +89,28 @@ try {
     json_out(['items' => list_history()]);
   }
 
+  // Bildbiblioteket (bilder.php): alla bilder med var de används, och miniatyrer.
+  if ($action === 'images') {
+    require __DIR__ . '/bilder.php';
+    json_out(['items' => images_list()]);
+  }
+  if ($action === 'thumb') {
+    require __DIR__ . '/bilder.php';
+    image_send_thumb((string)($_GET['p'] ?? ''));
+  }
+
   // Modulerna anropar själva require_write() för det som ändrar data.
   foreach (modules() as $mod) if (isset($mod['api'])) $mod['api']($action);
 
   // Resten ändrar data.
   require_write();
+
+  // Användaren har öppnat rutan Nytt: knappen slutar visa att något är nytt (tills nästa version).
+  if ($action === 'news_seen') {
+    $latest = news()[0]['version'] ?? null;
+    if ($latest !== null) news_mark_seen(current_user(), $latest);
+    json_out(['ok' => true]);
+  }
 
   if ($action === 'save') {
     $in = json_decode(file_get_contents('php://input'), true, 512, JSON_THROW_ON_ERROR);
@@ -120,6 +139,14 @@ try {
   if ($action === 'upload') {
     require __DIR__ . '/upload.php';
     json_out(['ok' => true, 'path' => handle_upload($_FILES['file'] ?? null)]);
+  }
+
+  // Bildbeskrivningen hör till bilden och följer med nästa gång den väljs.
+  if ($action === 'image_alt') {
+    require __DIR__ . '/bilder.php';
+    $in = json_in();
+    image_save_alt((string)($in['path'] ?? ''), (string)($in['alt'] ?? ''));
+    json_out(['ok' => true]);
   }
 
   json_out(['error' => 'Okänd åtgärd'], 404);

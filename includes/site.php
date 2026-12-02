@@ -7,6 +7,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../cms/modules/sprak/lang.php';
 
+// Bokningssystemet. Boka-knapparna går till sidan /boka (boka.php), som bäddar in det.
 const DR_BOOKING_URL = 'https://boka.dragso.se/';
 const DR_LIVE_URL = 'https://www.dragso.se';
 
@@ -140,5 +141,9 @@ function dr_head(string $titlePath, string $summaryPath): void {
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <link rel="stylesheet" href="/assets/css/site.css">
 <script>if (/[?&]edit\b/.test(location.search)) { for (const f of ['cms/server-sync.js', 'cms/editor.js']) { const s = document.createElement('script'); s.src = '/' + f; s.async = false; document.head.appendChild(s); } }</script>
-<?php
+<?php if (!dr_is_live()): // Färgförslagen (bara testsidan). Temat sätts innan sidan ritas, så att den inte blinkar. ?>
+<link rel="stylesheet" href="/assets/css/teman.css">
+<script>(() => { if (/[?&]edit\b/.test(location.search)) return; let t = new URLSearchParams(location.search).get('tema'); try { if (t) localStorage.setItem('dr-tema', t); else t = localStorage.getItem('dr-tema'); } catch (e) {} if (t && t !== 'original') { document.documentElement.dataset.tema = t; document.documentElement.dataset.theme = 'light'; } })();</script>
+<script src="/assets/js/teman.js" defer></script>
+<?php endif;
 }

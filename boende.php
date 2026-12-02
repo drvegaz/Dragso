@@ -40,7 +40,7 @@ $p = 'pages.boende';
             <div class="foot">
               <span class="from"><?= $s['price'] ? '<b>' . dr_price((int)$s['price'], "$s_.price") . '</b>' : dr_t('ui.priceInBooking') ?></span>
               <?php if ($s['page'] !== ''): ?><a href="<?= h(dr_url($s['page'])) ?>"<?= dr_attr('ui.readMore') ?>><?= dr_t('ui.readMore') ?></a>
-              <?php else: ?><a href="<?= h(DR_BOOKING_URL) ?>" target="_blank" rel="noopener"<?= dr_attr('ui.book') ?>><?= dr_t('ui.book') ?></a><?php endif; ?>
+              <?php else: ?><a href="<?= h(dr_url('boka')) ?>"<?= dr_attr('ui.book') ?>><?= dr_t('ui.book') ?></a><?php endif; ?>
             </div>
           </div>
         </article>

@@ -1,4 +1,4 @@
-<FilesMatch "^(lib|upload)\.php$">
+<FilesMatch "^(lib|upload|standard|bilder)\.php$">
   Require all denied
 </FilesMatch>
 
@@ -12,6 +12,7 @@
   ExpiresActive Off
 </IfModule>
 <IfModule mod_headers.c>
-  Header set Cache-Control "no-cache"
+  # Utom bildbibliotekets miniatyrer (api.php?action=thumb), som api.php själv sparar i webbläsaren en vecka.
+  Header set Cache-Control "no-cache" "expr=%{QUERY_STRING} !~ /action=thumb/"
   Header set X-Robots-Tag "noindex, nofollow"
 </IfModule>

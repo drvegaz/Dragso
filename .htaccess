@@ -29,7 +29,7 @@ RewriteRule ^(?:returnofgrim|skattjakt|grim|shuffleboard|friskvard|vattencykel|h
 RewriteRule ^(?:skargardstrafiken|evenemang\-i\-karlskrona|ankomst\-pa\-dragso|infor\-ankomst|utflyktsmal\-i\-narheten)/?$ /hitta-hit [R=301,L]
 RewriteRule ^(?:kontakta\-oss|felanmalan\-c1|internet\-access\-wifi|for\-forening|event|konferens|bokningsforfragan|information|information/restaurang\-butik|information/oppettider|kontakta\-oss/.+)/?$ /kontakt [R=301,L]
 RewriteRule ^(?:disclaimer|imprint|privacy\-statement\-eu|cookie\-policy\-eu)/?$ /integritet [R=301,L]
-RewriteRule ^(?:boka\-online)/?$ https://boka.dragso.se/ [R=301,L]
+RewriteRule ^(?:boka\-online)/?$ /boka [R=301,L]
 RewriteRule ^(?:halloweek)/?$ https://halloweek.se/ [R=301,L]
 
 # Sitemap (sitemap.php läser sidorna och språken från CMS:et).

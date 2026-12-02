@@ -4,6 +4,8 @@
 // en webbplats ligger i cms/site/ (inställningar, hjälpsida, egna moduler).
 declare(strict_types=1);
 
+require_once __DIR__ . '/standard.php';
+
 const CMS_DIR = __DIR__;
 const ROOT = __DIR__ . '/..';
 const SITE_DIR = __DIR__ . '/site';
@@ -37,6 +39,8 @@ const CONFIG_DEFAULTS = [
   'users' => [],
   'mail_from' => '',
   'smtp' => null,
+  // Testsidor: all e-post går hit i stället, med den riktiga mottagaren i ämnesraden. Tomt = som vanligt.
+  'mail_redirect' => '',
   'modules' => [],
   'contact_person' => '',        // Visas i hjälpen: "hör av dig till …".
   // Fält (sista icke-numeriska nyckeln i sökvägen) som redaktören får ändra.
@@ -121,7 +125,8 @@ function module_menu(): array {
 
 function load_site(): array {
   $raw = file_get_contents(SITE_JSON);
-  return ['site' => json_decode($raw, true, 512, JSON_THROW_ON_ERROR), 'version' => sha1($raw)];
+  // Fält som saknas fylls i från cms/site/standard.json (standard.php). version gäller filen som den ligger.
+  return ['site' => cms_with_defaults(json_decode($raw, true, 512, JSON_THROW_ON_ERROR)), 'version' => sha1($raw)];
 }
 
 function encode_site(array $site): string {
@@ -520,6 +525,9 @@ function send_mail(string $to, string $subject, string $body, array $opt = []): 
   $from = config()['mail_from'];
   $name = str_replace(["\r", "\n", '"'], '', config()['site_name']);
   $to = str_replace(["\r", "\n"], '', $to);
+  // Testsida (mail_redirect): allt går till testaren, och ämnesraden säger vem det var till.
+  $redirect = str_replace(["\r", "\n"], '', (string)(config()['mail_redirect'] ?? ''));
+  if ($redirect !== '') { $subject = "[Test → $to] $subject"; $to = $redirect; }
   $subject = mb_encode_mimeheader(str_replace(["\r", "\n"], ' ', $subject), 'UTF-8');
   $replyTo = (string)($opt['reply_to'] ?? '');
   $replyTo = $replyTo !== '' && filter_var($replyTo, FILTER_VALIDATE_EMAIL) && !preg_match('/[\r\n]/', $replyTo) ? $replyTo : '';
@@ -629,6 +637,31 @@ function json_out(array $data, int $status = 200): never {
 }
 
 // Enkel spärr mot lösenordsgissning: max 5 misslyckade försök per IP på 15 minuter.
+// ---- Nytt i CMS:et ----
+// cms/site/nytt.json, nyast först: [{ "version": "1.14", "date": "1 december 2026", "items": ["…", …] }, …].
+// items är HTML (skrivs av den som bygger webbplatsen, aldrig av redaktören) och visas i rutan Nytt i redigeringsläget.
+// Vilken version varje användare senast har sett sparas i storage/nytt.json, så att knappen kan visa att något är nytt.
+const NEWS_SEEN = STORAGE_DIR . '/nytt.json';
+
+function news(): array {
+  $f = SITE_DIR . '/nytt.json';
+  $n = is_file($f) ? json_decode((string)file_get_contents($f), true) : [];
+  if (!is_array($n)) { error_log('[cms] cms/site/nytt.json är trasig.'); return []; }
+  return array_values(array_filter($n, fn($e) => is_array($e) && is_string($e['version'] ?? null) && is_array($e['items'] ?? null)));
+}
+
+function news_seen(string $user): ?string {
+  $d = is_file(NEWS_SEEN) ? (json_decode((string)file_get_contents(NEWS_SEEN), true) ?: []) : [];
+  return isset($d[$user]) ? (string)$d[$user] : null;
+}
+
+function news_mark_seen(string $user, string $version): void {
+  if (!is_dir(STORAGE_DIR)) mkdir(STORAGE_DIR, 0775, true);
+  $d = is_file(NEWS_SEEN) ? (json_decode((string)file_get_contents(NEWS_SEEN), true) ?: []) : [];
+  $d[$user] = $version;
+  atomic_write(NEWS_SEEN, json_encode($d, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+}
+
 // $bucket skiljer inloggning från t.ex. "Glömt lösenord" så de inte låser varandra.
 function login_attempts(?bool $failed = null, string $bucket = 'login'): int {
   $file = STORAGE_DIR . '/login-attempts.json';

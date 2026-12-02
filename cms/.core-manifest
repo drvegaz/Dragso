@@ -1,10 +1,12 @@
-# cms-core 1.11.3 – installerat 2026-11-12 19:47 av sync.php. Ändra inte för hand.
+# cms-core 1.17.0 – installerat 2026-12-02 14:18 av sync.php. Ändra inte för hand.
 .htaccess
 api.php
+bilder.php
 editor.js
 hash.php
 hjalp.php
 index.php
+l.php
 lib.php
 modules/.htaccess
 modules/anvandare/module.php
@@ -24,4 +26,6 @@ modules/sprak/module.php
 modules/sprak/page.php
 page.php
 server-sync.js
+standard.php
+stat.js
 upload.php

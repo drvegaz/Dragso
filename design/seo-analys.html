@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Dragsö på Google – och vad den nya sajten kan ge</title>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<style>
+:root { --paper:#f6f8f9; --surface:#fff; --ink:#1c2430; --muted:#5b6573; --line:#dfe5ea; --accent:#233f8c; --accent-soft:#e6ecf6;
+  --good:#2f7a47; --good-soft:#e3f1e7; --bar:#233f8c; --f-d:"Familjen Grotesk",system-ui,sans-serif; --f-b:"Figtree",system-ui,sans-serif; }
+@media (prefers-color-scheme: dark) { :root { --paper:#0f1520; --surface:#162030; --ink:#e7edf5; --muted:#9fadbf; --line:#2a3850;
+  --accent:#9db7ff; --accent-soft:#1c2a45; --good:#8fd3a3; --good-soft:#15301f; --bar:#8fa9f0; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font:400 17px/1.6 var(--f-b); }
+main { max-width:880px; margin:0 auto; padding:48px 20px 96px; }
+h1,h2,h3 { font-family:var(--f-d); line-height:1.15; margin:0; text-wrap:balance; }
+h1 { font-size:clamp(2rem,5vw,3rem); } h2 { font-size:1.6rem; margin-top:56px; } h3 { font-size:1.15rem; margin-top:28px; }
+p { margin:12px 0 0; max-width:68ch; } .lead { font-size:1.2rem; color:var(--muted); }
+.eyebrow { font-size:.8rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin:0 0 10px; }
+.box { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:22px 24px; margin-top:20px; }
+.kort { background:var(--good-soft); border-color:transparent; } .kort b { color:var(--good); }
+.wins { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:20px; }
+.wins div { background:var(--surface); border:1px solid var(--line); border-top:3px solid var(--good); border-radius:12px; padding:16px 18px; }
+.wins h3 { margin:0; font-size:1.05rem; } .wins p { margin-top:6px; font-size:.95rem; color:var(--muted); }
+.two { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:20px; }
+.two ul { padding-left:20px; margin:8px 0 0; font-size:.95rem; }
+@media (max-width:700px) { .wins, .two { grid-template-columns:1fr; } }
+.tiles { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-top:20px; }
+.tile { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:16px; }
+.tile b { display:block; font:600 1.8rem/1.1 var(--f-d); } .tile span { font-size:.9rem; color:var(--muted); }
+@media (max-width:700px) { .tiles { grid-template-columns:1fr 1fr; } }
+.flow { display:grid; gap:10px; margin-top:20px; }
+.flow div { display:grid; grid-template-columns:7.5rem minmax(0,1fr); gap:14px; align-items:baseline; background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
+.flow b { font:600 1.25rem var(--f-d); font-variant-numeric:tabular-nums; }
+.flow .ok { border-left:4px solid var(--good); } .flow .keep { border-left:4px solid var(--accent); } .flow .low { border-left:4px solid var(--line); }
+table { width:100%; border-collapse:collapse; margin-top:14px; font-size:.95rem; }
+th { text-align:left; font-size:.8rem; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); font-weight:600; padding:8px 8px; border-bottom:1px solid var(--line); }
+td { padding:9px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+td small { display:block; color:var(--muted); font-size:.85rem; margin-top:2px; }
+.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; } th.num { text-align:right; }
+code { font:500 .88rem ui-monospace,Consolas,monospace; word-break:break-all; }
+.bar { display:block; height:10px; width:var(--w); min-width:3px; background:var(--bar); border-radius:0 4px 4px 0; margin-top:6px; }
+td:nth-child(2):has(.bar) { width:30%; }
+details { margin-top:12px; } summary { cursor:pointer; font-weight:600; color:var(--accent); }
+.chart { position:relative; margin-top:16px; }
+.chart svg { display:block; width:100%; height:auto; overflow:visible; }
+.chart line { stroke:var(--line); stroke-width:1; } .chart text { fill:var(--muted); font:12px var(--f-b); text-anchor:end; }
+.chart .x, .chart .v { text-anchor:middle; } .chart .v { fill:var(--ink); font-weight:600; }
+.chart .b { fill:var(--bar); } .chart .hit { fill:transparent; } .chart .m { outline:none; }
+.chart .m:hover .b, .chart .m:focus .b { opacity:.75; }
+.tip { position:absolute; pointer-events:none; background:var(--ink); color:var(--paper); font-size:.85rem; padding:6px 10px; border-radius:6px; white-space:nowrap; transform:translate(-50%,-120%); }
+.tip[hidden] { display:none; }
+ol li, ul li { margin-top:8px; } .muted { color:var(--muted); }
+.checklista { list-style:none; padding-left:0; } .checklista li { padding-left:28px; position:relative; } .checklista li::before { content:"☐"; position:absolute; left:2px; color:var(--good); font-size:1.1rem; line-height:1.4; }
+.foot { margin-top:56px; font-size:.85rem; color:var(--muted); border-top:1px solid var(--line); padding-top:16px; }
+</style>
+</head>
+<body>
+<main>
+<p class="eyebrow">Dragsö Camping · Google Search Console · dec 2025 – nov 2026</p>
+<h1>Dragsö på Google – och vad den nya sajten kan ge</h1>
+<p class="lead">Andreas, du var orolig att den nya sajten skulle tappa det du har byggt upp i Google. Vi har gått igenom vad Google faktiskt skickar till dragso.se, sida för sida. Ditt arbete syns tydligt i siffrorna, och planen är att ta med allt som ger besök. Längre ner finns förslag på hur den nya sajten kan ge fler besök än i dag.</p>
+
+<div class="box kort">
+<p style="margin:0"><b>Kort sagt:</b> Startsidan och sökningar på namnet Dragsö står för det mesta och påverkas inte av bytet. Dina undersidor ger ungefär 24 600 klick om året. Av dem hamnar 8 200 redan rätt på den nya sajten, och <b>27 sidor</b> med 15 600 klick får vara kvar med <b>samma adress, text och Google-titel</b>, i den nya designen. Resten, 41 sidor, ger tillsammans 778 klick om året från Google. De läggs ihop med andra sidor, <b>utom de som finns i QR-koder och tryckt material</b>: de behålls som de är.</p>
+</div>
+
+<h2>Det här vinner du på att gå över</h2>
+<div class="wins">
+<div><h3>Allt du byggt upp i Google följer med</h3><p>Sidorna som ger besök får vara kvar med samma adress, din text och din Google-titel. Gamla adresser skickas automatiskt vidare, också gamla PDF:er.</p></div>
+<div><h3>Alla bilder och 360-visningar följer med</h3><p>Stugornas bilder, planlösningar och 360-visningar finns redan på testsidan: 82 bilder, 7 planlösningar och 38 rum i 360° på tio stugsidor. Bilderna visas överst på varje stugsida, och 360-visningen öppnas med en knapp. Prova till exempel <a href="/stugsviter">Stugsviter</a>.</p></div>
+<div><h3>SEO direkt på sidan</h3><p>Du skriver Google-titel och beskrivning för varje sida i redigeringsläget och ser hur den blir i Google. Inget tillägg behövs. Sitemap, språkkoder och andra tekniska delar sköts automatiskt.</p></div>
+<div><h3>Tyska och engelska sidor</h3><p>Egna sidor på tyska och engelska, med egna adresser som Google kan visa för tyska och danska campare. Texterna översätts med AI-hjälp och du godkänner dem. Läs mer om vad det kan ge längre ner.</p></div>
+<div><h3>Lediga datum och priser på varje stuga</h3><p>Gästen ser direkt på stugsidan vilka dagar som är lediga och vad de kostar, med samma data som bokningen. Som på Hotell På Hörnet. En karta över lediga platser finns som förslag.</p></div>
+<div><h3>Lättare sida, inga cookies</h3><p>Startsidan i mobilen: 14 filer i stället för 97, från 1 server i stället för 7, och inga cookies, så ingen cookie-ruta behövs. 84&nbsp;% av dina besök från Google kommer från mobilen.</p></div>
+<div><h3>Färre saker att hålla uppdaterade</h3><p>Inga tillägg att uppdatera, som sidbyggare, bildspel, cache och cookie-tillägg. Vi sköter uppdateringar och säkerhet, och du kan lägga tiden på innehållet.</p></div>
+<div><h3>Besöksstatistik utan cookies</h3><p>Du ser i redigeringsläget vilka sidor som besöks och hur många som klickar på Boka, utan att samla in något om besökarna.</p></div>
+<div><h3>Samma verktyg som På Hörnet</h3><p>Redigeringen fungerar likadant som på hotellets nya sajt, så du behöver bara lära dig ett verktyg för båda.</p></div>
+</div>
+
+<h2>Siffrorna</h2>
+<div class="tiles">
+<div class="tile"><b>83&nbsp;000</b><span>klick från Google på ett år</span></div>
+<div class="tile"><b>68&nbsp;%</b><span>går till startsidan</span></div>
+<div class="tile"><b>83&nbsp;%</b><span>söker på namnet Dragsö</span></div>
+<div class="tile"><b>5 534</b><span>klick från Tyskland</span></div>
+</div>
+
+<h2>Sommaren är allt</h2>
+<p>Juli ensam ger mer än en fjärdedel av årets klick. Det betyder att bytet bör göras nu under lågsäsong, så att Google hinner läsa in den nya sajten långt före sommaren.</p>
+<div class="box">
+<p class="eyebrow" style="margin:0">Klick från Google per månad</p>
+<div class="chart">
+<svg viewBox="0 0 720 240" role="img" aria-label="Stapeldiagram: klick från Google per månad, december 2025 till november 2026. Högst i juli 2026 med 23 157 klick.">
+<g><line x1="44" x2="720" y1="212.0" y2="212.0"/><text x="36" y="216.0">0</text><line x1="44" x2="720" y1="172.8" y2="172.8"/><text x="36" y="176.8">5 000</text><line x1="44" x2="720" y1="133.6" y2="133.6"/><text x="36" y="137.6">10 000</text><line x1="44" x2="720" y1="94.4" y2="94.4"/><text x="36" y="98.4">15 000</text><line x1="44" x2="720" y1="55.2" y2="55.2"/><text x="36" y="59.2">20 000</text><line x1="44" x2="720" y1="16.0" y2="16.0"/><text x="36" y="20.0">25 000</text></g><g class="m" tabindex="0" data-t="dec 2025: 1 804 klick"><rect class="hit" x="44.0" y="16" width="56.3" height="196"/><path class="b" d="M54.1,212 V201.9 q0,-4 4,-4 h28.1 q4,0 4,4 V212 Z"/><text class="x" x="72.2" y="232">dec</text></g><g class="m" tabindex="0" data-t="jan 2026: 2 923 klick"><rect class="hit" x="100.3" y="16" width="56.3" height="196"/><path class="b" d="M110.5,212 V193.1 q0,-4 4,-4 h28.1 q4,0 4,4 V212 Z"/><text class="x" x="128.5" y="232">jan</text></g><g class="m" tabindex="0" data-t="feb 2026: 3 162 klick"><rect class="hit" x="156.7" y="16" width="56.3" height="196"/><path class="b" d="M166.8,212 V191.2 q0,-4 4,-4 h28.1 q4,0 4,4 V212 Z"/><text class="x" x="184.8" y="232">feb</text></g><g class="m" tabindex="0" data-t="mar 2026: 4 738 klick"><rect class="hit" x="213.0" y="16" width="56.3" height="196"/><path class="b" d="M223.1,212 V178.9 q0,-4 4,-4 h28.1 q4,0 4,4 V212 Z"/><text class="x" x="241.2" y="232">mar</text></g><g class="m" tabindex="0" data-t="apr 2026: 6 639 klick"><rect class="hit" x="269.3" y="16" width="56.3" height="196"/><path class="b" d="M279.5,212 V164.0 q0,-4 4,-4 h28.1 q4,0 4,4 V212 Z"/><text class="x" x="297.5" y="232">apr</text></g><g class="m" tabindex="0" data-t="maj 2026: 8 072 klick"><rect class="hit" x="325.7" y="16" width="56.3" height="196"/><path class="b" d="M335.8,212 V152.7 q0,-4 4,-4 h28.1 q4,0 4,4 V212 Z"/><text class="x" x="353.8" y="232">maj</text></g><g class="m" tabindex="0" data-t="jun 2026: 13 350 klick"><rect class="hit" x="382.0" y="16" width="56.3" height="196"/><path class="b" d="M392.1,212 V111.3 q0,-4 4,-4 h28.1 q4,0 4,4 V212 Z"/><text class="x" x="410.2" y="232">jun</text></g><g class="m" tabindex="0" data-t="jul 2026: 23 157 klick"><rect class="hit" x="438.3" y="16" width="56.3" height="196"/><path class="b" d="M448.5,212 V34.4 q0,-4 4,-4 h28.1 q4,0 4,4 V212 Z"/><text class="x" x="466.5" y="232">jul</text><text class="v" x="466.5" y="24.4">23 157</text></g><g class="m" tabindex="0" data-t="aug 2026: 9 815 klick"><rect class="hit" x="494.7" y="16" width="56.3" height="196"/><path class="b" d="M504.8,212 V139.1 q0,-4 4,-4 h28.1 q4,0 4,4 V212 Z"/><text class="x" x="522.8" y="232">aug</text></g><g class="m" tabindex="0" data-t="sep 2026: 3 024 klick"><rect class="hit" x="551.0" y="16" width="56.3" height="196"/><path class="b" d="M561.1,212 V192.3 q0,-4 4,-4 h28.1 q4,0 4,4 V212 Z"/><text class="x" x="579.2" y="232">sep</text></g><g class="m" tabindex="0" data-t="okt 2026: 4 884 klick"><rect class="hit" x="607.3" y="16" width="56.3" height="196"/><path class="b" d="M617.5,212 V177.7 q0,-4 4,-4 h28.1 q4,0 4,4 V212 Z"/><text class="x" x="635.5" y="232">okt</text></g><g class="m" tabindex="0" data-t="nov 2026: 1 487 klick"><rect class="hit" x="663.7" y="16" width="56.3" height="196"/><path class="b" d="M673.8,212 V204.3 q0,-4 4,-4 h28.1 q4,0 4,4 V212 Z"/><text class="x" x="691.8" y="232">nov</text></g>
+</svg>
+<div class="tip" hidden></div>
+</div>
+<details><summary>Visa som tabell</summary><table><tr><th>Månad</th><th class="num">Klick</th></tr><tr><td>dec 2025</td><td class="num">1 804</td></tr><tr><td>jan 2026</td><td class="num">2 923</td></tr><tr><td>feb 2026</td><td class="num">3 162</td></tr><tr><td>mar 2026</td><td class="num">4 738</td></tr><tr><td>apr 2026</td><td class="num">6 639</td></tr><tr><td>maj 2026</td><td class="num">8 072</td></tr><tr><td>jun 2026</td><td class="num">13 350</td></tr><tr><td>jul 2026</td><td class="num">23 157</td></tr><tr><td>aug 2026</td><td class="num">9 815</td></tr><tr><td>sep 2026</td><td class="num">3 024</td></tr><tr><td>okt 2026</td><td class="num">4 884</td></tr><tr><td>nov 2026</td><td class="num">1 487</td></tr></table></details>
+</div>
+
+<h2>Vart klicken går – och vad som händer med dem</h2>
+<div class="flow">
+<div class="ok"><b>58 813</b><span><strong>Startsidan.</strong> Samma adress på den nya sajten. Inget ändras för Google.</span></div>
+<div class="ok"><b>2 875</b><span><strong>Sidor som finns med samma adress</strong>: Aktiviteter, Ställplatser, Jul och nyår, Örlogsbyn, Husbåten och Dragsöstugan.</span></div>
+<div class="ok"><b>8 212</b><span><strong>Sidor som har en tydlig motsvarighet</strong> och skickas dit automatiskt, till exempel Boka online → Boka och Stugor → Stugor och rum. Listan finns längre ner.</span></div>
+<div class="keep"><b>15 648</b><span><strong>27 sidor med eget innehåll som får vara kvar</strong> med samma adress, din text och din Google-titel och beskrivning. Listan nedan.</span></div>
+<div class="low"><b>778</b><span><strong>41 sidor med under 100 klick om året var.</strong> Innehållet läggs på en närliggande sida, och den gamla adressen skickas dit.</span></div>
+</div>
+
+<h2>De 27 sidor som får vara kvar</h2>
+<p>Alla sidor med minst 100 klick om året som inte redan har en motsvarighet. De flyttas in med din text, dina rubriker och din Google-titel och beskrivning. Adressen blir densamma, så Google och alla länkar hittar dit som förut.</p>
+<table><tr><th class="num">Klick/år</th><th></th><th>Sida</th></tr><tr><td class="num">2 909</td><td><span class="bar" style="--w:100.0%"></span></td><td><code>/omradeskarta/</code><small>Många söker kartan. Här kan kartan med lediga platser ligga.</small></td></tr><tr><td class="num">2 804</td><td><span class="bar" style="--w:96.4%"></span></td><td><code>/camping-karlskrona/priser-camping/</code><small>Prislistan för camping.</small></td></tr><tr><td class="num">2 072</td><td><span class="bar" style="--w:71.2%"></span></td><td><code>/aktiviteter/aventyrsminigolf/</code><small>Etta på Google för ”minigolf karlskrona”.</small></td></tr><tr><td class="num">1 320</td><td><span class="bar" style="--w:45.4%"></span></td><td><code>/bastuflotte/</code><small>”bastuflotte karlskrona” ger besök.</small></td></tr><tr><td class="num">867</td><td><span class="bar" style="--w:29.8%"></span></td><td><code>/camping-karlskrona/midsommar/</code><small>”midsommar karlskrona” och ”midsommarfirande karlskrona”.</small></td></tr><tr><td class="num">844</td><td><span class="bar" style="--w:29.0%"></span></td><td><code>/motorbat/</code><small>”hyra båt karlskrona” ger besök.</small></td></tr><tr><td class="num">739</td><td><span class="bar" style="--w:25.4%"></span></td><td><code>/skargardstrafiken/</code><small>Många letar efter båten ut i skärgården.</small></td></tr><tr><td class="num">504</td><td><span class="bar" style="--w:17.3%"></span></td><td><code>/pasklov/</code></td></tr><tr><td class="num">425</td><td><span class="bar" style="--w:14.6%"></span></td><td><code>/information/restaurang-butik/</code></td></tr><tr><td class="num">339</td><td><span class="bar" style="--w:11.7%"></span></td><td><code>/ankomst-pa-dragso/</code><small>Kan bli en gemensam ankomstsida med Inför ankomst.</small></td></tr><tr><td class="num">330</td><td><span class="bar" style="--w:11.3%"></span></td><td><code>/aktiviteter/sommarprogram/</code></td></tr><tr><td class="num">232</td><td><span class="bar" style="--w:8.0%"></span></td><td><code>/infor-ankomst/</code><small>Kan bli en gemensam ankomstsida med Ankomst på Dragsö.</small></td></tr><tr><td class="num">230</td><td><span class="bar" style="--w:7.9%"></span></td><td><code>/information/bokningsregler/</code></td></tr><tr><td class="num">185</td><td><span class="bar" style="--w:6.4%"></span></td><td><code>/kanot/</code></td></tr><tr><td class="num">182</td><td><span class="bar" style="--w:6.3%"></span></td><td><code>/trampbat/</code></td></tr><tr><td class="num">177</td><td><span class="bar" style="--w:6.1%"></span></td><td><code>/kontakta-oss/jobba-hos-oss/</code></td></tr><tr><td class="num">162</td><td><span class="bar" style="--w:5.6%"></span></td><td><code>/information/ordningsregler/</code></td></tr><tr><td class="num">159</td><td><span class="bar" style="--w:5.5%"></span></td><td><code>/aktiviteter/gaddsafari/</code></td></tr><tr><td class="num">157</td><td><span class="bar" style="--w:5.4%"></span></td><td><code>/aktiviteter/biljardgolf/</code></td></tr><tr><td class="num">150</td><td><span class="bar" style="--w:5.2%"></span></td><td><code>/camping-karlskrona/for-eftersasong/</code></td></tr><tr><td class="num">145</td><td><span class="bar" style="--w:5.0%"></span></td><td><code>/aktiviteter/uthyrning/</code></td></tr><tr><td class="num">139</td><td><span class="bar" style="--w:4.8%"></span></td><td><code>/cykel/</code></td></tr><tr><td class="num">135</td><td><span class="bar" style="--w:4.6%"></span></td><td><code>/information/</code></td></tr><tr><td class="num">117</td><td><span class="bar" style="--w:4.0%"></span></td><td><code>/obokningsbara-platser/</code></td></tr><tr><td class="num">113</td><td><span class="bar" style="--w:3.9%"></span></td><td><code>/kajak/</code></td></tr><tr><td class="num">109</td><td><span class="bar" style="--w:3.7%"></span></td><td><code>/utflyktsmal-i-narheten/</code></td></tr><tr><td class="num">103</td><td><span class="bar" style="--w:3.5%"></span></td><td><code>/aktiviteter/sportfiske/</code></td></tr></table>
+
+<h3>Sidor med QR-koder och tryckta länkar behålls också</h3>
+<div class="box kort" style="margin-top:12px"><p style="margin:0">Search Console visar bara besök från Google. Besök via QR-koder, välkomstbrev, bokningsbekräftelser och skyltar på campingen syns inte där. <b>Alla adresser som används i QR-koder och tryckt material får vara kvar med samma adress och samma innehåll</b>, oavsett hur lite de syns i Google. Ingen kod behöver tryckas om.</p></div>
+<p>Sidor som ser ut att höra till vistelsen på plats, och som därför kan finnas i QR-koder eller utskick (klick från Google inom parentes):</p>
+<ul class="checklista">
+<li><code>/ankomst-pa-dragso/</code> (339) och <code>/infor-ankomst/</code> (232)</li>
+<li><code>/information/restaurang-butik/</code> (425), <code>/information/</code> (135) och <code>/information/oppettider/</code> (7)</li>
+<li><code>/internet-access-wifi/</code> (24)</li>
+<li><code>/information/ordningsregler/</code> (162) och <code>/information/bokningsregler/</code> (230)</li>
+<li><code>/kosystem-hogsasong/</code> (48), <code>/obokningsbara-platser/</code> (117) och <code>/platsstorlekar/</code> (99)</li>
+<li><code>/stadning/</code> (24), <code>/stadlista/</code> och <code>/kontakta-oss/avbokning/</code> (43)</li>
+<li><code>/felanmalan-c1/</code> (2) och <code>/gastundersokning/</code> (2)</li>
+</ul>
+<p><b>Det vi behöver från dig:</b> en lista över adresserna i dina QR-koder och i tryckt material (eller en bild på koderna, så läser vi av dem). Då bockar vi av dem en och en.</p>
+<p class="muted">Tips för framtiden: i nya CMS:et kan en QR-kod peka på en spårlänk, till exempel dragso.se/qr-ankomst. Då ser du hur många som skannar koden, och du kan ändra vart den leder utan att trycka en ny kod.</p>
+
+<h3>Sidor som skickas till en motsvarande sida</h3>
+<p class="muted">Innehållet finns redan på den nya sajten under en ny adress.</p>
+<table><tr><th class="num">Klick/år</th><th>Gammal adress</th><th>Ny sida</th></tr><tr><td class="num">3 320</td><td><code>/boka-online/</code></td><td>→ <code>/boka</code></td></tr><tr><td class="num">2 634</td><td><code>/stugor/</code></td><td>→ <code>/boende</code></td></tr><tr><td class="num">1 395</td><td><code>/halloweek/</code></td><td>→ <code>halloweek.se</code></td></tr><tr><td class="num">308</td><td><code>/kontakta-oss/</code></td><td>→ <code>/kontakt</code></td></tr><tr><td class="num">180</td><td><code>/stugor/priser-stugor-rum/</code></td><td>→ <code>/boende</code></td></tr><tr><td class="num">116</td><td><code>/camping-karlskrona/</code></td><td>→ <code>/camping</code></td></tr><tr><td class="num">81</td><td><code>/sjalvhushallsstuga/</code></td><td>→ <code>/fiskebyn</code></td></tr><tr><td class="num">50</td><td><code>/luxus-sjalvhushallsstuga/</code></td><td>→ <code>/varldsarvsbyn</code></td></tr><tr><td class="num">38</td><td><code>/vandrarhem/</code></td><td>→ <code>/rum</code></td></tr><tr><td class="num">26</td><td><code>/stugsvit/</code></td><td>→ <code>/stugsviter</code></td></tr><tr><td class="num">20</td><td><code>/fyrbaddsstuga/</code></td><td>→ <code>/skargardsbyn-4</code></td></tr><tr><td class="num">16</td><td><code>/trebaddsstuga/</code></td><td>→ <code>/skargardsbyn-3</code></td></tr><tr><td class="num">15</td><td><code>/stugsviterteman/</code></td><td>→ <code>/stugsviter</code></td></tr><tr><td class="num">13</td><td><code>/tvabaddsstugan/</code></td><td>→ <code>/strandstugan</code></td></tr></table>
+
+<details><summary>Visa de 41 sidorna med under 100 klick om året</summary>
+<p class="muted">Företagsboende, Konferens och Event finns här: de ger några tiotal klick om året. Innehållet tas med på Stugor och rum respektive Kontakt.</p>
+<table><tr><th class="num">Klick/år</th><th>Gammal adress</th><th>Ny sida</th></tr><tr><td class="num">99</td><td><code>/platsstorlekar/</code></td><td>→ <code>/camping</code></td></tr><tr><td class="num">66</td><td><code>/friskvard/</code></td><td>→ <code>/aktiviteter</code></td></tr><tr><td class="num">63</td><td><code>/sup/</code></td><td>→ <code>/aktiviteter</code></td></tr><tr><td class="num">48</td><td><code>/kosystem-hogsasong/</code></td><td>→ <code>/camping</code></td></tr><tr><td class="num">45</td><td><code>/event/</code></td><td>→ <code>/kontakt</code></td></tr><tr><td class="num">43</td><td><code>/360-2/</code></td><td>→ <code>/</code></td></tr><tr><td class="num">43</td><td><code>/kontakta-oss/avbokning/</code></td><td>→ <code>/kontakt</code></td></tr><tr><td class="num">40</td><td><code>/kontakta-oss/forsaljare/</code></td><td>→ <code>/kontakt</code></td></tr><tr><td class="num">39</td><td><code>/konferens/</code></td><td>→ <code>/kontakt</code></td></tr><tr><td class="num">36</td><td><code>/tillganlighet/</code></td><td>→ <code>/</code></td></tr><tr><td class="num">35</td><td><code>/vattencykel/</code></td><td>→ <code>/aktiviteter</code></td></tr><tr><td class="num">30</td><td><code>/om-dragso/</code></td><td>→ <code>/</code></td></tr><tr><td class="num">29</td><td><code>/seniorlager/</code></td><td>→ <code>/</code></td></tr><tr><td class="num">26</td><td><code>/evenemang-i-karlskrona/</code></td><td>→ <code>/hitta-hit</code></td></tr><tr><td class="num">25</td><td><code>/stugor/foretagsboende/</code></td><td>→ <code>/boende</code></td></tr><tr><td class="num">24</td><td><code>/stadning/</code></td><td>→ <code>/boende</code></td></tr><tr><td class="num">24</td><td><code>/internet-access-wifi/</code></td><td>→ <code>/kontakt</code></td></tr><tr><td class="num">15</td><td><code>/shuffleboard/</code></td><td>→ <code>/aktiviteter</code></td></tr><tr><td class="num">14</td><td><code>/paket-erbjudanden/</code></td><td>→ <code>/</code></td></tr><tr><td class="num">8</td><td><code>/for-forening/</code></td><td>→ <code>/kontakt</code></td></tr><tr><td class="num">7</td><td><code>/information/oppettider/</code></td><td>→ <code>/kontakt</code></td></tr><tr><td class="num">6</td><td><code>/fototavling/</code></td><td>→ <code>/</code></td></tr><tr><td class="num">2</td><td><code>/hallbarhet/</code></td><td>→ <code>/</code></td></tr><tr><td class="num">2</td><td><code>/imprint/</code></td><td>→ <code>/integritet</code></td></tr><tr><td class="num">2</td><td><code>/skattjakt/</code></td><td>→ <code>/aktiviteter</code></td></tr><tr><td class="num">2</td><td><code>/gastundersokning/</code></td><td>→ <code>/</code></td></tr><tr><td class="num">2</td><td><code>/felanmalan-c1/</code></td><td>→ <code>/kontakt</code></td></tr><tr><td class="num">1</td><td><code>/privacy-statement-eu/</code></td><td>→ <code>/integritet</code></td></tr><tr><td class="num">1</td><td><code>/exempelsida/</code></td><td>→ <code>/</code></td></tr><tr><td class="num">1</td><td><code>/test/</code></td><td>→ <code>/</code></td></tr><tr><td class="num">0</td><td><code>/cookie-policy-eu/</code></td><td>→ <code>/integritet</code></td></tr><tr><td class="num">0</td><td><code>/disclaimer/</code></td><td>→ <code>/integritet</code></td></tr><tr><td class="num">0</td><td><code>/bokningsforfragan/</code></td><td>→ <code>/kontakt</code></td></tr><tr><td class="num">0</td><td><code>/social-media/</code></td><td>→ <code>/</code></td></tr><tr><td class="num">0</td><td><code>/havskajak/</code></td><td>→ <code>/aktiviteter</code></td></tr><tr><td class="num">0</td><td><code>/footer/</code></td><td>→ <code>/</code></td></tr><tr><td class="num">0</td><td><code>/luxus-sjalvhushallsstuga/?ved=1t:202767&amp;ictx=111</code></td><td>→ <code>/varldsarvsbyn</code></td></tr><tr><td class="num">0</td><td><code>/boka-online</code></td><td>→ <code>/boka</code></td></tr><tr><td class="num">0</td><td><code>/stugor/?ved=1t:202767&amp;ictx=111</code></td><td>→ <code>/boende</code></td></tr><tr><td class="num">0</td><td><code>/aktiviteter/bastuflotte/</code></td><td>→ <code>/aktiviteter</code></td></tr><tr><td class="num">0</td><td><code>/halloweek</code></td><td>→ <code>https://halloweek.se/</code></td></tr></table>
+</details>
+
+<h2>Sökorden som ger besök utan namnet</h2>
+<p>Av alla klick från sökningar är 83&nbsp;% på namnet Dragsö. De här sökorden ger besök från folk som inte redan kände till Dragsö. Det är här en ny sajt kan vinna mest.</p>
+<table><tr><th>Sökord</th><th class="num">Klick/år</th><th class="num">Placering</th></tr><tr><td>camping karlskrona</td><td class="num">3 370</td><td class="num">4,0</td></tr><tr><td>karlskrona camping</td><td class="num">1 767</td><td class="num">4,9</td></tr><tr><td>camping blekinge</td><td class="num">463</td><td class="num">2,6</td></tr><tr><td>minigolf karlskrona</td><td class="num">336</td><td class="num">1,7</td></tr><tr><td>hyra båt karlskrona</td><td class="num">214</td><td class="num">10,1</td></tr><tr><td>ställplats karlskrona</td><td class="num">167</td><td class="num">5,5</td></tr><tr><td>bastuflotte karlskrona</td><td class="num">156</td><td class="num">3,1</td></tr><tr><td>karlskrona campingplatz</td><td class="num">139</td><td class="num">1,7</td></tr><tr><td>camping karlskrona schweden</td><td class="num">137</td><td class="num">1,7</td></tr><tr><td>campingplatz schweden</td><td class="num">112</td><td class="num">1,6</td></tr><tr><td>camping schweden</td><td class="num">84</td><td class="num">2,0</td></tr><tr><td>stuga karlskrona</td><td class="num">80</td><td class="num">6,2</td></tr><tr><td>camping i karlskrona</td><td class="num">80</td><td class="num">5,4</td></tr><tr><td>camping blekinge skärgård</td><td class="num">74</td><td class="num">6,7</td></tr></table>
+<p class="muted">Placering är genomsnittlig plats i Googles resultat (1 = överst).</p>
+
+<h2>Förslag som kan ge fler besök</h2>
+<p>Utifrån siffrorna ser vi några ställen där den nya sajten kan ge fler besök än i dag. Uppskattningarna är grova, men de visar storleken.</p>
+
+<h3>1. Tysk version av sajten</h3>
+<p>139 284 gånger på ett år visades dragso.se för någon i Tyskland, ofta bland de tre första träffarna, men bara 3,97&nbsp;% klickade. Från Sverige klickar 17,38&nbsp;% och från Danmark 13,78&nbsp;%. Med en tysk sida som Google kan visa för tyska sökningar räcker det att var tionde klickar för att det ska bli ungefär <b>14 000 klick om året i stället för 5 534</b>. Österrike och Schweiz (10 846 visningar) kommer på köpet.</p>
+
+<h3>2. Bättre titlar och beskrivningar på de stora sidorna</h3>
+<p>De här sidorna ligger högt i Google men få klickar. Det tyder på att titeln och texten i sökresultatet inte lockar. En titel med pris och det man faktiskt får, till exempel ”Stugor i Karlskrona från 700 kr/natt – vid havet på Dragsö”, brukar ge fler klick. Två procentenheter fler klick på de här sidorna blir ungefär 9 000 klick om året.</p>
+<table><tr><th>Sida</th><th class="num">Visningar</th><th class="num">Placering</th><th class="num">Andel som klickar</th></tr><tr><td><code>/stugor/</code></td><td class="num">92 215</td><td class="num">3,5</td><td class="num">2,9&nbsp;%</td></tr><tr><td><code>/boka-online/</code></td><td class="num">81 589</td><td class="num">2,6</td><td class="num">4,1&nbsp;%</td></tr><tr><td><code>/camping-karlskrona/priser-camping/</code></td><td class="num">81 638</td><td class="num">2,6</td><td class="num">3,4&nbsp;%</td></tr><tr><td><code>/omradeskarta/</code></td><td class="num">76 681</td><td class="num">2,1</td><td class="num">3,8&nbsp;%</td></tr><tr><td><code>/aktiviteter/</code></td><td class="num">75 090</td><td class="num">2,3</td><td class="num">2,2&nbsp;%</td></tr><tr><td><code>/camping-karlskrona/</code></td><td class="num">45 984</td><td class="num">3,4</td><td class="num">0,3&nbsp;%</td></tr></table>
+
+<h3>3. Egna sidor för sökningar som nästan når toppen</h3>
+<p>För de här sökningarna hamnar dragso.se strax under de översta platserna. Några steg upp ger mycket, eftersom de flesta klickar på de tre första. En egen sida med rätt rubrik och text för varje sökning hjälper Google att förstå vad sidan handlar om.</p>
+<table><tr><th>Sökord</th><th class="num">Visningar</th><th class="num">Placering</th></tr><tr><td>camping karlskrona</td><td class="num">16 506</td><td class="num">4,0</td></tr><tr><td>ställplats karlskrona</td><td class="num">6 415</td><td class="num">5,5</td></tr><tr><td>stuga karlskrona</td><td class="num">2 100</td><td class="num">6,2</td></tr><tr><td>hyra stuga karlskrona</td><td class="num">2 150</td><td class="num">6,7</td></tr><tr><td>camping blekinge skärgård</td><td class="num">1 072</td><td class="num">6,7</td></tr><tr><td>hyra båt karlskrona</td><td class="num">1 374</td><td class="num">10,1</td></tr></table>
+
+<h3>4. Aktivitetssidorna</h3>
+<p>Aktivitetssidorna ligger långt ner i dag (placering kanot 15, kajak 21, cykel 23, SUP 24, motorbåt 17). Med bilder, pris, öppettider och en kort text på varje sida, och länkar mellan dem, kan de komma upp på första sidan för till exempel ”hyra kajak karlskrona”.</p>
+
+<h3>5. Områdeskartan som riktig sida</h3>
+<p>76 681 visningar och 2 909 klick om året, men i dag leder sidan till en PDF. En sida med kartan direkt på sidan, och lediga platser för valda datum, blir både bättre för gästen och lättare för Google att visa.</p>
+
+<h3>6. Säsongssidorna i god tid</h3>
+<p>Midsommar (867 klick), påsklov (504), jul och nyår (269) och Halloweek (1 395) ger besök kring sina datum. Publicerar du årets program 6–8 veckor innan hinner Google visa den nya sidan när folk börjar söka. I nya CMS:et uppdaterar du datum och text på några minuter och kan lägga en banner på startsidan.</p>
+
+<h3>7. Engelska för grannländerna</h3>
+<p>Danmark (1 960 klick), Nederländerna (597), Norge (434) och Polen (370) landar i dag på svenska sidor. Den engelska versionen på /en/ är redan översatt i nya sajten. dragsocamping.com kan skicka vidare dit, så att allt samlas på en adress.</p>
+
+<h3>8. Visa Google fakta om campingen</h3>
+<p>Nya sajten kan berätta för Google i ett format som Google läser direkt att Dragsö är en camping, med adress, telefon, öppettider, prisnivå och bilder. Det hjälper Google att visa rätt uppgifter i sökresultat och kartor.</p>
+
+<h2>Blir SEO enklare framöver?</h2>
+<p>Ja. Det tekniska sköts av sajten, och det du gör själv finns på samma ställe som texten.</p>
+<div class="two">
+<div class="box" style="margin:0"><h3 style="margin:0">Sköts automatiskt</h3><ul>
+<li>Sitemap till Google, uppdateras när du lägger till en sida</li>
+<li>Rätt språkkoder, så att Google visar tyska sidor för tyskar och engelska för danskar</li>
+<li>Vidarekoppling från gamla adresser</li>
+<li>Testsidan syns inte i Google, bara den riktiga</li>
+<li>Lätta sidor utan tillägg som kan gå sönder vid uppdateringar</li>
+</ul></div>
+<div class="box" style="margin:0"><h3 style="margin:0">Det du gör själv, direkt på sidan</h3><ul>
+<li>Google-titel och beskrivning per sida, med förhandsvisning</li>
+<li>Bildbeskrivningar (de syns för Google och för den som inte ser bilden)</li>
+<li>Nya sidor och säsongstexter</li>
+<li>Godkänna översättningarna</li>
+</ul></div>
+</div>
+<h3>Så kan du jobba med det, en gång i månaden</h3>
+<ol>
+<li>Titta i Search Console på <em>Resultat → Sidor</em>: vilka sidor ökar och minskar?</li>
+<li>Sidor som syns mycket men får få klick: skriv om Google-titeln och beskrivningen i redigeringsläget.</li>
+<li>Före varje säsong: uppdatera säsongssidan 6–8 veckor innan, och lägg en banner på startsidan.</li>
+</ol>
+<h3>Att bestämma inför bytet</h3>
+<ul>
+<li><strong>Google Analytics.</strong> Dagens sajt har Google Analytics via tillägget Site Kit. Nya sajten har egen besöksstatistik utan cookies i stället, och då behövs ingen cookie-ruta. Vill du ha kvar Google Analytics går det att lägga till, men då behövs cookie-rutan igen.</li>
+<li><strong>Search Console</strong> fortsätter som vanligt: verifieringskoden från dagens sajt tas med till den nya.</li>
+</ul>
+
+<h2>Smått att ta med vid bytet</h2>
+<ul>
+<li><strong>Gamla PDF:er</strong> under <code>/wp-content/uploads/</code> får fortfarande klick, till exempel områdeskartan, platsstorlekar och sommarprogram. De gamla adresserna skickas vidare till rätt sida, så att ingen hamnar på en felsida.</li>
+<li><strong>Sidan Öppettider</strong> har råkat få Google-titeln ”Fishing Packages in Sweden…”, troligen från en annan sida. Den rättas när sidan flyttas.</li>
+<li><strong>Halloweek</strong> (1 395 klick) skickas till halloweek.se. Stämmer det, eller ska sidan finnas kvar på dragso.se också?</li>
+</ul>
+
+<h2>Nästa steg</h2>
+<h3>Först: vi går igenom allt material på dagens sajt</h3>
+<p>Innan bytet går vi igenom alla 88 sidor på dragso.se och bockar av att allt som ska med finns på nya sajten:</p>
+<ul class="checklista">
+<li><strong>Texter</strong> på varje sida, också priser, regler och villkor</li>
+<li><strong>Bilder</strong>: stugor invändigt och utvändigt, aktiviteter, området och säsongsbilder</li>
+<li><strong>360-visningar</strong> och <strong>planlösningar</strong> (stugorna är klara på testsidan)</li>
+<li><strong>PDF:er</strong>: områdeskarta, platsstorlekar, sommarprogram och liknande</li>
+<li><strong>Formulär</strong>, till exempel bokningsförfrågan och felanmälan, och vart de skickas</li>
+<li><strong>Google-titlar och beskrivningar</strong> för varje sida som behålls</li>
+<li><strong>QR-koder och tryckt material</strong>: varje adress behåller sin sida och sitt innehåll</li>
+<li><strong>Länkar</strong> till systersajterna, bokningen och sociala medier</li>
+</ul>
+<p>Du får listan som en avbockningslista, så att du kan se att inget har glömts bort.</p>
+<h3>Sedan</h3>
+<ol>
+<li>Vi flyttar in de 27 sidorna automatiskt från WordPress till den nya sajten, med text, rubriker, bilder och Google-titlar.</li>
+<li>Du går igenom dem i redigeringsläget och ändrar det du vill. Google-titel och beskrivning kan du ändra själv på varje sida.</li>
+<li>Områdeskartan blir en riktig sida med kartan över lediga platser.</li>
+<li>Bilderna komprimeras och får rätt storlek för mobil och dator, och den tyska versionen översätts.</li>
+<li>Nya Google-titlar och beskrivningar för de stora sidorna, som du godkänner.</li>
+<li>Vid bytet skickas alla gamla adresser vidare, och vi följer Search Console de första veckorna.</li>
+</ol>
+
+<p class="foot">Underlag: export från Google Search Console för dragso.se, webbsökning, 1 december 2025 – 30 november 2026. Sidornas klick summeras per adress, så totalen skiljer sig något från diagrammet. Sammanställt 2 december 2026.</p>
+</main>
+<script>
+(() => {
+  const box = document.querySelector('.chart'), tip = box.querySelector('.tip');
+  const show = (g) => { const r = g.querySelector('.b').getBoundingClientRect(), b = box.getBoundingClientRect();
+    tip.textContent = g.dataset.t; tip.style.left = (r.left + r.width / 2 - b.left) + 'px'; tip.style.top = (r.top - b.top) + 'px'; tip.hidden = false; };
+  box.querySelectorAll('.m').forEach((g) => {
+    g.addEventListener('mouseenter', () => show(g)); g.addEventListener('focus', () => show(g));
+    g.addEventListener('mouseleave', () => tip.hidden = true); g.addEventListener('blur', () => tip.hidden = true);
+  });
+})();
+</script>
+</body>
+</html>

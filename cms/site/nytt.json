@@ -1,0 +1,18 @@
+[
+  {
+    "version": "1.17",
+    "date": "2 december 2026",
+    "items": [
+      "<strong>Välj bland bilderna på webbplatsen.</strong> När du klickar på en bild finns nu <span class=\"ui\">Välj bild…</span> bredvid <span class=\"ui\">Ladda upp ny…</span>. Där ser du alla bilder på webbplatsen, kan söka på namn, beskrivning eller sida, och ser var varje bild används.",
+      "Bildbeskrivningen hör nu till bilden: skriver du den en gång fylls den i nästa gång du väljer samma bild."
+    ]
+  },
+  {
+    "version": "1.14",
+    "date": "1 december 2026",
+    "items": [
+      "Nyheterna i CMS:et visas under knappen <span class=\"ui\">Nytt</span> i verktygsraden. När det har kommit något nytt sedan du tittade senast står det på knappen.",
+      "Rutan för att byta bild blir inte längre liten på mobilen eller på en låg skärm."
+    ]
+  }
+]

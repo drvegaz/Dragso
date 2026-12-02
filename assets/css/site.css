@@ -190,6 +190,12 @@ dl { margin: 0; }
 .stay .foot .from { font-size: 0.85rem; color: var(--muted); }
 .stay .foot .from b { font: 500 1.1rem var(--f-data); color: var(--ink); }
 .stay .foot a { font-weight: 600; text-decoration: none; }
+.stay { position: relative; cursor: pointer; }
+.stay .foot a::after { content: ""; position: absolute; inset: 0; z-index: 1; }   /* hela kortet är länken */
+.stay:has(.foot a:focus-visible) { outline: 3px solid var(--hav); outline-offset: 2px; }
+.stay .foot a:focus-visible { outline: none; }
+body.cms-on .stay .foot a::after { display: none; }   /* i redigeringsläget ska texterna gå att klicka på */
+body.cms-on .stay { cursor: auto; }
 @media (max-width: 960px) { .stays { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 620px) { .stays { grid-template-columns: 1fr; } }
 
@@ -221,6 +227,34 @@ dl { margin: 0; }
 .aside .btn { justify-content: center; }
 .aside small { color: var(--muted); font-size: 0.85rem; }
 @media (max-width: 920px) { .cabin { grid-template-columns: 1fr; } .aside { position: static; } }
+/* Lediga datum på stugsidorna (assets/js/lediga.js), en månad i taget. Gult = sista lediga, som i bokningen. */
+:root { --led-ok: #dcebe0; --on-led-ok: #1f5c30; --led-low: #f5e3a3; --on-led-low: #5f4700; --led-full: #e9eef2; --on-led-full: #7a8698; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --led-ok: #1d3a29; --on-led-ok: #b5e3c2; --led-low: #4a3c0e; --on-led-low: #f6e2a0; --led-full: #1a2638; --on-led-full: #7d8ca2; } }
+:root[data-theme="dark"] { --led-ok: #1d3a29; --on-led-ok: #b5e3c2; --led-low: #4a3c0e; --on-led-low: #f6e2a0; --led-full: #1a2638; --on-led-full: #7d8ca2; }
+.cabin-main section.lediga { max-width: 560px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 22px; gap: 12px; }
+.lediga-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.lediga-nav { display: flex; align-items: center; gap: 10px; }
+.lediga-nav button { width: 38px; height: 38px; border: 1.5px solid var(--line); border-radius: 50%; background: none; font-size: 22px; line-height: 1; color: var(--ink); cursor: pointer; }
+.lediga-nav button:hover:not(:disabled) { border-color: var(--hav); }
+.lediga-nav button:disabled { opacity: .3; cursor: default; }
+.lediga-month { min-width: 9.5em; margin: 0; text-align: center; font: 600 1.05rem/1.2 var(--f-display); }
+.lediga-month::first-letter { text-transform: uppercase; }
+.lediga-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; min-height: 280px; align-content: start; }
+.lediga-grid .wd { font-size: 0.75rem; font-weight: 600; text-align: center; color: var(--muted); padding-bottom: 4px; }
+.lediga-grid .day { display: grid; place-items: center; aspect-ratio: 1; border-radius: var(--r); font-size: 0.95rem; font-weight: 500; line-height: 1.15; text-align: center; font-variant-numeric: tabular-nums; }
+.lediga-grid .day small { display: block; font: 500 0.66rem var(--f-data); letter-spacing: -.02em; opacity: .9; }
+.lediga-grid .ok, .lediga-legend .ok { background: var(--led-ok); color: var(--on-led-ok); }
+.lediga-grid .low, .lediga-legend .low { background: var(--led-low); color: var(--on-led-low); }
+.lediga-grid .full, .lediga-legend .full { background: var(--led-full); color: var(--on-led-full); }
+.lediga-grid .full { text-decoration: line-through; }
+.lediga-grid .past { color: var(--muted); opacity: .45; }
+.lediga-msg { grid-column: 1 / -1; padding: 48px 8px; margin: 0; text-align: center; color: var(--muted); }
+.lediga-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 4px 0 0; padding: 0; list-style: none; font-size: 0.88rem; color: var(--muted); }
+.lediga-legend li { display: flex; align-items: center; gap: 7px; }
+.lediga-legend span { width: 14px; height: 14px; border-radius: 4px; }
+.lediga-note { margin: 8px 0 0; font-size: 0.88rem; color: var(--muted); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 420px) { .cabin-main section.lediga { padding: 16px 12px; } .lediga-grid .day small { font-size: 0.58rem; } }
 
 /* ---------- Camping ---------- */
 .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: center; }
@@ -348,3 +382,131 @@ body { margin: 0; }
 .cms-form .errors { background: var(--falu); color: var(--on-falu); padding: 12px 16px; border-radius: var(--r); }
 .cms-form .errors ul { margin: 0; padding-left: 18px; }
 @media (max-width: 640px) { .cms-form form { grid-template-columns: 1fr; } }
+
+/* Boka-sidan (boka.php): bokningssystemet inbäddat. */
+/* Ramen är lika hög som fönstret under sidhuvudet och rullar själv. Bokningens rutor (kartan, "Betala … för att välja
+   plats") läggs mitt i ramen, så med en hög ram hamnade de utanför skärmen. --head sätts av boka.php. */
+.booking-frame { display: block; width: 100%; height: calc(100vh - var(--head, 72px) - 16px); height: calc(100dvh - var(--head, 72px) - 16px);
+  min-height: 520px; border: 1px solid var(--line); border-radius: var(--r-lg); background: #fff; scroll-margin-top: calc(var(--head, 72px) + 8px); }
+.booking-alt { margin-top: 12px; color: var(--muted); font-size: 0.95rem; }
+@media (max-width: 640px) { .booking .booking-frame { border-radius: 0; border-inline: 0; } .wrap.booking { padding-inline: 0; } .booking-alt { padding-inline: 20px; } }
+
+/* PROTOTYP: Hitta boende med områdeskartan (boka-karta.php, assets/js/boka-karta.js). */
+.sok { --prick: 10px; }
+.sok-proto { font-size: 0.92rem; color: var(--muted); border-left: 3px solid var(--falu); padding-left: 12px; max-width: 70ch; }
+.sok-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1.3fr)) repeat(2, minmax(0, 1fr)) auto; gap: 12px; align-items: end;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 16px; }
+.sok-form label { display: grid; gap: 4px; font-size: 0.85rem; font-weight: 600; color: var(--muted); }
+.sok-form input, .sok-form select { font: 500 1rem var(--f-body); color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); padding: 10px; min-height: 46px; }
+.sok-form .btn { min-height: 46px; justify-content: center; padding-inline: 28px; }
+.sok-typer { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+.sok-typer button { font: 600 0.95rem var(--f-body); padding: 8px 16px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+.sok-typer button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.sok-yta { display: grid; grid-template-columns: minmax(0, 1fr) 370px; gap: 20px; align-items: start; padding-bottom: 72px; }
+.sok-karta-ram { position: relative; }
+.sok-karta { max-height: min(72vh, 640px); overflow: auto; border-radius: var(--r-lg); border: 1px solid var(--line); background: #cfe3c2; overscroll-behavior: contain; }
+.sok-bild { position: relative; width: 100%; }
+.sok-bild img { display: block; width: 100%; height: auto; transition: filter .3s; }
+.sok-karta.har-urval img { filter: saturate(.45) brightness(.97); }
+.sok-prick { position: absolute; width: var(--prick); height: var(--prick); margin: calc(var(--prick) / -2) 0 0 calc(var(--prick) / -2); padding: 0; border-radius: 50%;
+  border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.45); cursor: pointer; transition: transform .15s; }
+.sok-prick::after { content: ""; position: absolute; inset: -8px; }
+.sok-prick:hover, .sok-prick.lys { transform: scale(1.6); z-index: 2; }
+.sok-prick.vald { transform: scale(1.8); z-index: 3; outline: 3px solid var(--ink); outline-offset: 1px; }
+.sok-zoom { position: absolute; z-index: 4; top: 10px; right: 10px; display: grid; gap: 6px; }
+.sok-zoom button { width: 40px; height: 40px; border-radius: var(--r); border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-size: 22px; line-height: 1; cursor: pointer; box-shadow: 0 2px 8px var(--shadow); }
+.sok-kort { position: absolute; z-index: 5; left: 12px; bottom: 12px; width: min(320px, calc(100% - 24px)); background: var(--surface); color: var(--ink);
+  border: 1px solid var(--line); border-radius: var(--r-lg); padding: 18px; display: grid; gap: 8px; box-shadow: 0 12px 32px var(--shadow); }
+.sok-kort[hidden] { display: none; }
+.sok-kort h3 { font: 600 1.25rem var(--f-display); margin: 0; }
+.sok-kort .eyebrow { display: flex; align-items: center; gap: 8px; margin: 0; }
+.sok-kort .btn { justify-content: center; }
+.sok-sub { margin: 0; font-size: 0.88rem; color: var(--muted); }
+.sok-kpris { margin: 4px 0; } .sok-kpris b { font: 500 1.5rem var(--f-data); }
+.sok-las { font-weight: 600; color: var(--hav); }
+.sok-stang { position: absolute; top: 6px; right: 6px; width: 36px; height: 36px; border: 0; border-radius: 50%; background: none; font-size: 24px; color: var(--ink); cursor: pointer; }
+.sok-lista { display: grid; gap: 8px; max-height: min(72vh, 640px); overflow: auto; padding-right: 4px; }
+.sok-sum { margin: 0 0 4px; font-weight: 600; }
+.sok-msg { color: var(--muted); padding: 24px 0; margin: 0; } .sok-fel { color: var(--falu); }
+.sok-pool { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; gap: 12px; align-items: center; text-align: left; width: 100%;
+  font: inherit; color: var(--ink); background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--r); padding: 12px 14px; cursor: pointer; }
+.sok-pool:hover, .sok-pool.on { border-color: var(--ink); }
+.sok-pool.av { cursor: default; opacity: .85; grid-template-columns: 14px minmax(0, 1fr); }
+.sok-pool.av .sok-lor { grid-column: 2; justify-self: start; }
+.sok-namn { display: grid; gap: 2px; } .sok-namn b { font-weight: 600; } .sok-namn small, .sok-pris small { color: var(--muted); font-size: 0.82rem; }
+.sok-pris { display: grid; text-align: right; } .sok-pris b { font: 500 1.05rem var(--f-data); white-space: nowrap; }
+.sok-rubrik { margin: 12px 0 0; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.sok-lor { font: 600 0.88rem var(--f-body); color: var(--hav); background: none; border: 1.5px solid currentColor; border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+.sok-not { font-size: 0.85rem; color: var(--muted); margin: 8px 0 0; }
+.sok-dot { display: inline-block; width: 14px; height: 14px; border-radius: 50%; }
+.z-lila { background: var(--z-lila); } .z-bla { background: var(--z-bla); } .z-gron { background: var(--z-gron); }
+.z-orange { background: var(--z-orange); } .z-falu { background: var(--falu); } .z-hav { background: var(--hav); }
+@media (max-width: 960px) {
+  .sok-yta { grid-template-columns: 1fr; }
+  .sok-lista { max-height: none; overflow: visible; }
+  .sok-form { grid-template-columns: 1fr 1fr; } .sok-form .btn { grid-column: 1 / -1; }
+}
+@media (max-width: 700px) {
+  .sok-karta { max-height: 62vh; }
+  .sok-kort { position: fixed; left: 12px; right: 12px; bottom: 12px; width: auto; }
+}
+
+/* Stugornas bilder (includes/cabin.php, assets/js/bilder.js): knappar på huvudbilden, bildrutor under "Så bor ni",
+   bildvisare och 360-visning. */
+.cabin-hero { position: relative; }
+.hero-knappar { position: absolute; right: max(16px, calc((100% - var(--wrap)) / 2 + 16px)); bottom: 16px; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.hero-knapp { display: inline-flex; align-items: center; gap: 8px; font: 600 0.95rem var(--f-body); color: #14233f; background: rgba(255,255,255,.94);
+  border: 0; border-radius: var(--r); padding: 10px 14px; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
+.hero-knapp:hover { background: #fff; }
+.hero-knapp .tag360 { background: #14233f; color: #fff; }
+.tag360 { font: 600 0.72rem var(--f-data); background: var(--ink); color: var(--paper); border-radius: 4px; padding: 3px 5px; }
+@media (max-width: 700px) { .hero-knappar { right: 10px; bottom: 10px; left: 10px; } .hero-knapp { padding: 8px 11px; font-size: 0.88rem; } }
+.bild-rutor { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 6px; }
+.bild-ruta { position: relative; padding: 0; border: 0; border-radius: var(--r); overflow: hidden; aspect-ratio: 4 / 3; background: var(--hav-soft); cursor: zoom-in; }
+.bild-ruta img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s var(--ease); }
+.bild-ruta:hover img { transform: scale(1.04); }
+.bild-ruta.plan img { object-fit: contain; background: #fff; padding: 6px; }
+.ruta-text { position: absolute; inset: auto 0 0 0; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 26px 8px 9px;
+  font: 600 0.9rem var(--f-body); color: #fff; background: linear-gradient(transparent, rgba(5,12,25,.78)); }
+.bild-ruta.mer .ruta-text { inset: 0; padding: 0; font-size: 1.5rem; background: rgba(5,12,25,.55); }
+.bild-ruta.v360 { cursor: pointer; }
+.bild-ruta.v360 .tag360 { background: #fff; color: #14233f; }
+@media (max-width: 560px) {   /* en rad att bläddra i sidled */
+  .bild-rutor { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -16px; padding-inline: 16px; scroll-padding-inline: 16px; scrollbar-width: none; }
+  .bild-ruta { flex: 0 0 62%; scroll-snap-align: start; }
+}
+@media (max-width: 920px) { .cabin .aside { order: -1; } }   /* pris och Boka direkt under rubriken i mobilen */
+.names-360 { justify-self: start; display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; padding: 4px 8px 4px 4px; font: 600 0.82rem var(--f-body);
+  color: var(--hav); background: none; border: 1px solid var(--line); border-radius: 999px; cursor: pointer; }
+.names-360:hover { border-color: var(--hav); }
+.aside-datum { text-align: center; font-weight: 600; font-size: 0.95rem; }
+.bildvisare, .visning360 { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #0b0f15; color: #fff; }
+.bildvisare[open] { display: grid; grid-template-columns: 64px minmax(0, 1fr) 64px; grid-template-rows: minmax(0, 1fr) auto; align-items: center; }
+.bildvisare::backdrop, .visning360::backdrop { background: #0b0f15; }
+.bildvisare figure { margin: 0; height: 100%; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 8px; padding: 56px 0 8px; min-width: 0; }
+.bildvisare figure img { width: 100%; height: 100%; object-fit: contain; }
+.bildvisare figure img.plan { background: #fff; border-radius: 6px; }
+.bildvisare figcaption { display: flex; justify-content: space-between; gap: 16px; font-size: 0.92rem; color: rgba(255,255,255,.8); }
+.bv-prev, .bv-next, .bv-stang { width: 48px; height: 48px; border-radius: 50%; border: 0; background: rgba(255,255,255,.12); color: #fff; font-size: 30px; line-height: 1; cursor: pointer; justify-self: center; }
+.bv-prev:hover, .bv-next:hover, .bv-stang:hover { background: rgba(255,255,255,.24); }
+.bv-stang { position: absolute; top: 10px; right: 12px; z-index: 3; font-size: 28px; }
+.bv-rad { grid-column: 1 / -1; display: flex; gap: 6px; overflow-x: auto; padding: 8px 12px 14px; }
+.bv-rad button { flex: 0 0 auto; padding: 0; border: 2px solid transparent; border-radius: 4px; background: none; cursor: pointer; opacity: .55; }
+.bv-rad button[aria-current] { border-color: #fff; opacity: 1; }
+.bv-rad img { width: 84px; height: 56px; object-fit: cover; border-radius: 2px; display: block; }
+@media (max-width: 700px) {
+  .bildvisare[open] { grid-template-columns: 0 minmax(0, 1fr) 0; }
+  .bv-prev, .bv-next { position: absolute; top: 45%; z-index: 2; background: rgba(0,0,0,.45); }
+  .bv-prev { left: 8px; } .bv-next { right: 8px; }
+  .bildvisare figure { padding: 56px 8px 8px; }
+}
+.visning360[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+.v360-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 12px 70px 12px 16px; min-height: 64px; }
+.v360-head b { font: 600 1.1rem var(--f-display); }
+.v360-teman, .v360-rum { display: flex; flex-wrap: wrap; gap: 6px; }
+.v360-rum { padding: 10px 16px 16px; justify-content: center; }
+.v360-rum:empty { padding: 0; }
+.v360-teman button, .v360-rum button { font: 600 0.9rem var(--f-body); color: #fff; background: rgba(255,255,255,.12); border: 0; border-radius: 999px; padding: 8px 14px; cursor: pointer; }
+.v360-teman button[aria-pressed="true"], .v360-rum button[aria-pressed="true"] { background: #fff; color: #0b0f15; }
+.v360-vy { width: 100%; height: 100%; min-height: 0; }
+.v360-vy .pnlm-title-box { display: none; }
