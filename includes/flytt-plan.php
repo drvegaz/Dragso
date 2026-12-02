@@ -17,6 +17,8 @@ return [
       ['klar', 'Välj bland bilderna på webbplatsen i redigeringsläget', 'Bildbibliotek med sökning, och bildbeskrivningen följer med bilden.', ''],
       ['nasta', 'Flytta in sidorna som behålls med egen adress', 'De 27 sidorna med mest besök och sidorna i QR-koder, med text, bilder och Google-titlar.', '/flyttlista.html'],
       ['nasta', 'Omdirigeringar för alla gamla adresser och PDF:er', 'Så att inga länkar, QR-koder eller sökträffar går till en felsida.', ''],
+      ['nasta', 'QR-kodernas 23 korta adresser finns kvar exakt som i dag', 'dragso.se/FV2, /ankomst, /review och de andra. Ingen kod behöver tryckas om.', '/flyttlista.html'],
+      ['nasta', 'Felanmälan: ett formulär i stället för 14', 'Servicehuset fylls i automatiskt från QR-koden, och felanmälan går till receptionen som i dag. Foto kan bifogas.', ''],
       ['nasta', 'Områdeskartan som egen sida', 'Kartan direkt på sidan, med lediga platser för valda datum.', '/boka-karta'],
       ['nasta', 'Bilderna i rätt storlek för mobil och dator', 'Mindre filer och snabbare sidor.', ''],
       ['nasta', 'Fakta om campingen till Google', 'Adress, telefon och öppettider i ett format som Google läser direkt.', ''],
@@ -33,7 +35,9 @@ return [
   ],
   // Frågorna. 'svar' = förifyllt svar (t.ex. när Andreas har svarat på annat sätt). Ändra aldrig 'id'.
   'fragor' => [
-    ['id' => 'qr', 'rubrik' => 'QR-koder och tryckt material', 'text' => 'Vilka adresser används i dina QR-koder, skyltar, välkomstbrev och bokningsbekräftelser? Skriv dem här, eller ladda upp en bild på koderna så läser vi av dem. De sidorna behåller exakt samma adress och innehåll.', 'bild' => true],
+    ['id' => 'qr', 'rubrik' => 'QR-koder och tryckt material', 'text' => 'Vilka adresser används i dina QR-koder, skyltar, välkomstbrev och bokningsbekräftelser? Skriv dem här, eller ladda upp en bild på koderna så läser vi av dem. De sidorna behåller exakt samma adress och innehåll.', 'bild' => true,
+      'svar' => ['text' => "Kortadresserna i QR-koderna: HG, TF, FC1, FC2, FO1–FO4, FV1–FV4, FTT, FT, DU, so, icj1, review, ankomst, sb, ba, 1 och c (dragso.se/<kod>). Många finns i servicehusen och leder till felanmälan, som skickar mejl till receptionen. De långa formuläradresserna (/form/felanmalan-…) används inte, bara de korta.", 'av' => 'Mattias (från Andreas)', 'tid' => '2026-12-02T15:10:00+01:00']],
+    ['id' => 'qr2', 'rubrik' => 'Stämmer FO1–FO4?', 'text' => 'Du skrev F01–F04 (med nolla). De adresserna finns inte, men FO1–FO4 (med bokstaven O, för Östra) leder till felanmälan för Östra servicehusen. Är det de som sitter i QR-koderna? Och finns det fler koder, till exempel i välkomstbrev eller i stugorna (icj1 leder till sidan om bäddsoffan)?'],
     ['id' => 'halloweek', 'rubrik' => 'Halloweek', 'text' => 'I dag skickas dragso.se/halloweek vidare till halloweek.se. Ska det vara så, eller ska sidan finnas kvar på dragso.se också?'],
     ['id' => 'analytics', 'rubrik' => 'Google Analytics', 'text' => 'Dagens sajt har Google Analytics. Den nya har egen besöksstatistik utan cookies, och då behövs ingen cookie-ruta. Räcker den, eller vill du ha kvar Analytics? (Då behövs cookie-rutan igen.)'],
     ['id' => 'formular', 'rubrik' => 'Formulären', 'text' => 'Till vilka e-postadresser ska bokningsförfrågan och felanmälan skickas?'],

@@ -30,10 +30,12 @@ KEEP = {"omradeskarta", "camping-karlskrona/priser-camping", "aktiviteter/aventy
         "trampbat", "kontakta-oss/jobba-hos-oss", "information/ordningsregler", "aktiviteter/gaddsafari",
         "aktiviteter/biljardgolf", "camping-karlskrona/for-eftersasong", "aktiviteter/uthyrning", "cykel", "information",
         "obokningsbara-platser", "kajak", "utflyktsmal-i-narheten", "aktiviteter/sportfiske"}
-QR = {"ankomst-pa-dragso", "infor-ankomst", "information/restaurang-butik", "information", "information/oppettider",
-      "internet-access-wifi", "information/ordningsregler", "information/bokningsregler", "kosystem-hogsasong",
-      "obokningsbara-platser", "platsstorlekar", "stadning", "stadlista", "kontakta-oss/avbokning", "felanmalan-c1",
-      "gastundersokning"}
+# Sidor som Andreas QR-koder leder till (via kortlänkarna nedan, Andreas 2026-12-02). De behåller adress och innehåll.
+QR = {"ankomst-pa-dragso", "returnofgrim", "aktiviteter/sommarprogram", "shuffleboard", "bastuflotte", "baddsoffa"}
+# Andreas kortlänkar (Pretty Links) i QR-koder: dragso.se/<kod>. Alla ska finnas kvar med exakt samma adress.
+# FO1–FO4 skrev Andreas som F01–F04. /form/felanmalan-… är SureForms-formulär som blir ett formulär på nya sajten.
+SHORT = ["HG", "TF", "FC1", "FC2", "FO1", "FO2", "FO3", "FO4", "FV1", "FV2", "FV3", "FV4", "FTT", "FT", "DU", "so",
+         "icj1", "review", "ankomst", "sb", "ba", "1", "c"]
 SKIP = {"test", "exempelsida", "footer", "360-2", "social-media"}   # sidor som inte är riktigt innehåll
 
 
@@ -61,6 +63,27 @@ def cached(name, fetch, fresh):
     f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text(data, encoding="utf-8")
     return data
+
+
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *a, **k): return None
+
+
+def short_target(code):
+    """Vart dragso.se/<kod> leder i dag (utan att följa vidare)."""
+    try:
+        urllib.request.build_opener(_NoRedirect).open(urllib.request.Request(f"{OLD}/{code}", headers=UA), timeout=30)
+        return ""
+    except urllib.error.HTTPError as e:
+        return e.headers.get("Location", "") if e.code in (301, 302, 307, 308) else ""
+
+
+def new_short(code, base):
+    """Vart samma kortadress leder på nya sajten (lokalt, router.php gör inte .htaccess-reglerna: läses därifrån)."""
+    for line in (ROOT / ".htaccess").read_text(encoding="utf-8").splitlines():
+        m = re.match(r"RewriteRule \^\(\?:([^)]*)\)/\?\$ (\S+)", line)
+        if m and code.lower() in [x.lower() for x in m.group(1).split("|")]: return m.group(2)
+    return ""
 
 
 def text_of(h):
@@ -246,7 +269,14 @@ def main():
         pdf_lib += chunk
         if len(chunk) < 100: break
 
-    data = {"skapad": time.strftime("%Y-%m-%d %H:%M"), "sidor": out,
+    # Kortlänkarna: vart de leder i dag, och om adressen finns på nya sajten (ännu inte omdirigerade = "Ska flyttas").
+    short = []
+    for code in SHORT:
+        loc = cached(f"kort-{code}.txt", lambda code=code: short_target(code), a.fresh) or ""
+        ny = new_short(code, a.ny)
+        short.append({"kod": code, "till": loc, "ny": ny})
+
+    data = {"skapad": time.strftime("%Y-%m-%d %H:%M"), "sidor": out, "kort": short,
             "pdf": [{"url": d["source_url"], "titel": html.unescape(d["title"]["rendered"]), "datum": d["date"][:10]} for d in pdf_lib]}
     (ROOT / "tools/flyttlista.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
     write_html(data)
@@ -306,6 +336,9 @@ def write_html(d):
         + "".join(row(r) for r in rows if r["kat"] == k) for k, t in KAT)
     used_pdf = {u for r in rows for u in r["pdf"]}
     pdf_rows = "".join(f'<tr><td><a href="{e(p["url"])}" target="_blank" rel="noopener">{e(p["titel"] or p["url"].rsplit("/", 1)[-1])}</a></td><td>{e(p["datum"])}</td><td>{"länkas från en sida" if p["url"] in used_pdf else "<span class=muted>länkas inte från någon sida</span>"}</td></tr>' for p in sorted(d["pdf"], key=lambda p: p["datum"], reverse=True))
+    kort_rows = "".join(
+        f'<tr><td><code>dragso.se/{e(k["kod"])}</code></td><td><a href="{e(k["till"])}" target="_blank" rel="noopener">{e(re.sub(r"^https?://(www\.)?dragso\.se", "", k["till"]) or k["till"])}</a></td>'
+        f'<td>{("<span class=st-ok>" + e(k["ny"]) + "</span>") if k["ny"] else "<span class=st-todo>Ska flyttas</span>"}</td></tr>' for k in d.get("kort", []))
     page = f"""<!doctype html><html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow"><title>Flyttlista – dragso.se till nya sajten</title>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
@@ -332,7 +365,7 @@ summary {{ list-style:none; cursor:pointer; padding:10px 14px; font-size:.92rem;
 .det {{ padding:4px 14px 14px; border-top:1px solid var(--line); font-size:.92rem; }}
 .thumbs {{ display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }} .thumbs img {{ width:110px; height:74px; object-fit:cover; border-radius:4px; display:block; }}
 table {{ width:100%; border-collapse:collapse; font-size:.92rem; margin-top:8px; }} td {{ padding:7px 8px; border-bottom:1px solid var(--line); }}
-a {{ color:#1d4f91; }}
+a {{ color:#1d4f91; }} .st-ok {{ color:var(--ok); font-weight:600; }} .st-todo {{ color:var(--todo); font-weight:600; }}
 @media (max-width:820px) {{ .head {{ display:none; }} summary {{ grid-template-columns:1fr auto; }} summary .to, summary .fl, summary .num:nth-of-type(5) {{ display:none; }} }}
 </style></head><body><main>
 <p class="muted" style="margin:0 0 6px">Dragsö Camping · uppdaterad {e(d["skapad"])}</p>
@@ -348,6 +381,10 @@ a {{ color:#1d4f91; }}
 <div class="tile"><b>{len(d["pdf"])}</b><span>PDF:er i mediebiblioteket</span></div>
 </div>
 {groups}
+<h2>Kortlänkar i QR-koder <small>({len(d.get("kort", []))})</small></h2>
+<p class="muted">Andreas QR-koder pekar på korta adresser som dragso.se/FV2. Alla behåller exakt samma adress på nya sajten, så att ingen kod behöver tryckas om. Felanmälningsformulären (ett per servicehus) blir ett formulär där servicehuset fylls i automatiskt.</p>
+<table><tr><td><b>Kortadress</b></td><td><b>Leder i dag till</b></td><td><b>På nya sajten</b></td></tr>{kort_rows}</table>
+
 <h2>PDF:er i mediebiblioteket <small>({len(d["pdf"])})</small></h2>
 <p class="muted">Gamla PDF-adresser får klick från Google och kan finnas i QR-koder. De som ska vara kvar flyttas med samma adress eller skickas vidare.</p>
 <table>{pdf_rows}</table>

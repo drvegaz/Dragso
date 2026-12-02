@@ -1,5 +1,5 @@
 {
- "skapad": "2026-12-02 14:54",
+ "skapad": "2026-12-02 15:01",
  "sidor": [
   {
    "path": "",
@@ -1245,10 +1245,11 @@
    "till": "/camping",
    "hur": "301",
    "andel": 19,
-   "kat": "qr",
-   "status": "bygga",
+   "kat": "ihop",
+   "status": "delvis",
    "kvar": [
-    "1 PDF"
+    "1 PDF",
+    "text 19 %"
    ],
    "bilder": [],
    "saknas": [],
@@ -1597,9 +1598,11 @@
    "till": "/camping",
    "hur": "301",
    "andel": 16,
-   "kat": "qr",
-   "status": "bygga",
-   "kvar": [],
+   "kat": "ihop",
+   "status": "delvis",
+   "kvar": [
+    "text 16 %"
+   ],
    "bilder": [],
    "saknas": [],
    "pdf": [],
@@ -1647,9 +1650,10 @@
    "till": "/kontakt",
    "hur": "301",
    "andel": 7,
-   "kat": "qr",
-   "status": "bygga",
+   "kat": "ihop",
+   "status": "delvis",
    "kvar": [
+    "text 7 %",
     "formulär"
    ],
    "bilder": [],
@@ -2056,10 +2060,11 @@
    "till": "/boende",
    "hur": "301",
    "andel": 6,
-   "kat": "qr",
-   "status": "bygga",
+   "kat": "ihop",
+   "status": "delvis",
    "kvar": [
-    "1 bild"
+    "1 bild",
+    "text 6 %"
    ],
    "bilder": [],
    "saknas": [
@@ -2084,9 +2089,11 @@
    "till": "/kontakt",
    "hur": "301",
    "andel": 16,
-   "kat": "qr",
-   "status": "bygga",
-   "kvar": [],
+   "kat": "ihop",
+   "status": "delvis",
+   "kvar": [
+    "text 16 %"
+   ],
    "bilder": [],
    "saknas": [],
    "pdf": [],
@@ -2205,11 +2212,9 @@
    "till": "/aktiviteter",
    "hur": "301",
    "andel": 35,
-   "kat": "ihop",
-   "status": "delvis",
-   "kvar": [
-    "text 35 %"
-   ],
+   "kat": "qr",
+   "status": "bygga",
+   "kvar": [],
    "bilder": [
     {
      "old": "https://www.dragso.se/wp-content/uploads/2025/06/ShuffleBoard_Terrassen-scaled.jpg",
@@ -2484,9 +2489,11 @@
    "till": "/kontakt",
    "hur": "301",
    "andel": 2,
-   "kat": "qr",
-   "status": "bygga",
-   "kvar": [],
+   "kat": "ihop",
+   "status": "delvis",
+   "kvar": [
+    "text 2 %"
+   ],
    "bilder": [],
    "saknas": [],
    "pdf": [],
@@ -2585,8 +2592,8 @@
    "till": "/kontakt",
    "hur": "301",
    "andel": 100,
-   "kat": "qr",
-   "status": "bygga",
+   "kat": "ihop",
+   "status": "klar",
    "kvar": [],
    "bilder": [],
    "saknas": [],
@@ -2629,8 +2636,8 @@
    "till": "/",
    "hur": "301",
    "andel": 0,
-   "kat": "qr",
-   "status": "bygga",
+   "kat": "ihop",
+   "status": "klar",
    "kvar": [],
    "bilder": [],
    "saknas": [],
@@ -2674,11 +2681,9 @@
    "till": "/aktiviteter",
    "hur": "301",
    "andel": 1,
-   "kat": "ihop",
-   "status": "delvis",
-   "kvar": [
-    "text 1 %"
-   ],
+   "kat": "qr",
+   "status": "bygga",
+   "kvar": [],
    "bilder": [],
    "saknas": [],
    "pdf": [],
@@ -2788,11 +2793,10 @@
    "till": "/boende",
    "hur": "301",
    "andel": 0,
-   "kat": "ihop",
-   "status": "delvis",
+   "kat": "qr",
+   "status": "bygga",
    "kvar": [
-    "2 bilder",
-    "text 0 %"
+    "2 bilder"
    ],
    "bilder": [],
    "saknas": [
@@ -2821,9 +2825,11 @@
    "till": "/boende",
    "hur": "301",
    "andel": 5,
-   "kat": "qr",
-   "status": "bygga",
-   "kvar": [],
+   "kat": "ihop",
+   "status": "delvis",
+   "kvar": [
+    "text 5 %"
+   ],
    "bilder": [],
    "saknas": [],
    "pdf": [],
@@ -2852,6 +2858,123 @@
    "formular": false,
    "video": false,
    "karta": false
+  }
+ ],
+ "kort": [
+  {
+   "kod": "HG",
+   "till": "https://www.dragso.se/returnofgrim/",
+   "ny": ""
+  },
+  {
+   "kod": "TF",
+   "till": "https://www.dragso.se/form/felanmalan-allman/",
+   "ny": ""
+  },
+  {
+   "kod": "FC1",
+   "till": "https://www.dragso.se/form/felanmalan-centrala-servicehuset-fc1/",
+   "ny": ""
+  },
+  {
+   "kod": "FC2",
+   "till": "https://www.dragso.se/form/felanmalan-centrala-servicehuset/",
+   "ny": ""
+  },
+  {
+   "kod": "FO1",
+   "till": "https://www.dragso.se/form/felanmalan-ostra-gamla-servicehuset/",
+   "ny": ""
+  },
+  {
+   "kod": "FO2",
+   "till": "https://www.dragso.se/form/felanmalan-ostra-servicehuset-nr2/",
+   "ny": ""
+  },
+  {
+   "kod": "FO3",
+   "till": "https://www.dragso.se/form/felanmalan-vastra-servicehuset-nr3-2/",
+   "ny": ""
+  },
+  {
+   "kod": "FO4",
+   "till": "https://www.dragso.se/form/felanmalan-ostra-servicehuset-nr4/",
+   "ny": ""
+  },
+  {
+   "kod": "FV1",
+   "till": "https://www.dragso.se/form/felanmalan-vastra-servicehuset-nr1/",
+   "ny": ""
+  },
+  {
+   "kod": "FV2",
+   "till": "https://www.dragso.se/form/felanmalan-vastra-servicehuset-nr2/",
+   "ny": ""
+  },
+  {
+   "kod": "FV3",
+   "till": "https://www.dragso.se/form/felanmalan-vastra-servicehuset-nr3/",
+   "ny": ""
+  },
+  {
+   "kod": "FV4",
+   "till": "https://www.dragso.se/form/felanmalan-vastra-servicehuset-nr4/",
+   "ny": ""
+  },
+  {
+   "kod": "FTT",
+   "till": "https://www.dragso.se/form/felanmalan-torktumlare/",
+   "ny": ""
+  },
+  {
+   "kod": "FT",
+   "till": "https://www.dragso.se/form/felanmalan-tvattmaskin/",
+   "ny": ""
+  },
+  {
+   "kod": "DU",
+   "till": "https://www.dragso.se/form/felanmalan-dusch/",
+   "ny": ""
+  },
+  {
+   "kod": "so",
+   "till": "https://www.dragso.se/aktiviteter/sommarprogram/",
+   "ny": ""
+  },
+  {
+   "kod": "icj1",
+   "till": "https://dragso.se/baddsoffa/",
+   "ny": ""
+  },
+  {
+   "kod": "review",
+   "till": "https://g.page/r/CQUEzT-Km2yUEBM/review",
+   "ny": ""
+  },
+  {
+   "kod": "ankomst",
+   "till": "https://www.dragso.se/ankomst-pa-dragso/",
+   "ny": ""
+  },
+  {
+   "kod": "sb",
+   "till": "https://www.dragso.se/shuffleboard/",
+   "ny": ""
+  },
+  {
+   "kod": "ba",
+   "till": "https://www.dragso.se/bastuflotte/",
+   "ny": ""
+  },
+  {
+   "kod": "1",
+   "till": "https://www.dragso.se/wp-content/uploads/2023/05/1.png",
+   "ny": ""
+  },
+  {
+   "kod": "c",
+   "till": "https://www.dragso.se/bastuflotte?utm_source=Broschyr2025&utm_medium=Bastuflotte&utm_campaign=Broschyr_2025&utm_id=Broschyr_Bastuflotte",
+   "ny": ""
   }
  ],
  "pdf": [
