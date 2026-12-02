@@ -167,6 +167,42 @@ function dr_halloweek(): bool {
 // Sidor som inte ska synas i Google eller i sitemap (t.ex. felanmälan, som man når via QR-koder).
 const DR_HIDDEN_PAGES = ['felanmalan'];
 
+// Fakta om campingen till Google (schema.org, JSON-LD) på startsidan: namn, adress, telefon, läge, stjärnor och
+// receptionens öppettider. Allt utom läget och stjärnorna kommer från innehållet, så det följer med när Andreas
+// ändrar telefonnummer eller öppettider. Öppettider som inte går att läsa (t.ex. "Stängt" eller fritext) hoppas över.
+const DR_GEO = ['lat' => 56.17593, 'lng' => 15.56833];   // mitt på campingen (områdeskartans hörn)
+function dr_jsonld(): string {
+  $c = (array)dr_get('contact');
+  $site = rtrim(config()['site_url'], '/');
+  [$street, $city] = array_pad(array_map('trim', explode("\n", (string)($c['address'] ?? ''))), 2, '');
+  $zip = preg_match('/^(\d{3}\s?\d{2})\s+(.+)$/u', $city, $m) ? $m[1] : '';
+  $town = $m[2] ?? $city;
+  $order = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+  $idx = array_flip(array_map('mb_strtolower', $order)) + array_flip(['måndag', 'tisdag', 'onsdag', 'torsdag', 'fredag', 'lördag', 'söndag'])
+    + array_flip(['montag', 'dienstag', 'mittwoch', 'donnerstag', 'freitag', 'samstag', 'sonntag']);
+  $hours = [];
+  foreach ((array)(dr_get('hours.0.rows') ?? []) as $row) {
+    [$d, $t] = [mb_strtolower(trim((string)($row[0] ?? ''))), trim((string)($row[1] ?? ''))];
+    if (!preg_match('/^(\d{1,2})[:.](\d{2})\s*[–-]\s*(\d{1,2})[:.](\d{2})$/u', $t, $tm)) continue;
+    $parts = preg_split('/\s*[–-]\s*/u', $d);
+    $from = $idx[$parts[0]] ?? null; $to = $idx[$parts[1] ?? $parts[0]] ?? null;
+    if ($from === null || $to === null || $to < $from) continue;
+    $hours[] = ['@type' => 'OpeningHoursSpecification', 'dayOfWeek' => array_slice($order, $from, $to - $from + 1),
+      'opens' => sprintf('%02d:%s', $tm[1], $tm[2]), 'closes' => sprintf('%02d:%s', $tm[3], $tm[4])];
+  }
+  $data = array_filter([
+    '@context' => 'https://schema.org', '@type' => 'Campground', '@id' => "$site/#camping",
+    'name' => (string)($c['name'] ?? ''), 'url' => "$site/", 'image' => "$site/assets/img/hero-on.jpg",
+    'telephone' => '+46' . ltrim((string)preg_replace('/\D+/', '', (string)($c['phone'] ?? '')), '0'), 'email' => (string)($c['email'] ?? ''),
+    'address' => ['@type' => 'PostalAddress', 'streetAddress' => $street, 'postalCode' => $zip, 'addressLocality' => $town, 'addressCountry' => 'SE'],
+    'geo' => ['@type' => 'GeoCoordinates', 'latitude' => DR_GEO['lat'], 'longitude' => DR_GEO['lng']],
+    'starRating' => ['@type' => 'Rating', 'ratingValue' => 4],
+    'openingHoursSpecification' => $hours,
+    'description' => (string)(dr_get('pages.start.summary') ?? ''),
+  ], fn($v) => $v !== '' && $v !== []);
+  return '<script type="application/ld+json">' . json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) . "</script>\n";
+}
+
 // <head> på alla sidor. $titlePath och $summaryPath pekar på sidans titel och beskrivning i innehållet. En sida
 // utan egen text i innehållet (t.ex. felanmälan, där texten finns i formuläret) skickar med texterna direkt.
 // $seoPath (t.ex. "pages.kajak.seoTitle"): egen Google-titel. Finns fältet blir titeln och beskrivningen redigerbara
@@ -193,6 +229,7 @@ function dr_head(string $titlePath, string $summaryPath, ?string $titleText = nu
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <link rel="stylesheet" href="/assets/css/site.css">
 <script defer src="/cms/stat.js"></script>
+<?php if (basename((string)($_SERVER['SCRIPT_NAME'] ?? ''), '.php') === 'index') echo dr_jsonld(); ?>
 <script>if (/[?&]edit\b/.test(location.search)) { for (const f of ['cms/server-sync.js', 'cms/editor.js']) { const s = document.createElement('script'); s.src = '/' + f; s.async = false; document.head.appendChild(s); } }</script>
 <?php
 }
