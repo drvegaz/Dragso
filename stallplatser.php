@@ -29,6 +29,7 @@ $p = 'pages.stallplatser';
       <?= dr_text("$p.service.note", 'p', ' class="aside-note"') ?>
     </div>
   </div>
+  <?php require __DIR__ . '/includes/partials/mer.php'; ?>
 </main>
 <?php require __DIR__ . '/includes/partials/footer.php'; ?>
 </body>

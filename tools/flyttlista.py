@@ -37,6 +37,8 @@ ERSATT = {
     "privacy-statement-eu": "Ny integritetstext för nya sajten (ingen Google Analytics, inga kakor från andra).",
     "cookie-policy-eu": "Som ovan.", "disclaimer": "Som ovan.",
     "information/oppettider": "Trasig sida: innehöll engelska fiskepaket, inga öppettider. Öppettiderna står i sidfoten och på Kontakt.",
+    "jul-nyar": "Omskriven på nya sajten med samma aktiviteter. Årets kampanjkod och datum väntar på svar (julerbjudande).",
+    "kontakta-oss": "Resten av gamla texten var formulär, knappar och en kartbild. Kontakt har nytt formulär och karta finns på Hitta hit.",
     "grim": "Engelska versionen av Skattjakt (/skattjakt). Texten blir den engelska översättningen, /en/skattjakt.",
     "stugsviterteman":"Temana står på Stugsviter. PDF:en (områdeskartan 2018) leder till senaste kartan.",
 }

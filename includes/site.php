@@ -126,6 +126,36 @@ function dr_notices(): array {
   return $out;
 }
 
+// Texten i ett avsnitt som HTML: stycken, listor och tabeller. Allt går genom h().
+function dr_body_html(string $text): string {
+  $out = '';
+  foreach (preg_split('/\n{2,}/', trim($text)) as $block) {
+    $lines = array_values(array_filter(array_map('trim', explode("\n", $block)), fn($l) => $l !== ''));
+    if (!$lines) continue;
+    if (count(array_filter($lines, fn($l) => str_starts_with($l, '• '))) === count($lines)) {
+      $out .= '<ul>' . implode('', array_map(fn($l) => '<li>' . h(substr($l, strlen('• '))) . '</li>', $lines)) . '</ul>';
+    } elseif (count($lines) >= 2 && count(array_filter($lines, fn($l) => str_contains($l, ' | '))) === count($lines)) {
+      $out .= '<div class="tabell"><table>';
+      foreach ($lines as $i => $l) {
+        $tag = $i === 0 && count($lines) > 2 && !preg_match('/\d{1,2}[:.]\d{2}/', $l) ? 'th' : 'td';   // rubrikrad, men inte en rad med klockslag
+        $out .= '<tr>' . implode('', array_map(fn($cell) => "<$tag>" . h(trim($cell)) . "</$tag>", explode(' | ', $l))) . '</tr>';
+      }
+      $out .= '</table></div>';
+    } else {
+      $out .= '<p>' . implode('<br>', array_map('h', $lines)) . '</p>';
+    }
+  }
+  return $out;
+}
+
+// Länkar: 'boka' = boka-sidan, en sida på sajten, en fil (assets/…) eller en adress utanför.
+function dr_link_href(string $href): array {
+  if ($href === 'boka') return [dr_url('boka'), false];
+  if (str_starts_with($href, 'http')) return [$href, true];
+  if (str_starts_with($href, 'assets/')) return ['/' . $href, true];
+  return [dr_url($href), false];
+}
+
 // Halloweek har en egen sajt. Länken syns sist i menyn från 1 september till och med 7 november (Andreas önskemål
 // 2026-12-02). ?halloweek visar den när som helst, för att se hur det ser ut.
 const DR_HALLOWEEK = ['url' => 'https://halloweek.se/', 'from' => '09-01', 'to' => '11-07'];

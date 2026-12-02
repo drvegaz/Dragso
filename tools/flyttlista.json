@@ -1,5 +1,5 @@
 {
- "skapad": "2026-12-02 17:38",
+ "skapad": "2026-12-02 17:52",
  "sidor": [
   {
    "path": "",
@@ -10,37 +10,33 @@
    "ord": 452,
    "till": "/",
    "hur": "samma",
-   "andel": 26,
+   "andel": 52,
    "kat": "ny",
-   "status": "delvis",
-   "kvar": [
-    "2 bilder",
-    "text 26 %"
-   ],
+   "status": "klar",
+   "kvar": [],
    "bilder": [
     {
      "old": "https://www.dragso.se/wp-content/uploads/2025/09/DJI_20250701132654_0061_D-scaled.jpg",
      "new": "assets/img/hero-on.jpg"
     },
     {
+     "old": "https://www.dragso.se/wp-content/uploads/2020/08/image00056.jpg",
+     "new": "assets/img/sidor/mer/husvagn-vid-vattnet.jpg"
+    },
+    {
      "old": "https://www.dragso.se/wp-content/uploads/2018/12/DSC_7793-1-1-e1544536832563.jpg",
      "new": "assets/img/stugor/varldsarvsbyn/02.jpg"
+    },
+    {
+     "old": "https://www.dragso.se/wp-content/uploads/2021/01/andreandersson-scaled.jpg",
+     "new": "assets/img/sidor/mer/klippor.jpg"
     },
     {
      "old": "https://www.dragso.se/wp-content/uploads/2018/12/20A3216-e1548145306685.jpg",
      "new": "assets/img/stugor/stugsviter/22.jpg"
     }
    ],
-   "saknas": [
-    {
-     "old": "https://www.dragso.se/wp-content/uploads/2020/08/image00056.jpg",
-     "new": null
-    },
-    {
-     "old": "https://www.dragso.se/wp-content/uploads/2021/01/andreandersson-scaled.jpg",
-     "new": null
-    }
-   ],
+   "saknas": [],
    "pdf": [],
    "360": [],
    "formular": false,
@@ -119,12 +115,10 @@
    "ord": 341,
    "till": "/boende",
    "hur": "301",
-   "andel": 30,
+   "andel": 63,
    "kat": "ihop",
-   "status": "delvis",
-   "kvar": [
-    "text 30 %"
-   ],
+   "status": "klar",
+   "kvar": [],
    "bilder": [
     {
      "old": "https://www.dragso.se/wp-content/uploads/2018/12/DSC_7793-1-e1550052590425.jpg",
@@ -213,20 +207,17 @@
    "ord": 300,
    "till": "/aktiviteter",
    "hur": "samma",
-   "andel": 23,
+   "andel": 46,
    "kat": "ny",
-   "status": "delvis",
-   "kvar": [
-    "1 bild",
-    "text 23 %"
-   ],
-   "bilder": [],
-   "saknas": [
+   "status": "klar",
+   "kvar": [],
+   "bilder": [
     {
      "old": "https://www.dragso.se/wp-content/uploads/2022/10/IMG_20220810_150659.jpg",
-     "new": null
+     "new": "assets/img/sidor/mer/sapbubblor.jpg"
     }
    ],
+   "saknas": [],
    "pdf": [],
    "360": [],
    "formular": false,
@@ -368,12 +359,10 @@
    "ord": 266,
    "till": "/stallplatser",
    "hur": "samma",
-   "andel": 37,
+   "andel": 51,
    "kat": "ny",
-   "status": "delvis",
-   "kvar": [
-    "text 37 %"
-   ],
+   "status": "klar",
+   "kvar": [],
    "bilder": [],
    "saknas": [],
    "pdf": [],
@@ -559,14 +548,10 @@
    "ord": 262,
    "till": "/kontakt",
    "hur": "301",
-   "andel": 23,
+   "andel": 36,
    "kat": "ihop",
-   "status": "delvis",
-   "kvar": [
-    "1 bild",
-    "text 23 %",
-    "formulär"
-   ],
+   "status": "klar",
+   "kvar": [],
    "bilder": [],
    "saknas": [
     {
@@ -591,11 +576,8 @@
    "hur": "samma",
    "andel": 38,
    "kat": "ny",
-   "status": "delvis",
-   "kvar": [
-    "1 bild",
-    "text 38 %"
-   ],
+   "status": "klar",
+   "kvar": [],
    "bilder": [
     {
      "old": "https://www.dragso.se/wp-content/uploads/2024/11/39-scaled.jpg",
@@ -747,12 +729,10 @@
    "ord": 182,
    "till": "/boende",
    "hur": "301",
-   "andel": 5,
+   "andel": 51,
    "kat": "ihop",
-   "status": "delvis",
-   "kvar": [
-    "text 5 %"
-   ],
+   "status": "klar",
+   "kvar": [],
    "bilder": [],
    "saknas": [],
    "pdf": [],
@@ -1060,12 +1040,10 @@
    "ord": 298,
    "till": "/camping",
    "hur": "301",
-   "andel": 38,
+   "andel": 46,
    "kat": "ihop",
-   "status": "delvis",
-   "kvar": [
-    "text 38 %"
-   ],
+   "status": "klar",
+   "kvar": [],
    "bilder": [
     {
      "old": "https://www.dragso.se/wp-content/uploads/2018/12/DSC_7798-1.jpg",

@@ -227,6 +227,53 @@
                         "Skärgårdstrafiken stannar på Dragsö under sommaren."
                     ]
                 ]
+            },
+            "more": {
+                "title": "Mer om Dragsö",
+                "sections": [
+                    {
+                        "title": "Camping på egen ö nära Karlskrona",
+                        "body": "Dragsö Camping är en familjecamping på en egen ö, bara 2,8 km från Karlskrona centrum. Runt oss finns vatten åt alla håll, med både sandstrand och klippbad. Lägg dig bland de andra badgästerna eller gå en bit ut på ön och hitta din egen klippa.\n\nVisste du att Karlskrona är en av Sveriges mest solsäkra platser?",
+                        "image": "assets/img/sidor/mer/klippor.jpg",
+                        "imageAlt": "Fiske från klipporna på Dragsö, med båt och skärgård i bakgrunden"
+                    },
+                    {
+                        "title": "Nära till stan",
+                        "body": "Inte långt från Dragsö finns restauranger, pubar, butiker och sevärdheter. Till centrum tar du bilen eller skärgårdsbåten, eller så promenerar du i ungefär 20 minuter. En asfalterad gång- och cykelväg går hela vägen in till stadskärnan."
+                    },
+                    {
+                        "title": "Restaurang Havsviken",
+                        "body": "På campingen ligger Restaurang Havsviken. Personalen brinner för matlagning och vill ge dig en smakupplevelse värd att minnas."
+                    },
+                    {
+                        "title": "Äventyrsgolf i världsarvet",
+                        "body": "Äventyrsgolfbanan är en miniatyr av Karlskronas världsarv. Möt gubben Rosenbom och spela med Karl XI genom Kungsholms fort, Repslagarbanan, Grevagården och flera andra kända byggnader."
+                    },
+                    {
+                        "title": "Förhandsboka eller kom på chans",
+                        "body": "Alla zoner utom röd zon går att förhandsboka. Platserna i röd zon, närmast vattnet, är obokningsbara. De delas ut vid ankomst, eller när du byter plats under vistelsen, i mån av plats. Se sommarprogrammet för vad som händer på campingen när du är här.",
+                        "image": "assets/img/sidor/mer/husvagn-vid-vattnet.jpg",
+                        "imageAlt": "Husvagn med förtält och blommor på en plats vid vattnet, med utsikt mot Karlskrona"
+                    }
+                ],
+                "links": [
+                    {
+                        "label": "Sommarprogrammet",
+                        "href": "sommarprogram"
+                    },
+                    {
+                        "label": "Äventyrsminigolf",
+                        "href": "aventyrsminigolf"
+                    },
+                    {
+                        "label": "Obokningsbara platser",
+                        "href": "obokningsbara-platser"
+                    },
+                    {
+                        "label": "Restaurang och butik",
+                        "href": "restaurang-butik"
+                    }
+                ]
             }
         },
         "boende": {
@@ -366,7 +413,38 @@
                         }
                     ]
                 }
-            ]
+            ],
+            "more": {
+                "title": "Bra att veta om stugorna",
+                "sections": [
+                    {
+                        "title": "Stugorna i korthet",
+                        "body": "Vi har allt från enkla campingstugor till stugsviter som har allt.\n\n• Örlogsbyn: åtta designade stugor med marint tema – Artilleristen, Navigatören, Signalisten, Maskinisten, Minören, Korvetten, Kustartilleristen och Ubåten. Dusch och toalett, fullutrustat kök, master bedroom och TV.\n• Stugby med tio självhushållsstugor: två sängar och två nedfällbara pullmansängar i varje sovrum, bäddsoffa i vardagsrummet, dusch och toalett, TV och fullutrustat kök.\n• Stugby med fem självhushållsstugor: två våningssängar i varje sovrum, bäddsoffa i vardagsrummet, kök, dusch och toalett.\n• Nio campingstugor: ett rum med två våningssängar och ett litet kök med kokplattor, kaffebryggare och kyl.\n• Enkla stugor och husbåt: utan dusch och toalett, men med indraget vatten och ett mindre kök."
+                    },
+                    {
+                        "title": "Priser och villkor",
+                        "body": "Sök på önskat datum i bokningen för att se priset. Alla priser är i svenska kronor, inklusive moms.\n\n• Under hög- och peaksäsong bokas stugorna lördag–lördag, utom Örlogsbyn, stugsviterna och rummen. Övriga datum minst två nätter.\n• Slutstädning kan köpas till för 590–990 kr beroende på stuga.\n• Lakan och handduk kan hyras för 160 kr per set.\n• Bokningsavgift 80 kr per bokning (40 kr när du bokar online).\n• Avbeställningsskydd 250 kr per enhet (200 kr när du bokar online).\n• Vid förhandsbokning betalas hela beloppet senast 30 dagar före ankomst.\n• Parkering för båttrailer bokas i förväg mot en tilläggsavgift.\n• Duscharna i servicehusen har kortsystem: 5 kr för 3 minuter varmvatten.\n• Internet ingår för vecko- och dygnsgäster där det finns signal."
+                    }
+                ],
+                "links": [
+                    {
+                        "label": "Bokningsregler",
+                        "href": "bokningsregler"
+                    },
+                    {
+                        "label": "Avbokning",
+                        "href": "avbokning"
+                    },
+                    {
+                        "label": "Städning och utcheckning",
+                        "href": "stadning"
+                    },
+                    {
+                        "label": "Företagsboende",
+                        "href": "foretagsboende"
+                    }
+                ]
+            }
         },
         "orlogsbyn": {
             "title": "Örlogsbyn",
@@ -640,6 +718,37 @@
                 "text": "Tält bokas på samma sätt som husvagn, och du väljer zon i bokningen.",
                 "image": "assets/img/brygga.jpg",
                 "imageAlt": "Person på en brygga ute vid klipporna"
+            },
+            "more": {
+                "title": "Bra att veta om campingplatserna",
+                "sections": [
+                    {
+                        "title": "Boka online",
+                        "body": "Du får upp till 90 kr rabatt när du bokar online. Svårt att välja plats? Ring oss på {telefon} eller mejla info@dragso.se, så hjälper vi dig att hitta rätt."
+                    },
+                    {
+                        "title": "Obokningsbara platser",
+                        "body": "Platserna i röd zon går inte att förhandsboka. De delas ut vid ankomst i mån av plats.\n\nKarlskrona har flera gånger utsetts till Sveriges soligaste stad."
+                    }
+                ],
+                "links": [
+                    {
+                        "label": "Obokningsbara platser",
+                        "href": "obokningsbara-platser"
+                    },
+                    {
+                        "label": "Platsstorlekar",
+                        "href": "platsstorlekar"
+                    },
+                    {
+                        "label": "Kösystem på högsäsong",
+                        "href": "kosystem-hogsasong"
+                    },
+                    {
+                        "label": "Priser camping",
+                        "href": "priser-camping"
+                    }
+                ]
             }
         },
         "aktiviteter": {
@@ -778,6 +887,35 @@
                 "note": "Bokas hela timmar hos Restaurang Havsviken, 0733-777 670.",
                 "image": "assets/img/shuffleboard.jpg",
                 "imageAlt": "Shuffleboard på terrassen"
+            },
+            "more": {
+                "title": "Mer om aktiviteterna",
+                "sections": [
+                    {
+                        "title": "Gäddsafari",
+                        "body": "Följ med på en guidad fisketur i Karlskrona skärgård i våra robusta Master-båtar. Varje båt är ett lag, och den båt som fångar, fotograferar och återutsätter den längsta gäddan vinner kvällen. Halvvägs samlas alla för att stämma av fiskelyckan innan vi åker vidare till ett nytt fiskeområde.\n\nFlytväst ingår. Ta med egen utrustning eller hyr på plats. Gäddsafari passar hela familjen och går på torsdagskvällar under sommaren, 250 kr per person. Max 40 platser, så förhandsbokning krävs: ring {telefon}.",
+                        "image": "assets/img/sidor/mer/sapbubblor.jpg",
+                        "imageAlt": "Barn som leker med såpbubblor på campingen"
+                    }
+                ],
+                "links": [
+                    {
+                        "label": "Gäddsafari",
+                        "href": "gaddsafari"
+                    },
+                    {
+                        "label": "Sommarprogrammet",
+                        "href": "sommarprogram"
+                    },
+                    {
+                        "label": "Friskvård",
+                        "href": "friskvard"
+                    },
+                    {
+                        "label": "Skattjakt",
+                        "href": "skattjakt"
+                    }
+                ]
             }
         },
         "hitta-hit": {
@@ -872,6 +1010,41 @@
             "form": {
                 "title": "Skicka en förfrågan",
                 "text": "Skriv till oss på e-post, så svarar vi så snart vi kan."
+            },
+            "more": {
+                "title": "Bra att veta",
+                "sections": [
+                    {
+                        "title": "När vi inte svarar",
+                        "body": "Vi gör allt för att hjälpa dig så fort som möjligt. Svarar vi inte i telefon, prova igen lite senare eller lämna ett meddelande. Ha gärna fakturanumret till hands när du hör av dig.\n\nSista utlämning av golfklubbor sker en timme innan receptionen stänger."
+                    }
+                ],
+                "links": [
+                    {
+                        "label": "Avbokning",
+                        "href": "avbokning"
+                    },
+                    {
+                        "label": "Felanmälan",
+                        "href": "felanmalan"
+                    },
+                    {
+                        "label": "Jobba hos oss",
+                        "href": "jobba-hos-oss"
+                    },
+                    {
+                        "label": "Försäljare",
+                        "href": "forsaljare"
+                    },
+                    {
+                        "label": "Konferens",
+                        "href": "konferens"
+                    },
+                    {
+                        "label": "För föreningar",
+                        "href": "for-forening"
+                    }
+                ]
             }
         },
         "stallplatser": {
@@ -896,6 +1069,37 @@
                     "Camperclean för toalettkassetter"
                 ],
                 "note": "Tvättmaskin, torktumlare och Camperclean (20 kr) betalas vid utcheckningen. Camperclean tömmer, sköljer och fyller kassetten med rätt mängd vatten och ett mikrobiologiskt medel."
+            },
+            "more": {
+                "title": "Bra att veta om ställplatserna",
+                "sections": [
+                    {
+                        "title": "Lummigt eller vid vattnet",
+                        "body": "Precis utanför Karlskrona, på ön Dragsö, finns våra ställplatser – både i lite lummigare miljö och direkt vid vattnet. På områdeskartan har husbilsplatserna en husbilssymbol med platsnumret i."
+                    },
+                    {
+                        "title": "Så ska husbilen stå",
+                        "body": "Varje ställplats har en egen brandsäkerhetsplan för hur husbilen ska placeras. På områdeskartan pekar husbilssymbolen åt det håll fronten ska stå. Det står också på bomkortet du får vid incheckningen, och vi berättar när du checkar in."
+                    },
+                    {
+                        "title": "Röd zon",
+                        "body": "Platserna direkt vid vattnet ligger i röd zon. De går inte att förhandsboka utan delas ut vid ankomst i mån av plats. Vill du ha en plats i röd zon rekommenderar vi att du förhandsbokar en plats i en annan zon, särskilt på sommaren, och byter när det blir ledigt."
+                    }
+                ],
+                "links": [
+                    {
+                        "label": "Områdeskarta",
+                        "href": "omradeskarta"
+                    },
+                    {
+                        "label": "Obokningsbara platser",
+                        "href": "obokningsbara-platser"
+                    },
+                    {
+                        "label": "Platsstorlekar",
+                        "href": "platsstorlekar"
+                    }
+                ]
             }
         },
         "jul-nyar": {

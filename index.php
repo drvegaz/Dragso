@@ -99,6 +99,7 @@ $p = 'pages.start';
       <?php require __DIR__ . '/includes/partials/hours.php'; ?>
     </div>
   </div>
+  <?php require __DIR__ . '/includes/partials/mer.php'; ?>
 </main>
 <?php require __DIR__ . '/includes/partials/footer.php'; ?>
 </body>

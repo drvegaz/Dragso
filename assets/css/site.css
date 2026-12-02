@@ -535,3 +535,14 @@ body { margin: 0; }
 
 /* Halloweek i menyn (1 sep–7 nov, se DR_HALLOWEEK i includes/site.php). */
 .mainnav .nav-halloweek::before { content: "🎃"; margin-right: .3em; }
+
+/* "Mer om …" längst ner på huvudsidorna (includes/partials/mer.php). */
+.mer { padding-block: 56px 72px; border-top: 1px solid var(--line); background: var(--surface); }
+.mer h2 { margin: 0 0 24px; }
+.mer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px 44px; }
+.mer article { display: grid; gap: 8px; align-content: start; max-width: 68ch; }
+.mer h3 { margin: 0; font-size: 1.15rem; }
+.mer .prose p { margin: 0 0 0.7em; }
+.mer .prose ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+.mer .sida-lankar { margin-top: 28px; }
+.mer-bild { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--r); margin-bottom: 6px; }

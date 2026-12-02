@@ -60,6 +60,7 @@ $p = 'pages.aktiviteter';
     </div>
   </div>
   <?php endforeach; ?>
+  <?php require __DIR__ . '/includes/partials/mer.php'; ?>
 </main>
 <?php require __DIR__ . '/includes/partials/footer.php'; ?>
 </body>
