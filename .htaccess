@@ -19,7 +19,7 @@ RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
 # Gamla adresser från WordPress-sajten (88 sidor, november 2026) → nya sidor. Sidor med samma namn
-# (stallplatser, jul-nyar, orlogsbyn, husbaten, dragsostugan, aktiviteter) fungerar utan regel.
+# (stallplatser, jul-nyar, orlogsbyn, dragsostugan, aktiviteter) fungerar utan regel.
 # Sidor från gamla sajten (tools/hamta-sidor.py skriver blocket). Samma adress som i WordPress.
 RewriteRule ^camping-karlskrona/priser-camping/?$ priser-camping.php [QSA,L]
 RewriteRule ^([a-z]{2})/camping-karlskrona/priser-camping/?$ priser-camping.php?lang=$1 [QSA,L]
@@ -126,6 +126,9 @@ RewriteRule ^(?:sitemap_index|page-sitemap|wp-sitemap|sitemap-index)\.xml$ /site
 RewriteRule ^(?:comments/)?feed/?$ / [R=301,L]
 # Temats demoinnehåll (aldrig Dragsös) och tomma arkiv: borta för gott (410), så att Google släpper dem.
 RewriteRule ^(?:my-product|my-product_category|my-product_tags|dossiers|gallery|gallery_category|category|paypal)(?:/.*)?$ - [G,L]
+# Husbåten är såld (Mattias 2026-12-02): sidan och kortet på Boende är borttagna, gamla länkar går till Boende.
+RewriteRule ^husbaten/?$ /boende [R=301,L]
+RewriteRule ^([a-z]{2})/husbaten/?$ /$1/boende [R=301,L]
 # /Övriga gamla adresser från WordPress
 # Hitta din plats: /plats/612 → områdeskartan med platsen markerad (för telefon, mejl och bokningsbekräftelsen).
 RewriteRule ^plats/([A-Za-z0-9]{1,6})/?$ /omradeskarta?plats=$1 [R=302,L,NE]

@@ -26,7 +26,9 @@ $p = 'pages.boende';
     <div class="group" data-group="g<?= $g ?>">
       <div class="group-head"><?= dr_text("$g_.title", 'h2') ?><?= dr_text("$g_.sub", 'p') ?></div>
       <div class="stays">
-        <?php foreach ($group['items'] as $i => $s): $s_ = "$g_.items.$i"; ?>
+        <?php foreach ($group['items'] as $i => $s): $s_ = "$g_.items.$i";
+          // Kort vars sida inte finns längre visas inte (t.ex. Husbåten, såld 2026-12-02), utan att innehållet behöver ändras.
+          if (($s['page'] ?? '') !== '' && !in_array($s['page'], dr_pages(), true)) continue; ?>
         <article class="stay">
           <?php // Utan egen bild på kortet: stugsidans bild (dr_page_image_path), som går att byta här i redigeringsläget.
           $used ??= [];

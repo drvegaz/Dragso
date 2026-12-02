@@ -51,13 +51,14 @@ Git: github.com/drvegaz/Dragso (privat, push via HTTPS – SSH-nyckel saknas). T
 ## Sajten (påbörjad 2026-11-12)
 
 Beslut: PHP-sidor som ritas på servern (som PIFAST), för egna adresser per sida och språk (SEO). Byggs innan ägaren
-svarat på designen. 19 sidor (adresser `/`, `/boende`, …, `/en/camping`): start, boende, camping, ställplatser,
-aktiviteter, hitta hit, kontakt, jul och nyår, integritet, och tio stugsidor (Örlogsbyn, Stugsviter, Världsarvsbyn,
-Fiskebyn, Skärgårdsbyn 4/3, Strandstugan, Dragsöstugan, Husbåten, Vandrarhemsrum). **Sidorna står på ett ställe:**
+svarat på designen. 18 sidor (adresser `/`, `/boende`, …, `/en/camping`): start, boende, camping, ställplatser,
+aktiviteter, hitta hit, kontakt, jul och nyår, integritet, och nio stugsidor (Örlogsbyn, Stugsviter, Världsarvsbyn,
+Fiskebyn, Skärgårdsbyn 4/3, Strandstugan, Dragsöstugan, Vandrarhemsrum). Husbåten är såld (2026-12-02): sidan borta,
+/husbaten → /boende (301), och kort på Boende vars sida inte finns visas inte (boende.php). **Sidorna står på ett ställe:**
 `pages` och `page_content` i `cms/site/config.php` (och `config.exempel.php`); `dr_url()`, sitemap och exporten läser
 därifrån. Ny sida: lägg till filen + `pages.<namn>` i site.json + raderna i båda config-filerna.
-- Stugsidor: `includes/cabin.php` är mallen; sidfilen är tre rader (`$cabin = 'fiskebyn'; require …`). Husbåten har
-  `bookByPhone` (bokas bara via telefon/e-post).
+- Stugsidor: `includes/cabin.php` är mallen; sidfilen är tre rader (`$cabin = 'fiskebyn'; require …`). `bookByPhone` i
+  pages.<stuga> ger Ring-knappen i stället för Boka (användes av Husbåten, som är såld).
 
 - `data/site.json`: allt innehåll, också knappar (`ui`, med platshållare `{pris}`, `{telefon}`). Sökvägarna används som
   `data-cms`. `includes/site.php`: `dr_text()`, `dr_img()` (bildbeskrivning i `<bild>Alt`), `dr_price()`, `dr_url()`.
@@ -65,7 +66,7 @@ därifrån. Ny sida: lägg till filen + `pages.<namn>` i site.json + raderna i b
 - Språk: cms-core-modulen `sprak` (`lang.php`), `.htaccess` gör `/en/…`. Engelska är översatt (754 texter, via
   AI-flödet) men bara lokalt – `data/site.en.*` och `cms/storage/` ligger inte i git. Första uppladdningen tar med
   dem (`deploy.ps1 -ForstaGangen`).
-- Lediga datum (2026-12-02, samma som På Hörnet): stugsidorna (`includes/cabin.php`) visar en kalender (`assets/js/lediga.js`) som hämtar `/api/lediga.php?stuga=<sida>&m=YYYY-MM`. Den läser bokningens `loadPoolCalendar` och sparar svaret en timme i `cms/storage/lediga/`. Sida → kategori i `includes/lediga.php` (ÖRLOGSBY, STUGSVIT, SS7, SS6, CS4, CS3, CS2, CS16, VHEM; Husbåten har ingen). Tolv månader, pris per natt, gult = sista lediga. Leverantören gav OK för På Hörnet 2026-12-01; bekräfta att det gäller Dragsö också innan skarpt.
+- Lediga datum (2026-12-02, samma som På Hörnet): stugsidorna (`includes/cabin.php`) visar en kalender (`assets/js/lediga.js`) som hämtar `/api/lediga.php?stuga=<sida>&m=YYYY-MM`. Den läser bokningens `loadPoolCalendar` och sparar svaret en timme i `cms/storage/lediga/`. Sida → kategori i `includes/lediga.php` (ÖRLOGSBY, STUGSVIT, SS7, SS6, CS4, CS3, CS2, CS16, VHEM). Tolv månader, pris per natt, gult = sista lediga. Leverantören gav OK för På Hörnet 2026-12-01; bekräfta att det gäller Dragsö också innan skarpt.
 - Boka (2026-12-02): `boka.php` bäddar in bokningen (iframe, som gamla /boka-online/ och På Hörnet), och alla Boka-knappar går dit via `dr_url('boka')` (ingen ny flik). `/boka-online` → `/boka` i .htaccess. Bokningen kan inte förvälja stuga eller datum.
 - PROTOTYP Hitta boende (2026-12-02, för Andreas): `/boka-karta` (`boka-karta.php`, `assets/js/boka-karta.js`, `/api/sok.php` → `includes/sok.php`). Datum och gäster → alla kategorier med pris för vistelsen eller orsak (t.ex. Lör-Lör), och lediga platser som prickar på områdeskartan (`assets/img/omradeskarta.jpg`, kopierad från bokningens getMap; koordinater från getAvailablePools). Ca 32 anrop per ny sökning (parallellt, ~7 s), sparas 10 min i `cms/storage/sok/`. Inte i config/meny/sitemap. Boka öppnar dagens bokning (valet kan inte skickas med). Ta bort eller bestäm innan skarpt.
 - Färger (2026-12-02): Dragsöblå med blå sidfot (Andreas val) i :root i site.css, också mörkt läge. --falu är Boka-knappen (blå, namnet kvar), --rod felmeddelanden. Färgförslagen (teman.css/teman.js) är borttagna.
@@ -136,7 +137,7 @@ därifrån. Ny sida: lägg till filen + `pages.<namn>` i site.json + raderna i b
     Panelen är lika hög som kartan på dator (`.hitta-panel` absolut inuti rutnätet); mobil: sök och filter, karta, lista
     (`display: contents`). **Lediga platser** = `/lediga-platser` (`lediga-platser.php`, för den som planerar): datum,
     karta med prickar, lista med pris, Boka (`boka-karta.js`). Inte i menyn; länkas från Boka/Camping/start (karta-cta),
-    stugsidorna (`cabin.php`, inte Husbåten) och Hitta på området. `/boka-karta` och `/omradeskarta?arrival=…` skickas dit.
+    stugsidorna (`cabin.php`) och Hitta på området. `/boka-karta` och `/omradeskarta?arrival=…` skickas dit.
     Rubriker och knapptexter i `includes/karta-sprak.php` ('hitta', 'lediga'), inte i CMS:et (titeln för lediga läses från
     pages.lediga-platser om den finns). Knappen **Zoner** på kartan (`includes/partials/karta-zoner.php`) visar
     zonförklaringen och texten pages.omradeskarta.sections. Punkter med `kolla` visas inte. Animationerna och livet på ön

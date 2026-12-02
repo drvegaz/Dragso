@@ -13,7 +13,7 @@ const DR_DRAGSOCAMPING = [
   'cabins' => 'boende', 'naval-cabins' => 'orlogsbyn', 'cabin-suite' => 'stugsviter', 'stugsviterteman' => 'stugsviter',
   'luxus-cabin' => 'varldsarvsbyn', 'exclusive-cabin' => 'fiskebyn', 'standard' => 'skargardsbyn-4',
   'three-bed-cabin' => 'skargardsbyn-3', 'tvabaddsstugan' => 'strandstugan', 'dragsocabin' => 'dragsostugan',
-  'houseboat' => 'husbaten', 'vandrarhem' => 'rum', 'cabins/priser-stugorrum' => 'boende',
+  'houseboat' => 'boende', 'vandrarhem' => 'rum', 'cabins/priser-stugorrum' => 'boende',
   'cabins/business-accommodations' => 'foretagsboende', 'sofabed' => 'baddsoffa',
   'camping' => 'camping', 'camping/prices-camping' => 'priser-camping', 'camping/for-eftersasong' => 'for-eftersasong',
   'camping/midsummer' => 'midsommar', 'camping/booking-agreements' => 'bokningsregler', 'pitch-sizes' => 'platsstorlekar',

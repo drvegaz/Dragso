@@ -20,10 +20,10 @@ UA = {"User-Agent": "Mozilla/5.0 (dragso-flytt)"}
 # gammal sida -> ny stugsida (pages.<nyckel>)
 PAGES = {"orlogsbyn": "orlogsbyn", "stugsvit": "stugsviter", "stugsviterteman": "stugsviter", "luxus-sjalvhushallsstuga": "varldsarvsbyn",
          "sjalvhushallsstuga": "fiskebyn", "fyrbaddsstuga": "skargardsbyn-4", "trebaddsstuga": "skargardsbyn-3",
-         "tvabaddsstugan": "strandstugan", "dragsostugan": "dragsostugan", "husbaten": "husbaten", "vandrarhem": "rum"}
+         "tvabaddsstugan": "strandstugan", "dragsostugan": "dragsostugan", "vandrarhem": "rum"}  # husbaten: såld 2026-12-02
 NAMES = {"orlogsbyn": "Örlogsbyn", "stugsviter": "Stugsviterna", "varldsarvsbyn": "Världsarvsbyn", "fiskebyn": "Fiskebyn",
          "skargardsbyn-4": "Skärgårdsbyn, fyra bäddar", "skargardsbyn-3": "Skärgårdsbyn, tre bäddar", "strandstugan": "Strandstugan",
-         "dragsostugan": "Dragsöstugan", "husbaten": "Husbåten", "rum": "Vandrarhemsrummet"}
+         "dragsostugan": "Dragsöstugan", "rum": "Vandrarhemsrummet"}
 
 
 def get(url, binary=False):
