@@ -58,6 +58,50 @@
     updateBar();
   }
 
+  // De opublicerade ändringarna per fält (1.19): första gamla värdet och senaste nya. Ett fält som ändrats tillbaka
+  // till det publicerade räknas inte. Det är de här som visas i listan och räknas i verktygsraden.
+  function pending() {
+    const m = new Map();
+    for (const u of undo) {
+      const c = m.get(u.path);
+      if (c) c.val = u.val; else m.set(u.path, { path: u.path, old: u.old, val: u.val });
+    }
+    return [...m.values()].filter(c => JSON.stringify(c.old) !== JSON.stringify(c.val));
+  }
+
+  // Ångra ett fält (och det som ligger inuti det, t.ex. en bildbeskrivning i ett galleri) – oavsett ordning.
+  function undoPath(path) {
+    const first = undo.find(u => u.path === path);
+    if (!first) return;
+    set(path, first.old);
+    undo = undo.filter(u => u.path !== path && !u.path.startsWith(path + '.'));
+    saveDraft();
+    rerender();
+    updateBar();
+  }
+
+  // Lägg ändringarna ovanpå en nyare version av webbplatsen (någon annan har publicerat, eller servern har ändrats).
+  // En ändring går att lägga på om fältet fortfarande har det värde det hade när ändringen gjordes (eller redan har
+  // det nya). Annars har någon annan ändrat samma fält, och då hoppas den över. Svar: de som inte gick.
+  function rebase(site, newVersion, changes) {
+    window.SITE = site;
+    version = newVersion;
+    const kept = [], lost = [];
+    for (const c of changes) {
+      let cur;
+      try { cur = JSON.stringify(get(c.path)); } catch (e) { cur = undefined; }
+      if (cur !== undefined && (cur === JSON.stringify(c.old) || cur === JSON.stringify(c.val))) {
+        set(c.path, c.val);
+        kept.push({ path: c.path, old: c.old, val: c.val });
+      } else lost.push(c);
+    }
+    undo = kept;
+    saveDraft();
+    rerender();
+    updateBar();
+    return lost;
+  }
+
   function undoLast() {
     const u = undo.pop();
     if (!u) return;
@@ -79,14 +123,21 @@
     let d = null;
     try { d = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null'); } catch (e) { return; }
     if (!d || !d.undo || !d.undo.length) return;
-    if (d.base !== version) { try { localStorage.removeItem(DRAFT_KEY); } catch (e) {} return; }
-    if (!confirm('Du har ' + d.undo.length + ' opublicerade ändringar sedan förra gången. Vill du fortsätta med dem?')) {
+    // Webbplatsen kan ha publicerats sedan utkastet sparades (av någon annan, eller från en annan flik). Förr slängdes
+    // utkastet då utan att fråga; nu läggs ändringarna ovanpå den nya versionen, utom de fält som någon annan ändrat.
+    undo = d.undo;
+    const changes = pending();
+    undo = [];
+    if (!changes.length) { try { localStorage.removeItem(DRAFT_KEY); } catch (e) {} return; }
+    const n = changes.length, word = n === 1 ? 'ändring' : 'ändringar';
+    const newer = d.base !== version ? ' Webbplatsen har publicerats sedan dess; dina ändringar läggs ovanpå den nya versionen.' : '';
+    if (!confirm('Du har ' + n + ' opublicerade ' + word + ' sedan förra gången.' + newer + ' Vill du fortsätta med dem?\n\n(Avbryt slänger dem.)')) {
       try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
       return;
     }
-    for (const u of d.undo) if (JSON.stringify(get(u.path)) === JSON.stringify(u.old)) { set(u.path, u.val); undo.push(u); }
-    rerender();
-    updateBar();
+    const lost = rebase(window.SITE, version, changes);
+    if (lost.length) toast(lost.length + ' av ändringarna kunde inte tas med, eftersom någon annan har ändrat samma text: '
+      + lost.map(c => describe(c.path).label).join(', ') + '.', true);
   }
 
   // ---- Inline-redigering ----
@@ -893,7 +944,7 @@
     bar.innerHTML = `
       <span class="cms-dot"></span><strong>Redigeringsläge</strong>
       <select class="cms-sel" aria-label="Gå till sida"></select>
-      <span class="cms-count"></span>
+      <button type="button" class="cms-count" title="Visa ändringarna som inte är publicerade"></button>
       <button class="cms-btn" data-x="undo" title="Ångra (Ctrl+Z)">Ångra</button>
       <button class="cms-btn" data-x="history">Historik</button>
       <button class="cms-btn" data-x="seo" title="Så syns sidan på Google – ändra titel och beskrivning">Google</button>
@@ -940,6 +991,7 @@
     }
 
     bar.querySelector('[data-x=undo]').onclick = undoLast;
+    bar.querySelector('.cms-count').onclick = (e) => { if (pending().length) showChanges(e.currentTarget); };
     bar.querySelector('[data-x=history]').onclick = (e) => showHistory(e.currentTarget);
     bar.querySelector('[data-x=news]').onclick = showNews;
     updateNews();
@@ -955,11 +1007,15 @@
 
   function updateBar() {
     if (!bar) return;
-    const n = undo.length;
-    bar.querySelector('.cms-count').textContent = n ? n + (n === 1 ? ' ändring' : ' ändringar') + ' ej publicerade' : 'Allt är publicerat';
-    bar.querySelector('.cms-count').classList.toggle('cms-warn', n > 0);
-    bar.querySelector('[data-x=undo]').disabled = !n;
+    const n = pending().length;
+    const count = bar.querySelector('.cms-count');
+    count.textContent = n ? n + (n === 1 ? ' ändring' : ' ändringar') + ' ej publicerade ▾' : 'Allt är publicerat';
+    count.classList.toggle('cms-warn', n > 0);
+    count.disabled = !n;
+    bar.querySelector('[data-x=undo]').disabled = !undo.length;
     bar.querySelector('[data-x=publish]').disabled = !n;
+    // Listan är öppen: rita om den (t.ex. efter Ångra), eller stäng den när inget är kvar.
+    if (pop && pop.changes) showChanges(count, pop.changes.fel);
   }
 
   async function publish() {
@@ -968,18 +1024,112 @@
     btn.disabled = true;
     btn.textContent = 'Publicerar…';
     try {
-      const d = await api('save', { site: window.SITE, base: version });
+      let d;
+      try {
+        d = await api('save', { site: window.SITE, base: version });
+      } catch (e) {
+        if (e.status !== 409) throw e;
+        // Webbplatsen har publicerats sedan sidan öppnades: hämta den nya versionen, lägg ändringarna ovanpå och
+        // publicera igen. Fält som någon annan har ändrat tas inte med; då publiceras inget och listan visas.
+        const fresh = await api('load');
+        const lost = rebase(fresh.site, fresh.version, pending());
+        if (lost.length) {
+          showChanges(bar.querySelector('.cms-count'));
+          toast('Någon annan har publicerat ändringar i samma text som du: ' + lost.map(c => describe(c.path).label).join(', ')
+            + '. Dina övriga ändringar ligger kvar – kontrollera dem och klicka Publicera igen.', true);
+          return;
+        }
+        d = await api('save', { site: window.SITE, base: version });
+      }
       version = d.version;
       undo = [];
       saveDraft();
+      closePop();
       toast('Publicerat! Ändringarna syns nu för besökarna.');
     } catch (e) {
       if (e.status === 401) toast('Du har blivit utloggad. Logga in i en ny flik (cms/) och klicka Publicera igen – dina ändringar finns kvar här.', true);
-      else toast(e.message, true);
+      else {
+        // Servern säger vilket fält som inte gick (t.ex. "Tom text vid pages.x.title"): visa listan med det markerat.
+        const m = /(?:vid|Fältet) ([\w\-.]+)/.exec(e.message || '');
+        const fel = m ? pending().find(c => m[1] === c.path || m[1].startsWith(c.path + '.') || c.path.startsWith(m[1] + '.')) : null;
+        showChanges(bar.querySelector('.cms-count'), fel ? { path: fel.path, text: e.message } : { text: e.message });
+        toast('Kunde inte publicera: ' + e.message, true);
+      }
     } finally {
       btn.textContent = 'Publicera';
       updateBar();
     }
+  }
+
+  // ---- Listan över opublicerade ändringar (1.19) ----
+  // Vad fältet är (bild, bildbeskrivning, galleri, Google-titel, text …) och rubriken närmast före det på sidan.
+  function describe(path) {
+    const el = findField(path);
+    const key = path.split('.').pop();
+    let v;
+    try { v = get(path); } catch (e) { v = undefined; }
+    let kind = 'Text';
+    if (Array.isArray(v)) kind = (el && el.matches('[data-cms-gallery]')) || /gallery/i.test(key) ? 'Galleri' : 'Lista';
+    else if (el && el.dataset.cmsImg === path) kind = 'Bild';
+    else if (/Alt$/.test(key)) kind = 'Bildbeskrivning';
+    else if (/seoTitle$/i.test(key) || (el && el.tagName === 'TITLE')) kind = 'Google-titel';
+    else if (el && el.tagName === 'META') kind = 'Google-beskrivning';
+    else if (typeof v === 'number') kind = 'Siffra';
+    let where = '';
+    if (el && !document.head.contains(el)) {
+      const hs = [...document.querySelectorAll('h1, h2, h3')].filter(h => !h.closest('.cms-bar, .cms-pop'));
+      const before = hs.filter(h => h !== el && ((h.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING) || h.contains(el))).pop();
+      if (before) where = before.textContent.trim().replace(/\s+/g, ' ').slice(0, 60);
+    }
+    return { kind, where, label: kind + (where ? ' under "' + where + '"' : '') };
+  }
+  function findField(path) {
+    return [...document.querySelectorAll('[data-cms], [data-cms-alt], [data-cms-img], [data-cms-gallery], [data-cms-addlink]')]
+      .find(e => e.dataset.cms === path || e.dataset.cmsAlt === path || e.dataset.cmsImg === path
+        || e.dataset.cmsGallery === path || e.dataset.cmsAddlink === path) || null;
+  }
+  function showValue(v) {
+    if (v == null || v === '') return '<em>(tom)</em>';
+    if (Array.isArray(v)) return v.length + (v.length === 1 ? ' rad' : ' rader');
+    if (typeof v === 'object') return '<em>(ändrad)</em>';
+    const t = String(v);
+    if (/\.(jpe?g|png|webp|gif|svg)$/i.test(t)) return escapeHtml(t.split('/').pop());
+    return escapeHtml(t.length > 140 ? t.slice(0, 140) + '…' : t);
+  }
+  function showOnPage(path) {
+    const el = findField(path);
+    if (el && document.head.contains(el)) { closePop(); const b = bar.querySelector('[data-x=seo]'); if (b) startSeo(b); return; }
+    if (!el) { toast('Det här fältet syns inte på sidan just nu (det kan ligga i en meny, i Google-rutan eller på en annan sida).', true); return; }
+    closePop();
+    el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    el.classList.add('cms-focus');
+    setTimeout(() => el.classList.remove('cms-focus'), 4000);
+  }
+  // fel = { path?, text }: publiceringen stoppades; raden för fältet markeras och felet står där (eller överst).
+  function showChanges(anchor, fel) {
+    const list = pending();
+    if (!list.length) { closePop(); return; }
+    const rows = list.map(c => {
+      const d = describe(c.path);
+      const bad = fel && fel.path === c.path;
+      return `<div class="cms-crow${bad ? ' cms-cbad' : ''}" data-path="${escapeHtml(c.path)}">
+        <div class="cms-chead"><strong>${escapeHtml(d.kind)}</strong>${d.where ? ' <span>under "' + escapeHtml(d.where) + '"</span>' : ''}</div>
+        <div class="cms-cdiff"><del>${showValue(c.old)}</del><span aria-hidden="true">→</span><ins>${showValue(c.val)}</ins></div>
+        ${bad ? `<div class="cms-cfel">${escapeHtml(fel.text)}</div>` : ''}
+        <div class="cms-cbtns"><button type="button" class="cms-btn" data-c="visa">Visa på sidan</button><button type="button" class="cms-btn" data-c="angra">Ångra</button></div>
+      </div>`;
+    }).join('');
+    const top = fel && !fel.path ? `<div class="cms-cfel">${escapeHtml(fel.text)}</div>` : '';
+    const box = openPop(anchor, `<label class="cms-l">Ej publicerade ändringar (${list.length})</label>${top}<div class="cms-clist">${rows}</div>
+      <p class="cms-cnote">Ångra tar tillbaka det som är publicerat, för just det fältet. Inget av det här syns för besökarna förrän du publicerar.</p>`, 440);
+    pop.changes = { fel };
+    box.onclick = (e) => {
+      const b = e.target.closest('[data-c]');
+      if (!b) return;
+      const path = b.closest('[data-path]').dataset.path;
+      if (b.dataset.c === 'visa') showOnPage(path);
+      else { const label = describe(path).label; undoPath(path); toast('Ångrade: ' + label); }
+    };
   }
 
   async function showHistory(anchor) {
@@ -1054,6 +1204,19 @@
       .cms-sel option, .cms-sel optgroup { background: #fff; color: #1F2937; }
       .cms-count { color: #6B7280; }
       .cms-count.cms-warn { color: #B45309; font-weight: 600; }
+      button.cms-count { height: 32px; padding: 0 6px; border: 0; border-radius: 6px; background: none; cursor: pointer; }
+      button.cms-count:disabled { cursor: default; opacity: 1; }
+      button.cms-count.cms-warn:hover { background: #FEF3C7; }
+      .cms-clist { display: flex; flex-direction: column; gap: 8px; }
+      .cms-crow { border: 1px solid #E5E7EB; border-radius: 8px; padding: 10px; display: flex; flex-direction: column; gap: 6px; }
+      .cms-crow.cms-cbad { border-color: #DC2626; background: #FEF2F2; }
+      .cms-chead span { color: #6B7280; }
+      .cms-cdiff { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: start; font-size: 13px; word-break: break-word; }
+      .cms-cdiff del { color: #9CA3AF; }
+      .cms-cdiff ins { text-decoration: none; color: #111827; background: #ECFDF5; border-radius: 4px; padding: 0 3px; }
+      .cms-cfel { color: #B91C1C; font-size: 13px; }
+      .cms-cbtns { display: flex; gap: 6px; justify-content: flex-end; }
+      .cms-cnote { margin: 0; color: #6B7280; font-size: 12px; }
       .cms-help { flex-basis: 100%; color: #6B7280; font-size: 12px; }
       .cms-btn { height: 32px; padding: 0 12px; border: 1px solid #D1D5DB; border-radius: 6px; background: #fff; color: #1F2937; cursor: pointer; white-space: nowrap; }
       .cms-btn:hover:not(:disabled) { background: #F3F4F6; }
