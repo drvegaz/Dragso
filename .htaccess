@@ -5,6 +5,11 @@ RewriteEngine On
 # Dolda filer och mappar (.git, .htaccess m.fl.), utom .well-known (certifikat).
 RewriteRule (^|/)\.(?!well-known/) - [F]
 
+# Gamla engelska sajten dragsocamping.com → motsvarande sida under /en/ (dragsocamping.php, när domänen pekar hit).
+RewriteCond %{HTTP_HOST} (^|\.)dragsocamping\.com$ [NC]
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteRule ^ dragsocamping.php [L]
+
 # Kanonisk adress: dragso.se → www.dragso.se, och alltid HTTPS (X-Forwarded-Proto om one.com har en proxy framför).
 RewriteCond %{HTTP_HOST} ^dragso\.se$ [NC]
 RewriteRule ^ https://www.dragso.se%{REQUEST_URI} [L,R=301]

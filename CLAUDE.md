@@ -115,6 +115,11 @@ därifrån. Ny sida: lägg till filen + `pages.<namn>` i site.json + raderna i b
     `cms/storage/i18n/languages.json`) tills Andreas har sagt ja och texten är granskad.
   - **Engelska** för de flyttade sidorna och "Mer om …" (468 texter, AI) inlagd 2026-12-02. Kopia i
     `tools/oversattning-en.json`. Hela sajten finns nu på engelska.
+  - **Jul i menyn:** "Jul & nyår" i julröd färg från 1 november till 31 december (`DR_JUL` i `includes/site.php`, ?jul visar
+    den). Menyn byter till menyknappen när länkarna inte får plats (`.smal`, `assets/js/site.js`), t.ex. på engelska/tyska.
+  - **dragsocamping.com** (egen engelsk WordPress, 54 sidor) ska bort (Andreas 2026-12-02). `dragsocamping.php` ger varje
+    gammal adress en 301 till rätt sida under /en/, när domänen pekar på nya sajten (`.htaccess`, `router.php`). Testa med
+    `python tools/dragsocamping.py` (lokalt med Host-rubrik, eller `--bas https://www.dragsocamping.com` efter bytet).
 - Kvar innan publicering: ägarens OK på design och texter (särskilt integritetssidan och priserna), årets
   julerbjudande (2024 års kod JUL2024 togs inte med), WinSCP-inloggning och `$remote`, riktig config på servern
   (användare, SMTP), test av omdirigeringarna på Apache, dragsocamping.com (väntar på ägaren, troligen → /en/).

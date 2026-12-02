@@ -186,6 +186,15 @@ function dr_halloweek(): bool {
   return isset($_GET['halloweek']) || ($md >= DR_HALLOWEEK['from'] && $md <= DR_HALLOWEEK['to']);
 }
 
+// Jul och nyår syns i menyn i julröd färg från 1 november till och med 31 december (Andreas önskemål 2026-12-02).
+// ?jul visar den när som helst.
+const DR_JUL = ['page' => 'jul-nyar', 'from' => '11-01', 'to' => '12-31',
+  'label' => ['sv' => 'Jul & nyår', 'en' => 'Christmas & New Year', 'de' => 'Weihnachten & Silvester']];
+function dr_jul(): bool {
+  $md = date('m-d');
+  return isset($_GET['jul']) || ($md >= DR_JUL['from'] && $md <= DR_JUL['to']);
+}
+
 // Sidor som inte ska synas i Google eller i sitemap (t.ex. felanmälan, som man når via QR-koder).
 const DR_HIDDEN_PAGES = ['felanmalan'];
 

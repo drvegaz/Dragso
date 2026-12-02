@@ -7,6 +7,18 @@
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
 
+  // Får menyn inte plats på en rad (långa ord på engelska/tyska, jul- eller Halloweek-länken) visas menyknappen i
+  // stället, som på mobilen (.smal i site.css).
+  const head = document.querySelector('.site-head'), wrap = head && head.querySelector('.wrap');
+  if (head && wrap && nav && window.ResizeObserver) {
+    const fit = () => {
+      head.classList.remove('smal');
+      if (getComputedStyle(nav).display !== 'none' && wrap.scrollWidth > wrap.clientWidth + 1) head.classList.add('smal');
+    };
+    new ResizeObserver(fit).observe(document.documentElement);
+    if (document.fonts) document.fonts.ready.then(fit);
+  }
+
   // Boende: visa en grupp i taget.
   const chips = document.querySelector('[data-filter-chips]');
   if (chips) {
@@ -19,7 +31,7 @@
     });
   }
 
-  const head = document.querySelector('.site-head');
+  // Skugga på sidhuvudet vid skrollning (head ovan).
   if (head) addEventListener('scroll', () => head.classList.toggle('scrolled', scrollY > 8), { passive: true });
 
   // Tonar fram det som ligger under första skärmen. Inte i redigeringsläget, och inte för den som valt minskade rörelser.
