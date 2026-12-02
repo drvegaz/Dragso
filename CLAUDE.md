@@ -106,6 +106,15 @@ därifrån. Ny sida: lägg till filen + `pages.<namn>` i site.json + raderna i b
     är på svenska. Mottagare: info@ och andreas@. Testsidan skickar mejlen på riktigt (ingen `mail_redirect`).
   - **Sidor från gamla sajten:** 51 st, varav omgång 2 i `SIDOR` i `hamta-sidor.py`. `ERSATT` i `flyttlista.py`
     listar de sidor som ersatts med avsikt.
+  - **Områdeskartan** (`omradeskarta.php`, egen sidfil, `EGNA_SIDOR` i `hamta-sidor.py`): kartan med zoom och lediga
+    platser via `/api/sok.php`. `/boka-karta` skickas dit.
+  - **Google-titlar:** 14 förslag i `includes/titlar.php`, som Andreas godkänner på /flytt. Därefter läggs de in som
+    `pages.<sida>.seoTitle` och `summary`. Alla sidor läser seoTitle.
+  - **Tyska:** ett AI-utkast (1 374 texter) ligger i `cms/storage/i18n/de.json` på testsidan, med en kopia i
+    `tools/oversattning-de.json`. Språket visas på testsidan. **Vid bytet ska tyskan vara dold** (published: false i
+    `cms/storage/i18n/languages.json`) tills Andreas har sagt ja och texten är granskad.
+  - **Engelska saknas** för omgång 1 och 2 av de flyttade sidorna och för "Mer om …"-avsnitten, cirka 470 texter.
+    Nästa gång CMS:et sparar något byggs `site.en.json` om, och då syns de på svenska under /en/.
 - Kvar innan publicering: ägarens OK på design och texter (särskilt integritetssidan och priserna), årets
   julerbjudande (2024 års kod JUL2024 togs inte med), WinSCP-inloggning och `$remote`, riktig config på servern
   (användare, SMTP), test av omdirigeringarna på Apache, dragsocamping.com (väntar på ägaren, troligen → /en/).

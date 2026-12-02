@@ -26,7 +26,7 @@ return [
       ['klar', 'Områdeskartan som egen sida', 'Samma adress som i dag (/omradeskarta). Kartan går att zooma, och med datum visar den lediga platser och stugor med pris. Boka går till bokningen, där man väljer datum igen tills paxess API finns.', '/omradeskarta'],
       ['nasta', 'Bilderna i rätt storlek för mobil och dator', 'Mindre filer och snabbare sidor.', ''],
       ['nasta', 'Fakta om campingen till Google', 'Adress, telefon och öppettider i ett format som Google läser direkt.', ''],
-      ['nasta', 'Tysk version', 'Översatt som utkast, visas först när du har sagt ja.', ''],
+      ['vantar', 'Tysk version', 'Hela sajten är översatt till tyska som utkast (1 374 texter) och syns här på testsidan under /de/. Den behöver läsas igenom av någon med tyska som modersmål innan den visas på dragso.se (se offerten).', '/de/'],
       ['vantar', 'Nya Google-titlar för de stora sidorna', '14 förslag utifrån Search Console. Godkänn eller ändra dem längre upp på sidan.', '/flytt#titlar'],
       ['nasta', 'Gallerier som du kan ändra själv', 'Lägga till, ta bort och flytta bilder på stugsidorna i redigeringsläget.', ''],
     ]],
