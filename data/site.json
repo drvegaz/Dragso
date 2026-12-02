@@ -3676,6 +3676,10 @@
             ],
             "gallery": [],
             "links": []
+        },
+        "lediga-platser": {
+            "title": "Lediga platser och stugor",
+            "summary": "Se vilka campingplatser, stugor och rum på Dragsö som är lediga dina datum, var de ligger på kartan och vad vistelsen kostar."
         }
     },
     "footer": {

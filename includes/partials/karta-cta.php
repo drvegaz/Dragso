@@ -6,6 +6,9 @@ $sprakCta = require __DIR__ . '/../karta-sprak.php';
 $C = ($sprakCta[cms_lang()] ?? $sprakCta['en'])['cta'];
 $kartUrl = dr_url('omradeskarta');
 $ctaKompakt ??= false;
+// Länken till Lediga platser (lediga-platser.php, 2026-12-02) under rutan. $ctaLediga = false tar bort den.
+$ctaLediga ??= true;
+$ledigaUrl = dr_url('lediga-platser');
 ?>
 <?php if ($ctaKompakt): ?>
 <div class="karta-cta kompakt">
@@ -15,6 +18,7 @@ $ctaKompakt ??= false;
     <label><span class="visually-hidden"><?= h($C['falt']) ?></span><input name="plats" placeholder="<?= h($C['falt']) ?>" maxlength="6" autocomplete="off" autocapitalize="characters"></label>
     <button type="submit"><?= h($C['hitta']) ?></button>
   </form>
+  <?php if ($ctaLediga): ?><a class="karta-cta-lediga" href="<?= h($ledigaUrl) ?>"><span aria-hidden="true">📅</span> <?= h($C['lediga']) ?> →</a><?php endif; ?>
 </div>
 <?php else: ?>
 <section class="karta-cta">
@@ -32,6 +36,7 @@ $ctaKompakt ??= false;
         <button type="submit"><?= h($C['hitta']) ?></button>
       </form>
     </div>
+    <?php if ($ctaLediga): ?><a class="karta-cta-lediga" href="<?= h($ledigaUrl) ?>"><span aria-hidden="true">📅</span> <?= h($C['lediga']) ?> →</a><?php endif; ?>
   </div>
 </section>
 <?php endif; ?>

@@ -129,8 +129,18 @@ därifrån. Ny sida: lägg till filen + `pages.<namn>` i site.json + raderna i b
     (`includes/partials/karta-cta.php`). **Hitta din plats** överst på /omradeskarta (`assets/js/hitta-plats.js`): nummer →
     zoom och markering. Lägen i `includes/platser.json` (298 st, från bokningens lediga platser maj 2027; tältplatser T1–T29,
     röd zon saknas). `/plats/612` (.htaccess, 302) och `?plats=612` visar platsen direkt.
-  - **Lagren är avstängda på /omradeskarta** (`DR_KARTA_LAGER = false` i includes/site.php, Mattias 2026-12-02: Andreas ska
-    inte se dem än). Frågan kartlager är borttagen från /flytt. Lagren finns på /karta-labb.
+  - **Två kartsidor** (Mattias 2026-12-02; den gamla sidan hade sökning, flikar och formulär på för många ställen):
+    **Hitta på området** = `/omradeskarta` (för den som är på plats): kartan till vänster, panelen till höger med ett sökfält
+    (nummer → platsen markeras, ord som "dusch" → listan och ikonerna filtreras; `hitta-plats.js`), filtren Allt /
+    Aktiviteter & bad / Service (`karta-lager.js`, `data-enkel`: enkel ruta, inga animationer), listan och länken till lediga.
+    Panelen är lika hög som kartan på dator (`.hitta-panel` absolut inuti rutnätet); mobil: sök och filter, karta, lista
+    (`display: contents`). **Lediga platser** = `/lediga-platser` (`lediga-platser.php`, för den som planerar): datum,
+    karta med prickar, lista med pris, Boka (`boka-karta.js`). Inte i menyn; länkas från Boka/Camping/start (karta-cta),
+    stugsidorna (`cabin.php`, inte Husbåten) och Hitta på området. `/boka-karta` och `/omradeskarta?arrival=…` skickas dit.
+    Rubriker och knapptexter i `includes/karta-sprak.php` ('hitta', 'lediga'), inte i CMS:et (titeln för lediga läses från
+    pages.lediga-platser om den finns). Knappen **Zoner** på kartan (`includes/partials/karta-zoner.php`) visar
+    zonförklaringen och texten pages.omradeskarta.sections. Punkter med `kolla` visas inte. Animationerna och livet på ön
+    finns bara på /karta-labb (stannar på testsidan, Mattias arbetar med det). Testsidans config.php har lediga-platser.
   - **Områdeskartan med lager (PROTOTYP):** flikarna Aktiviteter, Bad, Service och Lediga platser (`data-lager` på `<main>`,
     `?lager=service`). 22 punkter med text på sv/en/de i `includes/karta-lager.php` (x/y i procent på kartbilden; flytta
     dem om kartan byts). Klick eller tryck: inzoomat utsnitt av kartan och en CSS/SVG-animation (mallarna `anim-*` i

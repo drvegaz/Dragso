@@ -1,6 +1,8 @@
-// Hitta din plats på områdeskartan (omradeskarta.php, 2026-12-02). Gästen skriver plats- eller stugnumret (612, T12,
+// Sökfältet på Hitta på området (omradeskarta.php, 2026-12-02). Gästen skriver plats- eller stugnumret (612, T12,
 // 34, 41A); kartan zoomar in, scrollar dit och markerar platsen. Lägena: includes/platser.json (data-plats).
 // ?plats=612 i adressen (eller /plats/612, som .htaccess skickar hit) visar platsen direkt.
+// Hitta på området (2026-12-02): samma fält söker också på ord. Ett ord (dusch, bastu) filtrerar listan och kartans
+// ikoner (li[data-sok] i .hitta-lista) medan man skriver; Sök med en enda träff öppnar den.
 (() => {
   const form = document.querySelector('form.hitta-plats');
   if (!form) return;
@@ -45,21 +47,44 @@
     history.replaceState(null, '', u);
   }
 
-  form.addEventListener('submit', (e) => { e.preventDefault(); visa(input.value); });
-
-  // Börjar man använda filtret (söka lediga, byta typ, klicka i resultatet) tas platsmarkeringen bort, så att de två
-  // inte ligger ovanpå varandra.
-  const rensa = () => {
-    if (markor.hidden && !svar.textContent) return;
-    markor.hidden = true;
-    svar.textContent = ''; svar.className = 'hitta-svar';
-    input.value = '';
-    const u = new URL(location.href);
-    if (u.searchParams.has('plats')) { u.searchParams.delete('plats'); history.replaceState(null, '', u); }
+  // Ordsökning: listans rader och ikonerna på kartan som inte matchar döljs. Sökningen gäller alla lager (filtret Allt).
+  const lista = root.querySelector('.hitta-lista');
+  const arNummer = (s) => /^[A-ZÅÄÖ]{0,2}\d+[A-Z]?$/.test(norm(s)) && /\d/.test(s);
+  const filtrera = (ord) => {
+    if (!lista) return [];
+    const q = ord.trim().toLowerCase();
+    const traffar = [];
+    lista.querySelectorAll('li[data-sok]').forEach((li) => {
+      const ok = !q || li.dataset.sok.includes(q);
+      li.hidden = !ok;
+      if (ok) traffar.push(li.querySelector('[data-punkt]').dataset.punkt);
+    });
+    root.querySelectorAll('.karta-punkt').forEach((b) => b.classList.toggle('ej-traff', !!q && !traffar.includes(b.dataset.punkt)));
+    if (q) root.querySelector('.karta-flikar [data-lager="alla"][aria-selected="false"]')?.click();
+    return traffar;
   };
-  root.querySelector('.sok-form')?.addEventListener('submit', rensa, true);
-  root.querySelector('.sok-typer')?.addEventListener('click', rensa, true);
-  root.querySelector('.sok-lista')?.addEventListener('click', (e) => { if (e.target.closest('.sok-pool, .sok-lor')) rensa(); }, true);
+  input.addEventListener('input', () => {
+    const v = input.value;
+    if (v.trim() === '') { filtrera(''); svar.textContent = ''; svar.className = 'hitta-svar'; return; }
+    if (lista && !arNummer(v) && v.trim().length >= 2) { filtrera(v); svar.textContent = ''; svar.className = 'hitta-svar'; }
+  });
+  // Byter man filter tas ordsökningen bort.
+  root.querySelector('.karta-flikar')?.addEventListener('click', (e) => {
+    if (e.target.closest('[data-lager]:not([data-lager="alla"])') && input.value && !arNummer(input.value)) { input.value = ''; filtrera(''); }
+  });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    root.querySelector('.karta-kort .karta-stang')?.click();   // en öppen ruta (karta-lager.js) stängs vid ny sökning
+    const v = input.value;
+    if (!lista || arNummer(v) || !v.trim()) { filtrera(''); visa(v); return; }
+    markor.hidden = true;
+    const traffar = filtrera(v);
+    if (!traffar.length) { svar.textContent = T.ingen; svar.className = 'hitta-svar fel'; return; }
+    svar.textContent = ''; svar.className = 'hitta-svar';
+    if (traffar.length === 1) lista.querySelector(`[data-punkt="${CSS.escape(traffar[0])}"]`).click();
+  });
+
   const q = new URLSearchParams(location.search).get('plats');
   if (q) {
     input.value = norm(q);

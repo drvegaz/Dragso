@@ -1,4 +1,5 @@
-// Områdeskartan med lediga platser (omradeskarta.php). Hämtar /api/sok.php och visar
+// Lediga platser på områdeskartan (lediga-platser.php, karta-labb.php). Utan sökformulär (omradeskarta.php) sköter
+// skriptet bara zoomen. Hämtar /api/sok.php och visar
 // - listan med kategorier: pris för hela vistelsen, antal lediga, eller varför det inte går (t.ex. "Lör-Lör"),
 // - de lediga platserna som prickar på kartan, i zonens färg. Klick på en prick visar platsen och Boka.
 // Typknapparna (Camping, Stugor, Rum) och klick på en kategori filtrerar kartan.
@@ -29,6 +30,8 @@
   const color = (p) => /lila/i.test(p.title) ? 'lila' : /blå/i.test(p.title) ? 'bla' : /grön/i.test(p.title) ? 'gron'
     : p.type === 'camping' ? 'orange' : p.type === 'rum' ? 'hav' : 'falu';
 
+  let search = null;
+  if (form) {
   // Datum: från adressen, annars första lördagen i juli (en vecka) – så att det syns något direkt.
   const today = new Date(); today.setHours(0, 0, 0, 0);
   const qs = new URLSearchParams(location.search);
@@ -49,7 +52,7 @@
 
   let data = null, typ = '', only = null, seq = 0;
 
-  const search = async () => {
+  search = async () => {
     const q = new URLSearchParams(new FormData(form));
     history.replaceState(null, '', '?' + q);
     const my = ++seq;
@@ -171,6 +174,8 @@
   dots.addEventListener('click', (e) => { const b = e.target.closest('.sok-prick'); if (b) showCard(b); });
   card.addEventListener('click', (e) => { if (e.target.closest('.sok-stang')) { card.hidden = true; dots.querySelectorAll('.vald').forEach((b) => b.classList.remove('vald')); } });
 
+  }
+
   // Zoom: kartans bredd i steg; mitten av det som syns stannar kvar.
   const zooms = [1, 1.6, 2.5, 4];
   // Kartan över hela skärmen (karta-labb.php): minsta steget täcker hela ytan, även när den är högre än kartbilden.
@@ -200,5 +205,5 @@
   if (cover) { mapBox.scrollLeft = img.offsetWidth * 0.42 - (mapBox.clientWidth - covered()) / 2; mapBox.scrollTop = img.offsetHeight * 0.5 - mapBox.clientHeight / 2; }
   if (z) { mapBox.scrollLeft = (img.offsetWidth - mapBox.clientWidth) * 0.35; mapBox.scrollTop = (img.offsetHeight - mapBox.clientHeight) * 0.6; }
 
-  if (root.dataset.autosok !== '0' || qs.get('arrival')) search();
+  if (search && (root.dataset.autosok !== '0' || new URLSearchParams(location.search).get('arrival'))) search();
 })();

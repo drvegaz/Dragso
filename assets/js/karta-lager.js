@@ -16,6 +16,8 @@
   // Labbet (data-paanim): animationerna ligger direkt på kartan, vid sina platser, och växer med kartans zoom.
   // Klick visar då bara en enkel ruta (namn, text, Läs mer) utan inzoomat utsnitt.
   const paKartan = !!root.dataset.paanim;
+  // Områdeskartan (data-enkel): samma enkla ruta, men inga animationer alls.
+  const enkel = paKartan || !!root.dataset.enkel;
   if (paKartan) {
     const lager = root.querySelector('.karta-punkter');
     K.punkter.filter((p) => p.anim).forEach((p) => {
@@ -40,7 +42,7 @@
     close();
     if (push) {
       const u = new URL(location.href);
-      if (k === 'lediga') u.searchParams.delete('lager'); else { u.searchParams.set('lager', k); ['arrival', 'departure', 'adults', 'childs'].forEach((x) => u.searchParams.delete(x)); }
+      if (k === 'lediga' || k === 'alla') u.searchParams.delete('lager'); else { u.searchParams.set('lager', k); ['arrival', 'departure', 'adults', 'childs'].forEach((x) => u.searchParams.delete(x)); }
       history.replaceState(null, '', u);
     }
   };
@@ -66,7 +68,7 @@
     root.querySelectorAll('.karta-punkt.vald, .karta-rad.vald').forEach((x) => x.classList.remove('vald'));
     root.querySelectorAll(`[data-punkt="${CSS.escape(id)}"]`).forEach((x) => x.classList.add('vald'));
     const tpl = document.getElementById('anim-' + p.anim);
-    if (paKartan) {
+    if (enkel) {
       card.innerHTML = `
       <button type="button" class="karta-stang" aria-label="${esc(T.stang)}">×</button>
       <div class="karta-kort-text karta-enkel">
@@ -155,13 +157,13 @@
     if (!b) return;
     if (open === b.dataset.punkt) close(); else show(b.dataset.punkt);
   });
-  const panel = $('.karta-panel');
+  const panel = $('.hitta-lista') || $('.karta-panel');
   panel.addEventListener('click', (e) => {
     const b = e.target.closest('.karta-rad');
     if (!b) return;
     show(b.dataset.punkt);
     reveal(b.dataset.punkt);
-    if (!hover) card.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    if (!hover) frame.scrollIntoView({ block: 'center', behavior: 'smooth' });
   });
   if (hover) {
     panel.addEventListener('mouseover', (e) => {
