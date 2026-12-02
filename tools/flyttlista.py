@@ -250,6 +250,12 @@ def main():
             "pdf": [{"url": d["source_url"], "titel": html.unescape(d["title"]["rendered"]), "datum": d["date"][:10]} for d in pdf_lib]}
     (ROOT / "tools/flyttlista.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
     write_html(data)
+    # Siffrorna till framstegssidan (flytt.php).
+    cs = Counter(r["status"] for r in out)
+    (ROOT / "includes/flytt-status.json").write_text(json.dumps({
+        "skapad": data["skapad"], "sidor": len(out), "klar": cs.get("klar", 0), "delvis": cs.get("delvis", 0),
+        "bygga": cs.get("bygga", 0), "bilderOk": sum(len(r["bilder"]) for r in out),
+        "bilder": sum(len(r["bilder"]) + len(r["saknas"]) for r in out), "pdf": len(pdf_lib)}, ensure_ascii=False, indent=1), encoding="utf-8")
     c = Counter(r["status"] for r in out)
     print("status:", dict(c), "| bilder hittade", sum(len(r["bilder"]) for r in out), "saknas", sum(len(r["saknas"]) for r in out), "| PDF i biblioteket", len(pdf_lib))
 
