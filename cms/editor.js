@@ -25,7 +25,9 @@
     if (name === '') return ['index.php', 'index.html'].find(f => files.includes(f)) || name;
     return files.find(f => f === name + '.php' || f === name + '.html') || name;
   };
-  let undo = [];          // [{ path, old, val }] sedan senaste publicering
+  let undo = [];          // [{ path, old, val, g }] sedan senaste publicering; g = grupp (ändringar som hör ihop)
+  let group = null;       // satt medan en åtgärd gör flera ändringar (t.ex. ny bild + dess beskrivning)
+  const together = (fn) => { group = Date.now() + Math.random(); try { fn(); } finally { group = null; } };
   let editing = null;     // pågående inline-redigering
   let pop = null;         // öppen popover
 
@@ -52,7 +54,7 @@
   function change(path, old, val) {
     if (old === val) return;
     set(path, val);
-    undo.push({ path, old, val });
+    undo.push(group ? { path, old, val, g: group } : { path, old, val });
     saveDraft();
     rerender();
     updateBar();
@@ -73,8 +75,17 @@
   function undoPath(path) {
     const first = undo.find(u => u.path === path);
     if (!first) return;
+    // Ändringar i samma åtgärd som något av fältets ändringar (t.ex. beskrivningen som följde med en ny bild).
+    const groups = new Set(undo.filter(u => u.path === path && u.g).map(u => u.g));
+    const others = [...new Set(undo.filter(u => u.path !== path && groups.has(u.g)).map(u => u.path))];
     set(path, first.old);
     undo = undo.filter(u => u.path !== path && !u.path.startsWith(path + '.'));
+    for (const o of others) {
+      const i = undo.findIndex(u => u.path === o && groups.has(u.g));
+      if (i < 0) continue;
+      set(o, undo[i].old);
+      undo = undo.filter((u, j) => u.path !== o || j < i);
+    }
     saveDraft();
     rerender();
     updateBar();
@@ -106,6 +117,8 @@
     const u = undo.pop();
     if (!u) return;
     set(u.path, u.old);
+    // Hörde ändringen ihop med fler (ny bild + beskrivning) ångras de också, i omvänd ordning.
+    while (u.g && undo.length && undo[undo.length - 1].g === u.g) { const x = undo.pop(); set(x.path, x.old); }
     saveDraft();
     rerender();
     updateBar();
@@ -369,8 +382,10 @@
     const done = () => { closePop(); saveAlt(); };
     // En ny bild är vald: byt, och använd bildens egen beskrivning om den har en (den gamla beskrev den gamla bilden).
     const use = (src, imgAlt) => {
-      change(path, get(path), src);
-      if (hasAlt && imgAlt) change(altPath, get(altPath), imgAlt);
+      together(() => {
+        change(path, get(path), src);
+        if (hasAlt && imgAlt) change(altPath, get(altPath), imgAlt);
+      });
       toast(hasAlt && !imgAlt ? 'Bilden är bytt. Skriv en bildbeskrivning för den nya bilden.' : 'Bilden är bytt');
       startImage(el, hasAlt && !imgAlt);
     };

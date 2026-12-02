@@ -1,13 +1,14 @@
 [
   {
-    "version": "1.19.1",
+    "version": "1.19.2",
     "date": "2 december 2026",
     "items": [
       "<strong>Se vad som inte är publicerat.</strong> Klicka på <span class=\"ui\">3 ändringar ej publicerade</span> i verktygsraden. Där står varje ändring med före och efter, och du kan visa den på sidan eller ångra just den ändringen.",
       "Har någon annan publicerat medan du ändrade läggs dina ändringar nu ovanpå den nya versionen när du publicerar. Bara om ni har ändrat samma text får du välja själv.",
       "Går en publicering inte igenom står det i listan vilken ändring det gäller.",
       "Utkastet i webbläsaren slängs inte längre om webbplatsen har publicerats sedan du gjorde ändringarna.",
-      "Bilder som har tagits bort från en annan sida stoppar inte längre en publicering av det du har ändrat."
+      "Bilder som har tagits bort från en annan sida stoppar inte längre en publicering av det du har ändrat.",
+      "Byter du en bild och ångrar sedan kommer den gamla bilden tillbaka, med sin bildbeskrivning. Bilden och beskrivningen räknas som en ändring när du trycker <span class=\"ui\">Ångra</span>."
     ]
   },
   {

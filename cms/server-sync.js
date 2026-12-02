@@ -5,6 +5,7 @@
 //   data-cms-img="sökväg"        <img> får ny src; annars den första <img> inuti, en CSS-variabel
 //                                (data-cms-bgvar="--hero-image") eller background-image
 //   data-cms-alt="sökväg"        alt-texten på bilden
+//   data-cms-img-fallback="src"  bilden som visas när fältet är tomt (data-cms-alt-fallback = dess alt-text)
 //   <title data-cms="sökväg">    sidans titel (med data-cms-template="{} – Företaget" runt texten)
 //   <meta data-cms="sökväg">     content, t.ex. <meta name="description">
 // Länkar och annat som servern räknar fram (t.ex. tel:-adresser) uppdateras vid nästa sidladdning.
@@ -24,7 +25,10 @@
     const img = el.tagName === 'IMG' ? el : el.querySelector('img');
     const url = `url("${String(src).replace(/["\\]/g, '\\$&')}")`;
     if (el.dataset.cmsBgvar) el.style.setProperty(el.dataset.cmsBgvar, url);
-    else if (img) { if (img.getAttribute('src') !== src) img.src = src; }
+    else if (img) {
+      // srcset (mindre versioner av den gamla bilden) skulle annars fortsätta visa den gamla bilden.
+      if (img.getAttribute('src') !== src) { img.removeAttribute('srcset'); img.removeAttribute('sizes'); img.src = src; }
+    }
     else el.style.backgroundImage = url;
     if (img && typeof alt === 'string') img.alt = alt;
   }
@@ -41,7 +45,10 @@
     });
     document.querySelectorAll('[data-cms-img]').forEach(el => {
       const v = get(el.dataset.cmsImg);
-      if (typeof v === 'string' && v) setImage(el, v, el.dataset.cmsAlt ? get(el.dataset.cmsAlt) : undefined);
+      const alt = el.dataset.cmsAlt ? get(el.dataset.cmsAlt) : undefined;
+      if (typeof v === 'string' && v) setImage(el, v, alt);
+      // Tomt fält (t.ex. efter Ångra) där sidan visar en reservbild (data-cms-img-fallback): visa den igen.
+      else if (v === '' && el.dataset.cmsImgFallback) setImage(el, el.dataset.cmsImgFallback, el.dataset.cmsAltFallback ?? alt);
     });
   }
 

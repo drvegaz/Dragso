@@ -98,7 +98,9 @@ function dr_img_from(string $path, string $fromPath, string $attrs = '', bool $l
   $set = dr_srcset($src);
   return '<img src="/' . h(ltrim($src, '/')) . '"' . ($set !== '' ? ' srcset="' . h($set) . '" sizes="' . h($sizes) . '"' : '')
     . ' alt="' . h($alt) . '"' . ($lazy ? ' loading="lazy"' : '')
-    . ' data-cms-img="' . h($path) . '" data-cms-alt="' . h($path . 'Alt') . '"' . $attrs . '>';
+    . ' data-cms-img="' . h($path) . '" data-cms-alt="' . h($path . 'Alt') . '"'
+    // Reservbilden: visas igen i redigeringsläget om bytet ångras (fältet blir tomt), server-sync.js i cms-core 1.19.2.
+    . ' data-cms-img-fallback="/' . h(ltrim($src, '/')) . '" data-cms-alt-fallback="' . h($alt) . '"' . $attrs . '>';
 }
 
 // Bilden högst upp på en sida: pages.<sida>.image, annars första bilden i galleriet (samma val som includes/cabin.php).
