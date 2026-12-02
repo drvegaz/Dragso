@@ -23,7 +23,7 @@ return [
       ['klar', 'Felanmälan: ett formulär i stället för 14', 'Servicehuset fylls i automatiskt från QR-koden, och gästen kan bifoga ett foto. Prova: dragso.arcticweb.se/FV2. Skickas till info@dragso.se och andreas@dragso.se.', '/felanmalan?plats=v2'],
       ['klar', 'Halloweek i menyn under hösten', 'Länken till halloweek.se syns sist i menyn från 1 september till och med 7 november. dragso.se/halloweek skickar vidare dit som i dag.', '/?halloweek'],
       ['nasta', 'Besöksstatistik utan cookies', 'Samma som på pahornet.se: besökare, sidor, varifrån de kommer, mobil eller dator och klick på Boka.', ''],
-      ['nasta', 'Områdeskartan som egen sida', 'Kartan direkt på sidan, med lediga platser för valda datum.', '/boka-karta'],
+      ['klar', 'Områdeskartan som egen sida', 'Samma adress som i dag (/omradeskarta). Kartan går att zooma, och med datum visar den lediga platser och stugor med pris. Boka går till bokningen, där man väljer datum igen tills paxess API finns.', '/omradeskarta'],
       ['nasta', 'Bilderna i rätt storlek för mobil och dator', 'Mindre filer och snabbare sidor.', ''],
       ['nasta', 'Fakta om campingen till Google', 'Adress, telefon och öppettider i ett format som Google läser direkt.', ''],
       ['nasta', 'Tysk version', 'Översatt som utkast, visas först när du har sagt ja.', ''],

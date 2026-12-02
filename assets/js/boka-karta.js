@@ -1,11 +1,13 @@
-// PROTOTYP: egen sökning med områdeskartan (boka-karta.php). Hämtar /api/sok.php och visar
+// Områdeskartan med lediga platser (omradeskarta.php). Hämtar /api/sok.php och visar
 // - listan med kategorier: pris för hela vistelsen, antal lediga, eller varför det inte går (t.ex. "Lör-Lör"),
 // - de lediga platserna som prickar på kartan, i zonens färg. Klick på en prick visar platsen och Boka.
 // Typknapparna (Camping, Stugor, Rum) och klick på en kategori filtrerar kartan.
 (() => {
   const root = document.querySelector('main.sok');
   if (!root) return;
-  const BOOK = 'https://boka.dragso.se/';
+  // Boka: sidan Boka (bokningen inbäddad). data-autosok="0": sök först när gästen väljer datum (eller datum finns i adressen).
+  const BOOK = root.dataset.boka || 'https://boka.dragso.se/';
+  const BOOK_EXT = /^https?:/.test(BOOK);
   const $ = (s) => root.querySelector(s);
   const form = $('.sok-form'), list = $('.sok-lista'), dots = $('.sok-prickar'), card = $('.sok-kort');
   const mapBox = $('.sok-karta'), img = $('.sok-bild');
@@ -52,6 +54,7 @@
       if (my !== seq) return;
       if (!r.ok) throw new Error(j.fel || 'Något gick fel.');
       data = j;
+      root.querySelector('.sok-typer').hidden = false;
       render();
     } catch (e) {
       if (my === seq) list.innerHTML = `<p class="sok-msg sok-fel">${esc(e.message === 'Failed to fetch' ? 'Bokningen svarar inte just nu.' : e.message)}</p>`;
@@ -109,7 +112,7 @@
       ${p.sub ? `<p class="sok-sub">${esc(p.sub)}</p>` : ''}
       <p class="sok-kpris"><b>${kr(p.price)}</b> för ${n === 1 ? '1 natt' : `${n} nätter`}</p>
       ${p.fee ? `<p class="sok-sub">Vill du ha just den här platsen: +${kr(p.fee)} för platsval.</p>` : ''}
-      <a class="btn btn-boka" href="${BOOK}" target="_blank" rel="noopener">Boka</a>
+      <a class="btn btn-boka" href="${esc(BOOK)}" data-stat="Boka"${BOOK_EXT ? ' target="_blank" rel="noopener"' : ''}>Boka</a>
       <p class="sok-sub">Öppnar bokningen. Välj ${fmt(data.q.arrival)} – ${fmt(data.q.departure)} där${p.fee ? ` och plats ${esc(btn.dataset.n)} på kartan` : ''}.</p>
       ${p.page ? `<a class="sok-las" href="/${esc(p.page)}">Läs mer om ${esc(p.title)} →</a>` : ''}`;
     card.hidden = false;
@@ -158,5 +161,5 @@
   setZoom(z);
   if (z) { mapBox.scrollLeft = (img.offsetWidth - mapBox.clientWidth) * 0.35; mapBox.scrollTop = (img.offsetHeight - mapBox.clientHeight) * 0.6; }
 
-  search();
+  if (root.dataset.autosok !== '0' || qs.get('arrival')) search();
 })();

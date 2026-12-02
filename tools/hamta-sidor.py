@@ -60,6 +60,8 @@ TITLAR = {"information": "Information", "skargardstrafiken": "Skärgårdstrafike
           "seniorlager": "Seniorläger", "fototavling": "Fototävling", "hallbarhet": "Hållbarhet", "friskvard": "Friskvård",
           "forsaljare": "Försäljare", "avbokning": "Avbokning", "skattjakt": "Skattjakt", "platsstorlekar": "Platsstorlekar",
           "konferens": "Konferens", "event": "Event", "vattencykel": "Vattencykel"}
+# Sidor med egen sidfil i stället för mallen (innehållet importeras ändå till pages.<namn>).
+EGNA_SIDOR = {"omradeskarta"}
 MANUELLT = {k: v for k, v in json.loads((Path(__file__).resolve().parent / "sidor-manuellt.json").read_text(encoding="utf-8")).items() if not k.startswith("_")}
 JUNK = re.compile(r"Warning:|Notice:|Deprecated:|Undefined (variable|index|array key)|/customers/\d|wp-content/plugins", re.I)
 # Rester av WordPress-formulär (SureForms, pwebcontact) och kortkoder. Formulären finns inte kvar; sidan har kontaktrutan.
@@ -321,6 +323,7 @@ def write_files(out):
     nl = "\n"
     # Sidfilerna
     for name in out:
+        if name in EGNA_SIDOR: continue   # egen sidfil, skrivs inte över
         (ROOT / f"{name}.php").write_text(
             "<?php" + nl + f"// Sida från gamla dragso.se (tools/hamta-sidor.py). Innehållet: pages.{name} i site.json." + nl
             + f"$sida = '{name}';" + nl + "require __DIR__ . '/includes/textsida.php';" + nl, encoding="utf-8")
