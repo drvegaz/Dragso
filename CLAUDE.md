@@ -116,14 +116,16 @@ därifrån. Ny sida: lägg till filen + `pages.<namn>` i site.json + raderna i b
   - **Engelska** för de flyttade sidorna och "Mer om …" (468 texter, AI) inlagd 2026-12-02. Kopia i
     `tools/oversattning-en.json`. Hela sajten finns nu på engelska.
   - **Andreas sa ja till offerten** (20 000 kr + moms) 2026-12-02.
-  - **Google-titlarna** (13 av 14, Andreas valde förslaget på alla) ligger som `seoTitle`/`summary` på testsidan, med engelska
-    och tyska versioner (godkända översättningar). Startsidans titel väntar på svar.
+  - **Google-titlarna** (alla 14, godkända på /flytt) ligger som `seoTitle`/`summary` på testsidan, med engelska och tyska
+    versioner (godkända översättningar).
   - **Kartsökningen på tre språk:** texterna i `includes/karta-sprak.php` (sidan + skriptet via `data-texter`). Bokningens
     kategorinamn och orsaker är svenska från paxess och översätts med listan `termer` (hela ord). API:t ger `kod` vid fel.
   - **Gallerier i CMS:et (cms-core 1.18.0):** `'image_lists' => ['pages.*.gallery']` (båda config-filerna och testsidans). Stugsidorna
     och textsidorna märker galleriet med `data-cms-gallery` (också tomt i ?edit). Knappen "Ändra bilderna": flytta, ta bort,
     beskrivningar, ladda upp flera. Uppladdade bilder får 480/960/1600 px i `uploads/cms/storlek/`; `dr_srcset()` använder
     `cms_srcset()` för dem. Ändringen syns på sidan efter publicering.
+  - **Lagren är avstängda på /omradeskarta** (`DR_KARTA_LAGER = false` i includes/site.php, Mattias 2026-12-02: Andreas ska
+    inte se dem än). Frågan kartlager är borttagen från /flytt. Lagren finns på /karta-labb.
   - **Områdeskartan med lager (PROTOTYP):** flikarna Aktiviteter, Bad, Service och Lediga platser (`data-lager` på `<main>`,
     `?lager=service`). 22 punkter med text på sv/en/de i `includes/karta-lager.php` (x/y i procent på kartbilden; flytta
     dem om kartan byts). Klick eller tryck: inzoomat utsnitt av kartan och en CSS/SVG-animation (mallarna `anim-*` i
@@ -133,6 +135,10 @@ därifrån. Ny sida: lägg till filen + `pages.<namn>` i site.json + raderna i b
     skärmen, panel till höger (flikar, lista, sökning) som kan fällas ihop, dra kartan med musen. Samma skript som
     omradeskarta.php (`boka-karta.js` täcker ytan när `<main>` har `karta-labb`). Animationsmallarna i
     `includes/partials/karta-anim.php`. Blir det bra: flytta upplägget till omradeskarta.php och ta bort labbet.
+    Labbet har också animationerna direkt på kartan (`data-paanim`, enkel ruta vid klick) och liv på ön
+    (`includes/partials/karta-liv.php`, SVG i kartbildens koordinater 2400 × 1694): skärgårdsbåten åker genom sundet in mot
+    stan och tillbaka (originalbåten i bilden täcks av en vattenfärgad fläck), segelbåt, motorbåt, flaggor, måsar, glitter,
+    molnskugga.
   - **Jul i menyn:** "Jul & nyår" i julröd färg från 1 november till 31 december (`DR_JUL` i `includes/site.php`, ?jul visar
     den). Menyn byter till menyknappen när länkarna inte får plats (`.smal`, `assets/js/site.js`), t.ex. på engelska/tyska.
   - **dragsocamping.com** (egen engelsk WordPress, 54 sidor) ska bort (Andreas 2026-12-02). `dragsocamping.php` ger varje

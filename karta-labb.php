@@ -39,6 +39,7 @@ $panelText = ['sv' => ['Dölj listan', 'Visa listan'], 'en' => ['Hide list', 'Sh
     <div class="sok-karta" tabindex="0" aria-label="<?= $t('kartaAria') ?>">
       <div class="sok-bild">
         <img src="/assets/img/omradeskarta.jpg" width="2400" height="1694" alt="<?= $t('kartaAlt') ?>" fetchpriority="high" draggable="false">
+        <?php require __DIR__ . '/includes/partials/karta-liv.php'; ?>
         <div class="sok-prickar"></div>
         <div class="karta-punkter">
           <?php foreach ($punkter as $i => $pt): ?>

@@ -207,6 +207,10 @@ function dr_jul(): bool {
 // Sidor som inte ska synas i Google eller i sitemap (t.ex. felanmälan, som man når via QR-koder).
 const DR_HIDDEN_PAGES = ['felanmalan', 'karta-labb'];
 
+// Lagren på områdeskartan (Aktiviteter, Bad, Service, prototyp 2026-12-02). Av = /omradeskarta visar bara sökningen efter
+// lediga platser, som förut. Mattias vill inte att Andreas ser lagren än; de finns på /karta-labb. Slå på när han säger till.
+const DR_KARTA_LAGER = false;
+
 // Fakta om campingen till Google (schema.org, JSON-LD) på startsidan: namn, adress, telefon, läge, stjärnor och
 // receptionens öppettider. Allt utom läget och stjärnorna kommer från innehållet, så det följer med när Andreas
 // ändrar telefonnummer eller öppettider. Öppettider som inte går att läsa (t.ex. "Stängt" eller fritext) hoppas över.

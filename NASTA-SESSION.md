@@ -48,7 +48,6 @@ skarpt. Skriv till Mattias på svenska.
 
 ## Väntar på Andreas (svaren kommer på /flytt, lagras i `cms/storage/flytt/svar.json` på testsidan)
 
-- Startsidans Google-titel (de andra 13 är inlagda på tre språk 2026-12-02).
 - Genomgång av de flyttade sidorna: priser och datum för 2027, och motsägelser som Monark/Crescent.
 - Utrustningen i servicehusen och vad Östra 3 är (`DR_FEL_UTRUSTNING` i `felanmalan.php`).
 - Att felanmälans mejl kommer fram, eller SMTP-uppgifter.
