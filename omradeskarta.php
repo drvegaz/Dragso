@@ -5,6 +5,8 @@
 // Boka, där gästen väljer datum igen – valet kan inte skickas med till bokningen än (väntar på paxess API).
 // Texten överst, länkarna och Google-titeln ligger i pages.omradeskarta (samma fält som de andra flyttade sidorna).
 // Egen sidfil: tools/hamta-sidor.py skriver inte över den (EGNA_SIDOR).
+// Lager (PROTOTYP 2026-12-02): flikarna Aktiviteter, Bad, Service och Lediga platser. Punkterna och texterna ligger i
+// includes/karta-lager.php, skriptet i assets/js/karta-lager.js (inzoomad ruta med animation, "Var är jag?").
 declare(strict_types=1);
 $sidor = require __DIR__ . '/includes/sidor.php';
 if (!defined('CMS_PAGE')) define('CMS_PAGE', $sidor['omradeskarta']['path'] ?? 'omradeskarta');
@@ -19,6 +21,19 @@ $t = fn(string $k): string => h($T[$k]);
 require_once __DIR__ . '/includes/lediga.php';
 $js = $T['js'] + ['termer' => $T['termer'], 'sidor' => []];
 foreach (DR_LEDIGA_POOLER as $sida => $pool) $js['sidor'][$sida] = dr_url($sida);
+// Lagren: punkter med text på sidans språk, för listan (här) och den inzoomade rutan (skriptet).
+require_once __DIR__ . '/includes/sok.php';
+$L = require __DIR__ . '/includes/karta-lager.php';
+$lang = cms_lang();
+$lt = $L['texter'][$lang] ?? $L['texter']['en'];
+$punkter = [];
+foreach ($L['punkter'] as $pt) {
+  [$namn, $text] = $pt[$lang] ?? $pt['en'];
+  $punkter[] = ['id' => $pt['id'], 'x' => $pt['x'], 'y' => $pt['y'], 'lager' => $pt['lager'], 'ikon' => $pt['ikon'], 'anim' => $pt['anim'], 'vatten' => $pt['vatten'] ?? null,
+    'namn' => $namn, 'text' => $text, 'href' => $pt['sida'] ? dr_url($pt['sida']) : null];
+}
+$lager = isset($_GET['arrival']) ? 'lediga' : (in_array($_GET['lager'] ?? '', array_keys($L['flikar']), true) ? $_GET['lager'] : 'aktiviteter');
+$kartaJs = ['punkter' => $punkter, 'texter' => $lt, 'horn' => DR_SOK_KARTA];
 ?><!doctype html>
 <html lang="<?= h(cms_lang()) ?>">
 <head>
@@ -26,7 +41,7 @@ foreach (DR_LEDIGA_POOLER as $sida => $pool) $js['sidor'][$sida] = dr_url($sida)
 </head>
 <body>
 <?php require __DIR__ . '/includes/partials/header.php'; ?>
-<main id="innehall" class="sok karta-sida" data-autosok="0" data-boka="<?= h(dr_url('boka')) ?>" data-texter="<?= h(json_encode($js, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)) ?>">
+<main id="innehall" class="sok karta-sida" data-lager="<?= h($lager) ?>" data-karta="<?= h(json_encode($kartaJs, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)) ?>" data-autosok="0" data-boka="<?= h(dr_url('boka')) ?>" data-texter="<?= h(json_encode($js, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)) ?>">
   <div class="wrap page-head" style="padding-bottom:12px">
     <p class="crumbs"><a href="<?= h(cms_url('')) ?>"><?= dr_t('ui.home') ?></a> /
       <?php if ($parent !== '' && dr_get("pages.$parent.title") !== null): ?><a href="<?= h(dr_url($parent)) ?>"><?= dr_t("pages.$parent.title") ?></a> / <?php endif; ?><?= dr_t("$p.title") ?></p>
@@ -34,12 +49,20 @@ foreach (DR_LEDIGA_POOLER as $sida => $pool) $js['sidor'][$sida] = dr_url($sida)
     <?php foreach ((array)($c['sections'] ?? []) as $i => $s): ?>
     <div class="prose karta-text"<?= dr_attr("$p.sections.$i.body", true) ?>><?= dr_body_html((string)($s['body'] ?? '')) ?></div>
     <?php endforeach; ?>
-    <ul class="karta-zoner" aria-label="<?= $t('zonerAria') ?>">
-      <?php foreach ($T['zoner'] as $z => $namn): ?><li><span class="sok-dot z-<?= $z ?>" aria-hidden="true"></span><?= h($namn) ?></li><?php endforeach; ?>
-    </ul>
   </div>
 
   <div class="wrap">
+    <div class="karta-flikar" role="tablist" aria-label="<?= h($lt['flikarAria']) ?>">
+      <?php foreach ($L['flikar'] as $k => $namn): ?>
+      <button type="button" role="tab" data-lager="<?= h($k) ?>" aria-selected="<?= $k === $lager ? 'true' : 'false' ?>"><?= h($namn[$lang] ?? $namn['en']) ?></button>
+      <?php endforeach; ?>
+    </div>
+  </div>
+
+  <div class="wrap karta-lediga-del">
+    <ul class="karta-zoner" aria-label="<?= $t('zonerAria') ?>">
+      <?php foreach ($T['zoner'] as $z => $namn): ?><li><span class="sok-dot z-<?= $z ?>" aria-hidden="true"></span><?= h($namn) ?></li><?php endforeach; ?>
+    </ul>
     <h2 class="karta-rubrik"><?= $t('rubrik') ?></h2>
     <form class="sok-form" novalidate>
       <label><?= $t('ankomst') ?><input type="date" name="arrival" required></label>
@@ -58,6 +81,7 @@ foreach (DR_LEDIGA_POOLER as $sida => $pool) $js['sidor'][$sida] = dr_url($sida)
 
   <div class="wrap sok-yta">
     <div class="sok-karta-ram">
+      <button type="button" class="karta-gps" aria-pressed="false"><span aria-hidden="true">📍</span> <?= h($lt['varArJag']) ?></button>
       <div class="sok-zoom">
         <button type="button" data-zoom="1" aria-label="<?= $t('zoomIn') ?>">+</button>
         <button type="button" data-zoom="-1" aria-label="<?= $t('zoomUt') ?>">−</button>
@@ -66,26 +90,35 @@ foreach (DR_LEDIGA_POOLER as $sida => $pool) $js['sidor'][$sida] = dr_url($sida)
         <div class="sok-bild">
           <img src="/assets/img/omradeskarta.jpg" width="2400" height="1694" alt="<?= $t('kartaAlt') ?>" fetchpriority="high">
           <div class="sok-prickar"></div>
+          <div class="karta-punkter">
+            <?php foreach ($punkter as $i => $pt): ?>
+            <button type="button" class="karta-punkt" data-punkt="<?= h($pt['id']) ?>" data-lager="<?= h(implode(' ', $pt['lager'])) ?>" style="left:<?= $pt['x'] ?>%;top:<?= $pt['y'] ?>%;--d:-<?= ($i * 7 % 20) / 10 ?>s" aria-label="<?= h($pt['namn']) ?>"><span aria-hidden="true"><?= $pt['ikon'] ?></span></button>
+            <?php endforeach; ?>
+            <span class="karta-har" hidden><span class="karta-har-text"><?= h($lt['duArHar']) ?></span></span>
+          </div>
         </div>
       </div>
       <div class="sok-kort" hidden></div>
+      <div class="karta-kort" hidden></div>
+      <p class="karta-gps-msg" role="status" hidden></p>
     </div>
-    <div class="sok-lista" aria-live="polite">
-      <p class="sok-msg"><?= $t('start') ?></p>
-    </div>
-  </div>
-  <div class="wrap karta-lankar">
-    <ul class="sida-lankar">
-      <?php foreach ((array)($c['links'] ?? []) as $i => $l): [$href, $ext] = dr_link_href((string)($l['href'] ?? '')); ?>
-      <li><a href="<?= h($href) ?>"<?= $ext ? ' target="_blank" rel="noopener"' : '' ?><?= dr_attr("$p.links.$i.label") ?>><?= dr_t("$p.links.$i.label") ?></a></li>
+    <div class="karta-panel">
+      <div class="sok-lista" aria-live="polite">
+        <p class="sok-msg"><?= $t('start') ?></p>
+      </div>
+      <?php foreach (array_keys($L['flikar']) as $k): if ($k === 'lediga') continue; ?>
+      <ul class="karta-lista" data-lager="<?= h($k) ?>" aria-label="<?= h($lt['listaAria']) ?>">
+        <?php foreach ($punkter as $pt): if (!in_array($k, $pt['lager'], true)) continue; ?>
+        <li><button type="button" class="karta-rad" data-punkt="<?= h($pt['id']) ?>"><span class="karta-ikon" aria-hidden="true"><?= $pt['ikon'] ?></span><span><b><?= h($pt['namn']) ?></b><small><?= h($pt['text']) ?></small></span></button></li>
+        <?php endforeach; ?>
+      </ul>
       <?php endforeach; ?>
-      <li><a href="<?= h(dr_url('obokningsbara-platser')) ?>"><?= dr_t('pages.obokningsbara-platser.title') ?></a></li>
-      <li><a href="<?= h(dr_url('platsstorlekar')) ?>"><?= dr_t('pages.platsstorlekar.title') ?></a></li>
-      <li><a href="<?= h(dr_url('kosystem-hogsasong')) ?>"><?= dr_t('pages.kosystem-hogsasong.title') ?></a></li>
-    </ul>
+    </div>
   </div>
+  <?php require __DIR__ . '/includes/partials/karta-anim.php'; ?>
 </main>
 <?php require __DIR__ . '/includes/partials/footer.php'; ?>
 <script src="<?= h(dr_asset('/assets/js/boka-karta.js')) ?>" defer></script>
+<script src="<?= h(dr_asset('/assets/js/karta-lager.js')) ?>" defer></script>
 </body>
 </html>

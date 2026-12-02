@@ -124,6 +124,15 @@ därifrån. Ny sida: lägg till filen + `pages.<namn>` i site.json + raderna i b
     och textsidorna märker galleriet med `data-cms-gallery` (också tomt i ?edit). Knappen "Ändra bilderna": flytta, ta bort,
     beskrivningar, ladda upp flera. Uppladdade bilder får 480/960/1600 px i `uploads/cms/storlek/`; `dr_srcset()` använder
     `cms_srcset()` för dem. Ändringen syns på sidan efter publicering.
+  - **Områdeskartan med lager (PROTOTYP):** flikarna Aktiviteter, Bad, Service och Lediga platser (`data-lager` på `<main>`,
+    `?lager=service`). 22 punkter med text på sv/en/de i `includes/karta-lager.php` (x/y i procent på kartbilden; flytta
+    dem om kartan byts). Klick eller tryck: inzoomat utsnitt av kartan och en CSS/SVG-animation (mallarna `anim-*` i
+    `omradeskarta.php`). "Var är jag?" använder GPS och `DR_SOK_KARTA`. Skript `assets/js/karta-lager.js`. Punkter med
+    `kolla` väntar på Andreas (fråga `kartlager` på /flytt).
+  - **LABB `/karta-labb`** (`karta-labb.php`, dold för Google/sitemap via DR_HIDDEN_PAGES, inte i menyn): områdeskartan över hela
+    skärmen, panel till höger (flikar, lista, sökning) som kan fällas ihop, dra kartan med musen. Samma skript som
+    omradeskarta.php (`boka-karta.js` täcker ytan när `<main>` har `karta-labb`). Animationsmallarna i
+    `includes/partials/karta-anim.php`. Blir det bra: flytta upplägget till omradeskarta.php och ta bort labbet.
   - **Jul i menyn:** "Jul & nyår" i julröd färg från 1 november till 31 december (`DR_JUL` i `includes/site.php`, ?jul visar
     den). Menyn byter till menyknappen när länkarna inte får plats (`.smal`, `assets/js/site.js`), t.ex. på engelska/tyska.
   - **dragsocamping.com** (egen engelsk WordPress, 54 sidor) ska bort (Andreas 2026-12-02). `dragsocamping.php` ger varje

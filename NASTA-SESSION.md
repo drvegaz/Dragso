@@ -40,6 +40,7 @@ skarpt. Skriv till Mattias på svenska.
 - **14 förslag på Google-titlar** (`includes/titlar.php`) som Andreas godkänner på `/flytt`.
 - **Tyska:** hela sajten som AI-utkast, synlig på testsidan under /de/. **Ska döljas vid bytet** tills den är granskad.
 - **Engelska:** komplett.
+- **Områdeskartan med lager** (prototyp, testsidan): Aktiviteter, Bad, Service, Lediga platser, inzoomade rutor med animation, "Var är jag?". Andreas svar på `kartlager`.
 - **cms-core 1.18.0:** gallerier som går att ändra och mindre versioner av uppladdade bilder (på testsidan).
 - **Andreas sa ja till offerten.** Google-titlarna (13) inlagda på sv/en/de, kartsökningen på tre språk.
 - **Session 2 (kväll):** jullänk i menyn nov–dec, menyn viker ihop sig när den inte får plats, dragsocamping.com → /en/

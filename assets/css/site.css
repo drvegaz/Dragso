@@ -576,3 +576,222 @@ body { margin: 0; }
 .karta-rubrik { font-size: 1.3rem; margin: 18px 0 12px; }
 .karta-sida .sok-yta { padding-bottom: 24px; }
 .karta-lankar { padding-bottom: 72px; }
+
+/* Lagren på områdeskartan (omradeskarta.php, assets/js/karta-lager.js, PROTOTYP 2026-12-02). <main data-lager> styr
+   vad som syns: punkter och lista för Aktiviteter/Bad/Service, sökningen för Lediga platser. */
+.karta-flikar { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 16px; }
+.karta-flikar [role=tab] { font: 600 1rem var(--f-body); padding: 10px 18px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+.karta-flikar [role=tab]:hover { border-color: var(--hav); }
+.karta-flikar [role=tab][aria-selected="true"] { background: var(--falu); border-color: var(--falu); color: var(--on-falu); }
+.karta-sida:not([data-lager="lediga"]) :is(.karta-lediga-del, .sok-lista, .sok-prickar, .sok-kort) { display: none; }
+.karta-sida:not([data-lager="lediga"]) .sok-karta.har-urval img { filter: none; }
+.karta-sida[data-lager="lediga"] :is(.karta-punkt, .karta-kort) { display: none; }
+.karta-lista { display: none; list-style: none; margin: 0; padding: 0 4px 0 0; gap: 8px; max-height: min(72vh, 640px); overflow: auto; }
+.karta-sida[data-lager="aktiviteter"] .karta-lista[data-lager="aktiviteter"],
+.karta-sida[data-lager="bad"] .karta-lista[data-lager="bad"],
+.karta-sida[data-lager="service"] .karta-lista[data-lager="service"] { display: grid; }
+.karta-rad { display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: start; width: 100%; text-align: left; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: var(--r); background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; }
+.karta-rad:hover, .karta-rad.vald { border-color: var(--falu); }
+.karta-rad b { display: block; font-weight: 600; }
+.karta-rad small { display: block; color: var(--muted); font-size: 0.88rem; line-height: 1.4; margin-top: 2px; }
+.karta-ikon { font-size: 26px; line-height: 40px; text-align: center; }
+
+.karta-punkter { position: absolute; inset: 0; pointer-events: none; }
+.karta-punkt { display: none; position: absolute; width: 32px; height: 32px; margin: -16px 0 0 -16px; padding: 0; border: 2.5px solid #fff; border-radius: 50%;
+  background: #ffffffe6; box-shadow: 0 3px 10px rgba(0,0,0,.35); font-size: 17px; line-height: 1; cursor: pointer; pointer-events: auto;
+  place-items: center; transition: transform .2s; }
+.karta-punkt span { display: block; transition: transform .2s; }
+.karta-punkt::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid var(--falu); opacity: 0; animation: karta-puls 2.6s ease-out infinite; animation-delay: var(--d, 0s); }
+.karta-punkt:hover, .karta-punkt.lys, .karta-punkt.vald { z-index: 3; }
+.karta-punkt:hover span, .karta-punkt.lys span, .karta-punkt.vald span { transform: scale(1.35); }
+.karta-punkt.vald { border-color: var(--falu); }
+.karta-sida[data-lager="aktiviteter"] .karta-punkt[data-lager~="aktiviteter"],
+.karta-sida[data-lager="bad"] .karta-punkt[data-lager~="bad"],
+.karta-sida[data-lager="service"] .karta-punkt[data-lager~="service"] { display: grid; }
+@keyframes karta-puls { 0% { opacity: .7; transform: scale(.9); } 70%, 100% { opacity: 0; transform: scale(1.6); } }
+
+.karta-kort { position: absolute; z-index: 6; left: 12px; bottom: 12px; width: min(340px, calc(100% - 24px)); background: var(--surface); color: var(--ink);
+  border-radius: var(--r-lg); box-shadow: 0 12px 36px rgba(0,0,0,.3); animation: karta-in .25s ease-out; }
+.karta-kort[hidden] { display: none; }
+@keyframes karta-in { from { opacity: 0; transform: translateY(10px) scale(.97); } }
+.karta-stang { position: absolute; z-index: 2; top: 8px; right: 8px; width: 34px; height: 34px; border-radius: 50%; border: 0; background: rgba(0,0,0,.55); color: #fff; font-size: 22px; line-height: 1; cursor: pointer; }
+.karta-lupp { position: relative; height: 180px; overflow: hidden; background: #cfe3c2; border-radius: var(--r-lg) var(--r-lg) 0 0; }
+/* Pratbubblan vid punkten (karta-lager.js räknar ut läget och pilens plats). */
+.karta-sida .karta-kort.flyt { right: auto; bottom: auto; width: 320px; animation: karta-pop .22s cubic-bezier(.2, .9, .3, 1.2); }
+.karta-sida .karta-kort.flyt .karta-lupp { height: 150px; }
+.karta-kort.flyt::after { content: ""; position: absolute; width: 16px; height: 16px; background: var(--surface); transform: rotate(45deg); box-shadow: 3px 3px 6px rgba(0,0,0,.12); }
+.karta-kort.flyt[data-sida="ovan"]::after { bottom: -8px; left: calc(var(--pil-x) - 8px); }
+.karta-kort.flyt[data-sida="under"]::after { top: -8px; left: calc(var(--pil-x) - 8px); background: #cfe3c2; box-shadow: none; }
+.karta-kort.flyt[data-sida="hoger"]::after { left: -8px; top: calc(var(--pil-y) - 8px); box-shadow: -3px 3px 6px rgba(0,0,0,.1); }
+.karta-kort.flyt[data-sida="vanster"]::after { right: -8px; top: calc(var(--pil-y) - 8px); }
+.karta-kort.flyt[data-sida="ovan"] { transform-origin: var(--pil-x) 100%; }
+.karta-kort.flyt[data-sida="under"] { transform-origin: var(--pil-x) 0; }
+@keyframes karta-pop { from { opacity: 0; transform: scale(.85); } }
+.karta-lupp-bild { position: absolute; inset: 0; background: url(/assets/img/omradeskarta.jpg) no-repeat; background-size: 2400px 1694px; animation: karta-zoom 6s ease-in-out infinite alternate; }
+@keyframes karta-zoom { from { transform: scale(1); } to { transform: scale(1.12); } }
+.karta-anim { position: absolute; inset: 0; }
+.karta-anim svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 1px 2px rgba(0,0,0,.45)); }
+.karta-lupp-ikon { position: absolute; left: 50%; top: 50%; translate: -50% -50%; font-size: 34px; filter: drop-shadow(0 3px 6px rgba(0,0,0,.4)); }
+.karta-kort-text { padding: 14px 16px 16px; display: grid; gap: 6px; }
+.karta-kort-text h3 { margin: 0; font: 600 1.2rem var(--f-display); }
+.karta-kort-text p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+.karta-las { font-weight: 600; color: var(--falu); }
+
+/* Animationerna (includes/partials/karta-anim.php). Mjuka, långsamma rörelser som loopar utan ryck. */
+.karta-anim svg * { transform-box: fill-box; }
+
+/* Bastuflotten: varmt sken, ånga som stiger och vajar, ringar på vattnet. */
+.b-glod { transform-origin: center; animation: b-glod 3.2s ease-in-out infinite; }
+@keyframes b-glod { 0%, 100% { opacity: .55; transform: scale(.94); } 50% { opacity: 1; transform: scale(1.06); } }
+.b-ringar ellipse { fill: none; stroke: #fff; stroke-width: 2.2; opacity: 0; transform-origin: center; animation: b-ring 3.6s ease-out infinite; animation-delay: var(--d, 0s); }
+@keyframes b-ring { 0% { opacity: .85; transform: scale(.55); } 100% { opacity: 0; transform: scale(1.9); } }
+.b-anga { opacity: 0; transform-origin: 50% 100%; animation: b-stig 4s cubic-bezier(.25, .6, .35, 1) infinite; animation-delay: var(--d, 0s); }
+.b-anga path { fill: none; stroke: #fff; stroke-width: 7; stroke-linecap: round; animation: b-vaj 2.2s ease-in-out infinite alternate; animation-delay: var(--d, 0s); }
+@keyframes b-stig { 0% { opacity: 0; transform: translateY(10px) scale(.5, .7); } 18% { opacity: 1; } 65% { opacity: .7; } 100% { opacity: 0; transform: translateY(-24px) scale(1.6, 1.3); } }
+@keyframes b-vaj { from { transform: translateX(-2.5px) skewX(-4deg); } to { transform: translateX(3px) skewX(5deg); } }
+
+/* Jacuzzin: pärlor som stiger, vickar och spricker, och lite ånga. */
+.j-bubbla { opacity: 0; animation: j-stig var(--t, 2.6s) cubic-bezier(.45, .05, .75, .55) infinite; animation-delay: var(--d, 0s); }
+.j-bubbla circle { fill: url(#j-bubbla-g); stroke: #fff; stroke-width: 1.4; transform-origin: center; animation: j-vick 1.2s ease-in-out infinite alternate; animation-delay: var(--d, 0s); }
+@keyframes j-stig { 0% { opacity: 0; transform: translateY(0) scale(.6); } 12% { opacity: 1; transform: translateY(-4px) scale(1); }
+  84% { opacity: 1; transform: translateY(-44px) scale(1.05); } 92% { opacity: .6; transform: translateY(-47px) scale(1.7); } 100% { opacity: 0; transform: translateY(-48px) scale(2); } }
+@keyframes j-vick { from { transform: translateX(-1.8px); } to { transform: translateX(1.8px); } }
+.j-anga { fill: none; stroke: #fff; stroke-width: 6; stroke-linecap: round; opacity: 0; transform-origin: 50% 100%; animation: b-stig 3.2s ease-out infinite; animation-delay: var(--d, 0s); }
+
+/* Stranden: vågtoppar med skum som rullar in mot stranden från vattnet, glitter på vattnet och en varm sol.
+   Vattnet ritas till vänster; data-vatten speglar (hoger) eller vrider (upp) gruppen s-hav. */
+.s-glans { transform-origin: center; animation: b-glod 4s ease-in-out infinite; }
+.s-stralar path { stroke: #ffd23f; stroke-width: 2.6; stroke-linecap: round; }
+.karta-anim .s-stralar { transform-origin: center; animation: s-snurr 14s linear infinite; }
+@keyframes s-snurr { to { transform: rotate(360deg); } }
+.karta-anim .s-hav { transform-box: view-box; transform-origin: 100px 60px; }
+.karta-anim[data-vatten="hoger"] .s-hav { transform: scaleX(-1); }
+.karta-anim[data-vatten="upp"] .s-hav { transform: rotate(90deg) scale(.9); }
+.s-topp { opacity: 0; animation: s-topp 3s cubic-bezier(.3, .6, .4, 1) infinite; animation-delay: var(--d, 0s); }
+.s-topp path { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; }
+.s-topp .s-skum { stroke-width: 9; opacity: .3; }
+@keyframes s-topp { 0% { opacity: 0; transform: translate(-6px, -12px) scaleX(.7); } 25% { opacity: 1; } 70% { opacity: .8; }
+  100% { opacity: 0; transform: translate(6px, 12px) scaleX(1.15); } }
+.s-glitter path { fill: #fff; opacity: 0; transform-origin: center; animation: s-blink 3.2s ease-in-out infinite; animation-delay: var(--d, 0s); }
+@keyframes s-blink { 0%, 60%, 100% { opacity: 0; transform: scale(.2) rotate(0deg); } 30% { opacity: 1; transform: scale(1.25) rotate(45deg); } }
+
+/* Minigolfen: bollen rullar med skugga längs ett spår, tvekar vid kanten, trillar i, och det glittrar runt hålet. */
+.g-spar { fill: none; stroke: #fff; stroke-width: 2; stroke-dasharray: 3 4; opacity: 0; animation: g-spar 4.4s ease-out infinite; }
+@keyframes g-spar { 0% { opacity: 0; } 8% { opacity: .75; } 60% { opacity: .75; } 75%, 100% { opacity: 0; } }
+.g-hal { fill: #18261a; stroke: rgba(255,255,255,.6); stroke-width: .8; }
+.g-stang { stroke: #fff; stroke-width: 1.8; stroke-linecap: round; }
+.g-flagga { fill: #e2523b; stroke: #fff; stroke-width: .6; transform-origin: 0% 50%; animation: g-flagga 1.4s ease-in-out infinite alternate; }
+@keyframes g-flagga { from { transform: scaleX(1) skewY(0deg); } to { transform: scaleX(.82) skewY(9deg); } }
+.karta-anim .g-boll { transform-box: view-box; offset-path: path("M34 98 C70 70 108 104 150 84"); offset-rotate: 0deg; animation: g-rull 4.4s infinite; }
+@keyframes g-rull {
+  0% { offset-distance: 0%; opacity: 0; scale: 1; animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
+  5% { opacity: 1; }
+  52% { offset-distance: 97%; animation-timing-function: ease-in-out; }
+  58% { offset-distance: 95.5%; } 63% { offset-distance: 98.5%; } 67% { offset-distance: 100%; opacity: 1; scale: 1; }
+  74% { offset-distance: 100%; opacity: 0; scale: .2; } 100% { offset-distance: 100%; opacity: 0; scale: .2; } }
+.g-pang path { stroke: #ffd23f; stroke-width: 2.2; stroke-linecap: round; }
+.g-pang { opacity: 0; transform-origin: center; animation: g-pang 4.4s ease-out infinite; }
+@keyframes g-pang { 0%, 68% { opacity: 0; transform: scale(.4); } 76% { opacity: 1; } 90%, 100% { opacity: 0; transform: scale(1.5); } }
+
+/* Skattjakten: fotspår som trampas fram ett i taget mot kistan, som öppnas i ett guldsken med gnistor. */
+.t-spar use { fill: #3b2a1c; stroke: rgba(255,255,255,.55); stroke-width: .8; }
+.t-spar > g { opacity: 0; animation: t-steg 6s ease-out infinite; animation-delay: var(--d, 0s); }
+@keyframes t-steg { 0% { opacity: 0; } 3% { opacity: .95; } 55% { opacity: .9; } 70%, 100% { opacity: 0; } }
+.t-sken { transform-origin: center; opacity: 0; animation: t-sken 6s ease-in-out infinite; }
+@keyframes t-sken { 0%, 38% { opacity: 0; transform: scale(.6); } 50% { opacity: 1; transform: scale(1.1); } 80% { opacity: .8; transform: scale(1); } 95%, 100% { opacity: 0; transform: scale(.7); } }
+.t-kista { transform-origin: 50% 100%; animation: t-hopp 6s ease-in-out infinite; }
+@keyframes t-hopp { 0%, 36%, 100% { transform: translateY(0); } 40% { transform: translateY(-3px); } 44% { transform: translateY(0); } }
+.t-lock { transform-origin: 0% 100%; animation: t-lock 6s ease-in-out infinite; }
+@keyframes t-lock { 0%, 40% { transform: rotate(0deg); } 48%, 84% { transform: rotate(-38deg); } 92%, 100% { transform: rotate(0deg); } }
+.t-gnistor path { fill: #fff3a8; opacity: 0; transform-origin: center; animation: t-gnista 6s ease-out infinite; animation-delay: var(--d, 0s); }
+@keyframes t-gnista { 0%, 46% { opacity: 0; transform: translateY(6px) scale(.3); } 56% { opacity: 1; transform: translateY(-2px) scale(1.2) rotate(45deg); } 72%, 100% { opacity: 0; transform: translateY(-14px) scale(.4) rotate(90deg); } }
+
+/* Labbet: animationerna direkt på kartan (data-paanim, karta-lager.js). Samma mallar som i rutan, centrerade på
+   platsen och lika stora i förhållande till kartan som utsnittet var (10,4 % av kartans bredd), så de växer med zoomen. */
+.karta-paanim { position: absolute; right: auto; bottom: auto; width: 10.4%; aspect-ratio: 200 / 120; translate: -50% -50%; pointer-events: none; display: none; z-index: 1; }
+.karta-paanim .s-sol { display: none; }
+.karta-sida[data-lager="aktiviteter"] .karta-paanim[data-lager~="aktiviteter"],
+.karta-sida[data-lager="bad"] .karta-paanim[data-lager~="bad"],
+.karta-sida[data-lager="service"] .karta-paanim[data-lager~="service"] { display: block; }
+.karta-punkt.har-anim { width: 26px; height: 26px; margin: -13px 0 0 -13px; font-size: 14px; z-index: 2; }
+.karta-punkt.har-anim::after { display: none; }
+.karta-sida .karta-kort.flyt:has(.karta-enkel) { width: 290px; }
+.karta-enkel { padding: 14px 44px 14px 16px; }
+.karta-enkel h3 { display: flex; align-items: center; gap: 8px; font-size: 1.1rem; }
+.karta-kort:has(.karta-enkel) .karta-stang { top: 10px; right: 10px; width: 28px; height: 28px; font-size: 18px; background: var(--paper, #f3f5f7); color: var(--ink); }
+.karta-kort.flyt[data-sida="under"]:has(.karta-enkel)::after { background: var(--surface); box-shadow: -3px -3px 6px rgba(0,0,0,.08); }
+
+/* Var är jag? */
+.karta-gps { position: absolute; z-index: 4; top: 10px; left: 10px; display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 999px; border: 1px solid var(--line);
+  background: var(--surface); color: var(--ink); font: 600 0.92rem var(--f-body); cursor: pointer; box-shadow: 0 2px 8px var(--shadow); }
+.karta-gps[aria-pressed="true"] { background: var(--falu); border-color: var(--falu); color: var(--on-falu); }
+.karta-sida[data-lager="lediga"] .karta-gps { display: none; }
+.karta-har { position: absolute; z-index: 4; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: #1a73e8; border: 3px solid #fff; box-shadow: 0 0 0 0 rgba(26,115,232,.6); animation: karta-har 1.8s ease-out infinite; }
+.karta-har[hidden] { display: none; }
+.karta-har-text { position: absolute; left: 50%; bottom: calc(100% + 6px); translate: -50% 0; white-space: nowrap; padding: 3px 8px; border-radius: 999px; background: #1a73e8; color: #fff; font: 600 12px var(--f-body); }
+@keyframes karta-har { 70% { box-shadow: 0 0 0 16px rgba(26,115,232,0); } 100% { box-shadow: 0 0 0 0 rgba(26,115,232,0); } }
+.karta-gps-msg { position: absolute; z-index: 5; top: 56px; left: 10px; right: 60px; margin: 0; padding: 10px 14px; border-radius: var(--r); background: var(--surface); color: var(--ink); box-shadow: 0 4px 14px var(--shadow); font-size: 0.92rem; }
+.karta-gps-msg[hidden] { display: none; }
+
+@media (max-width: 860px) {
+  .karta-lista { max-height: none; overflow: visible; }
+  .karta-kort, .karta-kort.hoger { position: fixed; left: 12px; right: 12px; bottom: 12px; width: auto; max-width: 480px; margin-inline: auto; }
+  .karta-lupp { height: 150px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .karta-punkt::after, .karta-lupp-bild, .karta-kort, .karta-har, .karta-anim * { animation: none !important; }
+  .b-anga, .j-bubbla, .j-anga, .t-spar > g, .t-sken, .t-gnistor path, .s-glitter path { opacity: .85; }
+  .g-boll { offset-distance: 60%; }
+}
+
+/* LABB: områdeskartan över hela skärmen (karta-labb.php). Kartan fyller ytan under sidhuvudet; flikar, lista och
+   sökning ligger i en panel till höger ovanpå kartan. */
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.labb-body { overflow: hidden; }
+.karta-labb { --panel: 390px; }
+.labb-yta { position: relative; height: calc(100dvh - var(--labb-head, 67px)); overflow: hidden; background: #8fc9ec; }
+.karta-labb .sok-karta { position: absolute; inset: 0; max-height: none; border: 0; border-radius: 0; background: #8fc9ec; cursor: grab; scrollbar-width: none; }
+.karta-labb .sok-karta::-webkit-scrollbar { display: none; }
+.karta-labb .sok-karta.drar { cursor: grabbing; user-select: none; }
+.karta-labb .sok-karta.drar .karta-punkt { pointer-events: none; }
+.karta-labb .sok-bild img { user-select: none; -webkit-user-drag: none; }
+
+/* Verktyg uppe till vänster: Var är jag? och zoom. */
+.labb-verktyg { position: absolute; z-index: 5; top: 14px; left: 14px; display: flex; gap: 8px; align-items: flex-start; }
+.labb-verktyg .karta-gps { position: static; }
+.labb-verktyg .sok-zoom { position: static; display: flex; gap: 6px; }
+.karta-labb .karta-gps-msg { top: 64px; left: 14px; right: auto; max-width: 360px; }
+
+/* Panelen till höger. */
+.labb-panel { position: absolute; z-index: 6; top: 14px; right: 14px; bottom: 14px; width: var(--panel); display: flex; flex-direction: column;
+  background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: 0 12px 40px rgba(0,0,0,.22); overflow: hidden; transition: transform .3s ease, opacity .3s; }
+.karta-labb.panel-dold .labb-panel { transform: translateX(calc(100% + 30px)); opacity: 0; pointer-events: none; }
+.labb-panel .karta-flikar { margin: 0; padding: 14px 14px 10px; gap: 6px; border-bottom: 1px solid var(--line); }
+.labb-panel .karta-flikar [role=tab] { padding: 7px 13px; font-size: 0.92rem; }
+.labb-panel-innehall { flex: 1; min-height: 0; overflow: auto; padding: 12px 14px 14px; }
+.labb-panel .karta-lista, .labb-panel .sok-lista { max-height: none; overflow: visible; padding: 0; }
+.labb-panel .karta-rad { padding: 10px 12px; grid-template-columns: 34px 1fr; gap: 10px; }
+.labb-panel .karta-ikon { font-size: 22px; line-height: 34px; }
+.labb-panel .sok-form { grid-template-columns: 1fr 1fr; gap: 8px; padding: 12px; }
+.labb-panel .sok-form .btn { grid-column: 1 / -1; }
+.labb-panel .sok-typer { margin: 10px 0; }
+.labb-panel .karta-zoner { margin: 0 0 12px; font-size: 0.82rem; gap: 6px 12px; }
+.labb-panel-knapp { position: absolute; z-index: 7; bottom: 24px; right: calc(var(--panel) + 28px); padding: 9px 14px; border-radius: 999px; border: 1px solid var(--line);
+  background: var(--surface); color: var(--ink); font: 600 0.9rem var(--f-body); cursor: pointer; box-shadow: 0 2px 8px var(--shadow); transition: right .3s ease; }
+.karta-labb.panel-dold .labb-panel-knapp { right: 14px; }
+
+/* Rutan med den inzoomade bilden: nere till vänster, eller till höger om punkten ligger till vänster (bredvid panelen). */
+.karta-labb .karta-kort { left: 14px; bottom: 14px; width: 360px; }
+.karta-labb .karta-lupp { height: 200px; }
+.karta-labb .sok-kort { left: 14px; bottom: 14px; }
+
+@media (max-width: 860px) {
+  .karta-labb { --panel: 100%; }
+  .labb-panel { top: auto; left: 10px; right: 10px; bottom: 10px; width: auto; max-height: 58%; }
+  .karta-labb.panel-dold .labb-panel { transform: translateY(calc(100% + 30px)); }
+  .labb-panel-knapp, .karta-labb.panel-dold .labb-panel-knapp { right: 10px; bottom: auto; top: 14px; }
+  .karta-labb:not(.panel-dold) .labb-panel-knapp { top: 14px; }
+  .labb-verktyg .karta-gps { padding: 8px 12px; }
+  .karta-labb .karta-kort, .karta-labb .karta-kort.hoger { position: absolute; left: 10px; right: 10px; bottom: 10px; width: auto; z-index: 8; }
+}

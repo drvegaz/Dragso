@@ -154,18 +154,31 @@
 
   // Zoom: kartans bredd i steg; mitten av det som syns stannar kvar.
   const zooms = [1, 1.6, 2.5, 4];
-  let z = matchMedia('(max-width: 700px)').matches ? 1 : 0;
+  // Kartan över hela skärmen (karta-labb.php): minsta steget täcker hela ytan, även när den är högre än kartbilden.
+  const cover = root.classList.contains('karta-labb');
+  // Panelen till höger täcker en del av kartan, så kartan görs så mycket bredare att allt går att dra fram bredvid den.
+  const panel = root.querySelector('.labb-panel');
+  const covered = () => panel && !root.classList.contains('panel-dold') && innerWidth > 860 ? panel.offsetWidth + 28 : 0;
+  const base = () => cover ? Math.max((mapBox.clientWidth + covered()) / mapBox.clientWidth, (mapBox.clientHeight / mapBox.clientWidth) * (2400 / 1694)) : 1;
+  let z = matchMedia('(max-width: 700px)').matches && !cover ? 1 : 0;
   const setZoom = (nz) => {
     nz = Math.max(0, Math.min(zooms.length - 1, nz));
     const cx = (mapBox.scrollLeft + mapBox.clientWidth / 2) / img.offsetWidth, cy = (mapBox.scrollTop + mapBox.clientHeight / 2) / img.offsetHeight;
     z = nz;
-    img.style.width = zooms[z] * 100 + '%';
+    img.style.width = zooms[z] * base() * 100 + '%';
     mapBox.scrollLeft = cx * img.offsetWidth - mapBox.clientWidth / 2;
     mapBox.scrollTop = cy * img.offsetHeight - mapBox.clientHeight / 2;
     root.style.setProperty('--prick', (zooms[z] >= 2.5 ? 16 : zooms[z] >= 1.6 ? 13 : 10) + 'px');
   };
   root.querySelectorAll('[data-zoom]').forEach((b) => b.addEventListener('click', () => setZoom(z + Number(b.dataset.zoom))));
   setZoom(z);
+  if (cover) {
+    addEventListener('resize', () => setZoom(z));
+    // Panelen fälls ihop eller ut: räkna om bredden.
+    new MutationObserver(() => setZoom(z)).observe(root, { attributes: true, attributeFilter: ['class'] });
+  }
+  // Labbet: börja med campingens mitt (kring Centrala) mitt i den del av kartan som syns.
+  if (cover) { mapBox.scrollLeft = img.offsetWidth * 0.42 - (mapBox.clientWidth - covered()) / 2; mapBox.scrollTop = img.offsetHeight * 0.5 - mapBox.clientHeight / 2; }
   if (z) { mapBox.scrollLeft = (img.offsetWidth - mapBox.clientWidth) * 0.35; mapBox.scrollTop = (img.offsetHeight - mapBox.clientHeight) * 0.6; }
 
   if (root.dataset.autosok !== '0' || qs.get('arrival')) search();

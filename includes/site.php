@@ -205,7 +205,7 @@ function dr_jul(): bool {
 }
 
 // Sidor som inte ska synas i Google eller i sitemap (t.ex. felanmälan, som man når via QR-koder).
-const DR_HIDDEN_PAGES = ['felanmalan'];
+const DR_HIDDEN_PAGES = ['felanmalan', 'karta-labb'];
 
 // Fakta om campingen till Google (schema.org, JSON-LD) på startsidan: namn, adress, telefon, läge, stjärnor och
 // receptionens öppettider. Allt utom läget och stjärnorna kommer från innehållet, så det följer med när Andreas
