@@ -39,13 +39,33 @@ SIDOR = {
     "obokningsbara-platser": ("obokningsbara-platser", "camping"), "kajak": ("kajak", "aktiviteter"),
     "utflyktsmal-i-narheten": ("utflyktsmal-i-narheten", "hitta-hit"), "aktiviteter/sportfiske": ("sportfiske", "aktiviteter"),
     "shuffleboard": ("shuffleboard", "aktiviteter"), "returnofgrim": ("returnofgrim", "aktiviteter"), "baddsoffa": ("baddsoffa", "boende"),
+    # Omgång 2 (2026-12-02): sidor som först slogs ihop med en större sida men har eget innehåll.
+    "konferens": ("konferens", "kontakt"), "event": ("event", "kontakt"), "stugor/foretagsboende": ("foretagsboende", "boende"),
+    "friskvard": ("friskvard", "aktiviteter"), "sup": ("sup", "aktiviteter"), "vattencykel": ("vattencykel", "aktiviteter"),
+    "skattjakt": ("skattjakt", "aktiviteter"), "om-dragso": ("om-dragso", ""), "tillganlighet": ("tillganlighet", ""),
+    "seniorlager": ("seniorlager", ""), "stadning": ("stadning", "boende"), "stadlista": ("stadlista", "boende"),
+    "internet-access-wifi": ("internet-access-wifi", "information"), "kontakta-oss/avbokning": ("avbokning", "kontakt"),
+    "kontakta-oss/forsaljare": ("forsaljare", "kontakt"), "for-forening": ("for-forening", "kontakt"),
+    "paket-erbjudanden": ("paket-erbjudanden", ""), "hallbarhet": ("hallbarhet", ""),
+    "kosystem-hogsasong": ("kosystem-hogsasong", "camping"), "platsstorlekar": ("platsstorlekar", "camping"),
+    "fototavling": ("fototavling", ""),
 }
 # Rättade sidtitlar (WordPress-titeln är ibland versaler eller har stavfel).
 TITLAR = {"information": "Information", "skargardstrafiken": "Skärgårdstrafiken", "ankomst-pa-dragso": "Ankomst på Dragsö",
           "for-eftersasong": "För- och eftersäsong", "returnofgrim": "Return of Grim", "baddsoffa": "Bäddsoffan",
-          "priser-camping": "Priser camping", "restaurang-butik": "Restaurang och butik", "motorbat": "Motorbåt"}
+          "priser-camping": "Priser camping", "restaurang-butik": "Restaurang och butik", "motorbat": "Motorbåt",
+          "tillganlighet": "Tillgänglighet", "internet-access-wifi": "Internet och wifi", "sup": "SUP",
+          "paket-erbjudanden": "Paket och erbjudanden", "foretagsboende": "Företagsboende", "kosystem-hogsasong": "Kösystem på högsäsong",
+          "for-forening": "För föreningar", "om-dragso": "Om Dragsö", "stadlista": "Städlista", "stadning": "Städning och utcheckning",
+          "seniorlager": "Seniorläger", "fototavling": "Fototävling", "hallbarhet": "Hållbarhet", "friskvard": "Friskvård",
+          "forsaljare": "Försäljare", "avbokning": "Avbokning", "skattjakt": "Skattjakt", "platsstorlekar": "Platsstorlekar",
+          "konferens": "Konferens", "event": "Event", "vattencykel": "Vattencykel"}
 MANUELLT = {k: v for k, v in json.loads((Path(__file__).resolve().parent / "sidor-manuellt.json").read_text(encoding="utf-8")).items() if not k.startswith("_")}
 JUNK = re.compile(r"Warning:|Notice:|Deprecated:|Undefined (variable|index|array key)|/customers/\d|wp-content/plugins", re.I)
+# Rester av WordPress-formulär (SureForms, pwebcontact) och kortkoder. Formulären finns inte kvar; sidan har kontaktrutan.
+FORM_JUNK = re.compile(r"^(This field is required\.?|There was an error trying to submit your form\..*|Submit|Click to upload or drag and drop"
+                       r"|Ladda upp sjukintyg:?|Fyll\s+i\s+formulär(et)?\s+nedan.*|Klicka\s+på\s+knappen\s+ovan.*|Bokningsförfrågan|(boka online\s*)+|Slider with alias .*|There is nothing to show here!?)$", re.I)
+SHORTCODE = re.compile(r"\[/?[a-z_]+(?: [^\]]*)?\]")
 SKIP_TEXT = re.compile(r"^(tillbaka( till)?|läs mer|klicka här|boka (här|nu|online))\b.*$", re.I)
 
 
@@ -174,6 +194,7 @@ def tidy(sections):
             res[-1]["body"] = (res[-1]["body"] + "\n" + s["title"]).strip()
             continue
         res.append(s)
+    while res and not res[-1]["body"]: res.pop()   # rubrik sist utan text (i WordPress följde en bild eller knapp)
     return [s for s in res if s["title"] or s["body"]]
 
 
@@ -216,6 +237,7 @@ def main():
         for b in p.out:
             k = b[0]
             if k in ("h", "p", "li", "row") and JUNK.search(b[1]): continue   # PHP-varningar från WordPress-tillägg
+            if k == "h" and FORM_JUNK.match(b[1].strip()): continue
             if k == "h":
                 t = nice(b[1])
                 if t.lower() == title.lower() and not sections and not cur["body"]: continue   # samma som sidans rubrik
@@ -223,8 +245,10 @@ def main():
                     cur["body"].append(("p", b[1])); continue
                 push(); cur = {"title": t, "body": []}
             elif k in ("p", "li", "row"):
-                t = b[1]
-                if SKIP_TEXT.match(t) or len(t) < 2: continue
+                t = "\n".join(l for l in SHORTCODE.sub("", b[1]).split("\n")
+                              if not FORM_JUNK.match(l.strip()) and not SKIP_TEXT.match(l.strip()))
+                t = re.sub(r"\n\s*\n(\s*\n)+", "\n\n", t).strip()
+                if SKIP_TEXT.match(t) or FORM_JUNK.match(t) or len(t) < 2: continue
                 if len(t) < 60: t = nice(t)   # korta rader i versaler, t.ex. "PRIS KAJAK SINGEL"
                 cur["body"].append((k, ("• " if k == "li" else "") + t))
             elif k == "img":

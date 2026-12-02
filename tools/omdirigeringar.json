@@ -1,6 +1,6 @@
 {
  "bas": "https://dragso.arcticweb.se",
- "tid": "2026-12-02 16:17",
+ "tid": "2026-12-02 17:37",
  "adresser": [
   {
    "adress": "/?utm_source=chatgpt.com",
@@ -39,7 +39,7 @@
    "källa": "google",
    "resultat": "ok",
    "steg": 1,
-   "slut": "/kontakt",
+   "slut": "/kontakta-oss/avbokning",
    "fel": "",
    "kedja": [
     [
@@ -48,7 +48,7 @@
     ],
     [
      200,
-     "/kontakt"
+     "/kontakta-oss/avbokning"
     ]
    ]
   },
@@ -2076,17 +2076,13 @@
    "adress": "/event/",
    "källa": "sida",
    "resultat": "ok",
-   "steg": 1,
-   "slut": "/kontakt",
+   "steg": 0,
+   "slut": "/event/",
    "fel": "",
    "kedja": [
     [
-     301,
-     "/event/"
-    ],
-    [
      200,
-     "/kontakt"
+     "/event/"
     ]
    ]
   },
@@ -2148,17 +2144,13 @@
    "adress": "/for-forening/",
    "källa": "sida",
    "resultat": "ok",
-   "steg": 1,
-   "slut": "/kontakt",
+   "steg": 0,
+   "slut": "/for-forening/",
    "fel": "",
    "kedja": [
     [
-     301,
-     "/for-forening/"
-    ],
-    [
      200,
-     "/kontakt"
+     "/for-forening/"
     ]
    ]
   },
@@ -2166,17 +2158,13 @@
    "adress": "/fototavling/",
    "källa": "sida",
    "resultat": "ok",
-   "steg": 1,
-   "slut": "/",
+   "steg": 0,
+   "slut": "/fototavling/",
    "fel": "",
    "kedja": [
     [
-     301,
-     "/fototavling/"
-    ],
-    [
      200,
-     "/"
+     "/fototavling/"
     ]
    ]
   },
@@ -2184,17 +2172,13 @@
    "adress": "/friskvard/",
    "källa": "sida",
    "resultat": "ok",
-   "steg": 1,
-   "slut": "/aktiviteter",
+   "steg": 0,
+   "slut": "/friskvard/",
    "fel": "",
    "kedja": [
     [
-     301,
-     "/friskvard/"
-    ],
-    [
      200,
-     "/aktiviteter"
+     "/friskvard/"
     ]
    ]
   },
@@ -2239,7 +2223,7 @@
    "källa": "sida",
    "resultat": "ok",
    "steg": 1,
-   "slut": "/aktiviteter",
+   "slut": "/skattjakt",
    "fel": "",
    "kedja": [
     [
@@ -2248,7 +2232,7 @@
     ],
     [
      200,
-     "/aktiviteter"
+     "/skattjakt"
     ]
    ]
   },
@@ -2256,17 +2240,13 @@
    "adress": "/hallbarhet/",
    "källa": "sida",
    "resultat": "ok",
-   "steg": 1,
-   "slut": "/",
+   "steg": 0,
+   "slut": "/hallbarhet/",
    "fel": "",
    "kedja": [
     [
-     301,
-     "/hallbarhet/"
-    ],
-    [
      200,
-     "/"
+     "/hallbarhet/"
     ]
    ]
   },
@@ -2430,17 +2410,13 @@
    "adress": "/internet-access-wifi/",
    "källa": "sida",
    "resultat": "ok",
-   "steg": 1,
-   "slut": "/kontakt",
+   "steg": 0,
+   "slut": "/internet-access-wifi/",
    "fel": "",
    "kedja": [
     [
-     301,
-     "/internet-access-wifi/"
-    ],
-    [
      200,
-     "/kontakt"
+     "/internet-access-wifi/"
     ]
    ]
   },
@@ -2490,17 +2466,13 @@
    "adress": "/konferens/",
    "källa": "sida",
    "resultat": "ok",
-   "steg": 1,
-   "slut": "/kontakt",
+   "steg": 0,
+   "slut": "/konferens/",
    "fel": "",
    "kedja": [
     [
-     301,
-     "/konferens/"
-    ],
-    [
      200,
-     "/kontakt"
+     "/konferens/"
     ]
    ]
   },
@@ -2526,17 +2498,13 @@
    "adress": "/kontakta-oss/avbokning/",
    "källa": "sida",
    "resultat": "ok",
-   "steg": 1,
-   "slut": "/kontakt",
+   "steg": 0,
+   "slut": "/kontakta-oss/avbokning/",
    "fel": "",
    "kedja": [
     [
-     301,
-     "/kontakta-oss/avbokning/"
-    ],
-    [
      200,
-     "/kontakt"
+     "/kontakta-oss/avbokning/"
     ]
    ]
   },
@@ -2544,17 +2512,13 @@
    "adress": "/kontakta-oss/forsaljare/",
    "källa": "sida",
    "resultat": "ok",
-   "steg": 1,
-   "slut": "/kontakt",
+   "steg": 0,
+   "slut": "/kontakta-oss/forsaljare/",
    "fel": "",
    "kedja": [
     [
-     301,
-     "/kontakta-oss/forsaljare/"
-    ],
-    [
      200,
-     "/kontakt"
+     "/kontakta-oss/forsaljare/"
     ]
    ]
   },
@@ -2576,17 +2540,13 @@
    "adress": "/kosystem-hogsasong/",
    "källa": "sida",
    "resultat": "ok",
-   "steg": 1,
-   "slut": "/camping",
+   "steg": 0,
+   "slut": "/kosystem-hogsasong/",
    "fel": "",
    "kedja": [
     [
-     301,
-     "/kosystem-hogsasong/"
-    ],
-    [
      200,
-     "/camping"
+     "/kosystem-hogsasong/"
     ]
    ]
   },
@@ -2640,17 +2600,13 @@
    "adress": "/om-dragso/",
    "källa": "sida",
    "resultat": "ok",
-   "steg": 1,
-   "slut": "/",
+   "steg": 0,
+   "slut": "/om-dragso/",
    "fel": "",
    "kedja": [
     [
-     301,
-     "/om-dragso/"
-    ],
-    [
      200,
-     "/"
+     "/om-dragso/"
     ]
    ]
   },
@@ -2686,17 +2642,13 @@
    "adress": "/paket-erbjudanden/",
    "källa": "sida",
    "resultat": "ok",
-   "steg": 1,
-   "slut": "/",
+   "steg": 0,
+   "slut": "/paket-erbjudanden/",
    "fel": "",
    "kedja": [
     [
-     301,
-     "/paket-erbjudanden/"
-    ],
-    [
      200,
-     "/"
+     "/paket-erbjudanden/"
     ]
    ]
   },
@@ -2718,17 +2670,13 @@
    "adress": "/platsstorlekar/",
    "källa": "sida",
    "resultat": "ok",
-   "steg": 1,
-   "slut": "/camping",
+   "steg": 0,
+   "slut": "/platsstorlekar/",
    "fel": "",
    "kedja": [
     [
-     301,
-     "/platsstorlekar/"
-    ],
-    [
      200,
-     "/camping"
+     "/platsstorlekar/"
     ]
    ]
   },
@@ -2768,17 +2716,13 @@
    "adress": "/seniorlager/",
    "källa": "sida",
    "resultat": "ok",
-   "steg": 1,
-   "slut": "/",
+   "steg": 0,
+   "slut": "/seniorlager/",
    "fel": "",
    "kedja": [
     [
-     301,
-     "/seniorlager/"
-    ],
-    [
      200,
-     "/"
+     "/seniorlager/"
     ]
    ]
   },
@@ -2832,17 +2776,13 @@
    "adress": "/skattjakt/",
    "källa": "sida",
    "resultat": "ok",
-   "steg": 1,
-   "slut": "/aktiviteter",
+   "steg": 0,
+   "slut": "/skattjakt/",
    "fel": "",
    "kedja": [
     [
-     301,
-     "/skattjakt/"
-    ],
-    [
      200,
-     "/aktiviteter"
+     "/skattjakt/"
     ]
    ]
   },
@@ -2868,17 +2808,13 @@
    "adress": "/stadlista/",
    "källa": "sida",
    "resultat": "ok",
-   "steg": 1,
-   "slut": "/boende",
+   "steg": 0,
+   "slut": "/stadlista/",
    "fel": "",
    "kedja": [
     [
-     301,
-     "/stadlista/"
-    ],
-    [
      200,
-     "/boende"
+     "/stadlista/"
     ]
    ]
   },
@@ -2886,17 +2822,13 @@
    "adress": "/stadning/",
    "källa": "sida",
    "resultat": "ok",
-   "steg": 1,
-   "slut": "/boende",
+   "steg": 0,
+   "slut": "/stadning/",
    "fel": "",
    "kedja": [
     [
-     301,
-     "/stadning/"
-    ],
-    [
      200,
-     "/boende"
+     "/stadning/"
     ]
    ]
   },
@@ -2936,17 +2868,13 @@
    "adress": "/stugor/foretagsboende/",
    "källa": "sida",
    "resultat": "ok",
-   "steg": 1,
-   "slut": "/boende",
+   "steg": 0,
+   "slut": "/stugor/foretagsboende/",
    "fel": "",
    "kedja": [
     [
-     301,
-     "/stugor/foretagsboende/"
-    ],
-    [
      200,
-     "/boende"
+     "/stugor/foretagsboende/"
     ]
    ]
   },
@@ -3008,17 +2936,13 @@
    "adress": "/sup/",
    "källa": "sida",
    "resultat": "ok",
-   "steg": 1,
-   "slut": "/aktiviteter",
+   "steg": 0,
+   "slut": "/sup/",
    "fel": "",
    "kedja": [
     [
-     301,
-     "/sup/"
-    ],
-    [
      200,
-     "/aktiviteter"
+     "/sup/"
     ]
    ]
   },
@@ -3044,17 +2968,13 @@
    "adress": "/tillganlighet/",
    "källa": "sida",
    "resultat": "ok",
-   "steg": 1,
-   "slut": "/",
+   "steg": 0,
+   "slut": "/tillganlighet/",
    "fel": "",
    "kedja": [
     [
-     301,
-     "/tillganlighet/"
-    ],
-    [
      200,
-     "/"
+     "/tillganlighet/"
     ]
    ]
   },
@@ -3144,17 +3064,13 @@
    "adress": "/vattencykel/",
    "källa": "sida",
    "resultat": "ok",
-   "steg": 1,
-   "slut": "/aktiviteter",
+   "steg": 0,
+   "slut": "/vattencykel/",
    "fel": "",
    "kedja": [
     [
-     301,
-     "/vattencykel/"
-    ],
-    [
      200,
-     "/aktiviteter"
+     "/vattencykel/"
     ]
    ]
   },

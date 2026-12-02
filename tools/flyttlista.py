@@ -31,6 +31,15 @@ KEEP = {"omradeskarta", "camping-karlskrona/priser-camping", "aktiviteter/aventy
         "aktiviteter/biljardgolf", "camping-karlskrona/for-eftersasong", "aktiviteter/uthyrning", "cykel", "information",
         "obokningsbara-platser", "kajak", "utflyktsmal-i-narheten", "aktiviteter/sportfiske"}
 # Sidor som Andreas QR-koder leder till (via kortlänkarna nedan, Andreas 2026-12-02). De behåller adress och innehåll.
+# Sidor som ersatts med avsikt och inte ska flyttas ord för ord (räknas som klara):
+ERSATT = {
+    "imprint": "Integritetssidan har företagsuppgifterna.",
+    "privacy-statement-eu": "Ny integritetstext för nya sajten (ingen Google Analytics, inga kakor från andra).",
+    "cookie-policy-eu": "Som ovan.", "disclaimer": "Som ovan.",
+    "information/oppettider": "Trasig sida: innehöll engelska fiskepaket, inga öppettider. Öppettiderna står i sidfoten och på Kontakt.",
+    "grim": "Engelska versionen av Skattjakt (/skattjakt). Texten blir den engelska översättningen, /en/skattjakt.",
+    "stugsviterteman":"Temana står på Stugsviter. PDF:en (områdeskartan 2018) leder till senaste kartan.",
+}
 QR = {"ankomst-pa-dragso", "returnofgrim", "aktiviteter/sommarprogram", "shuffleboard", "bastuflotte", "baddsoffa"}
 # Andreas kortlänkar (Pretty Links) i QR-koder: dragso.se/<kod>. Alla ska finnas kvar med exakt samma adress.
 # FO1–FO4 skrev Andreas som F01–F04. /form/felanmalan-… är SureForms-formulär som blir ett formulär på nya sajten
@@ -227,7 +236,7 @@ def main():
         y = p.get("yoast_head_json") or {}
         old_t = re.sub(r"(Warning|Notice|Deprecated): .*? on line \d+", " ", text_of(body))   # PHP-varningar från WordPress
         to, how = target(path, rules, new_pages)
-        imgs = [u for u in per_page.get(path, []) if u not in common and not re.search(r"logo|loggo|icon|ikon", u, re.I)]
+        imgs = [u for u in per_page.get(path, []) if u not in common and not re.search(r"logo|loggo|icon|ikon|/EN\.png", u, re.I)]   # EN.png = språkflaggan
         found, missing = [], []
         for u in imgs:
             hv = hash_of(u)
@@ -255,6 +264,7 @@ def main():
         elif to is None: status = "saknas"
         elif to.startswith("http"): status = "extern"
         else: status = "klar" if done else "delvis"
+        if path in ERSATT and status == "delvis": status = "klar"   # ersatt med avsikt, se ERSATT
         kvar = []
         if status != "klar":
             if missing: kvar.append(f"{len(missing)} bild{'er' if len(missing) > 1 else ''}")
