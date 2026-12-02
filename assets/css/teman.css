@@ -43,13 +43,14 @@
 :root[data-tema="dragsobla"] {
   --paper: #ffffff; --surface: #f5f9fc; --ink: #282828; --muted: #5d6268; --line: #e2e8ed;
   --hav: #0270b8; --hav-soft: #e6f4fd; --band: #028dea; --on-band: #ffffff;
-  --foot-bg: #282828; --on-foot: #f2f2f2; --season-bg: #028dea; --on-season: #ffffff;
+  --foot-bg: #035a92; --on-foot: #ffffff; --season-bg: #028dea; --on-season: #ffffff;   /* blå sidfot (Andreas 2026-12-02) */
   --hero-shade: linear-gradient(90deg, rgba(0,20,40,0.7) 0%, rgba(0,20,40,0.35) 50%, rgba(0,20,40,0.05) 100%);
   --hero-shade-m: linear-gradient(180deg, rgba(0,20,40,0.45), rgba(0,20,40,0.75));
   --shadow: rgba(0,40,80,0.10); --falu: #0277c4;   /* Boka: #028dea med vit text blir för svagt (3,5:1) */
   --led-full: #edf1f4; --on-led-full: #7d848c;
 }
 :root[data-tema="dragsobla"] .season .btn-ghost { border-color: rgba(255,255,255,0.75); }
+:root[data-tema="dragsobla"] .site-foot .muted { opacity: 0.85; }   /* läsbart mot den blå sidfoten */
 
 /* --falu är Boka-knappens färg och följer temat (Sand behåller faluröd). Felmeddelanden och stugorna på kartan
    (boka-karta) ska vara röda i alla teman. */
