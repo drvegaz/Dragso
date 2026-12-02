@@ -155,9 +155,5 @@ function dr_head(string $titlePath, string $summaryPath, ?string $titleText = nu
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <link rel="stylesheet" href="/assets/css/site.css">
 <script>if (/[?&]edit\b/.test(location.search)) { for (const f of ['cms/server-sync.js', 'cms/editor.js']) { const s = document.createElement('script'); s.src = '/' + f; s.async = false; document.head.appendChild(s); } }</script>
-<?php if (!dr_is_live()): // Färgförslagen (bara testsidan). Temat sätts innan sidan ritas, så att den inte blinkar. ?>
-<link rel="stylesheet" href="/assets/css/teman.css">
-<script>(() => { if (/[?&]edit\b/.test(location.search)) return; let t = new URLSearchParams(location.search).get('tema'); try { if (t) localStorage.setItem('dr-tema', t); else t = localStorage.getItem('dr-tema'); } catch (e) {} if (t && t !== 'original') { document.documentElement.dataset.tema = t; document.documentElement.dataset.theme = 'light'; } })();</script>
-<script src="/assets/js/teman.js" defer></script>
-<?php endif;
+<?php
 }

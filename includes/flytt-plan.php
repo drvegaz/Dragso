@@ -8,7 +8,7 @@ return [
     ['rubrik' => 'Förarbete', 'punkter' => [
       ['klar', 'Analys av besöken från Google (Search Console)', 'Vilka sidor och sökord som ger besök, och vad som ska vara kvar.', '/seo-analys.html'],
       ['klar', 'Flyttlista över alla sidor på dagens dragso.se', 'Varje sida, bild och PDF, och om den finns på nya sajten.', '/flyttlista.html'],
-      ['klar', 'Färg: Dragsöblå med blå sidfot', 'Beslutat. Färgerna läggs in som standard när sajten är klar.', '/?tema=dragsobla'],
+      ['klar', 'Färg: Dragsöblå med blå sidfot', 'Inlagt som sajtens färger, också i mörkt läge.', '/'],
     ]],
     ['rubrik' => 'Nya sajten', 'punkter' => [
       ['klar', 'Lediga datum och priser på varje stugsida', 'Samma data som bokningen, tolv månader framåt.', '/orlogsbyn#lediga'],
