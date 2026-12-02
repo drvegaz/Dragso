@@ -67,7 +67,7 @@ footer a { color:var(--blue-d); }
 </div></header>
 <main>
   <div class="price">
-    <b>15 000 kr</b><span>+ moms (18 750 kr inklusive moms). Fast pris för hela flytten, inget löpande.</span>
+    <b>20 000 kr</b><span>+ moms (25 000 kr inklusive moms). Fast pris för hela flytten, inget löpande.</span>
     <p class="sub">Det här är ett kompispris. En byrå hade tagit långt över 100 000 kr för samma sak. Hotellsidan gjorde jag gratis, och det här är också ett tack för att vi fick bo hos er i somras.</p>
   </div>
 
@@ -129,7 +129,7 @@ footer a { color:var(--blue-d); }
   b.addEventListener('click', async () => {
     b.disabled = true; b.textContent = 'Sparar…';
     try {
-      const r = await fetch('/api/flytt.php', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Flytt': '1' }, body: JSON.stringify({ id: 'offert', text: 'Godkänt: 15 000 kr + moms enligt offert.php' }) });
+      const r = await fetch('/api/flytt.php', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Flytt': '1' }, body: JSON.stringify({ id: 'offert', text: 'Godkänt: 20 000 kr + moms enligt offert.php' }) });
       const d = await r.json(); if (!r.ok) throw new Error(d.fel || 'Det gick inte att spara.');
       const box = document.getElementById('ja'); box.classList.add('done');
       box.innerHTML = '<p><b>✓ Godkänt</b> av ' + d.svar.av.replace(/[<>&]/g, '') + ' ' + new Date(d.svar.tid).toLocaleDateString('sv-SE') + '. Tack!</p>';
