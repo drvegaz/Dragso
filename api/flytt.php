@@ -15,7 +15,7 @@ $out = function (array $d, int $code = 200): never { http_response_code($code); 
 if (!$user) $out(['fel' => 'Länken saknas eller är ogiltig.'], 403);
 
 $plan = require __DIR__ . '/../includes/flytt-plan.php';
-$ids = array_column($plan['fragor'], 'id');
+$ids = [...array_column($plan['fragor'], 'id'), 'offert'];   // 'offert' = ja till priset på offert.php
 $file = FLYTT_DIR . '/svar.json';
 $filesDir = FLYTT_DIR . '/filer';
 $load = fn() => is_file($file) ? (json_decode((string)file_get_contents($file), true) ?: []) : [];
