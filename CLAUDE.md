@@ -89,10 +89,23 @@ därifrån. Ny sida: lägg till filen + `pages.<namn>` i site.json + raderna i b
   och `cms/site/config.server.php` (görs lokalt från config.exempel.php, tillfälligt lösenord + must_change, ej i git)
   som config.php. Testserver: **Strato** (2026-11-12: mappar /drvegaz, /labb, /arcticweb, /kunder/{dragso,trosso,pifast}, /privat; domänerna kopplade, https bara på huvuddomänerna än). Kräver PHP 8.1+; Strato kör PHP 8.5 (samma som lokalt).
 - Sökmotorer: sidorna säger noindex (rubrik + meta) så länge site_url inte är https://www.dragso.se (`dr_is_live()`).
-- cms-core 1.17.0 synkat in i `cms/` (i git, som PIFAST; bildbiblioteket 2026-12-02, nyheter i `cms/site/nytt.json`). `cms/site/config.php` är lokal och utanför git;
+- cms-core 1.17.1 synkat in i `cms/` (i git, som PIFAST; bildbiblioteket 2026-12-02, nyheter i `cms/site/nytt.json`). `cms/site/config.php` är lokal och utanför git;
   `cms/site/config.exempel.php` har samma inställningar utan lösenord. `cms/site/ordlista-start.json` = startordlistan.
 - **Köra lokalt:** `php -S localhost:8766 router.php` i mappen, CMS på `http://localhost:8766/cms/` (test / testlosen123,
   bara i den lokala config.php). `router.php` gör samma sak som `.htaccess` för PHP:s inbyggda server.
+- **Tillagt 2026-12-02:**
+  - **Statistik:** modulen statistik är på (`stat.js` i `dr_head()`, `data-stat="Boka"` på Boka-knapparna, spårlänkar sist
+    i `.htaccess` och i `router.php`). Integritetssidan beskriver det, också på engelska.
+  - **JSON-LD:** `dr_jsonld()` (schema.org Campground) på startsidan, med adress/telefon/öppettider från innehållet.
+  - **Bildstorlekar:** kör `python tools/bildstorlekar.py` efter nya bilder i `assets/img`. `dr_img()` skriver srcset
+    (inte i ?edit). Ladda upp `assets/storlek/`.
+  - **"Mer om …":** `includes/partials/mer.php` visar `pages.<sida>.more` på huvudsidorna (gammal text som saknades).
+    Innehållet ligger i `tools/mer.json` och läggs in med `tools/mer-in.php`, bara på svenska.
+  - **Felanmälan:** visar bara utrustningen i servicehuset (`DR_FEL_UTRUSTNING` i `felanmalan.php`, från de gamla
+    formulären). Texterna visas på mobilens språk (sv/en/de, `includes/felanmalan-sprak.php`), men det som skickas in
+    är på svenska. Mottagare: info@ och andreas@. Testsidan skickar mejlen på riktigt (ingen `mail_redirect`).
+  - **Sidor från gamla sajten:** 51 st, varav omgång 2 i `SIDOR` i `hamta-sidor.py`. `ERSATT` i `flyttlista.py`
+    listar de sidor som ersatts med avsikt.
 - Kvar innan publicering: ägarens OK på design och texter (särskilt integritetssidan och priserna), årets
   julerbjudande (2024 års kod JUL2024 togs inte med), WinSCP-inloggning och `$remote`, riktig config på servern
   (användare, SMTP), test av omdirigeringarna på Apache, dragsocamping.com (väntar på ägaren, troligen → /en/).
