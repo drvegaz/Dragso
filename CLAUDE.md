@@ -45,9 +45,8 @@ Beslut 2026-11-11: nivå 1 (ny sajt, bokningen orörd). `design/index.html` är 
 (#start, #boende, #orlogsbyn, #camping), bilder i `design/img/` hämtade från dragso.se. Publicerad som artifact
 https://claude.ai/artifact/7HZ6WSghh4ZHsHBLKB1ZBS (privat tills Mattias delar den). Alla Boka-knappar → boka.dragso.se.
 
-Git: github.com/drvegaz/Dragso (privat, push via HTTPS – SSH-nyckel saknas). Vercel används inte längre (sedan
-2026-12-02); testsidan är dragso.arcticweb.se. `tools/export.php`, `export/`, `build.sh` och `vercel.json` är rester
-från Vercel och behöver inte köras eller hållas uppdaterade.
+Git: github.com/drvegaz/Dragso (privat, push via HTTPS – SSH-nyckel saknas). Testsidan är dragso.arcticweb.se
+(Vercel och den statiska exporten togs bort 2026-12-02).
 
 ## Sajten (påbörjad 2026-11-12)
 

@@ -16,7 +16,7 @@
 #   cms/site/config.php   användare och SMTP (se -ForstaGangen)
 #   data/                 innehållet och språkfilerna som redaktören publicerar
 #   uploads/              bilder som laddats upp i CMS:et
-# Plus sådant som inte hör hemma på servern: .git, tools/, design/, export/, public/, router.php, Vercel-filer, *.md.
+# Plus sådant som inte hör hemma på servern: .git, tools/, design/, router.php, *.md.
 #
 # -ForstaGangen laddar dessutom upp, en gång:
 #   data/site.json                 startinnehållet
@@ -44,9 +44,9 @@ if (-not $remote) { $remote = '/' }
 
 # Filmasker i WinSCP: "|" inleder det som utesluts, "/" i slutet = mapp. Masker med sökväg börjar med */.
 $exclude = @(
-  '.git/', '.vscode/', '.claude/', 'tools/', 'design/', 'export/', 'public/', 'uploads/', 'storage/',
+  '.git/', '.vscode/', '.claude/', 'tools/', 'design/', 'uploads/', 'storage/',
   '*/cms/site/config.php', '*/cms/site/config.server.php', '*/data/site.js', '*/data/site.*.js', '*/data/site.*.json', '*/data/languages.*',
-  'router.php', 'build.sh', 'vercel.json', 'analys.html',
+  'router.php', 'analys.html',
   '*.md', '.gitignore', '.gitattributes', '*.bak', '*.tmp', 'Thumbs.db', 'desktop.ini'
 )
 if (-not $ForstaGangen) { $exclude += '*/data/site.json' }
