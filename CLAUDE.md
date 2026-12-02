@@ -124,6 +124,11 @@ därifrån. Ny sida: lägg till filen + `pages.<namn>` i site.json + raderna i b
     och textsidorna märker galleriet med `data-cms-gallery` (också tomt i ?edit). Knappen "Ändra bilderna": flytta, ta bort,
     beskrivningar, ladda upp flera. Uppladdade bilder får 480/960/1600 px i `uploads/cms/storlek/`; `dr_srcset()` använder
     `cms_srcset()` för dem. Ändringen syns på sidan efter publicering.
+  - **Områdeskartan framlyft** (Andreas 2026-12-02: nio av tio som ringer frågar var kartan och platsen finns): i huvudmenyn
+    efter Camping (nav i site.json, en/de), stor ruta på start och Camping, smal rad på Boka och sidorna om platser/ankomst
+    (`includes/partials/karta-cta.php`). **Hitta din plats** överst på /omradeskarta (`assets/js/hitta-plats.js`): nummer →
+    zoom och markering. Lägen i `includes/platser.json` (298 st, från bokningens lediga platser maj 2027; tältplatser T1–T29,
+    röd zon saknas). `/plats/612` (.htaccess, 302) och `?plats=612` visar platsen direkt.
   - **Lagren är avstängda på /omradeskarta** (`DR_KARTA_LAGER = false` i includes/site.php, Mattias 2026-12-02: Andreas ska
     inte se dem än). Frågan kartlager är borttagen från /flytt. Lagren finns på /karta-labb.
   - **Områdeskartan med lager (PROTOTYP):** flikarna Aktiviteter, Bad, Service och Lediga platser (`data-lager` på `<main>`,

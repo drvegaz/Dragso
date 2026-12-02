@@ -1,0 +1,37 @@
+<?php
+// Områdeskartan framlyft (Andreas 2026-12-02: nästan alla som ringer frågar var kartan och platsen finns). Stor ruta med
+// en bild av kartan, knapp dit och en ruta för platsnummer som går direkt till platsen (/omradeskarta?plats=612).
+// $ctaKompakt = true ger en smal rad (t.ex. ovanför bokningen). Texter i includes/karta-sprak.php ('cta', 'plats').
+$sprakCta = require __DIR__ . '/../karta-sprak.php';
+$C = ($sprakCta[cms_lang()] ?? $sprakCta['en'])['cta'];
+$kartUrl = dr_url('omradeskarta');
+$ctaKompakt ??= false;
+?>
+<?php if ($ctaKompakt): ?>
+<div class="karta-cta kompakt">
+  <span class="karta-cta-ikon" aria-hidden="true">🗺️</span>
+  <a class="karta-cta-lank" href="<?= h($kartUrl) ?>"><?= h($C['kort']) ?> <b><?= h($C['knapp']) ?> →</b></a>
+  <form class="karta-cta-form" action="<?= h($kartUrl) ?>" method="get">
+    <label><span class="visually-hidden"><?= h($C['falt']) ?></span><input name="plats" placeholder="<?= h($C['falt']) ?>" maxlength="6" autocomplete="off" autocapitalize="characters"></label>
+    <button type="submit"><?= h($C['hitta']) ?></button>
+  </form>
+</div>
+<?php else: ?>
+<section class="karta-cta">
+  <a class="karta-cta-bild" href="<?= h($kartUrl) ?>" tabindex="-1" aria-hidden="true">
+    <img src="/assets/storlek/omradeskarta-960.webp" srcset="/assets/storlek/omradeskarta-480.webp 480w, /assets/storlek/omradeskarta-960.webp 960w" sizes="(max-width: 760px) 100vw, 420px" alt="" loading="lazy" width="960" height="678">
+    <span class="karta-cta-pin">📍</span>
+  </a>
+  <div class="karta-cta-text">
+    <h2><?= h($C['rubrik']) ?></h2>
+    <p><?= h($C['text']) ?></p>
+    <div class="karta-cta-rad">
+      <a class="btn btn-boka" href="<?= h($kartUrl) ?>"><?= h($C['knapp']) ?></a>
+      <form class="karta-cta-form" action="<?= h($kartUrl) ?>" method="get">
+        <label><span class="visually-hidden"><?= h($C['falt']) ?></span><input name="plats" placeholder="<?= h($C['falt']) ?>" maxlength="6" autocomplete="off" autocapitalize="characters"></label>
+        <button type="submit"><?= h($C['hitta']) ?></button>
+      </form>
+    </div>
+  </div>
+</section>
+<?php endif; ?>

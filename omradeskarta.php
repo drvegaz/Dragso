@@ -34,6 +34,18 @@ foreach ($L['punkter'] as $pt) {
 }
 $lager = !DR_KARTA_LAGER || isset($_GET['arrival']) ? 'lediga' : (in_array($_GET['lager'] ?? '', array_keys($L['flikar']), true) ? $_GET['lager'] : 'aktiviteter');
 $kartaJs = ['punkter' => $punkter, 'texter' => $lt, 'horn' => DR_SOK_KARTA];
+// Hitta din plats (Andreas 2026-12-02: nio av tio som ringer frågar var kartan och platsen finns). Platsernas läge på
+// kartan i includes/platser.json (från bokningens lediga platser, maj 2027; tältplatserna heter T1–T29 som på kartan).
+// /omradeskarta?plats=612 och /plats/612 (.htaccess) visar platsen direkt.
+$zonPool = ['ELGRÖN' => 'gron', 'ELBLÅ' => 'bla', 'HUSBIL' => 'bla', 'ELLILA' => 'lila', 'HUSBILLI' => 'lila', 'LITENT' => 'orange'];
+$pooler = [];
+foreach ($zonPool as $id => $z) $pooler[$id] = ['typ' => 'plats', 'zon' => $z, 'namn' => $T['zoner'][$z]];
+$pooler['LITENT']['typ'] = 'talt';
+$pooler['STORTÄLT'] = ['typ' => 'talt', 'zon' => 'lila', 'namn' => $T['plats']['talt']];
+foreach (DR_LEDIGA_POOLER as $sida => $pool) $pooler[$pool] = ['typ' => $pool === 'VHEM' ? 'rum' : 'stuga', 'zon' => 'falu', 'namn' => dr_t("pages.$sida.title"), 'href' => dr_url($sida)];
+$telefon = (string)dr_get('contact.phone');
+$platsJs = ['platser' => json_decode((string)file_get_contents(__DIR__ . '/includes/platser.json'), true), 'pooler' => $pooler,
+  'texter' => $T['plats'] + ['telefon' => $telefon]];
 ?><!doctype html>
 <html lang="<?= h(cms_lang()) ?>">
 <head>
@@ -49,6 +61,19 @@ $kartaJs = ['punkter' => $punkter, 'texter' => $lt, 'horn' => DR_SOK_KARTA];
     <?php foreach ((array)($c['sections'] ?? []) as $i => $s): ?>
     <div class="prose karta-text"<?= dr_attr("$p.sections.$i.body", true) ?>><?= dr_body_html((string)($s['body'] ?? '')) ?></div>
     <?php endforeach; ?>
+  </div>
+
+  <div class="wrap">
+    <form class="hitta-plats" data-plats="<?= h(json_encode($platsJs, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)) ?>" novalidate>
+      <div class="hitta-text">
+        <h2><span aria-hidden="true">📍</span> <?= h($T['plats']['rubrik']) ?></h2>
+        <p><?= h($T['plats']['hjalp']) ?></p>
+      </div>
+      <label class="hitta-falt"><span class="visually-hidden"><?= h($T['plats']['falt']) ?></span>
+        <input type="text" name="plats" inputmode="text" autocomplete="off" autocapitalize="characters" placeholder="<?= h($T['plats']['falt']) ?>" maxlength="6"></label>
+      <button class="btn btn-boka" type="submit"><?= h($T['plats']['knapp']) ?></button>
+      <p class="hitta-svar" role="status" aria-live="polite"></p>
+    </form>
   </div>
 
  <?php if (DR_KARTA_LAGER): ?>
@@ -92,6 +117,7 @@ $kartaJs = ['punkter' => $punkter, 'texter' => $lt, 'horn' => DR_SOK_KARTA];
         <div class="sok-bild">
           <img src="/assets/img/omradeskarta.jpg" width="2400" height="1694" alt="<?= $t('kartaAlt') ?>" fetchpriority="high">
           <div class="sok-prickar"></div>
+          <div class="plats-markor" hidden><span class="plats-markor-text"></span></div>
           <?php if (DR_KARTA_LAGER): ?>
           <div class="karta-punkter">
             <?php foreach ($punkter as $i => $pt): ?>
@@ -123,6 +149,7 @@ $kartaJs = ['punkter' => $punkter, 'texter' => $lt, 'horn' => DR_SOK_KARTA];
 </main>
 <?php require __DIR__ . '/includes/partials/footer.php'; ?>
 <script src="<?= h(dr_asset('/assets/js/boka-karta.js')) ?>" defer></script>
+<script src="<?= h(dr_asset('/assets/js/hitta-plats.js')) ?>" defer></script>
 <?php if (DR_KARTA_LAGER): ?><script src="<?= h(dr_asset('/assets/js/karta-lager.js')) ?>" defer></script><?php endif; ?>
 </body>
 </html>

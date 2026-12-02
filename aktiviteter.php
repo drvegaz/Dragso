@@ -2,6 +2,19 @@
 declare(strict_types=1);
 require __DIR__ . '/includes/site.php';
 $p = 'pages.aktiviteter';
+// Snabbval högst upp (Andreas önskemål 2026-12-02): avsnitt på sidan scrollar ner (↓), aktiviteter med egen sida leder
+// dit (→). Texterna är avsnittens egna rubriker (eyebrow) och länkarna i "Mer om", så de följer med när de ändras.
+$avsnitt = ['summer' => 'sommar', 'rent' => 'uthyrning', 'sauna' => 'bastuflotten', 'golf' => 'minigolf', 'terrace' => 'terrassen'];
+$hopp = [];
+foreach ($avsnitt as $k => $id) if (dr_get("$p.$k.eyebrow") !== null) $hopp[] = ['label' => dr_t("$p.$k.eyebrow"), 'href' => "#$id", 'egen' => false];
+$merTitlar = [];
+foreach ((array)dr_get("$p.more.sections") as $i => $s) if (($s['title'] ?? '') !== '') { $hopp[] = ['label' => dr_t("$p.more.sections.$i.title"), 'href' => "#mer-$i", 'egen' => false]; $merTitlar[] = mb_strtolower((string)$s['title']); }
+foreach ((array)dr_get("$p.more.links") as $i => $l) {
+  if (in_array(mb_strtolower((string)($l['label'] ?? '')), $merTitlar, true)) continue;   // beskrivs redan på sidan
+  [$href] = dr_link_href((string)($l['href'] ?? ''));
+  $hopp[] = ['label' => dr_t("$p.more.links.$i.label"), 'href' => $href, 'egen' => true];
+}
+$hoppAria = ['sv' => 'Hoppa till', 'en' => 'Jump to', 'de' => 'Springe zu'][cms_lang()] ?? 'Jump to';
 ?><!doctype html>
 <html lang="<?= h(cms_lang()) ?>">
 <head>
@@ -14,9 +27,14 @@ $p = 'pages.aktiviteter';
     <p class="crumbs"><a href="<?= h(cms_url('')) ?>"><?= dr_t('ui.home') ?></a> / <?= dr_t("$p.title") ?></p>
     <?= dr_text("$p.title", 'h1') ?>
     <?= dr_text("$p.lead", 'p', ' class="lead"') ?>
+    <?php if ($hopp): ?>
+    <nav class="hoppa" aria-label="<?= h($hoppAria) ?>">
+      <?php foreach ($hopp as $x): ?><a href="<?= h($x['href']) ?>"<?= $x['egen'] ? ' class="egen"' : '' ?>><?= $x['label'] ?><span aria-hidden="true"><?= $x['egen'] ? '→' : '↓' ?></span></a><?php endforeach; ?>
+    </nav>
+    <?php endif; ?>
   </div>
 
-  <div class="wrap split" style="padding-bottom:48px">
+  <div class="wrap split" id="sommar" style="padding-bottom:48px">
     <div class="prose">
       <?= dr_text("$p.summer.eyebrow", 'p', ' class="eyebrow"') ?>
       <?= dr_text("$p.summer.title", 'h2') ?>
@@ -26,7 +44,7 @@ $p = 'pages.aktiviteter';
     <?= dr_img("$p.summer.image") ?>
   </div>
 
-  <div class="band band-alt">
+  <div class="band band-alt" id="uthyrning">
     <div class="wrap">
       <div class="section-head">
         <?= dr_text("$p.rent.eyebrow", 'p', ' class="eyebrow"') ?>
@@ -46,7 +64,7 @@ $p = 'pages.aktiviteter';
   </div>
 
   <?php foreach (['sauna', 'golf', 'terrace'] as $n => $s): $s_ = "$p.$s"; ?>
-  <div class="band<?= $n % 2 ? ' band-alt' : '' ?>">
+  <div class="band<?= $n % 2 ? ' band-alt' : '' ?>" id="<?= h($avsnitt[$s]) ?>">
     <div class="wrap split<?= $n % 2 ? ' flip' : '' ?>">
       <?= dr_img("$s_.image", '', true, '(max-width: 700px) 100vw, 420px') ?>
       <div class="prose">

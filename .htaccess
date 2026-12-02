@@ -127,6 +127,8 @@ RewriteRule ^(?:comments/)?feed/?$ / [R=301,L]
 # Temats demoinnehåll (aldrig Dragsös) och tomma arkiv: borta för gott (410), så att Google släpper dem.
 RewriteRule ^(?:my-product|my-product_category|my-product_tags|dossiers|gallery|gallery_category|category|paypal)(?:/.*)?$ - [G,L]
 # /Övriga gamla adresser från WordPress
+# Hitta din plats: /plats/612 → områdeskartan med platsen markerad (för telefon, mejl och bokningsbekräftelsen).
+RewriteRule ^plats/([A-Za-z0-9]{1,6})/?$ /omradeskarta?plats=$1 [R=302,L,NE]
 # Andreas kortlänkar i QR-koder (från Pretty Links i WordPress, 2026-12-02). Samma korta adress som i dag,
 # stora eller små bokstäver. 302, så att målet kan ändras utan att webbläsare minns det. Se tools/flyttlista.py.
 # Felanmälan: platsen och vad det gäller fylls i från adressen (felanmalan.php).

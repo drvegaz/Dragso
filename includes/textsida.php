@@ -36,6 +36,10 @@ foreach ($gallery as $i => $g) { $idx[$i] = count($photos); $photos[] = ['src' =
     <p class="crumbs"><a href="<?= h(cms_url('')) ?>"><?= dr_t('ui.home') ?></a> /
       <?php if ($parent !== '' && dr_get("pages.$parent.title") !== null): ?><a href="<?= h(dr_url($parent)) ?>"><?= dr_t("pages.$parent.title") ?></a> / <?php endif; ?><?= dr_t("$p.title") ?></p>
     <?= dr_text("$p.title", 'h1') ?>
+    <?php // Områdeskartan framlyft på sidorna som gäller platser och ankomst (Andreas 2026-12-02).
+    if (in_array($sida, ['infor-ankomst', 'ankomst-pa-dragso', 'priser-camping', 'platsstorlekar', 'obokningsbara-platser', 'kosystem-hogsasong', 'for-eftersasong'], true)): ?>
+    <div style="margin-top:20px"><?php $ctaKompakt = true; require __DIR__ . '/partials/karta-cta.php'; ?></div>
+    <?php endif; ?>
   </div>
   <div class="wrap sida">
     <div class="sida-main">

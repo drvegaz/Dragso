@@ -2,9 +2,14 @@
 // Texterna på områdeskartan (omradeskarta.php och assets/js/boka-karta.js) på svenska, engelska och tyska. Saknas
 // språket används engelska. 'js' skickas till skriptet; {n}, {a}, {b} osv. byts ut där. 'termer' översätter
 // bokningens egna kategorinamn och orsaker (paxess har bara svenska), i den ordning de står. Stugornas namn
-// (Örlogsbyn, Fiskebyn …) behålls, som på resten av sajten.
+// (Örlogsbyn, Fiskebyn …) behålls, som på resten av sajten. 'plats' = Hitta din plats (assets/js/hitta-plats.js).
 return [
   'sv' => [
+    'cta' => ['rubrik' => 'Områdeskartan', 'text' => 'Se var allt ligger på Dragsö, och hitta din plats eller stuga direkt.', 'knapp' => 'Öppna områdeskartan', 'falt' => 'Platsnummer', 'hitta' => 'Hitta', 'kort' => 'Var ligger platserna och stugorna?'],
+    'plats' => ['rubrik' => 'Hitta din plats', 'hjalp' => 'Skriv numret på din plats eller stuga, till exempel 612, T12 eller 34, så visar kartan var den ligger.',
+      'falt' => 'Plats- eller stugnummer', 'knapp' => 'Visa på kartan', 'plats' => 'Plats', 'stuga' => 'Stuga', 'rum' => 'Rum', 'talt' => 'Tältplats',
+      'saknas' => 'Vi hittar inte {n} på kartan. Obokningsbara platser i röd zon finns inte med. Ring receptionen på {telefon} så hjälper vi dig.',
+      'tom' => 'Skriv ett plats- eller stugnummer.', 'lasMer' => 'Läs mer om {n}'],
     'zoner' => ['gron' => 'Grön zon', 'bla' => 'Blå zon', 'lila' => 'Lila zon', 'orange' => 'Orange zon, för mindre ekipage',
       'rod' => 'Röd zon, obokningsbar', 'falu' => 'Stugor'],
     'zonerAria' => 'Zonerna på kartan', 'rubrik' => 'Vad är ledigt?', 'ankomst' => 'Ankomst', 'avresa' => 'Avresa',
@@ -26,6 +31,11 @@ return [
     'termer' => [],
   ],
   'en' => [
+    'cta' => ['rubrik' => 'Campsite map', 'text' => 'See where everything is on Dragsö, and find your pitch or cabin right away.', 'knapp' => 'Open the campsite map', 'falt' => 'Pitch number', 'hitta' => 'Find', 'kort' => 'Where are the pitches and cabins?'],
+    'plats' => ['rubrik' => 'Find your pitch', 'hjalp' => 'Enter the number of your pitch or cabin, for example 612, T12 or 34, and the map shows where it is.',
+      'falt' => 'Pitch or cabin number', 'knapp' => 'Show on map', 'plats' => 'Pitch', 'stuga' => 'Cabin', 'rum' => 'Room', 'talt' => 'Tent pitch',
+      'saknas' => 'We cannot find {n} on the map. Pitches in the red zone, which cannot be booked, are not included. Call reception on {telefon} and we will help you.',
+      'tom' => 'Enter a pitch or cabin number.', 'lasMer' => 'Read more about {n}'],
     'zoner' => ['gron' => 'Green zone', 'bla' => 'Blue zone', 'lila' => 'Purple zone', 'orange' => 'Orange zone, for smaller units',
       'rod' => 'Red zone, cannot be booked', 'falu' => 'Cabins'],
     'zonerAria' => 'Zones on the map', 'rubrik' => 'What is available?', 'ankomst' => 'Arrival', 'avresa' => 'Departure',
@@ -56,6 +66,11 @@ return [
     ],
   ],
   'de' => [
+    'cta' => ['rubrik' => 'Lageplan', 'text' => 'Sieh, wo auf Dragsö alles liegt, und finde deinen Platz oder deine Hütte sofort.', 'knapp' => 'Lageplan öffnen', 'falt' => 'Platznummer', 'hitta' => 'Finden', 'kort' => 'Wo liegen die Plätze und Hütten?'],
+    'plats' => ['rubrik' => 'Finde deinen Platz', 'hjalp' => 'Gib die Nummer deines Platzes oder deiner Hütte ein, zum Beispiel 612, T12 oder 34, und die Karte zeigt, wo er liegt.',
+      'falt' => 'Platz- oder Hüttennummer', 'knapp' => 'Auf der Karte zeigen', 'plats' => 'Platz', 'stuga' => 'Hütte', 'rum' => 'Zimmer', 'talt' => 'Zeltplatz',
+      'saknas' => 'Wir finden {n} nicht auf der Karte. Plätze in der roten Zone, die nicht buchbar sind, fehlen. Ruf die Rezeption unter {telefon} an, wir helfen dir.',
+      'tom' => 'Gib eine Platz- oder Hüttennummer ein.', 'lasMer' => 'Mehr über {n}'],
     'zoner' => ['gron' => 'Grüne Zone', 'bla' => 'Blaue Zone', 'lila' => 'Lila Zone', 'orange' => 'Orange Zone, für kleinere Fahrzeuge',
       'rod' => 'Rote Zone, nicht buchbar', 'falu' => 'Hütten'],
     'zonerAria' => 'Zonen auf der Karte', 'rubrik' => 'Was ist frei?', 'ankomst' => 'Anreise', 'avresa' => 'Abreise',

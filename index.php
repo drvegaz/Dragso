@@ -38,6 +38,8 @@ $p = 'pages.start';
     </div>
   </div>
 
+  <div class="wrap" style="padding-top:44px"><?php require __DIR__ . '/includes/partials/karta-cta.php'; ?></div>
+
   <div class="band">
     <div class="wrap">
       <div class="section-head">

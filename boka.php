@@ -15,6 +15,7 @@ $p = 'pages.boka';
     <?= dr_text("$p.title", 'h1') ?>
     <?= dr_text("$p.lead", 'p', ' class="lead"') ?>
   </div>
+  <div class="wrap"><?php $ctaKompakt = true; require __DIR__ . '/includes/partials/karta-cta.php'; ?></div>
   <div class="wrap booking">
     <!-- Bokningssystemet (paxess TurBo2an), inbäddat som på gamla /boka-online/. Det går inte att förvälja stuga eller datum. -->
     <iframe class="booking-frame" src="<?= h(DR_BOOKING_URL) ?>" title="<?= dr_t("$p.frame.label") ?>" loading="eager"></iframe>

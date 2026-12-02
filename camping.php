@@ -27,6 +27,7 @@ $p = 'pages.camping';
       <div><?= dr_text("$p.facts.$i.value", 'b') ?><?= dr_text("$p.facts.$i.label") ?></div>
       <?php endforeach; ?>
     </div>
+    <div style="padding-bottom:40px"><?php require __DIR__ . '/includes/partials/karta-cta.php'; ?></div>
   </div>
   <div class="band">
     <div class="wrap">

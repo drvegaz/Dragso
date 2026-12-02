@@ -536,7 +536,19 @@ body { margin: 0; }
 .tabell td:first-child { font-weight: 600; white-space: normal; }
 .sida-lankar { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; }
 .sida-lankar a { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border: 1.5px solid var(--line); border-radius: var(--r); background: var(--surface); color: var(--ink); font-weight: 600; text-decoration: none; }
-.sida-lankar a:hover { border-color: var(--hav); }
+/* Markeringen bara med mus: på mobilen fastnar :hover efter ett tryck och knappen ser vald ut. */
+@media (hover: hover) { .sida-lankar a:hover { border-color: var(--hav); } }
+
+/* Snabbval högst upp på aktivitetssidan: ↓ scrollar till avsnittet på sidan, → leder till en egen sida. */
+.hoppa { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.hoppa a { display: inline-flex; align-items: center; gap: 8px; padding: 9px 15px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); font-weight: 600; font-size: 0.95rem; text-decoration: none; }
+.hoppa a span { color: var(--falu); font-weight: 700; }
+.hoppa a.egen { background: transparent; border-style: dashed; }
+@media (hover: hover) { .hoppa a:hover { border-color: var(--falu); } }
+@media (max-width: 700px) { .hoppa { flex-wrap: nowrap; overflow-x: auto; margin-inline: -16px; padding: 2px 16px 6px; scrollbar-width: none; } .hoppa a { flex: none; } }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+#sommar, #uthyrning, #bastuflotten, #minigolf, #terrassen, [id^="mer-"] { scroll-margin-top: 90px; }
 .sida-aside .num a { font-size: 1.05rem; }
 @media (max-width: 920px) { .sida { grid-template-columns: 1fr; gap: 32px; } .sida .aside { position: static; } }
 
@@ -881,3 +893,55 @@ body { margin: 0; }
   .karta-liv * { animation: none !important; }
   .liv-moln, .liv-glitter, .liv-farja-kolvatten, .liv-motorbat { display: none; }
 }
+
+/* Hitta din plats (omradeskarta.php, assets/js/hitta-plats.js). Stort och tydligt: det är det gästerna ringer om. */
+.hitta-plats { display: grid; grid-template-columns: minmax(0, 1fr) 220px auto; gap: 12px 16px; align-items: center; margin: 8px 0 24px; padding: 20px 22px;
+  border-radius: var(--r-lg); background: var(--falu); color: var(--on-falu); box-shadow: 0 8px 24px var(--shadow); }
+.hitta-text h2 { margin: 0 0 4px; font-size: 1.45rem; color: inherit; }
+.hitta-text p { margin: 0; opacity: .92; }
+.hitta-falt input { width: 100%; padding: 13px 14px; border-radius: var(--r); border: 0; font: 600 1.15rem var(--f-body); text-transform: uppercase; color: #0d2236; background: #fff; }
+.hitta-plats .btn { background: #fff; color: var(--falu); border-color: #fff; padding-block: 13px; }
+.hitta-svar { grid-column: 1 / -1; margin: 0; }
+.hitta-svar:empty { display: none; }
+.hitta-svar.ok, .hitta-svar.fel { padding: 10px 14px; border-radius: var(--r); background: rgba(255,255,255,.14); }
+.hitta-svar a { color: inherit; font-weight: 600; }
+.hitta-svar .sok-dot { display: inline-block; vertical-align: -1px; margin-left: 4px; border: 2px solid #fff; }
+@media (max-width: 760px) { .hitta-plats { grid-template-columns: 1fr auto; } .hitta-text { grid-column: 1 / -1; } }
+.plats-markor { position: absolute; z-index: 5; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; background: transparent; border: 4px solid #e2523b; outline: 2px solid #fff; outline-offset: 0;
+  box-shadow: 0 0 0 0 rgba(226,82,59,.7), inset 0 0 0 2px #fff; animation: plats-puls 1.6s ease-out infinite; pointer-events: none; }
+.plats-markor[hidden] { display: none; }
+.plats-markor.ny { animation: plats-in .5s cubic-bezier(.2, 1.4, .4, 1), plats-puls 1.6s ease-out .5s infinite; }
+.plats-markor-text { position: absolute; left: 50%; bottom: calc(100% + 8px); translate: -50% 0; white-space: nowrap; padding: 5px 10px; border-radius: 999px;
+  background: #e2523b; color: #fff; font: 700 0.95rem var(--f-body); box-shadow: 0 3px 10px rgba(0,0,0,.3); }
+@keyframes plats-puls { 70% { box-shadow: 0 0 0 22px rgba(226,82,59,0), inset 0 0 0 2px #fff; } 100% { box-shadow: 0 0 0 0 rgba(226,82,59,0), inset 0 0 0 2px #fff; } }
+@keyframes plats-in { from { transform: scale(0) translateY(-30px); } }
+@media (prefers-reduced-motion: reduce) { .plats-markor, .plats-markor.ny { animation: none; } }
+
+/* Områdeskartan framlyft (includes/partials/karta-cta.php): stor ruta på startsidan och Camping, smal rad på Boka
+   och sidorna om platser och ankomst. */
+.karta-cta { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 28px; align-items: center; padding: 18px; border-radius: var(--r-lg);
+  background: var(--hav-soft); border: 2px solid var(--falu); }
+.karta-cta-bild { position: relative; display: block; border-radius: var(--r); overflow: hidden; box-shadow: 0 6px 18px var(--shadow); }
+.karta-cta-bild img { display: block; width: 100%; height: auto; transition: transform .4s; }
+@media (hover: hover) { .karta-cta-bild:hover img { transform: scale(1.04); } }
+.karta-cta-pin { position: absolute; left: 30%; top: 38%; font-size: 34px; filter: drop-shadow(0 3px 4px rgba(0,0,0,.4)); animation: plats-hopp 2.4s ease-in-out infinite; }
+@keyframes plats-hopp { 0%, 70%, 100% { transform: translateY(0); } 80% { transform: translateY(-10px); } 90% { transform: translateY(0); } }
+.karta-cta-text h2 { margin: 0 0 6px; font-size: clamp(1.5rem, 3vw, 2rem); }
+.karta-cta-text p { margin: 0 0 16px; font-size: 1.08rem; }
+.karta-cta-rad { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.karta-cta-form { display: flex; gap: 6px; }
+.karta-cta-form input { width: 150px; padding: 11px 12px; border-radius: var(--r); border: 1.5px solid var(--line); font: 600 1rem var(--f-body); text-transform: uppercase; background: var(--surface); color: var(--ink); }
+.karta-cta-form button { padding: 11px 16px; border-radius: var(--r); border: 1.5px solid var(--falu); background: var(--surface); color: var(--falu); font: 700 1rem var(--f-body); cursor: pointer; }
+.karta-cta.kompakt { grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px 16px; padding: 12px 16px; margin-bottom: 16px; }
+.karta-cta-ikon { font-size: 28px; }
+.karta-cta-lank { color: var(--ink); text-decoration: none; }
+.karta-cta-lank b { color: var(--falu); white-space: nowrap; }
+@media (max-width: 760px) {
+  .karta-cta { grid-template-columns: 1fr; gap: 16px; }
+  .karta-cta.kompakt { grid-template-columns: auto 1fr; }
+  .karta-cta.kompakt .karta-cta-form { grid-column: 1 / -1; }
+  .karta-cta-form { flex: 1; } .karta-cta-form label { flex: 1; } .karta-cta-form input { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .karta-cta-pin { animation: none; } }
+
+.karta-cta-form input::placeholder, .hitta-falt input::placeholder { text-transform: none; }
