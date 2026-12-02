@@ -178,6 +178,13 @@ function dr_link_href(string $href): array {
   return [dr_url($href), false];
 }
 
+// Adress till en egen CSS-/JS-fil med filens ändringstid (?v=…), så att webbläsare och mobiler hämtar den nya
+// versionen direkt efter en uppladdning i stället för att visa den gamla från cachen.
+function dr_asset(string $path): string {
+  $t = @filemtime(__DIR__ . '/..' . $path);
+  return $path . ($t ? '?v=' . $t : '');
+}
+
 // Halloweek har en egen sajt. Länken syns sist i menyn från 1 september till och med 7 november (Andreas önskemål
 // 2026-12-02). ?halloweek visar den när som helst, för att se hur det ser ut.
 const DR_HALLOWEEK = ['url' => 'https://halloweek.se/', 'from' => '09-01', 'to' => '11-07'];
@@ -258,7 +265,7 @@ function dr_head(string $titlePath, string $summaryPath, ?string $titleText = nu
 <meta property="og:description" content="<?= h($summary) ?>">
 <meta property="og:image" content="<?= h(rtrim(config()['site_url'], '/') . '/assets/img/hero-on.jpg') ?>">
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
-<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="<?= h(dr_asset('/assets/css/site.css')) ?>">
 <script defer src="/cms/stat.js"></script>
 <?php if (basename((string)($_SERVER['SCRIPT_NAME'] ?? ''), '.php') === 'index') echo dr_jsonld(); ?>
 <script>if (/[?&]edit\b/.test(location.search)) { for (const f of ['cms/server-sync.js', 'cms/editor.js']) { const s = document.createElement('script'); s.src = '/' + f; s.async = false; document.head.appendChild(s); } }</script>

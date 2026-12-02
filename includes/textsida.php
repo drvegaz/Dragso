@@ -76,7 +76,7 @@ foreach ($gallery as $i => $g) { $idx[$i] = count($photos); $photos[] = ['src' =
   'photos' => $photos, 'tours' => [],
   'ui' => ['close' => dr_get('ui.close'), 'prev' => dr_get('ui.prevPhoto'), 'next' => dr_get('ui.nextPhoto'), 'tour' => dr_get('ui.tour360'), 'title' => dr_get("$p.title")],
 ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
-<script src="/assets/js/bilder.js" defer></script>
+<script src="<?= h(dr_asset('/assets/js/bilder.js')) ?>" defer></script>
 <?php endif; ?>
 </body>
 </html>

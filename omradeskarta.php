@@ -81,6 +81,6 @@ $zoner = [['gron', 'Grön zon'], ['bla', 'Blå zon'], ['lila', 'Lila zon'], ['or
   </div>
 </main>
 <?php require __DIR__ . '/includes/partials/footer.php'; ?>
-<script src="/assets/js/boka-karta.js" defer></script>
+<script src="<?= h(dr_asset('/assets/js/boka-karta.js')) ?>" defer></script>
 </body>
 </html>

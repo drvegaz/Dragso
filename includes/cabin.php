@@ -114,14 +114,14 @@ $tag360 = '<span class="tag360" aria-hidden="true">360°</span>';
   </div>
 </main>
 <?php require __DIR__ . '/partials/footer.php'; ?>
-<?php if ($calendar): ?><script src="/assets/js/lediga.js" defer></script><?php endif; ?>
+<?php if ($calendar): ?><script src="<?= h(dr_asset('/assets/js/lediga.js')) ?>" defer></script><?php endif; ?>
 <?php if (count($photos) > 1 || $tours): ?>
 <script type="application/json" id="bild-data"><?= json_encode([
   'photos' => $photos,
   'tours' => array_map(fn($t) => ['title' => (string)($t['title'] ?? ''), 'scenes' => array_map(fn($s) => ['title' => (string)($s['title'] ?? ''), 'src' => '/' . ltrim((string)$s['image'], '/')], $t['scenes'])], $tours),
   'ui' => ['close' => dr_get('ui.close'), 'prev' => dr_get('ui.prevPhoto'), 'next' => dr_get('ui.nextPhoto'), 'tour' => dr_get('ui.tour360'), 'title' => dr_get("$p.title")],
 ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
-<script src="/assets/js/bilder.js" defer></script>
+<script src="<?= h(dr_asset('/assets/js/bilder.js')) ?>" defer></script>
 <?php endif; ?>
 </body>
 </html>
