@@ -94,7 +94,7 @@ footer a { color:var(--blue-d); }
 
   <h2>Det som tas separat</h2>
   <ul class="list extra">
-    <li>Granskning av den tyska översättningen<small>Översättningen ingår, men inte att någon med tyska som modersmål läser igenom den. Det är mycket text och inget jag gör själv. Vill du ha det tar vi in en granskare och du får priset innan.</small></li>
+    <li>Granskning av den tyska översättningen<small>Översättningen ingår, men inte att någon med tyska som modersmål läser igenom den. Det är mycket text och inget jag gör själv. Vill du ha det tar vi in en granskare. En grov uppskattning är runt 5 000 kr, men ett säkert pris får du först när granskaren har sett texten.</small></li>
     <li>Större nya funktioner som inte står ovan<small>Med pris klart i förväg, så det blir aldrig en överraskning.</small></li>
   </ul>
 
