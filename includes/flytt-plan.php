@@ -17,7 +17,7 @@ return [
       ['klar', 'Välj bland bilderna på webbplatsen i redigeringsläget', 'Bildbibliotek med sökning, och bildbeskrivningen följer med bilden.', ''],
       ['klar', 'Flytta in sidorna som behålls med egen adress', '30 sidor flyttade med samma adress som i dag: de 27 med mest besök och sidorna som QR-koderna leder till. Med text, bilder, tabeller, PDF:er och Google-titlar.', '/flyttlista.html'],
       ['vantar', 'Du går igenom de flyttade sidorna', 'Texterna är flyttade automatiskt. Läs igenom dem i redigeringsläget och rätta det som ska ändras, till exempel priser och datum för 2027. Google-titeln ändrar du med knappen Google.', '/aktiviteter/sommarprogram'],
-      ['nasta', 'Omdirigeringar för alla gamla adresser och PDF:er', 'Så att inga länkar, QR-koder eller sökträffar går till en felsida.', ''],
+      ['klar', 'Omdirigeringar för alla gamla adresser och PDF:er', '202 gamla adresser testade (sidor, Google, PDF:er, QR-koder, 360-visningar): alla leder rätt, högst ett steg. Gamla sommarprogram, kartor och platsstorlekar leder till senaste versionen.', '/flyttlista.html'],
       ['klar', 'QR-kodernas korta adresser finns kvar exakt som i dag', '22 av 23 klara och testade: dragso.se/FV2, /ankomst, /review och de andra. Ingen kod behöver tryckas om. (/1 väntar på svar, fråga 2.)', '/flyttlista.html'],
       ['klar', 'Felanmälan: ett formulär i stället för 14', 'Servicehuset fylls i automatiskt från QR-koden, och gästen kan bifoga ett foto. Prova: dragso.arcticweb.se/FV2. E-postadressen till receptionen läggs in när vi har svar på fråga 5.', '/felanmalan?plats=v2'],
       ['nasta', 'Områdeskartan som egen sida', 'Kartan direkt på sidan, med lediga platser för valda datum.', '/boka-karta'],
@@ -30,7 +30,7 @@ return [
     ['rubrik' => 'Bytet', 'punkter' => [
       ['vantar', 'Inloggning hos one.com', 'Behövs för att förbereda bytet (fråga 6).', ''],
       ['bytet', 'Inställningar på servern: användare, e-post och formulär', '', ''],
-      ['bytet', 'Bytet: nya sajten ut på dragso.se', 'Gamla WordPress sparas som reserv.', ''],
+      ['bytet', 'Bytet: nya sajten ut på dragso.se', 'Gamla WordPress sparas som reserv, men utom räckhåll från webben (det är säkerhetsrisken). Bilderna i /wp-content/uploads ligger kvar som vanliga filer, så att gamla bildlänkar fungerar.', ''],
       ['bytet', 'Kontroll efter bytet', 'Omdirigeringar, formulär, Search Console och sitemap.', ''],
     ]],
   ],

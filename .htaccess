@@ -84,6 +84,32 @@ RewriteRule ^(?:evenemang\-i\-karlskrona)/?$ /hitta-hit [R=301,L]
 RewriteRule ^(?:kontakta\-oss|felanmalan\-c1|internet\-access\-wifi|for\-forening|event|konferens|bokningsforfragan|information/oppettider|kontakta\-oss/.+)/?$ /kontakt [R=301,L]
 RewriteRule ^(?:disclaimer|imprint|privacy\-statement\-eu|cookie\-policy\-eu)/?$ /integritet [R=301,L]
 RewriteRule ^(?:boka\-online)/?$ /boka [R=301,L]
+# Övriga gamla adresser från WordPress, som inte är sidor (2026-12-02, testas med tools/omdirigeringar.py).
+# 360-visningarna (tillägget iPanorama) → stugsidan med samma visning.
+RewriteRule ^ipanorama/virtualtour/12/?$ /orlogsbyn [R=301,L]
+RewriteRule ^ipanorama/virtualtour/(1|3|6|9|10)/?$ /stugsviter [R=301,L]
+RewriteRule ^ipanorama/virtualtour/8/?$ /varldsarvsbyn [R=301,L]
+RewriteRule ^ipanorama/virtualtour/7/?$ /fiskebyn [R=301,L]
+RewriteRule ^ipanorama/virtualtour/5/?$ /skargardsbyn-4 [R=301,L]
+RewriteRule ^ipanorama/virtualtour/4/?$ /skargardsbyn-3 [R=301,L]
+RewriteRule ^ipanorama/ /boende [R=301,L]
+# Gamla PDF:er och kartbilder → senaste versionen (302, eftersom filen byts varje år).
+RewriteRule ^wp-content/uploads/.*(sommarprogram|aktivitetsprogram)[^/]*\.pdf$ /assets/pdf/Sommarprogram2026.pdf [NC,R=302,L]
+RewriteRule ^wp-content/uploads/.*(omradeskarta|karta)[^/]*\.(pdf|jpe?g|png)$ /assets/pdf/Omradeskarta-2026v2_hemsidan.pdf [NC,R=302,L]
+RewriteRule ^wp-content/uploads/.*platsstorlekar[^/]*\.pdf$ /assets/pdf/Platsstorlekar.pdf [NC,R=302,L]
+# Gamla adresser som bytt namn.
+RewriteRule ^(?:avbokning)/?$ /kontakt [R=301,L]
+RewriteRule ^(?:bastuflotte-bastu-och-badtunna-i-karlskrona)/?$ /bastuflotte [R=301,L]
+RewriteRule ^(?:fiskekajak-2|sprintkajak)/?$ /kajak [R=301,L]
+RewriteRule ^ReturnOfGrim/?$ /returnofgrim [R=301,L]
+RewriteRule ^(?:gallery/orlogsbyn)/?$ /orlogsbyn [R=301,L]
+RewriteRule ^(?:gallery/valkomstbrev|gallery_category/valkomstbrev|my-product/valkomst)/?$ /ankomst-pa-dragso [R=301,L]
+# WordPress egna adresser: gamla sitemaps (kan vara registrerade i Search Console) → nya, flödet → startsidan.
+RewriteRule ^(?:sitemap_index|page-sitemap|wp-sitemap|sitemap-index)\.xml$ /sitemap.xml [R=301,L]
+RewriteRule ^(?:comments/)?feed/?$ / [R=301,L]
+# Temats demoinnehåll (aldrig Dragsös) och tomma arkiv: borta för gott (410), så att Google släpper dem.
+RewriteRule ^(?:my-product|my-product_category|my-product_tags|dossiers|gallery|gallery_category|category|paypal)(?:/.*)?$ - [G,L]
+# /Övriga gamla adresser från WordPress
 # Andreas kortlänkar i QR-koder (från Pretty Links i WordPress, 2026-12-02). Samma korta adress som i dag,
 # stora eller små bokstäver. 302, så att målet kan ändras utan att webbläsare minns det. Se tools/flyttlista.py.
 # Felanmälan: platsen och vad det gäller fylls i från adressen (felanmalan.php).

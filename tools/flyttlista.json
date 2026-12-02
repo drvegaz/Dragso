@@ -1,5 +1,5 @@
 {
- "skapad": "2026-12-02 15:36",
+ "skapad": "2026-12-02 16:17",
  "sidor": [
   {
    "path": "",
@@ -1189,14 +1189,11 @@
    "kat": "ihop",
    "status": "delvis",
    "kvar": [
-    "1 PDF",
     "text 19 %"
    ],
    "bilder": [],
    "saknas": [],
-   "pdf": [
-    "https://www.dragso.se/wp-content/uploads/2025/06/Platsstorlekar.pdf"
-   ],
+   "pdf": [],
    "360": [],
    "formular": false,
    "video": false,

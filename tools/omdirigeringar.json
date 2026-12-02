@@ -1,0 +1,3330 @@
+{
+ "bas": "https://dragso.arcticweb.se",
+ "tid": "2026-12-02 16:17",
+ "adresser": [
+  {
+   "adress": "/?utm_source=chatgpt.com",
+   "källa": "google",
+   "resultat": "ok",
+   "steg": 0,
+   "slut": "/?utm_source=chatgpt.com",
+   "fel": "",
+   "kedja": [
+    [
+     200,
+     "/?utm_source=chatgpt.com"
+    ]
+   ]
+  },
+  {
+   "adress": "/aktiviteter/bastuflotte/",
+   "källa": "google",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/aktiviteter",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/aktiviteter/bastuflotte/"
+    ],
+    [
+     200,
+     "/aktiviteter"
+    ]
+   ]
+  },
+  {
+   "adress": "/avbokning/",
+   "källa": "google",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/kontakt",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/avbokning/"
+    ],
+    [
+     200,
+     "/kontakt"
+    ]
+   ]
+  },
+  {
+   "adress": "/bastuflotte-bastu-och-badtunna-i-karlskrona",
+   "källa": "google",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/bastuflotte",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/bastuflotte-bastu-och-badtunna-i-karlskrona"
+    ],
+    [
+     200,
+     "/bastuflotte"
+    ]
+   ]
+  },
+  {
+   "adress": "/boka-online",
+   "källa": "google",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/boka",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/boka-online"
+    ],
+    [
+     200,
+     "/boka"
+    ]
+   ]
+  },
+  {
+   "adress": "/camping/",
+   "källa": "google",
+   "resultat": "ok",
+   "steg": 0,
+   "slut": "/camping/",
+   "fel": "",
+   "kedja": [
+    [
+     200,
+     "/camping/"
+    ]
+   ]
+  },
+  {
+   "adress": "/category/okategoriserade/",
+   "källa": "google",
+   "resultat": "borta (avsiktligt)",
+   "steg": 0,
+   "slut": "/category/okategoriserade/",
+   "fel": "",
+   "kedja": [
+    [
+     410,
+     "/category/okategoriserade/"
+    ]
+   ]
+  },
+  {
+   "adress": "/dossiers/B",
+   "källa": "google",
+   "resultat": "borta (avsiktligt)",
+   "steg": 0,
+   "slut": "/dossiers/B",
+   "fel": "",
+   "kedja": [
+    [
+     410,
+     "/dossiers/B"
+    ]
+   ]
+  },
+  {
+   "adress": "/dossiers/T",
+   "källa": "google",
+   "resultat": "borta (avsiktligt)",
+   "steg": 0,
+   "slut": "/dossiers/T",
+   "fel": "",
+   "kedja": [
+    [
+     410,
+     "/dossiers/T"
+    ]
+   ]
+  },
+  {
+   "adress": "/en",
+   "källa": "google",
+   "resultat": "ok",
+   "steg": 0,
+   "slut": "/en",
+   "fel": "",
+   "kedja": [
+    [
+     200,
+     "/en"
+    ]
+   ]
+  },
+  {
+   "adress": "/en/",
+   "källa": "google",
+   "resultat": "ok",
+   "steg": 0,
+   "slut": "/en/",
+   "fel": "",
+   "kedja": [
+    [
+     200,
+     "/en/"
+    ]
+   ]
+  },
+  {
+   "adress": "/fiskekajak-2/",
+   "källa": "google",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/kajak",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/fiskekajak-2/"
+    ],
+    [
+     200,
+     "/kajak"
+    ]
+   ]
+  },
+  {
+   "adress": "/gallery/",
+   "källa": "google",
+   "resultat": "borta (avsiktligt)",
+   "steg": 0,
+   "slut": "/gallery/",
+   "fel": "",
+   "kedja": [
+    [
+     410,
+     "/gallery/"
+    ]
+   ]
+  },
+  {
+   "adress": "/gallery/7138/",
+   "källa": "google",
+   "resultat": "borta (avsiktligt)",
+   "steg": 0,
+   "slut": "/gallery/7138/",
+   "fel": "",
+   "kedja": [
+    [
+     410,
+     "/gallery/7138/"
+    ]
+   ]
+  },
+  {
+   "adress": "/gallery/orlogsbyn/",
+   "källa": "google",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/orlogsbyn",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/gallery/orlogsbyn/"
+    ],
+    [
+     200,
+     "/orlogsbyn"
+    ]
+   ]
+  },
+  {
+   "adress": "/gallery/valkomstbrev/",
+   "källa": "google",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/ankomst-pa-dragso",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/gallery/valkomstbrev/"
+    ],
+    [
+     200,
+     "/ankomst-pa-dragso"
+    ]
+   ]
+  },
+  {
+   "adress": "/gallery_category/valkomstbrev/",
+   "källa": "google",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/ankomst-pa-dragso",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/gallery_category/valkomstbrev/"
+    ],
+    [
+     200,
+     "/ankomst-pa-dragso"
+    ]
+   ]
+  },
+  {
+   "adress": "/halloweek",
+   "källa": "google",
+   "resultat": "extern",
+   "steg": 1,
+   "slut": "https://halloweek.se/",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/halloweek"
+    ],
+    [
+     0,
+     "https://halloweek.se/"
+    ]
+   ]
+  },
+  {
+   "adress": "/ipanorama/virtualtour/1",
+   "källa": "google",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/stugsviter",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/ipanorama/virtualtour/1"
+    ],
+    [
+     200,
+     "/stugsviter"
+    ]
+   ]
+  },
+  {
+   "adress": "/ipanorama/virtualtour/10",
+   "källa": "google",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/stugsviter",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/ipanorama/virtualtour/10"
+    ],
+    [
+     200,
+     "/stugsviter"
+    ]
+   ]
+  },
+  {
+   "adress": "/ipanorama/virtualtour/12",
+   "källa": "google",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/orlogsbyn",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/ipanorama/virtualtour/12"
+    ],
+    [
+     200,
+     "/orlogsbyn"
+    ]
+   ]
+  },
+  {
+   "adress": "/ipanorama/virtualtour/3",
+   "källa": "google",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/stugsviter",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/ipanorama/virtualtour/3"
+    ],
+    [
+     200,
+     "/stugsviter"
+    ]
+   ]
+  },
+  {
+   "adress": "/ipanorama/virtualtour/4",
+   "källa": "google",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/skargardsbyn-3",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/ipanorama/virtualtour/4"
+    ],
+    [
+     200,
+     "/skargardsbyn-3"
+    ]
+   ]
+  },
+  {
+   "adress": "/ipanorama/virtualtour/5",
+   "källa": "google",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/skargardsbyn-4",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/ipanorama/virtualtour/5"
+    ],
+    [
+     200,
+     "/skargardsbyn-4"
+    ]
+   ]
+  },
+  {
+   "adress": "/ipanorama/virtualtour/6",
+   "källa": "google",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/stugsviter",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/ipanorama/virtualtour/6"
+    ],
+    [
+     200,
+     "/stugsviter"
+    ]
+   ]
+  },
+  {
+   "adress": "/ipanorama/virtualtour/7",
+   "källa": "google",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/fiskebyn",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/ipanorama/virtualtour/7"
+    ],
+    [
+     200,
+     "/fiskebyn"
+    ]
+   ]
+  },
+  {
+   "adress": "/ipanorama/virtualtour/8",
+   "källa": "google",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/varldsarvsbyn",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/ipanorama/virtualtour/8"
+    ],
+    [
+     200,
+     "/varldsarvsbyn"
+    ]
+   ]
+  },
+  {
+   "adress": "/ipanorama/virtualtour/9",
+   "källa": "google",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/stugsviter",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/ipanorama/virtualtour/9"
+    ],
+    [
+     200,
+     "/stugsviter"
+    ]
+   ]
+  },
+  {
+   "adress": "/luxus-sjalvhushallsstuga/?ved=1t:202767&ictx=111",
+   "källa": "google",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/varldsarvsbyn?ved=1t:202767&ictx=111",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/luxus-sjalvhushallsstuga/?ved=1t:202767&ictx=111"
+    ],
+    [
+     200,
+     "/varldsarvsbyn?ved=1t:202767&ictx=111"
+    ]
+   ]
+  },
+  {
+   "adress": "/my-product/",
+   "källa": "google",
+   "resultat": "borta (avsiktligt)",
+   "steg": 0,
+   "slut": "/my-product/",
+   "fel": "",
+   "kedja": [
+    [
+     410,
+     "/my-product/"
+    ]
+   ]
+  },
+  {
+   "adress": "/my-product/full-width-project/",
+   "källa": "google",
+   "resultat": "borta (avsiktligt)",
+   "steg": 0,
+   "slut": "/my-product/full-width-project/",
+   "fel": "",
+   "kedja": [
+    [
+     410,
+     "/my-product/full-width-project/"
+    ]
+   ]
+  },
+  {
+   "adress": "/my-product/interactive-gallery/",
+   "källa": "google",
+   "resultat": "borta (avsiktligt)",
+   "steg": 0,
+   "slut": "/my-product/interactive-gallery/",
+   "fel": "",
+   "kedja": [
+    [
+     410,
+     "/my-product/interactive-gallery/"
+    ]
+   ]
+  },
+  {
+   "adress": "/my-product/medium-thumbs-full-width/",
+   "källa": "google",
+   "resultat": "borta (avsiktligt)",
+   "steg": 0,
+   "slut": "/my-product/medium-thumbs-full-width/",
+   "fel": "",
+   "kedja": [
+    [
+     410,
+     "/my-product/medium-thumbs-full-width/"
+    ]
+   ]
+  },
+  {
+   "adress": "/my-product/small-thumbs-full-width/",
+   "källa": "google",
+   "resultat": "borta (avsiktligt)",
+   "steg": 0,
+   "slut": "/my-product/small-thumbs-full-width/",
+   "fel": "",
+   "kedja": [
+    [
+     410,
+     "/my-product/small-thumbs-full-width/"
+    ]
+   ]
+  },
+  {
+   "adress": "/my-product/valkomst/",
+   "källa": "google",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/ankomst-pa-dragso",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/my-product/valkomst/"
+    ],
+    [
+     200,
+     "/ankomst-pa-dragso"
+    ]
+   ]
+  },
+  {
+   "adress": "/my-product/wide-gallery-full-width/",
+   "källa": "google",
+   "resultat": "borta (avsiktligt)",
+   "steg": 0,
+   "slut": "/my-product/wide-gallery-full-width/",
+   "fel": "",
+   "kedja": [
+    [
+     410,
+     "/my-product/wide-gallery-full-width/"
+    ]
+   ]
+  },
+  {
+   "adress": "/my-product/with-slider/",
+   "källa": "google",
+   "resultat": "borta (avsiktligt)",
+   "steg": 0,
+   "slut": "/my-product/with-slider/",
+   "fel": "",
+   "kedja": [
+    [
+     410,
+     "/my-product/with-slider/"
+    ]
+   ]
+  },
+  {
+   "adress": "/my-product_category/3d/",
+   "källa": "google",
+   "resultat": "borta (avsiktligt)",
+   "steg": 0,
+   "slut": "/my-product_category/3d/",
+   "fel": "",
+   "kedja": [
+    [
+     410,
+     "/my-product_category/3d/"
+    ]
+   ]
+  },
+  {
+   "adress": "/my-product_category/motion/",
+   "källa": "google",
+   "resultat": "borta (avsiktligt)",
+   "steg": 0,
+   "slut": "/my-product_category/motion/",
+   "fel": "",
+   "kedja": [
+    [
+     410,
+     "/my-product_category/motion/"
+    ]
+   ]
+  },
+  {
+   "adress": "/my-product_category/photography/",
+   "källa": "google",
+   "resultat": "borta (avsiktligt)",
+   "steg": 0,
+   "slut": "/my-product_category/photography/",
+   "fel": "",
+   "kedja": [
+    [
+     410,
+     "/my-product_category/photography/"
+    ]
+   ]
+  },
+  {
+   "adress": "/my-product_category/prints/",
+   "källa": "google",
+   "resultat": "borta (avsiktligt)",
+   "steg": 0,
+   "slut": "/my-product_category/prints/",
+   "fel": "",
+   "kedja": [
+    [
+     410,
+     "/my-product_category/prints/"
+    ]
+   ]
+  },
+  {
+   "adress": "/my-product_category/web-design/",
+   "källa": "google",
+   "resultat": "borta (avsiktligt)",
+   "steg": 0,
+   "slut": "/my-product_category/web-design/",
+   "fel": "",
+   "kedja": [
+    [
+     410,
+     "/my-product_category/web-design/"
+    ]
+   ]
+  },
+  {
+   "adress": "/my-product_tags/car/",
+   "källa": "google",
+   "resultat": "borta (avsiktligt)",
+   "steg": 0,
+   "slut": "/my-product_tags/car/",
+   "fel": "",
+   "kedja": [
+    [
+     410,
+     "/my-product_tags/car/"
+    ]
+   ]
+  },
+  {
+   "adress": "/my-product_tags/cgi/",
+   "källa": "google",
+   "resultat": "borta (avsiktligt)",
+   "steg": 0,
+   "slut": "/my-product_tags/cgi/",
+   "fel": "",
+   "kedja": [
+    [
+     410,
+     "/my-product_tags/cgi/"
+    ]
+   ]
+  },
+  {
+   "adress": "/my-product_tags/example/",
+   "källa": "google",
+   "resultat": "borta (avsiktligt)",
+   "steg": 0,
+   "slut": "/my-product_tags/example/",
+   "fel": "",
+   "kedja": [
+    [
+     410,
+     "/my-product_tags/example/"
+    ]
+   ]
+  },
+  {
+   "adress": "/my-product_tags/gallery/",
+   "källa": "google",
+   "resultat": "borta (avsiktligt)",
+   "steg": 0,
+   "slut": "/my-product_tags/gallery/",
+   "fel": "",
+   "kedja": [
+    [
+     410,
+     "/my-product_tags/gallery/"
+    ]
+   ]
+  },
+  {
+   "adress": "/my-product_tags/girl/",
+   "källa": "google",
+   "resultat": "borta (avsiktligt)",
+   "steg": 0,
+   "slut": "/my-product_tags/girl/",
+   "fel": "",
+   "kedja": [
+    [
+     410,
+     "/my-product_tags/girl/"
+    ]
+   ]
+  },
+  {
+   "adress": "/my-product_tags/image/",
+   "källa": "google",
+   "resultat": "borta (avsiktligt)",
+   "steg": 0,
+   "slut": "/my-product_tags/image/",
+   "fel": "",
+   "kedja": [
+    [
+     410,
+     "/my-product_tags/image/"
+    ]
+   ]
+  },
+  {
+   "adress": "/my-product_tags/mclaren/",
+   "källa": "google",
+   "resultat": "borta (avsiktligt)",
+   "steg": 0,
+   "slut": "/my-product_tags/mclaren/",
+   "fel": "",
+   "kedja": [
+    [
+     410,
+     "/my-product_tags/mclaren/"
+    ]
+   ]
+  },
+  {
+   "adress": "/my-product_tags/mockup/",
+   "källa": "google",
+   "resultat": "borta (avsiktligt)",
+   "steg": 0,
+   "slut": "/my-product_tags/mockup/",
+   "fel": "",
+   "kedja": [
+    [
+     410,
+     "/my-product_tags/mockup/"
+    ]
+   ]
+  },
+  {
+   "adress": "/my-product_tags/p1/",
+   "källa": "google",
+   "resultat": "borta (avsiktligt)",
+   "steg": 0,
+   "slut": "/my-product_tags/p1/",
+   "fel": "",
+   "kedja": [
+    [
+     410,
+     "/my-product_tags/p1/"
+    ]
+   ]
+  },
+  {
+   "adress": "/my-product_tags/picture/",
+   "källa": "google",
+   "resultat": "borta (avsiktligt)",
+   "steg": 0,
+   "slut": "/my-product_tags/picture/",
+   "fel": "",
+   "kedja": [
+    [
+     410,
+     "/my-product_tags/picture/"
+    ]
+   ]
+  },
+  {
+   "adress": "/my-product_tags/portfolio/",
+   "källa": "google",
+   "resultat": "borta (avsiktligt)",
+   "steg": 0,
+   "slut": "/my-product_tags/portfolio/",
+   "fel": "",
+   "kedja": [
+    [
+     410,
+     "/my-product_tags/portfolio/"
+    ]
+   ]
+  },
+  {
+   "adress": "/my-product_tags/speed/",
+   "källa": "google",
+   "resultat": "borta (avsiktligt)",
+   "steg": 0,
+   "slut": "/my-product_tags/speed/",
+   "fel": "",
+   "kedja": [
+    [
+     410,
+     "/my-product_tags/speed/"
+    ]
+   ]
+  },
+  {
+   "adress": "/orlogsbyn",
+   "källa": "google",
+   "resultat": "ok",
+   "steg": 0,
+   "slut": "/orlogsbyn",
+   "fel": "",
+   "kedja": [
+    [
+     200,
+     "/orlogsbyn"
+    ]
+   ]
+  },
+  {
+   "adress": "/orlogsbyn?trk=organization_guest_main-feed-card-text",
+   "källa": "google",
+   "resultat": "ok",
+   "steg": 0,
+   "slut": "/orlogsbyn?trk=organization_guest_main-feed-card-text",
+   "fel": "",
+   "kedja": [
+    [
+     200,
+     "/orlogsbyn?trk=organization_guest_main-feed-card-text"
+    ]
+   ]
+  },
+  {
+   "adress": "/orlogsbyn?trk=public_post_main-feed-card-text",
+   "källa": "google",
+   "resultat": "ok",
+   "steg": 0,
+   "slut": "/orlogsbyn?trk=public_post_main-feed-card-text",
+   "fel": "",
+   "kedja": [
+    [
+     200,
+     "/orlogsbyn?trk=public_post_main-feed-card-text"
+    ]
+   ]
+  },
+  {
+   "adress": "/orlogsbyn?trk=public_post_main-feed-card-text&ved=1t:202767&ictx=111",
+   "källa": "google",
+   "resultat": "ok",
+   "steg": 0,
+   "slut": "/orlogsbyn?trk=public_post_main-feed-card-text&ved=1t:202767&ictx=111",
+   "fel": "",
+   "kedja": [
+    [
+     200,
+     "/orlogsbyn?trk=public_post_main-feed-card-text&ved=1t:202767&ictx=111"
+    ]
+   ]
+  },
+  {
+   "adress": "/paypal/",
+   "källa": "google",
+   "resultat": "borta (avsiktligt)",
+   "steg": 0,
+   "slut": "/paypal/",
+   "fel": "",
+   "kedja": [
+    [
+     410,
+     "/paypal/"
+    ]
+   ]
+  },
+  {
+   "adress": "/sprintkajak/",
+   "källa": "google",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/kajak",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/sprintkajak/"
+    ],
+    [
+     200,
+     "/kajak"
+    ]
+   ]
+  },
+  {
+   "adress": "/stugor/?ved=1t:202767&ictx=111",
+   "källa": "google",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/boende?ved=1t:202767&ictx=111",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/stugor/?ved=1t:202767&ictx=111"
+    ],
+    [
+     200,
+     "/boende?ved=1t:202767&ictx=111"
+    ]
+   ]
+  },
+  {
+   "adress": "/wp-content/uploads/2018/12/Sommarprogram.pdf",
+   "källa": "google",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/assets/pdf/Sommarprogram2026.pdf",
+   "fel": "",
+   "kedja": [
+    [
+     302,
+     "/wp-content/uploads/2018/12/Sommarprogram.pdf"
+    ],
+    [
+     200,
+     "/assets/pdf/Sommarprogram2026.pdf"
+    ]
+   ]
+  },
+  {
+   "adress": "/wp-content/uploads/2018/12/omradeskarta_2018.jpg",
+   "källa": "google",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/assets/pdf/Omradeskarta-2026v2_hemsidan.pdf",
+   "fel": "",
+   "kedja": [
+    [
+     302,
+     "/wp-content/uploads/2018/12/omradeskarta_2018.jpg"
+    ],
+    [
+     200,
+     "/assets/pdf/Omradeskarta-2026v2_hemsidan.pdf"
+    ]
+   ]
+  },
+  {
+   "adress": "/wp-content/uploads/2018/12/omradeskarta_2018.pdf",
+   "källa": "google",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/assets/pdf/Omradeskarta-2026v2_hemsidan.pdf",
+   "fel": "",
+   "kedja": [
+    [
+     302,
+     "/wp-content/uploads/2018/12/omradeskarta_2018.pdf"
+    ],
+    [
+     200,
+     "/assets/pdf/Omradeskarta-2026v2_hemsidan.pdf"
+    ]
+   ]
+  },
+  {
+   "adress": "/wp-content/uploads/2020/02/Dragsö_Karta_2020_ny2.pdf",
+   "källa": "google",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/assets/pdf/Omradeskarta-2026v2_hemsidan.pdf",
+   "fel": "",
+   "kedja": [
+    [
+     302,
+     "/wp-content/uploads/2020/02/Drags%C3%B6_Karta_2020_ny2.pdf"
+    ],
+    [
+     200,
+     "/assets/pdf/Omradeskarta-2026v2_hemsidan.pdf"
+    ]
+   ]
+  },
+  {
+   "adress": "/wp-content/uploads/2020/05/sommarprogram2020.pdf",
+   "källa": "google",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/assets/pdf/Sommarprogram2026.pdf",
+   "fel": "",
+   "kedja": [
+    [
+     302,
+     "/wp-content/uploads/2020/05/sommarprogram2020.pdf"
+    ],
+    [
+     200,
+     "/assets/pdf/Sommarprogram2026.pdf"
+    ]
+   ]
+  },
+  {
+   "adress": "/wp-content/uploads/2021/01/Dragsö_karta_2021.pdf",
+   "källa": "google",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/assets/pdf/Omradeskarta-2026v2_hemsidan.pdf",
+   "fel": "",
+   "kedja": [
+    [
+     302,
+     "/wp-content/uploads/2021/01/Drags%C3%B6_karta_2021.pdf"
+    ],
+    [
+     200,
+     "/assets/pdf/Omradeskarta-2026v2_hemsidan.pdf"
+    ]
+   ]
+  },
+  {
+   "adress": "/wp-content/uploads/2021/01/platsstorlekar.pdf",
+   "källa": "google",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/assets/pdf/Platsstorlekar.pdf",
+   "fel": "",
+   "kedja": [
+    [
+     302,
+     "/wp-content/uploads/2021/01/platsstorlekar.pdf"
+    ],
+    [
+     200,
+     "/assets/pdf/Platsstorlekar.pdf"
+    ]
+   ]
+  },
+  {
+   "adress": "/wp-content/uploads/2021/03/Dragso_karta_slutversion_2021-1.jpg",
+   "källa": "google",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/assets/pdf/Omradeskarta-2026v2_hemsidan.pdf",
+   "fel": "",
+   "kedja": [
+    [
+     302,
+     "/wp-content/uploads/2021/03/Dragso_karta_slutversion_2021-1.jpg"
+    ],
+    [
+     200,
+     "/assets/pdf/Omradeskarta-2026v2_hemsidan.pdf"
+    ]
+   ]
+  },
+  {
+   "adress": "/wp-content/uploads/2021/06/Sommarprogram2021.pdf",
+   "källa": "google",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/assets/pdf/Sommarprogram2026.pdf",
+   "fel": "",
+   "kedja": [
+    [
+     302,
+     "/wp-content/uploads/2021/06/Sommarprogram2021.pdf"
+    ],
+    [
+     200,
+     "/assets/pdf/Sommarprogram2026.pdf"
+    ]
+   ]
+  },
+  {
+   "adress": "/wp-content/uploads/2022/06/Aktivitetsprogram-2022.pdf",
+   "källa": "google",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/assets/pdf/Sommarprogram2026.pdf",
+   "fel": "",
+   "kedja": [
+    [
+     302,
+     "/wp-content/uploads/2022/06/Aktivitetsprogram-2022.pdf"
+    ],
+    [
+     200,
+     "/assets/pdf/Sommarprogram2026.pdf"
+    ]
+   ]
+  },
+  {
+   "adress": "/wp-content/uploads/2023/06/Sommarprogram-2023WEB.pdf",
+   "källa": "google",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/assets/pdf/Sommarprogram2026.pdf",
+   "fel": "",
+   "kedja": [
+    [
+     302,
+     "/wp-content/uploads/2023/06/Sommarprogram-2023WEB.pdf"
+    ],
+    [
+     200,
+     "/assets/pdf/Sommarprogram2026.pdf"
+    ]
+   ]
+  },
+  {
+   "adress": "/wp-content/uploads/2024/06/Platsstorlekar-2024.pdf",
+   "källa": "google",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/assets/pdf/Platsstorlekar.pdf",
+   "fel": "",
+   "kedja": [
+    [
+     302,
+     "/wp-content/uploads/2024/06/Platsstorlekar-2024.pdf"
+    ],
+    [
+     200,
+     "/assets/pdf/Platsstorlekar.pdf"
+    ]
+   ]
+  },
+  {
+   "adress": "/wp-content/uploads/2024/06/Sommarprogram2024.pdf",
+   "källa": "google",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/assets/pdf/Sommarprogram2026.pdf",
+   "fel": "",
+   "kedja": [
+    [
+     302,
+     "/wp-content/uploads/2024/06/Sommarprogram2024.pdf"
+    ],
+    [
+     200,
+     "/assets/pdf/Sommarprogram2026.pdf"
+    ]
+   ]
+  },
+  {
+   "adress": "/wp-content/uploads/2018/12/omradeskarta_2018-1.pdf",
+   "källa": "pdf",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/assets/pdf/Omradeskarta-2026v2_hemsidan.pdf",
+   "fel": "",
+   "kedja": [
+    [
+     302,
+     "/wp-content/uploads/2018/12/omradeskarta_2018-1.pdf"
+    ],
+    [
+     200,
+     "/assets/pdf/Omradeskarta-2026v2_hemsidan.pdf"
+    ]
+   ]
+  },
+  {
+   "adress": "/wp-content/uploads/2022/04/Dragso_Karta_2022_WEB.pdf",
+   "källa": "pdf",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/assets/pdf/Omradeskarta-2026v2_hemsidan.pdf",
+   "fel": "",
+   "kedja": [
+    [
+     302,
+     "/wp-content/uploads/2022/04/Dragso_Karta_2022_WEB.pdf"
+    ],
+    [
+     200,
+     "/assets/pdf/Omradeskarta-2026v2_hemsidan.pdf"
+    ]
+   ]
+  },
+  {
+   "adress": "/wp-content/uploads/2022/04/Omradeskarta_DragsoCamping.pdf",
+   "källa": "pdf",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/assets/pdf/Omradeskarta-2026v2_hemsidan.pdf",
+   "fel": "",
+   "kedja": [
+    [
+     302,
+     "/wp-content/uploads/2022/04/Omradeskarta_DragsoCamping.pdf"
+    ],
+    [
+     200,
+     "/assets/pdf/Omradeskarta-2026v2_hemsidan.pdf"
+    ]
+   ]
+  },
+  {
+   "adress": "/wp-content/uploads/2022/06/platsstorlekar-2022-6-18.pdf",
+   "källa": "pdf",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/assets/pdf/Platsstorlekar.pdf",
+   "fel": "",
+   "kedja": [
+    [
+     302,
+     "/wp-content/uploads/2022/06/platsstorlekar-2022-6-18.pdf"
+    ],
+    [
+     200,
+     "/assets/pdf/Platsstorlekar.pdf"
+    ]
+   ]
+  },
+  {
+   "adress": "/wp-content/uploads/2024/06/Sommarprogram-2024-A4-Liggande.pdf",
+   "källa": "pdf",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/assets/pdf/Sommarprogram2026.pdf",
+   "fel": "",
+   "kedja": [
+    [
+     302,
+     "/wp-content/uploads/2024/06/Sommarprogram-2024-A4-Liggande.pdf"
+    ],
+    [
+     200,
+     "/assets/pdf/Sommarprogram2026.pdf"
+    ]
+   ]
+  },
+  {
+   "adress": "/wp-content/uploads/2025/05/Sommarprogram2025.pdf",
+   "källa": "pdf",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/assets/pdf/Sommarprogram2026.pdf",
+   "fel": "",
+   "kedja": [
+    [
+     302,
+     "/wp-content/uploads/2025/05/Sommarprogram2025.pdf"
+    ],
+    [
+     200,
+     "/assets/pdf/Sommarprogram2026.pdf"
+    ]
+   ]
+  },
+  {
+   "adress": "/wp-content/uploads/2025/06/Platsstorlekar.pdf",
+   "källa": "pdf",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/assets/pdf/Platsstorlekar.pdf",
+   "fel": "",
+   "kedja": [
+    [
+     302,
+     "/wp-content/uploads/2025/06/Platsstorlekar.pdf"
+    ],
+    [
+     200,
+     "/assets/pdf/Platsstorlekar.pdf"
+    ]
+   ]
+  },
+  {
+   "adress": "/wp-content/uploads/2025/09/Omradeskarta-2026v2_hemsidan.pdf",
+   "källa": "pdf",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/assets/pdf/Omradeskarta-2026v2_hemsidan.pdf",
+   "fel": "",
+   "kedja": [
+    [
+     302,
+     "/wp-content/uploads/2025/09/Omradeskarta-2026v2_hemsidan.pdf"
+    ],
+    [
+     200,
+     "/assets/pdf/Omradeskarta-2026v2_hemsidan.pdf"
+    ]
+   ]
+  },
+  {
+   "adress": "/DU",
+   "källa": "qr",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/felanmalan?vad=dusch",
+   "fel": "",
+   "kedja": [
+    [
+     302,
+     "/DU"
+    ],
+    [
+     200,
+     "/felanmalan?vad=dusch"
+    ]
+   ]
+  },
+  {
+   "adress": "/FC1",
+   "källa": "qr",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/felanmalan?plats=c1",
+   "fel": "",
+   "kedja": [
+    [
+     302,
+     "/FC1"
+    ],
+    [
+     200,
+     "/felanmalan?plats=c1"
+    ]
+   ]
+  },
+  {
+   "adress": "/FC2",
+   "källa": "qr",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/felanmalan?plats=c2",
+   "fel": "",
+   "kedja": [
+    [
+     302,
+     "/FC2"
+    ],
+    [
+     200,
+     "/felanmalan?plats=c2"
+    ]
+   ]
+  },
+  {
+   "adress": "/FO1",
+   "källa": "qr",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/felanmalan?plats=o1",
+   "fel": "",
+   "kedja": [
+    [
+     302,
+     "/FO1"
+    ],
+    [
+     200,
+     "/felanmalan?plats=o1"
+    ]
+   ]
+  },
+  {
+   "adress": "/FO2",
+   "källa": "qr",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/felanmalan?plats=o2",
+   "fel": "",
+   "kedja": [
+    [
+     302,
+     "/FO2"
+    ],
+    [
+     200,
+     "/felanmalan?plats=o2"
+    ]
+   ]
+  },
+  {
+   "adress": "/FO3",
+   "källa": "qr",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/felanmalan?plats=o3",
+   "fel": "",
+   "kedja": [
+    [
+     302,
+     "/FO3"
+    ],
+    [
+     200,
+     "/felanmalan?plats=o3"
+    ]
+   ]
+  },
+  {
+   "adress": "/FO4",
+   "källa": "qr",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/felanmalan?plats=o4",
+   "fel": "",
+   "kedja": [
+    [
+     302,
+     "/FO4"
+    ],
+    [
+     200,
+     "/felanmalan?plats=o4"
+    ]
+   ]
+  },
+  {
+   "adress": "/FT",
+   "källa": "qr",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/felanmalan?vad=tvatt",
+   "fel": "",
+   "kedja": [
+    [
+     302,
+     "/FT"
+    ],
+    [
+     200,
+     "/felanmalan?vad=tvatt"
+    ]
+   ]
+  },
+  {
+   "adress": "/FTT",
+   "källa": "qr",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/felanmalan?vad=tork",
+   "fel": "",
+   "kedja": [
+    [
+     302,
+     "/FTT"
+    ],
+    [
+     200,
+     "/felanmalan?vad=tork"
+    ]
+   ]
+  },
+  {
+   "adress": "/FV1",
+   "källa": "qr",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/felanmalan?plats=v1",
+   "fel": "",
+   "kedja": [
+    [
+     302,
+     "/FV1"
+    ],
+    [
+     200,
+     "/felanmalan?plats=v1"
+    ]
+   ]
+  },
+  {
+   "adress": "/FV2",
+   "källa": "qr",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/felanmalan?plats=v2",
+   "fel": "",
+   "kedja": [
+    [
+     302,
+     "/FV2"
+    ],
+    [
+     200,
+     "/felanmalan?plats=v2"
+    ]
+   ]
+  },
+  {
+   "adress": "/FV3",
+   "källa": "qr",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/felanmalan?plats=v3",
+   "fel": "",
+   "kedja": [
+    [
+     302,
+     "/FV3"
+    ],
+    [
+     200,
+     "/felanmalan?plats=v3"
+    ]
+   ]
+  },
+  {
+   "adress": "/FV4",
+   "källa": "qr",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/felanmalan?plats=v4",
+   "fel": "",
+   "kedja": [
+    [
+     302,
+     "/FV4"
+    ],
+    [
+     200,
+     "/felanmalan?plats=v4"
+    ]
+   ]
+  },
+  {
+   "adress": "/HG",
+   "källa": "qr",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/returnofgrim",
+   "fel": "",
+   "kedja": [
+    [
+     302,
+     "/HG"
+    ],
+    [
+     200,
+     "/returnofgrim"
+    ]
+   ]
+  },
+  {
+   "adress": "/TF",
+   "källa": "qr",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/felanmalan",
+   "fel": "",
+   "kedja": [
+    [
+     302,
+     "/TF"
+    ],
+    [
+     200,
+     "/felanmalan"
+    ]
+   ]
+  },
+  {
+   "adress": "/ankomst",
+   "källa": "qr",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/ankomst-pa-dragso",
+   "fel": "",
+   "kedja": [
+    [
+     302,
+     "/ankomst"
+    ],
+    [
+     200,
+     "/ankomst-pa-dragso"
+    ]
+   ]
+  },
+  {
+   "adress": "/ba",
+   "källa": "qr",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/bastuflotte",
+   "fel": "",
+   "kedja": [
+    [
+     302,
+     "/ba"
+    ],
+    [
+     200,
+     "/bastuflotte"
+    ]
+   ]
+  },
+  {
+   "adress": "/c",
+   "källa": "qr",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/bastuflotte?utm_source=Broschyr2025&utm_medium=Bastuflotte&utm_campaign=Broschyr_2025&utm_id=Broschyr_Bastuflotte",
+   "fel": "",
+   "kedja": [
+    [
+     302,
+     "/c"
+    ],
+    [
+     200,
+     "/bastuflotte?utm_source=Broschyr2025&utm_medium=Bastuflotte&utm_campaign=Broschyr_2025&utm_id=Broschyr_Bastuflotte"
+    ]
+   ]
+  },
+  {
+   "adress": "/icj1",
+   "källa": "qr",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/baddsoffa",
+   "fel": "",
+   "kedja": [
+    [
+     302,
+     "/icj1"
+    ],
+    [
+     200,
+     "/baddsoffa"
+    ]
+   ]
+  },
+  {
+   "adress": "/review",
+   "källa": "qr",
+   "resultat": "extern",
+   "steg": 1,
+   "slut": "https://g.page/r/CQUEzT-Km2yUEBM/review",
+   "fel": "",
+   "kedja": [
+    [
+     302,
+     "/review"
+    ],
+    [
+     0,
+     "https://g.page/r/CQUEzT-Km2yUEBM/review"
+    ]
+   ]
+  },
+  {
+   "adress": "/sb",
+   "källa": "qr",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/shuffleboard",
+   "fel": "",
+   "kedja": [
+    [
+     302,
+     "/sb"
+    ],
+    [
+     200,
+     "/shuffleboard"
+    ]
+   ]
+  },
+  {
+   "adress": "/so",
+   "källa": "qr",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/aktiviteter/sommarprogram",
+   "fel": "",
+   "kedja": [
+    [
+     302,
+     "/so"
+    ],
+    [
+     200,
+     "/aktiviteter/sommarprogram"
+    ]
+   ]
+  },
+  {
+   "adress": "/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 0,
+   "slut": "/",
+   "fel": "",
+   "kedja": [
+    [
+     200,
+     "/"
+    ]
+   ]
+  },
+  {
+   "adress": "/360-2/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/360-2/"
+    ],
+    [
+     200,
+     "/"
+    ]
+   ]
+  },
+  {
+   "adress": "/aktiviteter/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 0,
+   "slut": "/aktiviteter/",
+   "fel": "",
+   "kedja": [
+    [
+     200,
+     "/aktiviteter/"
+    ]
+   ]
+  },
+  {
+   "adress": "/aktiviteter/aventyrsminigolf/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 0,
+   "slut": "/aktiviteter/aventyrsminigolf/",
+   "fel": "",
+   "kedja": [
+    [
+     200,
+     "/aktiviteter/aventyrsminigolf/"
+    ]
+   ]
+  },
+  {
+   "adress": "/aktiviteter/biljardgolf/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 0,
+   "slut": "/aktiviteter/biljardgolf/",
+   "fel": "",
+   "kedja": [
+    [
+     200,
+     "/aktiviteter/biljardgolf/"
+    ]
+   ]
+  },
+  {
+   "adress": "/aktiviteter/gaddsafari/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 0,
+   "slut": "/aktiviteter/gaddsafari/",
+   "fel": "",
+   "kedja": [
+    [
+     200,
+     "/aktiviteter/gaddsafari/"
+    ]
+   ]
+  },
+  {
+   "adress": "/aktiviteter/sommarprogram/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 0,
+   "slut": "/aktiviteter/sommarprogram/",
+   "fel": "",
+   "kedja": [
+    [
+     200,
+     "/aktiviteter/sommarprogram/"
+    ]
+   ]
+  },
+  {
+   "adress": "/aktiviteter/sportfiske/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 0,
+   "slut": "/aktiviteter/sportfiske/",
+   "fel": "",
+   "kedja": [
+    [
+     200,
+     "/aktiviteter/sportfiske/"
+    ]
+   ]
+  },
+  {
+   "adress": "/aktiviteter/uthyrning/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 0,
+   "slut": "/aktiviteter/uthyrning/",
+   "fel": "",
+   "kedja": [
+    [
+     200,
+     "/aktiviteter/uthyrning/"
+    ]
+   ]
+  },
+  {
+   "adress": "/ankomst-pa-dragso/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 0,
+   "slut": "/ankomst-pa-dragso/",
+   "fel": "",
+   "kedja": [
+    [
+     200,
+     "/ankomst-pa-dragso/"
+    ]
+   ]
+  },
+  {
+   "adress": "/baddsoffa/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 0,
+   "slut": "/baddsoffa/",
+   "fel": "",
+   "kedja": [
+    [
+     200,
+     "/baddsoffa/"
+    ]
+   ]
+  },
+  {
+   "adress": "/bastuflotte/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 0,
+   "slut": "/bastuflotte/",
+   "fel": "",
+   "kedja": [
+    [
+     200,
+     "/bastuflotte/"
+    ]
+   ]
+  },
+  {
+   "adress": "/boka-online/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/boka",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/boka-online/"
+    ],
+    [
+     200,
+     "/boka"
+    ]
+   ]
+  },
+  {
+   "adress": "/bokningsforfragan/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/kontakt",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/bokningsforfragan/"
+    ],
+    [
+     200,
+     "/kontakt"
+    ]
+   ]
+  },
+  {
+   "adress": "/camping-karlskrona/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/camping",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/camping-karlskrona/"
+    ],
+    [
+     200,
+     "/camping"
+    ]
+   ]
+  },
+  {
+   "adress": "/camping-karlskrona/for-eftersasong/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 0,
+   "slut": "/camping-karlskrona/for-eftersasong/",
+   "fel": "",
+   "kedja": [
+    [
+     200,
+     "/camping-karlskrona/for-eftersasong/"
+    ]
+   ]
+  },
+  {
+   "adress": "/camping-karlskrona/midsommar/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 0,
+   "slut": "/camping-karlskrona/midsommar/",
+   "fel": "",
+   "kedja": [
+    [
+     200,
+     "/camping-karlskrona/midsommar/"
+    ]
+   ]
+  },
+  {
+   "adress": "/camping-karlskrona/priser-camping/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 0,
+   "slut": "/camping-karlskrona/priser-camping/",
+   "fel": "",
+   "kedja": [
+    [
+     200,
+     "/camping-karlskrona/priser-camping/"
+    ]
+   ]
+  },
+  {
+   "adress": "/cookie-policy-eu/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/integritet",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/cookie-policy-eu/"
+    ],
+    [
+     200,
+     "/integritet"
+    ]
+   ]
+  },
+  {
+   "adress": "/cykel/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 0,
+   "slut": "/cykel/",
+   "fel": "",
+   "kedja": [
+    [
+     200,
+     "/cykel/"
+    ]
+   ]
+  },
+  {
+   "adress": "/disclaimer/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/integritet",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/disclaimer/"
+    ],
+    [
+     200,
+     "/integritet"
+    ]
+   ]
+  },
+  {
+   "adress": "/dragsostugan/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 0,
+   "slut": "/dragsostugan/",
+   "fel": "",
+   "kedja": [
+    [
+     200,
+     "/dragsostugan/"
+    ]
+   ]
+  },
+  {
+   "adress": "/evenemang-i-karlskrona/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/hitta-hit",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/evenemang-i-karlskrona/"
+    ],
+    [
+     200,
+     "/hitta-hit"
+    ]
+   ]
+  },
+  {
+   "adress": "/event/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/kontakt",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/event/"
+    ],
+    [
+     200,
+     "/kontakt"
+    ]
+   ]
+  },
+  {
+   "adress": "/exempelsida/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/exempelsida/"
+    ],
+    [
+     200,
+     "/"
+    ]
+   ]
+  },
+  {
+   "adress": "/felanmalan-c1/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/kontakt",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/felanmalan-c1/"
+    ],
+    [
+     200,
+     "/kontakt"
+    ]
+   ]
+  },
+  {
+   "adress": "/footer/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/footer/"
+    ],
+    [
+     200,
+     "/"
+    ]
+   ]
+  },
+  {
+   "adress": "/for-forening/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/kontakt",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/for-forening/"
+    ],
+    [
+     200,
+     "/kontakt"
+    ]
+   ]
+  },
+  {
+   "adress": "/fototavling/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/fototavling/"
+    ],
+    [
+     200,
+     "/"
+    ]
+   ]
+  },
+  {
+   "adress": "/friskvard/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/aktiviteter",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/friskvard/"
+    ],
+    [
+     200,
+     "/aktiviteter"
+    ]
+   ]
+  },
+  {
+   "adress": "/fyrbaddsstuga/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/skargardsbyn-4",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/fyrbaddsstuga/"
+    ],
+    [
+     200,
+     "/skargardsbyn-4"
+    ]
+   ]
+  },
+  {
+   "adress": "/gastundersokning/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/gastundersokning/"
+    ],
+    [
+     200,
+     "/"
+    ]
+   ]
+  },
+  {
+   "adress": "/grim/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/aktiviteter",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/grim/"
+    ],
+    [
+     200,
+     "/aktiviteter"
+    ]
+   ]
+  },
+  {
+   "adress": "/hallbarhet/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/hallbarhet/"
+    ],
+    [
+     200,
+     "/"
+    ]
+   ]
+  },
+  {
+   "adress": "/halloweek/",
+   "källa": "sida",
+   "resultat": "extern",
+   "steg": 1,
+   "slut": "https://halloweek.se/",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/halloweek/"
+    ],
+    [
+     0,
+     "https://halloweek.se/"
+    ]
+   ]
+  },
+  {
+   "adress": "/havskajak/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/aktiviteter",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/havskajak/"
+    ],
+    [
+     200,
+     "/aktiviteter"
+    ]
+   ]
+  },
+  {
+   "adress": "/husbaten/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 0,
+   "slut": "/husbaten/",
+   "fel": "",
+   "kedja": [
+    [
+     200,
+     "/husbaten/"
+    ]
+   ]
+  },
+  {
+   "adress": "/imprint/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/integritet",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/imprint/"
+    ],
+    [
+     200,
+     "/integritet"
+    ]
+   ]
+  },
+  {
+   "adress": "/infor-ankomst/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 0,
+   "slut": "/infor-ankomst/",
+   "fel": "",
+   "kedja": [
+    [
+     200,
+     "/infor-ankomst/"
+    ]
+   ]
+  },
+  {
+   "adress": "/information/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 0,
+   "slut": "/information/",
+   "fel": "",
+   "kedja": [
+    [
+     200,
+     "/information/"
+    ]
+   ]
+  },
+  {
+   "adress": "/information/bokningsregler/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 0,
+   "slut": "/information/bokningsregler/",
+   "fel": "",
+   "kedja": [
+    [
+     200,
+     "/information/bokningsregler/"
+    ]
+   ]
+  },
+  {
+   "adress": "/information/oppettider/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/kontakt",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/information/oppettider/"
+    ],
+    [
+     200,
+     "/kontakt"
+    ]
+   ]
+  },
+  {
+   "adress": "/information/ordningsregler/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 0,
+   "slut": "/information/ordningsregler/",
+   "fel": "",
+   "kedja": [
+    [
+     200,
+     "/information/ordningsregler/"
+    ]
+   ]
+  },
+  {
+   "adress": "/information/restaurang-butik/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 0,
+   "slut": "/information/restaurang-butik/",
+   "fel": "",
+   "kedja": [
+    [
+     200,
+     "/information/restaurang-butik/"
+    ]
+   ]
+  },
+  {
+   "adress": "/internet-access-wifi/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/kontakt",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/internet-access-wifi/"
+    ],
+    [
+     200,
+     "/kontakt"
+    ]
+   ]
+  },
+  {
+   "adress": "/jul-nyar/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 0,
+   "slut": "/jul-nyar/",
+   "fel": "",
+   "kedja": [
+    [
+     200,
+     "/jul-nyar/"
+    ]
+   ]
+  },
+  {
+   "adress": "/kajak/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 0,
+   "slut": "/kajak/",
+   "fel": "",
+   "kedja": [
+    [
+     200,
+     "/kajak/"
+    ]
+   ]
+  },
+  {
+   "adress": "/kanot/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 0,
+   "slut": "/kanot/",
+   "fel": "",
+   "kedja": [
+    [
+     200,
+     "/kanot/"
+    ]
+   ]
+  },
+  {
+   "adress": "/konferens/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/kontakt",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/konferens/"
+    ],
+    [
+     200,
+     "/kontakt"
+    ]
+   ]
+  },
+  {
+   "adress": "/kontakta-oss/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/kontakt",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/kontakta-oss/"
+    ],
+    [
+     200,
+     "/kontakt"
+    ]
+   ]
+  },
+  {
+   "adress": "/kontakta-oss/avbokning/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/kontakt",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/kontakta-oss/avbokning/"
+    ],
+    [
+     200,
+     "/kontakt"
+    ]
+   ]
+  },
+  {
+   "adress": "/kontakta-oss/forsaljare/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/kontakt",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/kontakta-oss/forsaljare/"
+    ],
+    [
+     200,
+     "/kontakt"
+    ]
+   ]
+  },
+  {
+   "adress": "/kontakta-oss/jobba-hos-oss/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 0,
+   "slut": "/kontakta-oss/jobba-hos-oss/",
+   "fel": "",
+   "kedja": [
+    [
+     200,
+     "/kontakta-oss/jobba-hos-oss/"
+    ]
+   ]
+  },
+  {
+   "adress": "/kosystem-hogsasong/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/camping",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/kosystem-hogsasong/"
+    ],
+    [
+     200,
+     "/camping"
+    ]
+   ]
+  },
+  {
+   "adress": "/luxus-sjalvhushallsstuga/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/varldsarvsbyn",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/luxus-sjalvhushallsstuga/"
+    ],
+    [
+     200,
+     "/varldsarvsbyn"
+    ]
+   ]
+  },
+  {
+   "adress": "/motorbat/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 0,
+   "slut": "/motorbat/",
+   "fel": "",
+   "kedja": [
+    [
+     200,
+     "/motorbat/"
+    ]
+   ]
+  },
+  {
+   "adress": "/obokningsbara-platser/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 0,
+   "slut": "/obokningsbara-platser/",
+   "fel": "",
+   "kedja": [
+    [
+     200,
+     "/obokningsbara-platser/"
+    ]
+   ]
+  },
+  {
+   "adress": "/om-dragso/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/om-dragso/"
+    ],
+    [
+     200,
+     "/"
+    ]
+   ]
+  },
+  {
+   "adress": "/omradeskarta/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 0,
+   "slut": "/omradeskarta/",
+   "fel": "",
+   "kedja": [
+    [
+     200,
+     "/omradeskarta/"
+    ]
+   ]
+  },
+  {
+   "adress": "/orlogsbyn/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 0,
+   "slut": "/orlogsbyn/",
+   "fel": "",
+   "kedja": [
+    [
+     200,
+     "/orlogsbyn/"
+    ]
+   ]
+  },
+  {
+   "adress": "/paket-erbjudanden/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/paket-erbjudanden/"
+    ],
+    [
+     200,
+     "/"
+    ]
+   ]
+  },
+  {
+   "adress": "/pasklov/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 0,
+   "slut": "/pasklov/",
+   "fel": "",
+   "kedja": [
+    [
+     200,
+     "/pasklov/"
+    ]
+   ]
+  },
+  {
+   "adress": "/platsstorlekar/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/camping",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/platsstorlekar/"
+    ],
+    [
+     200,
+     "/camping"
+    ]
+   ]
+  },
+  {
+   "adress": "/privacy-statement-eu/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/integritet",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/privacy-statement-eu/"
+    ],
+    [
+     200,
+     "/integritet"
+    ]
+   ]
+  },
+  {
+   "adress": "/returnofgrim/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 0,
+   "slut": "/returnofgrim/",
+   "fel": "",
+   "kedja": [
+    [
+     200,
+     "/returnofgrim/"
+    ]
+   ]
+  },
+  {
+   "adress": "/seniorlager/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/seniorlager/"
+    ],
+    [
+     200,
+     "/"
+    ]
+   ]
+  },
+  {
+   "adress": "/shuffleboard/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 0,
+   "slut": "/shuffleboard/",
+   "fel": "",
+   "kedja": [
+    [
+     200,
+     "/shuffleboard/"
+    ]
+   ]
+  },
+  {
+   "adress": "/sjalvhushallsstuga/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/fiskebyn",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/sjalvhushallsstuga/"
+    ],
+    [
+     200,
+     "/fiskebyn"
+    ]
+   ]
+  },
+  {
+   "adress": "/skargardstrafiken/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 0,
+   "slut": "/skargardstrafiken/",
+   "fel": "",
+   "kedja": [
+    [
+     200,
+     "/skargardstrafiken/"
+    ]
+   ]
+  },
+  {
+   "adress": "/skattjakt/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/aktiviteter",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/skattjakt/"
+    ],
+    [
+     200,
+     "/aktiviteter"
+    ]
+   ]
+  },
+  {
+   "adress": "/social-media/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/social-media/"
+    ],
+    [
+     200,
+     "/"
+    ]
+   ]
+  },
+  {
+   "adress": "/stadlista/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/boende",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/stadlista/"
+    ],
+    [
+     200,
+     "/boende"
+    ]
+   ]
+  },
+  {
+   "adress": "/stadning/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/boende",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/stadning/"
+    ],
+    [
+     200,
+     "/boende"
+    ]
+   ]
+  },
+  {
+   "adress": "/stallplatser/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 0,
+   "slut": "/stallplatser/",
+   "fel": "",
+   "kedja": [
+    [
+     200,
+     "/stallplatser/"
+    ]
+   ]
+  },
+  {
+   "adress": "/stugor/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/boende",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/stugor/"
+    ],
+    [
+     200,
+     "/boende"
+    ]
+   ]
+  },
+  {
+   "adress": "/stugor/foretagsboende/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/boende",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/stugor/foretagsboende/"
+    ],
+    [
+     200,
+     "/boende"
+    ]
+   ]
+  },
+  {
+   "adress": "/stugor/priser-stugor-rum/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/boende",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/stugor/priser-stugor-rum/"
+    ],
+    [
+     200,
+     "/boende"
+    ]
+   ]
+  },
+  {
+   "adress": "/stugsvit/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/stugsviter",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/stugsvit/"
+    ],
+    [
+     200,
+     "/stugsviter"
+    ]
+   ]
+  },
+  {
+   "adress": "/stugsviterteman/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/stugsviter",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/stugsviterteman/"
+    ],
+    [
+     200,
+     "/stugsviter"
+    ]
+   ]
+  },
+  {
+   "adress": "/sup/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/aktiviteter",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/sup/"
+    ],
+    [
+     200,
+     "/aktiviteter"
+    ]
+   ]
+  },
+  {
+   "adress": "/test/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/test/"
+    ],
+    [
+     200,
+     "/"
+    ]
+   ]
+  },
+  {
+   "adress": "/tillganlighet/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/tillganlighet/"
+    ],
+    [
+     200,
+     "/"
+    ]
+   ]
+  },
+  {
+   "adress": "/trampbat/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 0,
+   "slut": "/trampbat/",
+   "fel": "",
+   "kedja": [
+    [
+     200,
+     "/trampbat/"
+    ]
+   ]
+  },
+  {
+   "adress": "/trebaddsstuga/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/skargardsbyn-3",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/trebaddsstuga/"
+    ],
+    [
+     200,
+     "/skargardsbyn-3"
+    ]
+   ]
+  },
+  {
+   "adress": "/tvabaddsstugan/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/strandstugan",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/tvabaddsstugan/"
+    ],
+    [
+     200,
+     "/strandstugan"
+    ]
+   ]
+  },
+  {
+   "adress": "/utflyktsmal-i-narheten/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 0,
+   "slut": "/utflyktsmal-i-narheten/",
+   "fel": "",
+   "kedja": [
+    [
+     200,
+     "/utflyktsmal-i-narheten/"
+    ]
+   ]
+  },
+  {
+   "adress": "/vandrarhem/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/rum",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/vandrarhem/"
+    ],
+    [
+     200,
+     "/rum"
+    ]
+   ]
+  },
+  {
+   "adress": "/vattencykel/",
+   "källa": "sida",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/aktiviteter",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/vattencykel/"
+    ],
+    [
+     200,
+     "/aktiviteter"
+    ]
+   ]
+  },
+  {
+   "adress": "/?page_id=2",
+   "källa": "wordpress",
+   "resultat": "ok",
+   "steg": 0,
+   "slut": "/?page_id=2",
+   "fel": "",
+   "kedja": [
+    [
+     200,
+     "/?page_id=2"
+    ]
+   ]
+  },
+  {
+   "adress": "/ReturnOfGrim",
+   "källa": "wordpress",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/returnofgrim",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/ReturnOfGrim"
+    ],
+    [
+     200,
+     "/returnofgrim"
+    ]
+   ]
+  },
+  {
+   "adress": "/comments/feed/",
+   "källa": "wordpress",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/comments/feed/"
+    ],
+    [
+     200,
+     "/"
+    ]
+   ]
+  },
+  {
+   "adress": "/feed/",
+   "källa": "wordpress",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/feed/"
+    ],
+    [
+     200,
+     "/"
+    ]
+   ]
+  },
+  {
+   "adress": "/form/kontakt/",
+   "källa": "wordpress",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/kontakt",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/form/kontakt/"
+    ],
+    [
+     200,
+     "/kontakt"
+    ]
+   ]
+  },
+  {
+   "adress": "/page-sitemap.xml",
+   "källa": "wordpress",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/sitemap.xml",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/page-sitemap.xml"
+    ],
+    [
+     200,
+     "/sitemap.xml"
+    ]
+   ]
+  },
+  {
+   "adress": "/sitemap_index.xml",
+   "källa": "wordpress",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/sitemap.xml",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/sitemap_index.xml"
+    ],
+    [
+     200,
+     "/sitemap.xml"
+    ]
+   ]
+  },
+  {
+   "adress": "/wp-admin/",
+   "källa": "wordpress",
+   "resultat": "borta (avsiktligt)",
+   "steg": 0,
+   "slut": "/wp-admin/",
+   "fel": "",
+   "kedja": [
+    [
+     404,
+     "/wp-admin/"
+    ]
+   ]
+  },
+  {
+   "adress": "/wp-login.php",
+   "källa": "wordpress",
+   "resultat": "borta (avsiktligt)",
+   "steg": 0,
+   "slut": "/wp-login.php",
+   "fel": "",
+   "kedja": [
+    [
+     404,
+     "/wp-login.php"
+    ]
+   ]
+  },
+  {
+   "adress": "/wp-sitemap.xml",
+   "källa": "wordpress",
+   "resultat": "ok",
+   "steg": 1,
+   "slut": "/sitemap.xml",
+   "fel": "",
+   "kedja": [
+    [
+     301,
+     "/wp-sitemap.xml"
+    ],
+    [
+     200,
+     "/sitemap.xml"
+    ]
+   ]
+  }
+ ]
+}

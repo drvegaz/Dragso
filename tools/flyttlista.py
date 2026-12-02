@@ -344,6 +344,22 @@ def write_html(d):
         + "".join(row(r) for r in rows if r["kat"] == k) for k, t in KAT)
     used_pdf = {u for r in rows for u in r["pdf"]}
     pdf_rows = "".join(f'<tr><td><a href="{e(p["url"])}" target="_blank" rel="noopener">{e(p["titel"] or p["url"].rsplit("/", 1)[-1])}</a></td><td>{e(p["datum"])}</td><td>{"länkas från en sida" if p["url"] in used_pdf else "<span class=muted>länkas inte från någon sida</span>"}</td></tr>' for p in sorted(d["pdf"], key=lambda p: p["datum"], reverse=True))
+    # Testet av gamla adresser (tools/omdirigeringar.py), om det har körts.
+    om_file = ROOT / "tools/omdirigeringar.json"
+    om = json.loads(om_file.read_text(encoding="utf-8")) if om_file.exists() else None
+    if om:
+        rs = om["adresser"]
+        bad = [r for r in rs if r["fel"]]
+        lab = {"ok": "Leder rätt", "extern": "Annan webbplats", "borta (avsiktligt)": "Borta med avsikt"}
+        om_rows = "".join(f'<tr><td><code>{e(r["adress"])}</code></td><td>{e(r["källa"])}</td><td>{e(r["slut"])}</td>'
+                          f'<td>{("<span class=st-todo>" + e(r["fel"]) + "</span>") if r["fel"] else "<span class=st-ok>" + e(lab.get(r["resultat"], r["resultat"])) + "</span>"}</td></tr>' for r in rs)
+        om_html = (f'<h2>Gamla adresser <small>({len(rs)} testade {e(om["tid"])})</small></h2>'
+                   f'<p class="muted">Alla sidor i gamla WordPress, alla adresser Google skickar besök till, PDF:erna, QR-koderna och WordPress egna adresser, testade mot {e(om["bas"])}. '
+                   f'<b>{len(rs) - len(bad)} av {len(rs)} leder rätt</b>, högst {max(r["steg"] for r in rs)} steg. '
+                   'Temats demosidor (som aldrig var Dragsös) är borta med avsikt, så att Google släpper dem. Gamla PDF:er leder till senaste versionen.</p>'
+                   f'<details><summary class="muted" style="cursor:pointer">Visa alla {len(rs)} adresser</summary><table><tr><td><b>Gammal adress</b></td><td><b>Källa</b></td><td><b>Leder till</b></td><td><b>Resultat</b></td></tr>{om_rows}</table></details>')
+    else:
+        om_html = ""
     kort_rows = "".join(
         f'<tr><td><code>dragso.se/{e(k["kod"])}</code></td><td><a href="{e(k["till"])}" target="_blank" rel="noopener">{e(re.sub(r"^https?://(www\.)?dragso\.se", "", k["till"]) or k["till"])}</a></td>'
         f'<td>{("<span class=st-ok>" + e(k["ny"]) + "</span>") if k["ny"] else "<span class=st-todo>Ska flyttas</span>"}</td></tr>' for k in d.get("kort", []))
@@ -389,6 +405,8 @@ a {{ color:#1d4f91; }} .st-ok {{ color:var(--ok); font-weight:600; }} .st-todo {
 <div class="tile"><b>{len(d["pdf"])}</b><span>PDF:er i mediebiblioteket</span></div>
 </div>
 {groups}
+{om_html}
+
 <h2>Kortlänkar i QR-koder <small>({len(d.get("kort", []))})</small></h2>
 <p class="muted">Andreas QR-koder pekar på korta adresser som dragso.se/FV2. Alla behåller exakt samma adress på nya sajten, så att ingen kod behöver tryckas om. Felanmälningsformulären (ett per servicehus) blir ett formulär där servicehuset fylls i automatiskt.</p>
 <table><tr><td><b>Kortadress</b></td><td><b>Leder i dag till</b></td><td><b>På nya sajten</b></td></tr>{kort_rows}</table>
