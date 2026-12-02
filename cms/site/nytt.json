@@ -1,5 +1,13 @@
 [
   {
+    "version": "1.20",
+    "date": "3 december 2026",
+    "items": [
+      "<strong>Skräpfilter på formulären.</strong> Inskick som ser ut som reklam eller robotar, till exempel med många länkar, SEO- och kryptoerbjudanden eller text på andra skriftsystem, mejlas inte. De sparas under <span class=\"ui\">Skräp</span> i inkorgen.",
+      "Har ett riktigt meddelande hamnat i Skräp trycker du <span class=\"ui\">Inte skräp</span>. Då flyttas det till Nya och mejlas som vanligt. Du kan också flytta ett inskick till Skräp själv."
+    ]
+  },
+  {
     "version": "1.19.2",
     "date": "2 december 2026",
     "items": [

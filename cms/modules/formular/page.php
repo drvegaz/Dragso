@@ -40,7 +40,7 @@
   .imgs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
   .imgs img{height:120px;border:1px solid #E4E0D9;display:block}
   .badge{font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
-  .st-ny{background:#FEE2E2;color:#991B1B}.st-hanterad{background:#DCFCE7;color:#166534}.st-warn{background:#FEF3C7;color:#92400E}
+  .st-skräp{background:#F3F4F6;color:#4B5563}.spam{color:#6B7280;font-size:13px;margin:0 0 8px}.st-ny{background:#FEE2E2;color:#991B1B}.st-hanterad{background:#DCFCE7;color:#166534}.st-warn{background:#FEF3C7;color:#92400E}
   .top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 12px}
   .top .no{font-weight:700}
   .tools{display:flex;gap:4px;margin-left:auto}
@@ -87,7 +87,7 @@
     <div class="bar" id="formChips"></div>
     <div class="bar" style="margin:12px 0">
       <label for="filter" style="margin:0">Visa</label>
-      <select id="filter" style="width:auto"><option value="">Alla</option><option value="ny">Nya</option><option value="hanterad">Hanterade</option></select>
+      <select id="filter" style="width:auto"><option value="">Alla</option><option value="ny">Nya</option><option value="hanterad">Hanterade</option><option value="skräp">Skräp</option></select>
     </div>
     <div id="entries" style="display:grid;gap:8px"><p class="empty">Hämtar…</p></div>
     <p class="hint" id="keep"></p>
@@ -146,8 +146,11 @@ function renderInbox() {
     return `<button type="button" class="chip" data-f="${esc(id)}" aria-pressed="${id === inboxForm}">${esc(formTitle(id))}${n ? `<span class="count">${n}</span>` : ''}</button>`;
   }).join('');
   const filter = $('filter').value;
-  const list = (entries[inboxForm] || []).filter(e => !filter || e.status === filter);
-  if (!list.length) { $('entries').innerHTML = `<p class="empty">${filter === 'ny' ? 'Inga nya inskick.' : 'Inga inskick ännu.'}</p>`; return; }
+  // Skräp (1.20) visas bara under filtret Skräp, inte bland Alla.
+  const list = (entries[inboxForm] || []).filter(e => filter ? e.status === filter : e.status !== 'skräp');
+  const nSkrap = (entries[inboxForm] || []).filter(e => e.status === 'skräp').length;
+  $('filter').querySelector('[value="skräp"]').textContent = nSkrap ? `Skräp (${nSkrap})` : 'Skräp';
+  if (!list.length) { $('entries').innerHTML = `<p class="empty">${filter === 'ny' ? 'Inga nya inskick.' : filter === 'skräp' ? 'Inget skräp. Inskick som ser ut som reklam eller robotar hamnar här och mejlas inte.' : 'Inga inskick ännu.'}</p>`; return; }
   $('entries').innerHTML = list.map(e => {
     const sum = e.values.filter(v => v.value && v.type !== 'textarea').slice(0, 3).map(v => v.value).join(' · ');
     const email = e.values.find(v => v.type === 'email' && v.value)?.value;
@@ -158,13 +161,17 @@ function renderInbox() {
     return `<article class="entry${e.status === 'ny' ? ' new' : ''}" data-id="${esc(e.id)}">
       <button type="button" data-act="toggle" aria-expanded="${isOpen}">
         <span class="when">${when(e.created)}</span><span class="sum">${esc(sum)}</span>
-        <span>${e.mailed ? '' : '<span class="badge st-warn" title="Mejlet till mottagarna gick inte iväg – inskicket finns bara här">Ej mejlat</span> '}<span class="badge st-${e.status}">${e.status === 'ny' ? 'Ny' : 'Hanterad'}</span></span>
+        <span>${e.mailed || e.status === 'skräp' ? '' : '<span class="badge st-warn" title="Mejlet till mottagarna gick inte iväg – inskicket finns bara här">Ej mejlat</span> '}<span class="badge st-${e.status}">${{ ny: 'Ny', hanterad: 'Hanterad', 'skräp': 'Skräp' }[e.status] || e.status}</span></span>
       </button>
       ${isOpen ? `<div class="body">
+        ${e.status === 'skräp' ? `<p class="spam">Sorterat som skräp: ${esc(e.spam || '')}. Det har inte mejlats.</p>` : ''}
         <dl>${e.values.map(v => `<dt>${esc(v.label)}</dt><dd>${val(v)}</dd>`).join('')}</dl>
         ${e.files.length ? `<div class="imgs">${e.files.map(f => { const u = `api.php?action=form_file&form=${encodeURIComponent(e.form)}&file=${encodeURIComponent(f.file)}`; return `<a href="${u}" target="_blank" rel="noopener"><img src="${u}" alt="${esc(f.label)}"></a>`; }).join('')}</div>` : ''}
         <div class="bar">
-          <button class="btn sm" type="button" data-act="status">${e.status === 'ny' ? 'Markera som hanterad' : 'Markera som ny'}</button>
+          ${e.status === 'skräp'
+            ? '<button class="btn sm" type="button" data-act="notspam">Inte skräp – flytta till Nya och mejla</button>'
+            : `<button class="btn sm" type="button" data-act="status">${e.status === 'ny' ? 'Markera som hanterad' : 'Markera som ny'}</button>
+               <button class="btn sm" type="button" data-act="spam">Skräp</button>`}
           ${email ? `<a class="btn sm" href="mailto:${esc(email)}?subject=${encodeURIComponent('Sv: ' + e.title)}">Svara med e-post</a>` : ''}
           <button class="btn sm del" type="button" data-act="delete" style="margin-left:auto">Ta bort</button>
         </div>
@@ -181,6 +188,8 @@ $('entries').onclick = async (ev) => {
   try {
     if (b.dataset.act === 'toggle') { open.has(id) ? open.delete(id) : open.add(id); }
     if (b.dataset.act === 'status') Object.assign(e, (await api('form_entry', { form: e.form, id, status: e.status === 'ny' ? 'hanterad' : 'ny' })).entry);
+    if (b.dataset.act === 'notspam') { Object.assign(e, (await api('form_entry', { form: e.form, id, status: 'ny' })).entry); $('filter').value = ''; }
+    if (b.dataset.act === 'spam') Object.assign(e, (await api('form_entry', { form: e.form, id, status: 'skräp' })).entry);
     if (b.dataset.act === 'delete') {
       if (!confirm('Ta bort inskicket? Det går inte att ångra.')) return;
       await api('form_entry', { form: e.form, id, delete: true });

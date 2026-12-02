@@ -47,7 +47,11 @@ return [
         json_out(['ok' => true]);
       }
       $e = form_entry_read($form, $id);
-      $e['status'] = ($in['status'] ?? '') === 'hanterad' ? 'hanterad' : 'ny';
+      $wasSpam = ($e['status'] ?? '') === 'skräp';
+      $e['status'] = in_array($in['status'] ?? '', ['hanterad', 'skräp'], true) ? $in['status'] : 'ny';
+      // "Inte skräp": mejla det i efterhand, som om det kommit in nu.
+      if ($wasSpam && $e['status'] !== 'skräp') { unset($e['spam']); if (empty($e['mailed'])) $e['mailed'] = form_mail_saved($e); }
+      if ($e['status'] === 'skräp' && !$wasSpam) $e['spam'] = 'Markerat som skräp i CMS:et';
       form_entry_write($e);
       json_out(['ok' => true, 'entry' => $e]);
     }

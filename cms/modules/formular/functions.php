@@ -171,6 +171,42 @@ function form_token_error(string $id, string $token): ?string {
   return null;
 }
 
+// ---- Skräpfilter (1.20) ----
+// Robotar som klarar skräpfällan och tidsspärren skickar ändå reklam: länkar, SEO- och kryptoerbjudanden och text på
+// andra skriftsystem. Sådana inskick sparas som skräp (status 'skräp') och mejlas inte, så att ett riktigt meddelande
+// som hamnat fel går att hitta i CMS:et ("Inte skräp" skickar mejlet i efterhand). Besökaren ser samma tack som vanligt.
+const FORM_SPAM_ORD = ['seo', 'backlink', 'backlinks', 'bitcoin', 'crypto', 'cryptocurrency', 'casino', 'viagra', 'cialis', 'porn',
+  'forex', 'loan', 'loans', 'betting', 'escort', 'nft', 'airdrop', 'whatsapp', 'telegram', 'guest post', 'link building',
+  'search engine', 'google ranking', 'rank your', 'first page of google', 'web design', 'website design', 'traffic to your',
+  'marketing services', 'lead generation', 'unsubscribe', 'investment opportunity', 'make money', 'earn money'];
+const FORM_SPAM_STARKA = ['viagra', 'cialis', 'casino', 'porn', 'escort', 'backlink', 'backlinks', 'bitcoin'];
+
+// null = ser ut som ett riktigt inskick, annars orsaken (visas i CMS:et). $rows = [[fält, värde], …].
+function form_spam_reason(array $rows): ?string {
+  $all = '';
+  foreach ($rows as [$field, $v]) {
+    $v = (string)$v;
+    if ($v === '') continue;
+    $all .= "\n" . $v;
+    // Länk i ett kort fält (namn, plats, ämne): det skriver ingen människa.
+    if (in_array($field['type'], ['text', 'select'], true) && preg_match('~https?://|www\.\S+\.\w{2,}~i', $v))
+      return 'Länk i fältet "' . rtrim($field['label'], ' :') . '"';
+  }
+  if (preg_match('~<a\s|\[url[=\]]|\[link[=\]]~i', $all)) return 'Länk skriven som HTML eller BBCode';
+  $links = preg_match_all('~https?://|www\.\S+\.\w{2,}~i', $all);
+  if ($links >= 3) return "$links länkar i texten";
+  // Mest ett annat skriftsystem än latinska bokstäver (kyrilliska, kinesiska, arabiska …).
+  $letters = preg_match_all('/\p{L}/u', $all);
+  $latin = preg_match_all('/\p{Latin}/u', $all);
+  if ($letters >= 20 && $latin / $letters < 0.5) return 'Texten är mest skriven med andra tecken än svenska, engelska eller tyska';
+  $low = mb_strtolower($all);
+  $hits = array_values(array_filter(FORM_SPAM_ORD, fn($w) => preg_match('/(?<!\p{L})' . preg_quote($w, '/') . '(?!\p{L})/u', $low)));
+  $strong = array_intersect($hits, FORM_SPAM_STARKA);
+  if ($strong) return 'Typiskt spamord: ' . implode(', ', $strong);
+  if (count($hits) >= 2 || ($hits && $links >= 1)) return 'Typiska spamord: ' . implode(', ', $hits) . ($links ? " och $links länk(ar)" : '');
+  return null;
+}
+
 // ---- Inskick ----
 
 // Valen i ett listfält: [värde => text]. Fasta val har texten som värde; dynamiska kommer från webbplatsen.
@@ -256,11 +292,30 @@ function form_submit(array $form, array $post, array $files, array $dynamic = []
     file_put_contents("$dir/$file", $img['data']);
     $entry['files'][] = ['label' => $img['label'], 'file' => $file];
   }
+  // Skräp: sparas men mejlas inte. Besökaren (roboten) får samma svar som vanligt.
+  if ($spam = form_spam_reason($rows)) {
+    $entry['status'] = 'skräp';
+    $entry['spam'] = $spam;
+    form_entry_write($entry);
+    return ['ok' => true, 'errors' => [], 'values' => []];
+  }
   form_entry_write($entry);
 
   $entry['mailed'] = form_mail($form, $entry, $images);
   form_entry_write($entry);
   return ['ok' => true, 'errors' => [], 'values' => []];
+}
+
+// Mejlar ett sparat inskick i efterhand (t.ex. när det markerats som "Inte skräp"). Bilderna läses från disken.
+function form_mail_saved(array $entry): bool {
+  $form = form_get($entry['form']);
+  if (!$form) return false;
+  $images = [];
+  foreach ($entry['files'] as $f) {
+    $path = FORMS_ENTRY_DIR . '/' . $entry['form'] . '/' . $f['file'];
+    if (is_file($path)) $images[] = ['label' => $f['label'], 'data' => (string)file_get_contents($path)];
+  }
+  return form_mail($form, $entry, $images);
 }
 
 function form_mail(array $form, array $entry, array $images): bool {
