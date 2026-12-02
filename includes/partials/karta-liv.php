@@ -5,7 +5,6 @@
   <defs>
     <filter id="liv-moln-f" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="60"/></filter>
     <g id="liv-glitter"><path d="M0 -9 L2.2 -2.2 L9 0 L2.2 2.2 L0 9 L-2.2 2.2 L-9 0 L-2.2 -2.2z"/></g>
-    <g id="liv-mas"><path class="liv-vinge-v" d="M0 0 q-8 -9 -17 -4"/><path class="liv-vinge-h" d="M0 0 q8 -9 17 -4"/></g>
   </defs>
 
   <!-- Molnskugga som driver över ön. -->
@@ -13,13 +12,13 @@
 
   <!-- Glitter på vattnet: västra viken, söder, öster och norr. -->
   <g class="liv-glitter">
-    <use href="#liv-glitter" x="70" y="260" style="--d:0s"/><use href="#liv-glitter" x="190" y="620" style="--d:1.3s"/>
-    <use href="#liv-glitter" x="95" y="960" style="--d:2.6s"/><use href="#liv-glitter" x="210" y="190" style="--d:3.9s"/>
-    <use href="#liv-glitter" x="820" y="1610" style="--d:.7s"/><use href="#liv-glitter" x="1160" y="1650" style="--d:2s"/>
-    <use href="#liv-glitter" x="1580" y="1665" style="--d:3.3s"/><use href="#liv-glitter" x="2260" y="820" style="--d:1s"/>
-    <use href="#liv-glitter" x="2160" y="1010" style="--d:2.3s"/><use href="#liv-glitter" x="2340" y="620" style="--d:3.6s"/>
-    <use href="#liv-glitter" x="880" y="70" style="--d:1.7s"/><use href="#liv-glitter" x="1290" y="45" style="--d:4.2s"/>
-    <use href="#liv-glitter" x="2010" y="120" style="--d:.4s"/><use href="#liv-glitter" x="40" y="1420" style="--d:2.9s"/>
+    <g transform="translate(70 260)"><use href="#liv-glitter" style="--d:0s"/></g><g transform="translate(190 620)"><use href="#liv-glitter" style="--d:1.3s"/></g>
+    <g transform="translate(95 960)"><use href="#liv-glitter" style="--d:2.6s"/></g><g transform="translate(210 190)"><use href="#liv-glitter" style="--d:3.9s"/></g>
+    <g transform="translate(820 1610)"><use href="#liv-glitter" style="--d:.7s"/></g><g transform="translate(1160 1650)"><use href="#liv-glitter" style="--d:2s"/></g>
+    <g transform="translate(1580 1665)"><use href="#liv-glitter" style="--d:3.3s"/></g><g transform="translate(2260 820)"><use href="#liv-glitter" style="--d:1s"/></g>
+    <g transform="translate(2160 1010)"><use href="#liv-glitter" style="--d:2.3s"/></g><g transform="translate(2340 620)"><use href="#liv-glitter" style="--d:3.6s"/></g>
+    <g transform="translate(880 70)"><use href="#liv-glitter" style="--d:1.7s"/></g><g transform="translate(1290 45)"><use href="#liv-glitter" style="--d:4.2s"/></g>
+    <g transform="translate(2010 120)"><use href="#liv-glitter" style="--d:.4s"/></g><g transform="translate(40 1420)"><use href="#liv-glitter" style="--d:2.9s"/></g>
   </g>
 
   <!-- Skärgårdsbåten åker fram och tillbaka in till stan (österut ut ur kartan). Båten i kartbilden täcks med en
@@ -65,9 +64,36 @@
   <g transform="translate(576 1176)"><g class="liv-duk"><path d="M0 0 h18 v12 h-18z" fill="#006aa7"/><path d="M5.5 0 h3.4 v12 h-3.4z M0 4.3 h18 v3.4 h-18z" fill="#fecc00"/></g></g>
   <g transform="translate(592 1182)"><g class="liv-duk" style="--d:-.6s"><path d="M0 0 h18 v12 h-18z" fill="#006aa7"/><path d="M5.5 0 h3.4 v12 h-3.4z M0 4.3 h18 v3.4 h-18z" fill="#fecc00"/></g></g>
 
+  <!-- Två barn som kastar en badboll till varandra på östra stranden (sanden kring x 1920–1950, y 985–1025). -->
+  <g class="liv-badlek">
+    <ellipse class="liv-boll-skugga" cx="0" cy="0" rx="3.4" ry="1.3" fill="rgba(0,0,0,.22)"/>
+  <g transform="translate(1929 997) scale(1.5)"><g class="liv-barn liv-barn-a">
+    <ellipse cx="0" cy="0.6" rx="4.2" ry="1.5" fill="rgba(0,0,0,.25)"/>
+    <path d="M-1.4 0 v-4.2 M1.4 0 v-4.2" stroke="#f0bf98" stroke-width="1.7" stroke-linecap="round"/>
+    <rect x="-2.7" y="-9.2" width="5.4" height="5.6" rx="1.6" fill="#e2523b"/>
+    <path class="liv-arm liv-arm-v" d="M-2.5 -8.2 L-4.9 -5" stroke="#f0bf98" stroke-width="1.5" stroke-linecap="round"/>
+    <path class="liv-arm liv-arm-h" d="M2.5 -8.2 L4.9 -5" stroke="#f0bf98" stroke-width="1.5" stroke-linecap="round"/>
+    <circle cx="0" cy="-11.6" r="2.7" fill="#f3c7a2"/>
+    <path d="M-2.8 -11.8 a2.8 2.8 0 0 1 5.6 0 q-2.8 -1.2 -5.6 0z" fill="#e8c45a"/>
+  </g></g>
+  <g transform="translate(1946 1026) scale(1.5)"><g class="liv-barn liv-barn-b">
+    <ellipse cx="0" cy="0.6" rx="4.2" ry="1.5" fill="rgba(0,0,0,.25)"/>
+    <path d="M-1.4 0 v-4.2 M1.4 0 v-4.2" stroke="#f0bf98" stroke-width="1.7" stroke-linecap="round"/>
+    <rect x="-2.7" y="-9.2" width="5.4" height="5.6" rx="1.6" fill="#2a6fc4"/>
+    <path class="liv-arm liv-arm-v" d="M-2.5 -8.2 L-4.9 -5" stroke="#f0bf98" stroke-width="1.5" stroke-linecap="round"/>
+    <path class="liv-arm liv-arm-h" d="M2.5 -8.2 L4.9 -5" stroke="#f0bf98" stroke-width="1.5" stroke-linecap="round"/>
+    <circle cx="0" cy="-11.6" r="2.7" fill="#f3c7a2"/>
+    <path d="M-2.8 -11.8 a2.8 2.8 0 0 1 5.6 0 q-2.8 -1.2 -5.6 0z" fill="#6b4423"/>
+  </g></g>
+    <g class="liv-boll"><g class="liv-boll-snurr">
+      <circle r="3.6" fill="#ffd23f"/><path d="M0 0 L0 -3.6 A3.6 3.6 0 0 1 3.6 0Z" fill="#e2523b"/><path d="M0 0 L0 3.6 A3.6 3.6 0 0 1 -3.6 0Z" fill="#2a6fc4"/>
+      <circle r="3.6" fill="none" stroke="rgba(0,0,0,.25)" stroke-width=".5"/><circle cx="-1.2" cy="-1.3" r=".9" fill="#fff" opacity=".8"/>
+    </g></g>
+  </g>
+
   <!-- Måsar som glider i cirklar över vattnet. -->
-  <g class="liv-mas liv-mas1"><use href="#liv-mas"/></g>
-  <g class="liv-mas liv-mas2"><use href="#liv-mas"/></g>
-  <g class="liv-mas liv-mas3"><use href="#liv-mas"/></g>
-  <g class="liv-mas liv-mas4"><use href="#liv-mas"/></g>
+  <g class="liv-mas liv-mas1"><path class="liv-vinge liv-vinge-v" d="M0 0 q-5 -6 -10 -3 q-5 -1 -10 2"/><path class="liv-vinge liv-vinge-h" d="M0 0 q5 -6 10 -3 q5 -1 10 2"/><ellipse class="liv-kropp" cx="0" cy="0.5" rx="2.2" ry="1.4"/></g>
+  <g class="liv-mas liv-mas2"><path class="liv-vinge liv-vinge-v" d="M0 0 q-5 -6 -10 -3 q-5 -1 -10 2"/><path class="liv-vinge liv-vinge-h" d="M0 0 q5 -6 10 -3 q5 -1 10 2"/><ellipse class="liv-kropp" cx="0" cy="0.5" rx="2.2" ry="1.4"/></g>
+  <g class="liv-mas liv-mas3"><path class="liv-vinge liv-vinge-v" d="M0 0 q-5 -6 -10 -3 q-5 -1 -10 2"/><path class="liv-vinge liv-vinge-h" d="M0 0 q5 -6 10 -3 q5 -1 10 2"/><ellipse class="liv-kropp" cx="0" cy="0.5" rx="2.2" ry="1.4"/></g>
+  <g class="liv-mas liv-mas4"><path class="liv-vinge liv-vinge-v" d="M0 0 q-5 -6 -10 -3 q-5 -1 -10 2"/><path class="liv-vinge liv-vinge-h" d="M0 0 q5 -6 10 -3 q5 -1 10 2"/><ellipse class="liv-kropp" cx="0" cy="0.5" rx="2.2" ry="1.4"/></g>
 </svg>
