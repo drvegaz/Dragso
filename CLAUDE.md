@@ -45,10 +45,9 @@ Beslut 2026-11-11: nivå 1 (ny sajt, bokningen orörd). `design/index.html` är 
 (#start, #boende, #orlogsbyn, #camping), bilder i `design/img/` hämtade från dragso.se. Publicerad som artifact
 https://claude.ai/artifact/7HZ6WSghh4ZHsHBLKB1ZBS (privat tills Mattias delar den). Alla Boka-knappar → boka.dragso.se.
 
-Git: github.com/drvegaz/Dragso (privat, push via HTTPS – SSH-nyckel saknas). **Vercel** (noindex) visar en statisk
-export av den riktiga sajten i roten (`/`, `/en/…`) och designförslaget under `/forslag/`. Vercel kör inte PHP, så
-exporten görs lokalt: `php tools/export.php` → `export/` (i git), sedan bygger `build.sh` `public/`. Kör exporten
-efter ändringar i sidor, innehåll eller översättningar, innan push. Redigering fungerar inte på Vercel.
+Git: github.com/drvegaz/Dragso (privat, push via HTTPS – SSH-nyckel saknas). Vercel används inte längre (sedan
+2026-12-02); testsidan är dragso.arcticweb.se. `tools/export.php`, `export/`, `build.sh` och `vercel.json` är rester
+från Vercel och behöver inte köras eller hållas uppdaterade.
 
 ## Sajten (påbörjad 2026-11-12)
 
@@ -67,7 +66,7 @@ därifrån. Ny sida: lägg till filen + `pages.<namn>` i site.json + raderna i b
 - Språk: cms-core-modulen `sprak` (`lang.php`), `.htaccess` gör `/en/…`. Engelska är översatt (754 texter, via
   AI-flödet) men bara lokalt – `data/site.en.*` och `cms/storage/` ligger inte i git. Första uppladdningen tar med
   dem (`deploy.ps1 -ForstaGangen`).
-- Lediga datum (2026-12-02, samma som På Hörnet): stugsidorna (`includes/cabin.php`) visar en kalender (`assets/js/lediga.js`) som hämtar `/api/lediga.php?stuga=<sida>&m=YYYY-MM`. Den läser bokningens `loadPoolCalendar` och sparar svaret en timme i `cms/storage/lediga/`. Sida → kategori i `includes/lediga.php` (ÖRLOGSBY, STUGSVIT, SS7, SS6, CS4, CS3, CS2, CS16, VHEM; Husbåten har ingen). Tolv månader, pris per natt, gult = sista lediga. Leverantören gav OK för På Hörnet 2026-12-01; bekräfta att det gäller Dragsö också innan skarpt. På Vercel (ingen PHP) visar kalendern "se bokningen".
+- Lediga datum (2026-12-02, samma som På Hörnet): stugsidorna (`includes/cabin.php`) visar en kalender (`assets/js/lediga.js`) som hämtar `/api/lediga.php?stuga=<sida>&m=YYYY-MM`. Den läser bokningens `loadPoolCalendar` och sparar svaret en timme i `cms/storage/lediga/`. Sida → kategori i `includes/lediga.php` (ÖRLOGSBY, STUGSVIT, SS7, SS6, CS4, CS3, CS2, CS16, VHEM; Husbåten har ingen). Tolv månader, pris per natt, gult = sista lediga. Leverantören gav OK för På Hörnet 2026-12-01; bekräfta att det gäller Dragsö också innan skarpt.
 - Boka (2026-12-02): `boka.php` bäddar in bokningen (iframe, som gamla /boka-online/ och På Hörnet), och alla Boka-knappar går dit via `dr_url('boka')` (ingen ny flik). `/boka-online` → `/boka` i .htaccess. Bokningen kan inte förvälja stuga eller datum.
 - PROTOTYP Hitta boende (2026-12-02, för Andreas): `/boka-karta` (`boka-karta.php`, `assets/js/boka-karta.js`, `/api/sok.php` → `includes/sok.php`). Datum och gäster → alla kategorier med pris för vistelsen eller orsak (t.ex. Lör-Lör), och lediga platser som prickar på områdeskartan (`assets/img/omradeskarta.jpg`, kopierad från bokningens getMap; koordinater från getAvailablePools). Ca 32 anrop per ny sökning (parallellt, ~7 s), sparas 10 min i `cms/storage/sok/`. Inte i config/meny/sitemap. Boka öppnar dagens bokning (valet kan inte skickas med). Ta bort eller bestäm innan skarpt.
 - FÄRGFÖRSLAG (2026-12-02, Andreas tyckte sajten var för blå): `assets/css/teman.css` + `assets/js/teman.js`, laddas av `dr_head()` bara när sajten inte är skarp. Väljare nere till vänster eller `?tema=sand|skargard|ljus|dragsobla|original` (sparas i localStorage, tvingar ljust läge). När Andreas valt: flytta värdena till :root i site.css (och anpassa mörkt läge), ta bort filerna och raderna i dr_head.
@@ -79,7 +78,7 @@ därifrån. Ny sida: lägg till filen + `pages.<namn>` i site.json + raderna i b
 - Formulär: modulen `formular`, `cms/site/formular-start.json` = "Skicka en förfrågan" och "Felanmälan" (med bild)
   på kontakt.php, utan mottagare
   (inskick sparas bara i CMS:et tills ägaren valt e-post). Bara på svenska – formulärens texter kan inte översättas än
-  (steg 5 i PLAN-sprak.md); den engelska kontaktsidan hänvisar till e-post. I exporten (Vercel) går det inte att skicka.
+  (steg 5 i PLAN-sprak.md); den engelska kontaktsidan hänvisar till e-post.
 - Tyska är tillagd lokalt men dold och oöversatt (5 instruktionsdelar à ca 22 000 tecken).
 - `tools/deploy.ps1 [-Mal strato|onecom] [-Skarpt] [-ForstaGangen]` (WinSCP; sparade webbplatser "strato" (Remote /kunder/dragso = https://dragso.arcticweb.se) och
   "dragso", fyll i Remote per mål) – inte provkörd. -ForstaGangen laddar också upp data/site.json, cms/storage/i18n/
