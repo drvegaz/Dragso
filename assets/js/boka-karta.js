@@ -104,6 +104,25 @@
       `<button type="button" class="sok-prick z-${color(p)}" style="left:${o.x}%;top:${o.y}%" data-id="${esc(p.id)}" data-n="${esc(o.n)}"
         aria-label="${esc(t('plats'))} ${esc(o.n)}, ${esc(tr(p.title))}, ${kr(p.price)}"></button>`)).join('');
     mapBox.classList.toggle('har-urval', !!data);
+    fitDots();
+  };
+
+  // Zooma så att alla synliga prickar får plats (efter sökning, typbyte eller val i listan): det största zoomsteget där
+  // prickarnas ruta ryms i den del av kartan som syns, och centrera. Inga prickar = helt utzoomat.
+  const fitDots = () => {
+    const pts = data.pools.filter(visible).flatMap((p) => p.objects);
+    if (!pts.length) { setZoom(0); return; }
+    const xs = pts.map((o) => o.x), ys = pts.map((o) => o.y);
+    const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    const vw = mapBox.clientWidth - covered(), vh = mapBox.clientHeight, pad = 40;
+    let nz = 0;
+    for (let i = Math.min(zooms.length - 1, 2); i >= 0; i--) {   // högst näst största steget, så att sammanhanget syns
+      const w = mapBox.clientWidth * zooms[i] * base(), h = w * 1694 / 2400;
+      if ((x1 - x0) / 100 * w <= vw - 2 * pad && (y1 - y0) / 100 * h <= vh - 2 * pad) { nz = i; break; }
+    }
+    setZoom(nz);
+    const cx = (x0 + x1) / 200 * img.offsetWidth, cy = (y0 + y1) / 200 * img.offsetHeight;
+    mapBox.scrollTo({ left: cx - vw / 2, top: cy - vh / 2, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   };
 
   const showCard = (btn) => {
