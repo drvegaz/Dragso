@@ -6,7 +6,8 @@ require __DIR__ . '/cms/modules/sprak/lang.php';
 header('Content-Type: application/xml; charset=utf-8');
 $base = rtrim(config()['site_url'], '/');
 $langs = cms_languages_all();
-$pages = array_map(fn($f) => $f === 'index.php' ? '' : basename($f, '.php'), array_keys(config()['pages']));
+require __DIR__ . '/includes/site.php';
+$pages = array_diff(array_map(fn($f) => $f === 'index.php' ? '' : basename($f, '.php'), array_keys(config()['pages'])), DR_HIDDEN_PAGES);
 echo "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\" xmlns:xhtml=\"http://www.w3.org/1999/xhtml\">\n";
 foreach ($pages as $page) {
   foreach ($langs as $l) {

@@ -33,7 +33,8 @@ KEEP = {"omradeskarta", "camping-karlskrona/priser-camping", "aktiviteter/aventy
 # Sidor som Andreas QR-koder leder till (via kortlänkarna nedan, Andreas 2026-12-02). De behåller adress och innehåll.
 QR = {"ankomst-pa-dragso", "returnofgrim", "aktiviteter/sommarprogram", "shuffleboard", "bastuflotte", "baddsoffa"}
 # Andreas kortlänkar (Pretty Links) i QR-koder: dragso.se/<kod>. Alla ska finnas kvar med exakt samma adress.
-# FO1–FO4 skrev Andreas som F01–F04. /form/felanmalan-… är SureForms-formulär som blir ett formulär på nya sajten.
+# FO1–FO4 skrev Andreas som F01–F04. /form/felanmalan-… är SureForms-formulär som blir ett formulär på nya sajten
+# (felanmalan.php). "1" leder till en skärmbild från WordPress och flyttas inte förrän Andreas svarat.
 SHORT = ["HG", "TF", "FC1", "FC2", "FO1", "FO2", "FO3", "FO4", "FV1", "FV2", "FV3", "FV4", "FTT", "FT", "DU", "so",
          "icj1", "review", "ankomst", "sb", "ba", "1", "c"]
 SKIP = {"test", "exempelsida", "footer", "360-2", "social-media"}   # sidor som inte är riktigt innehåll

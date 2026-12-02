@@ -38,6 +38,7 @@ return [
     'kontakt.php' => 'Kontakt',
     'jul-nyar.php' => 'Jul och nyår',
     'boka.php' => 'Boka',
+    'felanmalan.php' => 'Felanmälan',
     'integritet.php' => 'Integritet och cookies',
   ],
   // Vilken del av site.json som hör till vilken sida (grupperna i översättningen).

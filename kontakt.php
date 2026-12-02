@@ -56,6 +56,14 @@ if ($withForm) {
       <?= cms_form_html('felanmalan', ['button_class' => 'btn btn-boka', 'cms_path' => '/cms/']) ?>
     </div>
   </div>
+  <?php elseif ($withForm && $fel && $fel['active'] && $fel['page'] === 'felanmalan.php'): ?>
+  <div class="band band-alt" id="felanmalan">
+    <div class="wrap form-wrap">
+      <h2><?= h($fel['title']) ?></h2>
+      <?php if ($fel['intro'] !== ''): ?><p class="lead"><?= nl2br(h($fel['intro'])) ?></p><?php endif; ?>
+      <p><a class="btn btn-boka" href="<?= h(cms_url('felanmalan')) ?>"><?= h($fel['title']) ?> →</a></p>
+    </div>
+  </div>
   <?php endif; ?>
 
   <div class="band">

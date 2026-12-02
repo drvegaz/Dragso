@@ -373,6 +373,7 @@ body { margin: 0; }
 .cms-form .field-textarea, .cms-form .field-select, .cms-form form > :last-child { grid-column: 1 / -1; }
 .cms-form label { font-weight: 600; font-size: 0.95rem; }
 .cms-form .optional, .cms-form .help { color: var(--muted); font-weight: 400; font-size: 0.85rem; }
+.cms-form .help { display: block; background: none; padding: 0; margin: 0; border-radius: 0; }   /* inte sajtens ruta .help */
 .cms-form input, .cms-form select, .cms-form textarea { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 11px 12px; width: 100%; }
 .cms-form textarea { min-height: 140px; resize: vertical; }
 .cms-form input:focus, .cms-form select:focus, .cms-form textarea:focus { outline: 2px solid var(--hav); outline-offset: 1px; border-color: transparent; }

@@ -1,123 +1,157 @@
 [
-  {
-    "id": "bokningsforfragan",
-    "title": "Skicka en förfrågan",
-    "active": true,
-    "page": "kontakt.php",
-    "intro": "Har du frågor om boende, grupper, bastuflotten eller något annat? Skriv till oss, så svarar vi så snart vi kan. Det här är en förfrågan, inte en bokning.",
-    "recipients": [],
-    "subject": "Förfrågan via webbplatsen: {typ}",
-    "button": "Skicka förfrågan",
-    "success": "Tack! Vi har fått din förfrågan och svarar så snart vi kan.",
-    "fields": [
-      {
-        "id": "namn",
-        "type": "text",
-        "label": "Namn",
-        "required": true
-      },
-      {
-        "id": "epost",
-        "type": "email",
-        "label": "E-post",
-        "required": true
-      },
-      {
-        "id": "telefon",
-        "type": "tel",
-        "label": "Telefon"
-      },
-      {
-        "id": "typ",
-        "type": "select",
-        "label": "Vad gäller det?",
-        "required": true,
-        "options": [
-          "Stuga",
-          "Campingplats eller ställplats",
-          "Bastuflotten",
-          "Grupp, förening eller företag",
-          "Annat"
-        ]
-      },
-      {
-        "id": "datum",
-        "type": "text",
-        "label": "Datum",
-        "placeholder": "Till exempel 4–7 juli",
-        "help": "När vill du komma, och hur länge?"
-      },
-      {
-        "id": "antal",
-        "type": "text",
-        "label": "Antal personer"
-      },
-      {
-        "id": "meddelande",
-        "type": "textarea",
-        "label": "Meddelande",
-        "required": true
-      }
+ {
+  "id": "bokningsforfragan",
+  "title": "Skicka en förfrågan",
+  "active": true,
+  "page": "kontakt.php",
+  "intro": "Har du frågor om boende, grupper, bastuflotten eller något annat? Skriv till oss, så svarar vi så snart vi kan. Det här är en förfrågan, inte en bokning.",
+  "recipients": [],
+  "subject": "Förfrågan via webbplatsen: {typ}",
+  "button": "Skicka förfrågan",
+  "success": "Tack! Vi har fått din förfrågan och svarar så snart vi kan.",
+  "fields": [
+   {
+    "id": "namn",
+    "type": "text",
+    "label": "Namn",
+    "required": true
+   },
+   {
+    "id": "epost",
+    "type": "email",
+    "label": "E-post",
+    "required": true
+   },
+   {
+    "id": "telefon",
+    "type": "tel",
+    "label": "Telefon"
+   },
+   {
+    "id": "typ",
+    "type": "select",
+    "label": "Vad gäller det?",
+    "required": true,
+    "options": [
+     "Stuga",
+     "Campingplats eller ställplats",
+     "Bastuflotten",
+     "Grupp, förening eller företag",
+     "Annat"
     ]
-  },
-  {
-    "id": "felanmalan",
-    "title": "Felanmälan",
-    "active": true,
-    "page": "kontakt.php",
-    "intro": "Är något trasigt i din stuga, på din plats eller i servicehuset? Berätta, så åtgärdar vi det så snart vi kan. Vid akuta fel, till exempel vattenläcka eller strömavbrott, ring receptionen direkt.",
-    "recipients": [],
-    "subject": "Felanmälan: {var}",
-    "button": "Skicka felanmälan",
-    "success": "Tack! Vi har fått din felanmälan och tittar på det så snart vi kan.",
-    "fields": [
-      {
-        "id": "namn",
-        "type": "text",
-        "label": "Namn",
-        "required": true
-      },
-      {
-        "id": "telefon",
-        "type": "tel",
-        "label": "Telefon",
-        "required": true,
-        "help": "Så att vi kan nå dig om vi har frågor."
-      },
-      {
-        "id": "var",
-        "type": "text",
-        "label": "Stuga eller plats",
-        "required": true,
-        "placeholder": "Till exempel stuga 34 eller plats B12"
-      },
-      {
-        "id": "vad",
-        "type": "select",
-        "label": "Vad gäller det?",
-        "required": true,
-        "options": [
-          "El",
-          "Vatten eller avlopp",
-          "Värme eller kyla",
-          "Wifi",
-          "Städning",
-          "Servicehuset",
-          "Annat"
-        ]
-      },
-      {
-        "id": "beskrivning",
-        "type": "textarea",
-        "label": "Beskriv felet",
-        "required": true
-      },
-      {
-        "id": "bild",
-        "type": "image",
-        "label": "Bild",
-        "help": "Ta gärna en bild av felet."
-      }
+   },
+   {
+    "id": "datum",
+    "type": "text",
+    "label": "Datum",
+    "placeholder": "Till exempel 4–7 juli",
+    "help": "När vill du komma, och hur länge?"
+   },
+   {
+    "id": "antal",
+    "type": "text",
+    "label": "Antal personer"
+   },
+   {
+    "id": "meddelande",
+    "type": "textarea",
+    "label": "Meddelande",
+    "required": true
+   }
+  ]
+ },
+ {
+  "id": "felanmalan",
+  "title": "Felanmälan",
+  "active": true,
+  "page": "felanmalan.php",
+  "intro": "Är något trasigt, slut eller inte städat? Berätta, så åtgärdar vi det så snart vi kan. Vid akuta fel, till exempel vattenläcka eller strömavbrott, ring receptionen direkt.",
+  "recipients": [],
+  "subject": "Felanmälan: {plats} – {vad}",
+  "button": "Skicka felanmälan",
+  "success": "Tack! Receptionen har fått din felanmälan och tittar på det så snart vi kan.",
+  "fields": [
+   {
+    "id": "plats",
+    "type": "select",
+    "label": "Var är det?",
+    "required": true,
+    "options": [
+     "Östra servicehuset nr 1 (gamla)",
+     "Östra servicehuset nr 2",
+     "Östra servicehuset nr 3",
+     "Östra servicehuset nr 4",
+     "Centrala servicehuset FC1",
+     "Centrala servicehuset FC2",
+     "Västra servicehuset nr 1",
+     "Västra servicehuset nr 2",
+     "Västra servicehuset nr 3",
+     "Västra servicehuset nr 4",
+     "Stuga",
+     "Campingplats",
+     "Annan plats"
     ]
-  }
+   },
+   {
+    "id": "vad",
+    "type": "select",
+    "label": "Vad gäller det?",
+    "required": true,
+    "options": [
+     "Toalett",
+     "Dusch",
+     "Tvättmaskin",
+     "Torktumlare",
+     "Kortläsare",
+     "El",
+     "Vatten eller avlopp",
+     "Värme eller kyla",
+     "Wifi",
+     "Annat"
+    ]
+   },
+   {
+    "id": "problem",
+    "type": "select",
+    "label": "Vad har hänt?",
+    "required": true,
+    "options": [
+     "Toalettpapper slut",
+     "Behöver städas",
+     "Inget varmvatten",
+     "Något är trasigt",
+     "Annat"
+    ]
+   },
+   {
+    "id": "nummer",
+    "type": "text",
+    "label": "Nummer",
+    "help": "Numret på duschen, toaletten, maskinen, stugan eller platsen, om det finns ett.",
+    "placeholder": "Till exempel dusch 3 eller stuga 34"
+   },
+   {
+    "id": "beskrivning",
+    "type": "textarea",
+    "label": "Beskriv gärna mer"
+   },
+   {
+    "id": "bild",
+    "type": "image",
+    "label": "Bild",
+    "help": "Ta gärna en bild av felet."
+   },
+   {
+    "id": "namn",
+    "type": "text",
+    "label": "Namn"
+   },
+   {
+    "id": "telefon",
+    "type": "tel",
+    "label": "Telefon",
+    "help": "Om vi behöver nå dig."
+   }
+  ]
+ }
 ]

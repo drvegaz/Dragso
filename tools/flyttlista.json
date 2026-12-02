@@ -1,5 +1,5 @@
 {
- "skapad": "2026-12-02 15:01",
+ "skapad": "2026-12-02 15:09",
  "sidor": [
   {
    "path": "",
@@ -808,7 +808,7 @@
    "ord": 151,
    "till": "/kontakt",
    "hur": "301",
-   "andel": 7,
+   "andel": 6,
    "kat": "behalls",
    "status": "bygga",
    "kvar": [
@@ -1060,7 +1060,7 @@
    "ord": 479,
    "till": "/kontakt",
    "hur": "301",
-   "andel": 9,
+   "andel": 8,
    "kat": "behalls",
    "status": "bygga",
    "kvar": [
@@ -2088,11 +2088,11 @@
    "ord": 116,
    "till": "/kontakt",
    "hur": "301",
-   "andel": 16,
+   "andel": 14,
    "kat": "ihop",
    "status": "delvis",
    "kvar": [
-    "text 16 %"
+    "text 14 %"
    ],
    "bilder": [],
    "saknas": [],
@@ -2864,107 +2864,107 @@
   {
    "kod": "HG",
    "till": "https://www.dragso.se/returnofgrim/",
-   "ny": ""
+   "ny": "/returnofgrim"
   },
   {
    "kod": "TF",
    "till": "https://www.dragso.se/form/felanmalan-allman/",
-   "ny": ""
+   "ny": "/felanmalan"
   },
   {
    "kod": "FC1",
    "till": "https://www.dragso.se/form/felanmalan-centrala-servicehuset-fc1/",
-   "ny": ""
+   "ny": "/felanmalan?plats=c1"
   },
   {
    "kod": "FC2",
    "till": "https://www.dragso.se/form/felanmalan-centrala-servicehuset/",
-   "ny": ""
+   "ny": "/felanmalan?plats=c2"
   },
   {
    "kod": "FO1",
    "till": "https://www.dragso.se/form/felanmalan-ostra-gamla-servicehuset/",
-   "ny": ""
+   "ny": "/felanmalan?plats=o1"
   },
   {
    "kod": "FO2",
    "till": "https://www.dragso.se/form/felanmalan-ostra-servicehuset-nr2/",
-   "ny": ""
+   "ny": "/felanmalan?plats=o2"
   },
   {
    "kod": "FO3",
    "till": "https://www.dragso.se/form/felanmalan-vastra-servicehuset-nr3-2/",
-   "ny": ""
+   "ny": "/felanmalan?plats=o3"
   },
   {
    "kod": "FO4",
    "till": "https://www.dragso.se/form/felanmalan-ostra-servicehuset-nr4/",
-   "ny": ""
+   "ny": "/felanmalan?plats=o4"
   },
   {
    "kod": "FV1",
    "till": "https://www.dragso.se/form/felanmalan-vastra-servicehuset-nr1/",
-   "ny": ""
+   "ny": "/felanmalan?plats=v1"
   },
   {
    "kod": "FV2",
    "till": "https://www.dragso.se/form/felanmalan-vastra-servicehuset-nr2/",
-   "ny": ""
+   "ny": "/felanmalan?plats=v2"
   },
   {
    "kod": "FV3",
    "till": "https://www.dragso.se/form/felanmalan-vastra-servicehuset-nr3/",
-   "ny": ""
+   "ny": "/felanmalan?plats=v3"
   },
   {
    "kod": "FV4",
    "till": "https://www.dragso.se/form/felanmalan-vastra-servicehuset-nr4/",
-   "ny": ""
+   "ny": "/felanmalan?plats=v4"
   },
   {
    "kod": "FTT",
    "till": "https://www.dragso.se/form/felanmalan-torktumlare/",
-   "ny": ""
+   "ny": "/felanmalan?vad=tork"
   },
   {
    "kod": "FT",
    "till": "https://www.dragso.se/form/felanmalan-tvattmaskin/",
-   "ny": ""
+   "ny": "/felanmalan?vad=tvatt"
   },
   {
    "kod": "DU",
    "till": "https://www.dragso.se/form/felanmalan-dusch/",
-   "ny": ""
+   "ny": "/felanmalan?vad=dusch"
   },
   {
    "kod": "so",
    "till": "https://www.dragso.se/aktiviteter/sommarprogram/",
-   "ny": ""
+   "ny": "/aktiviteter/sommarprogram"
   },
   {
    "kod": "icj1",
    "till": "https://dragso.se/baddsoffa/",
-   "ny": ""
+   "ny": "/baddsoffa"
   },
   {
    "kod": "review",
    "till": "https://g.page/r/CQUEzT-Km2yUEBM/review",
-   "ny": ""
+   "ny": "https://g.page/r/CQUEzT-Km2yUEBM/review"
   },
   {
    "kod": "ankomst",
    "till": "https://www.dragso.se/ankomst-pa-dragso/",
-   "ny": ""
+   "ny": "/ankomst-pa-dragso"
   },
   {
    "kod": "sb",
    "till": "https://www.dragso.se/shuffleboard/",
-   "ny": ""
+   "ny": "/shuffleboard"
   },
   {
    "kod": "ba",
    "till": "https://www.dragso.se/bastuflotte/",
-   "ny": ""
+   "ny": "/bastuflotte"
   },
   {
    "kod": "1",
@@ -2974,7 +2974,7 @@
   {
    "kod": "c",
    "till": "https://www.dragso.se/bastuflotte?utm_source=Broschyr2025&utm_medium=Bastuflotte&utm_campaign=Broschyr_2025&utm_id=Broschyr_Bastuflotte",
-   "ny": ""
+   "ny": "/bastuflotte?utm_source=Broschyr2025&utm_medium=Bastuflotte&utm_campaign=Broschyr_2025&utm_id=Broschyr_Bastuflotte"
   }
  ],
  "pdf": [

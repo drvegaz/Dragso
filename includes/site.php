@@ -120,9 +120,14 @@ function dr_notices(): array {
   return $out;
 }
 
-// <head> på alla sidor. $titlePath och $summaryPath pekar på sidans titel och beskrivning i innehållet.
-function dr_head(string $titlePath, string $summaryPath): void {
-  $title = (string)dr_get($titlePath);
+// Sidor som inte ska synas i Google eller i sitemap (t.ex. felanmälan, som man når via QR-koder).
+const DR_HIDDEN_PAGES = ['felanmalan'];
+
+// <head> på alla sidor. $titlePath och $summaryPath pekar på sidans titel och beskrivning i innehållet. En sida
+// utan egen text i innehållet (t.ex. felanmälan, där texten finns i formuläret) skickar med texterna direkt.
+function dr_head(string $titlePath, string $summaryPath, ?string $titleText = null, ?string $summaryText = null): void {
+  $title = $titleText ?? (string)dr_get($titlePath);
+  $summary = $summaryText ?? (string)dr_get($summaryPath);
   $name = (string)dr_get('contact.name');
   $full = str_contains($title, 'Dragsö') ? $title : "$title – $name";
   $canonical = rtrim(config()['site_url'], '/') . cms_url();
@@ -130,13 +135,13 @@ function dr_head(string $titlePath, string $summaryPath): void {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title><?= h($full) ?></title>
-<?php if (!dr_is_live()): ?><meta name="robots" content="noindex, nofollow">
+<?php if (!dr_is_live() || in_array(basename((string)($_SERVER['SCRIPT_NAME'] ?? ''), '.php'), DR_HIDDEN_PAGES, true)): ?><meta name="robots" content="noindex, nofollow">
 <?php endif; ?>
-<meta name="description" content="<?= h((string)dr_get($summaryPath)) ?>">
+<meta name="description" content="<?= h($summary) ?>">
 <link rel="canonical" href="<?= h($canonical) ?>">
 <?= cms_hreflang() ?>
 <meta property="og:title" content="<?= h($full) ?>">
-<meta property="og:description" content="<?= h((string)dr_get($summaryPath)) ?>">
+<meta property="og:description" content="<?= h($summary) ?>">
 <meta property="og:image" content="<?= h(rtrim(config()['site_url'], '/') . '/assets/img/hero-on.jpg') ?>">
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <link rel="stylesheet" href="/assets/css/site.css">
