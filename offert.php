@@ -78,7 +78,7 @@ footer a { color:var(--blue-d); }
     <li>QR-koderna fungerar som förut<small>Samma korta adresser. Felanmälan blir ett formulär i stället för 14, med servicehuset ifyllt från koden och möjlighet att bifoga foto.</small></li>
     <li>Lediga datum och priser på varje stugsida<small>Direkt från bokningen, tolv månader framåt.</small></li>
     <li>Bilder, planlösningar och 360° inifrån stugorna<small>Allt från dagens sajt följer med.</small></li>
-    <li>Engelska och tyska<small>Tyska är den största chansen till fler besök från Google.</small></li>
+    <li>Engelska och tyska<small>Hela sajten översatt till båda språken. Tyska är den största chansen till fler besök från Google.</small></li>
     <li>CMS där du ändrar allt själv<small>Texter, bilder (med bildbibliotek), gallerier, formulär, Google-titlar, banners och översättningar. Besöksstatistik utan cookies.</small></li>
     <li>Egen sökning på sajten när paxess API kommer<small>Datum och gäster, och en karta över området med lediga platser och stugor.</small></li>
     <li>Själva bytet<small>Nya sajten ut på dragso.se, kontroll av formulär och e-post, och vi följer Search Console de första veckorna. Gamla WordPress sparas som reserv.</small></li>
@@ -94,6 +94,7 @@ footer a { color:var(--blue-d); }
 
   <h2>Det som tas separat</h2>
   <ul class="list extra">
+    <li>Granskning av den tyska översättningen<small>Översättningen ingår, men inte att någon med tyska som modersmål läser igenom den. Det är mycket text och inget jag gör själv. Vill du ha det tar vi in en granskare och du får priset innan.</small></li>
     <li>Större nya funktioner som inte står ovan<small>Med pris klart i förväg, så det blir aldrig en överraskning.</small></li>
   </ul>
 
