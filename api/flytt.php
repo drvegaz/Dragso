@@ -16,6 +16,7 @@ if (!$user) $out(['fel' => 'Länken saknas eller är ogiltig.'], 403);
 
 $plan = require __DIR__ . '/../includes/flytt-plan.php';
 $ids = [...array_column($plan['fragor'], 'id'), 'offert'];   // 'offert' = ja till priset på offert.php
+$ids = [...$ids, ...array_map(fn($t) => 'titel-' . $t['sida'], require __DIR__ . '/../includes/titlar.php')];   // förslagen på Google-titlar
 $file = FLYTT_DIR . '/svar.json';
 $filesDir = FLYTT_DIR . '/filer';
 $load = fn() => is_file($file) ? (json_decode((string)file_get_contents($file), true) ?: []) : [];

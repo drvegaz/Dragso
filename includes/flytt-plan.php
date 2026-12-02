@@ -27,7 +27,7 @@ return [
       ['nasta', 'Bilderna i rätt storlek för mobil och dator', 'Mindre filer och snabbare sidor.', ''],
       ['nasta', 'Fakta om campingen till Google', 'Adress, telefon och öppettider i ett format som Google läser direkt.', ''],
       ['nasta', 'Tysk version', 'Översatt som utkast, visas först när du har sagt ja.', ''],
-      ['nasta', 'Nya Google-titlar för de stora sidorna', 'Förslag som du godkänner.', ''],
+      ['vantar', 'Nya Google-titlar för de stora sidorna', '14 förslag utifrån Search Console. Godkänn eller ändra dem längre upp på sidan.', '/flytt#titlar'],
       ['nasta', 'Gallerier som du kan ändra själv', 'Lägga till, ta bort och flytta bilder på stugsidorna i redigeringsläget.', ''],
     ]],
     ['rubrik' => 'Bytet', 'punkter' => [

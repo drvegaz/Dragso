@@ -72,6 +72,17 @@ h1 { font-size:clamp(2rem,5vw,2.8rem); } h2 { font-size:1.55rem; margin:52px 0 6
 .reply { background:var(--blue-s); border-radius:8px; padding:12px 16px; margin-top:10px; }
 .reply b { font-size:.85rem; color:var(--blue-d); } .reply p { margin:4px 0 0; color:var(--ink); }
 .reply a { color:var(--blue-d); }
+.t-stat { margin:4px 0 10px; font-size:.88rem; color:var(--muted); }
+.serp-par { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+@media (max-width:760px) { .serp-par { grid-template-columns:1fr; } }
+.serp { display:grid; gap:3px; padding:12px 14px; border:1px solid var(--line); border-radius:8px; background:#fff; font-family:Arial, sans-serif; }
+.serp.nu { background:#fafbfc; opacity:.8; }
+.serp-lab { font:700 .72rem "Figtree",sans-serif; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin-bottom:2px; }
+.serp-url { font-size:.8rem; color:#4d5156; }
+.serp-t { font-size:1.15rem; line-height:1.3; color:#1a0dab; }
+.serp-d { font-size:.86rem; line-height:1.45; color:#4d5156; }
+.t-why { font-size:.9rem; color:var(--ink); margin:10px 0; }
+.q.titel h3 small { font:400 .85rem "Figtree",sans-serif; color:var(--muted); }
 footer { max-width:980px; margin:56px auto 0; padding:20px 20px 60px; color:var(--muted); font-size:.88rem; border-top:1px solid var(--line); }
 </style>
 </head>
@@ -111,6 +122,32 @@ footer { max-width:980px; margin:56px auto 0; padding:20px 20px 60px; color:var(
   </section>
   <?php endforeach; ?>
 
+  <h2 id="titlar">Förslag på Google-titlar</h2>
+  <p class="lead">Så här kan de stora sidorna se ut i Google. Förslagen bygger på vad folk söker på enligt Search Console. Tryck på <b>Använd förslaget</b> om det är bra, eller skriv din egen titel och text i rutan. Inget ändras på sajten förrän du har svarat. Efteråt ändrar du titlarna själv med knappen Google i redigeringsläget.</p>
+  <?php foreach (require __DIR__ . '/includes/titlar.php' as $t):
+    $id = 'titel-' . $t['sida']; $s = $svar[$id] ?? []; $done = trim((string)($s['text'] ?? '')) !== '';
+    $pg = (array)dr_get('pages.' . $t['sida']);
+    $pt = (string)($pg['title'] ?? '');   // samma regel som dr_head(): egen Google-titel, annars "Sidans titel – Dragsö Camping & Stugby"
+    $nuTitel = trim((string)($pg['seoTitle'] ?? '')) ?: (str_contains($pt, 'Dragsö') ? $pt : $pt . ' – ' . dr_get('contact.name'));
+    $url = 'dragso.se' . ($t['adress'] === '/' ? '' : ' › ' . str_replace('/', ' › ', trim($t['adress'], '/'))); ?>
+  <section class="q titel<?= $done ? ' done' : '' ?>" data-id="<?= h($id) ?>">
+    <div class="q-head"><h3><?= h((string)($pg['title'] ?? $t['sida'])) ?> <small><?= h($t['adress']) ?></small></h3><span class="chip <?= $done ? 'ok' : 'wait' ?>"><?= $done ? 'Besvarad' : 'Väntar på svar' ?></span></div>
+    <p class="t-stat"><?= number_format($t['visningar'], 0, ',', ' ') ?> visningar i Google · <?= h($t['ctr']) ?> klickar · plats <?= h($t['pos']) ?> i snitt</p>
+    <div class="serp-par">
+      <div class="serp"><span class="serp-lab">Förslag</span><span class="serp-url"><?= h($url) ?></span><span class="serp-t"><?= h($t['titel']) ?></span><span class="serp-d"><?= h($t['text']) ?></span></div>
+      <div class="serp nu"><span class="serp-lab">I dag på nya sajten</span><span class="serp-url"><?= h($url) ?></span><span class="serp-t"><?= h($nuTitel) ?></span><span class="serp-d"><?= h(mb_strimwidth((string)($pg['summary'] ?? ''), 0, 160, '…')) ?></span></div>
+    </div>
+    <p class="t-why"><?= h($t['varfor']) ?></p>
+    <textarea aria-label="Ditt svar: <?= h((string)($pg['title'] ?? '')) ?>" placeholder="Skriv OK om förslaget är bra, eller din egen titel och text."><?= h((string)($s['text'] ?? '')) ?></textarea>
+    <div class="files"></div>
+    <div class="q-foot">
+      <button type="button" class="btn" data-save disabled>Spara</button>
+      <button type="button" class="btn ghost" data-ok>Använd förslaget</button>
+      <span class="saved"><?= !empty($s['tid']) ? 'Senast ändrat av ' . h((string)$s['av']) . ' ' . h($tid($s['tid'])) : '' ?></span>
+    </div>
+  </section>
+  <?php endforeach; ?>
+
   <h2>Var vi är</h2>
   <p class="lead">Hela planen för flytten. Sidorna och bilderna stäms av i <a href="/flyttlista.html">flyttlistan</a>, som uppdateras allteftersom vi flyttar.</p>
   <?php foreach ($plan['steg'] as $g): ?>
@@ -126,10 +163,11 @@ footer { max-width:980px; margin:56px auto 0; padding:20px 20px 60px; color:var(
 <script>
 (() => {
   const qs = document.querySelectorAll('.q');
-  const count = () => {
-    const n = [...qs].filter(q => q.classList.contains('done')).length;
+  const count = () => {   // rutan "frågor besvarade" räknar bara frågorna, inte titelförslagen
+    const fr = [...qs].filter(q => !q.classList.contains('titel'));
+    const n = fr.filter(q => q.classList.contains('done')).length;
     document.querySelector('[data-besvarade]').textContent = n;
-    document.querySelector('[data-fbar]').style.width = Math.round(n / qs.length * 100) + '%';
+    document.querySelector('[data-fbar]').style.width = Math.round(n / fr.length * 100) + '%';
   };
   const show = (q, s) => {
     const done = !!((s.text || '').trim() || (s.filer || []).length);
@@ -156,6 +194,8 @@ footer { max-width:980px; margin:56px auto 0; padding:20px 20px 60px; color:var(
       } catch (e) { fail(q, e.message); btn.disabled = false; }
       btn.textContent = 'Spara';
     });
+    const ok = q.querySelector('[data-ok]');   // titelförslagen: "Använd förslaget" sparar OK direkt
+    if (ok) ok.addEventListener('click', () => { ta.value = 'OK, använd förslaget.'; btn.disabled = false; btn.click(); });
     if (file) file.addEventListener('change', async () => {
       if (!file.files[0]) return;
       const fd = new FormData(); fd.append('id', q.dataset.id); fd.append('fil', file.files[0]);

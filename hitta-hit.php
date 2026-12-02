@@ -6,7 +6,7 @@ $map = 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode('DragsÃ
 ?><!doctype html>
 <html lang="<?= h(cms_lang()) ?>">
 <head>
-<?php dr_head("$p.title", "$p.summary"); ?>
+<?php dr_head("$p.title", "$p.summary", null, null, "$p.seoTitle"); ?>
 </head>
 <body>
 <?php require __DIR__ . '/includes/partials/header.php'; ?>

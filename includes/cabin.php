@@ -34,7 +34,7 @@ $tag360 = '<span class="tag360" aria-hidden="true">360°</span>';
 ?><!doctype html>
 <html lang="<?= h(cms_lang()) ?>">
 <head>
-<?php dr_head("$p.title", "$p.summary"); ?>
+<?php dr_head("$p.title", "$p.summary", null, null, "$p.seoTitle"); ?>
 </head>
 <body>
 <?php require __DIR__ . '/partials/header.php'; ?>
