@@ -323,24 +323,32 @@ body.cms-on .stay { cursor: auto; }
 @media (max-width: 640px) { .help { grid-template-columns: 1fr; } }
 
 /* ---------- Footer ---------- */
-.site-foot { background: var(--foot-bg); color: var(--on-foot); padding-block: 56px 32px; }
-.site-foot .cols { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 32px; }
+.site-foot { background: var(--foot-bg); color: var(--on-foot); padding-block: 44px 24px; }
+.site-foot .cols { display: grid; grid-template-columns: repeat(5, auto); justify-content: space-between; gap: 28px 40px; }
+.site-foot .num { white-space: nowrap; }
 .site-foot h3 { font-size: 1rem; margin-bottom: 10px; }
 .site-foot a { color: var(--on-foot); }
 .site-foot ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; font-size: 0.95rem; }
 .site-foot .muted { opacity: 0.85; font-size: 0.9rem; }   /* läsbart mot den blå sidfoten */
-.site-foot .bottom { margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(127,140,160,0.35); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 0.85rem; opacity: 0.75; }
+.site-foot .bottom { margin-top: 32px; padding-top: 18px; border-top: 1px solid rgba(127,140,160,0.35); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 0.85rem; opacity: 0.75; }
 /* Följ oss och utmärkelser (footer.php). */
-.foot-extra { display: flex; flex-wrap: wrap; gap: 32px 72px; margin-top: 40px; padding-top: 32px; border-top: 1px solid rgba(255,255,255,0.18); }
-.site-foot .sociala { display: flex; gap: 10px; }
-.sociala a { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px 9px 10px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,0.45); text-decoration: none; font-weight: 600; }
+.site-foot .foot-nav { grid-template-columns: repeat(2, max-content); column-gap: 28px; }
+/* Följ oss: runda ikoner under kontaktuppgifterna (texten finns för skärmläsare via aria-label). */
+.site-foot .sociala { display: flex; gap: 8px; margin-top: 14px; }
+.sociala a { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.45); }
+.sociala a span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (hover: hover) { .sociala a:hover { background: rgba(255,255,255,0.14); border-color: #ffffff; } }
-.site-foot .utmarkelser { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
-.utmarkelser img { display: block; height: 104px; width: auto; border-radius: 6px; }
+.site-foot .utmarkelser { display: flex; align-items: center; gap: 12px; }
+.utmarkelser img { display: block; height: 64px; width: auto; border-radius: 5px; }
 .utmarkelser li:first-child img { border-radius: 50%; }
-@media (max-width: 480px) { .utmarkelser img { height: 84px; } }
-@media (max-width: 820px) { .site-foot .cols { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 480px) { .site-foot .cols { grid-template-columns: 1fr; } }
+@media (max-width: 1100px) { .site-foot .cols { grid-template-columns: repeat(3, auto); } }
+@media (max-width: 820px) { .site-foot .cols { grid-template-columns: repeat(2, minmax(0, 1fr)); justify-content: stretch; } }
+/* Mobil: Bo hos oss (en spalt) och Våra andra campingar bredvid varandra; resten över hela bredden. */
+@media (max-width: 480px) {
+  .site-foot .cols > :nth-child(1), .site-foot .cols > :nth-child(3), .site-foot .foot-utm { grid-column: 1 / -1; }
+  .site-foot .foot-nav { grid-template-columns: max-content; }
+  .site-foot .cols > :nth-child(3) { order: -1; grid-row: 2; }
+}
 
 .toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--bar); color: var(--on-bar); padding: 10px 16px; border-radius: 8px; font-size: 14px; z-index: 50; max-width: calc(100% - 32px); }
 /* ---------- Rörelse ---------- */
