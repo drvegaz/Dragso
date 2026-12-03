@@ -6,7 +6,9 @@
 // Klick på ett element med data-stat="Namn" (t.ex. Boka-knappen) räknas som en händelse. Utan data-stat räknas också
 // klick på telefonnummer (Ring), e-postadresser (Mejla), sms-nummer (SMS) och länkar till andra webbplatser
 // ("Till värd/första-mappen", t.ex. "Till elev.trossotrafikskola.se/shop").
-// Sidor med adresser som #/priser (en sida som ritas med JavaScript) räknas varje gång adressen byts.
+// Sidor med adresser som #/priser (en sida som ritas med JavaScript) räknas varje gång adressen byts. En webbplats som
+// byter adress med history.pushState (/priser utan omladdning) skickar window.dispatchEvent(new Event('cms:navigate'))
+// efteråt. Bakåt och framåt i webbläsaren räknas av sig själv.
 (() => {
   // Inte i redigeringsläget, inte för automatiserade webbläsare och inte i en ram (en sida inbäddad i en annan).
   if (/[?&]edit\b/.test(location.search) || navigator.webdriver || window.top !== window.self) return;
@@ -29,6 +31,8 @@
   };
   view();
   addEventListener('hashchange', view);
+  addEventListener('popstate', view);
+  addEventListener('cms:navigate', view);
   const eventName = (el) => {
     if (el.dataset.stat) return el.dataset.stat;
     const h = el.getAttribute('href') || '';

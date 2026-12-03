@@ -124,6 +124,12 @@ därifrån. Ny sida: lägg till filen + `pages.<namn>` i site.json + raderna i b
     platser via `/api/sok.php`. `/boka-karta` skickas dit.
   - **Google-titlar:** 14 förslag i `includes/titlar.php`, som Andreas godkänner på /flytt. Därefter läggs de in som
     `pages.<sida>.seoTitle` och `summary`. Alla sidor läser seoTitle.
+  - **Områdeskartan i CMS:et** (2026-12-03): modulen `karta` (`cms/site/modules/karta/`, egen för Dragsö) under *Mer*. Kartbild,
+    punkter (aktiviteter/service: läge, namn, text, ikon, flikar, Läs mer, animation) och platsnummer ligger i site.json → `karta`
+    och ändras genom att dra och klicka på kartan. Sidorna läser via `dr_karta()` (`includes/karta-data.php`); utan `karta` i
+    innehållet används `includes/karta-lager.php` och `includes/platser.json` som förut. `tools/karta-in.php` flyttade in dem
+    (gjort lokalt och på testsidan, med en/de som godkända översättningar, nyckel `karta.punkter.@<id>.namn`). Görs på den
+    skarpa sajten vid bytet. Lediga platser placerar prickarna efter bokningens karta (DR_SOK_KARTA), så en ny kartbild måste ha samma utsnitt.
   - **Tyska:** ett AI-utkast (1 374 texter) ligger i `cms/storage/i18n/de.json` på testsidan, med en kopia i
     `tools/oversattning-de.json`. Språket visas på testsidan. **Vid bytet ska tyskan vara dold** (published: false i
     `cms/storage/i18n/languages.json`) tills Andreas har sagt ja och texten är granskad.
@@ -168,6 +174,10 @@ därifrån. Ny sida: lägg till filen + `pages.<namn>` i site.json + raderna i b
     (`includes/partials/karta-liv.php`, SVG i kartbildens koordinater 2400 × 1694): skärgårdsbåten åker genom sundet in mot
     stan och tillbaka (originalbåten i bilden täcks av en vattenfärgad fläck), segelbåt, motorbåt, flaggor, måsar, glitter,
     molnskugga.
+  - **Öppettider** (2026-12-03): allt från modulen oppettider. `hours` i sidfoten, `includes/partials/hours.php` och JSON-LD;
+    avvikelser (`hoursExceptions`) via `dr_hours_exc()` i `includes/site.php`: veckans dagar under tiderna
+    (`includes/partials/hours-exc.php`, rutan och sidfoten) och banner överst (header.php). Faktarutan på startsidan med
+    `"hours": true` visar dagens tid (`dr_hours_today()`). Info inför ankomst har fortfarande tiderna i texten.
   - **Jul i menyn:** "Jul & nyår" i julröd färg från 1 november till 31 december (`DR_JUL` i `includes/site.php`, ?jul visar
     den). Menyn byter till menyknappen när länkarna inte får plats (`.smal`, `assets/js/site.js`), t.ex. på engelska/tyska.
   - **dragsocamping.com** (egen engelsk WordPress, 54 sidor) ska bort (Andreas 2026-12-02). `dragsocamping.php` ger varje

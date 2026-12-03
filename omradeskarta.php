@@ -28,22 +28,18 @@ $T = $sprak[cms_lang()] ?? $sprak['en'];
 $H = $T['hitta'];
 $t = fn(string $k): string => h($T[$k]);
 require_once __DIR__ . '/includes/sok.php';
-$L = require __DIR__ . '/includes/karta-lager.php';
+// Kartan, punkterna och platsnumren: dr_karta() (includes/karta-data.php), ändras i CMS:et (modulen karta).
+require_once __DIR__ . '/includes/karta-data.php';
+$K = dr_karta();
 $lang = cms_lang();
-$lt = $L['texter'][$lang] ?? $L['texter']['en'];
-$punkter = [];
-foreach ($L['punkter'] as $pt) {
-  if (!empty($pt['kolla'])) continue;
-  [$namn, $text] = $pt[$lang] ?? $pt['en'];
-  $punkter[] = ['id' => $pt['id'], 'x' => $pt['x'], 'y' => $pt['y'], 'lager' => $pt['lager'], 'ikon' => $pt['ikon'],
-    'namn' => $namn, 'text' => $text, 'href' => $pt['sida'] ? dr_url($pt['sida']) : null];
-}
+$lt = $K['texter'];
+$punkter = array_map(fn($pt) => array_diff_key($pt, ['anim' => 1, 'vatten' => 1]), $K['punkter']);
 // Filtren: Allt + lagren utom Lediga platser (som är en egen sida).
 $filter = ['alla' => $H['alla']];
-foreach ($L['flikar'] as $k => $namn) if ($k !== 'lediga') $filter[$k] = $namn[$lang] ?? $namn['en'];
+foreach ($K['flikar'] as $k => $namn) if ($k !== 'lediga') $filter[$k] = $namn[$lang] ?? $namn['en'];
 $lager = isset($filter[$_GET['lager'] ?? '']) ? $_GET['lager'] : 'alla';
 $kartaJs = ['punkter' => $punkter, 'texter' => $lt, 'horn' => DR_SOK_KARTA];
-// Hitta din plats: platsernas läge i includes/platser.json (från bokningens lediga platser, maj 2027).
+// Hitta din plats: platsernas läge (från början bokningens lediga platser, maj 2027; ändras i CMS:et).
 require_once __DIR__ . '/includes/lediga.php';
 $zonPool = ['ELGRÖN' => 'gron', 'ELBLÅ' => 'bla', 'HUSBIL' => 'bla', 'ELLILA' => 'lila', 'HUSBILLI' => 'lila', 'LITENT' => 'orange'];
 $pooler = [];
@@ -51,7 +47,7 @@ foreach ($zonPool as $id => $z) $pooler[$id] = ['typ' => 'plats', 'zon' => $z, '
 $pooler['LITENT']['typ'] = 'talt';
 $pooler['STORTÄLT'] = ['typ' => 'talt', 'zon' => 'lila', 'namn' => $T['plats']['talt']];
 foreach (DR_LEDIGA_POOLER as $sida => $pool) $pooler[$pool] = ['typ' => $pool === 'VHEM' ? 'rum' : 'stuga', 'zon' => 'falu', 'namn' => dr_t("pages.$sida.title"), 'href' => dr_url($sida)];
-$platsJs = ['platser' => json_decode((string)file_get_contents(__DIR__ . '/includes/platser.json'), true), 'pooler' => $pooler,
+$platsJs = ['platser' => $K['platser'], 'pooler' => $pooler,
   'texter' => $T['plats'] + ['telefon' => (string)dr_get('contact.phone'), 'ingen' => $H['ingen']]];
 ?><!doctype html>
 <html lang="<?= h($lang) ?>">
@@ -102,7 +98,7 @@ $platsJs = ['platser' => json_decode((string)file_get_contents(__DIR__ . '/inclu
       </div>
       <div class="sok-karta" tabindex="0" aria-label="<?= $t('kartaAria') ?>" data-tips="<?= h(json_encode(['tva' => $T['tipsTva'], 'ctrl' => $T['tipsCtrl'], 'cmd' => $T['tipsCmd']], JSON_UNESCAPED_UNICODE)) ?>">
         <div class="sok-bild">
-          <img src="/assets/img/omradeskarta.jpg" width="2400" height="1694" alt="<?= $t('kartaAlt') ?>" fetchpriority="high">
+          <img src="<?= h($K['bild']) ?>" width="<?= $K['w'] ?>" height="<?= $K['h'] ?>" alt="<?= $t('kartaAlt') ?>" fetchpriority="high">
           <div class="plats-markor" hidden><span class="plats-markor-text"></span></div>
           <div class="karta-punkter">
             <?php foreach ($punkter as $pt): ?>

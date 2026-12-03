@@ -134,7 +134,8 @@
                 },
                 {
                     "value": "08–16:30",
-                    "label": "receptionen har öppet"
+                    "label": "receptionen har öppet",
+                    "hours": true
                 }
             ],
             "stay": {
@@ -4310,6 +4311,2111 @@
             {
                 "label": "Halloweek",
                 "href": "https://halloweek.se"
+            }
+        ]
+    },
+    "karta": {
+        "bild": "assets/img/omradeskarta.jpg",
+        "punkter": [
+            {
+                "id": "bastuflotte",
+                "x": 18.75,
+                "y": 42.8,
+                "lager": [
+                    "aktiviteter"
+                ],
+                "ikon": "🧖",
+                "anim": "bastu",
+                "vatten": null,
+                "sida": "bastuflotte",
+                "namn": "Bastuflotten",
+                "text": "Vedeldad bastu och badtunna ute på vattnet. Hyr den för familjen, vännerna eller företaget."
+            },
+            {
+                "id": "uthyrning",
+                "x": 20.8,
+                "y": 59,
+                "lager": [
+                    "aktiviteter"
+                ],
+                "ikon": "🛶",
+                "anim": null,
+                "vatten": null,
+                "sida": "uthyrning",
+                "namn": "Kajak, SUP och trampbåt",
+                "text": "Hyr kajak, SUP eller trampbåt vid stranden och paddla ut bland öarna."
+            },
+            {
+                "id": "stranden",
+                "x": 25,
+                "y": 63.8,
+                "lager": [
+                    "aktiviteter"
+                ],
+                "ikon": "🏖️",
+                "anim": "bad",
+                "vatten": "vanster",
+                "sida": null,
+                "namn": "Sandstranden",
+                "text": "Campingens sandstrand med badbrygga, mitt emellan stugorna, restaurangen och uthyrningen."
+            },
+            {
+                "id": "ostra-stranden",
+                "x": 80,
+                "y": 61.4,
+                "lager": [
+                    "aktiviteter"
+                ],
+                "ikon": "🏖️",
+                "anim": "bad",
+                "vatten": "hoger",
+                "sida": null,
+                "namn": "Östra stranden",
+                "text": "En lugnare strand längst bort på Östra, nära tältplatserna."
+            },
+            {
+                "id": "klippbad",
+                "x": 77.5,
+                "y": 14.8,
+                "lager": [
+                    "aktiviteter"
+                ],
+                "ikon": "🪨",
+                "anim": "bad",
+                "vatten": "upp",
+                "sida": null,
+                "namn": "Klippbad",
+                "text": "Släta klippor på öns norra sida, med kvällssol och utsikt över skärgården."
+            },
+            {
+                "id": "jacuzzi",
+                "x": 49.8,
+                "y": 77.9,
+                "lager": [
+                    "aktiviteter"
+                ],
+                "ikon": "♨️",
+                "anim": "bubblor",
+                "vatten": null,
+                "sida": null,
+                "namn": "Jacuzzi",
+                "text": "Varm jacuzzi utomhus vid Östra servicehuset."
+            },
+            {
+                "id": "minigolf",
+                "x": 26.25,
+                "y": 74.1,
+                "lager": [
+                    "aktiviteter"
+                ],
+                "ikon": "⛳",
+                "anim": "golf",
+                "vatten": null,
+                "sida": "aventyrsminigolf",
+                "namn": "Äventyrsminigolf",
+                "text": "18 hål som är en miniatyr av Karlskronas världsarv, med Kungsholms fort och Repslagarbanan."
+            },
+            {
+                "id": "lekplats",
+                "x": 30.75,
+                "y": 74.3,
+                "lager": [
+                    "aktiviteter"
+                ],
+                "ikon": "🛝",
+                "anim": null,
+                "vatten": null,
+                "sida": "aktiviteter",
+                "namn": "Lekplatsen",
+                "text": "Klättra, gunga och lek mitt på campingen, nära restaurangen och minigolfen."
+            },
+            {
+                "id": "restaurang",
+                "x": 22.1,
+                "y": 72.9,
+                "lager": [
+                    "aktiviteter",
+                    "service"
+                ],
+                "ikon": "🍽️",
+                "anim": null,
+                "vatten": null,
+                "sida": "restaurang-butik",
+                "namn": "Restaurang Havsviken och butiken",
+                "text": "Mat med utsikt över vattnet, och butiken för det du behöver under vistelsen."
+            },
+            {
+                "id": "grim",
+                "x": 79.2,
+                "y": 30.1,
+                "lager": [
+                    "aktiviteter"
+                ],
+                "ikon": "🧌",
+                "anim": "troll",
+                "vatten": null,
+                "sida": "skattjakt",
+                "namn": "Skattjakten",
+                "text": "Följ spåren genom skogen. Någonstans där inne bor trollet Grim."
+            },
+            {
+                "id": "skargardsbaten",
+                "x": 54.6,
+                "y": 92.1,
+                "lager": [
+                    "aktiviteter",
+                    "service"
+                ],
+                "ikon": "⛴️",
+                "anim": null,
+                "vatten": null,
+                "sida": "skargardstrafiken",
+                "namn": "Skärgårdsbåten",
+                "text": "Åk båt ut i Karlskronas skärgård. Läs om turerna och var båten går."
+            },
+            {
+                "id": "bryggan",
+                "x": 41.7,
+                "y": 92.1,
+                "lager": [
+                    "service"
+                ],
+                "ikon": "⚓",
+                "anim": null,
+                "vatten": null,
+                "sida": null,
+                "namn": "Bryggan",
+                "text": "Brygga med båtplatser på öns södra sida."
+            },
+            {
+                "id": "service-vastra",
+                "x": 51.7,
+                "y": 26.6,
+                "lager": [
+                    "service"
+                ],
+                "ikon": "🚿",
+                "anim": null,
+                "vatten": null,
+                "sida": null,
+                "namn": "Servicehus Västra",
+                "text": "Toaletter och duschar, tvättmaskin och torktumlare, och kök med diskmaskin och ugn."
+            },
+            {
+                "id": "service-centrala",
+                "x": 35.7,
+                "y": 62,
+                "lager": [
+                    "service"
+                ],
+                "ikon": "🚿",
+                "anim": null,
+                "vatten": null,
+                "sida": null,
+                "namn": "Servicehus Centrala",
+                "text": "Toaletter och duschar, och kök med diskmaskin och ugn."
+            },
+            {
+                "id": "service-ostra",
+                "x": 54.4,
+                "y": 76.7,
+                "lager": [
+                    "service"
+                ],
+                "ikon": "🚿",
+                "anim": null,
+                "vatten": null,
+                "sida": null,
+                "namn": "Servicehus Östra",
+                "text": "Toaletter, duschar och bastu, tvättstuga, diskrum och kök."
+            },
+            {
+                "id": "tomning-vastra",
+                "x": 54.5,
+                "y": 23.2,
+                "lager": [
+                    "service"
+                ],
+                "ikon": "🚐",
+                "anim": null,
+                "vatten": null,
+                "sida": null,
+                "namn": "Tömning för husbil (Västra)",
+                "text": "Töm grå- och svartvatten från husbilen här."
+            },
+            {
+                "id": "tomning-ostra",
+                "x": 51.5,
+                "y": 79.1,
+                "lager": [
+                    "service"
+                ],
+                "ikon": "🚐",
+                "anim": null,
+                "vatten": null,
+                "sida": null,
+                "namn": "Tömning för husbil (Östra)",
+                "text": "Töm grå- och svartvatten från husbilen här."
+            },
+            {
+                "id": "laddplats",
+                "x": 30.6,
+                "y": 63.8,
+                "lager": [
+                    "service"
+                ],
+                "ikon": "⚡",
+                "anim": null,
+                "vatten": null,
+                "sida": null,
+                "namn": "Laddplats för elbil",
+                "text": "Ladda bilen vid Centrala, nära Beach Lounge."
+            },
+            {
+                "id": "parkering-entre",
+                "x": 16.6,
+                "y": 85.7,
+                "lager": [
+                    "service"
+                ],
+                "ikon": "🅿️",
+                "anim": null,
+                "vatten": null,
+                "sida": "hitta-hit",
+                "namn": "Parkering vid entrén",
+                "text": "Parkera här när du kommer, och för besökare."
+            },
+            {
+                "id": "parkering-vastra",
+                "x": 30.4,
+                "y": 43.3,
+                "lager": [
+                    "service"
+                ],
+                "ikon": "🅿️",
+                "anim": null,
+                "vatten": null,
+                "sida": null,
+                "namn": "Parkering Västra",
+                "text": "Parkering nära platserna på västra sidan."
+            },
+            {
+                "id": "parkering-talt",
+                "x": 69.8,
+                "y": 72.3,
+                "lager": [
+                    "service"
+                ],
+                "ikon": "🅿️",
+                "anim": null,
+                "vatten": null,
+                "sida": null,
+                "namn": "Parkering för tältplatserna",
+                "text": "Parkering för tältplatserna T1–T6 på Östra."
+            },
+            {
+                "id": "aterssamling",
+                "x": 13.75,
+                "y": 88.4,
+                "lager": [
+                    "service"
+                ],
+                "ikon": "🟩",
+                "anim": null,
+                "vatten": null,
+                "sida": null,
+                "namn": "Återsamlingsplats",
+                "text": "Samlas här vid brand eller annat larm."
+            }
+        ],
+        "platser": [
+            {
+                "nr": "1",
+                "x": 29.23,
+                "y": 69.99,
+                "pool": "CS3"
+            },
+            {
+                "nr": "2",
+                "x": 29.65,
+                "y": 69.3,
+                "pool": "CS3"
+            },
+            {
+                "nr": "3",
+                "x": 29.86,
+                "y": 68.65,
+                "pool": "CS3"
+            },
+            {
+                "nr": "4",
+                "x": 30.06,
+                "y": 67.9,
+                "pool": "CS3"
+            },
+            {
+                "nr": "5",
+                "x": 30.32,
+                "y": 67.18,
+                "pool": "CS4"
+            },
+            {
+                "nr": "6",
+                "x": 30.32,
+                "y": 66.35,
+                "pool": "CS4"
+            },
+            {
+                "nr": "7",
+                "x": 30.36,
+                "y": 65.57,
+                "pool": "CS4"
+            },
+            {
+                "nr": "8",
+                "x": 29.51,
+                "y": 64.79,
+                "pool": "CS4"
+            },
+            {
+                "nr": "9",
+                "x": 28.88,
+                "y": 64.79,
+                "pool": "CS4"
+            },
+            {
+                "nr": "10",
+                "x": 29.29,
+                "y": 60.82,
+                "pool": "CS2"
+            },
+            {
+                "nr": "11",
+                "x": 37.31,
+                "y": 74.48,
+                "pool": "SS6"
+            },
+            {
+                "nr": "12",
+                "x": 38.18,
+                "y": 75.2,
+                "pool": "SS6"
+            },
+            {
+                "nr": "13",
+                "x": 39.17,
+                "y": 75.8,
+                "pool": "SS6"
+            },
+            {
+                "nr": "14",
+                "x": 38.73,
+                "y": 72.95,
+                "pool": "SS6"
+            },
+            {
+                "nr": "15",
+                "x": 39.67,
+                "y": 73.55,
+                "pool": "SS6"
+            },
+            {
+                "nr": "17",
+                "x": 31.64,
+                "y": 49.92,
+                "pool": "SS7"
+            },
+            {
+                "nr": "18",
+                "x": 31.98,
+                "y": 48.56,
+                "pool": "SS7"
+            },
+            {
+                "nr": "19",
+                "x": 32.54,
+                "y": 47.26,
+                "pool": "SS7"
+            },
+            {
+                "nr": "20",
+                "x": 33.08,
+                "y": 46.13,
+                "pool": "SS7"
+            },
+            {
+                "nr": "21",
+                "x": 33.7,
+                "y": 44.9,
+                "pool": "SS7"
+            },
+            {
+                "nr": "22",
+                "x": 34.33,
+                "y": 43.67,
+                "pool": "SS7"
+            },
+            {
+                "nr": "23",
+                "x": 35.15,
+                "y": 42.51,
+                "pool": "SS7"
+            },
+            {
+                "nr": "24",
+                "x": 35.94,
+                "y": 41.26,
+                "pool": "SS7"
+            },
+            {
+                "nr": "25",
+                "x": 36.94,
+                "y": 39.92,
+                "pool": "SS7"
+            },
+            {
+                "nr": "26",
+                "x": 38.05,
+                "y": 38.7,
+                "pool": "SS7"
+            },
+            {
+                "nr": "27",
+                "x": 36.53,
+                "y": 65.22,
+                "pool": "STUGSVIT"
+            },
+            {
+                "nr": "28",
+                "x": 36.24,
+                "y": 66.45,
+                "pool": "STUGSVIT"
+            },
+            {
+                "nr": "29",
+                "x": 35.96,
+                "y": 67.64,
+                "pool": "STUGSVIT"
+            },
+            {
+                "nr": "30",
+                "x": 35.7,
+                "y": 68.91,
+                "pool": "STUGSVIT"
+            },
+            {
+                "nr": "32",
+                "x": 42.67,
+                "y": 34.4,
+                "pool": "ÖRLOGSBY"
+            },
+            {
+                "nr": "33",
+                "x": 43.78,
+                "y": 33.47,
+                "pool": "ÖRLOGSBY"
+            },
+            {
+                "nr": "34",
+                "x": 44.76,
+                "y": 32.27,
+                "pool": "ÖRLOGSBY"
+            },
+            {
+                "nr": "35",
+                "x": 45.87,
+                "y": 31.14,
+                "pool": "ÖRLOGSBY"
+            },
+            {
+                "nr": "36",
+                "x": 46.9,
+                "y": 30.41,
+                "pool": "ÖRLOGSBY"
+            },
+            {
+                "nr": "37",
+                "x": 47.88,
+                "y": 29.75,
+                "pool": "ÖRLOGSBY"
+            },
+            {
+                "nr": "38",
+                "x": 48.99,
+                "y": 28.75,
+                "pool": "ÖRLOGSBY"
+            },
+            {
+                "nr": "39",
+                "x": 50.19,
+                "y": 27.55,
+                "pool": "ÖRLOGSBY"
+            },
+            {
+                "nr": "41A",
+                "x": 25.67,
+                "y": 63.14,
+                "pool": "VHEM"
+            },
+            {
+                "nr": "42B",
+                "x": 26.72,
+                "y": 63.1,
+                "pool": "VHEM"
+            },
+            {
+                "nr": "43C",
+                "x": 27.56,
+                "y": 63.06,
+                "pool": "VHEM"
+            },
+            {
+                "nr": "44D",
+                "x": 28.31,
+                "y": 63.1,
+                "pool": "VHEM"
+            },
+            {
+                "nr": "101",
+                "x": 36.51,
+                "y": 82.12,
+                "pool": "ELGRÖN"
+            },
+            {
+                "nr": "102",
+                "x": 35.49,
+                "y": 82.19,
+                "pool": "ELGRÖN"
+            },
+            {
+                "nr": "103",
+                "x": 35.02,
+                "y": 81.12,
+                "pool": "ELGRÖN"
+            },
+            {
+                "nr": "104",
+                "x": 34.51,
+                "y": 80.03,
+                "pool": "ELGRÖN"
+            },
+            {
+                "nr": "106",
+                "x": 33.27,
+                "y": 81.36,
+                "pool": "ELGRÖN"
+            },
+            {
+                "nr": "107",
+                "x": 32.78,
+                "y": 80.22,
+                "pool": "ELGRÖN"
+            },
+            {
+                "nr": "108",
+                "x": 32.29,
+                "y": 79.19,
+                "pool": "ELGRÖN"
+            },
+            {
+                "nr": "110",
+                "x": 32.37,
+                "y": 82.72,
+                "pool": "ELGRÖN"
+            },
+            {
+                "nr": "111",
+                "x": 31.9,
+                "y": 81.65,
+                "pool": "ELGRÖN"
+            },
+            {
+                "nr": "112",
+                "x": 31.41,
+                "y": 80.49,
+                "pool": "ELGRÖN"
+            },
+            {
+                "nr": "113",
+                "x": 30.9,
+                "y": 79.56,
+                "pool": "ELGRÖN"
+            },
+            {
+                "nr": "114",
+                "x": 30.43,
+                "y": 78.6,
+                "pool": "ELGRÖN"
+            },
+            {
+                "nr": "115",
+                "x": 29.96,
+                "y": 77.6,
+                "pool": "ELGRÖN"
+            },
+            {
+                "nr": "118",
+                "x": 29.96,
+                "y": 81.72,
+                "pool": "ELGRÖN"
+            },
+            {
+                "nr": "119",
+                "x": 29.46,
+                "y": 80.79,
+                "pool": "ELGRÖN"
+            },
+            {
+                "nr": "120",
+                "x": 29.02,
+                "y": 79.91,
+                "pool": "ELGRÖN"
+            },
+            {
+                "nr": "121",
+                "x": 28.63,
+                "y": 79.08,
+                "pool": "ELGRÖN"
+            },
+            {
+                "nr": "122",
+                "x": 28.15,
+                "y": 78.13,
+                "pool": "ELGRÖN"
+            },
+            {
+                "nr": "123",
+                "x": 27.69,
+                "y": 77.22,
+                "pool": "ELGRÖN"
+            },
+            {
+                "nr": "125",
+                "x": 28.59,
+                "y": 82.07,
+                "pool": "ELGRÖN"
+            },
+            {
+                "nr": "126",
+                "x": 28.09,
+                "y": 81.11,
+                "pool": "ELGRÖN"
+            },
+            {
+                "nr": "127",
+                "x": 27.68,
+                "y": 80.21,
+                "pool": "ELGRÖN"
+            },
+            {
+                "nr": "128",
+                "x": 27.23,
+                "y": 79.34,
+                "pool": "ELGRÖN"
+            },
+            {
+                "nr": "129",
+                "x": 26.77,
+                "y": 78.4,
+                "pool": "ELGRÖN"
+            },
+            {
+                "nr": "131",
+                "x": 26.81,
+                "y": 82.94,
+                "pool": "ELGRÖN"
+            },
+            {
+                "nr": "132",
+                "x": 26.43,
+                "y": 81.89,
+                "pool": "ELGRÖN"
+            },
+            {
+                "nr": "133",
+                "x": 25.96,
+                "y": 80.91,
+                "pool": "ELGRÖN"
+            },
+            {
+                "nr": "134",
+                "x": 25.52,
+                "y": 79.96,
+                "pool": "ELGRÖN"
+            },
+            {
+                "nr": "135",
+                "x": 25.02,
+                "y": 79.08,
+                "pool": "ELGRÖN"
+            },
+            {
+                "nr": "136",
+                "x": 24.63,
+                "y": 78.25,
+                "pool": "ELGRÖN"
+            },
+            {
+                "nr": "138",
+                "x": 25.17,
+                "y": 82.34,
+                "pool": "ELGRÖN"
+            },
+            {
+                "nr": "139",
+                "x": 24.71,
+                "y": 81.34,
+                "pool": "ELGRÖN"
+            },
+            {
+                "nr": "140",
+                "x": 24.32,
+                "y": 80.57,
+                "pool": "ELGRÖN"
+            },
+            {
+                "nr": "141",
+                "x": 23.97,
+                "y": 79.81,
+                "pool": "ELGRÖN"
+            },
+            {
+                "nr": "143",
+                "x": 23.69,
+                "y": 83.25,
+                "pool": "ELGRÖN"
+            },
+            {
+                "nr": "144",
+                "x": 23.24,
+                "y": 82.2,
+                "pool": "ELGRÖN"
+            },
+            {
+                "nr": "145",
+                "x": 22.69,
+                "y": 81.27,
+                "pool": "ELGRÖN"
+            },
+            {
+                "nr": "146",
+                "x": 22.22,
+                "y": 80.26,
+                "pool": "ELGRÖN"
+            },
+            {
+                "nr": "147",
+                "x": 22.59,
+                "y": 83.95,
+                "pool": "ELGRÖN"
+            },
+            {
+                "nr": "148",
+                "x": 22.06,
+                "y": 82.87,
+                "pool": "ELGRÖN"
+            },
+            {
+                "nr": "149",
+                "x": 21.59,
+                "y": 81.87,
+                "pool": "ELGRÖN"
+            },
+            {
+                "nr": "150",
+                "x": 21.09,
+                "y": 80.89,
+                "pool": "ELGRÖN"
+            },
+            {
+                "nr": "151",
+                "x": 20.59,
+                "y": 84,
+                "pool": "ELGRÖN"
+            },
+            {
+                "nr": "152",
+                "x": 20.12,
+                "y": 82.95,
+                "pool": "ELGRÖN"
+            },
+            {
+                "nr": "153",
+                "x": 19.64,
+                "y": 81.9,
+                "pool": "ELGRÖN"
+            },
+            {
+                "nr": "201",
+                "x": 16.58,
+                "y": 90.68,
+                "pool": "HUSBILLI"
+            },
+            {
+                "nr": "202",
+                "x": 17.38,
+                "y": 90.04,
+                "pool": "HUSBILLI"
+            },
+            {
+                "nr": "206",
+                "x": 20.64,
+                "y": 87.82,
+                "pool": "HUSBILLI"
+            },
+            {
+                "nr": "207",
+                "x": 21.46,
+                "y": 86.68,
+                "pool": "ELLILA"
+            },
+            {
+                "nr": "209",
+                "x": 23.4,
+                "y": 85.65,
+                "pool": "ELLILA"
+            },
+            {
+                "nr": "211",
+                "x": 25.35,
+                "y": 85.1,
+                "pool": "ELLILA"
+            },
+            {
+                "nr": "212",
+                "x": 26.39,
+                "y": 84.9,
+                "pool": "ELLILA"
+            },
+            {
+                "nr": "213",
+                "x": 27.37,
+                "y": 84.88,
+                "pool": "ELLILA"
+            },
+            {
+                "nr": "214",
+                "x": 28.39,
+                "y": 84.91,
+                "pool": "ELLILA"
+            },
+            {
+                "nr": "215",
+                "x": 29.39,
+                "y": 85.05,
+                "pool": "ELLILA"
+            },
+            {
+                "nr": "216",
+                "x": 30.42,
+                "y": 84.98,
+                "pool": "ELLILA"
+            },
+            {
+                "nr": "217",
+                "x": 31.4,
+                "y": 84.98,
+                "pool": "ELLILA"
+            },
+            {
+                "nr": "219",
+                "x": 33.39,
+                "y": 84.81,
+                "pool": "ELLILA"
+            },
+            {
+                "nr": "221",
+                "x": 35.41,
+                "y": 84.58,
+                "pool": "ELLILA"
+            },
+            {
+                "nr": "222",
+                "x": 36.41,
+                "y": 84.4,
+                "pool": "ELLILA"
+            },
+            {
+                "nr": "223",
+                "x": 37.45,
+                "y": 84.28,
+                "pool": "ELLILA"
+            },
+            {
+                "nr": "224",
+                "x": 38.46,
+                "y": 84.11,
+                "pool": "HUSBILLI"
+            },
+            {
+                "nr": "225",
+                "x": 39.49,
+                "y": 84.12,
+                "pool": "HUSBILLI"
+            },
+            {
+                "nr": "226",
+                "x": 40.47,
+                "y": 84.11,
+                "pool": "HUSBILLI"
+            },
+            {
+                "nr": "301",
+                "x": 38.7,
+                "y": 79.47,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "302",
+                "x": 38.46,
+                "y": 80.64,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "306",
+                "x": 40.99,
+                "y": 81.56,
+                "pool": "HUSBIL"
+            },
+            {
+                "nr": "307",
+                "x": 42.27,
+                "y": 81.26,
+                "pool": "HUSBIL"
+            },
+            {
+                "nr": "308",
+                "x": 43.73,
+                "y": 81.26,
+                "pool": "HUSBIL"
+            },
+            {
+                "nr": "309",
+                "x": 45.18,
+                "y": 81.16,
+                "pool": "HUSBIL"
+            },
+            {
+                "nr": "310",
+                "x": 46.67,
+                "y": 80.93,
+                "pool": "HUSBIL"
+            },
+            {
+                "nr": "311",
+                "x": 48.15,
+                "y": 80.8,
+                "pool": "HUSBIL"
+            },
+            {
+                "nr": "312",
+                "x": 49.62,
+                "y": 80.83,
+                "pool": "HUSBIL"
+            },
+            {
+                "nr": "313",
+                "x": 53.98,
+                "y": 81.12,
+                "pool": "HUSBIL"
+            },
+            {
+                "nr": "315",
+                "x": 58.07,
+                "y": 78.18,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "316",
+                "x": 59.67,
+                "y": 77.58,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "317",
+                "x": 61.25,
+                "y": 76.75,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "318",
+                "x": 62.85,
+                "y": 75.75,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "319",
+                "x": 64.37,
+                "y": 74.75,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "323",
+                "x": 67.92,
+                "y": 74.02,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "324",
+                "x": 66.91,
+                "y": 74.82,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "326",
+                "x": 65.12,
+                "y": 76.52,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "327",
+                "x": 64.18,
+                "y": 77.41,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "328",
+                "x": 63.35,
+                "y": 78.38,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "329",
+                "x": 62.51,
+                "y": 79.31,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "330",
+                "x": 61.1,
+                "y": 80.31,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "331",
+                "x": 60.14,
+                "y": 80.21,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "332",
+                "x": 59.14,
+                "y": 80.41,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "333",
+                "x": 58.22,
+                "y": 80.17,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "334",
+                "x": 57.28,
+                "y": 80.14,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "335",
+                "x": 56.34,
+                "y": 80.14,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "336",
+                "x": 56.32,
+                "y": 81.34,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "337",
+                "x": 57.32,
+                "y": 81.44,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "338",
+                "x": 58.26,
+                "y": 81.44,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "339",
+                "x": 59.22,
+                "y": 81.64,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "340",
+                "x": 60.16,
+                "y": 81.74,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "341",
+                "x": 61.08,
+                "y": 81.67,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "405",
+                "x": 72.83,
+                "y": 63.13,
+                "pool": "ELGRÖN"
+            },
+            {
+                "nr": "406",
+                "x": 73.75,
+                "y": 62.27,
+                "pool": "ELGRÖN"
+            },
+            {
+                "nr": "407",
+                "x": 74.73,
+                "y": 61.32,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "408",
+                "x": 75.6,
+                "y": 60.45,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "409",
+                "x": 76.17,
+                "y": 59.55,
+                "pool": "ELLILA"
+            },
+            {
+                "nr": "410",
+                "x": 69.37,
+                "y": 69.02,
+                "pool": "ELGRÖN"
+            },
+            {
+                "nr": "411",
+                "x": 70.16,
+                "y": 68.02,
+                "pool": "ELGRÖN"
+            },
+            {
+                "nr": "412",
+                "x": 71.13,
+                "y": 67.16,
+                "pool": "ELGRÖN"
+            },
+            {
+                "nr": "413",
+                "x": 72.04,
+                "y": 66.33,
+                "pool": "ELGRÖN"
+            },
+            {
+                "nr": "414",
+                "x": 72.92,
+                "y": 65.51,
+                "pool": "ELGRÖN"
+            },
+            {
+                "nr": "415",
+                "x": 73.84,
+                "y": 64.73,
+                "pool": "ELGRÖN"
+            },
+            {
+                "nr": "416",
+                "x": 74.69,
+                "y": 63.82,
+                "pool": "ELGRÖN"
+            },
+            {
+                "nr": "417",
+                "x": 75.55,
+                "y": 63.05,
+                "pool": "ELGRÖN"
+            },
+            {
+                "nr": "418",
+                "x": 76.51,
+                "y": 62.17,
+                "pool": "ELGRÖN"
+            },
+            {
+                "nr": "419",
+                "x": 77.24,
+                "y": 61.52,
+                "pool": "ELLILA"
+            },
+            {
+                "nr": "420",
+                "x": 69.99,
+                "y": 70.27,
+                "pool": "ELGRÖN"
+            },
+            {
+                "nr": "421",
+                "x": 70.84,
+                "y": 69.39,
+                "pool": "ELGRÖN"
+            },
+            {
+                "nr": "422",
+                "x": 71.72,
+                "y": 68.54,
+                "pool": "ELGRÖN"
+            },
+            {
+                "nr": "423",
+                "x": 72.66,
+                "y": 67.76,
+                "pool": "ELGRÖN"
+            },
+            {
+                "nr": "424",
+                "x": 73.51,
+                "y": 66.77,
+                "pool": "ELGRÖN"
+            },
+            {
+                "nr": "425",
+                "x": 74.51,
+                "y": 65.94,
+                "pool": "ELGRÖN"
+            },
+            {
+                "nr": "426",
+                "x": 75.31,
+                "y": 65.08,
+                "pool": "ELGRÖN"
+            },
+            {
+                "nr": "427",
+                "x": 76.19,
+                "y": 64.28,
+                "pool": "ELGRÖN"
+            },
+            {
+                "nr": "428",
+                "x": 77.1,
+                "y": 63.47,
+                "pool": "ELGRÖN"
+            },
+            {
+                "nr": "429",
+                "x": 77.78,
+                "y": 62.55,
+                "pool": "ELLILA"
+            },
+            {
+                "nr": "432",
+                "x": 72.38,
+                "y": 70.53,
+                "pool": "ELGRÖN"
+            },
+            {
+                "nr": "433",
+                "x": 73.19,
+                "y": 69.68,
+                "pool": "ELGRÖN"
+            },
+            {
+                "nr": "434",
+                "x": 74,
+                "y": 68.99,
+                "pool": "ELGRÖN"
+            },
+            {
+                "nr": "435",
+                "x": 74.77,
+                "y": 68.19,
+                "pool": "ELGRÖN"
+            },
+            {
+                "nr": "436",
+                "x": 75.55,
+                "y": 67.44,
+                "pool": "ELGRÖN"
+            },
+            {
+                "nr": "437",
+                "x": 76.38,
+                "y": 66.81,
+                "pool": "ELGRÖN"
+            },
+            {
+                "nr": "438",
+                "x": 77.19,
+                "y": 66.03,
+                "pool": "ELGRÖN"
+            },
+            {
+                "nr": "439",
+                "x": 77.98,
+                "y": 65.25,
+                "pool": "ELGRÖN"
+            },
+            {
+                "nr": "440",
+                "x": 78.77,
+                "y": 64.51,
+                "pool": "ELLILA"
+            },
+            {
+                "nr": "501",
+                "x": 32.69,
+                "y": 72.58,
+                "pool": "HUSBIL"
+            },
+            {
+                "nr": "503",
+                "x": 32.44,
+                "y": 68.93,
+                "pool": "HUSBIL"
+            },
+            {
+                "nr": "504",
+                "x": 32.45,
+                "y": 67.74,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "505",
+                "x": 31.65,
+                "y": 63.01,
+                "pool": "HUSBIL"
+            },
+            {
+                "nr": "506",
+                "x": 32.48,
+                "y": 62.78,
+                "pool": "HUSBIL"
+            },
+            {
+                "nr": "507",
+                "x": 31.62,
+                "y": 61.73,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "508",
+                "x": 30.76,
+                "y": 59.86,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "509",
+                "x": 30.39,
+                "y": 58.48,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "510",
+                "x": 30.11,
+                "y": 57.1,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "511",
+                "x": 29.91,
+                "y": 55.69,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "512",
+                "x": 30.39,
+                "y": 53.26,
+                "pool": "HUSBIL"
+            },
+            {
+                "nr": "513",
+                "x": 30.53,
+                "y": 52,
+                "pool": "HUSBIL"
+            },
+            {
+                "nr": "516",
+                "x": 32.26,
+                "y": 57.44,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "518",
+                "x": 34.52,
+                "y": 59.61,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "519",
+                "x": 34.09,
+                "y": 58.25,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "520",
+                "x": 33.7,
+                "y": 56.97,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "521",
+                "x": 33.1,
+                "y": 55.23,
+                "pool": "HUSBIL"
+            },
+            {
+                "nr": "525",
+                "x": 35.43,
+                "y": 56.47,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "526",
+                "x": 35.02,
+                "y": 55.34,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "527",
+                "x": 34.45,
+                "y": 54.16,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "528",
+                "x": 33.82,
+                "y": 53.03,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "531",
+                "x": 28.16,
+                "y": 44.19,
+                "pool": "ELLILA"
+            },
+            {
+                "nr": "533",
+                "x": 26.69,
+                "y": 45.13,
+                "pool": "HUSBILLI"
+            },
+            {
+                "nr": "534",
+                "x": 25.26,
+                "y": 44.51,
+                "pool": "HUSBILLI"
+            },
+            {
+                "nr": "535",
+                "x": 24.9,
+                "y": 43.17,
+                "pool": "HUSBILLI"
+            },
+            {
+                "nr": "536",
+                "x": 24.39,
+                "y": 41.79,
+                "pool": "HUSBILLI"
+            },
+            {
+                "nr": "537",
+                "x": 25.88,
+                "y": 40.71,
+                "pool": "HUSBILLI"
+            },
+            {
+                "nr": "602",
+                "x": 32.31,
+                "y": 42.48,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "603",
+                "x": 32.86,
+                "y": 41.05,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "606",
+                "x": 30.54,
+                "y": 40.74,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "607",
+                "x": 30.44,
+                "y": 39.47,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "608",
+                "x": 29.37,
+                "y": 39.81,
+                "pool": "HUSBIL"
+            },
+            {
+                "nr": "609",
+                "x": 28.43,
+                "y": 40.03,
+                "pool": "HUSBIL"
+            },
+            {
+                "nr": "610",
+                "x": 25.7,
+                "y": 39.41,
+                "pool": "HUSBILLI"
+            },
+            {
+                "nr": "611",
+                "x": 25.64,
+                "y": 38.06,
+                "pool": "HUSBILLI"
+            },
+            {
+                "nr": "612",
+                "x": 25.55,
+                "y": 36.69,
+                "pool": "HUSBILLI"
+            },
+            {
+                "nr": "613",
+                "x": 27.61,
+                "y": 37.13,
+                "pool": "HUSBIL"
+            },
+            {
+                "nr": "614",
+                "x": 28.43,
+                "y": 37.61,
+                "pool": "HUSBIL"
+            },
+            {
+                "nr": "620",
+                "x": 26.36,
+                "y": 29.47,
+                "pool": "HUSBILLI"
+            },
+            {
+                "nr": "625",
+                "x": 29.95,
+                "y": 27.77,
+                "pool": "HUSBIL"
+            },
+            {
+                "nr": "626",
+                "x": 31.27,
+                "y": 26.99,
+                "pool": "HUSBILLI"
+            },
+            {
+                "nr": "627",
+                "x": 32.34,
+                "y": 27.14,
+                "pool": "HUSBILLI"
+            },
+            {
+                "nr": "628",
+                "x": 29.07,
+                "y": 34.7,
+                "pool": "HUSBIL"
+            },
+            {
+                "nr": "634",
+                "x": 34.67,
+                "y": 33.21,
+                "pool": "HUSBIL"
+            },
+            {
+                "nr": "635",
+                "x": 35.28,
+                "y": 30.89,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "636",
+                "x": 33.76,
+                "y": 39.93,
+                "pool": "HUSBIL"
+            },
+            {
+                "nr": "637",
+                "x": 34.44,
+                "y": 38.94,
+                "pool": "HUSBIL"
+            },
+            {
+                "nr": "639",
+                "x": 34.92,
+                "y": 35.77,
+                "pool": "HUSBIL"
+            },
+            {
+                "nr": "640",
+                "x": 37.62,
+                "y": 34.99,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "641",
+                "x": 37.36,
+                "y": 33.74,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "642",
+                "x": 36.97,
+                "y": 32.56,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "643",
+                "x": 39.57,
+                "y": 35.38,
+                "pool": "HUSBIL"
+            },
+            {
+                "nr": "645",
+                "x": 39.95,
+                "y": 37.27,
+                "pool": "HUSBIL"
+            },
+            {
+                "nr": "646",
+                "x": 40.82,
+                "y": 36.75,
+                "pool": "HUSBIL"
+            },
+            {
+                "nr": "647",
+                "x": 41.65,
+                "y": 36.04,
+                "pool": "HUSBIL"
+            },
+            {
+                "nr": "702",
+                "x": 43.18,
+                "y": 31.13,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "703",
+                "x": 42.66,
+                "y": 30.11,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "706",
+                "x": 39.83,
+                "y": 31.95,
+                "pool": "HUSBIL"
+            },
+            {
+                "nr": "707",
+                "x": 38.69,
+                "y": 32.17,
+                "pool": "HUSBIL"
+            },
+            {
+                "nr": "714",
+                "x": 38.04,
+                "y": 26.32,
+                "pool": "HUSBILLI"
+            },
+            {
+                "nr": "715",
+                "x": 39.2,
+                "y": 25.72,
+                "pool": "HUSBILLI"
+            },
+            {
+                "nr": "716",
+                "x": 40.11,
+                "y": 25.34,
+                "pool": "HUSBILLI"
+            },
+            {
+                "nr": "718",
+                "x": 40.96,
+                "y": 28.18,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "720",
+                "x": 43.33,
+                "y": 27.02,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "721",
+                "x": 42.62,
+                "y": 25.49,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "722",
+                "x": 42.22,
+                "y": 24.32,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "727",
+                "x": 44.59,
+                "y": 26.72,
+                "pool": "HUSBIL"
+            },
+            {
+                "nr": "743",
+                "x": 45.46,
+                "y": 29.73,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "744",
+                "x": 46.63,
+                "y": 28.47,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "746",
+                "x": 49.05,
+                "y": 26.39,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "747",
+                "x": 50.23,
+                "y": 25.22,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "748",
+                "x": 51.25,
+                "y": 24.28,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "750",
+                "x": 48.66,
+                "y": 24.46,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "753",
+                "x": 49.64,
+                "y": 22.66,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "755",
+                "x": 48.65,
+                "y": 20.53,
+                "pool": "HUSBIL"
+            },
+            {
+                "nr": "759",
+                "x": 50.32,
+                "y": 23.62,
+                "pool": "HUSBIL"
+            },
+            {
+                "nr": "801",
+                "x": 56.43,
+                "y": 25.57,
+                "pool": "HUSBIL"
+            },
+            {
+                "nr": "802",
+                "x": 57.64,
+                "y": 25.65,
+                "pool": "HUSBIL"
+            },
+            {
+                "nr": "803",
+                "x": 58.91,
+                "y": 25.65,
+                "pool": "HUSBIL"
+            },
+            {
+                "nr": "804",
+                "x": 60.17,
+                "y": 25.9,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "805",
+                "x": 56.4,
+                "y": 23.2,
+                "pool": "HUSBIL"
+            },
+            {
+                "nr": "806",
+                "x": 57.71,
+                "y": 23.14,
+                "pool": "HUSBIL"
+            },
+            {
+                "nr": "807",
+                "x": 58.98,
+                "y": 23.16,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "808",
+                "x": 60.05,
+                "y": 23.01,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "811",
+                "x": 53.89,
+                "y": 20.7,
+                "pool": "HUSBIL"
+            },
+            {
+                "nr": "812",
+                "x": 55.21,
+                "y": 20.18,
+                "pool": "ELLILA"
+            },
+            {
+                "nr": "813",
+                "x": 56.18,
+                "y": 19.9,
+                "pool": "ELLILA"
+            },
+            {
+                "nr": "814",
+                "x": 57.18,
+                "y": 19.6,
+                "pool": "ELLILA"
+            },
+            {
+                "nr": "815",
+                "x": 58.18,
+                "y": 19.35,
+                "pool": "ELLILA"
+            },
+            {
+                "nr": "816",
+                "x": 59.29,
+                "y": 19.5,
+                "pool": "ELLILA"
+            },
+            {
+                "nr": "818",
+                "x": 54.08,
+                "y": 17.36,
+                "pool": "HUSBIL"
+            },
+            {
+                "nr": "819",
+                "x": 56.31,
+                "y": 16.78,
+                "pool": "HUSBIL"
+            },
+            {
+                "nr": "820",
+                "x": 57.78,
+                "y": 17.29,
+                "pool": "HUSBIL"
+            },
+            {
+                "nr": "821",
+                "x": 60.83,
+                "y": 17.15,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "822",
+                "x": 61.74,
+                "y": 16.84,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "823",
+                "x": 62.7,
+                "y": 16.47,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "824",
+                "x": 63.51,
+                "y": 15.99,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "825",
+                "x": 64.36,
+                "y": 15.67,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "T1",
+                "x": 65.83,
+                "y": 78,
+                "pool": "STORTÄLT"
+            },
+            {
+                "nr": "T2",
+                "x": 66.92,
+                "y": 77.01,
+                "pool": "STORTÄLT"
+            },
+            {
+                "nr": "T3",
+                "x": 68.02,
+                "y": 76.01,
+                "pool": "STORTÄLT"
+            },
+            {
+                "nr": "T4",
+                "x": 69.12,
+                "y": 75,
+                "pool": "STORTÄLT"
+            },
+            {
+                "nr": "T5",
+                "x": 70.2,
+                "y": 74.01,
+                "pool": "STORTÄLT"
+            },
+            {
+                "nr": "T6",
+                "x": 71.29,
+                "y": 72.95,
+                "pool": "STORTÄLT"
+            },
+            {
+                "nr": "T7",
+                "x": 68.47,
+                "y": 66.85,
+                "pool": "LITENT"
+            },
+            {
+                "nr": "T8",
+                "x": 27.54,
+                "y": 26.8,
+                "pool": "STORTÄLT"
+            },
+            {
+                "nr": "T9",
+                "x": 26.66,
+                "y": 25.85,
+                "pool": "STORTÄLT"
+            },
+            {
+                "nr": "T10",
+                "x": 25.55,
+                "y": 26.51,
+                "pool": "LITENT"
+            },
+            {
+                "nr": "T11",
+                "x": 24.61,
+                "y": 27.46,
+                "pool": "LITENT"
+            },
+            {
+                "nr": "T12",
+                "x": 22.98,
+                "y": 27.85,
+                "pool": "STORTÄLT"
+            },
+            {
+                "nr": "T13",
+                "x": 21.37,
+                "y": 27.33,
+                "pool": "STORTÄLT"
+            },
+            {
+                "nr": "T14",
+                "x": 21.38,
+                "y": 25.32,
+                "pool": "STORTÄLT"
+            },
+            {
+                "nr": "T15",
+                "x": 22.58,
+                "y": 25.59,
+                "pool": "STORTÄLT"
+            },
+            {
+                "nr": "T16",
+                "x": 23.38,
+                "y": 24.6,
+                "pool": "LITENT"
+            },
+            {
+                "nr": "T17",
+                "x": 24.29,
+                "y": 23.58,
+                "pool": "LITENT"
+            },
+            {
+                "nr": "T18",
+                "x": 25.26,
+                "y": 22.73,
+                "pool": "STORTÄLT"
+            },
+            {
+                "nr": "T19",
+                "x": 26.28,
+                "y": 22.11,
+                "pool": "STORTÄLT"
+            },
+            {
+                "nr": "T20",
+                "x": 27.51,
+                "y": 22.41,
+                "pool": "STORTÄLT"
+            },
+            {
+                "nr": "T21",
+                "x": 28.6,
+                "y": 22.84,
+                "pool": "STORTÄLT"
+            },
+            {
+                "nr": "T22",
+                "x": 27.65,
+                "y": 20.15,
+                "pool": "STORTÄLT"
+            },
+            {
+                "nr": "T23",
+                "x": 28.53,
+                "y": 18.94,
+                "pool": "STORTÄLT"
+            },
+            {
+                "nr": "T24",
+                "x": 28.94,
+                "y": 20.56,
+                "pool": "STORTÄLT"
+            },
+            {
+                "nr": "T25",
+                "x": 30.83,
+                "y": 24.77,
+                "pool": "STORTÄLT"
+            },
+            {
+                "nr": "T27",
+                "x": 34.54,
+                "y": 23.66,
+                "pool": "STORTÄLT"
+            },
+            {
+                "nr": "T28",
+                "x": 40.83,
+                "y": 33.76,
+                "pool": "STORTÄLT"
+            },
+            {
+                "nr": "T29",
+                "x": 41.94,
+                "y": 32.48,
+                "pool": "LITENT"
             }
         ]
     }

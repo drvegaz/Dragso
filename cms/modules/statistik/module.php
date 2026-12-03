@@ -118,10 +118,12 @@ function stat_link_click(string $slug): void {
 }
 
 // Namn som inte går att använda för en länk: sidor, filer och mappar i webbplatsens rot och språkkoder (två bokstäver).
+// Sidorna i site.json räknas också, eftersom en webbplats kan visa dem på egna adresser (/priser).
 function stat_slug_taken(string $slug): bool {
   if (strlen($slug) <= 2) return true;
   if (file_exists(ROOT . "/$slug") || is_file(ROOT . "/$slug.php") || is_file(ROOT . "/$slug.html")) return true;
   foreach (array_keys(config()['pages']) as $f) if (preg_replace('/\.(php|html?)$/', '', $f) === $slug) return true;
+  if (isset((load_site()['site']['pages'] ?? [])[$slug])) return true;
   return in_array($slug, ['cms', 'data', 'uploads', 'assets', 'includes', 'index', 'sitemap', 'robots'], true);
 }
 
@@ -175,7 +177,8 @@ function stat_sum(array $days): array {
   return $s;
 }
 
-// Sidans namn för en adress: /rum → "Rummen" (pages i config.php), /#/priser → titeln i site.json (pages.priser.title).
+// Sidans namn för en adress: /rum → "Rummen" (pages i config.php), /#/priser och /priser → titeln i site.json
+// (pages.priser.title).
 function stat_titles(array $paths): array {
   $pages = config()['pages'];
   $site = load_site()['site'];
@@ -188,6 +191,8 @@ function stat_titles(array $paths): array {
     $base = trim((string)preg_replace('~^/[a-z]{2}(/|$)~', '/', $path), '/');
     $file = $base === '' ? (isset($pages['index.php']) ? 'index.php' : 'index.html') : (str_contains($base, '.') ? $base : "$base.php");
     $name = (string)($pages[$file] ?? ($base === '' ? 'Startsida' : ''));
+    // En sida i site.json med egen adress (/priser i stället för /#/priser) får sin titel därifrån.
+    if ($name === '' && preg_match('~^[\w-]+$~', $base)) $name = (string)($site['pages'][$base]['title'] ?? '');
     $out[$path] = $name === '' ? '' : $name . $lang;
   }
   return $out;

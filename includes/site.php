@@ -188,6 +188,82 @@ function dr_notices(): array {
   return $out;
 }
 
+// Avvikande öppettider (modulen oppettider, hoursExceptions), enligt cms-core/README: en avvikelse är publicerad när
+// enabled är satt och nu ligger mellan start och end (tom start = direkt, tomt slut = midnatt efter sista dagen).
+// 'vecka': publicerade avvikelser med de dagar som ligger i innevarande vecka (mån–sön), visas vid öppettiderna.
+// 'banner': publicerade avvikelser med banner satt, visas överst med bannerText eller "<titel>: <dag> <tid>, …".
+// Dag- och månadsnamn på sidans språk.
+function dr_hours_exc(): array {
+  static $ut = null;
+  if ($ut !== null) return $ut;
+  $namn = [
+    'sv' => ['Avvikande öppettider', ['söndag', 'måndag', 'tisdag', 'onsdag', 'torsdag', 'fredag', 'lördag'], ['januari', 'februari', 'mars', 'april', 'maj', 'juni', 'juli', 'augusti', 'september', 'oktober', 'november', 'december']],
+    'en' => ['Changed opening hours', ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']],
+    'de' => ['Geänderte Öffnungszeiten', ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'], ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember']],
+  ];
+  [$rubrik, $dagar, $man] = $namn[cms_lang()] ?? $namn['en'];
+  $dag = function (string $iso, bool $kort) use ($dagar, $man): string {
+    $t = strtotime($iso . ' 00:00:00');
+    $d = $dagar[(int)date('w', $t)];
+    return ($kort ? mb_strtolower(mb_substr($d, 0, 3)) : $d) . ' ' . date('j', $t) . ' ' . ($kort ? mb_substr($man[(int)date('n', $t) - 1], 0, 3) : $man[(int)date('n', $t) - 1]);
+  };
+  $now = time();
+  $mandag = strtotime('monday this week 00:00:00');
+  $sondag = $mandag + 7 * 86400;
+  $vecka = [];
+  $banner = [];
+  foreach ((array)dr_get('hoursExceptions') as $i => $x) {
+    if (!is_array($x) || empty($x['enabled']) || empty($x['days'])) continue;
+    $datum = array_column($x['days'], 'date');
+    sort($datum);
+    $s = ($x['start'] ?? '') !== '' ? strtotime((string)$x['start']) : false;
+    $e = ($x['end'] ?? '') !== '' ? strtotime((string)$x['end']) : strtotime(end($datum) . ' 00:00:00') + 86400;
+    if (($s !== false && $s > $now) || $e === false || $e <= $now) continue;
+    $rader = [];
+    foreach ($x['days'] as $j => $d) {
+      $t = strtotime($d['date'] . ' 00:00:00');
+      if ($t >= $mandag && $t < $sondag) $rader[] = ['dag' => $dag($d['date'], false), 'tid' => "hoursExceptions.$i.days.$j.time"];
+    }
+    if ($rader) $vecka[] = ['titel' => "hoursExceptions.$i.title", 'dagar' => $rader];
+    if (!empty($x['banner'])) {
+      $text = trim((string)($x['bannerText'] ?? ''));
+      $banner[] = $text !== '' ? ['path' => "hoursExceptions.$i.bannerText", 'text' => $text]
+        : ['path' => null, 'text' => $x['title'] . ': ' . implode(', ', array_map(fn($d) => $dag($d['date'], true) . ' ' . $d['time'], $x['days']))];
+    }
+  }
+  return $ut = ['rubrik' => $rubrik, 'vecka' => $vecka, 'banner' => $banner];
+}
+
+// Dagens öppettid för receptionen (den första gruppen i hours), för faktarutan på startsidan (facts med "hours": true).
+// En publicerad avvikelse för i dag går före. Annars raden vars dagar (t.ex. "Måndag–fredag", "Lördag") täcker i dag,
+// annars den första raden. Dagnamnen läses på svenska, eftersom tiderna skrivs i CMS:et på svenska.
+function dr_hours_today(): string {
+  $idag = date('Y-m-d');
+  foreach ((array)dr_get('hoursExceptions') as $x) {
+    if (!is_array($x) || empty($x['enabled'])) continue;
+    if (($x['start'] ?? '') !== '' && strtotime((string)$x['start']) > time()) continue;
+    if (($x['end'] ?? '') !== '' && strtotime((string)$x['end']) <= time()) continue;
+    foreach ((array)($x['days'] ?? []) as $d) if (($d['date'] ?? '') === $idag) return (string)$d['time'];
+  }
+  $rows = (array)dr_get('hours.0.rows');
+  if (!$rows) return '';
+  $sv = $rows;
+  if (cms_lang() !== 'sv') {
+    $orig = json_decode((string)@file_get_contents(__DIR__ . '/../data/site.json'), true);
+    if (is_array($orig['hours'][0]['rows'] ?? null) && count($orig['hours'][0]['rows']) === count($rows)) $sv = $orig['hours'][0]['rows'];
+  }
+  $dagar = ['måndag' => 1, 'tisdag' => 2, 'onsdag' => 3, 'torsdag' => 4, 'fredag' => 5, 'lördag' => 6, 'söndag' => 7];
+  $n = (int)date('N');
+  foreach ($sv as $r => $row) {
+    preg_match_all('/måndag|tisdag|onsdag|torsdag|fredag|lördag|söndag/u', mb_strtolower((string)$row[0]), $m);
+    $d = array_map(fn($x) => $dagar[$x], $m[0]);
+    if (!$d) continue;
+    $traff = count($d) >= 2 && preg_match('/[–-]/u', (string)$row[0]) ? ($n >= $d[0] && $n <= $d[1]) : in_array($n, $d, true);
+    if ($traff) return (string)($rows[$r][1] ?? $row[1]);
+  }
+  return (string)$rows[0][1];
+}
+
 // Texten i ett avsnitt som HTML: stycken, listor och tabeller. Allt går genom h().
 // E-postadresser och telefonnummer i löptext blir länkar (2026-12-02; i flyttade texter stod de som vanlig text).
 // Tar emot redan säker (h()) text. Inte i redigeringsläget, där texten ändras som den står.
@@ -337,7 +413,7 @@ function dr_head(string $titlePath, string $summaryPath, ?string $titleText = nu
 <link rel="stylesheet" href="<?= h(dr_asset('/assets/css/site.css')) ?>">
 <?php if (!dr_is_live()): // Färgförslagen för avsnitten (bara testsidan, 2026-12-03). Sätts innan sidan ritas, så att den inte blinkar. ?>
 <link rel="stylesheet" href="<?= h(dr_asset('/assets/css/teman.css')) ?>">
-<script>(() => { if (/[?&]edit\b/.test(location.search)) return; let t = new URLSearchParams(location.search).get('tema'); try { if (t) localStorage.setItem('dr-tema', t); else t = localStorage.getItem('dr-tema'); } catch (e) {} const r = document.documentElement; if (t === 'mork') r.dataset.theme = 'dark'; else if (t && t !== 'nu') { r.dataset.tema = t; r.dataset.theme = 'light'; } let m = new URLSearchParams(location.search).get('meny'); try { if (m) localStorage.setItem('dr-meny', m); else m = localStorage.getItem('dr-meny'); } catch (e) {} if (m === 'djup') r.dataset.meny = 'djup'; let f = new URLSearchParams(location.search).get('fot'); try { if (f) localStorage.setItem('dr-fot', f); else f = localStorage.getItem('dr-fot'); } catch (e) {} if (f === 'dragsobla' || f === 'djup') r.dataset.fot = f; })();</script>
+<script>(() => { if (/[?&]edit\b/.test(location.search)) return; let t = new URLSearchParams(location.search).get('tema'); try { if (t) localStorage.setItem('dr-tema', t); else t = localStorage.getItem('dr-tema'); } catch (e) {} const r = document.documentElement; if (t === 'mork') r.dataset.theme = 'dark'; else if (t && t !== 'nu') { r.dataset.tema = t; r.dataset.theme = 'light'; } let m = new URLSearchParams(location.search).get('meny'); try { if (m) localStorage.setItem('dr-meny', m); else m = localStorage.getItem('dr-meny'); } catch (e) {} if (m === 'djup') r.dataset.meny = 'djup'; let f = new URLSearchParams(location.search).get('fot'); try { if (f) localStorage.setItem('dr-fot', f); else f = localStorage.getItem('dr-fot'); } catch (e) {} if (f === 'dragsobla' || f === 'djup') r.dataset.fot = f; let k = new URLSearchParams(location.search).get('boka'); try { if (k) localStorage.setItem('dr-boka', k); else k = localStorage.getItem('dr-boka'); } catch (e) {} if (k === 'mork' || k === 'marin') r.dataset.bokaknapp = k; })();</script>
 <script src="<?= h(dr_asset('/assets/js/teman.js')) ?>" defer></script>
 <?php endif; ?>
 <script defer src="/cms/stat.js"></script>

@@ -24,7 +24,8 @@ $p = 'pages.start';
   <div class="facts">
     <div class="wrap">
       <?php foreach ((array)dr_get("$p.facts") as $i => $f): ?>
-      <div><?= dr_text("$p.facts.$i.value", 'b') ?><?= dr_text("$p.facts.$i.label") ?></div>
+      <?php // "hours": true = dagens öppettid från modulen Öppettider (dr_hours_today), ändras där och inte här. ?>
+      <div><?= !empty($f['hours']) ? '<b' . (isset($_GET['edit']) ? ' title="Ändras under Öppettider i CMS:et"' : '') . '>' . h(dr_hours_today()) . '</b>' : dr_text("$p.facts.$i.value", 'b') ?><?= dr_text("$p.facts.$i.label") ?></div>
       <?php endforeach; ?>
     </div>
   </div>

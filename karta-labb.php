@@ -14,15 +14,12 @@ require_once __DIR__ . '/includes/lediga.php';
 require_once __DIR__ . '/includes/sok.php';
 $js = $T['js'] + ['termer' => $T['termer'], 'sidor' => []];
 foreach (DR_LEDIGA_POOLER as $sida => $pool) $js['sidor'][$sida] = dr_url($sida);
-$L = require __DIR__ . '/includes/karta-lager.php';
+require_once __DIR__ . '/includes/karta-data.php';
+$K = dr_karta();
+$L = ['flikar' => $K['flikar']];
 $lang = cms_lang();
-$lt = $L['texter'][$lang] ?? $L['texter']['en'];
-$punkter = [];
-foreach ($L['punkter'] as $pt) {
-  [$namn, $text] = $pt[$lang] ?? $pt['en'];
-  $punkter[] = ['id' => $pt['id'], 'x' => $pt['x'], 'y' => $pt['y'], 'lager' => $pt['lager'], 'ikon' => $pt['ikon'], 'anim' => $pt['anim'], 'vatten' => $pt['vatten'] ?? null,
-    'namn' => $namn, 'text' => $text, 'href' => $pt['sida'] ? dr_url($pt['sida']) : null];
-}
+$lt = $K['texter'];
+$punkter = $K['punkter'];
 $lager = isset($_GET['arrival']) ? 'lediga' : (in_array($_GET['lager'] ?? '', array_keys($L['flikar']), true) ? $_GET['lager'] : 'aktiviteter');
 $kartaJs = ['punkter' => $punkter, 'texter' => $lt, 'horn' => DR_SOK_KARTA];
 $panelText = ['sv' => ['Dölj listan', 'Visa listan'], 'en' => ['Hide list', 'Show list'], 'de' => ['Liste ausblenden', 'Liste zeigen']][$lang] ?? ['Hide list', 'Show list'];
@@ -38,7 +35,7 @@ $panelText = ['sv' => ['Dölj listan', 'Visa listan'], 'en' => ['Hide list', 'Sh
   <div class="labb-yta sok-karta-ram">
     <div class="sok-karta" tabindex="0" aria-label="<?= $t('kartaAria') ?>">
       <div class="sok-bild">
-        <img src="/assets/img/omradeskarta.jpg" width="2400" height="1694" alt="<?= $t('kartaAlt') ?>" fetchpriority="high" draggable="false">
+        <img src="<?= h($K['bild']) ?>" width="<?= $K['w'] ?>" height="<?= $K['h'] ?>" alt="<?= $t('kartaAlt') ?>" fetchpriority="high" draggable="false">
         <?php require __DIR__ . '/includes/partials/karta-liv.php'; ?>
         <div class="sok-prickar"></div>
         <div class="karta-punkter">

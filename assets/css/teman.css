@@ -60,6 +60,16 @@
 :root[data-fot][data-theme="dark"] { --foot-bg: #06243b; }
 :root[data-fot]:not([data-theme="dark"]) .site-foot :is(.muted, .bottom) { opacity: 1; }
 
+/* Boka-knappen i menyn (rad 4 i väljaren). Standard i site.css: vit med mörkblå text (högst kontrast mot menyn).
+   "Mörkblå" #035a92 skiljer sig 2,0:1 från menyn #028dea; "Marinblå" #023e66 klarar 3,1:1 (WCAG:s krav för en knapps kant).
+   Vit text på knapparna: 7,4:1 och 11:1. I mörkt läge (menyn #035a92) blir knappen mörkare än menyn i stället. */
+:root[data-bokaknapp] { --head-boka-ink: #ffffff; }
+:root[data-bokaknapp="mork"] { --head-boka-bg: #035a92; --head-boka-hover: #024b7a; }
+:root[data-bokaknapp="marin"] { --head-boka-bg: #023e66; --head-boka-hover: #012f4e; }
+@media (prefers-color-scheme: dark) { :root[data-bokaknapp]:not([data-theme="light"]) { --head-boka-bg: #01243d; --head-boka-hover: #011a2c; } }
+:root[data-bokaknapp][data-theme="dark"] { --head-boka-bg: #01243d; --head-boka-hover: #011a2c; }
+:root[data-bokaknapp] .site-head .btn-boka:hover { background: var(--head-boka-hover); color: #ffffff; }
+
 /* Väljaren nere till vänster (bara testsidan). */
 .tema-val { position: fixed; z-index: 90; left: 12px; bottom: 12px; display: grid; gap: 4px; max-width: calc(100vw - 24px);
   padding: 6px; border-radius: 18px; background: #10151c; color: #fff; font: 600 0.82rem/1 "Figtree", system-ui, sans-serif;

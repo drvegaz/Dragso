@@ -10,6 +10,11 @@ $langs = cms_languages();
   <?php if (($n['linkLabel'] ?? '') !== '' && ($n['linkHref'] ?? '') !== ''): ?><a href="<?= h($n['linkHref']) ?>"<?= dr_attr("notices.$i.linkLabel") ?>><?= dr_t("notices.$i.linkLabel") ?></a><?php endif; ?>
 </div></div>
 <?php endforeach; ?>
+<?php foreach (dr_hours_exc()['banner'] as $b): // avvikande öppettider med banner (modulen oppettider) ?>
+<div class="notice" role="region" aria-label="Meddelande"><div class="wrap">
+  <span<?= $b['path'] ? dr_attr($b['path']) : '' ?>><?= h($b['text']) ?></span>
+</div></div>
+<?php endforeach; ?>
 <header class="site-head">
   <div class="wrap">
     <a class="logo" href="<?= h(cms_url('')) ?>" aria-label="<?= dr_t('contact.name') ?>">

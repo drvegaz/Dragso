@@ -12,6 +12,7 @@ $hoursUtanKontakt ??= false;
     <?php endforeach; ?>
   </table>
   <?php endforeach; ?>
+  <?php require __DIR__ . '/hours-exc.php'; ?>
   <?php if (!$hoursUtanKontakt): ?>
   <p class="num"><a href="<?= h(dr_tel((string)dr_get('contact.phone'))) ?>"<?= dr_attr('contact.phone') ?>><?= dr_t('contact.phone') ?></a></p>
   <p><a href="mailto:<?= dr_t('contact.email') ?>"<?= dr_attr('contact.email') ?>><?= dr_t('contact.email') ?></a></p>

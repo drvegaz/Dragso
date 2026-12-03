@@ -6,6 +6,8 @@
 //                                (data-cms-bgvar="--hero-image") eller background-image
 //   data-cms-alt="sökväg"        alt-texten på bilden
 //   data-cms-img-fallback="src"  bilden som visas när fältet är tomt (data-cms-alt-fallback = dess alt-text)
+//   data-cms-gallery="sökväg"    ett galleri: bilderna inuti följer listan efter plats, och en ruta vars plats inte
+//                                längre finns (en bild togs bort) döljs (1.20.2). Nya bilder syns efter publicering.
 //   <title data-cms="sökväg">    sidans titel (med data-cms-template="{} – Företaget" runt texten)
 //   <meta data-cms="sökväg">     content, t.ex. <meta name="description">
 // Länkar och annat som servern räknar fram (t.ex. tel:-adresser) uppdateras vid nästa sidladdning.
@@ -33,6 +35,15 @@
     if (img && typeof alt === 'string') img.alt = alt;
   }
 
+  // Rutan i ett galleri som bilden ligger i: barnet till [data-cms-gallery] som innehåller bilden.
+  function galleryItem(el) {
+    const g = el.closest('[data-cms-gallery]');
+    if (!g || g === el) return null;
+    let n = el;
+    while (n.parentElement && n.parentElement !== g) n = n.parentElement;
+    return n.parentElement === g ? n : null;
+  }
+
   function sync() {
     if (!window.SITE) return;
     document.querySelectorAll('[data-cms]').forEach(el => {
@@ -46,6 +57,10 @@
     document.querySelectorAll('[data-cms-img]').forEach(el => {
       const v = get(el.dataset.cmsImg);
       const alt = el.dataset.cmsAlt ? get(el.dataset.cmsAlt) : undefined;
+      // Galleriet blev kortare: rutan utan bild i listan döljs, annars skulle den visa sin gamla bild (samma bild
+      // som rutan före, eftersom bilderna har flyttat ett steg). Ångra visar den igen.
+      const item = galleryItem(el);
+      if (item) item.style.display = v === undefined ? 'none' : '';
       if (typeof v === 'string' && v) setImage(el, v, alt);
       // Tomt fält (t.ex. efter Ångra) där sidan visar en reservbild (data-cms-img-fallback): visa den igen.
       else if (v === '' && el.dataset.cmsImgFallback) setImage(el, el.dataset.cmsImgFallback, el.dataset.cmsAltFallback ?? alt);

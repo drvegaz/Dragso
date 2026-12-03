@@ -15,6 +15,8 @@ $T = $sprak[cms_lang()] ?? $sprak['en'];
 $V = $T['lediga'];
 $t = fn(string $k): string => h($T[$k]);
 require_once __DIR__ . '/includes/lediga.php';
+require_once __DIR__ . '/includes/karta-data.php';
+$K = dr_karta();   // kartbilden (ändras i CMS:et, modulen karta)
 $js = $T['js'] + ['termer' => $T['termer'], 'sidor' => []];
 foreach (DR_LEDIGA_POOLER as $sida => $pool) $js['sidor'][$sida] = dr_url($sida);
 $title = is_string(dr_get("$p.title")) && dr_get("$p.title") !== '' ? (string)dr_get("$p.title") : $V['h1'];
@@ -52,7 +54,7 @@ $summary = is_string(dr_get("$p.summary")) && dr_get("$p.summary") !== '' ? (str
       </div>
       <div class="sok-karta" tabindex="0" aria-label="<?= $t('kartaAria') ?>" data-tips="<?= h(json_encode(['tva' => $T['tipsTva'], 'ctrl' => $T['tipsCtrl'], 'cmd' => $T['tipsCmd']], JSON_UNESCAPED_UNICODE)) ?>">
         <div class="sok-bild">
-          <img src="/assets/img/omradeskarta.jpg" width="2400" height="1694" alt="<?= $t('kartaAlt') ?>" fetchpriority="high">
+          <img src="<?= h($K['bild']) ?>" width="<?= $K['w'] ?>" height="<?= $K['h'] ?>" alt="<?= $t('kartaAlt') ?>" fetchpriority="high">
           <div class="sok-prickar"></div>
         </div>
       </div>

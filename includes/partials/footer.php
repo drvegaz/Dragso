@@ -48,6 +48,7 @@ $utmarkelser = [
           <?php endforeach; ?>
         </ul>
         <?php endforeach; ?>
+        <?php require __DIR__ . '/hours-exc.php'; ?>
       </div>
       <div>
         <?= dr_text('ui.otherCampings', 'h3') ?>

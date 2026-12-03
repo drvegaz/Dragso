@@ -131,6 +131,9 @@ p { margin: 0; }
 .site-head .mainnav.open, .site-head.smal .mainnav.open { background: var(--head-bg); border-bottom: 0; box-shadow: 0 12px 24px var(--shadow); }
 @media (max-width: 920px) { .site-head .logo img { height: 34px; } }
 .site-head .mainnav.open a[aria-current="page"] { box-shadow: inset 4px 0 0 var(--head-ink); border-radius: var(--r); }   /* mobilmenyn: markering till vänster */
+/* Länkarna mitt i utrymmet mellan loggan och språk/Boka, i stället för intryckta mot Boka (Mattias 2026-12-03).
+   Bara när hela menyn får plats; annars är det menyknappen som står där (.smal, mobil). */
+@media (min-width: 921px) { .site-head:not(.smal) .mainnav { margin-inline: auto; } }
 
 /* ---------- Gemensamma band ---------- */
 .band { padding-block: clamp(48px, 7vw, 88px); }
@@ -1122,3 +1125,13 @@ html { scroll-behavior: smooth; }
 /* Toppbild som inte är bred (logga, affisch, stående foto): hel, överst i texten, inte högre än så här. */
 .sida-bild-topp { width: auto; max-width: 100%; justify-self: start; }
 .sida-bild-topp img { max-height: 440px; width: auto; max-width: 100%; }
+
+/* Avvikande öppettider den här veckan (includes/partials/hours-exc.php): under de ordinarie tiderna i rutan och i sidfoten. */
+.hours-exc { border-left: 3px solid var(--falu); padding-left: 12px; display: grid; gap: 4px; }
+.hours-exc h3 { margin: 0; }
+.hours-exc-titel { margin: 4px 0 0; font-weight: 700; }
+.hours-exc ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; font-size: 0.95rem; }
+.hours-exc li { display: flex; justify-content: space-between; gap: 12px; }
+.hours-exc .num { font-family: var(--f-data); font-variant-numeric: tabular-nums; }
+.site-foot .hours-exc { border-left-color: currentColor; margin-top: 14px; }
+.site-foot .hours-exc li { justify-content: flex-start; }
