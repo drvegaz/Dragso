@@ -45,8 +45,17 @@ Beslut 2026-11-11: nivå 1 (ny sajt, bokningen orörd). `design/index.html` är 
 (#start, #boende, #orlogsbyn, #camping), bilder i `design/img/` hämtade från dragso.se. Publicerad som artifact
 https://claude.ai/artifact/7HZ6WSghh4ZHsHBLKB1ZBS (privat tills Mattias delar den). Alla Boka-knappar → boka.dragso.se.
 
+Förslag på upplägg efter besökarnas resor (2026-12-03, till Andreas; beslutat att bygga, se nedan): https://claude.ai/artifact/1vHsvWCsqMKHPQDsgfwUx9
+(sju besöksgrupper, meny utan undermenyer, startsidan med fyra dörrar, nya sidorna Över dagen, På plats och Inför ankomst, sidfot med alla sidor).
+
 Git: github.com/drvegaz/Dragso (privat, push via HTTPS – SSH-nyckel saknas). Testsidan är dragso.arcticweb.se
 (Vercel och den statiska exporten togs bort 2026-12-02).
+
+## Ombyggnad efter besökarnas resor (beslut 2026-12-03)
+
+Mattias har bestämt att hela sajten byggs om enligt förslaget (https://claude.ai/artifact/1vHsvWCsqMKHPQDsgfwUx9,
+kopia i `design/forslag-besokare/`). **Planen och statusen står i `PLAN-ombyggnad.md`. Läs den först och uppdatera den
+efter varje arbetspass.**
 
 ## Sajten (påbörjad 2026-11-12)
 

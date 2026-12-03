@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>Dragsö – startsidan</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:'Familjen Grotesk';font-weight:400 700;font-display:swap;src:url(/_blob/2644bcbf08bd3d47e9d19bdbaff8f4ea) format('woff2')}
+@font-face{font-family:'Figtree';font-weight:400 700;font-display:swap;src:url(/_blob/f3a2216d082164f4c8120a7e1ba85e7e) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-weight:400;font-display:swap;src:url(/_blob/443230015de58cc38df04135f5fa8ef4) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-weight:500;font-display:swap;src:url(/_blob/e196acdc4623f2e6f28c78e1ad5b8ab5) format('woff2')}
+body{margin:0;font-family:'Figtree',system-ui,sans-serif;color:#282828;background:#fff}
+a{color:#0270b8}a:hover{color:#035a92}
+.dorr{transition:transform .2s ease,box-shadow .2s ease}
+.dorr:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(2,62,102,.18)}
+.dorr:hover .pil{transform:translateX(4px)}
+.pil{transition:transform .2s ease}
+.kort{transition:transform .2s ease}
+.kort:hover{transform:translateY(-3px)}
+.fot a{color:#fff;text-decoration:none}.fot a:hover{text-decoration:underline;color:#fff}
+.meny a{color:#fff;text-decoration:none}.meny a:hover{text-decoration:underline;color:#fff}
+</style>
+</helmet>
+<div style="font-family:'Figtree',system-ui,sans-serif; color:#282828; background:#ffffff; font-size:17px; line-height:1.6">
+
+<!-- Menyn -->
+<header class="meny" style="background:#028dea; position:relative; z-index:2">
+<div style="max-width:1360px; margin:0 auto; padding:14px clamp(16px,4vw,60px); display:flex; align-items:center; gap:28px; flex-wrap:wrap">
+<a href="#" style="display:flex"><img src="/_blob/ced001e933a195ee610b6f5b1e717c4a" alt="Dragsö Camping & Stugby" style="height:46px; width:auto; display:block"></a>
+<nav aria-label="Huvudmeny" style="display:flex; gap:26px; flex-wrap:wrap; flex:1 1 auto; font-weight:700; font-size:19px">
+<a href="BoHosOss.dc.html">Bo hos oss</a>
+<a href="Upplev.dc.html">Upplev</a>
+<a href="PaPlats.dc.html">På plats</a>
+<a href="#">Hitta hit</a>
+<a href="#">Kontakt</a>
+</nav>
+<div style="display:flex; align-items:center; gap:16px; font-weight:700; font-size:16px">
+<a href="#" style="opacity:.9">EN</a>
+<a href="#" style="background:#ffffff; color:#035a92; padding:11px 22px; border-radius:6px; font-size:18px">Boka</a>
+</div>
+</div>
+</header>
+
+<!-- Toppbild -->
+<section style="position:relative; min-height:640px; display:flex; align-items:flex-end; overflow:hidden">
+<img src="/_blob/6d0b0537c69a244fa38bbfcd69c6eefd" alt="Dragsö från ovan: sandstranden, bryggan och Karlskrona i bakgrunden" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 40%">
+<div aria-hidden="true" style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(1,36,61,.05) 20%, rgba(1,36,61,.72) 100%)"></div>
+<div style="position:relative; width:100%; max-width:1360px; margin:0 auto; padding:0 clamp(16px,4vw,60px) 150px; color:#ffffff">
+<p style="margin:0 0 14px; font-family:'IBM Plex Mono',monospace; font-size:14px; letter-spacing:.14em; text-transform:uppercase">Karlskrona skärgård · 2,8 km från stan</p>
+<h1 style="margin:0; font-family:'Familjen Grotesk',sans-serif; font-weight:600; font-size:clamp(44px,6.2vw,92px); line-height:1.02; letter-spacing:-.02em; max-width:15ch">En egen ö. Mitt i skärgården.</h1>
+<p style="margin:20px 0 0; font-size:21px; max-width:46ch">Stugor, camping och husbilsplatser vid vattnet, och en hel dag att fylla med bad, paddling och minigolf.</p>
+</div>
+</section>
+
+<!-- Fyra dörrar -->
+<section aria-labelledby="dorrar" style="position:relative; z-index:1; margin-top:-110px">
+<div style="max-width:1360px; margin:0 auto; padding:0 clamp(16px,4vw,60px)">
+<h2 id="dorrar" style="position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0)">Vad vill du göra?</h2>
+<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:16px">
+
+<a class="dorr" href="BoHosOss.dc.html" style="display:flex; flex-direction:column; background:#ffffff; border-radius:10px; overflow:hidden; text-decoration:none; color:#282828; border:1px solid #d5e5f1">
+<img src="/_blob/41a6e751857620a0634ccf076f3fc022" alt="" style="width:100%; height:150px; object-fit:cover; display:block">
+<div style="padding:20px 22px 22px; display:flex; flex-direction:column; gap:6px; flex:1">
+<span style="font-family:'IBM Plex Mono',monospace; font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:#0270b8">Planerar du?</span>
+<span style="font-family:'Familjen Grotesk',sans-serif; font-weight:600; font-size:26px; line-height:1.15">Bo hos oss</span>
+<span style="color:#5d6268; font-size:16px">Stugor, camping och ställplatser. Se priser och lediga datum.</span>
+<span class="pil" style="margin-top:auto; padding-top:10px; color:#0270b8; font-weight:700">Välj boende →</span>
+</div>
+</a>
+
+<a class="dorr" href="PaPlats.dc.html" style="display:flex; flex-direction:column; background:#ffffff; border-radius:10px; overflow:hidden; text-decoration:none; color:#282828; border:1px solid #d5e5f1">
+<img src="/_blob/9e31bcfa4825bec2847310fccf9696d1" alt="" style="width:100%; height:150px; object-fit:cover; object-position:30% 40%; display:block">
+<div style="padding:20px 22px 22px; display:flex; flex-direction:column; gap:6px; flex:1">
+<span style="font-family:'IBM Plex Mono',monospace; font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:#0270b8">Är du här nu?</span>
+<span style="font-family:'Familjen Grotesk',sans-serif; font-weight:600; font-size:26px; line-height:1.15">På plats</span>
+<span style="color:#5d6268; font-size:16px">Karta, din plats, öppettider, restaurangen och wifi.</span>
+<span class="pil" style="margin-top:auto; padding-top:10px; color:#0270b8; font-weight:700">Till gästsidan →</span>
+</div>
+</a>
+
+<a class="dorr" href="Dagbesok.dc.html" style="display:flex; flex-direction:column; background:#ffffff; border-radius:10px; overflow:hidden; text-decoration:none; color:#282828; border:1px solid #d5e5f1">
+<img src="/_blob/386f502d1999a014aa6e544ab78e41f0" alt="" style="width:100%; height:150px; object-fit:cover; display:block">
+<div style="padding:20px 22px 22px; display:flex; flex-direction:column; gap:6px; flex:1">
+<span style="font-family:'IBM Plex Mono',monospace; font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:#0270b8">Bara över dagen?</span>
+<span style="font-family:'Familjen Grotesk',sans-serif; font-weight:600; font-size:26px; line-height:1.15">Upplev Dragsö</span>
+<span style="color:#5d6268; font-size:16px">Minigolf, bastuflotte, kajak och båt. Ingen övernattning behövs.</span>
+<span class="pil" style="margin-top:auto; padding-top:10px; color:#0270b8; font-weight:700">Se vad du kan göra →</span>
+</div>
+</a>
+
+<a class="dorr" href="#husbil" style="display:flex; flex-direction:column; background:#023e66; border-radius:10px; overflow:hidden; text-decoration:none; color:#ffffff">
+<img src="/_blob/7a65e6f65e34dd1483c6cf3f53d92520" alt="" style="width:100%; height:150px; object-fit:cover; display:block">
+<div style="padding:20px 22px 22px; display:flex; flex-direction:column; gap:6px; flex:1">
+<span style="font-family:'IBM Plex Mono',monospace; font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:#cfe6f8">Husbil i kväll?</span>
+<span style="font-family:'Familjen Grotesk',sans-serif; font-weight:600; font-size:26px; line-height:1.15">Lediga platser nu</span>
+<span style="color:#dbe9f4; font-size:16px">Se vilka platser som är lediga i natt, på kartan, och boka direkt.</span>
+<span class="pil" style="margin-top:auto; padding-top:10px; font-weight:700">Visa lediga i kväll →</span>
+</div>
+</a>
+
+</div>
+</div>
+</section>
+
+<!-- Fakta -->
+<section style="max-width:1360px; margin:0 auto; padding:56px clamp(16px,4vw,60px) 8px">
+<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:0; border-top:1px solid #d5e5f1; border-bottom:1px solid #d5e5f1">
+<div style="padding:22px 0"><div style="font-family:'IBM Plex Mono',monospace; font-weight:500; font-size:34px; color:#0270b8">2,8 km</div><div style="color:#5d6268; font-size:15px">till Karlskrona centrum</div></div>
+<div style="padding:22px 0"><div style="font-family:'IBM Plex Mono',monospace; font-weight:500; font-size:34px; color:#0270b8">3</div><div style="color:#5d6268; font-size:15px">badplatser, två med sandstrand</div></div>
+<div style="padding:22px 0"><div style="font-family:'IBM Plex Mono',monospace; font-weight:500; font-size:34px; color:#0270b8">83</div><div style="color:#5d6268; font-size:15px">campingtomter med sjöutsikt</div></div>
+<div style="padding:22px 0"><div style="font-family:'IBM Plex Mono',monospace; font-weight:500; font-size:34px; color:#0270b8">08–16:30</div><div style="color:#5d6268; font-size:15px">receptionen har öppet i dag</div></div>
+</div>
+</section>
+
+<!-- Bo hos oss -->
+<section id="bo" style="max-width:1360px; margin:0 auto; padding:72px clamp(16px,4vw,60px)">
+<div style="display:flex; justify-content:space-between; align-items:flex-end; gap:24px; flex-wrap:wrap; margin-bottom:28px">
+<div>
+<p style="margin:0 0 6px; font-family:'IBM Plex Mono',monospace; font-size:14px; letter-spacing:.12em; text-transform:uppercase; color:#0270b8">För dig som planerar</p>
+<h2 style="margin:0; font-family:'Familjen Grotesk',sans-serif; font-weight:600; font-size:clamp(30px,3.4vw,46px); line-height:1.1">Var vill du sova?</h2>
+</div>
+<a href="#" style="background:#0277c4; color:#ffffff; text-decoration:none; font-weight:700; padding:13px 24px; border-radius:6px">Se lediga datum</a>
+</div>
+<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:20px">
+<a class="kort" href="#" style="text-decoration:none; color:#282828; display:flex; flex-direction:column; gap:12px">
+<img src="/_blob/41a6e751857620a0634ccf076f3fc022" alt="Örlogsbyns röda stugor med solceller" style="width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:10px; display:block">
+<div style="display:flex; justify-content:space-between; gap:12px; align-items:baseline"><span style="font-family:'Familjen Grotesk',sans-serif; font-weight:600; font-size:22px">Örlogsbyn</span><span style="font-family:'IBM Plex Mono',monospace; font-size:15px; color:#0270b8; white-space:nowrap">från 2 000 kr</span></div>
+<span style="color:#5d6268; font-size:15px; margin-top:-8px">44 m², 4 + 2 bäddar, dusch och kök</span>
+</a>
+<a class="kort" href="#" style="text-decoration:none; color:#282828; display:flex; flex-direction:column; gap:12px">
+<img src="/_blob/7305c6db0efa012791f769991adba1bf" alt="Stugsviterna i rad" style="width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:10px; display:block">
+<div style="display:flex; justify-content:space-between; gap:12px; align-items:baseline"><span style="font-family:'Familjen Grotesk',sans-serif; font-weight:600; font-size:22px">Stugsviter</span><span style="font-family:'IBM Plex Mono',monospace; font-size:15px; color:#0270b8; white-space:nowrap">från 1 800 kr</span></div>
+<span style="color:#5d6268; font-size:15px; margin-top:-8px">36 m², egna teman, golvvärme</span>
+</a>
+<a class="kort" href="#" style="text-decoration:none; color:#282828; display:flex; flex-direction:column; gap:12px">
+<img src="/_blob/796073df894b843f9a41d94844819955" alt="Husvagnar och tält på campingen med havet bakom" style="width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:10px; display:block">
+<div style="display:flex; justify-content:space-between; gap:12px; align-items:baseline"><span style="font-family:'Familjen Grotesk',sans-serif; font-weight:600; font-size:22px">Camping</span><span style="font-family:'IBM Plex Mono',monospace; font-size:15px; color:#0270b8; white-space:nowrap">290 platser</span></div>
+<span style="color:#5d6268; font-size:15px; margin-top:-8px">Fem zoner, de flesta nära havet</span>
+</a>
+<a class="kort" id="husbil" href="#" style="text-decoration:none; color:#282828; display:flex; flex-direction:column; gap:12px">
+<img src="/_blob/7a65e6f65e34dd1483c6cf3f53d92520" alt="Husbil vid vattnet under ett stort träd" style="width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:10px; display:block">
+<div style="display:flex; justify-content:space-between; gap:12px; align-items:baseline"><span style="font-family:'Familjen Grotesk',sans-serif; font-weight:600; font-size:22px">Ställplats</span><span style="font-family:'IBM Plex Mono',monospace; font-size:15px; color:#0270b8; white-space:nowrap">[pris]</span></div>
+<span style="color:#5d6268; font-size:15px; margin-top:-8px">Servicehus och tömningsstation</span>
+</a>
+</div>
+<p style="margin:24px 0 0; color:#5d6268; font-size:16px">Fler stugor: Världsarvsbyn, Fiskebyn, Skärgårdsbyn, Strandstugan, Dragsöstugan och vandrarhemsrum. <a href="#">Se alla 9 sorters boende</a></p>
+</section>
+
+<!-- Över dagen -->
+<section style="background:#e8f3fc">
+<div style="max-width:1360px; margin:0 auto; padding:80px clamp(16px,4vw,60px); display:flex; gap:48px; flex-wrap:wrap; align-items:center">
+<div style="flex:1 1 420px; min-width:0; position:relative">
+<img src="/_blob/386f502d1999a014aa6e544ab78e41f0" alt="Badtunnan på bastuflotten i solnedgången" style="width:100%; aspect-ratio:5/4; object-fit:cover; border-radius:10px; display:block">
+<div style="position:absolute; left:20px; bottom:20px; background:#ffffff; border-radius:10px; padding:14px 18px; display:flex; gap:14px; align-items:center; border:1px solid #d5e5f1">
+<div style="font-family:'IBM Plex Mono',monospace; font-weight:500; font-size:28px; color:#0270b8">32 kr</div>
+<div style="font-size:14px; line-height:1.35">Skärgårdsbåten från stan<br><span style="color:#5d6268">Hop-on Hop-off, sommartid</span></div>
+</div>
+</div>
+<div style="flex:1 1 440px; min-width:0">
+<p style="margin:0 0 6px; font-family:'IBM Plex Mono',monospace; font-size:14px; letter-spacing:.12em; text-transform:uppercase; color:#0270b8">Över dagen, för alla</p>
+<h2 style="margin:0 0 14px; font-family:'Familjen Grotesk',sans-serif; font-weight:600; font-size:clamp(30px,3.4vw,46px); line-height:1.1">Du behöver inte bo här för att vara här.</h2>
+<p style="margin:0 0 26px; color:#5d6268; max-width:52ch">Ta båten eller cykeln ut till ön, spela 18 hål världsarv i miniatyr, hyr en kajak eller avsluta dagen på bastuflotten.</p>
+<ul style="list-style:none; margin:0; padding:0; border-top:1px solid #c9dded">
+<li style="display:flex; justify-content:space-between; gap:16px; padding:13px 0; border-bottom:1px solid #c9dded"><span><b>Äventyrsminigolf</b> <span style="color:#5d6268">· 18 hål</span></span><span style="font-family:'IBM Plex Mono',monospace; color:#0270b8">80 kr</span></li>
+<li style="display:flex; justify-content:space-between; gap:16px; padding:13px 0; border-bottom:1px solid #c9dded"><span><b>Biljardgolf</b> <span style="color:#5d6268">· kombo med minigolf 130 kr</span></span><span style="font-family:'IBM Plex Mono',monospace; color:#0270b8">70 kr</span></li>
+<li style="display:flex; justify-content:space-between; gap:16px; padding:13px 0; border-bottom:1px solid #c9dded"><span><b>Bastuflotte</b> <span style="color:#5d6268">· 3 timmar, upp till 11 pers</span></span><span style="font-family:'IBM Plex Mono',monospace; color:#0270b8">2 800 kr</span></li>
+<li style="display:flex; justify-content:space-between; gap:16px; padding:13px 0; border-bottom:1px solid #c9dded"><span><b>Kajak</b> <span style="color:#5d6268">· singel, heldag</span></span><span style="font-family:'IBM Plex Mono',monospace; color:#0270b8">300 kr</span></li>
+<li style="display:flex; justify-content:space-between; gap:16px; padding:13px 0; border-bottom:1px solid #c9dded"><span><b>Motorbåt</b> <span style="color:#5d6268">· heldag, upp till 50 hk</span></span><span style="font-family:'IBM Plex Mono',monospace; color:#0270b8">från 1 390 kr</span></li>
+</ul>
+<a href="Dagbesok.dc.html" style="display:inline-block; margin-top:26px; background:#0277c4; color:#ffffff; text-decoration:none; font-weight:700; padding:13px 24px; border-radius:6px">Planera en dag på Dragsö</a>
+</div>
+</div>
+</section>
+
+<!-- Redan här -->
+<section style="background:#035a92; color:#ffffff; overflow:hidden">
+<div style="max-width:1360px; margin:0 auto; padding:80px clamp(16px,4vw,60px) 0; display:flex; gap:56px; flex-wrap:wrap; align-items:flex-end">
+<div style="flex:1 1 420px; min-width:0; padding-bottom:80px">
+<p style="margin:0 0 6px; font-family:'IBM Plex Mono',monospace; font-size:14px; letter-spacing:.12em; text-transform:uppercase; color:#cfe6f8">Redan på ön?</p>
+<h2 style="margin:0 0 16px; font-family:'Familjen Grotesk',sans-serif; font-weight:600; font-size:clamp(30px,3.4vw,46px); line-height:1.1">Allt du behöver under vistelsen, i mobilen.</h2>
+<p style="margin:0 0 28px; color:#dbe9f4; max-width:50ch">Var ligger plats 612? När öppnar restaurangen? Vad heter wifi-nätet? Svaren finns på en sida, utan att du behöver ringa.</p>
+<div style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px 28px; max-width:520px; font-size:16px">
+<span>Hitta din plats med numret</span>
+<span>Öppet i dag, på en rad</span>
+<span>Restaurang Havsviken och kiosken</span>
+<span>Wifi: Cloud Dragso FREE</span>
+<span>Felanmälan med en bild</span>
+<span>Veckans sommarprogram</span>
+</div>
+<a href="PaPlats.dc.html" style="display:inline-block; margin-top:30px; background:#ffffff; color:#035a92; text-decoration:none; font-weight:700; padding:13px 24px; border-radius:6px">Öppna På plats</a>
+<p style="margin:14px 0 0; font-size:14px; color:#cfe6f8">QR-koderna på området och länken i bokningsbekräftelsen leder hit.</p>
+</div>
+<div style="flex:0 1 330px; margin:0 auto">
+<div style="width:300px; height:440px; background:#ffffff; border-radius:34px 34px 0 0; padding:14px 14px 0; box-sizing:border-box; border:8px solid #01243d; border-bottom:0">
+<div style="height:100%; border-radius:22px 22px 0 0; overflow:hidden; background:#f3f8fc; color:#282828">
+<div style="background:#028dea; color:#ffffff; padding:16px 16px 18px"><div style="font-family:'Familjen Grotesk',sans-serif; font-weight:600; font-size:22px; line-height:1.1">God kväll!<br>Välkommen till Dragsö</div></div>
+<div style="padding:12px; display:flex; flex-direction:column; gap:8px">
+<div style="background:#ffffff; border:1px solid #d5e5f1; border-radius:8px; padding:10px 12px; font-size:13px; display:flex; justify-content:space-between"><span>Receptionen</span><b style="font-family:'IBM Plex Mono',monospace; font-weight:500">08:00–16:30</b></div>
+<div style="background:#ffffff; border:1px solid #d5e5f1; border-radius:8px; padding:10px 12px; font-size:13px; display:flex; justify-content:space-between"><span>Restaurang Havsviken</span><b style="font-family:'IBM Plex Mono',monospace; font-weight:500">[tid]</b></div>
+<div style="background:#ffffff; border:1px solid #d5e5f1; border-radius:8px; padding:10px 12px; font-size:13px; color:#5d6268">Platsnummer, t.ex. 612</div>
+<img src="/_blob/9e31bcfa4825bec2847310fccf9696d1" alt="" style="width:100%; height:120px; object-fit:cover; border-radius:8px; display:block">
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Högtider -->
+<section style="max-width:1360px; margin:0 auto; padding:72px clamp(16px,4vw,60px) 40px">
+<p style="margin:0 0 6px; font-family:'IBM Plex Mono',monospace; font-size:14px; letter-spacing:.12em; text-transform:uppercase; color:#0270b8">Under året</p>
+<h2 style="margin:0 0 24px; font-family:'Familjen Grotesk',sans-serif; font-weight:600; font-size:clamp(28px,3vw,40px); line-height:1.1">Ön har säsonger. Var med på dem.</h2>
+<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:14px">
+<a href="#" style="text-decoration:none; color:#282828; background:#f3f8fc; border:1px solid #d5e5f1; border-radius:10px; padding:20px"><div style="font-family:'IBM Plex Mono',monospace; font-size:13px; color:#0270b8">MARS–APRIL</div><div style="font-family:'Familjen Grotesk',sans-serif; font-weight:600; font-size:22px; margin-top:4px">Påsklov</div></a>
+<a href="#" style="text-decoration:none; color:#282828; background:#f3f8fc; border:1px solid #d5e5f1; border-radius:10px; padding:20px"><div style="font-family:'IBM Plex Mono',monospace; font-size:13px; color:#0270b8">JUNI</div><div style="font-family:'Familjen Grotesk',sans-serif; font-weight:600; font-size:22px; margin-top:4px">Midsommar</div></a>
+<a href="#" style="text-decoration:none; color:#282828; background:#f3f8fc; border:1px solid #d5e5f1; border-radius:10px; padding:20px"><div style="font-family:'IBM Plex Mono',monospace; font-size:13px; color:#0270b8">OKTOBER</div><div style="font-family:'Familjen Grotesk',sans-serif; font-weight:600; font-size:22px; margin-top:4px">Halloweek</div></a>
+<a href="#" style="text-decoration:none; color:#282828; background:#f3f8fc; border:1px solid #d5e5f1; border-radius:10px; padding:20px"><div style="font-family:'IBM Plex Mono',monospace; font-size:13px; color:#0270b8">DECEMBER</div><div style="font-family:'Familjen Grotesk',sans-serif; font-weight:600; font-size:22px; margin-top:4px">Jul &amp; nyår</div></a>
+</div>
+</section>
+
+<!-- Grupper -->
+<section style="max-width:1360px; margin:0 auto; padding:24px clamp(16px,4vw,60px) 88px">
+<div style="display:flex; gap:32px; flex-wrap:wrap; align-items:center; border:1px solid #d5e5f1; border-radius:10px; padding:28px 32px">
+<div style="flex:1 1 360px">
+<h2 style="margin:0 0 6px; font-family:'Familjen Grotesk',sans-serif; font-weight:600; font-size:28px; line-height:1.15">Grupp, förening eller företag?</h2>
+<p style="margin:0; color:#5d6268">Konferens, event, företagsboende, seniorläger och föreningsresor. Vi sätter ihop ett paket.</p>
+</div>
+<div style="display:flex; gap:10px; flex-wrap:wrap">
+<a href="#" style="text-decoration:none; color:#0270b8; background:#e1f0fb; padding:9px 16px; border-radius:999px; font-weight:700; font-size:15px">Konferens</a>
+<a href="#" style="text-decoration:none; color:#0270b8; background:#e1f0fb; padding:9px 16px; border-radius:999px; font-weight:700; font-size:15px">Event</a>
+<a href="#" style="text-decoration:none; color:#0270b8; background:#e1f0fb; padding:9px 16px; border-radius:999px; font-weight:700; font-size:15px">Företagsboende</a>
+<a href="#" style="text-decoration:none; color:#0270b8; background:#e1f0fb; padding:9px 16px; border-radius:999px; font-weight:700; font-size:15px">Föreningar</a>
+<a href="#" style="text-decoration:none; color:#0270b8; background:#e1f0fb; padding:9px 16px; border-radius:999px; font-weight:700; font-size:15px">Seniorläger</a>
+</div>
+</div>
+</section>
+
+<!-- Sidfot: alla sidor -->
+<footer class="fot" style="background:#035a92; color:#ffffff">
+<div style="max-width:1360px; margin:0 auto; padding:64px clamp(16px,4vw,60px) 32px">
+<div style="display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap; align-items:flex-start; padding-bottom:36px; border-bottom:1px solid rgba(255,255,255,.22); margin-bottom:36px">
+<div style="display:flex; flex-direction:column; gap:6px">
+<img src="/_blob/ced001e933a195ee610b6f5b1e717c4a" alt="Dragsö Camping & Stugby" style="height:52px; width:auto; align-self:flex-start">
+<span style="font-size:15px; color:#dbe9f4; margin-top:8px">Dragsövägen 14, 371 37 Karlskrona</span>
+</div>
+<div style="display:flex; gap:28px; flex-wrap:wrap; font-size:16px">
+<div><div style="font-family:'IBM Plex Mono',monospace; font-size:13px; color:#cfe6f8">RING</div><a href="#" style="font-weight:700; font-size:20px">0455-153 54</a></div>
+<div><div style="font-family:'IBM Plex Mono',monospace; font-size:13px; color:#cfe6f8">MEJLA</div><a href="#" style="font-weight:700; font-size:20px">info@dragso.se</a></div>
+<div><div style="font-family:'IBM Plex Mono',monospace; font-size:13px; color:#cfe6f8">RECEPTIONEN I DAG</div><span style="font-weight:700; font-size:20px">08:00–16:30</span></div>
+</div>
+</div>
+<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:28px 24px; font-size:15px; line-height:1.9">
+<div><h3 style="margin:0 0 8px; font-family:'Familjen Grotesk',sans-serif; font-weight:600; font-size:18px">Bo hos oss</h3>
+<a href="#">Stugor och rum</a><br><a href="#">Örlogsbyn</a><br><a href="#">Stugsviter</a><br><a href="#">Världsarvsbyn</a><br><a href="#">Fiskebyn</a><br><a href="#">Skärgårdsbyn</a><br><a href="#">Camping</a><br><a href="#">Priser camping</a><br><a href="#">Platsstorlekar</a><br><a href="#">Ställplatser</a><br><a href="#">Obokningsbara platser</a><br><a href="#">För- och eftersäsong</a><br><a href="#">Lediga platser</a></div>
+<div><h3 style="margin:0 0 8px; font-family:'Familjen Grotesk',sans-serif; font-weight:600; font-size:18px">Upplev</h3>
+<a href="#">Äventyrsminigolf</a><br><a href="#">Biljardgolf</a><br><a href="#">Bastuflotte</a><br><a href="#">Kajak och kanot</a><br><a href="#">SUP och trampbåt</a><br><a href="#">Motorbåt</a><br><a href="#">Cykel</a><br><a href="#">Sportfiske</a><br><a href="#">Gäddsafari</a><br><a href="#">Friskvård</a><br><a href="#">Skattjakt</a><br><a href="#">Sommarprogram</a><br><a href="#">Utflyktsmål</a></div>
+<div><h3 style="margin:0 0 8px; font-family:'Familjen Grotesk',sans-serif; font-weight:600; font-size:18px">På plats</h3>
+<a href="#">Områdeskartan</a><br><a href="#">Öppettider</a><br><a href="#">Restaurang och butik</a><br><a href="#">Internet och wifi</a><br><a href="#">Ordningsregler</a><br><a href="#">Städning</a><br><a href="#">Felanmälan</a><br><a href="#">Skärgårdstrafiken</a></div>
+<div><h3 style="margin:0 0 8px; font-family:'Familjen Grotesk',sans-serif; font-weight:600; font-size:18px">Före resan</h3>
+<a href="#">Hitta hit</a><br><a href="#">Inför ankomst</a><br><a href="#">Bokningsregler</a><br><a href="#">Avbokning</a><br><a href="#">Paket och erbjudanden</a><br><a href="#">Tillgänglighet</a></div>
+<div><h3 style="margin:0 0 8px; font-family:'Familjen Grotesk',sans-serif; font-weight:600; font-size:18px">Grupper</h3>
+<a href="#">Konferens</a><br><a href="#">Event</a><br><a href="#">Företagsboende</a><br><a href="#">För föreningar</a><br><a href="#">Seniorläger</a></div>
+<div><h3 style="margin:0 0 8px; font-family:'Familjen Grotesk',sans-serif; font-weight:600; font-size:18px">Om Dragsö</h3>
+<a href="#">Om oss</a><br><a href="#">Hållbarhet</a><br><a href="#">Jobba hos oss</a><br><a href="#">Försäljare</a><br><a href="#">Fototävling</a><br><a href="#">Kontakt</a><br><a href="#">Havsviken</a><br><a href="#">Ronneby Havscamping</a></div>
+</div>
+<p style="margin:40px 0 0; font-size:14px; color:#cfe6f8">© 2026 Dragsö Camping &amp; Stugby · <a href="#">Integritet och cookies</a></p>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4200}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

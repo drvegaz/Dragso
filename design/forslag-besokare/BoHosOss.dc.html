@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>Dragsö – bo hos oss</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:'Familjen Grotesk';font-weight:400 700;font-display:swap;src:url(/_blob/2644bcbf08bd3d47e9d19bdbaff8f4ea) format('woff2')}
+@font-face{font-family:'Figtree';font-weight:400 700;font-display:swap;src:url(/_blob/f3a2216d082164f4c8120a7e1ba85e7e) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-weight:400;font-display:swap;src:url(/_blob/443230015de58cc38df04135f5fa8ef4) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-weight:500;font-display:swap;src:url(/_blob/e196acdc4623f2e6f28c78e1ad5b8ab5) format('woff2')}
+body{margin:0;font-family:'Figtree',system-ui,sans-serif;color:#282828;background:#fff}
+a{color:#0270b8}a:hover{color:#035a92}
+.meny a{color:#fff;text-decoration:none}.meny a:hover{text-decoration:underline;color:#fff}
+.stuga{transition:transform .2s ease}
+.stuga:hover{transform:translateY(-3px)}
+.stuga img{transition:transform .5s ease}
+.stuga:hover img{transform:scale(1.04)}
+.chip{transition:background .15s ease,color .15s ease}
+.vag{transition:transform .2s ease,box-shadow .2s ease}
+.vag:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(2,62,102,.18)}
+</style>
+</helmet>
+<div style="font-family:'Figtree',system-ui,sans-serif; color:#282828; background:#ffffff; font-size:17px; line-height:1.6">
+
+<header class="meny" style="background:#028dea">
+<div style="max-width:1360px; margin:0 auto; padding:14px clamp(16px,4vw,60px); display:flex; align-items:center; gap:28px; flex-wrap:wrap">
+<a href="Main.dc.html" style="display:flex"><img src="/_blob/ced001e933a195ee610b6f5b1e717c4a" alt="Dragsö Camping & Stugby, till startsidan" style="height:46px; width:auto; display:block"></a>
+<nav aria-label="Huvudmeny" style="display:flex; gap:26px; flex-wrap:wrap; flex:1 1 auto; font-weight:700; font-size:19px">
+<a href="#" aria-current="page" style="text-decoration:underline; text-underline-offset:6px">Bo hos oss</a>
+<a href="Upplev.dc.html">Upplev</a>
+<a href="PaPlats.dc.html">På plats</a>
+<a href="#">Hitta hit</a>
+<a href="#">Kontakt</a>
+</nav>
+<a href="#" style="background:#ffffff; color:#035a92; padding:11px 22px; border-radius:6px; font-size:18px; font-weight:700">Boka</a>
+</div>
+</header>
+
+<!-- Toppbild och sök -->
+<section style="position:relative; min-height:520px; display:flex; align-items:flex-end; overflow:hidden">
+<img src="/_blob/41a6e751857620a0634ccf076f3fc022" alt="Örlogsbyns röda stugor från ovan" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 55%">
+<div aria-hidden="true" style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(1,36,61,.1) 10%, rgba(1,36,61,.75) 100%)"></div>
+<div style="position:relative; width:100%; max-width:1360px; margin:0 auto; padding:0 clamp(16px,4vw,60px) 40px; color:#ffffff">
+<p style="margin:0 0 12px; font-family:'IBM Plex Mono',monospace; font-size:14px; letter-spacing:.14em; text-transform:uppercase">Bo hos oss</p>
+<h1 style="margin:0 0 28px; font-family:'Familjen Grotesk',sans-serif; font-weight:600; font-size:clamp(40px,5.4vw,80px); line-height:1.02; letter-spacing:-.02em; max-width:16ch">Stuga, tält eller husbil. Havet runt hörnet.</h1>
+<form style="background:#ffffff; color:#282828; border-radius:10px; padding:14px; display:flex; gap:10px; flex-wrap:wrap; align-items:flex-end; max-width:980px">
+<div style="flex:1 1 160px; display:flex; flex-direction:column; gap:4px"><label for="vad" style="font-size:13px; font-weight:700; color:#5d6268">Vad vill du boka?</label><select id="vad" style="height:48px; border:1px solid #c9dded; border-radius:6px; padding:0 10px; font:inherit; background:#f3f8fc"><option>Stuga eller rum</option><option>Campingplats</option><option>Ställplats husbil</option></select></div>
+<div style="flex:1 1 140px; display:flex; flex-direction:column; gap:4px"><label for="fran" style="font-size:13px; font-weight:700; color:#5d6268">Ankomst</label><input id="fran" type="text" value="fre 10 juli" style="height:48px; border:1px solid #c9dded; border-radius:6px; padding:0 12px; font:inherit; background:#f3f8fc; box-sizing:border-box"></div>
+<div style="flex:1 1 140px; display:flex; flex-direction:column; gap:4px"><label for="till" style="font-size:13px; font-weight:700; color:#5d6268">Avresa</label><input id="till" type="text" value="fre 17 juli" style="height:48px; border:1px solid #c9dded; border-radius:6px; padding:0 12px; font:inherit; background:#f3f8fc; box-sizing:border-box"></div>
+<div style="flex:0 1 120px; display:flex; flex-direction:column; gap:4px"><label for="gaster" style="font-size:13px; font-weight:700; color:#5d6268">Gäster</label><input id="gaster" type="text" value="2 vuxna, 2 barn" style="height:48px; border:1px solid #c9dded; border-radius:6px; padding:0 12px; font:inherit; background:#f3f8fc; box-sizing:border-box"></div>
+<button type="button" style="height:48px; padding:0 26px; border:0; border-radius:6px; background:#0277c4; color:#ffffff; font:inherit; font-weight:700">Visa lediga</button>
+</form>
+</div>
+</section>
+
+<!-- Tre vägar -->
+<section style="max-width:1360px; margin:0 auto; padding:56px clamp(16px,4vw,60px) 16px">
+<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:16px">
+<a class="vag" href="#stugor" style="display:flex; gap:16px; align-items:center; border:1px solid #d5e5f1; border-radius:10px; padding:12px; text-decoration:none; color:#282828">
+<img src="/_blob/7305c6db0efa012791f769991adba1bf" alt="" style="width:96px; height:96px; object-fit:cover; border-radius:6px; flex:none">
+<span style="display:flex; flex-direction:column"><b style="font-family:'Familjen Grotesk',sans-serif; font-size:22px; font-weight:600">Stugor och rum</b><span style="color:#5d6268; font-size:15px">9 sorter, från 600 kr/natt</span></span>
+</a>
+<a class="vag" href="#camping" style="display:flex; gap:16px; align-items:center; border:1px solid #d5e5f1; border-radius:10px; padding:12px; text-decoration:none; color:#282828">
+<img src="/_blob/796073df894b843f9a41d94844819955" alt="" style="width:96px; height:96px; object-fit:cover; border-radius:6px; flex:none">
+<span style="display:flex; flex-direction:column"><b style="font-family:'Familjen Grotesk',sans-serif; font-size:22px; font-weight:600">Camping</b><span style="color:#5d6268; font-size:15px">290 platser, tält från 230 kr</span></span>
+</a>
+<a class="vag" href="#husbil" style="display:flex; gap:16px; align-items:center; border:1px solid #d5e5f1; border-radius:10px; padding:12px; text-decoration:none; color:#282828">
+<img src="/_blob/7a65e6f65e34dd1483c6cf3f53d92520" alt="" style="width:96px; height:96px; object-fit:cover; border-radius:6px; flex:none">
+<span style="display:flex; flex-direction:column"><b style="font-family:'Familjen Grotesk',sans-serif; font-size:22px; font-weight:600">Ställplats husbil</b><span style="color:#5d6268; font-size:15px">Vid vattnet eller i grönskan</span></span>
+</a>
+</div>
+</section>
+
+<!-- Stugor med filter -->
+<section id="stugor" style="max-width:1360px; margin:0 auto; padding:56px clamp(16px,4vw,60px) 80px">
+<div style="display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap; align-items:flex-end; margin-bottom:24px">
+<div>
+<p style="margin:0 0 6px; font-family:'IBM Plex Mono',monospace; font-size:14px; letter-spacing:.12em; text-transform:uppercase; color:#0270b8">Stugor och rum</p>
+<h2 style="margin:0; font-family:'Familjen Grotesk',sans-serif; font-weight:600; font-size:clamp(30px,3.4vw,46px); line-height:1.1">Hitta stugan som passar er</h2>
+</div>
+<p style="margin:0; color:#5d6268; font-size:15px">{{ antal }}</p>
+</div>
+
+<div style="display:flex; gap:24px; flex-wrap:wrap; align-items:center; padding:16px 0; border-top:1px solid #d5e5f1; border-bottom:1px solid #d5e5f1; margin-bottom:32px">
+<div role="group" aria-label="Hur många är ni?" style="display:flex; gap:8px; align-items:center; flex-wrap:wrap">
+<span style="font-weight:700; font-size:15px; margin-right:4px">Hur många är ni?</span>
+<sc-for list="{{ personer }}" as="p" hint-placeholder-count="4">
+<button type="button" class="chip" aria-pressed="{{ p.pressed }}" onClick="{{ p.pick }}" style="{{ p.style }}">{{ p.label }}</button>
+</sc-for>
+</div>
+<div style="display:flex; gap:8px; flex-wrap:wrap">
+<button type="button" class="chip" aria-pressed="{{ wcPressed }}" onClick="{{ togglaWc }}" style="{{ wcStyle }}">Dusch och toalett i stugan</button>
+<button type="button" class="chip" aria-pressed="{{ djurPressed }}" onClick="{{ togglaDjur }}" style="{{ djurStyle }}">Husdjur med</button>
+</div>
+</div>
+
+<div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:32px 24px">
+<sc-for list="{{ stugor }}" as="s" hint-placeholder-count="6">
+<a class="stuga" href="#" style="text-decoration:none; color:#282828; display:flex; flex-direction:column; gap:10px">
+<div style="position:relative; overflow:hidden; border-radius:10px">
+<img src="{{ s.img }}" alt="{{ s.alt }}" style="width:100%; aspect-ratio:4/3; object-fit:cover; display:block">
+<span style="position:absolute; left:10px; top:10px; background:#ffffff; color:#035a92; font-family:'IBM Plex Mono',monospace; font-size:13px; padding:4px 10px; border-radius:999px">{{ s.storlek }}</span>
+</div>
+<div style="display:flex; justify-content:space-between; gap:12px; align-items:baseline"><span style="font-family:'Familjen Grotesk',sans-serif; font-weight:600; font-size:24px; line-height:1.2">{{ s.namn }}</span><span style="font-family:'IBM Plex Mono',monospace; color:#0270b8; white-space:nowrap">från {{ s.pris }} kr</span></div>
+<span style="color:#5d6268; font-size:15px; margin-top:-6px">{{ s.text }}</span>
+<span style="display:flex; gap:6px; flex-wrap:wrap; font-size:13px">
+<span style="background:#e1f0fb; color:#035a92; padding:3px 10px; border-radius:999px">{{ s.baddar }}</span>
+<span style="background:#e1f0fb; color:#035a92; padding:3px 10px; border-radius:999px">{{ s.wc }}</span>
+<span style="background:#e1f0fb; color:#035a92; padding:3px 10px; border-radius:999px">{{ s.djur }}</span>
+</span>
+</a>
+</sc-for>
+</div>
+<sc-if value="{{ tomt }}" hint-placeholder-val="{{ false }}">
+<div style="border:1px dashed #c9dded; border-radius:10px; padding:32px; text-align:center">
+<p style="margin:0 0 12px">Ingen stuga passar alla valen. Prova med färre, eller ring oss så hittar vi något.</p>
+<button type="button" onClick="{{ rensa }}" style="height:44px; padding:0 20px; border:0; border-radius:6px; background:#0277c4; color:#ffffff; font:inherit; font-weight:700">Visa alla stugor</button>
+</div>
+</sc-if>
+</section>
+
+<!-- Camping -->
+<section id="camping" style="background:#e8f3fc">
+<div style="max-width:1360px; margin:0 auto; padding:80px clamp(16px,4vw,60px); display:flex; gap:48px; flex-wrap:wrap">
+<div style="flex:1 1 420px; min-width:0">
+<p style="margin:0 0 6px; font-family:'IBM Plex Mono',monospace; font-size:14px; letter-spacing:.12em; text-transform:uppercase; color:#0270b8">Camping</p>
+<h2 style="margin:0 0 14px; font-family:'Familjen Grotesk',sans-serif; font-weight:600; font-size:clamp(30px,3.4vw,46px); line-height:1.1">Välj zon efter läge. Zonen styr priset.</h2>
+<p style="margin:0 0 24px; color:#5d6268; max-width:50ch">Campingen går som ett U runt ön, på små fält. Västra sidan är lummig, den östra har utsikt över Karlskrona. Du väljer din egen plats på kartan när du bokar.</p>
+<ul style="list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:0; border-top:1px solid #c9dded">
+<li style="display:flex; gap:14px; align-items:flex-start; padding:14px 0; border-bottom:1px solid #c9dded"><span aria-hidden="true" style="flex:none; width:14px; height:14px; border-radius:3px; background:#7a4db3; margin-top:6px"></span><span style="flex:1"><b>Lila zon</b> <span style="color:#5d6268">· vid vattnet eller med havsutsikt</span></span><span style="font-family:'IBM Plex Mono',monospace; color:#0270b8">260 kr</span></li>
+<li style="display:flex; gap:14px; align-items:flex-start; padding:14px 0; border-bottom:1px solid #c9dded"><span aria-hidden="true" style="flex:none; width:14px; height:14px; border-radius:3px; background:#2a6fc4; margin-top:6px"></span><span style="flex:1"><b>Blå zon</b> <span style="color:#5d6268">· nära servicehusen eller större ytor</span></span><span style="font-family:'IBM Plex Mono',monospace; color:#0270b8">260 kr</span></li>
+<li style="display:flex; gap:14px; align-items:flex-start; padding:14px 0; border-bottom:1px solid #c9dded"><span aria-hidden="true" style="flex:none; width:14px; height:14px; border-radius:3px; background:#2f8a47; margin-top:6px"></span><span style="flex:1"><b>Grön zon</b> <span style="color:#5d6268">· nära receptionen och nordöstra sidan</span></span><span style="font-family:'IBM Plex Mono',monospace; color:#0270b8">260 kr</span></li>
+<li style="display:flex; gap:14px; align-items:flex-start; padding:14px 0; border-bottom:1px solid #c9dded"><span aria-hidden="true" style="flex:none; width:14px; height:14px; border-radius:3px; background:#d9731f; margin-top:6px"></span><span style="flex:1"><b>Orange zon</b> <span style="color:#5d6268">· mindre husvagnar och husbilar</span></span><span style="font-family:'IBM Plex Mono',monospace; color:#0270b8">[pris]</span></li>
+<li style="display:flex; gap:14px; align-items:flex-start; padding:14px 0; border-bottom:1px solid #c9dded"><span aria-hidden="true" style="flex:none; width:14px; height:14px; border-radius:3px; background:#ad3328; margin-top:6px"></span><span style="flex:1"><b>Röd zon</b> <span style="color:#5d6268">· direkt vid havet, bara vid ankomst</span></span><span style="font-size:14px; color:#5d6268">går inte att förboka</span></li>
+</ul>
+<div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:24px">
+<a href="#" style="background:#0277c4; color:#ffffff; text-decoration:none; font-weight:700; padding:13px 24px; border-radius:6px">Se lediga platser på kartan</a>
+<a href="#" style="background:#ffffff; color:#0270b8; text-decoration:none; font-weight:700; padding:13px 24px; border-radius:6px">Priser och platsstorlekar</a>
+</div>
+</div>
+<div style="flex:1 1 420px; min-width:0; display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px; align-content:start">
+<img src="/_blob/98726aa452fca8a1fb8e49aa23b0cff4" alt="Husvagn under höga träd vid vattnet" style="grid-column:1 / 3; width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:10px">
+<div style="background:#ffffff; border-radius:10px; padding:18px; border:1px solid #d5e5f1"><div style="font-family:'IBM Plex Mono',monospace; font-size:13px; color:#0270b8">TÄLT</div><b style="font-family:'Familjen Grotesk',sans-serif; font-size:21px; font-weight:600">Från 230 kr</b><p style="margin:4px 0 0; font-size:15px; color:#5d6268">Bokas som husvagn, du väljer zon.</p></div>
+<div style="background:#ffffff; border-radius:10px; padding:18px; border:1px solid #d5e5f1"><div style="font-family:'IBM Plex Mono',monospace; font-size:13px; color:#0270b8">SÄSONGSPLATS</div><b style="font-family:'Familjen Grotesk',sans-serif; font-size:21px; font-weight:600">Från 5 500 kr</b><p style="margin:4px 0 0; font-size:15px; color:#5d6268">För- och eftersäsong, exkl. el.</p></div>
+</div>
+</div>
+</section>
+
+<!-- Husbil -->
+<section id="husbil" style="max-width:1360px; margin:0 auto; padding:80px clamp(16px,4vw,60px)">
+<div style="display:flex; gap:48px; flex-wrap:wrap; align-items:center">
+<img src="/_blob/7a65e6f65e34dd1483c6cf3f53d92520" alt="Husbil parkerad under ett träd vid vattnet" style="flex:1 1 440px; min-width:0; width:100%; aspect-ratio:3/2; object-fit:cover; border-radius:10px">
+<div style="flex:1 1 400px; min-width:0">
+<p style="margin:0 0 6px; font-family:'IBM Plex Mono',monospace; font-size:14px; letter-spacing:.12em; text-transform:uppercase; color:#0270b8">Ställplats för husbil</p>
+<h2 style="margin:0 0 14px; font-family:'Familjen Grotesk',sans-serif; font-weight:600; font-size:clamp(30px,3.4vw,46px); line-height:1.1">På väg genom Blekinge? Stanna på ön.</h2>
+<p style="margin:0 0 20px; color:#5d6268">Tre kilometer från stan, i lummig grönska eller direkt vid vattnet. Servicehus och tömningsstation. Platserna vid vattnet får du vid ankomst, i mån av plats.</p>
+<div style="display:flex; gap:10px; flex-wrap:wrap">
+<a href="#" style="background:#0277c4; color:#ffffff; text-decoration:none; font-weight:700; padding:13px 24px; border-radius:6px">Lediga platser i kväll</a>
+<a href="#" style="background:#e1f0fb; color:#0270b8; text-decoration:none; font-weight:700; padding:13px 24px; border-radius:6px">Obokningsbara platser</a>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Innan du bokar -->
+<section style="background:#035a92; color:#ffffff">
+<div style="max-width:1360px; margin:0 auto; padding:64px clamp(16px,4vw,60px)">
+<h2 style="margin:0 0 28px; font-family:'Familjen Grotesk',sans-serif; font-weight:600; font-size:clamp(28px,3vw,40px); line-height:1.1">Bra att veta innan du bokar</h2>
+<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:28px">
+<div style="border-top:2px solid #ffffff; padding-top:14px"><div style="font-family:'IBM Plex Mono',monospace; font-weight:500; font-size:24px">15:00</div><span style="color:#dbe9f4; font-size:16px">Incheckning. Utcheckning 12:00 i stuga, 13:00 på camping.</span></div>
+<div style="border-top:2px solid #ffffff; padding-top:14px"><div style="font-family:'IBM Plex Mono',monospace; font-weight:500; font-size:24px">40 kr</div><span style="color:#dbe9f4; font-size:16px">Bokningsavgift när du bokar online (80 kr annars).</span></div>
+<div style="border-top:2px solid #ffffff; padding-top:14px"><div style="font-family:'IBM Plex Mono',monospace; font-weight:500; font-size:24px">200 kr</div><span style="color:#dbe9f4; font-size:16px">Avbeställningsskydd online, per enhet.</span></div>
+<div style="border-top:2px solid #ffffff; padding-top:14px"><div style="font-family:'IBM Plex Mono',monospace; font-weight:500; font-size:24px">30 dagar</div><span style="color:#dbe9f4; font-size:16px">före ankomst betalar du det som är kvar.</span></div>
+</div>
+<p style="margin:28px 0 0; color:#dbe9f4"><a href="#" style="color:#ffffff; font-weight:700">Bokningsregler</a> · <a href="#" style="color:#ffffff; font-weight:700">Avbokning</a> · <a href="#" style="color:#ffffff; font-weight:700">Paket och erbjudanden</a></p>
+</div>
+</section>
+
+<footer style="background:#01243d; color:#cfe6f8; font-size:14px">
+<div style="max-width:1360px; margin:0 auto; padding:24px clamp(16px,4vw,60px)">Samma sidfot med alla sidor som på startsidan.</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { pers: 0, wc: false, djur: false };
+  }
+  renderVals() {
+    const { pers, wc, djur } = this.state;
+    const STUGOR = [
+      { namn: 'Örlogsbyn', pris: '2 000', storlek: '44 m²', max: 6, baddar: '4 + 2 bäddar', harWc: true, harDjur: true, djurText: 'Husdjur i stuga 32–35', text: 'Marint tema, sovloft och golvvärme. Elbilsladdning.', img: '/_blob/41a6e751857620a0634ccf076f3fc022', alt: 'Örlogsbyns stugor' },
+      { namn: 'Stugsviter', pris: '1 800', storlek: '36 m²', max: 6, baddar: '4 + 2 bäddar', harWc: true, harDjur: true, djurText: 'Husdjur i stuga 28', text: 'Fem stugor med egna teman, sovloft och golvvärme.', img: '/_blob/7305c6db0efa012791f769991adba1bf', alt: 'Stugsviterna i rad' },
+      { namn: 'Världsarvsbyn', pris: '1 150', storlek: '26 m²', max: 6, baddar: '4 + 2 bäddar', harWc: true, harDjur: false, djurText: 'Husdjur: fråga oss', text: 'Mitt på campingen, 30–80 m till stranden. Egen murad grill.', img: '/_blob/aebad432a39cb9b8ac67f329ecec5854', alt: 'Röda stugor i Världsarvsbyn' },
+      { namn: 'Fiskebyn', pris: '1 150', storlek: '26 m²', max: 6, baddar: '4 + 2 bäddar', harWc: true, harDjur: true, djurText: 'Husdjur i stuga 13–14', text: 'Söderläge med utsikt över Karlskrona. 90 m till stranden.', img: '/_blob/cf54fa593ef888f56b933490c0eab33a', alt: 'Stuga i Fiskebyn med veranda' },
+      { namn: 'Skärgårdsbyn, 4 bäddar', pris: '700', storlek: '14 m²', max: 4, baddar: '4 bäddar', harWc: false, harDjur: true, djurText: 'Husdjur i stuga 5–6', text: 'Byggd som en gammal sjöbod, 25 m från stranden.', img: '/_blob/7c56e547b79a0e7b6fae3f21c45e6398', alt: 'Röda sjöbodsstugor i rad' },
+      { namn: 'Skärgårdsbyn, 3 bäddar', pris: '700', storlek: '14 m²', max: 3, baddar: '3 bäddar', harWc: false, harDjur: true, djurText: 'Husdjur i stuga 1–2', text: 'Dubbelsäng och överslaf, pentry. 25 m till stranden.', img: '/_blob/7c56e547b79a0e7b6fae3f21c45e6398', alt: 'Skärgårdsbyns röda stugor' },
+      { namn: 'Strandstugan', pris: '710', storlek: '15 m²', max: 2, baddar: '2 bäddar', harWc: false, harDjur: false, djurText: 'Inga husdjur', text: 'Öns enda tvåbäddsstuga, direkt vid badstranden.', img: '/_blob/e0f5087f1ae9fe44411dd10be830927b', alt: 'Strandstugan bland träden' },
+      { namn: 'Dragsöstugan', pris: '700', storlek: '16 m²', max: 4, baddar: '2 + 2 bäddar', harWc: false, harDjur: false, djurText: 'Inga husdjur', text: 'Den traditionella stugan, med egen altan och grill.', img: '/_blob/5db881550b623b3fb187b4c966a79f04', alt: 'Dragsöstugan med altan' },
+      { namn: 'Vandrarhemsrum', pris: '600', storlek: '8 m²', max: 3, baddar: '2 + 1 bäddar', harWc: false, harDjur: true, djurText: 'Husdjur i rum D', text: 'Egen ingång, 10 m från stranden. Slutstädning ingår.', img: '/_blob/088af6a5c376898f6a23882a1355ec2a', alt: 'Vandrarhemmets röda länga' }
+    ];
+    const pa = 'font:inherit; font-size:15px; font-weight:700; border:0; padding:9px 16px; border-radius:999px; cursor:pointer; min-height:40px; ';
+    const on = pa + 'background:#035a92; color:#ffffff';
+    const off = pa + 'background:#e1f0fb; color:#0270b8';
+    const personer = [[0, 'Alla'], [2, '1–2'], [4, '3–4'], [6, '5–6']].map(([v, label]) => ({
+      label, pressed: pers === v ? 'true' : 'false', style: pers === v ? on : off,
+      pick: () => this.setState({ pers: v })
+    }));
+    const lista = STUGOR.filter(s => s.max >= pers && (!wc || s.harWc) && (!djur || s.harDjur)).map(s => ({
+      ...s, wc: s.harWc ? 'Dusch och WC i stugan' : 'Dusch i servicehuset', djur: s.djurText
+    }));
+    return {
+      personer,
+      stugor: lista,
+      tomt: lista.length === 0,
+      antal: lista.length === STUGOR.length ? '9 sorters boende, från 600 kr per natt' : 'Visar ' + lista.length + ' av 9',
+      wcPressed: wc ? 'true' : 'false', wcStyle: wc ? on : off,
+      djurPressed: djur ? 'true' : 'false', djurStyle: djur ? on : off,
+      togglaWc: () => this.setState({ wc: !wc }),
+      togglaDjur: () => this.setState({ djur: !djur }),
+      rensa: () => this.setState({ pers: 0, wc: false, djur: false })
+    };
+  }
+}
+</script>
+</body>
+</html>

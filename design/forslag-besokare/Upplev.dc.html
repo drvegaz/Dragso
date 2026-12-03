@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>Dragsö – upplev</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:'Familjen Grotesk';font-weight:400 700;font-display:swap;src:url(/_blob/2644bcbf08bd3d47e9d19bdbaff8f4ea) format('woff2')}
+@font-face{font-family:'Figtree';font-weight:400 700;font-display:swap;src:url(/_blob/f3a2216d082164f4c8120a7e1ba85e7e) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-weight:400;font-display:swap;src:url(/_blob/443230015de58cc38df04135f5fa8ef4) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-weight:500;font-display:swap;src:url(/_blob/e196acdc4623f2e6f28c78e1ad5b8ab5) format('woff2')}
+body{margin:0;font-family:'Figtree',system-ui,sans-serif;color:#282828;background:#fff}
+a{color:#0270b8}a:hover{color:#035a92}
+.meny a{color:#fff;text-decoration:none}.meny a:hover{text-decoration:underline;color:#fff}
+.akt{transition:transform .2s ease}
+.akt:hover{transform:translateY(-3px)}
+.akt img{transition:transform .5s ease}
+.akt:hover img{transform:scale(1.04)}
+.stor:hover .stor-bild{transform:scale(1.04)}
+.stor-bild{transition:transform .6s ease}
+.chip{transition:background .15s ease,color .15s ease}
+</style>
+</helmet>
+<div style="font-family:'Figtree',system-ui,sans-serif; color:#282828; background:#ffffff; font-size:17px; line-height:1.6">
+
+<header class="meny" style="background:#028dea">
+<div style="max-width:1360px; margin:0 auto; padding:14px clamp(16px,4vw,60px); display:flex; align-items:center; gap:28px; flex-wrap:wrap">
+<a href="Main.dc.html" style="display:flex"><img src="/_blob/ced001e933a195ee610b6f5b1e717c4a" alt="Dragsö Camping & Stugby, till startsidan" style="height:46px; width:auto; display:block"></a>
+<nav aria-label="Huvudmeny" style="display:flex; gap:26px; flex-wrap:wrap; flex:1 1 auto; font-weight:700; font-size:19px">
+<a href="BoHosOss.dc.html">Bo hos oss</a>
+<a href="#" aria-current="page" style="text-decoration:underline; text-underline-offset:6px">Upplev</a>
+<a href="PaPlats.dc.html">På plats</a>
+<a href="#">Hitta hit</a>
+<a href="#">Kontakt</a>
+</nav>
+<a href="#" style="background:#ffffff; color:#035a92; padding:11px 22px; border-radius:6px; font-size:18px; font-weight:700">Boka</a>
+</div>
+</header>
+
+<!-- Rubrik -->
+<section style="max-width:1360px; margin:0 auto; padding:64px clamp(16px,4vw,60px) 40px; display:flex; gap:40px; flex-wrap:wrap; align-items:flex-end; justify-content:space-between">
+<div style="flex:1 1 560px">
+<p style="margin:0 0 12px; font-family:'IBM Plex Mono',monospace; font-size:14px; letter-spacing:.14em; text-transform:uppercase; color:#0270b8">Upplev Dragsö</p>
+<h1 style="margin:0; font-family:'Familjen Grotesk',sans-serif; font-weight:600; font-size:clamp(42px,5.4vw,84px); line-height:1.0; letter-spacing:-.02em; max-width:14ch">Paddla, spela, basta. Fiska.</h1>
+</div>
+<p style="flex:0 1 420px; margin:0; font-size:19px; color:#5d6268">Allt du kan hyra och göra på ön, för gäster och för dig som kommer över dagen. Det mesta hyrs i receptionen.</p>
+</section>
+
+<!-- Tre mest populära -->
+<section style="max-width:1360px; margin:0 auto; padding:0 clamp(16px,4vw,60px) 72px">
+<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:16px">
+<a class="stor" href="#" style="position:relative; display:flex; align-items:flex-end; min-height:440px; border-radius:10px; overflow:hidden; text-decoration:none; color:#ffffff">
+<img class="stor-bild" src="/_blob/386f502d1999a014aa6e544ab78e41f0" alt="Badtunnan på bastuflotten i solnedgången" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover">
+<span aria-hidden="true" style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(1,36,61,0) 40%, rgba(1,36,61,.85) 100%)"></span>
+<span style="position:relative; padding:24px; display:flex; flex-direction:column; gap:4px">
+<span style="font-family:'IBM Plex Mono',monospace; font-size:13px; letter-spacing:.1em">ÅRET RUNT · UPP TILL 11 PERS</span>
+<span style="font-family:'Familjen Grotesk',sans-serif; font-weight:600; font-size:34px; line-height:1.05">Bastuflotte med badtunna</span>
+<span style="font-size:16px">Vedeldad bastu ute på vattnet. 3 timmar från 2 800 kr.</span>
+</span>
+</a>
+<a class="stor" href="#" style="position:relative; display:flex; align-items:flex-end; min-height:440px; border-radius:10px; overflow:hidden; text-decoration:none; color:#ffffff">
+<img class="stor-bild" src="/_blob/d9c3d4ae9b1ab9432456571567501ffb" alt="Äventyrsminigolfen med Karlskronas byggnader i miniatyr" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover">
+<span aria-hidden="true" style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(1,36,61,0) 40%, rgba(1,36,61,.85) 100%)"></span>
+<span style="position:relative; padding:24px; display:flex; flex-direction:column; gap:4px">
+<span style="font-family:'IBM Plex Mono',monospace; font-size:13px; letter-spacing:.1em">18 HÅL · 80 KR</span>
+<span style="font-family:'Familjen Grotesk',sans-serif; font-weight:600; font-size:34px; line-height:1.05">Äventyrsminigolf</span>
+<span style="font-size:16px">Karlskronas världsarv i miniatyr, med Kungsholms fort och Repslagarbanan.</span>
+</span>
+</a>
+<a class="stor" href="#" style="position:relative; display:flex; align-items:flex-end; min-height:440px; border-radius:10px; overflow:hidden; text-decoration:none; color:#ffffff">
+<img class="stor-bild" src="/_blob/5521b73aeaa2007606ceb6208ab21245" alt="Motorbåt i fart på öppet vatten" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover">
+<span aria-hidden="true" style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(1,36,61,0) 40%, rgba(1,36,61,.85) 100%)"></span>
+<span style="position:relative; padding:24px; display:flex; flex-direction:column; gap:4px">
+<span style="font-family:'IBM Plex Mono',monospace; font-size:13px; letter-spacing:.1em">UPP TILL 50 HK</span>
+<span style="font-family:'Familjen Grotesk',sans-serif; font-weight:600; font-size:34px; line-height:1.05">Egen båt i skärgården</span>
+<span style="font-size:16px">Hyr en motorbåt för dagen, från 1 390 kr.</span>
+</span>
+</a>
+</div>
+</section>
+
+<!-- Allt, med filter -->
+<section style="background:#e8f3fc">
+<div style="max-width:1360px; margin:0 auto; padding:72px clamp(16px,4vw,60px) 80px">
+<div style="display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap; align-items:flex-end; margin-bottom:28px">
+<h2 style="margin:0; font-family:'Familjen Grotesk',sans-serif; font-weight:600; font-size:clamp(30px,3.4vw,46px); line-height:1.1">Allt att göra på Dragsö</h2>
+<div role="group" aria-label="Visa" style="display:flex; gap:8px; flex-wrap:wrap">
+<sc-for list="{{ kategorier }}" as="k" hint-placeholder-count="5">
+<button type="button" class="chip" aria-pressed="{{ k.pressed }}" onClick="{{ k.pick }}" style="{{ k.style }}">{{ k.label }}</button>
+</sc-for>
+</div>
+</div>
+<div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:20px">
+<sc-for list="{{ aktiviteter }}" as="a" hint-placeholder-count="8">
+<a class="akt" href="#" style="text-decoration:none; color:#282828; background:#ffffff; border-radius:10px; overflow:hidden; display:flex; flex-direction:column; border:1px solid #d5e5f1">
+<sc-if value="{{ a.harBild }}" hint-placeholder-val="{{ true }}">
+<div style="overflow:hidden"><img src="{{ a.img }}" alt="{{ a.alt }}" style="width:100%; aspect-ratio:3/2; object-fit:cover; display:block"></div>
+</sc-if>
+<sc-if value="{{ a.utanBild }}" hint-placeholder-val="{{ false }}">
+<div style="aspect-ratio:3/2; background:#035a92; color:#ffffff; display:flex; align-items:flex-end; padding:18px; box-sizing:border-box"><span style="font-family:'Familjen Grotesk',sans-serif; font-weight:600; font-size:30px; line-height:1.05">{{ a.namn }}</span></div>
+</sc-if>
+<div style="padding:16px 18px 18px; display:flex; flex-direction:column; gap:4px; flex:1">
+<span style="font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:.08em; color:#0270b8">{{ a.kat }}</span>
+<div style="display:flex; justify-content:space-between; gap:10px; align-items:baseline"><b style="font-family:'Familjen Grotesk',sans-serif; font-weight:600; font-size:21px; line-height:1.2">{{ a.namn }}</b><span style="font-family:'IBM Plex Mono',monospace; font-size:14px; color:#0270b8; white-space:nowrap">{{ a.pris }}</span></div>
+<span style="color:#5d6268; font-size:15px">{{ a.text }}</span>
+</div>
+</a>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- Under året -->
+<section style="max-width:1360px; margin:0 auto; padding:80px clamp(16px,4vw,60px)">
+<div style="display:flex; gap:48px; flex-wrap:wrap; align-items:center">
+<img src="/_blob/3df0a3d3caba23b94913b39cc5cdd67b" alt="Midsommarfirande med mycket folk vid stranden, från ovan" style="flex:1 1 480px; min-width:0; width:100%; aspect-ratio:16/10; object-fit:cover; border-radius:10px">
+<div style="flex:1 1 400px; min-width:0">
+<p style="margin:0 0 6px; font-family:'IBM Plex Mono',monospace; font-size:14px; letter-spacing:.12em; text-transform:uppercase; color:#0270b8">Under året</p>
+<h2 style="margin:0 0 20px; font-family:'Familjen Grotesk',sans-serif; font-weight:600; font-size:clamp(30px,3.4vw,46px); line-height:1.1">Ön firar. Var med.</h2>
+<div style="display:flex; flex-direction:column; border-top:1px solid #d5e5f1">
+<a href="#" style="display:flex; justify-content:space-between; gap:12px; padding:16px 0; border-bottom:1px solid #d5e5f1; text-decoration:none; color:#282828"><b style="font-size:19px">Påsklov</b><span style="font-family:'IBM Plex Mono',monospace; color:#0270b8">mars–april</span></a>
+<a href="#" style="display:flex; justify-content:space-between; gap:12px; padding:16px 0; border-bottom:1px solid #d5e5f1; text-decoration:none; color:#282828"><b style="font-size:19px">Midsommar</b><span style="font-family:'IBM Plex Mono',monospace; color:#0270b8">juni</span></a>
+<a href="#" style="display:flex; justify-content:space-between; gap:12px; padding:16px 0; border-bottom:1px solid #d5e5f1; text-decoration:none; color:#282828"><b style="font-size:19px">Sommarprogram och Kids Club</b><span style="font-family:'IBM Plex Mono',monospace; color:#0270b8">sommar</span></a>
+<a href="#" style="display:flex; justify-content:space-between; gap:12px; padding:16px 0; border-bottom:1px solid #d5e5f1; text-decoration:none; color:#282828"><b style="font-size:19px">Halloweek</b><span style="font-family:'IBM Plex Mono',monospace; color:#0270b8">oktober</span></a>
+<a href="#" style="display:flex; justify-content:space-between; gap:12px; padding:16px 0; border-bottom:1px solid #d5e5f1; text-decoration:none; color:#282828"><b style="font-size:19px">Jul och nyår</b><span style="font-family:'IBM Plex Mono',monospace; color:#0270b8">december</span></a>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Boka och friskvård -->
+<section style="background:#035a92; color:#ffffff">
+<div style="max-width:1360px; margin:0 auto; padding:56px clamp(16px,4vw,60px); display:flex; gap:40px; flex-wrap:wrap; align-items:center; justify-content:space-between">
+<div style="flex:1 1 520px">
+<h2 style="margin:0 0 8px; font-family:'Familjen Grotesk',sans-serif; font-weight:600; font-size:32px; line-height:1.1">Hyr i receptionen eller boka i förväg</h2>
+<p style="margin:0; color:#dbe9f4">Kajak, kanot, SUP, cykel och trampbåt kan förhandsbokas. Motorbåten bokas senast dagen innan. Friskvårdsbidraget fungerar via Epassi och liknande appar.</p>
+</div>
+<div style="display:flex; gap:10px; flex-wrap:wrap">
+<a href="#" style="background:#ffffff; color:#035a92; text-decoration:none; font-weight:700; padding:13px 24px; border-radius:6px">Ring 0455-153 54</a>
+<a href="Dagbesok.dc.html" style="border:2px solid #ffffff; color:#ffffff; text-decoration:none; font-weight:700; padding:11px 22px; border-radius:6px">Planera en dag</a>
+</div>
+</div>
+</section>
+
+<footer style="background:#01243d; color:#cfe6f8; font-size:14px">
+<div style="max-width:1360px; margin:0 auto; padding:24px clamp(16px,4vw,60px)">Samma sidfot med alla sidor som på startsidan.</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { kat: 'alla' };
+  }
+  renderVals() {
+    const kat = this.state.kat;
+    const B = (id) => '/_blob/' + id;
+    const AKT = [
+      { k: 'vatten', kat: 'PÅ VATTNET', namn: 'Kajak', pris: '90 kr/tim', text: 'Sit on top, singel eller duo. Heldag 300 kr.', img: B('615704d10b4b640d701f370e055765d8'), alt: 'Kajaker på fjärden' },
+      { k: 'vatten', kat: 'PÅ VATTNET', namn: 'Kanot', pris: '90 kr/tim', text: 'Linder-kanoter. Heldag 300 kr.', img: B('274a33e54f117e9c8ed1916fc94247e9'), alt: 'Kanoter på stilla vatten' },
+      { k: 'vatten', kat: 'PÅ VATTNET', namn: 'SUP', pris: '125 kr/tim', text: 'Fast eller uppblåsbar bräda. Heldag 350 kr.', img: B('43b4d036e698f4e2756d64bf91bd00b1'), alt: 'Kajaker och brädor på sandstranden' },
+      { k: 'vatten', kat: 'PÅ VATTNET', namn: 'Trampbåt', pris: '350 kr/tim', text: 'För upp till fyra personer. Heldag 800 kr.', img: B('1d30603cbbdbf8a9fc98fe04674a963d'), alt: 'Trampbåt med Dragsö Camping på sidan' },
+      { k: 'vatten', kat: 'PÅ VATTNET', namn: 'Vattencykel', pris: '150 kr/tim', text: 'Singel eller duo (250 kr/tim).', img: '', alt: '' },
+      { k: 'vatten', kat: 'PÅ VATTNET', namn: 'Motorbåt', pris: 'från 1 390 kr', text: 'Aluminiumbåt upp till 50 hk, heldag.', img: B('5521b73aeaa2007606ceb6208ab21245'), alt: 'Motorbåt i fart' },
+      { k: 'vatten', kat: 'PÅ VATTNET', namn: 'Bastuflotte', pris: 'från 2 800 kr', text: 'Bastu och badtunna, 3 timmar för upp till 11.', img: B('c2f6f0a49b0e22ee38372ecfa0ce85b3'), alt: 'Inne i bastun på flotten' },
+      { k: 'land', kat: 'PÅ LAND', namn: 'Äventyrsminigolf', pris: '80 kr', text: '18 hål världsarv i miniatyr. Barn 60 kr.', img: B('d9c3d4ae9b1ab9432456571567501ffb'), alt: 'Äventyrsminigolfen' },
+      { k: 'land', kat: 'PÅ LAND', namn: 'Biljardgolf', pris: '70 kr', text: 'Golf i ståhöjd med biljardkö. Kombo med minigolf 130 kr.', img: '', alt: '' },
+      { k: 'land', kat: 'PÅ LAND', namn: 'Shuffleboard', pris: '295 kr', text: 'På Havsvikens terrass, 55 minuter. Dart och beer pong 100 kr.', img: B('c2a781cf733d9cb305bae31d03cb4e5d'), alt: 'Shuffleboard under tak på terrassen' },
+      { k: 'land', kat: 'PÅ LAND', namn: 'Cykel', pris: '100 kr', text: 'Monark med korg, 4 timmar. Heldag 150 kr.', img: '', alt: '' },
+      { k: 'land', kat: 'PÅ LAND', namn: 'Friskvård', pris: 'friskvårdsbidrag', text: 'Paddla och träna med ditt friskvårdsbidrag.', img: B('db5cdc0b55da4c639ab2f922ed933e54'), alt: 'Kajakfören på väg ut mot Karlskrona' },
+      { k: 'fiske', kat: 'FISKE', namn: 'Sportfiske och gäddsafari', pris: '[pris]', text: 'Ett av Sveriges största fiskecamp. Gädda från motorbåt.', img: B('445891f9ca14f492f24d09b08ef31b10'), alt: 'Två fiskare med en stor gädda' },
+      { k: 'barn', kat: 'FÖR BARNEN', namn: 'Skattjakt', pris: 'gratis för gäster', text: 'Kapten Grims skatt från 5 år, Ubbe och Smilla 3–7 år. Andra 20 kr.', img: B('f1292329f2b119bd8775e1169f91c6f8'), alt: 'Skattkartan till Kapten Grims skatt' },
+      { k: 'barn', kat: 'FÖR BARNEN', namn: 'Sommarprogram', pris: 'sommar', text: 'Quiz, karaoke, allsång, spökjakt och after beach for kids.', img: B('9926ab8d1ad801b7b6aaedc36c3481b8'), alt: 'Barn på sommarprogrammet' }
+    ];
+    const pa = 'font:inherit; font-size:15px; font-weight:700; border:0; padding:9px 16px; border-radius:999px; cursor:pointer; min-height:40px; ';
+    const kategorier = [['alla', 'Allt'], ['vatten', 'På vattnet'], ['land', 'På land'], ['fiske', 'Fiske'], ['barn', 'För barnen']].map(([v, label]) => ({
+      label, pressed: kat === v ? 'true' : 'false',
+      style: pa + (kat === v ? 'background:#035a92; color:#ffffff' : 'background:#ffffff; color:#0270b8'),
+      pick: () => this.setState({ kat: v })
+    }));
+    const aktiviteter = AKT.filter(a => kat === 'alla' || a.k === kat).map(a => ({ ...a, harBild: !!a.img, utanBild: !a.img }));
+    return { kategorier, aktiviteter };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,262 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-03T21:40:00Z"
+  },
+  "title": "Dragsö – förslag på upplägg efter besökarnas resor",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "Main.dc.html": {
+      "x": 0,
+      "y": 2420,
+      "w": 1440,
+      "h": 4200,
+      "title": "Startsidan: fyra dörrar",
+      "expand": "fill"
+    },
+    "Kundresor.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 1960,
+      "title": "Vilka kommer, och vad letar de efter?"
+    },
+    "Dagbesok.dc.html": {
+      "x": 1520,
+      "y": 2420,
+      "w": 1440,
+      "h": 3000,
+      "title": "Över dagen",
+      "expand": "fill"
+    },
+    "PaPlats.dc.html": {
+      "x": 3040,
+      "y": 2420,
+      "w": 390,
+      "h": 2080,
+      "title": "På plats (mobil)"
+    },
+    "InforAnkomst.dc.html": {
+      "x": 3510,
+      "y": 2420,
+      "w": 390,
+      "h": 1800,
+      "title": "Inför ankomst (mobil)"
+    },
+    "BoHosOss.dc.html": {
+      "x": 3980,
+      "y": 2420,
+      "w": 1440,
+      "h": 3900,
+      "title": "Bo hos oss (samlingssida, filtren fungerar)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Upplev.dc.html": {
+      "x": 5500,
+      "y": 2420,
+      "w": 1440,
+      "h": 3900,
+      "title": "Upplev (samlingssida, filtren fungerar)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "DagbesokMobil.dc.html": {
+      "x": 1520,
+      "y": 5540,
+      "w": 390,
+      "h": 2700,
+      "title": "Över dagen (mobil)"
+    },
+    "BoHosOssMobil.dc.html": {
+      "x": 3980,
+      "y": 6440,
+      "w": 390,
+      "h": 2500,
+      "title": "Bo hos oss (mobil, flikar och filter fungerar)",
+      "is_interactive": true
+    },
+    "UpplevMobil.dc.html": {
+      "x": 5500,
+      "y": 6440,
+      "w": 390,
+      "h": 3500,
+      "title": "Upplev (mobil, filtren fungerar)",
+      "is_interactive": true
+    },
+    "MainMobil.dc.html": {
+      "x": 0,
+      "y": 6740,
+      "w": 390,
+      "h": 4800,
+      "title": "Startsidan (mobil, sidfoten går att fälla ut)",
+      "is_interactive": true
+    },
+    "MallBoende.dc.html": {
+      "x": 7180,
+      "y": 2420,
+      "w": 1440,
+      "h": 3700,
+      "title": "Mall 1: Boende (exempel Fiskebyn)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "MallUpplevelse.dc.html": {
+      "x": 8700,
+      "y": 2420,
+      "w": 1440,
+      "h": 4300,
+      "title": "Mall 2: Upplevelse (exempel Bastuflotte)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "MallInfo.dc.html": {
+      "x": 10220,
+      "y": 2420,
+      "w": 1440,
+      "h": 5400,
+      "title": "Mall 3: Information (exempel Bokningsregler)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "MallBoendeMobil.dc.html": {
+      "x": 7180,
+      "y": 6240,
+      "w": 390,
+      "h": 2800,
+      "title": "Mall 1: Boende (mobil)",
+      "is_interactive": true
+    },
+    "MallUpplevelseMobil.dc.html": {
+      "x": 8700,
+      "y": 6840,
+      "w": 390,
+      "h": 3250,
+      "title": "Mall 2: Upplevelse (mobil)",
+      "is_interactive": true
+    },
+    "MallInfoMobil.dc.html": {
+      "x": 10220,
+      "y": 7940,
+      "w": 390,
+      "h": 2600,
+      "title": "Mall 3: Information (mobil)",
+      "is_interactive": true
+    },
+    "FragorMobil.dc.html": {
+      "x": 3040,
+      "y": 4620,
+      "w": 390,
+      "h": 3000,
+      "title": "Vanliga frågor, samlad sida (mobil, sök och filter fungerar)",
+      "is_interactive": true
+    },
+    "Fragor.dc.html": {
+      "x": 11740,
+      "y": 2420,
+      "w": 1440,
+      "h": 2900,
+      "title": "Vanliga frågor, samlad sida (dator, sök och ämnen fungerar)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "PaPlatsDator.dc.html": {
+      "x": 13260,
+      "y": 2420,
+      "w": 1440,
+      "h": 2400,
+      "title": "På plats (dator)",
+      "expand": "fill"
+    },
+    "InforAnkomstDator.dc.html": {
+      "x": 14780,
+      "y": 2420,
+      "w": 1440,
+      "h": 2200,
+      "title": "Inför ankomst (dator)",
+      "expand": "fill"
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "MainMobil.dc.html",
+    "Kundresor.dc.html",
+    "Dagbesok.dc.html",
+    "PaPlats.dc.html",
+    "InforAnkomst.dc.html",
+    "BoHosOss.dc.html",
+    "Upplev.dc.html",
+    "DagbesokMobil.dc.html",
+    "BoHosOssMobil.dc.html",
+    "UpplevMobil.dc.html",
+    "MallBoende.dc.html",
+    "MallUpplevelse.dc.html",
+    "MallInfo.dc.html",
+    "MallBoendeMobil.dc.html",
+    "MallUpplevelseMobil.dc.html",
+    "MallInfoMobil.dc.html",
+    "FragorMobil.dc.html",
+    "Fragor.dc.html",
+    "PaPlatsDator.dc.html",
+    "InforAnkomstDator.dc.html"
+  ],
+  "notes": {
+    "rubrik1": {
+      "x": 0,
+      "y": -300,
+      "text": "Dragsö: sajten efter besökarnas resor",
+      "kind": "title1",
+      "maxW": 1440
+    },
+    "rubrik2": {
+      "x": 0,
+      "y": 2120,
+      "text": "Så kan sidorna se ut",
+      "kind": "title1",
+      "maxW": 6940
+    },
+    "lapp1": {
+      "x": 1520,
+      "y": 0,
+      "w": 420,
+      "text": "Förslag till Andreas, 3 december 2026. Färger, typsnitt och foton är Dragsös egna. Allt annat är fritt tänkt: menyn, startsidan, tre nya sidor (Över dagen, På plats, Inför ankomst) och samlingssidorna Bo hos oss och Upplev. Priser och tider är hämtade från dagens sidor. Det som står inom [hakparenteser] saknas och behöver fyllas i.",
+      "size": "m",
+      "fill": "blue"
+    },
+    "rubrik3": {
+      "x": 7180,
+      "y": 2120,
+      "text": "Mallar för undersidorna",
+      "kind": "title1",
+      "maxW": 4480
+    },
+    "lapp2": {
+      "x": 7180,
+      "y": 1500,
+      "w": 520,
+      "text": "Tre mallar för undersidorna. Andreas väljer mall när han skapar en sida, fyller i blocken, byter bilder och kan ta bort eller flytta block. Högtiderna använder Upplevelse med ett datumblock. Blocket Vanliga frågor finns i alla tre mallarna. Tryck på Visa blocken överst i varje mall för att se blocken. Texterna kommer från dagens sidor, lite språkligt putsade.",
+      "size": "m",
+      "fill": "yellow"
+    },
+    "rubrik4": {
+      "x": 11740,
+      "y": 2120,
+      "text": "Vanliga frågor, På plats och Inför ankomst (dator)",
+      "kind": "title1",
+      "maxW": 4480
+    }
+  },
+  "designSystems": [
+    {
+      "title": "Dragsö Camping – designsystem",
+      "namespace": "dragso",
+      "artifact": "https://claude.ai/artifact/PGVKsdszCMtSEuc1AzLrW3",
+      "version": null,
+      "copiedAt": "2026-12-03T21:39:29Z"
+    }
+  ]
+}

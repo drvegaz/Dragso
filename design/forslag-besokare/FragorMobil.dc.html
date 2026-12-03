@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>Dragsö – vanliga frågor, mobil</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:'Familjen Grotesk';font-weight:400 700;font-display:swap;src:url(/_blob/2644bcbf08bd3d47e9d19bdbaff8f4ea) format('woff2')}
+@font-face{font-family:'Figtree';font-weight:400 700;font-display:swap;src:url(/_blob/f3a2216d082164f4c8120a7e1ba85e7e) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-weight:400;font-display:swap;src:url(/_blob/443230015de58cc38df04135f5fa8ef4) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-weight:500;font-display:swap;src:url(/_blob/e196acdc4623f2e6f28c78e1ad5b8ab5) format('woff2')}
+body{margin:0}
+a{color:#0270b8}a:hover{color:#035a92}
+.rulla{scrollbar-width:none}
+.rulla::-webkit-scrollbar{display:none}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #0270b8;outline-offset:2px}
+</style>
+</helmet>
+<div style="width:390px; height:3000px; box-sizing:border-box; background:#ffffff; font-family:'Figtree',system-ui,sans-serif; color:#282828; font-size:16px; line-height:1.5; overflow:hidden; position:relative">
+
+<div style="background:#fff4e8; border-bottom:1px solid #f0d2b4; padding:8px 16px; font-size:13px"><b>Samlad sida: Vanliga frågor</b> · mallen Information. Frågorna hämtas från blocken på alla sidor.</div>
+
+<header style="background:#028dea; color:#ffffff; padding:10px 16px; display:flex; justify-content:space-between; align-items:center">
+<a href="MainMobil.dc.html" style="display:flex"><img src="/_blob/ced001e933a195ee610b6f5b1e717c4a" alt="Dragsö Camping & Stugby, till startsidan" style="height:36px; width:auto"></a>
+<div style="display:flex; gap:6px; align-items:center">
+<a href="#" style="background:#ffffff; color:#035a92; text-decoration:none; font-weight:700; padding:9px 16px; border-radius:6px; font-size:16px">Boka</a>
+<button type="button" aria-label="Meny" style="width:44px; height:44px; border:0; background:transparent; color:#ffffff; display:flex; align-items:center; justify-content:center; padding:0"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+</div>
+</header>
+
+<section style="background:#f3f8fc; border-bottom:1px solid #d5e5f1; padding:16px 16px 22px">
+<nav aria-label="Du är här" style="font-size:14px; color:#5d6268; margin-bottom:14px"><a href="PaPlats.dc.html">På plats</a> › Vanliga frågor</nav>
+<h1 style="margin:0 0 6px; font-family:'Familjen Grotesk',sans-serif; font-weight:600; font-size:38px; line-height:1.02">Vanliga frågor</h1>
+<p style="margin:0 0 14px; color:#5d6268">Det gäster oftast frågar receptionen om.</p>
+<label for="sok" style="display:block; font-size:13px; font-weight:700; color:#5d6268; margin-bottom:4px">Sök bland frågorna</label>
+<input id="sok" type="search" value="{{ q }}" onInput="{{ sok }}" placeholder="t.ex. hund, båt, avboka" style="width:100%; box-sizing:border-box; height:50px; border:1px solid #c9dded; border-radius:8px; padding:0 14px; font:inherit; font-size:17px; background:#ffffff">
+</section>
+
+<main style="padding:0 16px">
+
+<!-- Snabbsvar -->
+<section style="margin-top:22px; display:flex; flex-direction:column; gap:10px">
+<div style="background:#035a92; color:#ffffff; border-radius:12px; padding:16px">
+<p style="margin:0 0 2px; font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:.1em; color:#cfe6f8">VANLIGASTE FRÅGAN</p>
+<h2 style="margin:0 0 10px; font-family:'Familjen Grotesk',sans-serif; font-weight:600; font-size:22px">Var är min plats?</h2>
+<div style="display:flex; gap:8px">
+<label for="plats" style="position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0)">Platsnummer</label>
+<input id="plats" type="text" inputmode="numeric" placeholder="Platsnummer, t.ex. 612" style="flex:1; min-width:0; height:48px; border:0; border-radius:6px; padding:0 12px; font:inherit; font-size:17px">
+<a href="#" style="flex:none; display:flex; align-items:center; background:#ffffff; color:#035a92; text-decoration:none; font-weight:700; padding:0 16px; border-radius:6px">Visa</a>
+</div>
+<p style="margin:8px 0 0; font-size:13px; color:#dbe9f4">Platsen visas på områdeskartan. Numret står i din bokningsbekräftelse.</p>
+</div>
+<div style="background:#e8f3fc; border-radius:12px; padding:16px">
+<p style="margin:0 0 2px; font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:.1em; color:#035a92">22/6–16/8 2026 · HOP-ON HOP-OFF</p>
+<h2 style="margin:0 0 8px; font-family:'Familjen Grotesk',sans-serif; font-weight:600; font-size:22px">När går skärgårdsbåten?</h2>
+<p style="margin:0 0 4px; font-size:14px; font-weight:700">Från Dragsö, kort tur in till stan</p>
+<div class="rulla" style="display:flex; gap:6px; overflow-x:auto; margin-bottom:10px">
+<sc-for list="{{ inTillStan }}" as="t" hint-placeholder-count="6"><span style="flex:none; background:#ffffff; border:1px solid #c9dded; border-radius:6px; padding:5px 9px; font-family:'IBM Plex Mono',monospace; font-size:15px; color:#035a92">{{ t }}</span></sc-for>
+</div>
+<p style="margin:0 0 4px; font-size:14px; font-weight:700">Från Dragsö, rundtur i skärgården</p>
+<div class="rulla" style="display:flex; gap:6px; overflow-x:auto">
+<sc-for list="{{ rundtur }}" as="t" hint-placeholder-count="6"><span style="flex:none; background:#ffffff; border:1px solid #c9dded; border-radius:6px; padding:5px 9px; font-family:'IBM Plex Mono',monospace; font-size:15px; color:#035a92">{{ t }}</span></sc-for>
+</div>
+<p style="margin:10px 0 0; font-size:13px; color:#5d6268">32 kr för vuxen till stan. Kontrollera alltid aktuell tidtabell före avresa. <a href="#" style="font-weight:700">Alla tidtabeller</a></p>
+</div>
+</section>
+
+<!-- Kategorier -->
+<div class="rulla" role="group" aria-label="Visa frågor om" style="display:flex; gap:8px; overflow-x:auto; margin:26px -16px 0; padding:0 16px 4px">
+<sc-for list="{{ kategorier }}" as="k" hint-placeholder-count="6">
+<button type="button" aria-pressed="{{ k.pressed }}" onClick="{{ k.pick }}" style="{{ k.style }}">{{ k.label }}</button>
+</sc-for>
+</div>
+<p style="margin:10px 0 4px; font-size:14px; color:#5d6268">{{ antal }}</p>
+
+<!-- Frågorna -->
+<div style="border-top:1px solid #d5e5f1">
+<sc-for list="{{ fragor }}" as="f" hint-placeholder-count="10">
+<div style="border-bottom:1px solid #d5e5f1">
+<button type="button" aria-expanded="{{ f.oppen }}" onClick="{{ f.toggla }}" style="width:100%; display:flex; justify-content:space-between; gap:12px; align-items:center; min-height:56px; background:transparent; border:0; font:inherit; font-weight:700; font-size:16px; color:#282828; padding:6px 0; cursor:pointer; text-align:left">{{ f.fraga }}<span aria-hidden="true" style="flex:none; font-weight:400; font-size:22px; color:#0270b8">{{ f.tecken }}</span></button>
+<sc-if value="{{ f.visa }}" hint-placeholder-val="{{ false }}">
+<div style="padding:0 0 14px">
+<p style="margin:0 0 8px; color:#3f4448; font-size:15px">{{ f.svar }}</p>
+<a href="#" style="font-size:14px; font-weight:700">Från sidan {{ f.sida }}</a>
+</div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+<sc-if value="{{ tomt }}" hint-placeholder-val="{{ false }}">
+<div style="margin-top:12px; border:1px dashed #c9dded; border-radius:10px; padding:18px; text-align:center">
+<p style="margin:0 0 10px">Ingen fråga matchar det du sökte på.</p>
+<button type="button" onClick="{{ rensa }}" style="height:44px; padding:0 18px; border:0; border-radius:6px; background:#0277c4; color:#ffffff; font:inherit; font-weight:700">Visa alla frågor</button>
+</div>
+</sc-if>
+
+<!-- Hittar du inte svaret -->
+<section style="margin-top:28px; border:1px solid #d5e5f1; border-radius:12px; padding:16px">
+<b style="font-size:18px">Hittar du inte svaret?</b>
+<p style="margin:4px 0 10px; color:#5d6268; font-size:15px">Ring receptionen eller skicka ett mejl.</p>
+<div style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px">
+<a href="#" style="background:#0277c4; color:#ffffff; text-decoration:none; font-weight:700; padding:12px; border-radius:6px; text-align:center">0455-153 54</a>
+<a href="#" style="background:#e1f0fb; color:#0270b8; text-decoration:none; font-weight:700; padding:12px; border-radius:6px; text-align:center">info@dragso.se</a>
+</div>
+</section>
+
+</main>
+
+<footer style="margin-top:36px; background:#035a92; color:#cfe6f8; font-size:14px; padding:20px 16px">Samma sidfot som på startsidan.</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":3000}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { kat: 'alla', q: '', oppen: -1 };
+  }
+  renderVals() {
+    const { kat, q, oppen } = this.state;
+    const F = [
+      { k: 'plats', sida: 'Hitta på området', fraga: 'Var är min plats?', svar: 'Skriv platsnumret i rutan överst på den här sidan eller på Hitta på området, så visas platsen på kartan. Numret står i din bokningsbekräftelse.' },
+      { k: 'plats', sida: 'Skärgårdstrafiken', fraga: 'När går skärgårdsbåten till stan?', svar: 'Under sommaren (22/6–16/8 2026) går Hop-on Hop-off från Dragsö flera gånger om dagen. Tiderna står överst på den här sidan, och alla tidtabeller finns på Skärgårdstrafiken. En kort tur till stan kostar 32 kr för vuxen.' },
+      { k: 'boka', sida: 'Bokningsregler', fraga: 'Behöver jag Camping Key Europe?', svar: 'För campingplats behöver du Camping Key Europe eller Camping ID. Camping ID är gratis, och du kan ordna det på plats när du checkar in. För stuga och rum behövs inget.' },
+      { k: 'boka', sida: 'Bokningsregler', fraga: 'När ska allt vara betalt?', svar: 'Senast 30 dagar före ankomst. Bokar du senare än så betalar du hela bokningen direkt.' },
+      { k: 'boka', sida: 'Bokningsregler', fraga: 'Vi kommer sent. Hur gör vi?', svar: 'Meddela oss om ni kommer efter 16:30 (låg- och mellansäsong) eller efter 20:00 (hög- och peaksäsong). Efter stängning kan du betala med Swish efter överenskommelse med receptionen.' },
+      { k: 'boende', sida: 'Bokningsregler', fraga: 'När kan vi checka in och ut?', svar: 'Incheckning från 15:00. Utcheckning senast 13:00 från campingplatser och 12:00 från stugor och rum, eller 10:00 om du har lagt till slutstädning.' },
+      { k: 'boende', sida: 'Fiskebyn', fraga: 'Får vi ta med hund i stugan?', svar: 'I vissa stugor. Under Husdjur på varje stugsida står vilka, till exempel stuga 13 och 14 i Fiskebyn.' },
+      { k: 'boende', sida: 'Fiskebyn', fraga: 'Ingår lakan och handdukar?', svar: 'Nej, men du kan hyra ett set med lakan och handduk för 160 kr. Täcken och kuddar finns i stugan.' },
+      { k: 'camping', sida: 'Bokningsregler', fraga: 'Hur många bilar får vi ha vid platsen?', svar: 'En bil per plats eller stuga, två i Världsarvsbyn och Örlogsbyn. Extra bilar står på gästparkeringen utanför området.' },
+      { k: 'camping', sida: 'Bokningsregler', fraga: 'Får husvagnen plats?', svar: 'Platserna varierar i storlek, och det är ditt ansvar att platsen räcker. Orange zon är för mindre ekipage. Se Platsstorlekar, eller kontakta oss för att hitta rätt plats.' },
+      { k: 'akt', sida: 'Bastuflotte', fraga: 'Får vi ta med egen dryck till bastuflotten?', svar: 'Ja, men inga glasflaskor i badet eller bastun. Det finns plastglas att använda.' },
+      { k: 'akt', sida: 'Bastuflotte', fraga: 'Kan vi avboka bastuflotten?', svar: 'Fri avbokning fram till 15 dagar innan. Från 14 dagar och fram till dagen före får ni tillbaka 50 % (avboka senast kl. 16:00). Senare än så återbetalas inget.' }
+    ];
+    const chip = 'flex:none; font:inherit; font-size:15px; font-weight:700; border:0; padding:0 16px; height:40px; border-radius:999px; cursor:pointer; white-space:nowrap; ';
+    const kategorier = [['alla', 'Alla'], ['plats', 'På plats'], ['boka', 'Boka'], ['boende', 'Stugor'], ['camping', 'Camping'], ['akt', 'Aktiviteter']].map(([v, label]) => ({
+      label, pressed: kat === v ? 'true' : 'false',
+      style: chip + (kat === v ? 'background:#035a92; color:#ffffff' : 'background:#e1f0fb; color:#0270b8'),
+      pick: () => this.setState({ kat: v, oppen: -1 })
+    }));
+    const ord = q.trim().toLowerCase();
+    const lista = F.map((f, i) => ({ ...f, i }))
+      .filter(f => (kat === 'alla' || f.k === kat) && (!ord || (f.fraga + ' ' + f.svar).toLowerCase().includes(ord)))
+      .map(f => ({ ...f, visa: oppen === f.i, oppen: oppen === f.i ? 'true' : 'false', tecken: oppen === f.i ? '−' : '+', toggla: () => this.setState({ oppen: oppen === f.i ? -1 : f.i }) }));
+    return {
+      q, kategorier, fragor: lista, tomt: lista.length === 0,
+      antal: lista.length === F.length ? F.length + ' frågor' : 'Visar ' + lista.length + ' av ' + F.length,
+      sok: (e) => this.setState({ q: e && e.target ? e.target.value : '', oppen: -1 }),
+      rensa: () => this.setState({ q: '', kat: 'alla', oppen: -1 }),
+      inTillStan: ['11.00', '11.40', '13.05', '14.40', '15.50', '17.00'],
+      rundtur: ['09.40', '11.20', '12.40', '14.05', '15.00', '16.10']
+    };
+  }
+}
+</script>
+</body>
+</html>

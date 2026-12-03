@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>Dragsö – mall Information (Bokningsregler)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:'Familjen Grotesk';font-weight:400 700;font-display:swap;src:url(/_blob/2644bcbf08bd3d47e9d19bdbaff8f4ea) format('woff2')}
+@font-face{font-family:'Figtree';font-weight:400 700;font-display:swap;src:url(/_blob/f3a2216d082164f4c8120a7e1ba85e7e) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-weight:400;font-display:swap;src:url(/_blob/443230015de58cc38df04135f5fa8ef4) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-weight:500;font-display:swap;src:url(/_blob/e196acdc4623f2e6f28c78e1ad5b8ab5) format('woff2')}
+body{margin:0}
+a{color:#0270b8}a:hover{color:#035a92}
+.meny a{color:#fff;text-decoration:none}.meny a:hover{text-decoration:underline;color:#fff}
+.etikett{position:absolute;top:-34px;left:-8px;z-index:3;background:#01243d;color:#fff;font:500 12px/1 'IBM Plex Mono',monospace;letter-spacing:.06em;padding:6px 9px;border-radius:4px;white-space:nowrap}
+.innehall a{display:block;padding:7px 0 7px 14px;border-left:2px solid #d5e5f1;text-decoration:none;color:#3f4448;font-size:15px}
+.innehall a:hover{border-left-color:#0270b8;color:#0270b8}
+</style>
+</helmet>
+<div style="font-family:'Figtree',system-ui,sans-serif; color:#282828; background:#ffffff; font-size:17px; line-height:1.65">
+
+<!-- Mallremsa (syns bara i förslaget) -->
+<div style="background:#fff4e8; border-bottom:1px solid #f0d2b4; color:#282828">
+<div style="max-width:1200px; margin:0 auto; padding:12px clamp(16px,4vw,40px); display:flex; gap:16px; align-items:center; flex-wrap:wrap; justify-content:space-between">
+<span style="font-size:15px"><b>Mall 3 av 3: Information.</b> Exempel: Bokningsregler. Samma mall för regler, praktisk info, priser och tidtabeller, och sidorna om Dragsö.</span>
+<button type="button" aria-pressed="{{ visaPressed }}" onClick="{{ toggla }}" style="font:inherit; font-size:15px; font-weight:700; border:0; border-radius:999px; height:40px; padding:0 18px; cursor:pointer; background:#01243d; color:#ffffff">{{ knapptext }}</button>
+</div>
+</div>
+
+<header class="meny" style="background:#028dea">
+<div style="max-width:1200px; margin:0 auto; padding:14px clamp(16px,4vw,40px); display:flex; align-items:center; gap:28px; flex-wrap:wrap">
+<a href="Main.dc.html" style="display:flex"><img src="/_blob/ced001e933a195ee610b6f5b1e717c4a" alt="Dragsö Camping & Stugby, till startsidan" style="height:46px; width:auto; display:block"></a>
+<nav aria-label="Huvudmeny" style="display:flex; gap:26px; flex-wrap:wrap; flex:1 1 auto; font-weight:700; font-size:19px">
+<a href="BoHosOss.dc.html">Bo hos oss</a>
+<a href="Upplev.dc.html">Upplev</a>
+<a href="PaPlats.dc.html">På plats</a>
+<a href="#">Hitta hit</a>
+<a href="#">Kontakt</a>
+</nav>
+<a href="#" style="background:#ffffff; color:#035a92; padding:11px 22px; border-radius:6px; font-size:18px; font-weight:700">Boka</a>
+</div>
+</header>
+
+<!-- Rubrik med liten bild -->
+<div style="background:#f3f8fc; border-bottom:1px solid #d5e5f1">
+<section style="{{ st.k1 }}">
+<sc-if value="{{ visa }}" hint-placeholder-val="{{ false }}"><span class="etikett" style="top:8px; left:16px">RUBRIK, INGRESS OCH BILD (BILDEN ÄR VALFRI)</span></sc-if>
+<nav aria-label="Du är här" style="font-size:15px; color:#5d6268; margin-bottom:32px"><a href="#">Före resan</a> › Bokningsregler</nav>
+<div style="display:flex; gap:48px; flex-wrap:wrap; align-items:center">
+<div style="flex:1 1 520px">
+<h1 style="margin:0 0 12px; font-family:'Familjen Grotesk',sans-serif; font-weight:600; font-size:clamp(40px,4.6vw,64px); line-height:1.02; letter-spacing:-.02em">Bokningsregler</h1>
+<p style="margin:0; font-size:20px; color:#5d6268; max-width:48ch">Det här gäller när du bokar stuga, rum eller campingplats hos oss: betalning, avbokning, tider på dygnet och regler på plats.</p>
+</div>
+<img src="/_blob/db3ab3eb994460cb456236d1e5a7cbcf" alt="Receptionen vid infarten till campingen" style="flex:0 1 380px; min-width:0; width:100%; aspect-ratio:3/2; object-fit:cover; border-radius:12px">
+</div>
+</section>
+</div>
+
+<main style="max-width:1200px; margin:0 auto; padding:56px clamp(16px,4vw,40px) 96px; display:flex; gap:64px; align-items:flex-start">
+
+<!-- Innehåll (automatiskt) -->
+<nav aria-label="På den här sidan" class="innehall" style="{{ st.k2 }}">
+<sc-if value="{{ visa }}" hint-placeholder-val="{{ false }}"><span class="etikett">INNEHÅLL (AUTOMATISKT)</span></sc-if>
+<p style="margin:0 0 10px; font-family:'IBM Plex Mono',monospace; font-size:13px; letter-spacing:.12em; color:#0270b8">PÅ DEN HÄR SIDAN</p>
+<a href="#viktigast" style="font-weight:700; color:#035a92">Det viktigaste</a>
+<sc-for list="{{ avsnitt }}" as="a" hint-placeholder-count="11">
+<a href="{{ a.lank }}">{{ a.titel }}</a>
+</sc-for>
+</nav>
+
+<div style="flex:1 1 auto; min-width:0; max-width:760px">
+
+<!-- Block: Det viktigaste -->
+<section id="viktigast" style="{{ st.k3 }}">
+<sc-if value="{{ visa }}" hint-placeholder-val="{{ false }}"><span class="etikett">DET VIKTIGASTE (FAKTARUTA)</span></sc-if>
+<h2 style="margin:0 0 12px; font-family:'Familjen Grotesk',sans-serif; font-weight:600; font-size:28px; line-height:1.1">Det viktigaste</h2>
+<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:0 32px">
+<div style="display:flex; justify-content:space-between; gap:12px; padding:11px 0; border-bottom:1px solid rgba(255,255,255,.25)"><span>Incheckning</span><b style="font-family:'IBM Plex Mono',monospace; font-weight:500">från 15:00</b></div>
+<div style="display:flex; justify-content:space-between; gap:12px; padding:11px 0; border-bottom:1px solid rgba(255,255,255,.25)"><span>Utcheckning camping</span><b style="font-family:'IBM Plex Mono',monospace; font-weight:500">13:00</b></div>
+<div style="display:flex; justify-content:space-between; gap:12px; padding:11px 0; border-bottom:1px solid rgba(255,255,255,.25)"><span>Utcheckning stuga, rum</span><b style="font-family:'IBM Plex Mono',monospace; font-weight:500">12:00</b></div>
+<div style="display:flex; justify-content:space-between; gap:12px; padding:11px 0; border-bottom:1px solid rgba(255,255,255,.25)"><span>Bokningsavgift</span><b style="font-family:'IBM Plex Mono',monospace; font-weight:500">40 / 80 kr</b></div>
+<div style="display:flex; justify-content:space-between; gap:12px; padding:11px 0; border-bottom:1px solid rgba(255,255,255,.25)"><span>Avbeställningsskydd</span><b style="font-family:'IBM Plex Mono',monospace; font-weight:500">200 / 250 kr</b></div>
+<div style="display:flex; justify-content:space-between; gap:12px; padding:11px 0; border-bottom:1px solid rgba(255,255,255,.25)"><span>Slutbetalning</span><b style="font-family:'IBM Plex Mono',monospace; font-weight:500">30 dagar före</b></div>
+</div>
+<p style="margin:12px 0 0; font-size:15px; color:#dbe9f4">Det lägre priset gäller när du bokar online.</p>
+</section>
+
+<!-- Block: Avsnitt -->
+<sc-for list="{{ avsnitt }}" as="a" hint-placeholder-count="11">
+<section id="{{ a.id }}" style="{{ a.stil }}">
+<sc-if value="{{ a.visa }}" hint-placeholder-val="{{ false }}"><span class="etikett">AVSNITT: RUBRIK OCH TEXT</span></sc-if>
+<h2 style="margin:0 0 10px; font-family:'Familjen Grotesk',sans-serif; font-weight:600; font-size:28px; line-height:1.15">{{ a.titel }}</h2>
+<sc-for list="{{ a.stycken }}" as="p" hint-placeholder-count="2">
+<p style="margin:0 0 12px">{{ p }}</p>
+</sc-for>
+</section>
+</sc-for>
+
+<p style="margin:24px 0 0; font-style:italic; color:#5d6268">När anmälningsavgiften är betald eller du har checkat in godkänner du bokningsreglerna ovan.</p>
+
+<!-- Block: Länkar -->
+<section style="{{ st.k4 }}">
+<sc-if value="{{ visa }}" hint-placeholder-val="{{ false }}"><span class="etikett">LÄNKAR</span></sc-if>
+<h2 style="margin:0 0 12px; font-family:'Familjen Grotesk',sans-serif; font-weight:600; font-size:24px">Läs också</h2>
+<div style="display:flex; flex-wrap:wrap; gap:8px">
+<a href="#" style="background:#e1f0fb; color:#0270b8; text-decoration:none; font-weight:700; font-size:15px; padding:10px 16px; border-radius:999px">Avbokning</a>
+<a href="#" style="background:#e1f0fb; color:#0270b8; text-decoration:none; font-weight:700; font-size:15px; padding:10px 16px; border-radius:999px">Platsstorlekar</a>
+<a href="#" style="background:#e1f0fb; color:#0270b8; text-decoration:none; font-weight:700; font-size:15px; padding:10px 16px; border-radius:999px">Om Camping Key Europe</a>
+<a href="#" style="background:#e1f0fb; color:#0270b8; text-decoration:none; font-weight:700; font-size:15px; padding:10px 16px; border-radius:999px">Läs mer om Camping ID</a>
+</div>
+</section>
+
+<!-- Block: Kontakt -->
+<section style="{{ st.k5 }}">
+<sc-if value="{{ visa }}" hint-placeholder-val="{{ false }}"><span class="etikett">FRÅGOR? (SAMMA PÅ ALLA SIDOR)</span></sc-if>
+<span><b style="font-size:19px">Frågor om din bokning?</b><br><span style="color:#5d6268">Ring receptionen eller skicka ett mejl.</span></span>
+<span style="display:flex; gap:8px; flex-wrap:wrap">
+<a href="#" style="background:#0277c4; color:#ffffff; text-decoration:none; font-weight:700; padding:12px 20px; border-radius:6px">0455-153 54</a>
+<a href="#" style="background:#e1f0fb; color:#0270b8; text-decoration:none; font-weight:700; padding:12px 20px; border-radius:6px">info@dragso.se</a>
+</span>
+</section>
+
+</div>
+</main>
+
+<footer style="background:#035a92; color:#cfe6f8; font-size:14px">
+<div style="max-width:1200px; margin:0 auto; padding:24px clamp(16px,4vw,40px)">Samma sidfot med alla sidor som på startsidan.</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5400}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { visa: false };
+  }
+  renderVals() {
+    const visa = this.state.visa;
+    const AVSNITT = [
+      ['allmant', 'Allmänt', ['Dragsö Camping & Stugby är medlemmar i SCR Svensk Camping. Därför behöver ni ett Camping Key Europe eller ett Camping ID för att bo hos oss (gäller ej stugor/rum). Camping Key Europe är ett premiumkort med årsavgift som ger olika rabatter. Camping ID är helt gratis och används endast för incheckning.', 'Har man inte Camping Key Europe eller Camping ID kan man lösa det på plats vid incheckningen. Vid oförutsedda händelser förbehåller vi oss rätten att byta ditt bokade boende till likvärdigt boende eller campingplats.']],
+      ['vid-bokning', 'Vid bokning', ['Vid bokning utfärdas i regel en bokningsbekräftelse som skickas till gästen via e-post, alternativt post om e-post saknas. Om ni inte har fått bokningsbekräftelsen eller fakturan måste detta meddelas snarast.', 'För att bokningen ska gälla krävs att anmälningsavgift jämte bokningsavgift och eventuellt avbeställningsskydd betalats senast 14 dagar efter att bokningen gjorts. Anmälningsavgiften är 30 % av totalbeloppet, dock lägst 500 kronor. Är det totala värdet av bokningen lägre ska hela beloppet betalas.', 'Senast 30 dagar innan ankomst ska slutlikvid erläggas för hela bokningen. Bokning närmare än 30 dagar innan ankomst ska betalas till fullo direkt vid bokningstillfället, och avbeställningsskydd kan inte läggas till i efterhand. Bokningsavgift tillkommer med 80 kr, eller 40 kr om man bokar via vår onlinebokning.', '[Resten av avsnittet, om avbokning, som i dag.]']],
+      ['incheckning', 'Incheckningstider', ['Incheckningstiden är tidigast kl. 15.00. Ankomster senare än 16:30 ska meddelas under låg- och mellansäsong. Alla ankomster senare än 20:00 ska meddelas under hög- och peaksäsong.', 'Tänk på att stugor alltid måste vara betalda innan tillträde ges. Det går bra att betala vid ankomst enligt våra öppettider för sen bokning. Vid sent bokat och ankomst efter stängning kan betalning ske via Swish efter överenskommelse med receptionen.']],
+      ['utcheckning', 'Utcheckningstider', ['Utcheckningstiden för campingtomter är senast kl. 13:00. För stugor, rum och båt sker utcheckning senast kl. 12:00. Vid tillagd slutstädning av stuga gäller utcheckningstid senast kl. 10:00. Vid försenad utcheckning har campingplatsen rätt att ta ut ytterligare en dygnsavgift.']],
+      ['ekipage', 'Storlek på ekipage', ['Våra platser varierar i storlek. Det är ert ansvar som kund att platsen är tillräckligt stor för ert ekipage. Får ekipaget inte plats på bokad tomt erbjuds annan plats om möjlighet finns; eventuell mellanskillnad betalas av gästen. Är vi fullbokade och byte av plats inte är möjligt avbokas platsen med återbetalning.', 'Observera att orange zon är för mindre ekipage. Kontakta oss för att hitta rätt plats.']],
+      ['ordningsregler', 'Ordningsregler', ['På campingplatsen tillämpas SCR Svensk Campings ordningsregler. Lokalt finns dessutom vissa tilläggsbestämmelser om placering av enhet på tomt, bilparkering, elkablars dragning, avloppstankar med mera, som grundar sig på myndigheters påbud. Informationen finns i broschyren som ges vid incheckningen. Avsteg från ordningsreglerna innebär att gästen kan avvisas från platsen.']],
+      ['forsakringar', 'Försäkringar', ['Gästen ordnar själv det skydd hen anser behövs, som ansvars-, fordons-, olycksfalls- och resgodsförsäkring. För incheckad gäst med giltigt Camping Key Europe gäller särskild försäkring vid olycksfall på platsen.']],
+      ['ansvar', 'Campingplatsens ansvar', ['Campingplatsen är ansvarig för skada som åsamkas gästen genom bevisad vårdslöshet av campingvärden eller av personal inom ramen för deras arbete. Campingplatsen ansvarar inte för skada som drabbat gäst av utomstående eller annan gäst, och inte heller för skada som legat utanför campingplatsens kontroll.']],
+      ['parkering', 'Parkering', ['Endast en bil per incheckad plats eller stuga är tillåten, utom i Världsarvsbyn och Örlogsbyn där två bilar per stuga är tillåtna. Extra bilar hänvisas till gästparkeringen utanför campingområdet. Parkering för båttrailer måste bokas i förväg mot en tilläggsavgift.']],
+      ['fiskeregler', 'Fiskeregler', ['Fiskepaketen är generellt för tre personer. Vid extra personer tillkommer en kostnad, och det måste meddelas senast vid ankomst. Vi rekommenderar inte fler än tre personer i båtarna, eftersom båten annars blir för tung för att plana.', 'För att gäddbeståndet ska bevaras gäller catch and release. En gädda per person och båt får tas upp för att ätas, och den måste vara mellan 40 och 75 cm. Rovfiske är absolut förbjudet och kan leda till att man avvisas från båten utan återbetalning.']],
+      ['batar', 'Båtarna är inte försäkrade', ['Skulle skada på båt eller motor uppstå står man för hela kostnaden själv, enligt offert från marinan. Alla som hyr båt fyller i en kreditkortsfullmakt som omfattar betalning vid eventuell skada. Fullmakten kan delas upp på högst två personer.']]
+    ];
+    return {
+      visa,
+      visaPressed: visa ? 'true' : 'false',
+      knapptext: visa ? 'Dölj blocken' : 'Visa blocken',
+      toggla: () => this.setState({ visa: !visa }),
+      avsnitt: AVSNITT.map(([id, titel, stycken]) => ({ id, titel, stycken, lank: '#' + id, visa, stil: (visa ? 'position:relative; outline:2px dashed #d9731f; outline-offset:10px; border-radius:4px' : 'position:relative') + '; margin-top:56px' })),
+      st: (() => { const r = visa ? 'position:relative; outline:2px dashed #d9731f; outline-offset:10px; border-radius:4px' : 'position:relative'; return {
+        k1: r + "; max-width:1200px; margin:0 auto; padding:28px clamp(16px,4vw,40px) 48px; box-sizing:border-box",
+        k2: r + "; flex:0 0 230px; position:sticky; top:20px",
+        k3: r + "; background:#035a92; color:#ffffff; border-radius:12px; padding:28px",
+        k4: r + "; margin-top:56px",
+        k5: r + "; margin-top:56px; border:1px solid #d5e5f1; border-radius:12px; padding:22px; display:flex; gap:20px; flex-wrap:wrap; align-items:center; justify-content:space-between"
+      }; })(),
+      ram: visa ? 'position:relative; outline:2px dashed #d9731f; outline-offset:10px; border-radius:4px' : 'position:relative'
+    };
+  }
+}
+</script>
+</body>
+</html>
