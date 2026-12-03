@@ -175,6 +175,11 @@
   }
   card.addEventListener('click', (e) => { if (e.target.closest('.karta-stang')) close(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) close(); });
+  // Klick utanför rutan stänger den (Mattias 2026-12-03). Klicket som avslutar en dragning av kartan når inte hit
+  // (boka-karta.js stoppar det), så kartan kan flyttas med rutan öppen.
+  document.addEventListener('click', (e) => {
+    if (open && !e.target.closest('.karta-kort, .karta-punkt, .karta-rad')) close();
+  });
 
   // Dra kartan med musen: assets/js/boka-karta.js (gäller alla kartor).
 

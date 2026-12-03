@@ -172,7 +172,10 @@
   });
   list.addEventListener('mouseleave', () => dots.querySelectorAll('.lys').forEach((d) => d.classList.remove('lys')));
   dots.addEventListener('click', (e) => { const b = e.target.closest('.sok-prick'); if (b) showCard(b); });
-  card.addEventListener('click', (e) => { if (e.target.closest('.sok-stang')) { card.hidden = true; dots.querySelectorAll('.vald').forEach((b) => b.classList.remove('vald')); } });
+  const hideCard = () => { card.hidden = true; dots.querySelectorAll('.vald').forEach((b) => b.classList.remove('vald')); };
+  card.addEventListener('click', (e) => { if (e.target.closest('.sok-stang')) hideCard(); });
+  // Klick utanför rutan stänger den, som på Hitta på området (dragningar av kartan räknas inte som klick).
+  document.addEventListener('click', (e) => { if (!card.hidden && !e.target.closest('.sok-kort, .sok-prick, .sok-pool')) hideCard(); });
 
   }
 
