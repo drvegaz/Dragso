@@ -1,4 +1,4 @@
-# cms-core 1.20.2 – installerat 2026-12-03 16:20 av sync.php. Ändra inte för hand.
+# cms-core 1.21.0 – installerat 2026-12-03 16:56 av sync.php. Ändra inte för hand.
 .htaccess
 api.php
 bilder.php
@@ -20,6 +20,7 @@ modules/formular/page.php
 modules/formular/render.php
 modules/oppettider/module.php
 modules/oppettider/page.php
+modules/oppettider/tider.php
 modules/sprak/instruktion.txt
 modules/sprak/lang.php
 modules/sprak/module.php

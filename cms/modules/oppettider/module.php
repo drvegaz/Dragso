@@ -1,6 +1,8 @@
 <?php
 // Modulen "oppettider": ordinarie och avvikande öppettider. Ligger i site.json:
 //   hours           [{ title, rows: [[dag, tid], …] }, …]                  – ordinarie, en grupp per kolumn
+//   hoursSeasons    [{ id, title, from: 'MM-DD', to: 'MM-DD', groups: [{ title, rows }] }, …] – säsonger som återkommer
+//                   varje år (1.21). Under säsongen gäller dess grupper i stället för hours. Se tider.php.
 //   hoursExceptions [{ id, title, days: [{ date, time }], enabled, start, end, banner, bannerText }, …]
 // Webbplatsen ritar dem själv: avvikelser vars dagar ligger i innevarande vecka visas vid öppettiderna,
 // och de med banner = true visas som banner så länge de är publicerade (start–end, tomt slut = efter sista dagen).
@@ -9,6 +11,7 @@ const HOURS_GROUPS_MAX = 4;
 const HOURS_ROWS_MAX = 10;
 const HOURS_EXC_MAX = 20;
 const HOURS_DAYS_MAX = 21;
+const HOURS_SEASONS_MAX = 8;
 const HOURS_EXC_KEYS = ['id', 'title', 'days', 'enabled', 'start', 'end', 'banner', 'bannerText'];
 
 function hours_text($v, int $max, string $where, bool $required = true): void {
@@ -32,6 +35,28 @@ function validate_hours($list): void {
       hours_text($r[0], 40, 'rad ' . ($n + 1) . " ($where)");
       hours_text($r[1], 60, 'rad ' . ($n + 1) . " ($where)");
     }
+  }
+}
+
+function validate_hours_seasons($list): void {
+  if (!is_array($list) || !array_is_list($list)) throw new InvalidArgumentException('Ogiltig lista med säsonger');
+  if (count($list) > HOURS_SEASONS_MAX) throw new InvalidArgumentException('Max ' . HOURS_SEASONS_MAX . ' säsonger');
+  $ids = [];
+  foreach ($list as $i => $s) {
+    $where = 'säsong ' . ($i + 1);
+    if (!is_array($s) || array_is_list($s) || array_diff(array_keys($s), ['id', 'title', 'from', 'to', 'groups']) || count($s) !== 5)
+      throw new InvalidArgumentException("Felaktiga fält i $where");
+    if (!is_string($s['id']) || !preg_match('/^[a-z0-9]{1,20}$/', $s['id']) || isset($ids[$s['id']]))
+      throw new InvalidArgumentException("Ogiltigt id i $where");
+    $ids[$s['id']] = true;
+    hours_text($s['title'], 80, "namnet ($where)");
+    foreach (['from' => 'från', 'to' => 'till'] as $k => $ord) {
+      $v = $s[$k];
+      if (!is_string($v) || !preg_match('/^(\d\d)-(\d\d)$/', $v, $m) || !checkdate((int)$m[1], (int)$m[2], 2024))
+        throw new InvalidArgumentException("Ogiltigt datum ($ord) i $where");
+    }
+    try { validate_hours($s['groups']); }
+    catch (InvalidArgumentException $e) { throw new InvalidArgumentException($e->getMessage() . " ($where)"); }
   }
 }
 
@@ -78,12 +103,14 @@ function validate_hours_exceptions($list): void {
 return [
   'title' => 'Öppettider',
   'page' => __DIR__ . '/page.php',
-  'lists' => ['hours' => 'validate_hours', 'hoursExceptions' => 'validate_hours_exceptions'],
+  'lists' => ['hours' => 'validate_hours', 'hoursSeasons' => 'validate_hours_seasons', 'hoursExceptions' => 'validate_hours_exceptions'],
   // Fält som översätts (modulen sprak). rows = [dag, tid]; tiden följer med, så att t.ex. "Stängt" kan översättas.
-  'translate' => ['hours.#.title', 'hours.#.rows.#.#', 'hoursExceptions.#.title', 'hoursExceptions.#.bannerText', 'hoursExceptions.#.days.#.time'],
+  'translate' => ['hours.#.title', 'hours.#.rows.#.#', 'hoursSeasons.#.title', 'hoursSeasons.#.groups.#.title', 'hoursSeasons.#.groups.#.rows.#.#', 'hoursExceptions.#.title', 'hoursExceptions.#.bannerText', 'hoursExceptions.#.days.#.time'],
   // base = kontrollsumma av öppettiderna när sidan öppnades, så att två personer inte skriver över varandra.
   'api' => function (string $action): void {
-    $pick = fn(array $site) => ['hours' => $site['hours'] ?? [], 'exceptions' => $site['hoursExceptions'] ?? []];
+    // Säsongerna (1.21) räknas bara in i base när de finns, så att en sida som öppnats före uppdateringen kan spara.
+    $pick = fn(array $site) => ['hours' => $site['hours'] ?? [], 'exceptions' => $site['hoursExceptions'] ?? []]
+      + (isset($site['hoursSeasons']) ? ['seasons' => $site['hoursSeasons']] : []);
     if ($action === 'hours') {
       $d = $pick(load_site()['site']);
       json_out($d + ['base' => sha1(json_encode($d))]);
@@ -92,15 +119,18 @@ return [
       require_write();
       $in = json_in();
       $d = ['hours' => $in['hours'] ?? null, 'exceptions' => $in['exceptions'] ?? null];
+      if (array_key_exists('seasons', $in)) $d['seasons'] = $in['seasons'];
       with_site_lock(function () use ($in, $d, $pick) {
         $site = load_site()['site'];
         if (($in['base'] ?? '') !== sha1(json_encode($pick($site))))
           json_out(['error' => 'Någon annan har ändrat öppettiderna sedan du öppnade sidan. Ladda om och gör om dina ändringar.'], 409);
         validate_hours($d['hours']);
         validate_hours_exceptions($d['exceptions']);
+        if (isset($d['seasons'])) validate_hours_seasons($d['seasons']);
         backup_current(current_user());
         $site['hours'] = $d['hours'];
         $site['hoursExceptions'] = $d['exceptions'];
+        if (isset($d['seasons'])) $site['hoursSeasons'] = $d['seasons'];
         write_site($site);
       });
       json_out($d + ['base' => sha1(json_encode($d))]);

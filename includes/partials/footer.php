@@ -40,11 +40,13 @@ $utmarkelser = [
         </ul>
       </div>
       <div>
-        <?php foreach ((array)dr_get('hours') as $g => $group): ?>
-        <?= dr_text("hours.$g.title", 'h3') ?>
+        <?php $H = dr_hours_now(); $hp = $H['path']; // tiderna som gäller i dag: säsongen eller de ordinarie ?>
+        <?php foreach ((array)dr_get($hp) as $g => $group): ?>
+        <?= dr_text("$hp.$g.title", 'h3') ?>
+        <?php if ($g === 0 && isset($H['titel'])): ?><p class="muted foot-sasong"><?= dr_text($H['titel']) ?> · <?= h($H['period']) ?></p><?php endif; ?>
         <ul class="muted">
           <?php foreach ($group['rows'] as $r => $row): ?>
-          <li><?= dr_text("hours.$g.rows.$r.0") ?> <span class="num"<?= dr_attr("hours.$g.rows.$r.1") ?>><?= dr_t("hours.$g.rows.$r.1") ?></span></li>
+          <li><?= dr_text("$hp.$g.rows.$r.0") ?> <span class="num"<?= dr_attr("$hp.$g.rows.$r.1") ?>><?= dr_t("$hp.$g.rows.$r.1") ?></span></li>
           <?php endforeach; ?>
         </ul>
         <?php endforeach; ?>

@@ -1135,3 +1135,12 @@ html { scroll-behavior: smooth; }
 .hours-exc .num { font-family: var(--f-data); font-variant-numeric: tabular-nums; }
 .site-foot .hours-exc { border-left-color: currentColor; margin-top: 14px; }
 .site-foot .hours-exc li { justify-content: flex-start; }
+
+/* Säsonger (cms-core 1.21): säsongens namn och period över tiderna, och "Andra tider under året" (includes/partials/hours.php). */
+.hours-sasong { margin: 0; display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: baseline; }
+.hours-sasong span { color: var(--muted, inherit); font-size: 0.9rem; }
+.hours-andra { border-top: 1px solid var(--line); padding-top: 10px; display: grid; gap: 8px; }
+.hours-andra summary { cursor: pointer; font-weight: 600; }
+.hours-andra[open] summary { margin-bottom: 6px; }
+.hours-andra h3 { font-size: 1rem; margin: 4px 0 0; }
+.foot-sasong { margin: -4px 0 8px; font-size: 0.85rem; }

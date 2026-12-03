@@ -174,6 +174,9 @@ därifrån. Ny sida: lägg till filen + `pages.<namn>` i site.json + raderna i b
     (`includes/partials/karta-liv.php`, SVG i kartbildens koordinater 2400 × 1694): skärgårdsbåten åker genom sundet in mot
     stan och tillbaka (originalbåten i bilden täcks av en vattenfärgad fläck), segelbåt, motorbåt, flaggor, måsar, glitter,
     molnskugga.
+  - **Säsonger** (cms-core 1.21, 2026-12-03): `hoursSeasons` i modulen oppettider (datum MM-DD varje år, egna grupper).
+    Reglerna i `cms/modules/oppettider/tider.php`; `dr_hours_now()` väljer säsongen eller `hours` för rutan och sidfoten,
+    "Andra tider under året" visar resten, JSON-LD får validFrom/validThrough. Högsäsongens tider väntar på Andreas.
   - **Öppettider** (2026-12-03): allt från modulen oppettider. `hours` i sidfoten, `includes/partials/hours.php` och JSON-LD;
     avvikelser (`hoursExceptions`) via `dr_hours_exc()` i `includes/site.php`: veckans dagar under tiderna
     (`includes/partials/hours-exc.php`, rutan och sidfoten) och banner överst (header.php). Faktarutan på startsidan med

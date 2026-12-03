@@ -1,5 +1,6 @@
 <?php
-// Modulen "oppettider": ordinarie öppettider och avvikande öppettider (site.json → hours, hoursExceptions).
+// Modulen "oppettider": ordinarie öppettider, säsonger och avvikande öppettider (site.json → hours, hoursSeasons,
+// hoursExceptions).
 // Sparas och publiceras direkt. Körs via cms/page.php, som redan har kontrollerat inloggningen.
 ?><!DOCTYPE html>
 <html lang="sv">
@@ -51,6 +52,12 @@
   .btn.sm{height:32px;font-size:14px}
   .empty{background:#fff;border:1px dashed #CFC9BF;padding:24px;text-align:center;color:#6B7280}
   .bannerbox{margin:14px 0 0;padding:12px 14px;background:#FAFAF9;border:1px solid #F3F4F6}
+  .season{display:grid;gap:12px}
+  .season .groups{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+  .season .groups .card{background:#FAFAF9}
+  .period{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:end}
+  .period select{height:40px;padding:0 8px;border:1px solid #CFC9BF;font:inherit;background:#fff}
+  .period .dash{padding-bottom:8px}
   .save{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #E4E0D9;box-shadow:0 -6px 20px rgba(0,0,0,.08)}
   .save div{max-width:860px;margin:0 auto;padding:12px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
   .save .msg{flex:1;min-width:200px;font-size:14px;color:#6B7280}
@@ -63,11 +70,17 @@
 <main>
   <div>
     <h1>Öppettider</h1>
-    <p class="lead">Ordinarie öppettider och avvikelser, till exempel helgdagar och lov. Ändringarna syns på webbplatsen så fort du sparar.</p>
+    <p class="lead">Ordinarie öppettider, säsonger och avvikelser, till exempel helgdagar och lov. Ändringarna syns på webbplatsen så fort du sparar.</p>
   </div>
   <h2>Ordinarie öppettider</h2>
-  <div class="groups" id="groups"><p class="empty">Hämtar…</p></div>
+  <p class="lead" style="margin:0">Gäller när ingen säsong gäller. Varje grupp är en kolumn, till exempel Receptionen eller Incheckning.</p>
+  <div class="groups" id="groups" data-s="-1"><p class="empty">Hämtar…</p></div>
   <div><button class="btn" type="button" id="addGroup">+ Ny grupp</button></div>
+
+  <h2>Säsonger</h2>
+  <p class="lead" style="margin:0">Under en säsong visas dess tider i stället för de ordinarie. Datumen gäller varje år, och en säsong kan gå över nyår. Gäller flera säsonger samma dag används den som står först.</p>
+  <div id="seasons"><p class="empty">Hämtar…</p></div>
+  <div><button class="btn" type="button" id="addSeason">+ Ny säsong</button></div>
 
   <h2>Avvikande öppettider</h2>
   <p class="lead" style="margin:0">Avvikelserna visas vid öppettiderna den vecka (måndag–söndag) som dagarna infaller, så länge de är publicerade. Kryssa i <em>Visa som banner</em> för att också visa dem överst på alla sidor.</p>
@@ -81,14 +94,16 @@
 </div></div>
 <script>
 const csrf = <?= json_encode(csrf_token()) ?>;
-const MAX = 20, GROUPS_MAX = 4, ROWS_MAX = 10, DAYS_MAX = 21;
+const MAX = 20, GROUPS_MAX = 4, ROWS_MAX = 10, DAYS_MAX = 21, SEASONS_MAX = 8;
+const MONTHS = ['januari', 'februari', 'mars', 'april', 'maj', 'juni', 'juli', 'augusti', 'september', 'oktober', 'november', 'december'];
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const pad = (n) => String(n).padStart(2, '0');
 const toLocal = (iso) => { if (!iso) return ''; const d = new Date(iso); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`; };
 const fromLocal = (v) => v ? new Date(v).toISOString() : '';
 const groupsEl = document.getElementById('groups'), listEl = document.getElementById('list'), msg = document.getElementById('msg');
 const saveBtn = document.getElementById('save'), undoBtn = document.getElementById('undo'), addBtn = document.getElementById('add'), addGroupBtn = document.getElementById('addGroup');
-let hours = [], list = [], saved = '', base = '';
+const seasonsEl = document.getElementById('seasons'), addSeasonBtn = document.getElementById('addSeason');
+let hours = [], list = [], seasons = [], saved = '', base = '';
 
 async function api(action, body) {
   const r = await fetch('api.php?action=' + action, { method: body ? 'POST' : 'GET',
@@ -119,21 +134,30 @@ function thisWeek(x) {
   return x.days.some(day => { const t = new Date(day.date + 'T12:00:00').getTime(); return t >= from && t < to; });
 }
 
-const state = () => JSON.stringify({ hours, list });
+// Säsongerna: samma regler som webbplatsen (tider.php). from/to = 'MM-DD', from > to går över nyår.
+const md = (d) => `${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const inPeriod = (s, m) => s.from <= s.to ? (m >= s.from && m <= s.to) : (m >= s.from || m <= s.to);
+const periodText = (s) => { const f = s.from.split('-'), t = s.to.split('-'); return `${+f[1]} ${MONTHS[+f[0] - 1]}–${+t[1]} ${MONTHS[+t[0] - 1]}`; };
+const currentSeason = () => seasons.findIndex(s => inPeriod(s, md(new Date())));
+
+const state = () => JSON.stringify({ hours, list, seasons });
 const dirty = () => state() !== saved;
 function setMsg(text, cls = '') { msg.textContent = text; msg.className = 'msg ' + cls; }
 function updateBar() {
   saveBtn.disabled = undoBtn.disabled = !dirty();
   addBtn.disabled = list.length >= MAX;
   addGroupBtn.disabled = hours.length >= GROUPS_MAX;
+  addSeasonBtn.disabled = seasons.length >= SEASONS_MAX;
   if (dirty()) setMsg('Du har ändringar som inte är sparade.', 'warn');
   else if (msg.classList.contains('warn')) setMsg('');
 }
 
-function renderGroups() {
-  groupsEl.innerHTML = hours.map((g, i) => `<section class="card" data-g="${i}">
-    <label for="gt${i}">Rubrik</label>
-    <input id="gt${i}" type="text" data-k="title" maxlength="80" value="${esc(g.title)}" style="margin:0 0 12px">
+// Grupperna i de ordinarie tiderna (s = -1) och i en säsong (s = säsongens index) ritas och ändras på samma sätt.
+const groupsOf = (s) => s < 0 ? hours : seasons[s].groups;
+function groupsHtml(gs, s) {
+  return gs.map((g, i) => `<section class="card" data-g="${i}">
+    <label for="gt${s}_${i}">Rubrik</label>
+    <input id="gt${s}_${i}" type="text" data-k="title" maxlength="80" value="${esc(g.title)}" placeholder="Receptionen" style="margin:0 0 12px">
     <div class="rows">
       <div class="r head"><span>Dag</span><span>Tid</span><span></span></div>
       ${g.rows.map((r, n) => `<div class="r" data-r="${n}">
@@ -143,9 +167,39 @@ function renderGroups() {
     </div>
     <div class="top" style="margin:0">
       <button class="btn sm" type="button" data-m="addrow" ${g.rows.length >= ROWS_MAX ? 'disabled' : ''}>+ Rad</button>
-      <div class="tools"><button class="btn sm del" type="button" data-m="delgroup" ${hours.length < 2 ? 'disabled' : ''}>Ta bort gruppen</button></div>
+      <div class="tools"><button class="btn sm del" type="button" data-m="delgroup" ${gs.length < 2 ? 'disabled' : ''}>Ta bort gruppen</button></div>
     </div>
   </section>`).join('');
+}
+function renderGroups() { groupsEl.innerHTML = groupsHtml(hours, -1); }
+
+function renderSeasons() {
+  const now = currentSeason();
+  const opts = (n, sel, names) => Array.from({ length: n }, (_, k) => `<option value="${pad(k + 1)}"${pad(k + 1) === sel ? ' selected' : ''}>${names ? names[k] : k + 1}</option>`).join('');
+  seasonsEl.innerHTML = seasons.length ? seasons.map((x, i) => {
+    const [fm, fd] = x.from.split('-'), [tm, td] = x.to.split('-');
+    const badge = i === now ? '<span class="badge st-on">Gäller nu</span>' : `<span class="badge st-off">${esc(periodText(x))}</span>`;
+    return `<section class="card season" data-i="${i}" style="margin-bottom:16px">
+      <div class="top" style="margin:0">
+        <span class="no">Säsong ${i + 1}</span>${badge}
+        <div class="tools">
+          <button class="btn" type="button" data-m="up" aria-label="Flytta upp" ${i === 0 ? 'disabled' : ''}>↑</button>
+          <button class="btn" type="button" data-m="down" aria-label="Flytta ner" ${i === seasons.length - 1 ? 'disabled' : ''}>↓</button>
+          <button class="btn del" type="button" data-m="del">Ta bort</button>
+        </div>
+      </div>
+      <div><label for="sn${i}">Namn</label><input id="sn${i}" type="text" data-k="title" maxlength="80" value="${esc(x.title)}" placeholder="Till exempel Högsäsong"></div>
+      <div class="period">
+        <div><label for="sfd${i}">Från</label><select id="sfd${i}" data-p="from" data-part="d" aria-label="Från dag">${opts(31, fd)}</select>
+          <select data-p="from" data-part="m" aria-label="Från månad">${opts(12, fm, MONTHS)}</select></div>
+        <span class="dash">–</span>
+        <div><label for="std${i}">Till och med</label><select id="std${i}" data-p="to" data-part="d" aria-label="Till dag">${opts(31, td)}</select>
+          <select data-p="to" data-part="m" aria-label="Till månad">${opts(12, tm, MONTHS)}</select></div>
+      </div>
+      <div class="groups" data-s="${i}">${groupsHtml(x.groups, i)}</div>
+      <div><button class="btn sm" type="button" data-m="addgroup" ${x.groups.length >= GROUPS_MAX ? 'disabled' : ''}>+ Ny grupp</button></div>
+    </section>`;
+  }).join('') : '<p class="empty">Inga säsonger. De ordinarie tiderna gäller hela året. Tryck <strong>+ Ny säsong</strong> för att lägga till, till exempel högsäsong.</p>';
 }
 
 function renderList() {
@@ -189,25 +243,63 @@ function renderList() {
   }).join('') : '<p class="empty">Inga avvikande öppettider. Tryck <strong>+ Ny avvikelse</strong> för att lägga till.</p>';
 }
 
-function render() { renderGroups(); renderList(); updateBar(); }
+function render() { renderGroups(); renderSeasons(); renderList(); updateBar(); }
 
 // Fälten uppdaterar datan direkt. Bara när något påverkar status eller förhandsvisning ritas kortet om (vid change),
 // så att markören inte hoppar medan man skriver.
-groupsEl.addEventListener('input', (e) => {
-  const g = hours[+e.target.closest('[data-g]').dataset.g];
+// Fält och knappar i en grupp (ordinarie eller i en säsong). Svar: true om händelsen hörde till en grupp.
+function groupInput(e) {
+  const card = e.target.closest('[data-g]');
+  if (!card) return false;
+  const g = groupsOf(+card.closest('[data-s]').dataset.s)[+card.dataset.g];
   if (e.target.dataset.k === 'title') g.title = e.target.value;
   else if (e.target.dataset.c) g.rows[+e.target.closest('[data-r]').dataset.r][+e.target.dataset.c] = e.target.value;
   updateBar();
+  return true;
+}
+function groupClick(e) {
+  const b = e.target.closest('button[data-m]'), card = e.target.closest('[data-g]');
+  if (!b || !card) return false;
+  const gs = groupsOf(+card.closest('[data-s]').dataset.s), i = +card.dataset.g, m = b.dataset.m;
+  if (m === 'addrow') gs[i].rows.push(['', '']);
+  if (m === 'delrow') gs[i].rows.splice(+b.closest('[data-r]').dataset.r, 1);
+  if (m === 'delgroup') { if (!confirm('Ta bort gruppen "' + gs[i].title + '"?')) return true; gs.splice(i, 1); }
+  render();
+  return true;
+}
+groupsEl.addEventListener('input', groupInput);
+groupsEl.addEventListener('click', groupClick);
+
+seasonsEl.addEventListener('input', (e) => {
+  if (groupInput(e)) return;
+  const card = e.target.closest('.season');
+  if (!card) return;
+  const x = seasons[+card.dataset.i];
+  if (e.target.dataset.k === 'title') x.title = e.target.value;
+  if (e.target.dataset.p) {
+    const [m, d] = x[e.target.dataset.p].split('-');
+    x[e.target.dataset.p] = e.target.dataset.part === 'm' ? `${e.target.value}-${d}` : `${m}-${e.target.value}`;
+    renderSeasons();
+  }
+  updateBar();
 });
-groupsEl.addEventListener('click', (e) => {
-  const b = e.target.closest('button[data-m]');
-  if (!b) return;
-  const i = +b.closest('[data-g]').dataset.g, m = b.dataset.m;
-  if (m === 'addrow') hours[i].rows.push(['', '']);
-  if (m === 'delrow') hours[i].rows.splice(+b.closest('[data-r]').dataset.r, 1);
-  if (m === 'delgroup') { if (!confirm('Ta bort gruppen "' + hours[i].title + '"?')) return; hours.splice(i, 1); }
+seasonsEl.addEventListener('click', (e) => {
+  if (groupClick(e)) return;
+  const b = e.target.closest('button[data-m]'), card = e.target.closest('.season');
+  if (!b || !card) return;
+  const i = +card.dataset.i, m = b.dataset.m;
+  if (m === 'del') { if (!confirm('Ta bort säsongen "' + (seasons[i].title || 'Säsong ' + (i + 1)) + '"?')) return; seasons.splice(i, 1); }
+  else if (m === 'addgroup') seasons[i].groups.push({ title: '', rows: [['', '']] });
+  else if (m === 'up' || m === 'down') { const j = m === 'up' ? i - 1 : i + 1; [seasons[i], seasons[j]] = [seasons[j], seasons[i]]; }
   render();
 });
+// En ny säsong börjar med en kopia av de ordinarie grupperna, så att bara tiderna behöver ändras.
+addSeasonBtn.onclick = () => {
+  seasons.push({ id: 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), title: '', from: '06-01', to: '08-31',
+    groups: JSON.parse(JSON.stringify(hours.length ? hours : [{ title: '', rows: [['', '']] }])) });
+  render();
+  seasonsEl.querySelector('.season:last-child input[type=text]').focus();
+};
 addGroupBtn.onclick = () => { hours.push({ title: '', rows: [['', '']] }); render(); groupsEl.querySelector('.card:last-child input').focus(); };
 
 listEl.addEventListener('input', (e) => {
@@ -262,7 +354,7 @@ addBtn.onclick = () => {
 
 undoBtn.onclick = () => {
   if (!confirm('Ta bort alla ändringar sedan du senast sparade?')) return;
-  ({ hours, list } = JSON.parse(saved));
+  ({ hours, list, seasons } = JSON.parse(saved));
   render();
 };
 
@@ -271,6 +363,18 @@ function problem() {
     const name = 'Ordinarie öppettider, grupp ' + (i + 1);
     if (!g.title) return name + ' saknar rubrik.';
     if (g.rows.some(r => !r[0] || !r[1])) return name + ' har en rad utan dag eller tid.';
+  }
+  for (const [i, x] of seasons.entries()) {
+    const name = 'Säsong ' + (i + 1);
+    if (!x.title) return name + ' saknar namn.';
+    for (const [n, g] of x.groups.entries()) {
+      if (!g.title) return name + ', grupp ' + (n + 1) + ' saknar rubrik.';
+      if (g.rows.some(r => !r[0] || !r[1])) return name + ', grupp ' + (n + 1) + ' har en rad utan dag eller tid.';
+    }
+    for (const p of ['from', 'to']) {
+      const [m, d] = x[p].split('-').map(Number);
+      if (d > new Date(2024, m, 0).getDate()) return name + ': ' + d + ' ' + MONTHS[m - 1] + ' finns inte.';
+    }
   }
   for (const [i, x] of list.entries()) {
     const name = 'Avvikelse ' + (i + 1);
@@ -285,7 +389,9 @@ function problem() {
 
 saveBtn.onclick = async () => {
   const clean = (s) => s.replace(/\s+/g, ' ').trim();
-  hours = hours.map(g => ({ title: clean(g.title), rows: g.rows.map(r => [clean(r[0]), clean(r[1])]) }));
+  const cleanGroups = (gs) => gs.map(g => ({ title: clean(g.title), rows: g.rows.map(r => [clean(r[0]), clean(r[1])]) }));
+  hours = cleanGroups(hours);
+  seasons = seasons.map(x => ({ id: x.id, title: clean(x.title), from: x.from, to: x.to, groups: cleanGroups(x.groups) }));
   list = list.map(x => ({ ...x, title: clean(x.title), bannerText: clean(x.bannerText),
     days: x.days.map(d => ({ date: d.date, time: clean(d.time) })).sort((a, b) => a.date < b.date ? -1 : 1) }));
   const p = problem();
@@ -293,7 +399,7 @@ saveBtn.onclick = async () => {
   saveBtn.disabled = true;
   setMsg('Sparar…');
   try {
-    load(await api('hours_save', { hours, exceptions: list, base }));
+    load(await api('hours_save', { hours, exceptions: list, seasons, base }));
     setMsg('Sparat och publicerat.', 'good');
   } catch (x) { setMsg(x.message, 'bad'); saveBtn.disabled = false; }
 };
@@ -301,6 +407,7 @@ saveBtn.onclick = async () => {
 function load(d) {
   hours = d.hours;
   list = d.exceptions;
+  seasons = d.seasons || [];
   saved = state();
   base = d.base;
   render();
@@ -310,7 +417,7 @@ addEventListener('beforeunload', (e) => { if (dirty()) { e.preventDefault(); e.r
 // Status (Schemalagd → Publicerad) uppdateras varje minut.
 setInterval(() => { if (!listEl.contains(document.activeElement)) renderList(); }, 60000);
 
-api('hours').then(load).catch(x => { groupsEl.innerHTML = listEl.innerHTML = `<p class="empty">${esc(x.message)}</p>`; });
+api('hours').then(load).catch(x => { groupsEl.innerHTML = seasonsEl.innerHTML = listEl.innerHTML = `<p class="empty">${esc(x.message)}</p>`; });
 </script>
 </body>
 </html>

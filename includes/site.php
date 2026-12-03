@@ -188,20 +188,71 @@ function dr_notices(): array {
   return $out;
 }
 
-// Avvikande öppettider (modulen oppettider, hoursExceptions), enligt cms-core/README: en avvikelse är publicerad när
-// enabled är satt och nu ligger mellan start och end (tom start = direkt, tomt slut = midnatt efter sista dagen).
-// 'vecka': publicerade avvikelser med de dagar som ligger i innevarande vecka (mån–sön), visas vid öppettiderna.
-// 'banner': publicerade avvikelser med banner satt, visas överst med bannerText eller "<titel>: <dag> <tid>, …".
-// Dag- och månadsnamn på sidans språk.
+// Öppettiderna (modulen oppettider, cms-core 1.21): ordinarie tider, säsonger och avvikelser. Reglerna för vad som
+// gäller en dag ligger i cms/modules/oppettider/tider.php; här står bara texterna på sidans språk och utseendet.
+require_once __DIR__ . '/../cms/modules/oppettider/tider.php';
+
+// Dag- och månadsnamn och de fasta rubrikerna på sidans språk.
+function dr_hours_sprak(): array {
+  $namn = [
+    'sv' => ['avvikande' => 'Avvikande öppettider', 'andra' => 'Andra tider under året', 'resten' => 'Resten av året',
+      'dagar' => ['söndag', 'måndag', 'tisdag', 'onsdag', 'torsdag', 'fredag', 'lördag'],
+      'man' => ['januari', 'februari', 'mars', 'april', 'maj', 'juni', 'juli', 'augusti', 'september', 'oktober', 'november', 'december']],
+    'en' => ['avvikande' => 'Changed opening hours', 'andra' => 'Other times of the year', 'resten' => 'Rest of the year',
+      'dagar' => ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+      'man' => ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']],
+    'de' => ['avvikande' => 'Geänderte Öffnungszeiten', 'andra' => 'Andere Zeiten im Jahr', 'resten' => 'Übriges Jahr',
+      'dagar' => ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'],
+      'man' => ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember']],
+  ];
+  return $namn[cms_lang()] ?? $namn['en'];
+}
+
+// Innehållet på svenska: dagtexterna ("Måndag–fredag") läses där, eftersom de skrivs på svenska i CMS:et.
+function dr_site_sv(): array {
+  static $sv = null;
+  if (cms_lang() === 'sv') return dr_site();
+  return $sv ??= (json_decode((string)@file_get_contents(__DIR__ . '/../data/site.json'), true) ?: dr_site());
+}
+
+// "22 juni–16 augusti" (en säsongs period, MM-DD) på sidans språk.
+function dr_period(string $from, string $to): string {
+  $man = dr_hours_sprak()['man'];
+  $f = fn(string $md) => (int)substr($md, 3, 2) . (cms_lang() === 'de' ? '. ' : ' ') . $man[(int)substr($md, 0, 2) - 1];
+  return $f($from) . '–' . $f($to);
+}
+
+// Tiderna som gäller i dag: ['path' => 'hours' eller 'hoursSeasons.<i>.groups', 'groups', 'season' => index|null,
+// 'titel' => sökväg till säsongens namn, 'period' => "22 juni–16 augusti"], och 'andra': övriga säsonger och de
+// ordinarie tiderna (när en säsong gäller), för listan "Andra tider under året".
+function dr_hours_now(): array {
+  static $ut = null;
+  if ($ut !== null) return $ut;
+  $site = dr_site();
+  $g = oppet_grupper($site, date('Y-m-d'));
+  $seasons = array_values((array)($site['hoursSeasons'] ?? []));
+  if ($g['season'] !== null) {
+    $x = $seasons[$g['season']];
+    $g += ['titel' => "hoursSeasons.{$g['season']}.title", 'period' => dr_period($x['from'], $x['to'])];
+  }
+  $andra = [];
+  foreach ($seasons as $i => $x) {
+    if ($i !== $g['season']) $andra[] = ['titel' => "hoursSeasons.$i.title", 'period' => dr_period($x['from'], $x['to']), 'path' => "hoursSeasons.$i.groups", 'from' => $x['from']];
+  }
+  // Ordnade efter när på året de börjar, räknat från i dag.
+  $idag = date('m-d');
+  usort($andra, fn($a, $b) => [$a['from'] < $idag, $a['from']] <=> [$b['from'] < $idag, $b['from']]);
+  if ($g['season'] !== null && !empty($site['hours'])) $andra[] = ['titel' => null, 'period' => dr_hours_sprak()['resten'], 'path' => 'hours'];
+  return $ut = $g + ['andra' => $andra];
+}
+
+// Avvikande öppettider (hoursExceptions): 'vecka' = publicerade avvikelser med de dagar som ligger i innevarande vecka
+// (mån–sön), visas vid öppettiderna; 'banner' = publicerade avvikelser med banner satt, visas överst med bannerText
+// eller "<titel>: <dag> <tid>, …". Publicerad = oppet_publicerad() i tider.php.
 function dr_hours_exc(): array {
   static $ut = null;
   if ($ut !== null) return $ut;
-  $namn = [
-    'sv' => ['Avvikande öppettider', ['söndag', 'måndag', 'tisdag', 'onsdag', 'torsdag', 'fredag', 'lördag'], ['januari', 'februari', 'mars', 'april', 'maj', 'juni', 'juli', 'augusti', 'september', 'oktober', 'november', 'december']],
-    'en' => ['Changed opening hours', ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']],
-    'de' => ['Geänderte Öffnungszeiten', ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'], ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember']],
-  ];
-  [$rubrik, $dagar, $man] = $namn[cms_lang()] ?? $namn['en'];
+  ['avvikande' => $rubrik, 'dagar' => $dagar, 'man' => $man] = dr_hours_sprak();
   $dag = function (string $iso, bool $kort) use ($dagar, $man): string {
     $t = strtotime($iso . ' 00:00:00');
     $d = $dagar[(int)date('w', $t)];
@@ -213,12 +264,7 @@ function dr_hours_exc(): array {
   $vecka = [];
   $banner = [];
   foreach ((array)dr_get('hoursExceptions') as $i => $x) {
-    if (!is_array($x) || empty($x['enabled']) || empty($x['days'])) continue;
-    $datum = array_column($x['days'], 'date');
-    sort($datum);
-    $s = ($x['start'] ?? '') !== '' ? strtotime((string)$x['start']) : false;
-    $e = ($x['end'] ?? '') !== '' ? strtotime((string)$x['end']) : strtotime(end($datum) . ' 00:00:00') + 86400;
-    if (($s !== false && $s > $now) || $e === false || $e <= $now) continue;
+    if (!is_array($x) || !oppet_publicerad($x, $now)) continue;
     $rader = [];
     foreach ($x['days'] as $j => $d) {
       $t = strtotime($d['date'] . ' 00:00:00');
@@ -234,34 +280,10 @@ function dr_hours_exc(): array {
   return $ut = ['rubrik' => $rubrik, 'vecka' => $vecka, 'banner' => $banner];
 }
 
-// Dagens öppettid för receptionen (den första gruppen i hours), för faktarutan på startsidan (facts med "hours": true).
-// En publicerad avvikelse för i dag går före. Annars raden vars dagar (t.ex. "Måndag–fredag", "Lördag") täcker i dag,
-// annars den första raden. Dagnamnen läses på svenska, eftersom tiderna skrivs i CMS:et på svenska.
+// Dagens tid för receptionen (den första gruppen), för faktarutan på startsidan (facts med "hours": true):
+// avvikelsen för i dag, annars säsongens eller de ordinarie tidernas rad för veckodagen.
 function dr_hours_today(): string {
-  $idag = date('Y-m-d');
-  foreach ((array)dr_get('hoursExceptions') as $x) {
-    if (!is_array($x) || empty($x['enabled'])) continue;
-    if (($x['start'] ?? '') !== '' && strtotime((string)$x['start']) > time()) continue;
-    if (($x['end'] ?? '') !== '' && strtotime((string)$x['end']) <= time()) continue;
-    foreach ((array)($x['days'] ?? []) as $d) if (($d['date'] ?? '') === $idag) return (string)$d['time'];
-  }
-  $rows = (array)dr_get('hours.0.rows');
-  if (!$rows) return '';
-  $sv = $rows;
-  if (cms_lang() !== 'sv') {
-    $orig = json_decode((string)@file_get_contents(__DIR__ . '/../data/site.json'), true);
-    if (is_array($orig['hours'][0]['rows'] ?? null) && count($orig['hours'][0]['rows']) === count($rows)) $sv = $orig['hours'][0]['rows'];
-  }
-  $dagar = ['måndag' => 1, 'tisdag' => 2, 'onsdag' => 3, 'torsdag' => 4, 'fredag' => 5, 'lördag' => 6, 'söndag' => 7];
-  $n = (int)date('N');
-  foreach ($sv as $r => $row) {
-    preg_match_all('/måndag|tisdag|onsdag|torsdag|fredag|lördag|söndag/u', mb_strtolower((string)$row[0]), $m);
-    $d = array_map(fn($x) => $dagar[$x], $m[0]);
-    if (!$d) continue;
-    $traff = count($d) >= 2 && preg_match('/[–-]/u', (string)$row[0]) ? ($n >= $d[0] && $n <= $d[1]) : in_array($n, $d, true);
-    if ($traff) return (string)($rows[$r][1] ?? $row[1]);
-  }
-  return (string)$rows[0][1];
+  return oppet_idag(dr_site(), dr_site_sv(), time());
 }
 
 // Texten i ett avsnitt som HTML: stycken, listor och tabeller. Allt går genom h().
@@ -360,14 +382,25 @@ function dr_jsonld(): string {
   $idx = array_flip(array_map('mb_strtolower', $order)) + array_flip(['måndag', 'tisdag', 'onsdag', 'torsdag', 'fredag', 'lördag', 'söndag'])
     + array_flip(['montag', 'dienstag', 'mittwoch', 'donnerstag', 'freitag', 'samstag', 'sonntag']);
   $hours = [];
-  foreach ((array)(dr_get('hours.0.rows') ?? []) as $row) {
+  // Receptionen (den första gruppen) i de ordinarie tiderna och i varje säsong, som då får validFrom/validThrough för
+  // nästa gång säsongen infaller (pågår den nu: den här gången).
+  $listor = [[(array)(dr_get('hours.0.rows') ?? []), []]];
+  foreach ((array)(dr_get('hoursSeasons') ?? []) as $x) {
+    $y = (int)date('Y');
+    $slut = fn(int $y) => ($x['from'] <= $x['to'] ? $y : $y + 1) . '-' . $x['to'];
+    if ($slut($y) < date('Y-m-d')) $y++;
+    if ($x['from'] > $x['to'] && date('m-d') <= $x['to']) $y--;   // över nyår och vi är i januari-delen
+    $listor[] = [(array)($x['groups'][0]['rows'] ?? []), ['validFrom' => "$y-{$x['from']}", 'validThrough' => $slut($y)]];
+  }
+  foreach ($listor as [$rows, $valid]) foreach ($rows as $row) {
     [$d, $t] = [mb_strtolower(trim((string)($row[0] ?? ''))), trim((string)($row[1] ?? ''))];
     if (!preg_match('/^(\d{1,2})[:.](\d{2})\s*[–-]\s*(\d{1,2})[:.](\d{2})$/u', $t, $tm)) continue;
+    if (preg_match('/^(alla dagar|dagligen|every day|daily|täglich)$/u', $d)) $d = 'måndag–söndag';
     $parts = preg_split('/\s*[–-]\s*/u', $d);
     $from = $idx[$parts[0]] ?? null; $to = $idx[$parts[1] ?? $parts[0]] ?? null;
     if ($from === null || $to === null || $to < $from) continue;
     $hours[] = ['@type' => 'OpeningHoursSpecification', 'dayOfWeek' => array_slice($order, $from, $to - $from + 1),
-      'opens' => sprintf('%02d:%s', $tm[1], $tm[2]), 'closes' => sprintf('%02d:%s', $tm[3], $tm[4])];
+      'opens' => sprintf('%02d:%s', $tm[1], $tm[2]), 'closes' => sprintf('%02d:%s', $tm[3], $tm[4])] + $valid;
   }
   $data = array_filter([
     '@context' => 'https://schema.org', '@type' => 'Campground', '@id' => "$site/#camping",
