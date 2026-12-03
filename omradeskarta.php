@@ -91,7 +91,7 @@ $platsJs = ['platser' => json_decode((string)file_get_contents(__DIR__ . '/inclu
       <?php endforeach; ?>
     </ul>
 
-    <a class="karta-vidare" href="<?= h(dr_url('lediga-platser')) ?>"><span aria-hidden="true">📅</span><span><small><?= h($H['ledigaRubrik']) ?></small><b><?= h($H['ledigaLank']) ?> →</b></span></a>
+    <a class="karta-vidare" href="<?= h(dr_url('lediga-platser')) ?>"><span aria-hidden="true">📅</span><span><small><?= h($H['ledigaRubrik']) ?></small><b><?= h($H['ledigaLank']) ?> <span class="pil" aria-hidden="true">→</span></b></span></a>
     </div></div>
 
     <div class="sok-karta-ram hitta-karta">

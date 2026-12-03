@@ -64,7 +64,7 @@ p { margin: 0; }
 .lead { font-size: 1.2rem; max-width: 60ch; color: var(--muted); }
 .prose { max-width: 65ch; display: grid; gap: 14px; align-content: start; }   /* raderna sprids inte ut när kolumnen bredvid är högre */
 .btn { display: inline-flex; align-items: center; gap: 8px; font: 600 1rem/1 var(--f-body); padding: 14px 20px; border-radius: var(--r); text-decoration: none; border: 2px solid transparent; cursor: pointer; }
-.btn-boka { background: var(--falu); color: var(--on-falu); }
+.btn-boka, .btn-boka:link, .btn-boka:visited { background: var(--falu); color: var(--on-falu); }   /* :link gör att rutors länkfärg (t.ex. .help a) inte tar över texten */
 .btn-boka:hover { filter: brightness(1.08); }
 .btn-ghost { border-color: var(--line); color: var(--ink); background: transparent; }
 .btn-ghost:hover { border-color: var(--hav); }
@@ -328,6 +328,15 @@ body.cms-on .stay { cursor: auto; }
 .site-foot ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; font-size: 0.95rem; }
 .site-foot .muted { opacity: 0.85; font-size: 0.9rem; }   /* läsbart mot den blå sidfoten */
 .site-foot .bottom { margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(127,140,160,0.35); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 0.85rem; opacity: 0.75; }
+/* Följ oss och utmärkelser (footer.php). */
+.foot-extra { display: flex; flex-wrap: wrap; gap: 32px 72px; margin-top: 40px; padding-top: 32px; border-top: 1px solid rgba(255,255,255,0.18); }
+.site-foot .sociala { display: flex; gap: 10px; }
+.sociala a { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px 9px 10px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,0.45); text-decoration: none; font-weight: 600; }
+@media (hover: hover) { .sociala a:hover { background: rgba(255,255,255,0.14); border-color: #ffffff; } }
+.site-foot .utmarkelser { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
+.utmarkelser img { display: block; height: 104px; width: auto; border-radius: 6px; }
+.utmarkelser li:first-child img { border-radius: 50%; }
+@media (max-width: 480px) { .utmarkelser img { height: 84px; } }
 @media (max-width: 820px) { .site-foot .cols { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 480px) { .site-foot .cols { grid-template-columns: 1fr; } }
 
@@ -391,7 +400,7 @@ body { margin: 0; }
 .langs a[aria-current] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--falu); }
 .book-row .price span { font-size: 1rem; }
 .hours h3 + table { margin-bottom: 8px; }
-.hours a, .help a { color: inherit; }
+.hours a:not(.btn), .help a:not(.btn) { color: inherit; }   /* inte knapparna: Boka ska ha vit text */
 .site-foot .muted li { white-space: normal; }
 .stay { animation: none; }
 @media (max-width: 920px) { .langs a { padding: 6px 5px; } }
@@ -575,16 +584,16 @@ body { margin: 0; }
 .tabell tr:last-child td { border-bottom: 0; }
 .tabell td:first-child { font-weight: 600; white-space: normal; }
 .sida-lankar { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; }
-.sida-lankar a { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border: 1.5px solid var(--line); border-radius: var(--r); background: var(--surface); color: var(--ink); font-weight: 600; text-decoration: none; }
+.sida-lankar a { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border: 1.5px solid var(--line); border-radius: var(--r); background: var(--surface); color: var(--ink); font-weight: 600; text-decoration: none; transition: background .2s; }
 /* Markeringen bara med mus: på mobilen fastnar :hover efter ett tryck och knappen ser vald ut. */
-@media (hover: hover) { .sida-lankar a:hover { border-color: var(--hav); } }
+@media (hover: hover) { .sida-lankar a:hover { background: var(--hav-soft); } }   /* färg i stället för ram vid hovring */
 
 /* Snabbval högst upp på aktivitetssidan: ↓ scrollar till avsnittet på sidan, → leder till en egen sida. */
 .hoppa { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
-.hoppa a { display: inline-flex; align-items: center; gap: 8px; padding: 9px 15px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); font-weight: 600; font-size: 0.95rem; text-decoration: none; }
+.hoppa a { display: inline-flex; align-items: center; gap: 8px; padding: 9px 15px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); font-weight: 600; font-size: 0.95rem; text-decoration: none; transition: background .2s; }
 .hoppa a span { color: var(--falu); font-weight: 700; }
 .hoppa a.egen { background: transparent; border-style: dashed; }
-@media (hover: hover) { .hoppa a:hover { border-color: var(--falu); } }
+@media (hover: hover) { .hoppa a:hover { background: var(--hav-soft); } }
 @media (max-width: 700px) { .hoppa { flex-wrap: nowrap; overflow-x: auto; margin-inline: -16px; padding: 2px 16px 6px; scrollbar-width: none; } .hoppa a { flex: none; } }
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -1006,11 +1015,13 @@ html { scroll-behavior: smooth; }
 .hitta-sida[data-lager="service"] .hitta-lista li:not([data-lager~="service"]) { display: none; }
 .hitta-sida[data-lager="alla"] .karta-punkt { display: grid; }
 .karta-sida .karta-punkt.ej-traff { display: none; }
-.karta-vidare { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1.5px dashed var(--line); border-radius: var(--r); color: var(--ink); text-decoration: none; }
+/* Hela rutan är länken: ljusblå i vila, blåare och pilen glider vid hovring (ingen ram, Mattias 2026-12-03). */
+.karta-vidare { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border: 0; border-radius: var(--r); background: var(--hav-soft); color: var(--ink); text-decoration: none; transition: background .2s; }
 .karta-vidare > span:first-child { font-size: 1.4rem; }
 .karta-vidare small { display: block; color: var(--muted); font-size: 0.85rem; }
 .karta-vidare b { color: var(--hav); font-weight: 600; }
-.karta-vidare:hover { border-color: var(--hav); border-style: solid; }
+.karta-vidare .pil { display: inline-block; transition: transform .2s var(--ease); }
+@media (hover: hover) { .karta-vidare:hover { background: color-mix(in srgb, var(--hav-soft), var(--hav) 14%); } .karta-vidare:hover .pil { transform: translateX(4px); } }
 .lediga-yta { margin-top: 16px; }
 .lediga-sida .sok-typer { margin: 0 0 12px; }
 .lediga-sida .karta-panel .karta-vidare { margin-top: 16px; }

@@ -18,16 +18,7 @@ $p = 'pages.start';
         <?= dr_text("$p.hero.title", 'h1') ?>
         <?= dr_text("$p.hero.text", 'p') ?>
       </div>
-      <div class="book-card">
-        <?= dr_text("$p.book.title", 'h2') ?>
-        <?php foreach ((array)dr_get("$p.book.rows") as $i => $row): ?>
-        <a class="book-row" href="<?= h(dr_url('boka')) ?>" data-stat="Boka">
-          <span><?= dr_text("$p.book.rows.$i.name", 'b') ?><?= dr_text("$p.book.rows.$i.sub", 'small') ?></span>
-          <span class="price"><span><?= dr_price((int)$row['price'], "$p.book.rows.$i.price") ?></span></span>
-        </a>
-        <?php endforeach; ?>
-        <?= dr_text("$p.book.note", 'p', ' class="fine"') ?>
-      </div>
+      <?php // Rutan "Vad vill du boka?" (pages.start.book) borttagen 2026-12-03 (Mattias); innehållet ligger kvar i site.json. ?>
     </div>
   </div>
   <div class="facts">

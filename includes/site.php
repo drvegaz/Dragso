@@ -205,6 +205,20 @@ function dr_body_html(string $text): string {
   foreach (preg_split('/\n{2,}/', trim($text)) as $block) {
     $lines = array_values(array_filter(array_map('trim', explode("\n", $block)), fn($l) => $l !== ''));
     if (!$lines) continue;
+    // Tabellrader (" | ") i samma stycke som vanlig text: dela stycket, så att tabellen blir en tabell och texten
+    // före och efter blir stycken (2026-12-03, t.ex. en mening direkt under pristabellen på Obokningsbara platser).
+    $isRow = fn($l) => str_contains($l, ' | ');
+    $rows = count(array_filter($lines, $isRow));
+    if ($rows >= 2 && $rows < count($lines)) {
+      $parts = []; $cur = []; $curRow = null;
+      foreach ($lines as $l) {
+        if ($curRow !== null && $isRow($l) !== $curRow) { $parts[] = implode("\n", $cur); $cur = []; }
+        $cur[] = $l; $curRow = $isRow($l);
+      }
+      $parts[] = implode("\n", $cur);
+      $out .= dr_body_html(implode("\n\n", $parts));
+      continue;
+    }
     if (count(array_filter($lines, fn($l) => str_starts_with($l, '• '))) === count($lines)) {
       $out .= '<ul>' . implode('', array_map(fn($l) => '<li>' . dr_link_text(h(substr($l, strlen('• ')))) . '</li>', $lines)) . '</ul>';
     } elseif (count($lines) >= 2 && count(array_filter($lines, fn($l) => str_contains($l, ' | '))) === count($lines)) {
