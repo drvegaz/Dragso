@@ -15,7 +15,8 @@ $p = 'pages.integritet';
     <?= dr_text("$p.title", 'h1') ?>
     <?= dr_text("$p.lead", 'p', ' class="lead"') ?>
   </div>
-  <div class="wrap prose" style="padding-bottom:72px;gap:28px">
+  <div class="wrap" style="padding-bottom:72px">
+  <div class="prose" style="gap:28px">
     <?php foreach ((array)dr_get("$p.sections") as $i => $s): ?>
     <section class="prose">
       <?= dr_text("$p.sections.$i.title", 'h2') ?>
@@ -27,6 +28,7 @@ $p = 'pages.integritet';
       <p><?= dr_text('contact.address', 'span', '', true) ?><br>
         <a href="<?= h(dr_tel((string)dr_get('contact.phone'))) ?>"><?= dr_t('contact.phone') ?></a> · <a href="mailto:<?= dr_t('contact.email') ?>"><?= dr_t('contact.email') ?></a></p>
     </section>
+  </div>
   </div>
 </main>
 <?php require __DIR__ . '/includes/partials/footer.php'; ?>

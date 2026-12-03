@@ -64,7 +64,14 @@ p { margin: 0; }
 .wrap { max-width: var(--wrap-max); margin: 0 auto; padding-left: max(var(--kant), env(safe-area-inset-left, 0px)); padding-right: max(var(--kant), env(safe-area-inset-right, 0px)); }
 .eyebrow { font: 500 0.78rem/1.2 var(--f-data); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 .lead { font-size: 1.2rem; max-width: 60ch; color: var(--muted); }
+/* Ingressen under sidrubriken slutar i samma kant som vänsterspalten nedanför (.two/.split, gap 40 px), i stället för
+   att sticka in över högerspalten (Ställplatser 2026-12-03). */
+@media (min-width: 1024px) { .page-head > .lead { max-width: min(60ch, calc((100% - 40px) / 2)); } }
 .prose { max-width: 65ch; display: grid; gap: 14px; align-content: start; }   /* raderna sprids inte ut när kolumnen bredvid är högre */
+/* wrap + prose på samma element (Boka): ramen har sidans bredd och vänsterkant, bara texten är smal. Annars
+   centrerades en smal kolumn mitt på sidan medan rubriken stod till vänster (Integritet 2026-12-03). */
+.wrap.prose { max-width: var(--wrap-max); }
+.wrap.prose > * { max-width: 65ch; }
 .btn { display: inline-flex; align-items: center; gap: 8px; font: 600 1rem/1 var(--f-body); padding: 14px 20px; border-radius: var(--r); text-decoration: none; border: 2px solid transparent; cursor: pointer; }
 .btn-boka, .btn-boka:link, .btn-boka:visited { background: var(--falu); color: var(--on-falu); }   /* :link gör att rutors länkfärg (t.ex. .help a) inte tar över texten */
 .btn-boka:hover { filter: brightness(1.08); }
@@ -641,6 +648,14 @@ html { scroll-behavior: smooth; }
 .mer-grid.fa-1 > article { break-inside: auto; }      /* en ensam text flyter över båda spalterna */
 .mer-grid.fa-1 > article > h3 { break-after: avoid; }
 .mer-grid.fa-1 :is(p, li, table, .tabell) { break-inside: avoid; }   /* bryts mellan stycken, inte mitt i ett */
+/* En ensam text med bild: bilden till vänster, texten till höger (i spalter hamnade bilden utanför och länkarna under
+   låg ovanpå den, t.ex. Aktiviteter 2026-12-03). */
+.mer-grid.fa-1:has(.mer-bild) { columns: auto; }
+@media (min-width: 701px) {
+  .mer-grid.fa-1 > article:has(.mer-bild) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 44px; row-gap: 8px; grid-template-rows: auto 1fr; align-items: start; max-width: none; }
+  .mer-grid.fa-1 > article:has(.mer-bild) > .mer-bild { grid-column: 1; grid-row: 1 / span 2; margin-bottom: 0; }
+  .mer-grid.fa-1 > article:has(.mer-bild) > :not(.mer-bild) { grid-column: 2; }
+}
 .mer article { display: grid; gap: 8px; align-content: start; max-width: 68ch; }
 .mer h3 { margin: 0; font-size: 1.15rem; }
 .mer .prose p { margin: 0 0 0.7em; }

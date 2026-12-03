@@ -51,6 +51,15 @@
 :root[data-meny="djup"] .site-head .mainnav a { font-size: 1rem; font-weight: 600; }
 :root[data-meny="djup"] .site-head .langs a { font-weight: 600; }
 
+/* Sidfotens blå (rad 3 i väljaren). Standard i site.css: #035a92. Mörkt läge behåller sin mörka sidfot.
+   Obs: på #028dea klarar vit text bara 3,5:1, så sidfotens små texter blir svårlästa (WCAG kräver 4,5:1);
+   #0277c4 klarar 4,7:1. Dämpade texter (opacity) får full vit färg på de ljusare blå. */
+:root[data-fot="dragsobla"] { --foot-bg: #028dea; }
+:root[data-fot="djup"] { --foot-bg: #0277c4; }
+@media (prefers-color-scheme: dark) { :root[data-fot]:not([data-theme="light"]) { --foot-bg: #06243b; } }
+:root[data-fot][data-theme="dark"] { --foot-bg: #06243b; }
+:root[data-fot]:not([data-theme="dark"]) .site-foot :is(.muted, .bottom) { opacity: 1; }
+
 /* Väljaren nere till vänster (bara testsidan). */
 .tema-val { position: fixed; z-index: 90; left: 12px; bottom: 12px; display: grid; gap: 4px; max-width: calc(100vw - 24px);
   padding: 6px; border-radius: 18px; background: #10151c; color: #fff; font: 600 0.82rem/1 "Figtree", system-ui, sans-serif;

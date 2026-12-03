@@ -320,6 +320,10 @@ function dr_head(string $titlePath, string $summaryPath, ?string $titleText = nu
   ?>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="<?= h(dr_asset('/assets/img/ikon.svg')) ?>" type="image/svg+xml">
+<link rel="apple-touch-icon" href="<?= h(dr_asset('/assets/img/ikon-180.png')) ?>">
+<link rel="manifest" href="/assets/site.webmanifest">
 <title<?= $seo !== null ? dr_attr($seoPath) : '' ?>><?= h($full) ?></title>
 <?php if (!dr_is_live() || in_array(basename((string)($_SERVER['SCRIPT_NAME'] ?? ''), '.php'), DR_HIDDEN_PAGES, true)): ?><meta name="robots" content="noindex, nofollow">
 <?php endif; ?>
@@ -333,7 +337,7 @@ function dr_head(string $titlePath, string $summaryPath, ?string $titleText = nu
 <link rel="stylesheet" href="<?= h(dr_asset('/assets/css/site.css')) ?>">
 <?php if (!dr_is_live()): // Färgförslagen för avsnitten (bara testsidan, 2026-12-03). Sätts innan sidan ritas, så att den inte blinkar. ?>
 <link rel="stylesheet" href="<?= h(dr_asset('/assets/css/teman.css')) ?>">
-<script>(() => { if (/[?&]edit\b/.test(location.search)) return; let t = new URLSearchParams(location.search).get('tema'); try { if (t) localStorage.setItem('dr-tema', t); else t = localStorage.getItem('dr-tema'); } catch (e) {} const r = document.documentElement; if (t === 'mork') r.dataset.theme = 'dark'; else if (t && t !== 'nu') { r.dataset.tema = t; r.dataset.theme = 'light'; } let m = new URLSearchParams(location.search).get('meny'); try { if (m) localStorage.setItem('dr-meny', m); else m = localStorage.getItem('dr-meny'); } catch (e) {} if (m === 'djup') r.dataset.meny = 'djup'; })();</script>
+<script>(() => { if (/[?&]edit\b/.test(location.search)) return; let t = new URLSearchParams(location.search).get('tema'); try { if (t) localStorage.setItem('dr-tema', t); else t = localStorage.getItem('dr-tema'); } catch (e) {} const r = document.documentElement; if (t === 'mork') r.dataset.theme = 'dark'; else if (t && t !== 'nu') { r.dataset.tema = t; r.dataset.theme = 'light'; } let m = new URLSearchParams(location.search).get('meny'); try { if (m) localStorage.setItem('dr-meny', m); else m = localStorage.getItem('dr-meny'); } catch (e) {} if (m === 'djup') r.dataset.meny = 'djup'; let f = new URLSearchParams(location.search).get('fot'); try { if (f) localStorage.setItem('dr-fot', f); else f = localStorage.getItem('dr-fot'); } catch (e) {} if (f === 'dragsobla' || f === 'djup') r.dataset.fot = f; })();</script>
 <script src="<?= h(dr_asset('/assets/js/teman.js')) ?>" defer></script>
 <?php endif; ?>
 <script defer src="/cms/stat.js"></script>
