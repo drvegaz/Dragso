@@ -32,6 +32,8 @@
   --f-data: "IBM Plex Mono", ui-monospace, Consolas, monospace;
   --r: 6px;
   --wrap: 1360px;   /* var 1180px; bredare 2026-12-03 så att stora skärmar används (texten har egna gränser i ch) */
+  --kant: clamp(16px, 4.5vw, 64px);   /* luft vid sidorna: 16 px på mobil, ca 60 px på laptop (2026-12-03) */
+  --wrap-max: calc(var(--wrap) - 32px + 2 * var(--kant));   /* innehållet lika brett som förut på stora skärmar */
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --paper: #0c141c; --surface: #13202c; --ink: #e6edf3; --muted: #9fb0bf; --line: #24364a;
@@ -59,7 +61,7 @@ h1 { font-size: clamp(2.3rem, 5.5vw, 4.2rem); font-weight: 700; }
 h2 { font-size: clamp(1.7rem, 3.2vw, 2.4rem); font-weight: 600; }
 h3 { font-size: 1.3rem; font-weight: 600; }
 p { margin: 0; }
-.wrap { max-width: var(--wrap); margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: var(--wrap-max); margin: 0 auto; padding-left: max(var(--kant), env(safe-area-inset-left, 0px)); padding-right: max(var(--kant), env(safe-area-inset-right, 0px)); }
 .eyebrow { font: 500 0.78rem/1.2 var(--f-data); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 .lead { font-size: 1.2rem; max-width: 60ch; color: var(--muted); }
 .prose { max-width: 65ch; display: grid; gap: 14px; align-content: start; }   /* raderna sprids inte ut när kolumnen bredvid är högre */
@@ -86,7 +88,7 @@ p { margin: 0; }
 .head-tools .btn { padding: 11px 18px; }
 .menu-btn { display: none; background: none; border: 1px solid var(--line); color: var(--ink); border-radius: var(--r); padding: 9px 12px; font: 500 15px var(--f-body); cursor: pointer; }
 @media (max-width: 920px) {
-  .mainnav { display: none; position: absolute; left: 0; right: 0; top: 100%; background: var(--surface); border-bottom: 1px solid var(--line); flex-direction: column; padding: 8px max(16px, env(safe-area-inset-right, 0px)) 16px max(16px, env(safe-area-inset-left, 0px)); }
+  .mainnav { display: none; position: absolute; left: 0; right: 0; top: 100%; background: var(--surface); border-bottom: 1px solid var(--line); flex-direction: column; padding: 8px max(var(--kant), env(safe-area-inset-right, 0px)) 16px max(var(--kant), env(safe-area-inset-left, 0px)); }
   .mainnav.open { display: flex; }
   .menu-btn { display: inline-block; margin-left: auto; }
   .head-tools .lang { display: none; }
@@ -94,7 +96,7 @@ p { margin: 0; }
 }
 /* Samma sak när menyn inte får plats på bredare skärmar (längre ord på engelska/tyska, säsongslänkar): site.js
    sätter .smal på sidhuvudet. Media-frågan ovan finns kvar så att mobilmenyn fungerar utan JavaScript. */
-.site-head.smal .mainnav { display: none; position: absolute; left: 0; right: 0; top: 100%; background: var(--surface); border-bottom: 1px solid var(--line); flex-direction: column; padding: 8px max(16px, env(safe-area-inset-right, 0px)) 16px max(16px, env(safe-area-inset-left, 0px)); }
+.site-head.smal .mainnav { display: none; position: absolute; left: 0; right: 0; top: 100%; background: var(--surface); border-bottom: 1px solid var(--line); flex-direction: column; padding: 8px max(var(--kant), env(safe-area-inset-right, 0px)) 16px max(var(--kant), env(safe-area-inset-left, 0px)); }
 .site-head.smal .mainnav.open { display: flex; }
 .site-head.smal .menu-btn { display: inline-block; margin-left: auto; }
 @media (max-width: 420px) { .head-tools .btn { padding: 10px 12px; font-size: 0.95rem; } }
@@ -514,7 +516,7 @@ body { margin: 0; }
 /* Stugornas bilder (includes/cabin.php, assets/js/bilder.js): knappar på huvudbilden, bildrutor under "Så bor ni",
    bildvisare och 360-visning. */
 .cabin-hero { position: relative; }
-.hero-knappar { position: absolute; right: max(16px, calc((100% - var(--wrap)) / 2 + 16px)); bottom: 16px; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.hero-knappar { position: absolute; right: max(var(--kant), calc((100% - var(--wrap-max)) / 2 + var(--kant))); bottom: 16px; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
 .hero-knapp { display: inline-flex; align-items: center; gap: 8px; font: 600 0.95rem var(--f-body); color: #14233f; background: rgba(255,255,255,.94);
   border: 0; border-radius: var(--r); padding: 10px 14px; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
 .hero-knapp:hover { background: #fff; }
