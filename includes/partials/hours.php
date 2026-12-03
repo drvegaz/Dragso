@@ -16,6 +16,7 @@ $hoursTabell = function (string $path) {
 };
 ?>
 <div class="hours">
+  <div class="hours-tider" data-cms-module="oppettider"><?php // tiderna ändras under Öppettider i CMS:et, inte här (cms-core 1.23) ?>
   <?php if (isset($H['titel'])): ?>
   <p class="hours-sasong"><?= dr_text($H['titel'], 'b') ?> <span><?= h($H['period']) ?></span></p>
   <?php endif; ?>
@@ -30,6 +31,7 @@ $hoursTabell = function (string $path) {
     <?php endforeach; ?>
   </details>
   <?php endif; ?>
+  </div>
   <?php if (!$hoursUtanKontakt): ?>
   <p class="num"><a href="<?= h(dr_tel((string)dr_get('contact.phone'))) ?>"<?= dr_attr('contact.phone') ?>><?= dr_t('contact.phone') ?></a></p>
   <p><a href="mailto:<?= dr_t('contact.email') ?>"<?= dr_attr('contact.email') ?>><?= dr_t('contact.email') ?></a></p>

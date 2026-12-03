@@ -11,7 +11,7 @@ $langs = cms_languages();
 </div></div>
 <?php endforeach; ?>
 <?php foreach (dr_hours_exc()['banner'] as $b): // avvikande öppettider med banner (modulen oppettider) ?>
-<div class="notice" role="region" aria-label="Meddelande"><div class="wrap">
+<div class="notice" role="region" aria-label="Meddelande" data-cms-module="oppettider"><div class="wrap">
   <span<?= $b['path'] ? dr_attr($b['path']) : '' ?>><?= h($b['text']) ?></span>
 </div></div>
 <?php endforeach; ?>

@@ -875,6 +875,16 @@
     pop = { box, onClose: null };
     return box;
   }
+  function moduleInfo(el) {
+    const name = el.dataset.cmsModule;
+    const m = (session.menu || []).find(x => x.href === 'cms/page.php?m=' + name);
+    const label = m ? m.label : name;
+    const text = el.dataset.cmsModuleText || `Det här ändras inte på sidan, utan under ${label} i CMS:et (menyn Mer). Då blir det rätt överallt där det visas på webbplatsen.`;
+    const box = openPop(el, `<strong>${escapeHtml(label)}</strong><p class="cms-hint" style="font-size:14px;color:#374151">${escapeHtml(text)}</p>
+      <div class="cms-row"><button class="cms-btn" data-x="cancel">Stäng</button>${m ? `<a class="cms-btn cms-pri" href="${escapeHtml(url(m.href))}">Öppna ${escapeHtml(label)}</a>` : ''}</div>`);
+    box.querySelector('[data-x=cancel]').onclick = closePop;
+    box.querySelector('a.cms-pri')?.focus();
+  }
   function closePop() {
     if (!pop) return;
     pop.box.remove();
@@ -899,6 +909,16 @@
       // Alt+klick följer länken. Webbläsaren skulle annars ladda ner sidan (Alt+klick = spara länk).
       const a = e.target.closest('a[href]');
       if (a) { e.preventDefault(); e.stopPropagation(); followLink(a); }
+      return;
+    }
+    // Ett område som en modul äger (data-cms-module="oppettider"), t.ex. öppettiderna: texterna ändras inte här utan på
+    // modulens sida, så att de blir rätt överallt. Klick visar var (1.23).
+    const mod = e.target.closest('[data-cms-module]');
+    if (mod) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (editing) finishInline(true);
+      moduleInfo(mod);
       return;
     }
     const gal = e.target.closest('[data-cms-gallery-btn]');
@@ -1204,6 +1224,8 @@
       body.cms-on [data-cms]:not([data-cms^="-"]), body.cms-on [data-cms-img]:not([data-cms-img^="-"]) { pointer-events: auto !important; }
       body.cms-on [data-cms]:not([data-cms^="-"]):hover { outline: 2px dashed #2563EB; outline-offset: 2px; cursor: text; }
       body.cms-on [data-cms-img]:not([data-cms-img^="-"]):hover { outline: 3px solid #2563EB; outline-offset: -3px; cursor: pointer; }
+      body.cms-on [data-cms-module] [data-cms]:hover, body.cms-on [data-cms-module] [data-cms-img]:hover { outline: none; cursor: help; }
+      body.cms-on [data-cms-module]:hover { outline: 2px dashed #9CA3AF; outline-offset: 4px; cursor: help; }
       body.cms-on .cms-editing { outline: 2px solid #2563EB !important; outline-offset: 2px; background-color: rgba(37,99,235,.12); }
       body.cms-on .cms-editing .sc-interp { outline: none; cursor: text; }
       body.cms-on .cms-focus { outline: 3px solid #F59E0B !important; outline-offset: 3px; background-color: rgba(245,158,11,.18) !important; transition: background-color .3s; }

@@ -40,6 +40,7 @@ $utmarkelser = [
         </ul>
       </div>
       <div>
+        <div data-cms-module="oppettider"><?php // öppettiderna ändras under Öppettider i CMS:et ?>
         <?php $H = dr_hours_now(); $hp = $H['path']; // tiderna som gäller i dag: säsongen eller de ordinarie ?>
         <?php foreach ((array)dr_get($hp) as $g => $group): ?>
         <?= dr_text("$hp.$g.title", 'h3') ?>
@@ -51,6 +52,7 @@ $utmarkelser = [
         </ul>
         <?php endforeach; ?>
         <?php require __DIR__ . '/hours-exc.php'; ?>
+        </div>
       </div>
       <div>
         <?= dr_text('ui.otherCampings', 'h3') ?>
