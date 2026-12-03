@@ -82,21 +82,36 @@ omdirigeringarna (~200) och dragsocamping.com-omdirigeringen.
 
 ## Fas 2 – Nya sidor och samlingssidor
 
-- [ ] **Startsidan** (`index.php`): toppbild, fyra dörrar, fakta (receptionen i dag via `dr_hours_today()`), boendekort,
-      över dagen, "redan på ön", högtider (`dr_hogtider_meny()`), grupper.
-- [ ] **Bo hos oss** (`boende.php`): sökruta → bokningen, tre vägar, stugor med filter (personer, dusch i stugan, husdjur),
-      campingzoner, husbil, bra att veta. Behöver strukturerade fält per stuga (max personer, dusch/WC, husdjur) i `pages.<stuga>`.
-- [ ] **Upplev** (`aktiviteter.php`): tre stora, alla aktiviteter med kategori (vatten/land/fiske/barn), pris och kort text
-      (nya fält per sida), under året, boka i receptionen.
-- [ ] **Över dagen** (ny): för dagbesökare, båten och cykeln, aktiviteter med pris, planera en dag.
-- [ ] **På plats** (ny): platssök, kartan, öppet i dag (alla grupper), genvägar (wifi, felanmälan, mat, program, regler,
-      frågor), händer i dag, båttider, uthyrning, utcheckning. QR-koder och bokningsbekräftelsen ska leda hit.
-- [ ] **Inför ankomst** (`infor-ankomst.php`): tider, tre steg med platssök i steg 3, sen ankomst, vägbeskrivning,
-      bra att veta, "Ta med På plats i mobilen" (QR-kod).
-- [ ] **Vanliga frågor** (ny): sök, snabbsvar (Var är min plats? När går båten?), ämnen, frågorna hämtas från blocken.
-- [ ] Båttiderna: bestäm källan (Skärgårdstrafiken-sidans tabeller eller ett eget fält), så att samma tider visas på
-      På plats, Vanliga frågor och Över dagen.
-- [ ] "Händer i dag": bestäm källan (sommarprogrammet i CMS:et). Utanför säsongen visas rutan inte.
+- [x] **Startsidan** (`index.php`): toppbild, fyra dörrar (`pages.start.doors`), fakta, kartraden, boendekort (sidans
+      bild och pris), över dagen (båtlapp + prislista), "redan på ön" med mobilbild (hälsning efter tid, receptionen i dag),
+      under året (`pages.start.year`), grupper, "Mer om …".
+- [x] **Bo hos oss** (`boende.php`): sökruta (datum, gäster) → Lediga platser, tre vägar, stugor med filter
+      (`assets/js/boende.js`), zonerna från `pages.camping.zones`, tältrutan, husbil (`pages.stallplatser`), bra att veta.
+      Filtret läser stugsidornas faktarutor (Bäddar summerat = max personer, Dusch & WC = Ja, Husdjur inte Nej/Fråga),
+      så att inga nya fält behövdes. Märket visar faktaradens text ("Husdjur: Stuga 32–35"), eftersom husdjur bara
+      tillåts i vissa stugor.
+- [x] **Upplev** (`aktiviteter.php`): tre stora, alla 16 aktiviteter med filter (`assets/js/upplev.js`, `?amne=fiske`)
+      och pris, under året (läser `pages.start.year`), hyr i receptionen. Priserna i `pages.aktiviteter.all.items`
+      är hämtade från aktiviteternas egna sidor. De gamla avsnitten (summer, rent, sauna, golf, terrace, more) ligger
+      kvar i innehållet men visas inte; samma uppgifter står på aktiviteternas sidor.
+      Priser står nu på flera ställen (start, Över dagen, Upplev, sidorna). Fas 3: en källa per aktivitet (prisfält i Upplevelse-mallen).
+- [x] **Över dagen** (`over-dagen.php`, ny): toppbild, resvägar (båt, cykel, bil), aktiviteter med pris, förslag på en dag,
+      bastuflotten, lediga platser.
+- [x] **På plats** (`pa-plats.php`, ny): platssök, kartan, öppet i dag (alla grupper, `oppet_idag`), genvägar, båttider,
+      uthyrning, in- och utcheckning, hjälp. "Händer i dag" väntar (se nedan).
+- [x] **Inför ankomst** (`infor-ankomst.php`, egen sidfil, undantagen från `block_lists`; gamla `sections` ligger kvar i
+      innehållet): tider, sen ankomst, tre steg med platssök i steg 3, vägbeskrivning, bra att veta, "Ta med På plats i
+      mobilen" (knappar, **ingen QR-kod än**: `pip install segno` stoppades, fråga Mattias).
+- [x] **Vanliga frågor** (`vanliga-fragor.php`, ny, `assets/js/fragor.js`): sök, snabbsvar (plats, båten), ämnen, 11
+      exempelfrågor med svar från sidorna. I fas 3 hämtas frågorna från blocken.
+- [x] Båttiderna (beslut 2026-12-04): eget fält `pages.pa-plats.boat` (from/to, rader, text, offText, page). Visas på
+      På plats och Vanliga frågor; utanför perioden visas offText.
+- [ ] "Händer i dag": byggs när sommarprogrammet finns i CMS:et. Utanför säsongen visas rutan inte.
+
+**När grenen laddas upp till testsidan:** kör `php tools/ombyggnad-in.php` och `php tools/ombyggnad-sidor-in.php` på
+testsidans innehåll (data/ + cms/storage/i18n/, **med de**), och lägg in `pa-plats`, `over-dagen`, `vanliga-fragor` i
+`pages`/`page_content` och `'infor-ankomst' => 1` i undantagen för `block_lists` i testsidans `cms/site/config.php`.
+Samma sak på skarpa vid bytet. Innehållet till de nya delarna står i `tools/ombyggnad-sidor.php` (sv/en/de).
 
 ## Fas 3 – Mallar och block (cms-core)
 
@@ -141,14 +156,19 @@ bokningsbekräftelsen (fråga paxess/Andreas om den kan ändras).
 
 - Listan med vanliga frågor (Mattias frågar 2026-12-04). Kända: var är min plats, när går skärgårdsbåten.
 - Öppettider för restaurangen och kiosken/butiken (`[tid]` i förslaget), högsäsongens tider.
-- Pris för orange zon och för ställplats (`[pris]`), pris för sportfiske/gäddsafari.
+- Pris för orange zon och för ställplats (`[pris]`), pris för sportfiske. Ställplatskortet på startsidan visar inget pris.
+- Minigolf: gamla dragso.se säger 70/50 kr på Aktiviteter men 80/60 kr på Äventyrsminigolf. Nya sajten använder 70/50 kr
+  (start, Över dagen, Upplev); sidan /aventyrsminigolf säger fortfarande 80/60.
+- Sen ankomst i högsäsong: Bokningsregler säger 20:00, gamla Info inför ankomst 22:00. Inför ankomst använder 22:00,
+  Vanliga frågor tar inte upp det.
 - Sommarprogrammet: hur det läggs in (för "Händer i dag").
 - Om länken i bokningsbekräftelsen kan gå till På plats.
 - Ok på förslaget (artifacten ovan).
 
 ## Öppna frågor (Mattias)
 
-(inga just nu)
+- QR-kod till På plats på Inför ankomst: får `segno` installeras (pip), eller ska koden göras på annat sätt?
+- Ska den stora kartrutan tillbaka på startsidan? Nu är det en smal rad (förslaget har ingen).
 
 ## Logg
 
@@ -161,3 +181,7 @@ bokningsbekräftelsen (fråga paxess/Andreas om den kan ändras).
 - 2026-12-04: Fas 1 klar (grenen `ombyggnad`): typografi, komponenterna för mallarna, mörkt läge, mobilens Ring/Boka-list,
   brödsmulorna rättade. Provat lokalt med Edge: fiskebyn, camping, bastuflotte, bokningsregler, kontakt, områdeskartan,
   boka, ställplatser (dator och mobil, ljust och mörkt). Nästa: fas 2 (startsidan först).
+- 2026-12-04: Fas 2 klar (grenen `ombyggnad`) utom "Händer i dag": startsidan, Bo hos oss, Upplev, Över dagen, På plats,
+  Inför ankomst, Vanliga frågor. Innehållet via `tools/ombyggnad-sidor-in.php` (lokalt sv/en). Provat lokalt med Edge:
+  dator och mobil, ljust och mörkt, /en/, filtren och sökningen; inga fel i konsolen, inget som sticker ut i sidled.
+  Nästa: ladda upp grenen till testsidan (se fas 2), sedan fas 3 (mallar och block i cms-core).
