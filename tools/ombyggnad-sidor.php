@@ -120,4 +120,66 @@ return fn(callable $T) => [
       ['page' => 'seniorlager', 'label' => $T('Seniorläger', 'Senior camps', 'Seniorenlager')],
     ],
   ],
+
+  // ---------- På plats (ny sida, pa-plats.php) ----------
+  // Tiderna för in- och utcheckning läses från Hitta hit (pages.hitta-hit.arrival), öppettiderna från modulen.
+  'pages.pa-plats' => [
+    'title' => $T('På plats', 'On site', 'Vor Ort'),
+    'seoTitle' => $T('På plats – karta, öppettider och wifi på Dragsö Camping', 'On site – map, opening hours and wifi at Dragsö Camping', 'Vor Ort – Karte, Öffnungszeiten und WLAN auf Dragsö Camping'),
+    'summary' => $T('För dig som är på Dragsö: hitta din plats, öppettider i dag, wifi, felanmälan, båten till stan och utcheckning.',
+      'For guests on Dragsö: find your pitch, today’s opening hours, wifi, fault reports, the boat to town and check-out.',
+      'Für Gäste auf Dragsö: Platz finden, heutige Öffnungszeiten, WLAN, Störungsmeldung, Boot in die Stadt und Abreise.'),
+    'welcome' => $T('Välkommen till Dragsö.', 'Welcome to Dragsö.', 'Willkommen auf Dragsö.'),
+    'find' => [
+      'title' => $T('Hitta din plats eller stuga', 'Find your pitch or cabin', 'Platz oder Hütte finden'),
+      'label' => $T('Hitta', 'Find', 'Finden'),
+      'note' => $T('Numret står i din bokningsbekräftelse.', 'The number is in your booking confirmation.', 'Die Nummer steht in Ihrer Buchungsbestätigung.'),
+    ],
+    'map' => [
+      'title' => $T('Hitta på området', 'Find your way around', 'Auf dem Gelände'),
+      'text' => $T('Servicehus, bad, aktiviteter och din plats', 'Service buildings, swimming, activities and your pitch', 'Sanitärgebäude, Baden, Aktivitäten und Ihr Platz'),
+      'label' => $T('Öppna kartan', 'Open the map', 'Karte öffnen'),
+      'image' => 'assets/img/omradeskarta.jpg',
+      'imageAlt' => $T('Områdeskartan över Dragsö', 'Map of the Dragsö site', 'Lageplan von Dragsö'),
+    ],
+    'hours' => [
+      'title' => $T('Öppet i dag', 'Open today', 'Heute geöffnet'),
+      'label' => $T('Alla öppettider', 'All opening hours', 'Alle Öffnungszeiten'),
+    ],
+    'shortcuts' => [
+      ['page' => 'internet-access-wifi', 'icon' => 'wifi', 'name' => $T('Wifi', 'Wifi', 'WLAN'), 'text' => $T('Cloud Dragso FREE', 'Cloud Dragso FREE', 'Cloud Dragso FREE')],
+      ['page' => 'felanmalan', 'icon' => 'verktyg', 'name' => $T('Felanmälan', 'Report a fault', 'Störung melden'), 'text' => $T('Något trasigt? Skicka en bild', 'Something broken? Send a photo', 'Etwas kaputt? Schicken Sie ein Foto')],
+      ['page' => 'restaurang-butik', 'icon' => 'mat', 'name' => $T('Mat och butik', 'Food and shop', 'Essen und Laden'), 'text' => $T('Restaurang Havsviken och kiosken', 'Restaurant Havsviken and the kiosk', 'Restaurant Havsviken und der Kiosk')],
+      ['page' => 'sommarprogram', 'icon' => 'kalender', 'name' => $T('Sommarprogram', 'Summer programme', 'Sommerprogramm'), 'text' => $T('Veckans aktiviteter', 'This week’s activities', 'Aktivitäten der Woche')],
+      ['page' => 'ordningsregler', 'icon' => 'regler', 'name' => $T('Regler', 'Rules', 'Regeln'), 'text' => $T('Ordningsregler och städning', 'Site rules and cleaning', 'Platzordnung und Reinigung')],
+      ['page' => 'vanliga-fragor', 'icon' => 'fraga', 'name' => $T('Vanliga frågor', 'FAQ', 'Häufige Fragen'), 'text' => $T('Det andra gäster undrar', 'What other guests ask', 'Was andere Gäste fragen')],
+    ],
+    // Båttiderna (beslut 2026-12-04): ett eget fält här, sammanfattat från tidtabellerna på Skärgårdstrafiken.
+    // Tiderna visas bara mellan from och to (MM-DD); resten av året texten offText. Rader: [namn, "tid tid tid"].
+    'boat' => [
+      'eyebrow' => $T('22/6–16/8 2026 · Hop-on Hop-off', '22/6–16/8 2026 · Hop-on hop-off', '22.6.–16.8.2026 · Hop-on-Hop-off'),
+      'title' => $T('Båten till stan', 'The boat to town', 'Das Boot in die Stadt'),
+      'from' => '06-22', 'to' => '08-16',
+      'rows' => [
+        [$T('Kort tur till stan', 'Short trip to town', 'Kurze Fahrt in die Stadt'), '11.00 11.40 13.05 14.40 15.50 17.00'],
+        [$T('Rundtur', 'Round trip', 'Rundfahrt'), '09.40 11.20 12.40 14.05 15.00 16.10'],
+      ],
+      'text' => $T('Avgångar från Dragsö. 32 kr för vuxen till stan.', 'Departures from Dragsö. SEK 32 per adult to town.', 'Abfahrten ab Dragsö. 32 SEK pro Erwachsenem in die Stadt.'),
+      'offText' => $T('Skärgårdsbåten går under sommaren. Tidtabellerna finns på sidan Skärgårdstrafiken.', 'The archipelago boat runs in summer. The timetables are on the Archipelago boats page.', 'Das Schärenboot fährt im Sommer. Die Fahrpläne finden Sie auf der Seite Schärenverkehr.'),
+      'label' => $T('Alla tidtabeller', 'All timetables', 'Alle Fahrpläne'),
+      'page' => 'skargardstrafiken',
+    ],
+    'rent' => [
+      'title' => $T('Hyr kajak, SUP eller båt', 'Rent a kayak, SUP or boat', 'Kajak, SUP oder Boot mieten'),
+      'text' => $T('Fråga i receptionen eller boka här', 'Ask at reception or book here', 'Fragen Sie an der Rezeption oder buchen Sie hier'),
+      'page' => 'uthyrning', 'image' => 'assets/img/kajaker.jpg', 'imageAlt' => '',
+    ],
+    'checkout' => [
+      'title' => $T('In- och utcheckning', 'Check-in and check-out', 'An- und Abreise'),
+    ],
+    'help' => [
+      'title' => $T('Behöver du hjälp?', 'Need help?', 'Brauchen Sie Hilfe?'),
+      'text' => $T('Receptionen svarar under öppettiderna.', 'Reception answers during opening hours.', 'Die Rezeption ist während der Öffnungszeiten erreichbar.'),
+    ],
+  ],
 ];

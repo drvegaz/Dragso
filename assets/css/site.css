@@ -1396,3 +1396,89 @@ html { scroll-behavior: smooth; }
   .start-grupper h2 { font-size: 1.35rem; }
 }
 @media (max-width: 700px) { .hero .eyebrow { letter-spacing: .06em; } }
+
+/* ===== Ombyggnaden, fas 2: På plats (pa-plats.php, förslaget PaPlats/PaPlatsDator) ===== */
+.paplats-topp { background: var(--band); color: #fff; }
+.paplats-topp .wrap { display: flex; flex-wrap: wrap; gap: 28px 48px; align-items: flex-end; justify-content: space-between; padding-block: 48px 44px; }
+.paplats-topp .eyebrow { color: #e3f2fd; }
+.paplats-topp h1 { font-size: clamp(2rem, 4.4vw, 3.4rem); line-height: 1.05; margin-top: 8px; }
+.paplats-sok { flex: 0 1 420px; display: grid; gap: 8px; }
+.paplats-sok label { font-weight: 700; }
+.paplats-sok > div { display: flex; gap: 8px; }
+.paplats-sok input { flex: 1; min-width: 0; min-height: 52px; padding: 0 16px; border-radius: var(--r); border: 0; font: 500 1.2rem var(--f-data); color: #282828; background: #fff; color-scheme: light; }
+.paplats-sok p { margin: 0; font-size: 0.92rem; color: #e3f2fd; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .paplats-topp { background: #035a92; } }
+:root[data-theme="dark"] .paplats-topp { background: #035a92; }
+
+.paplats-innehall { display: grid; gap: 24px; padding-block: 32px 72px; }
+.paplats-rad { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 24px; align-items: stretch; }
+.paplats-karta { position: relative; display: block; min-height: 300px; border-radius: var(--r-lg); overflow: hidden; color: #fff; text-decoration: none; }
+.paplats-karta img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .4s var(--ease); }
+.paplats-karta:hover img { transform: scale(1.03); }
+.paplats-karta::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(1,36,61,0) 40%, rgba(1,36,61,.8) 100%); }
+.paplats-karta-text { position: absolute; z-index: 1; inset: auto 0 0; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; padding: 22px; }
+.paplats-karta-text > span:first-child { display: grid; gap: 2px; }
+.paplats-karta-text b { font: 600 1.6rem/1.15 var(--f-display); }
+
+.oppet-idag { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 22px; display: grid; gap: 0; align-content: start; }
+.oppet-idag h2 { font-size: 1.5rem; margin-bottom: 10px; }
+.oppet-idag > div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+.oppet-idag > div > span:first-child { display: flex; align-items: center; gap: 10px; }
+.oppet-idag .prick { width: 9px; height: 9px; border-radius: 50%; background: #2f8a47; flex: none; }
+.oppet-idag .stangd .prick { background: var(--muted); opacity: .6; }
+.oppet-idag b { font: 500 1rem var(--f-data); white-space: nowrap; }
+.oppet-idag .stangt { color: var(--muted); font-size: 0.92rem; text-align: right; }
+.oppet-idag > a { margin-top: 14px; font-weight: 700; }
+
+.genvagar { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+.genvagar a { display: grid; gap: 2px; align-content: start; padding: 18px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--paper);
+  color: var(--ink); text-decoration: none; transition: border-color .2s, transform .2s var(--ease); }
+.genvagar a:hover { border-color: var(--hav); transform: translateY(-2px); }
+.genvagar svg { color: var(--hav); margin-bottom: 8px; }
+.genvagar b { font: 600 1.15rem var(--f-display); }
+.genvagar span { color: var(--muted); font-size: 0.92rem; line-height: 1.35; }
+
+.paplats-rad-2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.batrutan { background: var(--block); border-radius: var(--r-lg); padding: 24px; display: grid; gap: 10px; align-content: start; }
+.batrutan .eyebrow { color: var(--data); }
+.batrutan h2 { font-size: 1.6rem; }
+.batrutan dl { margin: 4px 0 0; display: grid; gap: 12px; }
+.batrutan dt { font-weight: 700; margin-bottom: 6px; }
+.batrutan dd { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.batrutan dd span { font: 500 0.95rem var(--f-data); background: var(--kort-i-block); border-radius: 6px; padding: 5px 9px; }
+.batrutan p { margin: 0; color: var(--muted); }
+.batrutan > a { font-weight: 700; }
+.hyr-ruta { position: relative; display: flex; align-items: flex-end; min-height: 240px; border-radius: var(--r-lg); overflow: hidden; color: #fff; text-decoration: none; }
+.hyr-ruta img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hyr-ruta::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(1,36,61,0) 30%, rgba(1,36,61,.8) 100%); }
+.hyr-ruta > span { position: relative; z-index: 1; display: grid; gap: 2px; padding: 22px; }
+.hyr-ruta b { font: 600 1.6rem/1.15 var(--f-display); }
+
+.paplats-rad-3 { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
+.utcheckning { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 24px; }
+.utcheckning h2 { font-size: 1.5rem; margin-bottom: 14px; }
+.tider { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px 20px; }
+.tider > div { display: grid; gap: 2px; }
+.tider b { font: 500 1.5rem var(--f-data); color: var(--data); }
+.tider span { color: var(--muted); font-size: 0.92rem; line-height: 1.35; }
+.utcheckning > p { margin: 16px 0 0; color: var(--muted); }
+.hjalp-ruta { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 24px; display: grid; gap: 16px; align-content: center; }
+.hjalp-ruta p { margin: 0; display: grid; gap: 2px; }
+.hjalp-ruta b { font: 600 1.35rem var(--f-display); }
+.hjalp-ruta span { color: var(--muted); }
+.hjalp-ruta .btn { justify-content: center; }
+
+@media (max-width: 900px) {
+  .paplats-rad, .paplats-rad-2, .paplats-rad-3 { grid-template-columns: 1fr; }
+  .paplats-karta { min-height: 220px; }
+}
+@media (max-width: 700px) {
+  .paplats-topp .wrap { padding-block: 28px; }
+  .paplats-sok { flex-basis: 100%; }
+  .paplats-innehall { padding-top: 20px; gap: 16px; }
+  .genvagar { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .genvagar a { padding: 14px; }
+  .genvagar svg { width: 24px; height: 24px; margin-bottom: 4px; }
+  .genvagar b { font-size: 1.05rem; }
+  .tider { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

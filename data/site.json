@@ -4644,6 +4644,100 @@
         "lediga-platser": {
             "title": "Lediga platser och stugor",
             "summary": "Se vilka campingplatser, stugor och rum på Dragsö som är lediga dina datum, var de ligger på kartan och vad vistelsen kostar."
+        },
+        "pa-plats": {
+            "title": "På plats",
+            "seoTitle": "På plats – karta, öppettider och wifi på Dragsö Camping",
+            "summary": "För dig som är på Dragsö: hitta din plats, öppettider i dag, wifi, felanmälan, båten till stan och utcheckning.",
+            "welcome": "Välkommen till Dragsö.",
+            "find": {
+                "title": "Hitta din plats eller stuga",
+                "label": "Hitta",
+                "note": "Numret står i din bokningsbekräftelse."
+            },
+            "map": {
+                "title": "Hitta på området",
+                "text": "Servicehus, bad, aktiviteter och din plats",
+                "label": "Öppna kartan",
+                "image": "assets/img/omradeskarta.jpg",
+                "imageAlt": "Områdeskartan över Dragsö"
+            },
+            "hours": {
+                "title": "Öppet i dag",
+                "label": "Alla öppettider"
+            },
+            "shortcuts": [
+                {
+                    "page": "internet-access-wifi",
+                    "icon": "wifi",
+                    "name": "Wifi",
+                    "text": "Cloud Dragso FREE"
+                },
+                {
+                    "page": "felanmalan",
+                    "icon": "verktyg",
+                    "name": "Felanmälan",
+                    "text": "Något trasigt? Skicka en bild"
+                },
+                {
+                    "page": "restaurang-butik",
+                    "icon": "mat",
+                    "name": "Mat och butik",
+                    "text": "Restaurang Havsviken och kiosken"
+                },
+                {
+                    "page": "sommarprogram",
+                    "icon": "kalender",
+                    "name": "Sommarprogram",
+                    "text": "Veckans aktiviteter"
+                },
+                {
+                    "page": "ordningsregler",
+                    "icon": "regler",
+                    "name": "Regler",
+                    "text": "Ordningsregler och städning"
+                },
+                {
+                    "page": "vanliga-fragor",
+                    "icon": "fraga",
+                    "name": "Vanliga frågor",
+                    "text": "Det andra gäster undrar"
+                }
+            ],
+            "boat": {
+                "eyebrow": "22/6–16/8 2026 · Hop-on Hop-off",
+                "title": "Båten till stan",
+                "from": "06-22",
+                "to": "08-16",
+                "rows": [
+                    [
+                        "Kort tur till stan",
+                        "11.00 11.40 13.05 14.40 15.50 17.00"
+                    ],
+                    [
+                        "Rundtur",
+                        "09.40 11.20 12.40 14.05 15.00 16.10"
+                    ]
+                ],
+                "text": "Avgångar från Dragsö. 32 kr för vuxen till stan.",
+                "offText": "Skärgårdsbåten går under sommaren. Tidtabellerna finns på sidan Skärgårdstrafiken.",
+                "label": "Alla tidtabeller",
+                "page": "skargardstrafiken"
+            },
+            "rent": {
+                "title": "Hyr kajak, SUP eller båt",
+                "text": "Fråga i receptionen eller boka här",
+                "page": "uthyrning",
+                "image": "assets/img/kajaker.jpg",
+                "imageAlt": ""
+            },
+            "checkout": {
+                "title": "In- och utcheckning"
+            },
+            "help": {
+                "title": "Behöver du hjälp?",
+                "text": "Receptionen svarar under öppettiderna."
+            }
         }
     },
     "footer": {
