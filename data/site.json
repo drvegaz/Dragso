@@ -1177,6 +1177,189 @@
                         "href": "skattjakt"
                     }
                 ]
+            },
+            "eyebrow": "Upplev Dragsö",
+            "intro": "Paddla, spela, basta. Fiska.",
+            "text": "Allt du kan hyra och göra på ön, för gäster och för dig som kommer över dagen. Det mesta hyrs i receptionen.",
+            "image": "assets/img/kajaker.jpg",
+            "imageAlt": "Kajaker på fjärden en solig dag",
+            "top": {
+                "items": [
+                    {
+                        "page": "bastuflotte",
+                        "tag": "Året runt · upp till 11 pers",
+                        "name": "Bastuflotte med badtunna",
+                        "text": "Vedeldad bastu ute på vattnet. 3 timmar från 2 800 kr.",
+                        "image": "assets/img/badtunna.jpg",
+                        "imageAlt": "Badtunna på bastuflotten i solnedgång"
+                    },
+                    {
+                        "page": "aventyrsminigolf",
+                        "tag": "18 hål · 70 kr",
+                        "name": "Äventyrsminigolf",
+                        "text": "Karlskronas världsarv i miniatyr, med Kungsholms fort och Repslagarbanan.",
+                        "image": "assets/img/minigolf.jpg",
+                        "imageAlt": "Äventyrsminigolf med modeller av Karlskronas byggnader"
+                    },
+                    {
+                        "page": "motorbat",
+                        "tag": "Upp till 50 hk",
+                        "name": "Egen båt i skärgården",
+                        "text": "Hyr en motorbåt för dagen, från 1 390 kr."
+                    }
+                ]
+            },
+            "year": {
+                "eyebrow": "Under året",
+                "title": "Ön firar. Var med."
+            },
+            "book": {
+                "title": "Hyr i receptionen eller boka i förväg",
+                "text": "Kajak, kanot, SUP, cykel och trampbåt kan förhandsbokas. Motorbåten bokas senast dagen innan. Friskvårdsbidraget fungerar via Epassi och liknande appar.",
+                "sub": "Planera en dag"
+            },
+            "all": {
+                "title": "Allt att göra på Dragsö",
+                "label": "Alla",
+                "topics": [
+                    {
+                        "id": "vatten",
+                        "title": "På vattnet"
+                    },
+                    {
+                        "id": "land",
+                        "title": "På land"
+                    },
+                    {
+                        "id": "fiske",
+                        "title": "Fiske"
+                    },
+                    {
+                        "id": "barn",
+                        "title": "För barnen"
+                    }
+                ],
+                "items": [
+                    {
+                        "page": "kajak",
+                        "topic": "vatten",
+                        "name": "Kajak",
+                        "value": "90 kr/tim",
+                        "text": "Singel, eller duo för 130 kr/tim. Heldag 300 kr.",
+                        "image": "assets/img/kajaker.jpg",
+                        "imageAlt": "Kajaker på fjärden"
+                    },
+                    {
+                        "page": "kanot",
+                        "topic": "vatten",
+                        "name": "Kanot",
+                        "value": "90 kr/tim",
+                        "text": "Linder-kanoter. Heldag 300 kr."
+                    },
+                    {
+                        "page": "sup",
+                        "topic": "vatten",
+                        "name": "SUP",
+                        "value": "125 kr/tim",
+                        "text": "Fast eller uppblåsbar bräda. Heldag 350 kr."
+                    },
+                    {
+                        "page": "trampbat",
+                        "topic": "vatten",
+                        "name": "Trampbåt",
+                        "value": "350 kr/tim",
+                        "text": "För upp till fyra personer. Heldag 800 kr."
+                    },
+                    {
+                        "page": "vattencykel",
+                        "topic": "vatten",
+                        "name": "Vattencykel",
+                        "value": "150 kr/tim",
+                        "text": "Singel, eller duo för 250 kr/tim."
+                    },
+                    {
+                        "page": "motorbat",
+                        "topic": "vatten",
+                        "name": "Motorbåt",
+                        "value": "från 1 390 kr",
+                        "text": "Aluminiumbåt upp till 50 hk. Bokas dagen innan."
+                    },
+                    {
+                        "page": "bastuflotte",
+                        "topic": "vatten",
+                        "name": "Bastuflotte",
+                        "value": "från 2 800 kr",
+                        "text": "Bastu och badtunna, 3 timmar för upp till 11 personer."
+                    },
+                    {
+                        "page": "aventyrsminigolf",
+                        "topic": "land",
+                        "name": "Äventyrsminigolf",
+                        "value": "70 kr",
+                        "text": "18 hål, Karlskronas världsarv i miniatyr. Barn under 12 år 50 kr."
+                    },
+                    {
+                        "page": "biljardgolf",
+                        "topic": "land",
+                        "name": "Biljardgolf",
+                        "value": "70 kr",
+                        "text": "Golf i ståhöjd med biljardkö. Båda banorna 130 kr."
+                    },
+                    {
+                        "page": "shuffleboard",
+                        "topic": "land",
+                        "name": "Shuffleboard",
+                        "value": "295 kr",
+                        "text": "På Havsvikens terrass, 55 minuter. Dart och beer pong 100 kr."
+                    },
+                    {
+                        "page": "cykel",
+                        "topic": "land",
+                        "name": "Cykel",
+                        "value": "100 kr",
+                        "text": "Monark med korg, 4 timmar. Heldag 150 kr."
+                    },
+                    {
+                        "page": "friskvard",
+                        "topic": "land",
+                        "name": "Friskvård",
+                        "value": "friskvårdsbidrag",
+                        "text": "Paddla, fiska och träna för ditt friskvårdsbidrag, via Epassi och liknande appar."
+                    },
+                    {
+                        "page": "sportfiske",
+                        "topic": "fiske",
+                        "name": "Sportfiske",
+                        "value": "",
+                        "text": "Ett av Sveriges största fiskecamp, med inriktning på gädda."
+                    },
+                    {
+                        "page": "gaddsafari",
+                        "topic": "fiske",
+                        "name": "Gäddsafari",
+                        "value": "250 kr",
+                        "text": "Guidad fisketur i skärgården på torsdagskvällar under sommaren. Förhandsbokas."
+                    },
+                    {
+                        "page": "skattjakt",
+                        "topic": "barn",
+                        "name": "Skattjakt",
+                        "value": "gratis för gäster",
+                        "text": "Kapten Grims skatt från 5 år, Ubbe och Smilla 3–7 år. Andra betalar 20 kr.",
+                        "image": "assets/img/sidor/skattjakt/kapten-grims-skatt.jpg",
+                        "imageAlt": "Skattkartan till Kapten Grims skatt"
+                    },
+                    {
+                        "page": "sommarprogram",
+                        "topic": "barn",
+                        "name": "Sommarprogram och Kids Club",
+                        "value": "sommar",
+                        "text": "Musikquiz, karaoke, allsång, spökjakt och after beach for kids.",
+                        "image": "assets/img/sidor/mer/sapbubblor.jpg",
+                        "imageAlt": "Barn som leker med såpbubblor på campingen"
+                    }
+                ],
+                "note": "Inga aktiviteter i den här gruppen än."
             }
         },
         "hitta-hit": {

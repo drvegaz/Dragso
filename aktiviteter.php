@@ -1,20 +1,25 @@
 <?php
+// Upplev (/aktiviteter), omgjord i ombyggnaden (PLAN-ombyggnad.md fas 2; förslaget Upplev/UpplevMobil): toppbild, tre
+// stora, alla aktiviteter med filter (på vattnet, på land, fiske, för barnen), under året och "hyr i receptionen".
+// Innehållet i pages.aktiviteter (nya delar: tools/ombyggnad-sidor-in.php). Varje aktivitet har en egen sida med priser
+// och villkor; korten leder dit. Bilden är kortets egen eller sidans första (dr_page_image_path).
+// De gamla avsnitten (summer, rent, sauna, golf, terrace, more) ligger kvar i innehållet men visas inte här längre;
+// samma uppgifter står på aktiviteternas egna sidor. Under året läser pages.start.year (samma lista som startsidan).
+// Skript: assets/js/upplev.js (filtret).
 declare(strict_types=1);
 require __DIR__ . '/includes/site.php';
 $p = 'pages.aktiviteter';
-// Snabbval högst upp (Andreas önskemål 2026-12-02): avsnitt på sidan scrollar ner (↓), aktiviteter med egen sida leder
-// dit (→). Texterna är avsnittens egna rubriker (eyebrow) och länkarna i "Mer om", så de följer med när de ändras.
-$avsnitt = ['summer' => 'sommar', 'rent' => 'uthyrning', 'sauna' => 'bastuflotten', 'golf' => 'minigolf', 'terrace' => 'terrassen'];
-$hopp = [];
-foreach ($avsnitt as $k => $id) if (dr_get("$p.$k.eyebrow") !== null) $hopp[] = ['label' => dr_t("$p.$k.eyebrow"), 'href' => "#$id", 'egen' => false];
-$merTitlar = [];
-foreach ((array)dr_get("$p.more.sections") as $i => $s) if (($s['title'] ?? '') !== '') { $hopp[] = ['label' => dr_t("$p.more.sections.$i.title"), 'href' => "#mer-$i", 'egen' => false]; $merTitlar[] = mb_strtolower((string)$s['title']); }
-foreach ((array)dr_get("$p.more.links") as $i => $l) {
-  if (in_array(mb_strtolower((string)($l['label'] ?? '')), $merTitlar, true)) continue;   // beskrivs redan på sidan
-  [$href] = dr_link_href((string)($l['href'] ?? ''));
-  $hopp[] = ['label' => dr_t("$p.more.links.$i.label"), 'href' => $href, 'egen' => true];
-}
-$hoppAria = ['sv' => 'Hoppa till', 'en' => 'Jump to', 'de' => 'Springe zu'][cms_lang()] ?? 'Jump to';
+$finns = fn(string $page) => $page !== '' && in_array($page, dr_pages(), true);
+$amnen = (array)dr_get("$p.all.topics");
+$used = [];
+// Kortets bild: egen, annars sidans första som inte redan visats.
+$bild = function (array $a, string $a_, string $sizes) use (&$used): string {
+  if (!empty($a['image'])) { $used[] = dr_img_key((string)$a['image']); return dr_img("$a_.image", '', true, $sizes); }
+  $fran = dr_page_image_path((string)($a['page'] ?? ''), $used);
+  if ($fran === null) return '<span class="upplev-utan-bild" aria-hidden="true"></span>';
+  $used[] = dr_img_key((string)dr_get($fran));
+  return dr_img_from("$a_.image", $fran, '', true, $sizes);
+};
 ?><!doctype html>
 <html lang="<?= h(cms_lang()) ?>">
 <head>
@@ -22,64 +27,93 @@ $hoppAria = ['sv' => 'Hoppa till', 'en' => 'Jump to', 'de' => 'Springe zu'][cms_
 </head>
 <body>
 <?php require __DIR__ . '/includes/partials/header.php'; ?>
-<main id="innehall">
-  <div class="wrap page-head">
-    <p class="crumbs"><a href="<?= h(cms_url('')) ?>"><?= dr_t('ui.home') ?></a> / <?= dr_t("$p.title") ?></p>
-    <?= dr_text("$p.title", 'h1') ?>
-    <?= dr_text("$p.lead", 'p', ' class="lead"') ?>
-    <?php if ($hopp): ?>
-    <nav class="hoppa" aria-label="<?= h($hoppAria) ?>">
-      <?php foreach ($hopp as $x): ?><a href="<?= h($x['href']) ?>"<?= $x['egen'] ? ' class="egen"' : '' ?>><?= $x['label'] ?><span aria-hidden="true"><?= $x['egen'] ? '→' : '↓' ?></span></a><?php endforeach; ?>
-    </nav>
-    <?php endif; ?>
-  </div>
-
-  <div class="wrap split" id="sommar" style="padding-bottom:48px">
-    <div class="prose">
-      <?= dr_text("$p.summer.eyebrow", 'p', ' class="eyebrow"') ?>
-      <?= dr_text("$p.summer.title", 'h2') ?>
-      <?= dr_text("$p.summer.text", 'p') ?>
-      <?= dr_text("$p.summer.note", 'p', ' class="aside-note"') ?>
+<main id="innehall" class="upplev">
+  <section class="hero upplev-topp">
+    <?= dr_img("$p.image", ' class="hero-img" fetchpriority="high"', false) ?>
+    <div class="wrap">
+      <div class="hero-text">
+        <p class="crumbs"><a href="<?= h(cms_url('')) ?>"<?= dr_attr('ui.home') ?>><?= dr_t('ui.home') ?></a> / <?= dr_crumb_name('aktiviteter') ?></p>
+        <?= dr_text("$p.eyebrow", 'p', ' class="eyebrow"') ?>
+        <?= dr_text("$p.intro", 'h1') ?>
+        <?= dr_text("$p.text", 'p') ?>
+      </div>
     </div>
-    <?= dr_img("$p.summer.image") ?>
-  </div>
+  </section>
 
-  <div class="band band-alt" id="uthyrning">
+  <section class="wrap upplev-tre" aria-label="<?= h(dr_t("$p.eyebrow")) ?>">
+    <?php foreach ((array)dr_get("$p.top.items") as $i => $a): $a_ = "$p.top.items.$i"; $page = (string)($a['page'] ?? '');
+      if (!$finns($page)) continue; ?>
+    <a class="upplev-stor" href="<?= h(dr_url($page)) ?>">
+      <?= $bild($a, $a_, '(max-width: 900px) 100vw, 33vw') ?>
+      <span class="upplev-stor-text">
+        <?= dr_text("$a_.tag", 'span', ' class="eyebrow"') ?>
+        <?= dr_text("$a_.name", 'b') ?>
+        <?= dr_text("$a_.text") ?>
+      </span>
+    </a>
+    <?php endforeach; ?>
+  </section>
+
+  <section class="band" aria-labelledby="alla-rubrik">
+    <div class="wrap">
+      <div class="rubrik-rad">
+        <?= dr_text("$p.all.title", 'h2', ' id="alla-rubrik"') ?>
+        <div class="chips upplev-filter" role="group" aria-labelledby="alla-rubrik" hidden>
+          <button type="button" class="chip" data-amne="" aria-pressed="true"<?= dr_attr("$p.all.label") ?>><?= dr_t("$p.all.label") ?></button>
+          <?php foreach ($amnen as $t => $amne): ?>
+          <button type="button" class="chip" data-amne="<?= h((string)$amne['id']) ?>" aria-pressed="false"<?= dr_attr("$p.all.topics.$t.title") ?>><?= dr_t("$p.all.topics.$t.title") ?></button>
+          <?php endforeach; ?>
+        </div>
+      </div>
+      <div class="kort-lista upplev-alla">
+        <?php foreach ((array)dr_get("$p.all.items") as $i => $a): $a_ = "$p.all.items.$i"; $page = (string)($a['page'] ?? '');
+          if (!$finns($page)) continue;
+          $t = array_search($a['topic'] ?? '', array_column($amnen, 'id'), true); ?>
+        <a class="kort upplev-kort" href="<?= h(dr_url($page)) ?>" data-amne="<?= h((string)($a['topic'] ?? '')) ?>">
+          <span class="upplev-bild"><?= $bild($a, $a_, '(max-width: 700px) 100vw, 300px') ?>
+            <?php if ($t !== false): ?><span class="upplev-amne"><?= dr_t("$p.all.topics.$t.title") ?></span><?php endif; ?></span>
+          <span class="rad"><?= dr_text("$a_.name", 'b') ?><?php if (($a['value'] ?? '') !== ''): ?><?= dr_text("$a_.value", 'span', ' class="pris"') ?><?php endif; ?></span>
+          <?= dr_text("$a_.text", 'span', ' class="upplev-text"') ?>
+        </a>
+        <?php endforeach; ?>
+      </div>
+      <?= dr_text("$p.all.note", 'p', ' class="upplev-tomt" hidden') ?>
+    </div>
+  </section>
+
+  <section class="band band-alt" aria-labelledby="aret-rubrik">
     <div class="wrap">
       <div class="section-head">
-        <?= dr_text("$p.rent.eyebrow", 'p', ' class="eyebrow"') ?>
-        <?= dr_text("$p.rent.title", 'h2') ?>
-        <?= dr_text("$p.rent.lead", 'p', ' class="lead"') ?>
+        <?= dr_text("$p.year.eyebrow", 'p', ' class="eyebrow"') ?>
+        <?= dr_text("$p.year.title", 'h2', ' id="aret-rubrik"') ?>
       </div>
-      <div class="rent">
-        <?php foreach ((array)dr_get("$p.rent.list") as $i => $r): $r_ = "$p.rent.list.$i"; ?>
-        <div class="rent-item">
-          <?= dr_text("$r_.name", 'h3') ?>
-          <?= dr_text("$r_.value", 'p', ' class="rent-price"') ?>
-          <?php if (($r['note'] ?? '') !== ''): ?><?= dr_text("$r_.note", 'p', ' class="rent-note"') ?><?php endif; ?>
-        </div>
+      <div class="aret-lista">
+        <?php foreach ((array)dr_get('pages.start.year.items') as $i => $y): $y_ = "pages.start.year.items.$i";
+          $page = (string)($y['page'] ?? ''); $href = (string)($y['href'] ?? '');
+          if ($page !== '' && !$finns($page)) continue;
+          $extern = $page === '' && $href !== ''; ?>
+        <a href="<?= h($page !== '' ? dr_url($page) : $href) ?>"<?= $extern ? ' target="_blank" rel="noopener"' : '' ?>>
+          <?= dr_text("$y_.tag", 'span', ' class="eyebrow"') ?><?= dr_text("$y_.name", 'b') ?>
+        </a>
         <?php endforeach; ?>
       </div>
     </div>
-  </div>
+  </section>
 
-  <?php foreach (['sauna', 'golf', 'terrace'] as $n => $s): $s_ = "$p.$s"; ?>
-  <div class="band<?= $n % 2 ? ' band-alt' : '' ?>" id="<?= h($avsnitt[$s]) ?>">
-    <div class="wrap split<?= $n % 2 ? ' flip' : '' ?>">
-      <?= dr_img("$s_.image", '', true, '(max-width: 700px) 100vw, 420px') ?>
-      <div class="prose">
-        <?= dr_text("$s_.eyebrow", 'p', ' class="eyebrow"') ?>
-        <?= dr_text("$s_.title", 'h2') ?>
-        <?= dr_text("$s_.text", 'p') ?>
-        <?= dr_rows("$s_.rows") ?>
-        <?php if (dr_get("$s_.list")): ?><?= dr_text('ui.included', 'h3') ?><?= dr_list("$s_.list") ?><?php endif; ?>
-        <?= dr_text("$s_.note", 'p', ' class="aside-note"') ?>
+  <section class="band" aria-labelledby="boka-rubrik">
+    <div class="wrap"><div class="upplev-boka">
+      <div>
+        <?= dr_text("$p.book.title", 'h2', ' id="boka-rubrik"') ?>
+        <?= dr_text("$p.book.text", 'p') ?>
       </div>
-    </div>
-  </div>
-  <?php endforeach; ?>
-  <?php require __DIR__ . '/includes/partials/mer.php'; ?>
+      <p class="knapprad">
+        <a class="btn btn-boka" href="<?= h(dr_tel((string)dr_get('contact.phone'))) ?>"><?= dr_t('ui.call') ?> <?= dr_t('contact.phone') ?></a>
+        <?php if ($finns('over-dagen')): ?><a class="btn btn-ljus" href="<?= h(dr_url('over-dagen')) ?>"<?= dr_attr("$p.book.sub") ?>><?= dr_t("$p.book.sub") ?></a><?php endif; ?>
+      </p>
+    </div></div>
+  </section>
 </main>
 <?php require __DIR__ . '/includes/partials/footer.php'; ?>
+<script src="<?= h(dr_asset('/assets/js/upplev.js')) ?>" defer></script>
 </body>
 </html>
