@@ -2,6 +2,16 @@
 declare(strict_types=1);
 require __DIR__ . '/includes/site.php';
 $p = 'pages.start';
+// Startsidan efter ombyggnaden (PLAN-ombyggnad.md, fas 2; förslaget design/forslag-besokare/Main.dc.html):
+// toppbild, fyra dörrar efter vad besökaren vill, fakta, boende, över dagen, redan på ön, under året, grupper.
+// Innehållet i pages.start (doors, stays, day, onsite, year, groups) lades in med tools/ombyggnad-sidor-in.php.
+// Länk till en sida som inte finns än: tom (dr_url ger '#'), och kortet visas inte.
+$finns = fn(string $page) => $page === '' || in_array($page, dr_pages(), true);
+$halsning = ['sv' => ['God morgon!', 'God dag!', 'God kväll!', 'Välkommen till Dragsö', 'Platsnummer, t.ex. 612'],
+  'en' => ['Good morning!', 'Hello!', 'Good evening!', 'Welcome to Dragsö', 'Pitch number, e.g. 612'],
+  'de' => ['Guten Morgen!', 'Guten Tag!', 'Guten Abend!', 'Willkommen auf Dragsö', 'Platznummer, z. B. 612']][cms_lang()] ?? null;
+$halsning ??= ['Good morning!', 'Hello!', 'Good evening!', 'Welcome to Dragsö', 'Pitch number, e.g. 612'];
+$timme = (int)date('G');
 ?><!doctype html>
 <html lang="<?= h(cms_lang()) ?>">
 <head>
@@ -9,8 +19,8 @@ $p = 'pages.start';
 </head>
 <body>
 <?php require __DIR__ . '/includes/partials/header.php'; ?>
-<main id="innehall">
-  <div class="hero">
+<main id="innehall" class="start">
+  <div class="hero start-hero">
     <?= dr_img("$p.hero.image", ' class="hero-img" fetchpriority="high"', false) ?>
     <div class="wrap">
       <div class="hero-text">
@@ -18,10 +28,29 @@ $p = 'pages.start';
         <?= dr_text("$p.hero.title", 'h1') ?>
         <?= dr_text("$p.hero.text", 'p') ?>
       </div>
-      <?php // Rutan "Vad vill du boka?" (pages.start.book) borttagen 2026-12-03 (Mattias); innehållet ligger kvar i site.json. ?>
     </div>
   </div>
-  <div class="facts">
+
+  <section class="dorrar" aria-labelledby="dorrar-rubrik">
+    <div class="wrap">
+      <?= dr_text("$p.doors.title", 'h2', ' id="dorrar-rubrik" class="sr"') ?>
+      <div class="dorr-lista">
+        <?php foreach ((array)dr_get("$p.doors.items") as $i => $d): if (!$finns((string)($d['page'] ?? ''))) continue; $d_ = "$p.doors.items.$i"; ?>
+        <a class="dorr" href="<?= h(dr_url((string)$d['page'])) ?>">
+          <?= dr_img("$d_.image", '', true, '(max-width: 700px) 100vw, 340px') ?>
+          <span class="dorr-text">
+            <?= dr_text("$d_.eyebrow", 'span', ' class="eyebrow"') ?>
+            <?= dr_text("$d_.name", 'span', ' class="dorr-namn"') ?>
+            <?= dr_text("$d_.text", 'span', ' class="dorr-om"') ?>
+            <?= dr_text("$d_.label", 'span', ' class="dorr-pil"') ?>
+          </span>
+        </a>
+        <?php endforeach; ?>
+      </div>
+    </div>
+  </section>
+
+  <div class="start-fakta">
     <div class="wrap">
       <?php foreach ((array)dr_get("$p.facts") as $i => $f): ?>
       <?php // "hours": true = dagens öppettid från modulen Öppettider (dr_hours_today), ändras där och inte här. ?>
@@ -30,69 +59,116 @@ $p = 'pages.start';
     </div>
   </div>
 
-  <div class="wrap" style="padding-top:44px"><?php require __DIR__ . '/includes/partials/karta-cta.php'; ?></div>
+  <?php // Områdeskartan framlyft (Andreas 2026-12-02: de flesta som ringer frågar efter kartan och sin plats). ?>
+  <div class="wrap start-karta"><?php $ctaKompakt = true; require __DIR__ . '/includes/partials/karta-cta.php'; ?></div>
 
-  <div class="band">
+  <section class="band start-bo" aria-labelledby="bo-rubrik">
     <div class="wrap">
-      <div class="section-head">
-        <?= dr_text("$p.stay.eyebrow", 'p', ' class="eyebrow"') ?>
-        <?= dr_text("$p.stay.title", 'h2') ?>
+      <div class="rubrik-rad">
+        <div class="section-head">
+          <?= dr_text("$p.stays.eyebrow", 'p', ' class="eyebrow"') ?>
+          <?= dr_text("$p.stays.title", 'h2', ' id="bo-rubrik"') ?>
+        </div>
+        <?php if ($finns((string)dr_get("$p.stays.page"))): ?>
+        <a class="btn btn-ljus" href="<?= h(dr_url((string)dr_get("$p.stays.page"))) ?>"<?= dr_attr("$p.stays.label") ?>><?= dr_t("$p.stays.label") ?></a>
+        <?php endif; ?>
       </div>
-      <div class="paths">
-        <?php foreach ((array)dr_get("$p.stay.cards") as $i => $c): $c_ = "$p.stay.cards.$i"; ?>
-        <a class="path" href="<?= h(dr_url($c['page'])) ?>">
-          <div class="ph"><?= dr_img("$c_.image", '', true, '(max-width: 700px) 100vw, 420px') ?></div>
-          <div class="body"><?= dr_text("$c_.tag", 'p', ' class="from"') ?><?= dr_text("$c_.name", 'h3') ?><?= dr_text("$c_.text", 'p') ?><?= dr_text("$c_.label", 'span', ' class="go"') ?></div>
+      <div class="kort-lista rulla">
+        <?php foreach ((array)dr_get("$p.stays.cards") as $i => $c): $page = (string)($c['page'] ?? ''); if (!$finns($page)) continue; $c_ = "$p.stays.cards.$i";
+          $bild = !empty($c['image']) ? "$c_.image" : dr_page_image_path($page);
+          $pris = (int)(dr_get("pages.$page.price") ?? 0); ?>
+        <a class="kort" href="<?= h(dr_url($page)) ?>">
+          <?= $bild === null ? '' : ($bild === "$c_.image" ? dr_img($bild, '', true, '(max-width: 700px) 80vw, 320px') : dr_img_from("$c_.image", $bild, '', true, '(max-width: 700px) 80vw, 320px')) ?>
+          <span class="rad"><?= isset($c['name']) ? dr_text("$c_.name", 'b') : '<b>' . dr_crumb_name($page) . '</b>' ?>
+            <?= $pris > 0 ? '<span class="pris">' . dr_price($pris, "pages.$page.price") . '</span>' : (isset($c['value']) ? dr_text("$c_.value", 'span', ' class="pris"') : '') ?></span>
+          <?= dr_text("$c_.text") ?>
         </a>
         <?php endforeach; ?>
       </div>
+      <p class="start-fler"><?= dr_text("$p.stays.more.text") ?> <a href="<?= h(dr_url('boende')) ?>"<?= dr_attr("$p.stays.more.label") ?>><?= dr_t("$p.stays.more.label") ?></a></p>
     </div>
-  </div>
+  </section>
 
-  <div class="band band-alt">
+  <section class="band band-alt start-dag" aria-labelledby="dag-rubrik">
     <div class="wrap">
-      <div class="section-head">
-        <?= dr_text("$p.life.eyebrow", 'p', ' class="eyebrow"') ?>
-        <?= dr_text("$p.life.title", 'h2') ?>
-        <?= dr_text("$p.life.lead", 'p', ' class="lead"') ?>
+      <div class="start-dag-bild">
+        <?= dr_img("$p.day.image", '', true, '(max-width: 900px) 100vw, 50vw') ?>
+        <a class="batlapp" href="<?= h(dr_url((string)dr_get("$p.day.boat.page"))) ?>">
+          <?= dr_text("$p.day.boat.value", 'b') ?>
+          <span><?= dr_text("$p.day.boat.name") ?><?= dr_text("$p.day.boat.text", 'small') ?></span>
+        </a>
       </div>
-      <div class="mosaic">
-        <?php foreach ((array)dr_get("$p.life.tiles") as $i => $t): $t_ = "$p.life.tiles.$i"; ?>
-        <figure class="tile<?= ['big', '', '', 'wide'][$i % 4] ? ' ' . ['big', '', '', 'wide'][$i % 4] : '' ?>"><?= dr_img("$t_.image", '', true, '(max-width: 700px) 100vw, 50vw') ?><figcaption><?= dr_text("$t_.name", 'b') ?><?= dr_text("$t_.text") ?></figcaption></figure>
-        <?php endforeach; ?>
+      <div class="start-dag-text">
+        <?= dr_text("$p.day.eyebrow", 'p', ' class="eyebrow"') ?>
+        <?= dr_text("$p.day.title", 'h2', ' id="dag-rubrik"') ?>
+        <?= dr_text("$p.day.text", 'p', ' class="lead"') ?>
+        <ul class="prislista">
+          <?php foreach ((array)dr_get("$p.day.rows") as $i => $r): $r_ = "$p.day.rows.$i"; $page = (string)($r['page'] ?? ''); ?>
+          <li><span><?= $page !== '' && $finns($page) ? '<a href="' . h(dr_url($page)) . '"' . dr_attr("$r_.name") . '>' . dr_t("$r_.name") . '</a>' : dr_text("$r_.name", 'b') ?>
+            <?= dr_text("$r_.note", 'small') ?></span><?= dr_text("$r_.value", 'span', ' class="pris"') ?></li>
+          <?php endforeach; ?>
+        </ul>
+        <?php if ($finns((string)dr_get("$p.day.page"))): ?>
+        <a class="btn btn-boka" href="<?= h(dr_url((string)dr_get("$p.day.page"))) ?>"<?= dr_attr("$p.day.label") ?>><?= dr_t("$p.day.label") ?></a>
+        <?php else: ?>
+        <a class="btn btn-boka" href="<?= h(dr_url('aktiviteter')) ?>"<?= dr_attr("$p.day.label") ?>><?= dr_t("$p.day.label") ?></a>
+        <?php endif; ?>
       </div>
     </div>
-  </div>
+  </section>
 
-  <div class="band">
+  <section class="start-paon" aria-labelledby="paon-rubrik">
     <div class="wrap">
-      <div class="season">
-        <?= dr_img("$p.season.image") ?>
-        <div class="txt">
-          <?= dr_text("$p.season.eyebrow", 'p', ' class="eyebrow"') ?>
-          <?= dr_text("$p.season.title", 'h2') ?>
-          <?= dr_text("$p.season.text", 'p') ?>
-          <a class="btn btn-ghost" href="<?= h(dr_url((string)dr_get("$p.season.page"))) ?>"<?= dr_attr("$p.season.label") ?>><?= dr_t("$p.season.label") ?></a>
+      <div class="start-paon-text">
+        <?= dr_text("$p.onsite.eyebrow", 'p', ' class="eyebrow"') ?>
+        <?= dr_text("$p.onsite.title", 'h2', ' id="paon-rubrik"') ?>
+        <?= dr_text("$p.onsite.text", 'p', ' class="lead"') ?>
+        <?= dr_list("$p.onsite.list", 'paon-lista') ?>
+        <a class="btn btn-vit" href="<?= h(dr_url($finns((string)dr_get("$p.onsite.page")) ? (string)dr_get("$p.onsite.page") : 'omradeskarta')) ?>"<?= dr_attr("$p.onsite.label") ?>><?= dr_t("$p.onsite.label") ?></a>
+      </div>
+      <?php // Bild av På plats i en mobil (bara utseende; samma uppgifter finns på sidan). ?>
+      <div class="mobilram" aria-hidden="true">
+        <div class="mobilskarm">
+          <div class="mobil-topp"><?= h($halsning[$timme < 10 ? 0 : ($timme < 18 ? 1 : 2)]) ?><br><?= h($halsning[3]) ?></div>
+          <div class="mobil-inne">
+            <div class="mobil-rad"><span><?= dr_t('ui.reception') ?></span><b><?= h(dr_hours_today()) ?></b></div>
+            <div class="mobil-rad mobil-falt"><?= h($halsning[4]) ?></div>
+            <?= dr_img("$p.onsite.image", '', false, '280px') ?>
+          </div>
         </div>
       </div>
     </div>
-  </div>
+  </section>
 
-  <div class="band band-alt">
-    <div class="wrap find">
-      <div class="prose">
-        <?= dr_text("$p.find.eyebrow", 'p', ' class="eyebrow"') ?>
-        <?= dr_text("$p.find.title", 'h2') ?>
-        <dl class="ways">
-          <div><dt><?= dr_t('ui.reception') ?></dt><dd<?= dr_attr('contact.address', true) ?>><?= dr_t('contact.address', true) ?></dd></div>
-          <?php foreach ((array)dr_get("$p.find.rows") as $i => $r): ?>
-          <div><dt<?= dr_attr("$p.find.rows.$i.0") ?>><?= dr_t("$p.find.rows.$i.0") ?></dt><dd<?= dr_attr("$p.find.rows.$i.1") ?>><?= dr_t("$p.find.rows.$i.1") ?></dd></div>
-          <?php endforeach; ?>
-        </dl>
+  <section class="band start-aret" aria-labelledby="aret-rubrik">
+    <div class="wrap">
+      <div class="section-head">
+        <?= dr_text("$p.year.eyebrow", 'p', ' class="eyebrow"') ?>
+        <?= dr_text("$p.year.title", 'h2', ' id="aret-rubrik"') ?>
       </div>
-      <?php require __DIR__ . '/includes/partials/hours.php'; ?>
+      <div class="aret-lista">
+        <?php foreach ((array)dr_get("$p.year.items") as $i => $y): $y_ = "$p.year.items.$i";
+          $page = (string)($y['page'] ?? ''); $href = (string)($y['href'] ?? '');
+          if ($page !== '' && !$finns($page)) continue;
+          $extern = $page === '' && $href !== ''; ?>
+        <a href="<?= h($page !== '' ? dr_url($page) : $href) ?>"<?= $extern ? ' target="_blank" rel="noopener"' : '' ?>>
+          <?= dr_text("$y_.tag", 'span', ' class="eyebrow"') ?><?= dr_text("$y_.name", 'b') ?>
+        </a>
+        <?php endforeach; ?>
+      </div>
+      <div class="start-grupper">
+        <div>
+          <?= dr_text("$p.groups.title", 'h2') ?>
+          <?= dr_text("$p.groups.text", 'p') ?>
+        </div>
+        <div class="grupp-lankar">
+          <?php foreach ((array)dr_get("$p.groups.items") as $i => $g): if (!$finns((string)$g['page'])) continue; ?>
+          <a href="<?= h(dr_url((string)$g['page'])) ?>"<?= dr_attr("$p.groups.items.$i.label") ?>><?= dr_t("$p.groups.items.$i.label") ?></a>
+          <?php endforeach; ?>
+        </div>
+      </div>
     </div>
-  </div>
+  </section>
   <?php require __DIR__ . '/includes/partials/mer.php'; ?>
 </main>
 <?php require __DIR__ . '/includes/partials/footer.php'; ?>

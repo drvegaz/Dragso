@@ -1256,3 +1256,143 @@ html { scroll-behavior: smooth; }
   body:has(.mobilbar) { padding-bottom: calc(70px + env(safe-area-inset-bottom, 0px)); }
 }
 @media print { .mobilbar { display: none; } }
+
+/* ===== Ombyggnaden, fas 2: startsidan (index.php, förslaget Main/MainMobil) ===== */
+.start-hero { min-height: min(640px, 82vh); display: flex; align-items: flex-end; }
+.start-hero .wrap { width: 100%; grid-template-columns: minmax(0, 1fr); padding-block: 120px 160px; }
+.start-hero::after { background: linear-gradient(180deg, rgba(1,36,61,.08) 15%, rgba(1,36,61,.74) 100%); }
+.start-hero h1 { font-size: clamp(2.4rem, 5.4vw, 4.8rem); line-height: 1.02; max-width: 15ch; }
+.btn-vit, .btn-vit:link, .btn-vit:visited { background: #fff; color: #035a92; font-weight: 700; }
+.btn-vit:hover { background: #e6f4fd; }
+
+/* Fyra dörrar, som går upp över toppbilden på dator. */
+.dorrar { position: relative; z-index: 2; margin-top: -120px; }
+.dorr-lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.dorr { display: flex; flex-direction: column; background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden;
+  color: var(--ink); text-decoration: none; transition: transform .2s var(--ease), box-shadow .2s var(--ease); }
+.dorr img { width: 100%; height: 150px; object-fit: cover; }
+.dorr-text { padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.dorr .eyebrow { font-size: 0.8rem; letter-spacing: .1em; }
+.dorr-namn { font: 600 1.6rem/1.15 var(--f-display); }
+.dorr-om { color: var(--muted); }
+.dorr-pil { margin-top: auto; padding-top: 10px; color: var(--hav); font-weight: 700; transition: transform .2s var(--ease); }
+.dorr:hover { transform: translateY(-4px); box-shadow: 0 14px 30px var(--shadow); }
+.dorr:hover .dorr-pil { transform: translateX(4px); }
+@media (max-width: 700px) {
+  .start-hero { min-height: 0; }
+  .start-hero .wrap { padding-block: 120px 36px; }
+  .dorrar { margin-top: 0; padding-top: 24px; }
+  .dorr-lista { gap: 10px; }
+  .dorr { position: relative; min-height: 150px; justify-content: flex-end; color: #fff; border: 0; }
+  .dorr img { position: absolute; inset: 0; height: 100%; z-index: 0; }
+  .dorr::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(1,36,61,.88) 0%, rgba(1,36,61,.55) 60%, rgba(1,36,61,.2) 100%); }
+  .dorr::after { content: "→"; position: absolute; right: 14px; top: 14px; width: 34px; height: 34px; border-radius: 50%; background: #fff; color: #035a92;
+    display: grid; place-items: center; font-weight: 700; z-index: 2; }
+  .dorr-text { position: relative; z-index: 2; padding: 14px 16px; gap: 2px; max-width: 300px; flex: none; }
+  .dorr .eyebrow { color: #cfe6f8; }
+  .dorr-om { color: #fff; font-size: 0.92rem; line-height: 1.35; }
+  .dorr-pil { display: none; }
+}
+
+/* Fakta under dörrarna. */
+.start-fakta .wrap { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; padding-block: 40px 8px; }
+.start-fakta .wrap > div { display: grid; gap: 2px; border-top: 1px solid var(--line); padding-top: 14px; }
+.start-fakta b { font: 500 1.6rem var(--f-data); color: var(--data); }
+.start-fakta span { color: var(--muted); font-size: 0.95rem; }
+@media (max-width: 700px) {
+  .start-fakta .wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; padding: 0; margin: 18px var(--kant) 0; background: var(--line);
+    border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; width: auto; }
+  .start-fakta .wrap > div { background: var(--surface); padding: 14px; border: 0; }
+  .start-fakta b { font-size: 1.35rem; }
+  .start-fakta span { font-size: 0.88rem; line-height: 1.3; }
+}
+.start-karta { padding-top: 36px; }
+
+/* Boende: rubrik med knapp till höger, korten rullar i sidled i mobilen. */
+.rubrik-rad { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; margin-bottom: 28px; }
+.rubrik-rad .section-head { margin-bottom: 0; }
+.start-fler { margin-top: 24px; color: var(--muted); }
+@media (max-width: 700px) {
+  .rulla { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--kant); gap: 12px; margin-inline: calc(-1 * var(--kant)); padding: 0 var(--kant) 6px; }
+  .rulla > * { flex: none; width: 250px; scroll-snap-align: start; }
+}
+
+/* Över dagen: bild med båtlappen, text med prislista. */
+.start-dag .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+.start-dag-bild { position: relative; }
+.start-dag-bild img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; border-radius: var(--r-lg); }
+.batlapp { position: absolute; left: 20px; bottom: 20px; display: flex; gap: 14px; align-items: center; background: var(--paper); color: var(--ink);
+  border: 1px solid var(--line); border-radius: var(--r-lg); padding: 14px 18px; text-decoration: none; line-height: 1.35; font-size: 0.92rem; }
+.batlapp b { font: 500 1.75rem var(--f-data); color: var(--hav); }
+.batlapp span { display: grid; }
+.batlapp small { color: var(--muted); font-size: inherit; }
+.start-dag-text h2 { margin: 6px 0 14px; }
+.start-dag-text .lead { font-size: 1.05rem; margin-bottom: 26px; }
+.prislista { list-style: none; margin: 0 0 26px; padding: 0; border-top: 1px solid var(--line); }
+.prislista li { display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+.prislista a, .prislista b { font-weight: 700; color: var(--ink); text-decoration: none; }
+.prislista a:hover { color: var(--hav); text-decoration: underline; }
+.prislista small { color: var(--muted); font-size: inherit; }
+.prislista small::before { content: " · "; }
+.prislista .pris { font-family: var(--f-data); color: var(--hav); white-space: nowrap; }
+@media (max-width: 900px) {
+  .start-dag .wrap { grid-template-columns: 1fr; gap: 44px; }
+  .start-dag-bild img { aspect-ratio: 16 / 10; }
+  .batlapp { bottom: -26px; left: 16px; background: #035a92; color: #fff; border: 0; }
+  .batlapp b { color: #fff; font-size: 1.4rem; } .batlapp small { color: #cfe6f8; }
+  .start-dag-text .btn { display: flex; justify-content: center; }
+  .prislista small { display: block; } .prislista small::before { content: none; }
+}
+
+/* Redan på ön: mörkblått avsnitt med en mobil som visar På plats. */
+.start-paon { background: #035a92; color: #fff; overflow: hidden; }
+.start-paon .wrap { display: flex; gap: 56px; flex-wrap: wrap; align-items: flex-end; padding-top: 80px; }
+.start-paon-text { flex: 1 1 420px; min-width: 0; padding-bottom: 80px; }
+.start-paon .eyebrow { color: #cfe6f8; }
+.start-paon h2 { margin: 6px 0 16px; }
+.start-paon .lead { color: #dbe9f4; margin-bottom: 26px; }
+.paon-lista { list-style: none; padding: 0; margin: 0 0 30px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 28px; max-width: 540px; }
+.paon-lista li { padding-left: 22px; position: relative; }
+.paon-lista li::before { content: ""; position: absolute; left: 2px; top: .55em; width: 9px; height: 5px; border-left: 2px solid #9ad3ff; border-bottom: 2px solid #9ad3ff; transform: rotate(-45deg); }
+.mobilram { flex: 0 1 320px; margin: 0 auto; width: 300px; height: 440px; background: #fff; border-radius: 34px 34px 0 0; padding: 14px 14px 0; border: 8px solid #01243d; border-bottom: 0; }
+.mobilskarm { height: 100%; border-radius: 22px 22px 0 0; overflow: hidden; background: #f3f8fc; color: #282828; }
+.mobil-topp { background: #028dea; color: #fff; padding: 16px 16px 18px; font: 600 1.35rem/1.1 var(--f-display); }
+.mobil-inne { padding: 12px; display: grid; gap: 8px; }
+.mobil-rad { background: #fff; border: 1px solid #d5e5f1; border-radius: 8px; padding: 10px 12px; font-size: 0.82rem; display: flex; justify-content: space-between; }
+.mobil-rad b { font: 500 0.82rem var(--f-data); }
+.mobil-falt { color: #5d6268; }
+.mobil-inne img { width: 100%; height: 130px; object-fit: cover; border-radius: 8px; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .start-paon { background: #06243b; } }
+:root[data-theme="dark"] .start-paon { background: #06243b; }
+@media (max-width: 700px) {
+  .start-paon { margin: 30px var(--kant) 0; border-radius: 12px; }
+  .start-paon .wrap { padding: 22px 18px; }
+  .start-paon-text { padding-bottom: 0; }
+  .paon-lista { gap: 8px; }
+  .paon-lista li { background: rgba(255,255,255,.1); border-radius: 8px; padding: 9px 10px; font-size: 0.9rem; line-height: 1.3; }
+  .paon-lista li::before { display: none; }
+  .start-paon .btn { display: flex; justify-content: center; }
+  .mobilram { display: none; }
+}
+
+/* Under året och grupper. */
+.aret-lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.aret-lista a { display: grid; gap: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 20px; color: var(--ink); text-decoration: none; transition: border-color .2s; }
+.aret-lista a:hover { border-color: var(--hav); }
+.aret-lista .eyebrow { font-size: 0.8rem; }
+.aret-lista b { font: 600 1.35rem var(--f-display); }
+.start-grupper { margin-top: 40px; display: flex; gap: 32px; flex-wrap: wrap; align-items: center; border: 1px solid var(--line); border-radius: var(--r-lg); padding: 28px 32px; }
+.start-grupper > div:first-child { flex: 1 1 360px; }
+.start-grupper h2 { font-size: 1.75rem; margin-bottom: 6px; }
+.start-grupper p { color: var(--muted); margin: 0; }
+.grupp-lankar { display: flex; gap: 10px; flex-wrap: wrap; }
+.grupp-lankar a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; background: var(--hav-soft); color: var(--hav); font-weight: 700; text-decoration: none; }
+.grupp-lankar a:hover { filter: brightness(0.96); }
+@media (max-width: 700px) {
+  .aret-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .aret-lista a { padding: 14px; }
+  .aret-lista b { font-size: 1.1rem; }
+  .start-grupper { background: var(--surface); border: 0; padding: 18px; gap: 14px; }
+  .start-grupper h2 { font-size: 1.35rem; }
+}
+@media (max-width: 700px) { .hero .eyebrow { letter-spacing: .06em; } }
