@@ -267,6 +267,139 @@
     }
   }
 
+  // ---- Text med länkar (data-cms-links, 1.24) ----
+  // Fält där webbplatsen ritar länkar i texten. Länkarna sparas som [text](mål) – mål = en sida på webbplatsen
+  // (sidans namn, t.ex. restaurang-butik, eller #/priser), https://…, mailto: eller tel: – men redaktören ser dem som
+  // länkar: markera text och tryck Länk, klicka på en länk för att ändra eller ta bort den. Radbrytningar som i
+  // textrutan (\n). Webbplatsen ritar [text](mål) själv och visar bara mål den känner igen som länk.
+  const RICH_LINK = /\[([^\]\n]+)\]\(([^)\s]+)\)/g;
+  const validTarget = (t) => /^([a-z0-9-]+|\/|#\/[\w\-/]*|https?:\/\/[^\s"<>()]+|mailto:[^\s"<>()]+|tel:[\d+\-]+)$/.test(t);
+  // Sidorna som en länk kan gå till: sidfilerna ('pages' i config.php) eller window.SITE.pages (#/…).
+  function linkPages() {
+    const files = Object.keys(session.pages || {});
+    if (files.length) return files.map(f => [f === 'index.php' || f === 'index.html' ? '/' : f.replace(/\.(php|html)$/, ''), session.pages[f]]);
+    const pages = window.SITE.pages || {};
+    return Object.keys(pages).map(k => ['#/' + k, pages[k].title || k]);
+  }
+  const pageName = (t) => (linkPages().find(p => p[0] === t) || [])[1];
+  function richToHtml(text) {
+    let out = '', last = 0;
+    String(text).replace(RICH_LINK, (m, t, u, i) => {
+      out += escapeHtml(String(text).slice(last, i));
+      out += `<a class="cms-rl" contenteditable="false" data-href="${escapeHtml(u)}" title="${escapeHtml(pageName(u) || u)}">${escapeHtml(t)}</a>`;
+      last = i + m.length;
+      return m;
+    });
+    return out + escapeHtml(String(text).slice(last));
+  }
+  function richFromHtml(node) {
+    let out = '';
+    node.childNodes.forEach(n => {
+      if (n.nodeType === 3) out += n.nodeValue;
+      else if (n.nodeName === 'BR') out += '\n';
+      else if (n.nodeName === 'A' && n.dataset.href) out += `[${n.textContent.replace(/[\[\]\n]/g, ' ').trim()}](${n.dataset.href})`;
+      else if (/^(DIV|P)$/.test(n.nodeName)) out += (out && !out.endsWith('\n') ? '\n' : '') + richFromHtml(n);
+      else out += richFromHtml(n);
+    });
+    return out;
+  }
+  function startRichText(el) {
+    const path = el.dataset.cms;
+    const old = get(path);
+    const box = openPop(el, `
+      <label class="cms-l">Text</label>
+      <div class="cms-in cms-rich" contenteditable="true" spellcheck="true" role="textbox" aria-multiline="true"></div>
+      <div class="cms-row cms-rich-tools"><button class="cms-btn" data-x="link" title="Gör den markerade texten till en länk">🔗 Länk</button>
+        <span class="cms-hint">Markera text och tryck Länk. Klicka på en länk för att ändra eller ta bort den.</span></div>
+      <div class="cms-rich-form" hidden>
+        <label class="cms-l">Länken går till</label>
+        <select class="cms-in" data-f="page"><option value="">Välj en sida…</option>${linkPages().map(([v, l]) => `<option value="${escapeHtml(v)}">${escapeHtml(l)}</option>`).join('')}<option value="-">En annan webbplats, e-post eller telefon…</option></select>
+        <input class="cms-in" data-f="url" type="text" placeholder="https://…, e-postadress eller telefonnummer" hidden>
+        <p class="cms-err"></p>
+        <div class="cms-row"><button class="cms-btn cms-danger" data-x="unlink" hidden>Ta bort länken</button><span class="cms-grow"></span>
+          <button class="cms-btn" data-x="lcancel">Avbryt</button><button class="cms-btn cms-pri" data-x="lok">Klar</button></div>
+      </div>
+      <p class="cms-hint">Enter ger en ny rad. Ctrl+Enter sparar. Börja en rad med "• " för en punktlista.</p>
+      <div class="cms-row"><button class="cms-btn" data-x="cancel">Avbryt</button><button class="cms-btn cms-pri" data-x="ok">Klar</button></div>`, 520);
+    const ed = box.querySelector('.cms-rich'), form = box.querySelector('.cms-rich-form'), err = form.querySelector('.cms-err');
+    const sel = form.querySelector('[data-f=page]'), url = form.querySelector('[data-f=url]'), unlink = form.querySelector('[data-x=unlink]');
+    ed.innerHTML = richToHtml(old);
+    ed.focus();
+    const value = () => clean(richFromHtml(ed), true);
+    const update = () => { set(path, value() || old); rerender(); };
+    ed.addEventListener('input', update);
+    ed.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); done(true); return; }
+      if (e.key === 'Enter') { e.preventDefault(); document.execCommand('insertLineBreak'); }
+      if (e.key === 'Escape') { e.preventDefault(); done(false); }
+    });
+    // Klistra in som vanlig text, så att formatering från Word eller webben inte följer med.
+    ed.addEventListener('paste', (e) => { e.preventDefault(); document.execCommand('insertText', false, (e.clipboardData || window.clipboardData).getData('text/plain')); });
+
+    let range = null, editingLink = null;
+    function openForm(target) {
+      form.hidden = false;
+      err.textContent = '';
+      const isPage = target && linkPages().some(p => p[0] === target);
+      sel.value = !target ? '' : isPage ? target : '-';
+      url.hidden = sel.value !== '-';
+      url.value = isPage ? '' : (target || '').replace(/^mailto:|^tel:/, '');
+      unlink.hidden = !editingLink;
+      (sel.value === '-' ? url : sel).focus();
+    }
+    const closeForm = () => { form.hidden = true; range = null; editingLink = null; ed.focus(); };
+    sel.onchange = () => { url.hidden = sel.value !== '-'; if (!url.hidden) url.focus(); };
+    // mousedown utan standardbeteende: markeringen i texten ligger kvar när man trycker på knappen.
+    box.querySelector('[data-x=link]').addEventListener('mousedown', (e) => e.preventDefault());
+    box.querySelector('[data-x=link]').onclick = () => {
+      const s = getSelection();
+      if (!s.rangeCount || s.isCollapsed || !ed.contains(s.anchorNode)) return toast('Markera först texten som ska bli en länk.');
+      range = s.getRangeAt(0);
+      if (range.toString().includes('\n') || range.cloneContents().querySelector('a, br')) { range = null; return toast('En länk kan bara vara text på en rad, utan andra länkar i.', true); }
+      editingLink = null;
+      openForm('');
+    };
+    ed.addEventListener('click', (e) => {
+      const a = e.target.closest('a.cms-rl');
+      if (!a) return;
+      e.preventDefault();
+      editingLink = a;
+      range = null;
+      openForm(a.dataset.href);
+    });
+    form.querySelector('[data-x=lcancel]').onclick = closeForm;
+    unlink.onclick = () => { if (editingLink) editingLink.replaceWith(document.createTextNode(editingLink.textContent)); closeForm(); update(); };
+    form.querySelector('[data-x=lok]').onclick = () => {
+      let t = sel.value === '-' ? normHref(url.value) : sel.value;
+      if (!t) { err.textContent = 'Välj en sida eller skriv en adress.'; return; }
+      if (t.startsWith('#/') && !(window.SITE.pages || {})[t.slice(2)] && (session.pages && Object.keys(session.pages).length)) t = t.slice(2);
+      if (!validTarget(t)) { err.textContent = 'Adressen ser inte ut som en länk. Skriv t.ex. https://…, en e-postadress eller ett telefonnummer.'; return url.focus(); }
+      if (editingLink) { editingLink.dataset.href = t; editingLink.title = pageName(t) || t; }
+      else if (range) {
+        const a = document.createElement('a');
+        a.className = 'cms-rl';
+        a.contentEditable = 'false';
+        a.dataset.href = t;
+        a.title = pageName(t) || t;
+        a.textContent = range.toString().trim();
+        range.deleteContents();
+        range.insertNode(a);
+      }
+      closeForm();
+      update();
+    };
+    box.querySelector('[data-x=ok]').onclick = () => done(true);
+    box.querySelector('[data-x=cancel]').onclick = () => done(false);
+    pop.onClose = () => done(true);
+    function done(keep) {
+      const text = value();
+      set(path, old);
+      closePop();
+      if (keep) commitValue(path, text, false);
+      else rerender();
+    }
+  }
+
   // ---- Länklistor ----
   // Samma regler som servern (valid_href i lib.php). Hela listan ändras i ett steg så att Ångra fungerar.
   // Mönstren kommer från config.php: 'pages.*.blocks.#.links' → ägaren 'pages.x.blocks.2', listan 'links'.
@@ -294,6 +427,7 @@
     if (/^[^\s@\/:]+@[^\s@\/]+\.[a-z]{2,}$/i.test(h)) return 'mailto:' + h;
     if (/^\+?[\d\s-]{6,}$/.test(h)) return 'tel:' + h.replace(/[\s-]/g, '');
     if (page && (window.SITE.pages || {})[page]) return '#/' + page;
+    if (/^[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}(\/\S*)?$/i.test(h)) return 'https://' + h;   // havsviken.se (1.24)
     return h;
   }
 
@@ -952,7 +1086,8 @@
       e.stopPropagation();
       if (editing) finishInline(true);
       const multi = 'cmsMultiline' in txt.dataset;
-      if (multi || txt.closest('button')) startPopoverText(txt, multi);
+      if ('cmsLinks' in txt.dataset) startRichText(txt);
+      else if (multi || txt.closest('button')) startPopoverText(txt, multi);
       else startInline(txt, e);
       return;
     }
@@ -1269,6 +1404,12 @@
       .cms-wide { width: 100%; }
       .cms-pop { position: fixed; z-index: 2147483001; background: #fff; border: 1px solid #D1D5DB; border-radius: 10px; box-shadow: 0 12px 32px rgba(0,0,0,.2); padding: 14px; display: flex; flex-direction: column; gap: 10px; max-height: 70vh; overflow: auto; }
       .cms-pop > * { flex-shrink: 0; }
+      .cms-rich { min-height: 140px; max-height: 50vh; overflow: auto; white-space: pre-wrap; line-height: 1.5; outline: none; }
+      .cms-rich:focus { border-color: #2563EB; box-shadow: 0 0 0 2px #BFDBFE; }
+      .cms-rich a.cms-rl { color: #1D4ED8; text-decoration: underline; cursor: pointer; background: #EFF6FF; border-radius: 3px; padding: 0 2px; }
+      .cms-rich-tools { justify-content: flex-start; align-items: center; flex-wrap: wrap; }
+      .cms-rich-form { display: grid; gap: 6px; padding: 10px; background: #F9FAFB; border: 1px solid #E5E7EB; border-radius: 8px; }
+      .cms-rich-form[hidden] { display: none; }
       .cms-l { font-weight: 600; font-size: 13px; }
       .cms-in { width: 100%; padding: 8px 10px; border: 1px solid #D1D5DB; border-radius: 6px; resize: vertical; }
       .cms-row { display: flex; justify-content: flex-end; gap: 8px; }

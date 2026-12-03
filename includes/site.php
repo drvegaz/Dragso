@@ -290,12 +290,34 @@ function dr_hours_today(): string {
 // E-postadresser och telefonnummer i löptext blir länkar (2026-12-02; i flyttade texter stod de som vanlig text).
 // Tar emot redan säker (h()) text. Inte i redigeringsläget, där texten ändras som den står.
 function dr_link_text(string $safe): string {
-  if (isset($_GET['edit'])) return $safe;
+  // Länkar som redaktören har lagt in med knappen Länk i CMS:et (cms-core 1.24): [text](mål). Byts mot platshållare
+  // medan e-post och telefon letas upp, så att adresserna inuti länkarna inte länkas en gång till.
+  $links = [];
+  $safe = preg_replace_callback('/\[([^\]
+]+)\]\(([^)\s]+)\)/u', function ($m) use (&$links) {
+    $href = dr_text_href(html_entity_decode($m[2], ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+    if (!$href) return $m[1];   // okänt mål: bara texten
+    $links[] = '<a href="' . h($href[0]) . '"' . ($href[1] ? ' target="_blank" rel="noopener"' : '') . '>' . $m[1] . '</a>';
+    return "" . (count($links) - 1) . "";
+  }, $safe);
+  $back = fn(string $s) => preg_replace_callback('/(\d+)/', fn($m) => $links[(int)$m[1]], $s);
+  if (isset($_GET['edit'])) return $back($safe);
   $safe = preg_replace('/(?<![\w.@\/-])([\w.+-]+@[\w-]+(?:\.[\w-]+)+)(?![\w@])/u', '<a href="mailto:$1">$1</a>', $safe);
   // Inte efter ett kolon eller en siffra (klockslag som 08:00-1700) och minst 8 siffror, annars är det inget nummer.
-  return preg_replace_callback('/(?<![\w+\/.:-])((?:\+46\s?|0)\d{1,3}(?:(?:\s?[-–]\s?|\s)?\d{2,3}){2,3})(?![\w:-])/u',
+  return $back(preg_replace_callback('/(?<![\w+\/.:-])((?:\+46\s?|0)\d{1,3}(?:(?:\s?[-–]\s?|\s)?\d{2,3}){2,3})(?![\w:-])/u',
     fn($m) => strlen((string)preg_replace('/\D+/', '', $m[1])) < 8 ? $m[1]
-      : '<a href="' . h(str_starts_with($m[1], '+') ? 'tel:+' . preg_replace('/\D+/', '', $m[1]) : dr_tel($m[1])) . '">' . $m[1] . '</a>', $safe);
+      : '<a href="' . h(str_starts_with($m[1], '+') ? 'tel:+' . preg_replace('/\D+/', '', $m[1]) : dr_tel($m[1])) . '">' . $m[1] . '</a>', $safe));
+}
+
+// Målet för en länk i texten ([text](mål), cms-core 1.24): [adress, ny flik] eller null om målet inte är en länk.
+// En sida på sajten (restaurang-butik, #/restaurang-butik eller /) får adressen på sidans språk.
+function dr_text_href(string $t): ?array {
+  if (preg_match('#^https?://[^\s"<>]+$#', $t)) return [$t, true];
+  if (preg_match('/^(mailto:[^\s"<>]+|tel:[\d+\-]+)$/', $t)) return [$t, false];
+  if ($t === '/') return [cms_url(''), false];
+  $page = preg_replace('#^\#/#', '', $t);
+  if (preg_match('/^[a-z0-9-]+$/', $page) && in_array($page, dr_pages(), true)) return [dr_url($page), false];
+  return null;
 }
 
 function dr_body_html(string $text): string {
@@ -323,7 +345,7 @@ function dr_body_html(string $text): string {
       $out .= '<div class="tabell"><table>';
       foreach ($lines as $i => $l) {
         $tag = $i === 0 && count($lines) > 2 && !preg_match('/\d{1,2}[:.]\d{2}/', $l) ? 'th' : 'td';   // rubrikrad, men inte en rad med klockslag
-        $out .= '<tr>' . implode('', array_map(fn($cell) => "<$tag>" . h(trim($cell)) . "</$tag>", explode(' | ', $l))) . '</tr>';
+        $out .= '<tr>' . implode('', array_map(fn($cell) => "<$tag>" . dr_link_text(h(trim($cell))) . "</$tag>", explode(' | ', $l))) . '</tr>';
       }
       $out .= '</table></div>';
     } else {

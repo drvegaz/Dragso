@@ -11,7 +11,7 @@ $zonText = (array)(dr_get('pages.omradeskarta.sections') ?? []);
       <?php foreach ($T['zoner'] as $z => $namn): ?><li><span class="sok-dot z-<?= $z ?>" aria-hidden="true"></span><?= h($namn) ?></li><?php endforeach; ?>
     </ul>
     <?php foreach ($zonText as $i => $s): ?>
-    <div class="prose karta-zontext"<?= dr_attr("pages.omradeskarta.sections.$i.body", true) ?>><?= dr_body_html((string)($s['body'] ?? '')) ?></div>
+    <div class="prose karta-zontext"<?= dr_attr("pages.omradeskarta.sections.$i.body", true) ?> data-cms-links><?= dr_body_html((string)($s['body'] ?? '')) ?></div>
     <?php endforeach; ?>
   </div>
 </details>

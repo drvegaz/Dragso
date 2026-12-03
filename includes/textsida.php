@@ -75,7 +75,7 @@ foreach ($gallery as $i => $g) { $idx[$i] = count($photos); $photos[] = ['src' =
         <?php if (isset($secIdx[$i])): ?>
         <button type="button" class="sida-bild" data-bild="<?= $secIdx[$i] ?>"><?= dr_img("$s_.image", '', true, '(max-width: 920px) 100vw, 1000px') ?></button>
         <?php endif; ?>
-        <div class="prose"<?= dr_attr("$s_.body", true) ?>><?= dr_body_html($i === 0 ? $skipDup((string)($s['body'] ?? '')) : (string)($s['body'] ?? '')) ?></div>
+        <div class="prose"<?= dr_attr("$s_.body", true) ?> data-cms-links><?= dr_body_html($i === 0 ? $skipDup((string)($s['body'] ?? '')) : (string)($s['body'] ?? '')) ?></div>
       </section>
       <?php endforeach; ?>
       <?php if ($gallery || isset($_GET['edit'])): // data-cms-gallery: knappen "Ändra bilderna" i redigeringsläget ?>

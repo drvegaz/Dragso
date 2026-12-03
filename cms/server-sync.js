@@ -5,6 +5,7 @@
 //   data-cms-img="sökväg"        <img> får ny src; annars den första <img> inuti, en CSS-variabel
 //                                (data-cms-bgvar="--hero-image") eller background-image
 //   data-cms-alt="sökväg"        alt-texten på bilden
+//   data-cms-links               texten har länkar som [text](mål) (1.24), visas som länkar
 //   data-cms-img-fallback="src"  bilden som visas när fältet är tomt (data-cms-alt-fallback = dess alt-text)
 //   data-cms-gallery="sökväg"    ett galleri: bilderna inuti följer listan efter plats, och en ruta vars plats inte
 //                                längre finns (en bild togs bort) döljs (1.20.2). Nya bilder syns efter publicering.
@@ -15,8 +16,31 @@
   const parse = (p) => p.split('.').map(s => /^\d+$/.test(s) ? +s : s);
   const get = (path) => parse(path).reduce((o, k) => (o == null ? undefined : o[k]), window.SITE);
 
+  // Text med länkar (data-cms-links, 1.24): [text](mål) blir en understruken länk i förhandsvisningen. Rätt adress och
+  // listor/tabeller ritar servern vid nästa sidladdning.
+  function linkNodes(line) {
+    const out = [];
+    let last = 0;
+    line.replace(/\[([^\]\n]+)\]\(([^)\s]+)\)/g, (m, t, u, i) => {
+      out.push(line.slice(last, i));
+      const a = document.createElement('a');
+      a.textContent = t;
+      a.title = u;
+      out.push(a);
+      last = i + m.length;
+      return m;
+    });
+    out.push(line.slice(last));
+    return out;
+  }
+
   function setText(el, value) {
-    if ('cmsMultiline' in el.dataset) {
+    if ('cmsLinks' in el.dataset) {
+      // I en egen <div>, eftersom fältet ofta är en flex- eller grid-behållare (då skulle varje länk bli en egen rad).
+      const div = document.createElement('div');
+      div.append(...String(value).split('\n').flatMap((line, i) => i ? [document.createElement('br'), ...linkNodes(line)] : linkNodes(line)));
+      el.replaceChildren(div);
+    } else if ('cmsMultiline' in el.dataset) {
       el.replaceChildren(...String(value).split('\n').flatMap((line, i) => i ? [document.createElement('br'), line] : [line]));
     } else if (el.textContent !== String(value)) {
       el.textContent = String(value);

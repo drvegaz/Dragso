@@ -1,5 +1,13 @@
 [
   {
+    "version": "1.24",
+    "date": "3 december 2026",
+    "items": [
+      "<strong>Länkar i texten.</strong> Klicka på en text, markera orden som ska bli en länk och tryck <span class=\"ui\">🔗 Länk</span>. Välj sidan den ska gå till, eller skriv en adress, e-post eller ett telefonnummer.",
+      "Klicka på en länk i textrutan för att byta sida eller ta bort länken."
+    ]
+  },
+  {
     "version": "1.20",
     "date": "3 december 2026",
     "items": [
