@@ -1,0 +1,98 @@
+<?php
+// Vanliga frågor (/vanliga-fragor, ny i ombyggnaden, PLAN-ombyggnad.md fas 2; förslaget Fragor/FragorMobil).
+// Sök, snabbsvar (Var är min plats? och båttiderna från På plats), ämnen och frågorna (details, fungerar utan skript).
+// Innehållet i pages.vanliga-fragor (tools/ombyggnad-sidor-in.php); exempelfrågor tills Andreas lista kommer.
+// I fas 3 blir frågorna block på sidorna och den här sidan samlar dem. Skript: assets/js/fragor.js (sök och ämnen).
+declare(strict_types=1);
+require __DIR__ . '/includes/site.php';
+$p = 'pages.vanliga-fragor';
+$finns = fn(string $page) => $page !== '' && in_array($page, dr_pages(), true);
+$amnen = (array)dr_get("$p.topics");
+$fragor = (array)dr_get("$p.items");
+$bat = (array)dr_get('pages.pa-plats.boat');
+$batNu = isset($bat['from'], $bat['to']) && oppet_i_period((string)$bat['from'], (string)$bat['to'], date('Y-m-d'));
+?><!doctype html>
+<html lang="<?= h(cms_lang()) ?>">
+<head>
+<?php dr_head("$p.title", "$p.summary", null, null, "$p.seoTitle"); ?>
+</head>
+<body>
+<?php require __DIR__ . '/includes/partials/header.php'; ?>
+<main id="innehall" class="fragor-sida">
+  <section class="fragor-topp">
+    <div class="wrap">
+      <div>
+        <p class="crumbs"><a href="<?= h(cms_url('')) ?>"><?= dr_t('ui.home') ?></a><?php if ($finns('pa-plats')): ?> / <a href="<?= h(dr_url('pa-plats')) ?>"><?= dr_crumb_name('pa-plats') ?></a><?php endif; ?> / <?= dr_t("$p.title") ?></p>
+        <?= dr_text("$p.title", 'h1') ?>
+        <?= dr_text("$p.lead", 'p', ' class="lead"') ?>
+      </div>
+      <div class="fragor-sok" hidden>
+        <?= dr_text("$p.search.label", 'label', ' for="sok"') ?>
+        <input id="sok" type="search" autocomplete="off" placeholder="<?= h(dr_t("$p.search.note")) ?>">
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap fragor-innehall">
+    <div class="snabbsvar">
+      <section class="snabb-plats" aria-labelledby="snabb-plats">
+        <?= dr_text("$p.place.eyebrow", 'p', ' class="eyebrow"') ?>
+        <?= dr_text("$p.place.title", 'h2', ' id="snabb-plats"') ?>
+        <form class="steg-sok" action="<?= h(dr_url('omradeskarta')) ?>" method="get">
+          <?= dr_text("$p.place.label", 'label', ' for="plats"') ?>
+          <input id="plats" name="plats" type="text" inputmode="numeric" autocomplete="off" placeholder="612" required>
+          <button class="btn btn-boka" type="submit"<?= dr_attr("$p.place.sub") ?>><?= dr_t("$p.place.sub") ?></button>
+        </form>
+        <?= dr_text("$p.place.note", 'p') ?>
+      </section>
+      <section class="batrutan" aria-labelledby="snabb-bat">
+        <?= dr_text('pages.pa-plats.boat.eyebrow', 'p', ' class="eyebrow"') ?>
+        <?= dr_text("$p.boat.title", 'h2', ' id="snabb-bat"') ?>
+        <?php if ($batNu): ?>
+        <dl>
+          <?php foreach ((array)($bat['rows'] ?? []) as $r => $row): ?>
+          <div><?= dr_text("pages.pa-plats.boat.rows.$r.0", 'dt') ?><dd><?php foreach (preg_split('/\s+/', trim(dr_t("pages.pa-plats.boat.rows.$r.1"))) as $tid): ?><span><?= $tid ?></span><?php endforeach; ?></dd></div>
+          <?php endforeach; ?>
+        </dl>
+        <?= dr_text('pages.pa-plats.boat.text', 'p') ?>
+        <?php else: ?>
+        <?= dr_text('pages.pa-plats.boat.offText', 'p') ?>
+        <?php endif; ?>
+        <?php if ($finns((string)($bat['page'] ?? ''))): ?><a href="<?= h(dr_url((string)$bat['page'])) ?>"><?= dr_t('pages.pa-plats.boat.label') ?></a><?php endif; ?>
+      </section>
+    </div>
+
+    <div class="fragor-lista">
+      <nav class="amnen" aria-label="<?= h(dr_t("$p.title")) ?>" hidden>
+        <button type="button" class="chip" aria-pressed="true" data-amne=""><?= dr_t("$p.label") ?></button>
+        <?php foreach ($amnen as $a): ?>
+        <button type="button" class="chip" aria-pressed="false" data-amne="<?= h((string)$a['id']) ?>"><?= h(dr_t("$p.topics." . array_search($a, $amnen, true) . '.title')) ?></button>
+        <?php endforeach; ?>
+      </nav>
+      <div>
+        <?php foreach ($amnen as $ai => $a): $id = (string)$a['id']; ?>
+        <section class="amne" data-amne="<?= h($id) ?>" aria-labelledby="amne-<?= h($id) ?>">
+          <?= dr_text("$p.topics.$ai.title", 'h2', ' id="amne-' . h($id) . '"') ?>
+          <?php foreach ($fragor as $i => $f): if (($f['topic'] ?? '') !== $id) continue; $f_ = "$p.items.$i"; $page = (string)($f['page'] ?? ''); ?>
+          <details class="fallbar fraga">
+            <?= dr_text("$f_.q", 'summary') ?>
+            <div class="innehall">
+              <?= dr_text("$f_.a", 'p') ?>
+              <?php if ($finns($page)): ?><p><a href="<?= h(dr_url($page)) ?>"><?= dr_t("$p.note") ?> <?= dr_crumb_name($page) ?> →</a></p><?php endif; ?>
+            </div>
+          </details>
+          <?php endforeach; ?>
+        </section>
+        <?php endforeach; ?>
+        <div class="fragor-tomt" hidden>
+          <?= dr_text("$p.search.text", 'p') ?>
+          <button type="button" class="btn btn-ljus"<?= dr_attr("$p.search.sub") ?>><?= dr_t("$p.search.sub") ?></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+<?php require __DIR__ . '/includes/partials/footer.php'; ?>
+<script src="<?= h(dr_asset('/assets/js/fragor.js')) ?>" defer></script>
+</body>
+</html>

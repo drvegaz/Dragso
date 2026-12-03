@@ -1588,3 +1588,37 @@ html { scroll-behavior: smooth; }
   .ankomst-mobil { padding: 22px 18px; }
   .ankomst-mobil .btn { flex: 1 1 100%; justify-content: center; }
 }
+
+/* ===== Ombyggnaden, fas 2: Vanliga frågor (vanliga-fragor.php, förslaget Fragor/FragorMobil) ===== */
+.fragor-topp { background: var(--block); border-bottom: 1px solid var(--line); }
+.fragor-topp .wrap { display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: flex-end; justify-content: space-between; padding-block: 36px 40px; }
+.fragor-topp .wrap > div:first-child { display: grid; gap: 10px; }
+.fragor-topp .crumbs { margin: 0; }
+.fragor-sok { flex: 0 1 420px; display: grid; gap: 6px; }
+.fragor-sok label { font-weight: 700; }
+.fragor-sok input { min-height: 52px; padding: 0 16px; border: 1px solid var(--line); border-radius: var(--r); font: inherit; font-size: 1.05rem; background: var(--paper); color: var(--ink); }
+.fragor-innehall { display: grid; gap: 40px; padding-block: 32px 72px; }
+.snabbsvar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; }
+.snabb-plats { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 24px; display: grid; gap: 8px; align-content: start; }
+.snabb-plats h2, .snabbsvar .batrutan h2 { font-size: 1.6rem; }
+.snabb-plats > p:last-child { margin: 0; color: var(--muted); font-size: 0.92rem; }
+.fragor-lista { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 40px; align-items: start; }
+.amnen { display: grid; gap: 6px; position: sticky; top: 90px; }
+.amnen .chip { justify-content: flex-start; border-radius: var(--r); width: 100%; }
+.amne + .amne { margin-top: 32px; }
+.amne h2 { font-size: 1.4rem; margin-bottom: 6px; }
+.fraga summary { font-family: var(--f-body); font-weight: 700; font-size: 1.08rem; min-height: 56px; }
+.fraga .innehall p { margin: 0; }
+.fraga .innehall a { font-weight: 600; }
+.fragor-tomt { display: grid; gap: 12px; justify-items: start; padding: 24px; border: 1px dashed var(--line); border-radius: var(--r-lg); }
+.fragor-tomt p { margin: 0; }
+@media (max-width: 900px) {
+  .snabbsvar, .fragor-lista { grid-template-columns: 1fr; }
+  .amnen { position: static; display: flex; flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(-1 * var(--kant)); padding: 0 var(--kant) 4px; }
+  .amnen .chip { width: auto; flex: none; white-space: nowrap; border-radius: 99px; }
+}
+@media (max-width: 700px) {
+  .fragor-topp .wrap { padding-block: 24px 28px; }
+  .fragor-sok { flex-basis: 100%; }
+  .fragor-innehall { gap: 28px; padding-top: 20px; }
+}

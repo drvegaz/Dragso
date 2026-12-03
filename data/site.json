@@ -4926,6 +4926,120 @@
                 "note": "Vill du stanna kvar?",
                 "sub": "Se lediga platser och stugor i kväll"
             }
+        },
+        "vanliga-fragor": {
+            "title": "Vanliga frågor",
+            "seoTitle": "Vanliga frågor – Dragsö Camping & Stugby i Karlskrona",
+            "summary": "Svar på det gäster oftast frågar: var platsen ligger, när båten går, in- och utcheckning, husdjur, bilar och bastuflotten.",
+            "lead": "Det gäster oftast frågar receptionen om, samlat på ett ställe.",
+            "search": {
+                "label": "Sök bland frågorna",
+                "note": "t.ex. hund, båt, avboka",
+                "text": "Ingen fråga matchar det du sökte på.",
+                "sub": "Visa alla frågor"
+            },
+            "place": {
+                "eyebrow": "Vanligaste frågan",
+                "title": "Var är min plats?",
+                "label": "Platsnummer",
+                "sub": "Visa på kartan",
+                "note": "Numret står i din bokningsbekräftelse."
+            },
+            "boat": {
+                "title": "När går skärgårdsbåten?"
+            },
+            "topics": [
+                {
+                    "id": "plats",
+                    "title": "På plats"
+                },
+                {
+                    "id": "boka",
+                    "title": "Boka och betala"
+                },
+                {
+                    "id": "boende",
+                    "title": "Stugor och rum"
+                },
+                {
+                    "id": "camping",
+                    "title": "Camping"
+                },
+                {
+                    "id": "akt",
+                    "title": "Aktiviteter"
+                }
+            ],
+            "label": "Alla frågor",
+            "note": "Från sidan",
+            "items": [
+                {
+                    "topic": "plats",
+                    "page": "omradeskarta",
+                    "q": "Var är min plats?",
+                    "a": "Skriv platsnumret i rutan överst på den här sidan eller på Hitta på området, så visas platsen på kartan. Numret står i din bokningsbekräftelse."
+                },
+                {
+                    "topic": "plats",
+                    "page": "skargardstrafiken",
+                    "q": "När går skärgårdsbåten till stan?",
+                    "a": "Under sommaren går Hop-on Hop-off från Dragsö flera gånger om dagen. Tiderna står överst på den här sidan, och alla tidtabeller finns på Skärgårdstrafiken. En kort tur till stan kostar 32 kr för vuxen."
+                },
+                {
+                    "topic": "boka",
+                    "page": "infor-ankomst",
+                    "q": "Vad ska jag ha med till incheckningen?",
+                    "a": "Har du campingplats, ha Camping Key Europe, Camping-ID eller legitimation redo när du checkar in."
+                },
+                {
+                    "topic": "boka",
+                    "page": "bokningsregler",
+                    "q": "När ska allt vara betalt?",
+                    "a": "Vid förhandsbokning betalas hela beloppet senast 30 dagar före ankomst."
+                },
+                {
+                    "topic": "boende",
+                    "page": "bokningsregler",
+                    "q": "När kan vi checka in och ut?",
+                    "a": "Incheckning från 15:00. Utcheckning senast 13:00 från campingplatser och 12:00 från stugor och rum, eller 10:00 om du har lagt till slutstädning."
+                },
+                {
+                    "topic": "boende",
+                    "page": "boende",
+                    "q": "Får vi ta med hund i stugan?",
+                    "a": "I vissa stugor. Under Husdjur på varje stugsida står vilka."
+                },
+                {
+                    "topic": "boende",
+                    "page": "bokningsregler",
+                    "q": "Ingår lakan och handdukar?",
+                    "a": "Nej, men du kan hyra ett set med lakan och handduk för 160 kr. Täcken och kuddar finns i stugan."
+                },
+                {
+                    "topic": "camping",
+                    "page": "bokningsregler",
+                    "q": "Hur många bilar får vi ha vid platsen?",
+                    "a": "En bil per incheckad plats eller stuga, två per stuga i Världsarvsbyn och Örlogsbyn. Extra bilar står på gästparkeringen utanför campingområdet."
+                },
+                {
+                    "topic": "camping",
+                    "page": "platsstorlekar",
+                    "q": "Får husvagnen plats?",
+                    "a": "Platserna varierar i storlek. Orange zon är för mindre husvagnar och husbilar. Se Platsstorlekar, eller kontakta oss så hittar vi rätt plats."
+                },
+                {
+                    "topic": "akt",
+                    "page": "bastuflotte",
+                    "q": "Får vi ta med egen dryck till bastuflotten?",
+                    "a": "Ja, men inga glasflaskor i badet eller bastun. Det finns plastglas att använda."
+                },
+                {
+                    "topic": "akt",
+                    "page": "bastuflotte",
+                    "q": "Kan vi avboka bastuflotten?",
+                    "a": "Fri avbokning fram till 15 dagar innan. Från 14 dagar och fram till dagen före får ni tillbaka 50 % (avboka senast kl. 16:00). Senare än så återbetalas inget."
+                }
+            ]
         }
     },
     "footer": {
