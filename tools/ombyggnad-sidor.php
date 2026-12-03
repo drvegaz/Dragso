@@ -395,4 +395,60 @@ return fn(callable $T) => [
          'Kostenlose Stornierung bis 15 Tage vorher. Ab 14 Tagen bis zum Vortag erhalten Sie 50 % zurück (Stornierung bis 16:00). Danach wird nichts erstattet.')],
     ],
   ],
+
+  // ---------- Bo hos oss (boende.php, omgjord) ----------
+  // Stugkorten är kvar i pages.boende.groups. Filtret läser stugsidornas faktarutor (Bäddar, Dusch & WC, Husdjur),
+  // zonerna läses från Camping (pages.camping.zones), husbilstexten från Ställplatser (pages.stallplatser.lead).
+  'pages.boende.eyebrow' => $T('Bo hos oss', 'Stay with us', 'Übernachten'),
+  'pages.boende.intro' => $T('Stuga, tält eller husbil. Havet runt hörnet.', 'Cabin, tent or motorhome. The sea around the corner.', 'Hütte, Zelt oder Wohnmobil. Das Meer gleich um die Ecke.'),
+  'pages.boende.image' => 'assets/img/orlogsbyn.jpg',
+  'pages.boende.imageAlt' => $T('Örlogsbyns röda stugor från ovan', 'Örlogsbyn’s red cabins from above', 'Die roten Hütten von Örlogsbyn von oben'),
+  'pages.boende.search' => [
+    'title' => $T('Se vad som är ledigt', 'See what’s available', 'Sehen, was frei ist'),
+    'label' => $T('Visa lediga', 'Show available', 'Freie anzeigen'),
+  ],
+  // {antal} och {pris} räknas fram ur stugkorten.
+  'pages.boende.ways' => [
+    ['anchor' => 'stugor', 'name' => $T('Stugor och rum', 'Cabins and rooms', 'Hütten und Zimmer'), 'text' => $T('{antal} sorter, från {pris} kr/natt', '{antal} types, from SEK {pris}/night', '{antal} Arten, ab {pris} SEK/Nacht'), 'image' => 'assets/img/stugsvit.jpg', 'imageAlt' => ''],
+    ['anchor' => 'camping', 'name' => $T('Camping', 'Camping', 'Camping'), 'text' => $T('290 platser, tält från 230 kr', '290 pitches, tents from SEK 230', '290 Plätze, Zelte ab 230 SEK'), 'image' => 'assets/img/camping-trad.jpg', 'imageAlt' => ''],
+    ['anchor' => 'husbil', 'name' => $T('Ställplats husbil', 'Motorhome pitch', 'Wohnmobilstellplatz'), 'text' => $T('Vid vattnet eller i grönskan', 'By the water or among the trees', 'Am Wasser oder im Grünen'), 'image' => 'assets/img/stallplats.jpg', 'imageAlt' => ''],
+  ],
+  'pages.boende.cabins' => [
+    'eyebrow' => $T('Stugor och rum', 'Cabins and rooms', 'Hütten und Zimmer'),
+    'title' => $T('Hitta stugan som passar er', 'Find the cabin that suits you', 'Finden Sie die passende Hütte'),
+    'label' => $T('Hur många är ni?', 'How many are you?', 'Wie viele sind Sie?'),
+    'list' => [$T('Dusch och toalett i stugan', 'Shower and toilet in the cabin', 'Dusche und WC in der Hütte'), $T('Husdjur med', 'Bringing pets', 'Mit Haustier')],
+    'note' => $T('{antal} av {totalt} stugor', '{antal} of {totalt} cabins', '{antal} von {totalt} Hütten'),
+    'text' => $T('Ingen stuga passar alla valen. Prova med färre, eller ring oss så hittar vi något.', 'No cabin matches all your choices. Try fewer, or call us and we’ll find something.', 'Keine Hütte passt zu allen Angaben. Versuchen Sie es mit weniger, oder rufen Sie uns an, dann finden wir etwas.'),
+    'sub' => $T('Visa alla stugor', 'Show all cabins', 'Alle Hütten anzeigen'),
+    'tag' => $T('dusch och WC', 'shower and WC', 'Dusche und WC'),
+  ],
+  'pages.boende.campingPart' => [
+    'eyebrow' => $T('Camping', 'Camping', 'Camping'),
+    'title' => $T('Välj zon efter läge. Zonen styr priset.', 'Choose a zone by location. The zone sets the price.', 'Wählen Sie die Zone nach Lage. Die Zone bestimmt den Preis.'),
+    'text' => $T('Campingen går som ett U runt ön, på små fält. Västra sidan är lummig, den östra har utsikt över Karlskrona. Du väljer din egen plats på kartan när du bokar.',
+      'The campsite runs in a U around the island, in small fields. The west side is leafy, the east side looks out over Karlskrona. You choose your own pitch on the map when you book.',
+      'Der Campingplatz zieht sich in U-Form um die Insel, in kleinen Feldern. Die Westseite ist grün, die Ostseite blickt auf Karlskrona. Ihren Platz wählen Sie bei der Buchung auf der Karte.'),
+    'label' => $T('Se lediga platser på kartan', 'See available pitches on the map', 'Freie Plätze auf der Karte'),
+    'sub' => $T('Priser och platsstorlekar', 'Prices and pitch sizes', 'Preise und Platzgrößen'),
+    'image' => 'assets/img/camping-trad.jpg',
+    'imageAlt' => $T('Husvagn under höga träd vid vattnet', 'A caravan under tall trees by the water', 'Ein Wohnwagen unter hohen Bäumen am Wasser'),
+  ],
+  'pages.boende.motorhome' => [
+    'eyebrow' => $T('Ställplats för husbil', 'Motorhome pitches', 'Wohnmobilstellplätze'),
+    'title' => $T('På väg genom Blekinge? Stanna på ön.', 'Passing through Blekinge? Stop on the island.', 'Unterwegs durch Blekinge? Bleiben Sie auf der Insel.'),
+    'label' => $T('Lediga platser i kväll', 'Available pitches tonight', 'Heute freie Plätze'),
+    'sub' => $T('Om ställplatserna', 'About the motorhome pitches', 'Über die Stellplätze'),
+  ],
+  'pages.boende.know' => [
+    'title' => $T('Bra att veta innan du bokar', 'Good to know before you book', 'Gut zu wissen vor der Buchung'),
+    'items' => [
+      ['value' => '15:00', 'text' => $T('Incheckning. Utcheckning 12:00 i stuga, 13:00 på camping.', 'Check-in. Check-out 12:00 from cabins, 13:00 from pitches.', 'Check-in. Check-out 12:00 aus Hütten, 13:00 von Stellplätzen.')],
+      ['value' => $T('40 kr', 'SEK 40', '40 SEK'), 'text' => $T('Bokningsavgift när du bokar online (80 kr annars).', 'Booking fee when you book online (SEK 80 otherwise).', 'Buchungsgebühr bei Online-Buchung (sonst 80 SEK).')],
+      ['value' => $T('200 kr', 'SEK 200', '200 SEK'), 'text' => $T('Avbeställningsskydd online, per enhet.', 'Cancellation cover online, per unit.', 'Stornoschutz online, pro Einheit.')],
+      ['value' => $T('30 dagar', '30 days', '30 Tage'), 'text' => $T('före ankomst betalar du det som är kvar.', 'before arrival you pay the rest.', 'vor Ankunft zahlen Sie den Rest.')],
+    ],
+    // Länkarna: sidornas namn.
+    'pages' => ['bokningsregler', 'avbokning', 'paket-erbjudanden'],
+  ],
 ];

@@ -1622,3 +1622,64 @@ html { scroll-behavior: smooth; }
   .fragor-sok { flex-basis: 100%; }
   .fragor-innehall { gap: 28px; padding-top: 20px; }
 }
+
+/* ===== Ombyggnaden, fas 2: Bo hos oss (boende.php, förslaget BoHosOss/BoHosOssMobil) ===== */
+.bo-topp .wrap { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-block: clamp(72px, 10vw, 128px) 40px; }
+.bo-topp h1 { font-size: clamp(2.2rem, 4.6vw, 4rem); line-height: 1.04; max-width: 18ch; }
+.bo-sok { display: grid; grid-template-columns: repeat(2, minmax(0, 1.3fr)) repeat(2, minmax(0, .8fr)) auto; gap: 12px; align-items: end;
+  background: var(--paper); color: var(--ink); border-radius: var(--r-lg); padding: 18px; max-width: 980px; }
+.bo-sok label { display: grid; gap: 4px; font-weight: 600; font-size: 0.9rem; }
+.bo-sok input, .bo-sok select { min-height: 48px; padding: 0 12px; border: 1px solid var(--line); border-radius: var(--r); font: inherit; font-weight: 400; font-size: 1rem; background: var(--paper); color: var(--ink); width: 100%; }
+.bo-sok .btn { min-height: 48px; justify-content: center; }
+.bo-vagar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding-block: 32px 8px; }
+.bo-vagar a { display: flex; gap: 14px; align-items: center; padding: 12px; border: 1px solid var(--line); border-radius: var(--r-lg); color: var(--ink); text-decoration: none; transition: border-color .2s; }
+.bo-vagar a:hover { border-color: var(--hav); }
+.bo-vagar img { width: 88px; height: 72px; object-fit: cover; border-radius: var(--r); flex: none; }
+.bo-vagar a > span { display: grid; gap: 2px; }
+.bo-vagar b { font: 600 1.2rem var(--f-display); }
+.bo-vagar a > span > span { color: var(--muted); font-size: 0.92rem; line-height: 1.35; }
+.bo-antal { margin: 0; color: var(--muted); font-weight: 600; }
+.bo-filter { display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: center; margin: -8px 0 28px; }
+.bo-filter .chips { margin: 0; align-items: center; }
+.bo-filter .chips > span { font-weight: 700; margin-right: 4px; white-space: nowrap; }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.stuga[hidden] { display: none; }
+.stuga-bild { position: relative; display: block; }
+.storlek { position: absolute; top: 10px; left: 10px; background: var(--paper); color: var(--ink); font: 500 0.85rem var(--f-data); padding: 3px 9px; border-radius: 99px; }
+.stuga .rad .pris { font: 400 0.88rem var(--f-data); color: var(--hav); }
+.stuga .stuga-text { color: var(--muted); font-size: 0.95rem; line-height: 1.4; }
+.stuga .stuga-fakta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; color: var(--ink); font-size: 0.82rem; }
+.stuga .stuga-fakta span { font-size: 0.82rem; line-height: 1.4; padding: 3px 10px; border-radius: 99px; background: var(--block); color: var(--ink); }
+.bo-tomt { margin-top: 8px; }
+.bo-camping, .bo-husbil { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
+.bo-camping h2, .bo-husbil h2 { margin-block: 6px 12px; }
+.zonlista { list-style: none; padding: 0; margin: 24px 0; display: grid; border-top: 1px solid var(--line); }
+.zonlista li { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.zonlista li > span:nth-child(2) { display: grid; }
+.zonlista small { color: var(--muted); font-size: 0.9rem; line-height: 1.35; }
+.zonlista .pris { white-space: nowrap; font-size: 0.92rem; color: var(--muted); text-align: right; }
+.zonprick { width: 14px; height: 14px; border-radius: 50%; }
+.bo-camping-bild { position: relative; }
+.bo-camping-bild img, .bo-husbil > img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-lg); }
+.bo-talt { position: absolute; left: 16px; right: 16px; bottom: 16px; display: grid; gap: 2px; background: var(--paper); color: var(--ink); padding: 14px 18px; border-radius: var(--r-lg); max-width: 360px; }
+.bo-talt b { font: 600 1.2rem var(--f-display); }
+.bo-talt small { color: var(--muted); font-size: 0.9rem; }
+.bo-veta { margin-bottom: 24px; }
+.bo-lankar { margin: 0; }
+.bo-lankar a { font-weight: 600; }
+@media (max-width: 900px) {
+  .bo-sok { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bo-sok .btn { grid-column: 1 / -1; }
+  .bo-vagar { grid-template-columns: 1fr; padding-top: 20px; }
+  .bo-camping, .bo-husbil { grid-template-columns: 1fr; }
+  .bo-husbil > img { order: 2; }
+}
+@media (max-width: 700px) {
+  .bo-topp .wrap { padding-block: 48px 24px; }
+  .bo-sok { padding: 14px; }
+  .bo-filter { gap: 8px; }
+  .bo-filter .chips { flex-wrap: nowrap; overflow-x: auto; width: calc(100% + 2 * var(--kant)); margin-inline: calc(-1 * var(--kant)); padding: 0 var(--kant) 4px; }
+  .bo-filter .chip { flex: none; white-space: nowrap; }
+  .bo-talt { position: static; margin-top: 12px; max-width: none; border: 1px solid var(--line); }
+}
+.bo-topp .crumbs, .bo-topp .crumbs a { color: rgba(255,255,255,.88); margin: 0; }

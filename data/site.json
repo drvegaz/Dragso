@@ -620,6 +620,91 @@
                         "href": "foretagsboende"
                     }
                 ]
+            },
+            "eyebrow": "Bo hos oss",
+            "intro": "Stuga, tält eller husbil. Havet runt hörnet.",
+            "image": "assets/img/orlogsbyn.jpg",
+            "imageAlt": "Örlogsbyns röda stugor från ovan",
+            "search": {
+                "title": "Se vad som är ledigt",
+                "label": "Visa lediga"
+            },
+            "ways": [
+                {
+                    "anchor": "stugor",
+                    "name": "Stugor och rum",
+                    "text": "{antal} sorter, från {pris} kr/natt",
+                    "image": "assets/img/stugsvit.jpg",
+                    "imageAlt": ""
+                },
+                {
+                    "anchor": "camping",
+                    "name": "Camping",
+                    "text": "290 platser, tält från 230 kr",
+                    "image": "assets/img/camping-trad.jpg",
+                    "imageAlt": ""
+                },
+                {
+                    "anchor": "husbil",
+                    "name": "Ställplats husbil",
+                    "text": "Vid vattnet eller i grönskan",
+                    "image": "assets/img/stallplats.jpg",
+                    "imageAlt": ""
+                }
+            ],
+            "cabins": {
+                "eyebrow": "Stugor och rum",
+                "title": "Hitta stugan som passar er",
+                "label": "Hur många är ni?",
+                "list": [
+                    "Dusch och toalett i stugan",
+                    "Husdjur med"
+                ],
+                "note": "{antal} av {totalt} stugor",
+                "text": "Ingen stuga passar alla valen. Prova med färre, eller ring oss så hittar vi något.",
+                "sub": "Visa alla stugor",
+                "tag": "dusch och WC"
+            },
+            "campingPart": {
+                "eyebrow": "Camping",
+                "title": "Välj zon efter läge. Zonen styr priset.",
+                "text": "Campingen går som ett U runt ön, på små fält. Västra sidan är lummig, den östra har utsikt över Karlskrona. Du väljer din egen plats på kartan när du bokar.",
+                "label": "Se lediga platser på kartan",
+                "sub": "Priser och platsstorlekar",
+                "image": "assets/img/camping-trad.jpg",
+                "imageAlt": "Husvagn under höga träd vid vattnet"
+            },
+            "motorhome": {
+                "eyebrow": "Ställplats för husbil",
+                "title": "På väg genom Blekinge? Stanna på ön.",
+                "label": "Lediga platser i kväll",
+                "sub": "Om ställplatserna"
+            },
+            "know": {
+                "title": "Bra att veta innan du bokar",
+                "items": [
+                    {
+                        "value": "15:00",
+                        "text": "Incheckning. Utcheckning 12:00 i stuga, 13:00 på camping."
+                    },
+                    {
+                        "value": "40 kr",
+                        "text": "Bokningsavgift när du bokar online (80 kr annars)."
+                    },
+                    {
+                        "value": "200 kr",
+                        "text": "Avbeställningsskydd online, per enhet."
+                    },
+                    {
+                        "value": "30 dagar",
+                        "text": "före ankomst betalar du det som är kvar."
+                    }
+                ],
+                "pages": [
+                    "bokningsregler",
+                    "avbokning",
+                    "paket-erbjudanden"
+                ]
             }
         },
         "orlogsbyn": {
