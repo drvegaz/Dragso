@@ -275,6 +275,192 @@
                         "href": "restaurang-butik"
                     }
                 ]
+            },
+            "doors": {
+                "title": "Vad vill du göra?",
+                "items": [
+                    {
+                        "eyebrow": "Planerar du?",
+                        "name": "Bo hos oss",
+                        "text": "Stugor, camping och ställplatser. Se priser och lediga datum.",
+                        "label": "Välj boende →",
+                        "page": "boende",
+                        "image": "assets/img/orlogsbyn.jpg",
+                        "imageAlt": ""
+                    },
+                    {
+                        "eyebrow": "Är du här nu?",
+                        "name": "På plats",
+                        "text": "Karta, din plats, öppettider, restaurangen och wifi.",
+                        "label": "Till gästsidan →",
+                        "page": "pa-plats",
+                        "image": "assets/img/brygga.jpg",
+                        "imageAlt": ""
+                    },
+                    {
+                        "eyebrow": "Bara över dagen?",
+                        "name": "Upplev Dragsö",
+                        "text": "Minigolf, bastuflotte, kajak och båt. Ingen övernattning behövs.",
+                        "label": "Se vad du kan göra →",
+                        "page": "over-dagen",
+                        "image": "assets/img/kajaker.jpg",
+                        "imageAlt": ""
+                    },
+                    {
+                        "eyebrow": "Husbil i kväll?",
+                        "name": "Lediga platser nu",
+                        "text": "Se vilka platser som är lediga i natt, på kartan, och boka direkt.",
+                        "label": "Visa lediga i kväll →",
+                        "page": "lediga-platser",
+                        "image": "assets/img/stallplats.jpg",
+                        "imageAlt": ""
+                    }
+                ]
+            },
+            "stays": {
+                "eyebrow": "För dig som planerar",
+                "title": "Var vill du sova?",
+                "label": "Se lediga datum",
+                "page": "lediga-platser",
+                "cards": [
+                    {
+                        "page": "orlogsbyn",
+                        "text": "44 m², 4 + 2 bäddar, dusch och kök"
+                    },
+                    {
+                        "page": "stugsviter",
+                        "text": "36 m², egna teman, golvvärme"
+                    },
+                    {
+                        "page": "camping",
+                        "value": "290 platser",
+                        "text": "Fem zoner, de flesta nära havet"
+                    },
+                    {
+                        "page": "stallplatser",
+                        "text": "Servicehus och tömningsstation"
+                    }
+                ],
+                "more": {
+                    "text": "Fler stugor: Världsarvsbyn, Fiskebyn, Skärgårdsbyn, Strandstugan, Dragsöstugan och vandrarhemsrum.",
+                    "label": "Se allt boende"
+                }
+            },
+            "day": {
+                "eyebrow": "Över dagen, för alla",
+                "title": "Du behöver inte bo här för att vara här.",
+                "text": "Ta båten eller cykeln ut till ön, spela 18 hål världsarv i miniatyr, hyr en kajak eller avsluta dagen på bastuflotten.",
+                "image": "assets/img/badtunna.jpg",
+                "imageAlt": "Badtunnan på bastuflotten",
+                "boat": {
+                    "value": "32 kr",
+                    "name": "Skärgårdsbåten från stan",
+                    "text": "Hop-on Hop-off, sommartid",
+                    "page": "skargardstrafiken"
+                },
+                "rows": [
+                    {
+                        "page": "aventyrsminigolf",
+                        "name": "Äventyrsminigolf",
+                        "note": "18 hål",
+                        "value": "80 kr"
+                    },
+                    {
+                        "page": "biljardgolf",
+                        "name": "Biljardgolf",
+                        "note": "kombo med minigolf 130 kr",
+                        "value": "70 kr"
+                    },
+                    {
+                        "page": "bastuflotte",
+                        "name": "Bastuflotte",
+                        "note": "3 timmar, upp till 11 pers",
+                        "value": "2 800 kr"
+                    },
+                    {
+                        "page": "kajak",
+                        "name": "Kajak",
+                        "note": "singel, heldag",
+                        "value": "300 kr"
+                    },
+                    {
+                        "page": "motorbat",
+                        "name": "Motorbåt",
+                        "note": "heldag, upp till 50 hk",
+                        "value": "från 1 390 kr"
+                    }
+                ],
+                "label": "Planera en dag på Dragsö",
+                "page": "over-dagen"
+            },
+            "onsite": {
+                "eyebrow": "Redan på ön?",
+                "title": "Allt du behöver under vistelsen, i mobilen.",
+                "text": "Var ligger plats 612? När öppnar restaurangen? Vad heter wifi-nätet? Svaren finns på en sida, utan att du behöver ringa.",
+                "list": [
+                    "Hitta din plats med numret",
+                    "Öppet i dag, på en rad",
+                    "Restaurang Havsviken och kiosken",
+                    "Wifi: Cloud Dragso FREE",
+                    "Felanmälan med en bild",
+                    "Veckans sommarprogram"
+                ],
+                "label": "Öppna På plats",
+                "page": "pa-plats",
+                "image": "assets/img/brygga.jpg",
+                "imageAlt": ""
+            },
+            "year": {
+                "eyebrow": "Under året",
+                "title": "Ön har säsonger. Var med på dem.",
+                "items": [
+                    {
+                        "tag": "Mars–april",
+                        "name": "Påsklov",
+                        "page": "pasklov"
+                    },
+                    {
+                        "tag": "Juni",
+                        "name": "Midsommar",
+                        "page": "midsommar"
+                    },
+                    {
+                        "tag": "Oktober",
+                        "name": "Halloweek",
+                        "href": "https://halloweek.se/"
+                    },
+                    {
+                        "tag": "December",
+                        "name": "Jul & nyår",
+                        "page": "jul-nyar"
+                    }
+                ]
+            },
+            "groups": {
+                "title": "Grupp, förening eller företag?",
+                "text": "Konferens, event, företagsboende, seniorläger och föreningsresor. Vi sätter ihop ett paket.",
+                "items": [
+                    {
+                        "page": "konferens",
+                        "label": "Konferens"
+                    },
+                    {
+                        "page": "event",
+                        "label": "Event"
+                    },
+                    {
+                        "page": "foretagsboende",
+                        "label": "Företagsboende"
+                    },
+                    {
+                        "page": "for-forening",
+                        "label": "Föreningar"
+                    },
+                    {
+                        "page": "seniorlager",
+                        "label": "Seniorläger"
+                    }
+                ]
             }
         },
         "boende": {
