@@ -30,7 +30,7 @@ if ($withForm) {
         <div><dt><?= dr_t('ui.emailLabel') ?></dt><dd><a href="mailto:<?= dr_t('contact.email') ?>"<?= dr_attr('contact.email') ?>><?= dr_t('contact.email') ?></a></dd></div>
         <div><dt><?= dr_t('ui.addressLabel') ?></dt><dd<?= dr_attr('contact.address', true) ?>><?= dr_t('contact.address', true) ?></dd></div>
       </dl>
-      <?php $hoursUtanKontakt = true; require __DIR__ . '/includes/partials/hours.php'; ?>
+      <?php $hoursUtanKontakt = true; $hoursVilka = 'alla'; require __DIR__ . '/includes/partials/hours.php'; ?>
       <?= dr_text("$p.note", 'p', ' class="aside-note"') ?>
     </aside>
 

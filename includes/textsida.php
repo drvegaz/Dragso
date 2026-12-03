@@ -3,6 +3,9 @@
 //   <?php $sida = 'kajak'; require __DIR__ . '/includes/textsida.php';
 // Innehållet i pages.<sida>: title, seoTitle (Google-titel, ändras med knappen Google i redigeringsläget), summary,
 // image/imageAlt, sections [{ title, body, image?, imageAlt? }], gallery [{ image, imageAlt }], links [{ label, href }].
+// Avsnitten är block (cms-core-modulen block, 2026-12-03): Andreas lägger till, flyttar och tar bort dem i redigeringsläget.
+// type saknas eller text = rubrik och text, bild = bild med text, knappar = links [{ label, href }] som knappar,
+// oppettider = tiderna från modulen Öppettider (partials/hours.php).
 // Ett avsnitt med image (t.ex. en affisch, Skattjakt 2026-12-02) visar bilden överst i avsnittet; klick öppnar bildvisaren.
 // Adressen kommer från includes/sidor.php (samma som i WordPress, t.ex. /aktiviteter/sommarprogram).
 // I texten (body): tom rad = nytt stycke, rader som börjar med "• " = lista, rader med " | " mellan delarna = tabell.
@@ -11,6 +14,7 @@ $sidor = require __DIR__ . '/sidor.php';
 if (isset($sidor[$sida]) && !defined('CMS_PAGE')) define('CMS_PAGE', $sidor[$sida]['path']);
 require __DIR__ . '/site.php';
 $p = "pages.$sida";
+$edit = isset($_GET['edit']);
 $c = (array)dr_get($p);
 $parent = $sidor[$sida]['parent'] ?? '';
 $gallery = array_filter((array)($c['gallery'] ?? []), fn($g) => ($g['image'] ?? '') !== '');
@@ -69,15 +73,29 @@ foreach ($gallery as $i => $g) { $idx[$i] = count($photos); $photos[] = ['src' =
       <?php if (($c['image'] ?? '') !== '' && !$heroWide): ?>
       <button type="button" class="sida-bild sida-bild-topp" data-bild="0"><?= dr_img("$p.image", '', false, '(max-width: 920px) 100vw, 1000px') ?></button>
       <?php endif; ?>
-      <?php foreach ((array)($c['sections'] ?? []) as $i => $s): $s_ = "$p.sections.$i"; ?>
-      <section<?= isset($secIdx[$i]) ? ' class="sida-avsnitt-bild"' : '' ?>>
+      <div class="sida-avsnitt"<?= $edit ? ' data-cms-blocks="' . h("$p.sections") . '"' : '' ?>>
+      <?php foreach ((array)($c['sections'] ?? []) as $i => $s): $s_ = "$p.sections.$i"; $typ = $s['type'] ?? 'text'; ?>
+      <section<?= isset($secIdx[$i]) ? ' class="sida-avsnitt-bild"' : '' ?><?= $edit ? " data-cms-block=\"$i\"" : '' ?>>
         <?php if (($s['title'] ?? '') !== ''): ?><?= dr_text("$s_.title", 'h2') ?><?php endif; ?>
+        <?php if ($typ === 'knappar'): ?>
+        <div class="knapp-rad"<?= $edit ? ' data-cms-buttons="' . h("$s_.links") . '"' : '' ?>>
+          <?php foreach ((array)($s['links'] ?? []) as $j => $l): $mal = dr_text_href((string)($l['href'] ?? '')); if (!$mal && !$edit) continue; ?>
+          <a class="btn <?= $j === 0 ? 'btn-boka' : 'btn-ghost' ?>" href="<?= h($mal[0] ?? '#') ?>"<?= !empty($mal[1]) ? ' target="_blank" rel="noopener"' : '' ?><?= $edit ? " data-cms-button=\"$j\"" : '' ?>><?= dr_t("$s_.links.$j.label") ?></a>
+          <?php endforeach; ?>
+        </div>
+        <?php elseif ($typ === 'oppettider'): ?>
+        <div class="avsnitt-tider"><?php $hoursUtanKontakt = true; $hoursVilka = ($s['grupp'] ?? '') !== '' ? $s['grupp'] : 'alla'; $hoursUtanGruppnamn = $hoursVilka !== 'alla' && ($s['title'] ?? '') !== ''; require __DIR__ . '/partials/hours.php'; ?></div>
+        <?php else: ?>
         <?php if (isset($secIdx[$i])): ?>
         <button type="button" class="sida-bild" data-bild="<?= $secIdx[$i] ?>"><?= dr_img("$s_.image", '', true, '(max-width: 920px) 100vw, 1000px') ?></button>
         <?php endif; ?>
+        <?php if (($s['body'] ?? '') !== '' || $edit): ?>
         <div class="prose"<?= dr_attr("$s_.body", true) ?> data-cms-links><?= dr_body_html($i === 0 ? $skipDup((string)($s['body'] ?? '')) : (string)($s['body'] ?? '')) ?></div>
+        <?php endif; ?>
+        <?php endif; ?>
       </section>
       <?php endforeach; ?>
+      </div>
       <?php if ($gallery || isset($_GET['edit'])): // data-cms-gallery: knappen "Ändra bilderna" i redigeringsläget ?>
       <section>
         <div class="bild-rutor" data-cms-gallery="<?= h("$p.gallery") ?>">

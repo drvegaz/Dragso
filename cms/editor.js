@@ -29,6 +29,9 @@
   let group = null;       // satt medan en åtgärd gör flera ändringar (t.ex. ny bild + dess beskrivning)
   const together = (fn) => { group = Date.now() + Math.random(); try { fn(); } finally { group = null; } };
   let editing = null;     // pågående inline-redigering
+  // Utkastet på servern (1.25): sparat men inte publicerat. draftVer = dess version, savedSig = de opublicerade
+  // ändringarna som de såg ut när de sparades. Skiljer sig pending() från det finns det ändringar som inte är sparade.
+  let draftVer = null, savedSig = '[]', saving = false;
   let pop = null;         // öppen popover
 
   // ---- Sökvägar i window.SITE ----
@@ -46,7 +49,7 @@
     else if (body) { opts.headers['Content-Type'] = 'application/json'; opts.body = JSON.stringify(body); }
     const r = await fetch(API + '?action=' + action, opts);
     const d = await r.json().catch(() => ({ error: 'Oväntat svar från servern.' }));
-    if (!r.ok) { const e = new Error(d.error || 'Något gick fel.'); e.status = r.status; throw e; }
+    if (!r.ok) { const e = new Error(d.error || 'Något gick fel.'); e.status = r.status; e.kind = d.kind; throw e; }
     return d;
   }
 
@@ -54,7 +57,9 @@
   function change(path, old, val) {
     if (old === val) return;
     set(path, val);
-    undo.push(group ? { path, old, val, g: group } : { path, old, val });
+    // Kopior: en lista (t.ex. avsnitten) ändras annars i ångra-listan när en text i den ändras efteråt.
+    const cp = (v) => v !== null && typeof v === 'object' ? JSON.parse(JSON.stringify(v)) : v;
+    undo.push(group ? { path, old: cp(old), val: cp(val), g: group } : { path, old: cp(old), val: cp(val) });
     saveDraft();
     rerender();
     updateBar();
@@ -79,6 +84,7 @@
     const groups = new Set(undo.filter(u => u.path === path && u.g).map(u => u.g));
     const others = [...new Set(undo.filter(u => u.path !== path && groups.has(u.g)).map(u => u.path))];
     set(path, first.old);
+    const reload = blockStructure(path);
     undo = undo.filter(u => u.path !== path && !u.path.startsWith(path + '.'));
     for (const o of others) {
       const i = undo.findIndex(u => u.path === o && groups.has(u.g));
@@ -89,28 +95,7 @@
     saveDraft();
     rerender();
     updateBar();
-  }
-
-  // Lägg ändringarna ovanpå en nyare version av webbplatsen (någon annan har publicerat, eller servern har ändrats).
-  // En ändring går att lägga på om fältet fortfarande har det värde det hade när ändringen gjordes (eller redan har
-  // det nya). Annars har någon annan ändrat samma fält, och då hoppas den över. Svar: de som inte gick.
-  function rebase(site, newVersion, changes) {
-    window.SITE = site;
-    version = newVersion;
-    const kept = [], lost = [];
-    for (const c of changes) {
-      let cur;
-      try { cur = JSON.stringify(get(c.path)); } catch (e) { cur = undefined; }
-      if (cur !== undefined && (cur === JSON.stringify(c.old) || cur === JSON.stringify(c.val))) {
-        set(c.path, c.val);
-        kept.push({ path: c.path, old: c.old, val: c.val });
-      } else lost.push(c);
-    }
-    undo = kept;
-    saveDraft();
-    rerender();
-    updateBar();
-    return lost;
+    if (reload) saveAndReload('Ångrat');
   }
 
   function undoLast() {
@@ -122,33 +107,126 @@
     saveDraft();
     rerender();
     updateBar();
+    if (blockStructure(u.path)) return saveAndReload('Ångrade senaste ändringen');
     toast('Ångrade senaste ändringen');
   }
 
+  const sig = () => JSON.stringify(pending());
+  const dirty = () => sig() !== savedSig;
+
+  // Ändringar som inte är sparade på servern ligger också i webbläsaren (localStorage), om fliken stängs.
   function saveDraft() {
     try {
-      if (undo.length) localStorage.setItem(DRAFT_KEY, JSON.stringify({ base: version, undo }));
+      if (dirty()) localStorage.setItem(DRAFT_KEY, JSON.stringify({ base: version, draft: draftVer, undo }));
       else localStorage.removeItem(DRAFT_KEY);
     } catch (e) { /* privat läge e.d. – utkast är bara en bekvämlighet */ }
   }
 
+  // Lägg ändringar ovanpå window.SITE, en i taget (1.25). En ändring tas med om fältet har värdet det hade när
+  // ändringen gjordes; har det redan det nya hoppas den över, och har någon annan ändrat fältet går den inte. Svar: de som inte gick.
+  function replay(entries) {
+    const lost = [];
+    for (const c of entries) {
+      let cur;
+      try { cur = get(c.path); } catch (e) { lost.push(c); continue; }
+      const curS = JSON.stringify(cur ?? null);
+      if (curS === JSON.stringify(c.val ?? null)) continue;
+      const fits = curS === JSON.stringify(c.old ?? null) || (cur === undefined && Array.isArray(c.old) && !c.old.length);
+      if (!fits) { lost.push(c); continue; }
+      try { set(c.path, clone(c.val)); } catch (e) { lost.push(c); continue; }
+      undo.push({ path: c.path, old: c.old, val: c.val });
+    }
+    return lost;
+  }
+
+  // Det publicerade och utkastet från servern (api load). Svar: utkastets ändringar som inte gick att lägga på.
+  function applyLoad(d) {
+    window.SITE = d.site;
+    version = d.version;
+    undo = [];
+    draftVer = d.draft ? d.draft.version : null;
+    const lost = d.draft ? replay(d.draft.changes) : [];
+    savedSig = sig();
+    return lost;
+  }
+
+  // Hämta det senaste från servern (någon annan har publicerat eller sparat) och lägg mina ändringar ovanpå.
+  async function refresh() {
+    const mine = undo.slice();
+    applyLoad(await api('load'));
+    const lost = replay(mine);
+    saveDraft();
+    rerender();
+    updateBar();
+    return lost;
+  }
+  const lostMsg = (lost) => 'Någon annan har ändrat samma sak som du: ' + [...new Set(lost.map(c => describe(c.path).label))].join(', ')
+    + '. Dina övriga ändringar ligger kvar – kontrollera dem och försök igen.';
+
+  // Spara utan att publicera (1.25). quiet = ingen bekräftelse (t.ex. innan sidan byts). Kastar fel vidare.
+  async function saveServer(quiet) {
+    if (editing) finishInline(true);
+    // Hela ångra-listan, i ordning, så att Ångra fungerar steg för steg också efter att sidan laddats om.
+    const send = () => api('draft_save', { base: version, draft: draftVer, changes: pending().length ? undo.map(({ path, old, val }) => ({ path, old, val })) : [] });
+    let r;
+    try { r = await send(); }
+    catch (e) {
+      if (e.status !== 409) throw e;
+      const lost = await refresh();
+      if (lost.length) { showChanges(bar.querySelector('.cms-count')); throw new Error(lostMsg(lost)); }
+      r = await send();
+    }
+    draftVer = r.draft;
+    savedSig = sig();
+    saveDraft();
+    updateBar();
+    if (!quiet) toast(pending().length ? 'Sparat. Besökarna ser ändringarna först när du publicerar.' : 'Sparat.');
+  }
+  async function saveClick() {
+    if (saving) return;
+    const btn = bar.querySelector('[data-x=save]');
+    saving = true;
+    btn.disabled = true;
+    btn.textContent = 'Sparar…';
+    try { await saveServer(false); }
+    catch (e) { toast(e.status === 401 ? 'Du har blivit utloggad. Logga in i en ny flik (cms/) och spara igen – dina ändringar finns kvar här.' : 'Kunde inte spara: ' + e.message, true); }
+    finally { saving = false; updateBar(); }
+  }
+
+  // Ett meddelande (och ett ställe att visa) efter att sidan laddats om, t.ex. när ett avsnitt har lagts till.
+  const FLASH_KEY = 'cms-flash';
+  function reloadWith(msg, focus) {
+    try { sessionStorage.setItem(FLASH_KEY, JSON.stringify({ msg, focus, y: scrollY })); } catch (e) {}
+    location.reload();
+  }
+  function showFlash() {
+    let f = null;
+    try { f = JSON.parse(sessionStorage.getItem(FLASH_KEY) || 'null'); sessionStorage.removeItem(FLASH_KEY); } catch (e) { return; }
+    if (!f) return;
+    if (f.msg) toast(f.msg);
+    if (!focusBlock(f.focus, true) && typeof f.y === 'number') scrollTo(0, f.y);
+  }
+
+  // Ändringar i webbläsaren som inte hann sparas (fliken stängdes): fråga om de ska tas med.
   function restoreDraft() {
     let d = null;
     try { d = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null'); } catch (e) { return; }
     if (!d || !d.undo || !d.undo.length) return;
-    // Webbplatsen kan ha publicerats sedan utkastet sparades (av någon annan, eller från en annan flik). Förr slängdes
-    // utkastet då utan att fråga; nu läggs ändringarna ovanpå den nya versionen, utom de fält som någon annan ändrat.
-    undo = d.undo;
-    const changes = pending();
-    undo = [];
-    if (!changes.length) { try { localStorage.removeItem(DRAFT_KEY); } catch (e) {} return; }
-    const n = changes.length, word = n === 1 ? 'ändring' : 'ändringar';
-    const newer = d.base !== version ? ' Webbplatsen har publicerats sedan dess; dina ändringar läggs ovanpå den nya versionen.' : '';
-    if (!confirm('Du har ' + n + ' opublicerade ' + word + ' sedan förra gången.' + newer + ' Vill du fortsätta med dem?\n\n(Avbryt slänger dem.)')) {
-      try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
-      return;
-    }
-    const lost = rebase(window.SITE, version, changes);
+    const drop = () => { try { localStorage.removeItem(DRAFT_KEY); } catch (e) {} };
+    // Prova på en kopia: ger de något som inte redan finns (sparat på servern eller publicerat)?
+    const site0 = window.SITE, undo0 = undo;
+    window.SITE = JSON.parse(JSON.stringify(site0));
+    undo = undo0.slice();
+    replay(d.undo);
+    const adds = JSON.stringify(window.SITE) !== JSON.stringify(site0);
+    window.SITE = site0;
+    undo = undo0;
+    if (!adds) { drop(); return; }
+    if (!confirm('Du har ändringar sedan förra gången som inte är sparade. Vill du fortsätta med dem?\n\n(Avbryt slänger dem.)')) { drop(); return; }
+    const lost = replay(d.undo);
+    saveDraft();
+    rerender();
+    updateBar();
     if (lost.length) toast(lost.length + ' av ändringarna kunde inte tas med, eftersom någon annan har ändrat samma text: '
       + lost.map(c => describe(c.path).label).join(', ') + '.', true);
   }
@@ -204,6 +282,7 @@
 
   function finishInline(keep) {
     if (!editing) return;
+    if (editing.place) return editing.finish(keep);
     const { el, span, path, nodes, orig, isNum, link } = editing;
     const text = (span.isConnected ? span.textContent : editing.last).replace(/\s+/g, ' ').trim();
     editing = null;
@@ -303,40 +382,78 @@
     });
     return out;
   }
-  function startRichText(el) {
+  // Redigera på plats (1.25), som fälten i Doer: texten blir en skrivruta där den står (tunn ram, texten flyttar sig inte),
+  // utan Spara-knapp. Klick utanför, Tab eller Ctrl+Enter sparar, Esc ångrar. Text med länkar (data-cms-links) får knappen
+  // Länk under rutan. Används också för flerradig text (data-cms-multiline). Knapptexter ändras i en ruta (startPopoverText).
+  function startPlaceText(el, links, ev) {
     const path = el.dataset.cms;
     const old = get(path);
-    const box = openPop(el, `
-      <label class="cms-l">Text</label>
-      <div class="cms-in cms-rich" contenteditable="true" spellcheck="true" role="textbox" aria-multiline="true"></div>
-      <div class="cms-row cms-rich-tools"><button class="cms-btn" data-x="link" title="Gör den markerade texten till en länk">🔗 Länk</button>
-        <span class="cms-hint">Markera text och tryck Länk. Klicka på en länk för att ändra eller ta bort den.</span></div>
-      <div class="cms-rich-form" hidden>
+    const nodes = [...el.childNodes];
+    el.innerHTML = links ? richToHtml(old) : escapeHtml(String(old));
+    el.classList.add('cms-place');
+    el.contentEditable = 'true';
+    el.spellcheck = true;
+    const tools = document.createElement('div');
+    tools.className = 'cms-place-tools';
+    tools.innerHTML = `
+      <div class="cms-place-row">
+        ${links ? '<button type="button" class="cms-btn" data-x="link" title="Markera text och tryck här för att göra den till en länk">🔗 Länk</button>' : ''}
+        <span class="cms-hint">Klicka utanför för att spara · Esc ångrar</span>
+      </div>
+      ${links ? `<div class="cms-rich-form" hidden>
         <label class="cms-l">Länken går till</label>
         <select class="cms-in" data-f="page"><option value="">Välj en sida…</option>${linkPages().map(([v, l]) => `<option value="${escapeHtml(v)}">${escapeHtml(l)}</option>`).join('')}<option value="-">En annan webbplats, e-post eller telefon…</option></select>
         <input class="cms-in" data-f="url" type="text" placeholder="https://…, e-postadress eller telefonnummer" hidden>
         <p class="cms-err"></p>
-        <div class="cms-row"><button class="cms-btn cms-danger" data-x="unlink" hidden>Ta bort länken</button><span class="cms-grow"></span>
-          <button class="cms-btn" data-x="lcancel">Avbryt</button><button class="cms-btn cms-pri" data-x="lok">Klar</button></div>
-      </div>
-      <p class="cms-hint">Enter ger en ny rad. Ctrl+Enter sparar. Börja en rad med "• " för en punktlista.</p>
-      <div class="cms-row"><button class="cms-btn" data-x="cancel">Avbryt</button><button class="cms-btn cms-pri" data-x="ok">Klar</button></div>`, 520);
-    const ed = box.querySelector('.cms-rich'), form = box.querySelector('.cms-rich-form'), err = form.querySelector('.cms-err');
-    const sel = form.querySelector('[data-f=page]'), url = form.querySelector('[data-f=url]'), unlink = form.querySelector('[data-x=unlink]');
-    ed.innerHTML = richToHtml(old);
-    ed.focus();
-    const value = () => clean(richFromHtml(ed), true);
-    const update = () => { set(path, value() || old); rerender(); };
-    ed.addEventListener('input', update);
-    ed.addEventListener('keydown', (e) => {
+        <div class="cms-row"><button type="button" class="cms-btn cms-danger" data-x="unlink" hidden>Ta bort länken</button><span class="cms-grow"></span>
+          <button type="button" class="cms-btn" data-x="lcancel">Avbryt</button><button type="button" class="cms-btn cms-pri" data-x="lok">Lägg in länken</button></div>
+      </div>` : ''}`;
+    document.body.appendChild(tools);
+    const place = () => {
+      const r = el.getBoundingClientRect();
+      const w = Math.min(Math.max(r.width, 320), innerWidth - 16);
+      tools.style.width = w + 'px';
+      tools.style.left = (Math.max(8, Math.min(r.left, innerWidth - w - 8)) + scrollX) + 'px';
+      tools.style.top = (r.bottom + scrollY + 6) + 'px';
+    };
+    place();
+    addEventListener('resize', place);
+    // Knapparna tar inte fokus från texten (markeringen ligger kvar när man trycker Länk); listan och adressfältet gör det.
+    tools.addEventListener('mousedown', (e) => { if (!e.target.closest('select, input')) e.preventDefault(); });
+
+    el.focus();
+    const s0 = getSelection(), r0 = ev && caretAt(ev.clientX, ev.clientY);
+    s0.removeAllRanges();
+    if (r0 && el.contains(r0.startContainer)) s0.addRange(r0);
+    else { const end = document.createRange(); end.selectNodeContents(el); end.collapse(false); s0.addRange(end); }
+
+    const value = () => clean(richFromHtml(el), true);
+    const update = () => { set(path, value() || old); rerender(); place(); };
+    el.addEventListener('input', update);
+    const onKey = (e) => {
+      e.stopPropagation();
       if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); done(true); return; }
+      if (e.key === 's' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); done(true); if (dirty()) saveClick(); return; }
       if (e.key === 'Enter') { e.preventDefault(); document.execCommand('insertLineBreak'); }
       if (e.key === 'Escape') { e.preventDefault(); done(false); }
-    });
+    };
+    el.addEventListener('keydown', onKey);
     // Klistra in som vanlig text, så att formatering från Word eller webben inte följer med.
-    ed.addEventListener('paste', (e) => { e.preventDefault(); document.execCommand('insertText', false, (e.clipboardData || window.clipboardData).getData('text/plain')); });
+    const onPaste = (e) => { e.preventDefault(); document.execCommand('insertText', false, (e.clipboardData || window.clipboardData).getData('text/plain')); };
+    el.addEventListener('paste', onPaste);
 
     let range = null, editingLink = null;
+    const form = tools.querySelector('.cms-rich-form');
+    const onChip = (e) => {
+      const a = e.target.closest('a.cms-rl');
+      if (!a || !form) return;
+      e.preventDefault();
+      editingLink = a;
+      range = null;
+      openForm(a.dataset.href);
+    };
+    el.addEventListener('click', onChip);
+    let sel, url, unlink, err;
     function openForm(target) {
       form.hidden = false;
       err.textContent = '';
@@ -346,57 +463,500 @@
       url.value = isPage ? '' : (target || '').replace(/^mailto:|^tel:/, '');
       unlink.hidden = !editingLink;
       (sel.value === '-' ? url : sel).focus();
+      place();
     }
-    const closeForm = () => { form.hidden = true; range = null; editingLink = null; ed.focus(); };
-    sel.onchange = () => { url.hidden = sel.value !== '-'; if (!url.hidden) url.focus(); };
-    // mousedown utan standardbeteende: markeringen i texten ligger kvar när man trycker på knappen.
-    box.querySelector('[data-x=link]').addEventListener('mousedown', (e) => e.preventDefault());
-    box.querySelector('[data-x=link]').onclick = () => {
-      const s = getSelection();
-      if (!s.rangeCount || s.isCollapsed || !ed.contains(s.anchorNode)) return toast('Markera först texten som ska bli en länk.');
-      range = s.getRangeAt(0);
-      if (range.toString().includes('\n') || range.cloneContents().querySelector('a, br')) { range = null; return toast('En länk kan bara vara text på en rad, utan andra länkar i.', true); }
-      editingLink = null;
-      openForm('');
-    };
-    ed.addEventListener('click', (e) => {
-      const a = e.target.closest('a.cms-rl');
-      if (!a) return;
-      e.preventDefault();
-      editingLink = a;
-      range = null;
-      openForm(a.dataset.href);
-    });
-    form.querySelector('[data-x=lcancel]').onclick = closeForm;
-    unlink.onclick = () => { if (editingLink) editingLink.replaceWith(document.createTextNode(editingLink.textContent)); closeForm(); update(); };
-    form.querySelector('[data-x=lok]').onclick = () => {
-      let t = sel.value === '-' ? normHref(url.value) : sel.value;
-      if (!t) { err.textContent = 'Välj en sida eller skriv en adress.'; return; }
-      if (t.startsWith('#/') && !(window.SITE.pages || {})[t.slice(2)] && (session.pages && Object.keys(session.pages).length)) t = t.slice(2);
-      if (!validTarget(t)) { err.textContent = 'Adressen ser inte ut som en länk. Skriv t.ex. https://…, en e-postadress eller ett telefonnummer.'; return url.focus(); }
-      if (editingLink) { editingLink.dataset.href = t; editingLink.title = pageName(t) || t; }
-      else if (range) {
-        const a = document.createElement('a');
-        a.className = 'cms-rl';
-        a.contentEditable = 'false';
-        a.dataset.href = t;
-        a.title = pageName(t) || t;
-        a.textContent = range.toString().trim();
-        range.deleteContents();
-        range.insertNode(a);
-      }
-      closeForm();
-      update();
-    };
-    box.querySelector('[data-x=ok]').onclick = () => done(true);
-    box.querySelector('[data-x=cancel]').onclick = () => done(false);
-    pop.onClose = () => done(true);
+    const closeForm = () => { form.hidden = true; range = null; editingLink = null; el.focus(); };
+    if (form) {
+      sel = form.querySelector('[data-f=page]'); url = form.querySelector('[data-f=url]'); unlink = form.querySelector('[data-x=unlink]'); err = form.querySelector('.cms-err');
+      sel.onchange = () => { url.hidden = sel.value !== '-'; if (!url.hidden) url.focus(); };
+      tools.querySelector('[data-x=link]').onclick = () => {
+        const s = getSelection();
+        if (!s.rangeCount || s.isCollapsed || !el.contains(s.anchorNode)) return toast('Markera först texten som ska bli en länk.');
+        range = s.getRangeAt(0);
+        if (range.toString().includes('\n') || range.cloneContents().querySelector('a, br')) { range = null; return toast('En länk kan bara vara text på en rad, utan andra länkar i.', true); }
+        editingLink = null;
+        openForm('');
+      };
+      form.querySelector('[data-x=lcancel]').onclick = closeForm;
+      unlink.onclick = () => { if (editingLink) editingLink.replaceWith(document.createTextNode(editingLink.textContent)); closeForm(); update(); };
+      form.querySelector('[data-x=lok]').onclick = () => {
+        let t = sel.value === '-' ? normHref(url.value) : sel.value;
+        if (!t) { err.textContent = 'Välj en sida eller skriv en adress.'; return; }
+        if (t.startsWith('#/') && !(window.SITE.pages || {})[t.slice(2)] && (session.pages && Object.keys(session.pages).length)) t = t.slice(2);
+        if (!validTarget(t)) { err.textContent = 'Adressen ser inte ut som en länk. Skriv t.ex. https://…, en e-postadress eller ett telefonnummer.'; return url.focus(); }
+        if (editingLink) { editingLink.dataset.href = t; editingLink.title = pageName(t) || t; }
+        else if (range) {
+          const a = document.createElement('a');
+          a.className = 'cms-rl';
+          a.contentEditable = 'false';
+          a.dataset.href = t;
+          a.title = pageName(t) || t;
+          a.textContent = range.toString().trim();
+          range.deleteContents();
+          range.insertNode(a);
+          range = null;
+          // Markören efter länken, så att det man skriver sedan inte ersätter den.
+          el.focus();
+          const after = document.createRange();
+          after.setStartAfter(a);
+          after.collapse(true);
+          getSelection().removeAllRanges();
+          getSelection().addRange(after);
+        }
+        form.hidden = true;
+        editingLink = null;
+        update();
+      };
+      form.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && e.target.matches('input')) { e.preventDefault(); form.querySelector('[data-x=lok]').click(); }
+        if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeForm(); }
+      });
+    }
+    // Fokus lämnar texten (Tab, eller klick någon annanstans) – utom till länkrutan under: spara.
+    const onOut = (e) => { if (!e.relatedTarget || !tools.contains(e.relatedTarget)) setTimeout(() => { if (!tools.contains(document.activeElement) && document.activeElement !== el) done(true); }, 0); };
+    el.addEventListener('focusout', onOut);
+
+    const state = { place: true, el, span: el, path, finish: (keep) => done(keep) };
+    editing = state;
     function done(keep) {
+      if (editing !== state) return;
+      editing = null;
       const text = value();
+      el.removeEventListener('input', update);
+      el.removeEventListener('keydown', onKey);
+      el.removeEventListener('paste', onPaste);
+      el.removeEventListener('click', onChip);
+      el.removeEventListener('focusout', onOut);
+      removeEventListener('resize', place);
+      el.removeAttribute('contenteditable');
+      el.classList.remove('cms-place');
+      tools.remove();
+      getSelection().removeAllRanges();
       set(path, old);
-      closePop();
-      if (keep) commitValue(path, text, false);
+      // Oförändrat: sidans egen återgivning (listor, länkar) kommer tillbaka. Ändrat: förhandsvisningen (server-sync).
+      el.replaceChildren(...nodes);
+      if (keep && text !== String(old)) commitValue(path, text, false);
       else rerender();
+    }
+  }
+
+  // ---- Block (modulen block, 1.25) ----
+  // Listor som redaktören får lägga till, flytta och ta bort avsnitt i (session.blockLists, från 'block_lists' i
+  // config.php). Webbplatsen märker listan med data-cms-blocks="<sökväg>" och varje avsnitt med data-cms-block="<index>".
+  // Servern ritar avsnitten, så efter en sådan ändring sparas utkastet och sidan laddas om (där ritas utkastet).
+  const patternRe = (p) => new RegExp('^' + p.split('.').map(x => x === '*' ? '[^.]+' : x === '#' ? '\\d+' : x.replace(/[.*+?^${}()|[\]\\-]/g, '\\$&')).join('\\.') + '$');
+  const isBlockList = (path) => (session.blockLists || []).some(p => patternRe(p).test(path));
+  // Ändrar sökvägen hur sidan är uppbyggd (avsnitten eller knapparna i ett avsnitt), så att servern måste rita om den?
+  function blockStructure(path) {
+    const m = /^(.+?)(?:\.(\d+)\.links)?$/.exec(path);
+    return !!m && isBlockList(m[1]) && !!document.querySelector(`[data-cms-blocks="${CSS.escape(m[1])}"]`);
+  }
+  async function saveAndReload(msg, focus) {
+    try { await saveServer(true); await swapBlocks(msg, focus); }
+    catch (e) { toast('Kunde inte spara: ' + e.message + ' Ladda om sidan för att se ändringen.', true); }
+  }
+
+  // Rita om avsnitten utan att ladda om sidan: hämta sidan igen (servern ritar utkastet i redigeringsläget) och byt ut
+  // listorna med avsnitt. Sidan står kvar där den var. Går det inte laddas sidan om.
+  async function swapBlocks(msg, focus) {
+    try {
+      const r = await fetch(location.href, { credentials: 'same-origin', cache: 'no-store' });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const doc = new DOMParser().parseFromString(await r.text(), 'text/html');
+      const pairs = [...document.querySelectorAll('[data-cms-blocks]')].map(c => [c, doc.querySelector(`[data-cms-blocks="${CSS.escape(c.dataset.cmsBlocks)}"]`)]);
+      if (!pairs.length || pairs.some(([, n]) => !n)) throw new Error('avsnitten saknas');
+      var before = blockRects();
+      pairs.forEach(([c, n]) => c.replaceWith(document.adoptNode(n)));
+    } catch (e) { return reloadWith(msg, focus); }
+    rerender();
+    blockControls();
+    galleryButtons();
+    animateBlocks(before);
+    if (msg) toast(msg);
+    focusBlock(focus, false);
+  }
+  // Små animationer när avsnitten ritas om: ett nytt tonar in, ett flyttat glider till sin nya plats (FLIP). Avsnitten
+  // känns igen på innehållet, så det fungerar också vid Ångra. Inga animationer för den som valt minskad rörelse.
+  const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const blockEls = () => [...document.querySelectorAll('[data-cms-blocks] [data-cms-block]')];
+  function blockKey(el) {
+    const parts = [...el.childNodes].filter(n => !(n.classList && n.classList.contains('cms-blk-bar')));
+    return parts.map(n => n.textContent).join('').replace(/\s+/g, ' ').trim().slice(0, 400)
+      + '|' + [...el.querySelectorAll('img')].map(i => i.getAttribute('src')).join(',');
+  }
+  function blockRects() {
+    const m = new Map();
+    for (const el of blockEls()) { const k = blockKey(el); if (!m.has(k)) m.set(k, el.getBoundingClientRect().top); }
+    return m;
+  }
+  function animateBlocks(before) {
+    if (!before || calm() || !Element.prototype.animate) return;
+    for (const el of blockEls()) {
+      const k = blockKey(el);
+      if (!before.has(k)) {
+        el.animate([{ opacity: 0, transform: 'translateY(-10px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'ease-out' });
+        continue;
+      }
+      const dy = before.get(k) - el.getBoundingClientRect().top;
+      if (Math.abs(dy) > 1) el.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: 300, easing: 'cubic-bezier(.2,.7,.3,1)' });
+      before.delete(k);
+    }
+  }
+  // Ett avsnitt som tas bort tonar ut först.
+  function fadeOut(el) {
+    if (!el || calm() || !el.animate) return Promise.resolve();
+    return el.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateX(16px)' }], { duration: 200, easing: 'ease-in', fill: 'forwards' })
+      .finished.catch(() => {});
+  }
+
+  // Markera avsnittet (focus = [listans sökväg, index]); rulla bara dit om det inte syns.
+  function focusBlock(focus, center) {
+    const el = focus && document.querySelector(`[data-cms-blocks="${CSS.escape(focus[0])}"] [data-cms-block="${focus[1]}"]`);
+    if (!el) return false;
+    el.scrollIntoView({ block: center ? 'center' : 'nearest', behavior: center ? 'auto' : 'smooth' });
+    el.classList.add('cms-focus');
+    setTimeout(() => el.classList.remove('cms-focus'), 3000);
+    return true;
+  }
+  const clone = (v) => v === undefined ? undefined : JSON.parse(JSON.stringify(v));
+  const newId = () => Math.random().toString(36).slice(2, 10).replace(/^\d/, 'b');
+  const BLOCK_NAMES = { text: 'Text', bild: 'Bild med text', knappar: 'Knappar', oppettider: 'Öppettider' };
+  const BUTTONS_MAX = 6;
+
+  // Ändringarna inuti listan (en text i ett avsnitt) sedan förra ändringen av hela listan slås ihop med nästa, så att
+  // Ångra inte hamnar i fel avsnitt när avsnitten har flyttats. Varje ändring av hela listan (lägga till, flytta, ta
+  // bort) är ett eget steg att ångra. Svar: listan som den var före ändringarna inuti.
+  function foldList(path) {
+    const sub = undo.filter(u => u.path.startsWith(path + '.'));
+    const box = { v: clone(get(path)) };
+    for (const u of sub.slice().reverse()) {
+      const ks = ['v', ...parse(u.path.slice(path.length + 1)).filter(k => k !== '')];
+      const last = ks.pop();
+      const o = ks.reduce((o, k) => (o == null ? o : o[k]), box);
+      if (o == null) continue;
+      if (u.old === undefined) delete o[last]; else o[last] = clone(u.old);
+    }
+    undo = undo.filter(u => !sub.includes(u));
+    return box.v;
+  }
+
+  // Ändra en lista (avsnitten, eller knapparna i ett avsnitt), spara utkastet och rita om sidan.
+  async function blockChange(path, fn, msg, focus) {
+    if (editing) finishInline(true);
+    closePop();
+    const undo0 = undo.slice(), cur = clone(get(path));
+    const orig = foldList(path);
+    const next = fn(clone(cur));
+    set(path, next);
+    undo.push({ path, old: orig, val: clone(next) });
+    saveDraft();
+    updateBar();
+    try { await saveServer(true); }
+    catch (e) {
+      // Servern godtog inte ändringen (t.ex. en ogiltig adress): ta tillbaka den.
+      if (e.status === 422) { set(path, cur); undo = undo0; saveDraft(); updateBar(); toast('Kunde inte ändra: ' + e.message, true); }
+      else toast('Kunde inte spara: ' + e.message + ' Ändringen finns kvar – försök igen med Spara.', true);
+      return;
+    }
+    await swapBlocks(msg, focus);
+  }
+
+  function blockControls() {
+    for (const c of document.querySelectorAll('[data-cms-blocks]')) {
+      const path = c.dataset.cmsBlocks;
+      if (c.dataset.cmsBlocksOn || !isBlockList(path) || !Array.isArray(get(path))) continue;
+      c.dataset.cmsBlocksOn = '1';
+      const blocks = [...c.querySelectorAll('[data-cms-block]')].filter(b => b.closest('[data-cms-blocks]') === c);
+      const add = (at) => {
+        const d = document.createElement('div');
+        d.className = 'cms-blk-add';
+        d.innerHTML = `<button type="button" data-blk-add="${at}" data-blk-path="${escapeHtml(path)}">+ Lägg till</button>`;
+        return d;
+      };
+      c.insertBefore(add(0), blocks[0] || null);
+      blocks.forEach((b, n) => {
+        const i = +b.dataset.cmsBlock;
+        const t = document.createElement('div');
+        t.className = 'cms-blk-bar';
+        t.innerHTML = `<button type="button" data-blk="up" title="Flytta upp"${n === 0 ? ' disabled' : ''}>↑</button>`
+          + `<button type="button" data-blk="down" title="Flytta ner"${n === blocks.length - 1 ? ' disabled' : ''}>↓</button>`
+          + ((get(path)[i] || {}).type === 'oppettider' ? `<button type="button" data-blk="tider" title="Vilka öppettider avsnittet visar">🕒 Vilka tider?</button>` : '')
+          + `<button type="button" data-blk="del" title="Ta bort avsnittet">Ta bort</button>`;
+        t.dataset.blkPath = path;
+        t.dataset.blkI = i;
+        b.prepend(t);
+        b.after(add(i + 1));
+      });
+    }
+    // "+ Knapp" i knappavsnitten (data-cms-buttons="<sökväg till links>").
+    for (const c of document.querySelectorAll('[data-cms-buttons]')) {
+      if (c.dataset.cmsButtonsOn || !blockStructure(c.dataset.cmsButtons)) continue;
+      c.dataset.cmsButtonsOn = '1';
+      if ((get(c.dataset.cmsButtons) || []).length >= BUTTONS_MAX) continue;
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'cms-btn-add';
+      b.dataset.btnAdd = c.dataset.cmsButtons;
+      b.textContent = '+ Knapp';
+      c.appendChild(b);
+    }
+  }
+
+  function blockClick(e) {
+    const t = e.target.closest('.cms-blk-bar button, .cms-blk-add button, [data-btn-add], [data-cms-buttons] [data-cms-button]');
+    if (!t) return false;
+    e.preventDefault();
+    e.stopPropagation();
+    if (editing) finishInline(true);
+    if (t.dataset.blk) {
+      const bar_ = t.closest('.cms-blk-bar'), path = bar_.dataset.blkPath, i = +bar_.dataset.blkI;
+      const list = get(path), title = (list[i] && list[i].title) || '';
+      if (t.dataset.blk === 'tider') return startHoursChoice(t, path, i), true;
+      if (t.dataset.blk === 'del') {
+        if (!confirm('Ta bort avsnittet' + (title ? ' "' + title + '"' : '') + '?\n\nDet försvinner från sidan när du publicerar. Ångra tar tillbaka det.')) return true;
+        const el = t.closest('[data-cms-block]');
+        fadeOut(el).then(() =>
+          blockChange(path, l => l.filter((_, j) => j !== i), 'Avsnittet är borttaget. Ångra tar tillbaka det.', [path, Math.max(0, i - 1)]))
+          .then(() => { if (el.isConnected && el.getAnimations) el.getAnimations().forEach(a => a.cancel()); });   // gick inte: visa det igen
+      } else {
+        const to = t.dataset.blk === 'up' ? i - 1 : i + 1;
+        blockChange(path, l => { [l[i], l[to]] = [l[to], l[i]]; return l; }, 'Avsnittet är flyttat.', [path, to]);
+      }
+    } else if (t.dataset.blkAdd !== undefined) startAddBlock(t, t.dataset.blkPath, +t.dataset.blkAdd);
+    else if (t.dataset.btnAdd) startButton(t, t.dataset.btnAdd, (get(t.dataset.btnAdd) || []).length);
+    else startButton(t, t.closest('[data-cms-buttons]').dataset.cmsButtons, +t.dataset.cmsButton);
+    return true;
+  }
+
+  // Välj vart en knapp går: en sida på webbplatsen eller en annan adress. Samma mål som länkarna i texten.
+  function targetHtml() {
+    return `<select class="cms-in" data-f="page"><option value="">Välj en sida…</option>${linkPages().map(([v, l]) => `<option value="${escapeHtml(v)}">${escapeHtml(l)}</option>`).join('')}<option value="-">En annan webbplats, e-post eller telefon…</option></select>
+      <input class="cms-in" data-f="url" type="text" placeholder="https://…, e-postadress eller telefonnummer" hidden>`;
+  }
+  function targetField(box, current) {
+    const sel = box.querySelector('[data-f=page]'), url = box.querySelector('[data-f=url]');
+    const isPage = current && linkPages().some(p => p[0] === current);
+    sel.value = !current ? '' : isPage ? current : '-';
+    url.hidden = sel.value !== '-';
+    url.value = isPage || !current ? '' : current.replace(/^mailto:|^tel:/, '');
+    sel.onchange = () => { url.hidden = sel.value !== '-'; if (!url.hidden) url.focus(); };
+    // Svar: målet, eller null (och felet i err).
+    return (err) => {
+      let t = sel.value === '-' ? normHref(url.value) : sel.value;
+      if (!t) { err.textContent = 'Välj en sida eller skriv en adress.'; sel.focus(); return null; }
+      if (t.startsWith('#/') && session.pages && Object.keys(session.pages).length) t = t.slice(2);
+      if (!validTarget(t)) { err.textContent = 'Adressen ser inte ut som en länk. Skriv t.ex. https://…, en e-postadress eller ett telefonnummer.'; url.focus(); return null; }
+      return t;
+    };
+  }
+
+  // Ett nytt textavsnitt skrivs direkt på sidan (1.25): ett tomt avsnitt med platshållarna Rubrik och Skriv texten här,
+  // där man tryckte + Lägg till. Det ser ut som sidans andra avsnitt (samma element och klasser). Klick utanför lägger till
+  // det (sparas som utkast); tomt eller Esc tar bort det igen.
+  function startNewText(anchor, path, at) {
+    const box = anchor.closest('[data-cms-blocks]');
+    const like = box.querySelector('[data-cms-block]');
+    const h = box.querySelector('[data-cms-block] h2, [data-cms-block] h3');
+    const b = box.querySelector('[data-cms-block] [data-cms-links], [data-cms-block] [data-cms-multiline]');
+    const sec = document.createElement(like ? like.tagName : 'section');
+    sec.className = 'cms-new-blk';
+    const title = document.createElement(h ? h.tagName : 'h2');
+    if (h) title.className = h.className;
+    const body = document.createElement(b ? b.tagName : 'div');
+    if (b) body.className = b.className;
+    title.dataset.ph = 'Rubrik';
+    body.dataset.ph = 'Skriv texten här…';
+    for (const f of [title, body]) { f.contentEditable = 'true'; f.spellcheck = true; f.classList.add('cms-new-field'); }
+    sec.append(title, body);
+    anchor.closest('.cms-blk-add').after(sec);
+    const tools = document.createElement('div');
+    tools.className = 'cms-place-tools';
+    tools.innerHTML = '<div class="cms-place-row"><span class="cms-hint">Nytt avsnitt · Klicka utanför för att lägga till · Esc tar bort det</span></div>';
+    document.body.appendChild(tools);
+    const place = () => {
+      const r = sec.getBoundingClientRect();
+      tools.style.width = Math.min(Math.max(r.width, 320), innerWidth - 16) + 'px';
+      tools.style.left = (Math.max(8, r.left) + scrollX) + 'px';
+      tools.style.top = (r.bottom + scrollY + 6) + 'px';
+    };
+    place();
+    if (!calm() && sec.animate) sec.animate([{ opacity: 0, transform: 'translateY(-6px)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'ease-out' });
+    title.focus();
+
+    const tidy = (f) => { if (!f.textContent.trim() && !f.querySelector('a')) f.innerHTML = ''; place(); };
+    const onInput = (e) => tidy(e.target);
+    const onKey = (e) => {
+      e.stopPropagation();
+      if (e.key === 'Escape') { e.preventDefault(); done(false); return; }
+      if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); done(true); return; }
+      if (e.key === 'Enter' && e.target === title) { e.preventDefault(); body.focus(); return; }
+      if (e.key === 'Enter') { e.preventDefault(); document.execCommand('insertLineBreak'); }
+    };
+    const onPaste = (e) => {
+      e.preventDefault();
+      const t = (e.clipboardData || window.clipboardData).getData('text/plain');
+      document.execCommand('insertText', false, e.target === title ? t.replace(/\s+/g, ' ') : t);
+    };
+    const onOut = () => setTimeout(() => { if (!sec.contains(document.activeElement)) done(true); }, 0);
+    for (const f of [title, body]) {
+      f.addEventListener('input', onInput);
+      f.addEventListener('keydown', onKey);
+      f.addEventListener('paste', onPaste);
+      f.addEventListener('focusout', onOut);
+    }
+    const state = { place: true, el: sec, span: sec, path, finish: (keep) => done(keep) };
+    editing = state;
+    function done(keep) {
+      if (editing !== state) return;
+      editing = null;
+      tools.remove();
+      const t = title.textContent.replace(/\s+/g, ' ').trim();
+      const txt = clean(richFromHtml(body), true);
+      if (!keep || (!t && !txt)) {
+        const gone = () => sec.remove();
+        if (!calm() && sec.animate) sec.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 150 }).finished.then(gone, gone); else gone();
+        return;
+      }
+      for (const f of [title, body]) f.removeAttribute('contenteditable');
+      blockChange(path, l => { l.splice(at, 0, { id: newId(), type: 'text', title: t, body: txt }); return l; },
+        'Avsnittet är tillagt. Det syns för besökarna när du publicerar.', [path, at]);
+    }
+  }
+
+  // Grupperna i Öppettider (1.26), för valet "Vilka tider?" i ett öppettidsavsnitt: [[namn, rubrik], …]. Namnet är
+  // gruppens key, eller rubriken som namn (samma regel som oppet_nyckel i modulen oppettider).
+  const hoursKey = (t) => (t || '').toLowerCase().replace(/[åä]/g, 'a').replace(/ö/g, 'o').replace(/é/g, 'e').replace(/ü/g, 'u')
+    .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 30).replace(/-+$/, '') || 'grupp';
+  function hoursGroups() {
+    const seen = new Map();
+    for (const gs of [window.SITE.hours || [], ...(window.SITE.hoursSeasons || []).map(x => x.groups || [])])
+      for (const g of gs) { const k = g.key || hoursKey(g.title); if (!seen.has(k)) seen.set(k, g.title); }
+    return [...seen];
+  }
+  const hoursSelect = (cur) => `<label class="cms-l">Vilka tider?</label><select class="cms-in" data-f="grupp"><option value="">Alla</option>${hoursGroups().map(([k, t]) => `<option value="${escapeHtml(k)}"${k === cur ? ' selected' : ''}>${escapeHtml(t)}</option>`).join('')}</select>`;
+  function startHoursChoice(anchor, path, i) {
+    const cur = (get(path)[i] || {}).grupp || '';
+    const box = openPop(anchor, `${hoursSelect(cur)}<p class="cms-hint">Tiderna ändras under Öppettider, inte på sidan.</p>
+      <div class="cms-row"><span class="cms-grow"></span><button class="cms-btn" data-x="cancel">Avbryt</button><button class="cms-btn cms-pri" data-x="ok">Klar</button></div>`, 320);
+    const sel = box.querySelector('[data-f=grupp]');
+    sel.focus();
+    box.querySelector('[data-x=cancel]').onclick = closePop;
+    box.querySelector('[data-x=ok]').onclick = () => {
+      const v = sel.value;
+      closePop();
+      if (v === cur) return;
+      blockChange(path, l => { const b = { ...l[i] }; if (v) b.grupp = v; else delete b.grupp; l[i] = b; return l; }, 'Avsnittet visar ' + (v ? sel.selectedOptions[0].textContent : 'alla tider') + '.', [path, i]);
+    };
+  }
+
+  function startAddBlock(anchor, path, at, preset) {
+    const hasHours = (session.menu || []).some(m => m.href === 'cms/page.php?m=oppettider');
+    const types = [['text', '📝', 'Rubrik och text'], ['bild', '🖼️', 'En bild med rubrik och text'],
+      ['knappar', '🔘', 'Knappar till sidor eller andra webbplatser'], ...(hasHours ? [['oppettider', '🕒', 'Tiderna från Öppettider']] : [])];
+    const box = openPop(anchor, `
+      <label class="cms-l">Lägg till ett avsnitt här</label>
+      <div class="cms-blk-typer">${types.map(([t, i, d]) => `<button type="button" class="cms-blk-typ" data-t="${t}"><b>${i} ${BLOCK_NAMES[t]}</b><span>${d}</span></button>`).join('')}</div>
+      <div class="cms-blk-form" hidden></div>
+      <div class="cms-row cms-blk-cancel"><button class="cms-btn" data-x="cancel">Avbryt</button></div>`, 440);
+    const form = box.querySelector('.cms-blk-form');
+    box.querySelector('[data-x=cancel]').onclick = closePop;
+    pop.onClose = closePop;
+    const add = (block, name) => blockChange(path, l => { l.splice(at, 0, { id: newId(), ...block }); return l; },
+      name + ' är tillagt. Det syns för besökarna när du publicerar.', [path, at]);
+    const show = (type, img) => {
+      box.querySelector('.cms-blk-typer').hidden = true;
+      box.querySelector('.cms-blk-cancel').hidden = true;
+      form.hidden = false;
+      const imgHtml = type === 'bild' ? `<div class="cms-blk-img"><img src="${escapeHtml(url(img.p))}" alt=""><button type="button" class="cms-btn" data-x="img">Byt bild</button></div>
+        <label class="cms-l">Bildbeskrivning</label><input class="cms-in" data-f="alt" type="text" maxlength="300" placeholder="Vad syns på bilden?">` : '';
+      form.innerHTML = `<strong>${BLOCK_NAMES[type]}</strong>${imgHtml}
+        <label class="cms-l">Rubrik${type === 'text' || type === 'bild' ? '' : ' (kan vara tom)'}</label><input class="cms-in" data-f="title" type="text" maxlength="200">
+        ${type === 'text' || type === 'bild' ? `<label class="cms-l">Text</label><textarea class="cms-in" data-f="body" rows="5" maxlength="10000"></textarea>
+          <p class="cms-hint">Tom rad = nytt stycke. Börja en rad med "• " för en punktlista. Länkar lägger du till efteråt: klicka på texten.</p>` : ''}
+        ${type === 'knappar' ? `<label class="cms-l">Knapptext</label><input class="cms-in" data-f="label" type="text" maxlength="80" placeholder="T.ex. Boka bastun">
+          <label class="cms-l">Knappen går till</label>${targetHtml()}<p class="cms-hint">Fler knappar lägger du till efteråt med "+ Knapp".</p>` : ''}
+        ${type === 'oppettider' ? hoursSelect('') + '<p class="cms-hint">Visar tiderna från Öppettider. De ändras där, inte på sidan.</p>' : ''}
+        <p class="cms-err"></p>
+        <div class="cms-row"><button class="cms-btn" data-x="back">Tillbaka</button><span class="cms-grow"></span><button class="cms-btn cms-pri" data-x="add">Lägg till</button></div>`;
+      const f = (n) => form.querySelector(`[data-f=${n}]`), err = form.querySelector('.cms-err');
+      if (type === 'oppettider') {
+        f('title').value = 'Öppettider';
+        // Väljer man en grupp blir rubriken gruppens namn (om man inte har skrivit en egen).
+        let auto = 'Öppettider';
+        f('grupp').onchange = () => { if (f('title').value === auto) f('title').value = auto = f('grupp').value ? f('grupp').selectedOptions[0].textContent : 'Öppettider'; };
+      }
+      if (img) f('alt').value = img.alt || '';
+      const target = type === 'knappar' ? targetField(form, '') : null;
+      (f('title')).focus();
+      form.querySelector('[data-x=back]').onclick = () => { form.hidden = true; box.querySelector('.cms-blk-typer').hidden = false; box.querySelector('.cms-blk-cancel').hidden = false; };
+      if (type === 'bild') form.querySelector('[data-x=img]').onclick = () => pickImage(type);
+      form.querySelector('[data-x=add]').onclick = () => {
+        err.textContent = '';
+        const title = f('title').value.replace(/\s+/g, ' ').trim();
+        const body = f('body') ? clean(f('body').value, true) : '';
+        if (type === 'text' && !title && !body) { err.textContent = 'Skriv en rubrik eller en text.'; return f('title').focus(); }
+        if (type === 'text') return add({ type, title, body }, 'Avsnittet');
+        if (type === 'bild') return add({ type, title, body, image: img.p, imageAlt: f('alt').value.replace(/\s+/g, ' ').trim() }, 'Bilden');
+        if (type === 'oppettider') return add({ type, title, ...(f('grupp').value ? { grupp: f('grupp').value } : {}) }, 'Avsnittet med öppettiderna');
+        const label = f('label').value.replace(/\s+/g, ' ').trim();
+        if (!label) { err.textContent = 'Skriv en knapptext.'; return f('label').focus(); }
+        const href = target(err);
+        if (href) add({ type, title, links: [{ label, href }] }, 'Knappen');
+      };
+    };
+    const pickImage = () => openLibrary({ current: '', page: parse(path)[1], onPick: (it) => startAddBlock(anchor, path, at, { type: 'bild', img: it }) });
+    box.querySelector('.cms-blk-typer').onclick = (e) => {
+      const b = e.target.closest('[data-t]');
+      if (!b) return;
+      if (b.dataset.t === 'bild') pickImage();
+      else if (b.dataset.t === 'text') { closePop(); startNewText(anchor, path, at); }
+      else show(b.dataset.t);
+    };
+    if (preset) show(preset.type, preset.img);
+  }
+
+  // En knapp i ett knappavsnitt: text och mål, flytta, ta bort. index = listans längd ger en ny knapp.
+  function startButton(anchor, listPath, index) {
+    const list = get(listPath) || [];
+    const isNew = index >= list.length;
+    const cur = list[index] || { label: '', href: '' };
+    const box = openPop(anchor, `
+      <label class="cms-l">Knapptext</label><input class="cms-in" data-f="label" type="text" maxlength="80">
+      <label class="cms-l">Knappen går till</label>${targetHtml()}
+      <p class="cms-err"></p>
+      <div class="cms-row">
+        ${isNew ? '' : `<button class="cms-btn" data-x="up" title="Flytta åt vänster"${index === 0 ? ' disabled' : ''}>←</button>
+        <button class="cms-btn" data-x="down" title="Flytta åt höger"${index === list.length - 1 ? ' disabled' : ''}>→</button>
+        <button class="cms-btn cms-danger" data-x="del"${list.length === 1 ? ' disabled title="Ett knappavsnitt har minst en knapp. Ta bort hela avsnittet i stället."' : ''}>Ta bort</button>`}
+        <span class="cms-grow"></span><button class="cms-btn" data-x="cancel">Avbryt</button><button class="cms-btn cms-pri" data-x="ok">${isNew ? 'Lägg till' : 'Klar'}</button>
+      </div>`, 380);
+    const label = box.querySelector('[data-f=label]'), err = box.querySelector('.cms-err');
+    label.value = cur.label;
+    label.focus();
+    label.select();
+    const target = targetField(box, cur.href);
+    const focus = [listPath.replace(/\.\d+\.links$/, ''), +listPath.match(/\.(\d+)\.links$/)[1]];
+    const save = (fn, msg) => blockChange(listPath, fn, msg, focus);
+    box.querySelector('[data-x=cancel]').onclick = closePop;
+    pop.onClose = closePop;
+    const ok = () => {
+      err.textContent = '';
+      const l = label.value.replace(/\s+/g, ' ').trim();
+      if (!l) { err.textContent = 'Skriv en knapptext.'; return label.focus(); }
+      const h = target(err);
+      if (!h) return;
+      if (l === cur.label && h === cur.href) return closePop();
+      save(x => { x[index] = { label: l, href: h }; return x; }, isNew ? 'Knappen är tillagd.' : 'Knappen är ändrad.');
+    };
+    box.querySelector('[data-x=ok]').onclick = ok;
+    label.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); ok(); } });
+    if (!isNew) {
+      const move = (to) => save(x => { [x[index], x[to]] = [x[to], x[index]]; return x; }, 'Knappen är flyttad.');
+      box.querySelector('[data-x=up]').onclick = () => move(index - 1);
+      box.querySelector('[data-x=down]').onclick = () => move(index + 1);
+      box.querySelector('[data-x=del]').onclick = () => {
+        if (confirm('Ta bort knappen "' + cur.label + '"?')) save(x => x.filter((_, j) => j !== index), 'Knappen är borttagen. Ångra tar tillbaka den.');
+      };
     }
   }
 
@@ -564,7 +1124,9 @@
     if (libCache) libCache.then(items => { const it = items.find(i => i.p === p); if (it) it.alt = v; }).catch(() => {});
   }
 
-  function openLibrary({ current, onPick, onClose }) {
+  // page = sidans nyckel (pages.<nyckel>): biblioteket börjar då i "Bilder på den här sidan" (1.25), t.ex. när ett
+  // avsnitt med bild eller en bild i galleriet läggs till.
+  function openLibrary({ current, onPick, onClose, page }) {
     closePop();
     const cur = plainPath(current);
     const back = document.createElement('div');
@@ -600,7 +1162,8 @@
 
     function render() {
       const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
-      const shown = items.filter(it => (!folder.value || dir(it.p) === folder.value) && (!unused.checked || !it.used.length)
+      const inFolder = (it) => !folder.value || (folder.value === '@sida' ? (it.pages || []).includes(page) : dir(it.p) === folder.value);
+      const shown = items.filter(it => inFolder(it) && (!unused.checked || !it.used.length)
         && words.every(w => hay(it).includes(w)));
       $('.cms-lib-count').textContent = shown.length === items.length ? `${items.length} bilder` : `${shown.length} av ${items.length} bilder`;
       grid.innerHTML = shown.length ? shown.map(it => `
@@ -626,9 +1189,12 @@
     loadLibrary().then(list => {
       items = list;
       const dirs = [...new Set(items.map(it => dir(it.p)))].sort((a, b) => a.localeCompare(b, 'sv'));
+      const onPage = page ? items.filter(it => (it.pages || []).includes(page)).length : 0;
+      if (onPage) folder.insertAdjacentHTML('beforeend', `<option value="@sida">Bilder på den här sidan (${onPage})</option>`);
       folder.innerHTML += dirs.map(d => `<option value="${escapeHtml(d)}">${escapeHtml(d)} (${items.filter(it => dir(it.p) === d).length})</option>`).join('');
-      // Börja i mappen där den nuvarande bilden ligger, om det finns fler bilder där.
-      if (cur && dirs.includes(dir(cur)) && items.filter(it => dir(it.p) === dir(cur)).length > 1) folder.value = dir(cur);
+      // Börja med bilderna på sidan, annars i mappen där den nuvarande bilden ligger (om det finns fler bilder där).
+      if (onPage) folder.value = '@sida';
+      else if (cur && dirs.includes(dir(cur)) && items.filter(it => dir(it.p) === dir(cur)).length > 1) folder.value = dir(cur);
       render();
       const now = items.find(it => it.p === cur);
       if (now) { select(now); grid.querySelector('.cms-lib-cur')?.scrollIntoView({ block: 'nearest' }); }
@@ -841,7 +1407,7 @@
     file.onchange = () => uploadFiles(file.files);
     $('[data-x=lib]').onclick = () => {
       back.hidden = true;
-      openLibrary({ current: '', onPick: (it) => add([{ image: it.p, imageAlt: it.alt || '' }]), onClose: () => { back.hidden = false; } });
+      openLibrary({ current: '', page: path.startsWith('pages.') ? parse(path)[1] : undefined, onPick: (it) => add([{ image: it.p, imageAlt: it.alt || '' }]), onClose: () => { back.hidden = false; } });
     };
     back.querySelectorAll('[data-x=cancel]').forEach(b => b.onclick = cancel);
     $('[data-x=ok]').onclick = ok;
@@ -1036,7 +1602,11 @@
 
   // ---- Klick på sidan ----
   function onClick(e) {
-    if (e.target.closest('.cms-bar, .cms-pop, .cms-toast, .cms-modal-back')) return;
+    if (e.target.closest('.cms-bar, .cms-pop, .cms-toast, .cms-modal-back, .cms-place-tools')) return;
+    if (editing && editing.place) {
+      if (editing.el.contains(e.target)) return;
+      finishInline(true);
+    }
     if (pop) { const p = pop; p.onClose ? p.onClose() : closePop(); e.preventDefault(); e.stopPropagation(); return; }
     if (editing && editing.span.contains(e.target)) { e.preventDefault(); e.stopPropagation(); return; }
     if (e.altKey) {
@@ -1045,6 +1615,7 @@
       if (a) { e.preventDefault(); e.stopPropagation(); followLink(a); }
       return;
     }
+    if (blockClick(e)) return;
     // Ett område som en modul äger (data-cms-module="oppettider"), t.ex. öppettiderna: texterna ändras inte här utan på
     // modulens sida, så att de blir rätt överallt. Klick visar var (1.23).
     const mod = e.target.closest('[data-cms-module]');
@@ -1086,8 +1657,8 @@
       e.stopPropagation();
       if (editing) finishInline(true);
       const multi = 'cmsMultiline' in txt.dataset;
-      if ('cmsLinks' in txt.dataset) startRichText(txt);
-      else if (multi || txt.closest('button')) startPopoverText(txt, multi);
+      if (txt.closest('button')) startPopoverText(txt, multi);
+      else if ('cmsLinks' in txt.dataset || multi) startPlaceText(txt, 'cmsLinks' in txt.dataset, e);
       else startInline(txt, e);
       return;
     }
@@ -1118,6 +1689,7 @@
       <button class="cms-btn" data-x="undo" title="Ångra (Ctrl+Z)">Ångra</button>
       <button class="cms-btn" data-x="history">Historik</button>
       <button class="cms-btn" data-x="seo" title="Så syns sidan på Google – ändra titel och beskrivning">Google</button>
+      <button class="cms-btn" data-x="save" title="Spara utan att publicera (Ctrl+S). Besökarna ser inget förrän du publicerar.">Spara</button>
       <button class="cms-btn cms-pri" data-x="publish">Publicera</button>
       <button class="cms-btn cms-ghost" data-x="exit">Avsluta</button>
       <button class="cms-btn cms-ghost" data-x="logout" title="Inloggad som ${escapeHtml(user)}">Logga ut</button>
@@ -1137,9 +1709,11 @@
       const cur = files.includes(thisFile()) ? thisFile() : (thisFile() === '' ? files[0] : null);
       if (cur) sel.value = cur;
       else sel.selectedIndex = -1;
-      sel.onchange = () => {
+      sel.onchange = async () => {
         const v = sel.value;
         if (cur) sel.value = cur;
+        // Byter man sida sparas ändringarna först (de publiceras inte), så att de finns kvar på nästa sida (1.25).
+        if (dirty()) { try { await saveServer(true); } catch (e) { toast('Kunde inte spara: ' + e.message, true); return; } }
         location.href = url(v.startsWith('cms/') ? v : v + '?edit');
       };
     } else {
@@ -1170,6 +1744,7 @@
     if (title || desc) seo.onclick = (e) => startSeo(e.currentTarget);
     else seo.remove();
     bar.querySelector('[data-x=publish]').onclick = publish;
+    bar.querySelector('[data-x=save]').onclick = saveClick;
     bar.querySelector('[data-x=exit]').onclick = exit;
     bar.querySelector('[data-x=logout]').onclick = logout;
     updateBar();
@@ -1184,6 +1759,12 @@
     count.disabled = !n;
     bar.querySelector('[data-x=undo]').disabled = !undo.length;
     bar.querySelector('[data-x=publish]').disabled = !n;
+    const save = bar.querySelector('[data-x=save]');
+    if (!saving) {
+      const d = dirty();
+      save.disabled = !d;
+      save.textContent = d || !n ? 'Spara' : 'Sparat ✓';
+    }
     // Listan är öppen: rita om den (t.ex. efter Ångra), eller stäng den när inget är kvar.
     if (pop && pop.changes) showChanges(count, pop.changes.fel);
   }
@@ -1196,23 +1777,23 @@
     try {
       let d;
       try {
-        d = await api('save', { site: window.SITE, base: version });
+        d = await api('save', { site: window.SITE, base: version, draft: draftVer });
       } catch (e) {
         if (e.status !== 409) throw e;
-        // Webbplatsen har publicerats sedan sidan öppnades: hämta den nya versionen, lägg ändringarna ovanpå och
+        // Någon annan har publicerat eller sparat sedan sidan öppnades: hämta det senaste, lägg ändringarna ovanpå och
         // publicera igen. Fält som någon annan har ändrat tas inte med; då publiceras inget och listan visas.
-        const fresh = await api('load');
-        const lost = rebase(fresh.site, fresh.version, pending());
+        const lost = await refresh();
         if (lost.length) {
           showChanges(bar.querySelector('.cms-count'));
-          toast('Någon annan har publicerat ändringar i samma text som du: ' + lost.map(c => describe(c.path).label).join(', ')
-            + '. Dina övriga ändringar ligger kvar – kontrollera dem och klicka Publicera igen.', true);
+          toast(lostMsg(lost), true);
           return;
         }
-        d = await api('save', { site: window.SITE, base: version });
+        d = await api('save', { site: window.SITE, base: version, draft: draftVer });
       }
       version = d.version;
       undo = [];
+      draftVer = null;
+      savedSig = sig();
       saveDraft();
       closePop();
       toast('Publicerat! Ändringarna syns nu för besökarna.');
@@ -1239,7 +1820,8 @@
     let v;
     try { v = get(path); } catch (e) { v = undefined; }
     let kind = 'Text';
-    if (Array.isArray(v)) kind = (el && el.matches('[data-cms-gallery]')) || /gallery/i.test(key) ? 'Galleri' : 'Lista';
+    if (Array.isArray(v)) kind = (el && el.matches('[data-cms-gallery]')) || /gallery/i.test(key) ? 'Galleri'
+      : (el && el.matches('[data-cms-blocks]')) ? 'Avsnitten' : /^links$/.test(key) && blockStructure(path) ? 'Knappar' : 'Lista';
     else if (el && el.dataset.cmsImg === path) kind = 'Bild';
     else if (/Alt$/.test(key)) kind = 'Bildbeskrivning';
     else if (/seoTitle$/i.test(key) || (el && el.tagName === 'TITLE')) kind = 'Google-titel';
@@ -1254,9 +1836,9 @@
     return { kind, where, label: kind + (where ? ' under "' + where + '"' : '') };
   }
   function findField(path) {
-    return [...document.querySelectorAll('[data-cms], [data-cms-alt], [data-cms-img], [data-cms-gallery], [data-cms-addlink]')]
+    return [...document.querySelectorAll('[data-cms], [data-cms-alt], [data-cms-img], [data-cms-gallery], [data-cms-addlink], [data-cms-blocks], [data-cms-buttons]')]
       .find(e => e.dataset.cms === path || e.dataset.cmsAlt === path || e.dataset.cmsImg === path
-        || e.dataset.cmsGallery === path || e.dataset.cmsAddlink === path) || null;
+        || e.dataset.cmsGallery === path || e.dataset.cmsAddlink === path || e.dataset.cmsBlocks === path || e.dataset.cmsButtons === path) || null;
   }
   function showValue(v) {
     if (v == null || v === '') return '<em>(tom)</em>';
@@ -1291,7 +1873,8 @@
     }).join('');
     const top = fel && !fel.path ? `<div class="cms-cfel">${escapeHtml(fel.text)}</div>` : '';
     const box = openPop(anchor, `<label class="cms-l">Ej publicerade ändringar (${list.length})</label>${top}<div class="cms-clist">${rows}</div>
-      <p class="cms-cnote">Ångra tar tillbaka det som är publicerat, för just det fältet. Inget av det här syns för besökarna förrän du publicerar.</p>`, 440);
+      <p class="cms-cnote">Ångra tar tillbaka det som är publicerat, för just det fältet. Inget av det här syns för besökarna förrän du publicerar.
+        ${dirty() ? 'Spara sparar ändringarna utan att publicera dem, så att du eller någon annan kan fortsätta senare.' : 'Ändringarna är sparade.'}</p>`, 440);
     pop.changes = { fel };
     box.onclick = (e) => {
       const b = e.target.closest('[data-c]');
@@ -1314,27 +1897,25 @@
         if (!id) return;
         if (!confirm('Återställa webbplatsen till versionen från ' + e.target.parentNode.querySelector('span').textContent + '? Den nuvarande versionen sparas i historiken.')) return;
         try {
-          const d = await api('restore', { id });
-          window.SITE = d.site;
-          version = d.version;
+          await api('restore', { id });
+          // Det sparade utkastet finns kvar och läggs ovanpå den återställda versionen; sidan ritas om.
+          try { localStorage.removeItem(DRAFT_KEY); } catch (e2) {}
           undo = [];
-          saveDraft();
-          closePop();
-          rerender();
-          updateBar();
-          toast('Versionen är återställd och publicerad.');
+          savedSig = sig();
+          reloadWith('Versionen är återställd och publicerad.');
         } catch (err) { toast(err.message, true); }
       };
     } catch (e) { box.querySelector('.cms-hist').textContent = e.message; }
   }
 
-  function exit() {
-    if (undo.length && !confirm('Du har ändringar som inte är publicerade. Lämna ändå? (De sparas som utkast i den här webbläsaren.)')) return;
+  // Det som inte är sparat sparas (publiceras inte) innan man lämnar, så att det finns kvar nästa gång (1.25).
+  async function exit() {
+    if (dirty()) { try { await saveServer(true); } catch (e) { if (!confirm('Kunde inte spara: ' + e.message + '\n\nLämna ändå? Ändringarna finns kvar i den här webbläsaren.')) return; } }
     location.href = location.pathname + location.hash;
   }
 
   async function logout() {
-    if (undo.length && !confirm('Du har ändringar som inte är publicerade. Logga ut ändå? (De sparas som utkast i den här webbläsaren.)')) return;
+    if (dirty()) { try { await saveServer(true); } catch (e) { if (!confirm('Kunde inte spara: ' + e.message + '\n\nLogga ut ändå? Ändringarna finns kvar i den här webbläsaren.')) return; } }
     try { await api('logout', {}); } catch (e) { toast(e.message, true); return; }
     undo = [];
     location.href = url('cms/index.php');
@@ -1404,12 +1985,46 @@
       .cms-wide { width: 100%; }
       .cms-pop { position: fixed; z-index: 2147483001; background: #fff; border: 1px solid #D1D5DB; border-radius: 10px; box-shadow: 0 12px 32px rgba(0,0,0,.2); padding: 14px; display: flex; flex-direction: column; gap: 10px; max-height: 70vh; overflow: auto; }
       .cms-pop > * { flex-shrink: 0; }
+      body.cms-on [data-cms-block] { position: relative; }
+      .cms-blk-bar { position: absolute; top: -16px; right: 0; display: flex; gap: 4px; z-index: 20; opacity: 0; transition: opacity .15s; }
+      body.cms-on [data-cms-block]:hover > .cms-blk-bar, .cms-blk-bar:focus-within { opacity: 1; }
+      @media (hover: none) { .cms-blk-bar { opacity: 1; } }
+      .cms-blk-bar button { font: 600 12px/1 system-ui, sans-serif; padding: 7px 10px; border-radius: 6px; border: 1px solid #D1D5DB; background: #fff; color: #111827; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,.15); }
+      .cms-blk-bar button:hover:not(:disabled) { border-color: #2563EB; color: #1D4ED8; }
+      .cms-blk-bar button:disabled { opacity: .4; cursor: default; }
+      .cms-blk-bar [data-blk=del] { color: #B91C1C; }
+      .cms-blk-add { display: flex; align-items: center; gap: 10px; min-height: 0; }
+      .cms-blk-add::before, .cms-blk-add::after { content: ''; flex: 1; border-top: 1px dashed #CBD5E1; }
+      .cms-blk-add button, .cms-btn-add { font: 600 13px/1 system-ui, sans-serif; color: #1D4ED8; background: #fff; border: 1px dashed #93C5FD; border-radius: 999px; padding: 7px 14px; cursor: pointer; }
+      .cms-btn-add { align-self: center; }
+      .cms-blk-add button:hover, .cms-btn-add:hover { background: #EFF6FF; border-style: solid; }
+      .cms-blk-typer { display: grid; gap: 8px; }
+      .cms-blk-typer[hidden], .cms-blk-form[hidden], .cms-blk-cancel[hidden] { display: none; }
+      .cms-blk-typ { display: grid; gap: 2px; text-align: left; padding: 10px 12px; border: 1px solid #E5E7EB; border-radius: 8px; background: #fff; cursor: pointer; font: 14px/1.35 system-ui, sans-serif; color: #111827; }
+      .cms-blk-typ:hover, .cms-blk-typ:focus-visible { border-color: #2563EB; background: #EFF6FF; }
+      .cms-blk-typ span { color: #4B5563; font-size: 13px; }
+      .cms-blk-form { display: grid; gap: 6px; }
+      .cms-blk-img { display: flex; gap: 10px; align-items: center; }
+      .cms-blk-img img { width: 96px; height: 64px; object-fit: cover; border-radius: 6px; }
       .cms-rich { min-height: 140px; max-height: 50vh; overflow: auto; white-space: pre-wrap; line-height: 1.5; outline: none; }
       .cms-rich:focus { border-color: #2563EB; box-shadow: 0 0 0 2px #BFDBFE; }
       .cms-rich a.cms-rl { color: #1D4ED8; text-decoration: underline; cursor: pointer; background: #EFF6FF; border-radius: 3px; padding: 0 2px; }
       .cms-rich-tools { justify-content: flex-start; align-items: center; flex-wrap: wrap; }
       .cms-rich-form { display: grid; gap: 6px; padding: 10px; background: #F9FAFB; border: 1px solid #E5E7EB; border-radius: 8px; }
       .cms-rich-form[hidden] { display: none; }
+      body.cms-on .cms-place { display: block !important; white-space: pre-wrap; cursor: text; outline: none !important; caret-color: #2563EB;
+        border: 1px solid #2563EB; border-radius: 6px; padding: 8px 12px; margin: -9px -13px; min-height: 2.4em; box-shadow: 0 0 0 3px rgba(37,99,235,.15); }
+      .cms-place a.cms-rl { color: #1D4ED8; text-decoration: underline; cursor: pointer; background: #EFF6FF; border-radius: 3px; padding: 0 2px; }
+      .cms-place-tools { position: absolute; z-index: 2147483000; display: grid; gap: 8px; color: #111827; font: 14px/1.4 system-ui, sans-serif; box-sizing: border-box; pointer-events: none; }
+      .cms-place-tools > * { pointer-events: auto; justify-self: start; }
+      .cms-place-row { background: #fff; border: 1px solid #E5E7EB; border-radius: 8px; padding: 4px 6px; box-shadow: 0 4px 12px rgba(0,0,0,.08); }
+      .cms-place-tools .cms-rich-form { justify-self: stretch; background: #fff; border: 1px solid #E5E7EB !important; border-radius: 8px !important; padding: 10px !important; box-shadow: 0 8px 24px rgba(0,0,0,.14); }
+      .cms-place-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+      .cms-new-blk { border: 1px solid #2563EB; border-radius: 6px; padding: 8px 12px; margin: -9px -13px; box-shadow: 0 0 0 3px rgba(37,99,235,.15); display: grid; gap: 10px; }
+      .cms-new-field { outline: none; white-space: pre-wrap; cursor: text; min-height: 1.2em; display: block !important; }
+      .cms-new-field:empty::before { content: attr(data-ph); color: #9CA3AF; pointer-events: none; }
+      .cms-place-row .cms-hint { margin: 0 4px; font-size: 12px; }
+
       .cms-l { font-weight: 600; font-size: 13px; }
       .cms-in { width: 100%; padding: 8px 10px; border: 1px solid #D1D5DB; border-radius: 6px; resize: vertical; }
       .cms-row { display: flex; justify-content: flex-end; gap: 8px; }
@@ -1539,16 +2154,18 @@
     csrf = s.csrf;
     buildLinkPatterns();
     buildGalleryPatterns();
-    const d = await api('load');
-    window.SITE = d.site;
-    version = d.version;
+    const lostDraft = applyLoad(await api('load'));
     injectStyles();
     document.body.classList.add('cms-on');
     buildBar();
     rerender();
     restoreDraft();
+    if (lostDraft.length) toast(lostDraft.length + ' av de sparade ändringarna kunde inte tas med, eftersom det publicerade har ändrats sedan dess: '
+      + lostDraft.map(c => describe(c.path).label).join(', ') + '.', true);
     focusFromUrl();
     galleryButtons();
+    blockControls();
+    showFlash();
     addEventListener('cms:change', galleryButtons);
 
     addEventListener('click', onClick, true);
@@ -1556,8 +2173,9 @@
       if (editing || (pop && e.key !== 'Escape')) return;
       if (e.key === 'Escape' && pop) { pop.onCancel ? pop.onCancel() : closePop(); return; }
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !e.target.closest('input, textarea, select')) { e.preventDefault(); undoLast(); }
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); if (dirty()) saveClick(); }
     });
-    addEventListener('beforeunload', (e) => { if (undo.length) { e.preventDefault(); e.returnValue = ''; } });
+    addEventListener('beforeunload', (e) => { if (dirty()) { e.preventDefault(); e.returnValue = ''; } });
     // Om elementet som redigeras försvinner (t.ex. en meny som stängs) sparas texten ändå.
     new MutationObserver(() => { if (editing && !editing.span.isConnected) finishInline(true); })
       .observe(document.body, { childList: true, subtree: true });

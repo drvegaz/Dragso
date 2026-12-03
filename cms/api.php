@@ -36,6 +36,8 @@ try {
     json_out(['user' => $user, 'csrf' => $user ? csrf_token() : null,
       'menu' => $user ? module_menu() : [], 'linkLists' => config()['link_lists'], 'imageLists' => config()['image_lists'], 'pages' => (object)config()['pages'], 'help' => 'cms/hjalp.php',
       'siteUrl' => config()['site_url'],
+      // Modulernas egna inställningar till redigeringsläget, t.ex. block_lists (modulen block).
+      ...($user ? array_merge([], ...array_map(fn($m) => isset($m['session']) ? $m['session']() : [], array_values(modules()))) : []),
       'news' => $user ? ['items' => news(), 'seen' => news_seen($user)] : null]);
   }
 
@@ -81,8 +83,10 @@ try {
 
   if (!current_user()) json_out(['error' => 'Du är inte inloggad.'], 401);
 
+  // Den publicerade versionen och utkastet (sparat men inte publicerat, 1.25), som redigeringsläget lägger ovanpå.
   if ($action === 'load') {
-    json_out(load_site());
+    $d = draft_load();
+    json_out(load_site() + ['draft' => $d ? ['changes' => $d['changes'], 'version' => $d['version'], 'user' => $d['user'] ?? '', 'at' => $d['at'] ?? ''] : null]);
   }
 
   if ($action === 'history') {
@@ -112,15 +116,47 @@ try {
     json_out(['ok' => true]);
   }
 
+  // Spara utan att publicera (1.25): ändringarna läggs i utkastet, som ersätts. draft = utkastets version när
+  // redaktören hämtade eller sparade det; har någon annan sparat sedan dess stoppas det (409, kind: draft).
+  // Inga ändringar = utkastet tas bort. Ändringarna kontrolleras som vid publicering, så att fel syns redan nu.
+  if ($action === 'draft_save') {
+    $in = json_decode(file_get_contents('php://input'), true, 512, JSON_THROW_ON_ERROR);
+    $out = with_site_lock(function () use ($in) {
+      $cur = load_site();
+      if (($in['base'] ?? '') !== $cur['version']) json_out(['error' => 'Webbplatsen har publicerats sedan du öppnade sidan.', 'kind' => 'base'], 409);
+      $d = draft_load();
+      if (($d['version'] ?? null) !== ($in['draft'] ?? null))
+        json_out(['error' => 'Någon annan har sparat ändringar sedan du öppnade sidan. Ladda om sidan; dina ändringar finns kvar i webbläsaren.', 'kind' => 'draft'], 409);
+      $changes = $in['changes'] ?? null;
+      if (!is_array($changes) || !array_is_list($changes)) throw new InvalidArgumentException('Felaktigt utkast');
+      if (!$changes) { @unlink(DRAFT_FILE); return ['draft' => null]; }
+      [$site, $lost] = draft_apply($cur['site'], $changes);
+      if ($lost) throw new InvalidArgumentException('Fältet ' . $lost[0] . ' har ändrats av någon annan. Ladda om sidan.');
+      validate_change($cur['site'], $site);
+      $json = json_encode(['base' => $cur['version'], 'user' => current_user(), 'at' => date('c'), 'changes' => $changes],
+        JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);
+      if (strlen($json) > 8000000) throw new InvalidArgumentException('Utkastet är för stort. Publicera eller ångra något först.');
+      atomic_write(DRAFT_FILE, $json);
+      return ['draft' => sha1($json)];
+    });
+    json_out(['ok' => true] + $out);
+  }
+
   if ($action === 'save') {
     $in = json_decode(file_get_contents('php://input'), true, 512, JSON_THROW_ON_ERROR);
     $version = with_site_lock(function () use ($in) {
       $cur = load_site();
       if (($in['base'] ?? '') !== $cur['version'])
         json_out(['error' => 'Någon annan har sparat ändringar sedan du öppnade sidan. Ladda om och gör om dina ändringar.'], 409);
+      // Utkastet publiceras med (redigeringsläget har lagt det ovanpå) och tas sedan bort. Har någon annan sparat ett
+      // nytt utkast sedan sidan öppnades skulle det försvinna, så då stoppas publiceringen (1.25).
+      if (array_key_exists('draft', $in) && (draft_load()['version'] ?? null) !== $in['draft'])
+        json_out(['error' => 'Någon annan har sparat ändringar sedan du öppnade sidan. Ladda om sidan; dina ändringar finns kvar i webbläsaren.', 'kind' => 'draft'], 409);
       validate_change($cur['site'], $in['site'] ?? null);
       backup_current(current_user());
-      return write_site($in['site']);
+      $v = write_site($in['site']);
+      @unlink(DRAFT_FILE);
+      return $v;
     });
     ensure_youtube_thumbs($in['site']);
     json_out(['ok' => true, 'version' => $version]);

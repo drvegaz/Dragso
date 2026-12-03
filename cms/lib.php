@@ -15,6 +15,7 @@ const SITE_JS = ROOT . '/data/site.js';
 const HISTORY_DIR = STORAGE_DIR . '/history';
 const UPLOAD_DIR = ROOT . '/uploads/cms';
 const HISTORY_KEEP = 100;
+const DRAFT_FILE = STORAGE_DIR . '/utkast.json';   // sparat men inte publicerat (1.25)
 
 // storage/ laddas aldrig upp (där ligger det levande), så på en ny server saknas skyddsfilen och allt där
 // – användare, inloggningsförsök, formulärinskick – kunde läsas via webben. Kärnan skapar den därför själv.
@@ -174,6 +175,57 @@ function with_site_lock(callable $fn) {
     flock($fp, LOCK_UN);
     fclose($fp);
   }
+}
+
+// ---- Utkast: sparat men inte publicerat (1.25) ----
+// Ett utkast för hela webbplatsen, gemensamt för alla som redigerar: ändringarna sedan senaste publicering, i ordning,
+// som { path, old, val } (path som "pages.om.sections.2.body"). Sparas i cms/storage/utkast.json med base = versionen
+// av site.json de gjordes på, och läggs ovanpå den publicerade versionen när redigeringsläget öppnas. Besökarna ser
+// det aldrig; Publicera skriver site.json och tar bort utkastet.
+
+function draft_load(): ?array {
+  if (!is_file(DRAFT_FILE)) return null;
+  $raw = (string)file_get_contents(DRAFT_FILE);
+  $d = json_decode($raw, true);
+  if (!is_array($d) || !is_array($d['changes'] ?? null) || !$d['changes']) return null;
+  return $d + ['version' => sha1($raw)];
+}
+
+function draft_parse_path(string $path): array {
+  if (!preg_match('/^[\w\-@]+(\.[\w\-@]+)*$/', $path)) throw new InvalidArgumentException("Ogiltig sökväg i utkastet: $path");
+  return array_map(fn($k) => ctype_digit($k) ? (int)$k : $k, explode('.', $path));
+}
+
+// Lägger ändringarna ovanpå $site, en i taget. En ändring tas med om fältet har det värde det hade när ändringen gjordes
+// (old) eller redan det nya (val); annars har någon annan ändrat fältet sedan dess. Svar: [webbplatsen, sökvägarna som inte gick].
+function draft_apply(array $site, array $changes): array {
+  $lost = [];
+  foreach ($changes as $c) {
+    // old saknas när fältet inte fanns förut (JSON utelämnar undefined), t.ex. en första länk i en lista.
+    if (!is_array($c) || !is_string($c['path'] ?? null) || !array_key_exists('val', $c))
+      throw new InvalidArgumentException('Felaktig ändring i utkastet');
+    $c['old'] ??= null;
+    $keys = draft_parse_path($c['path']);
+    $last = array_pop($keys);
+    $ref = &$site;
+    $ok = true;
+    foreach ($keys as $k) {
+      if (!is_array($ref) || !array_key_exists($k, $ref)) { $ok = false; break; }
+      $ref = &$ref[$k];
+    }
+    $has = $ok && is_array($ref) && array_key_exists($last, $ref);
+    $fits = $has ? ($ref[$last] === $c['old'] || $ref[$last] === $c['val']) : ($ok && is_array($ref) && in_array($c['old'], [null, []], true));
+    if ($fits) $ref[$last] = $c['val'];
+    else $lost[] = $c['path'];
+    unset($ref);
+  }
+  return [$site, $lost];
+}
+
+// Webbplatsen med utkastet ovanpå (för redigeringsläget på sidor som ritas på servern). Utan utkast: som den är.
+function draft_site(array $site): array {
+  $d = draft_load();
+  return $d ? draft_apply($site, $d['changes'])[0] : $site;
 }
 
 function backup_current(string $user): void {

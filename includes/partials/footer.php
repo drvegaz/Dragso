@@ -42,9 +42,10 @@ $utmarkelser = [
       <div>
         <div data-cms-module="oppettider"><?php // öppettiderna ändras under Öppettider i CMS:et ?>
         <?php $H = dr_hours_now(); $hp = $H['path']; // tiderna som gäller i dag: säsongen eller de ordinarie ?>
-        <?php foreach ((array)dr_get($hp) as $g => $group): ?>
+        <?php $forsta = true; foreach (dr_hours_grupper($hp) as $g => $group): // bara grupperna med "Visa i sidfoten" ?>
         <?= dr_text("$hp.$g.title", 'h3') ?>
-        <?php if ($g === 0 && isset($H['titel'])): ?><p class="muted foot-sasong"><?= dr_text($H['titel']) ?> · <?= h($H['period']) ?></p><?php endif; ?>
+        <?php if ($forsta && isset($H['titel'])): ?><p class="muted foot-sasong"><?= dr_text($H['titel']) ?> · <?= h($H['period']) ?></p><?php endif; $forsta = false; ?>
+        <?php if (oppet_stangd($group)): ?><p class="muted"><?= dr_hours_stangt("$hp.$g") ?></p><?php continue; endif; ?>
         <ul class="muted">
           <?php foreach ($group['rows'] as $r => $row): ?>
           <li><?= dr_text("$hp.$g.rows.$r.0") ?> <span class="num"<?= dr_attr("$hp.$g.rows.$r.1") ?>><?= dr_t("$hp.$g.rows.$r.1") ?></span></li>

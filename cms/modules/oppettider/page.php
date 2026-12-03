@@ -30,6 +30,9 @@
   .tools{display:flex;gap:4px;margin-left:auto}
   .check{display:flex;gap:8px;align-items:center;font-weight:600;cursor:pointer}
   .check input{width:18px;height:18px;accent-color:#2563EB}
+  .gopts{display:grid;gap:6px;margin:0 0 12px}
+  .gopts .check{font-weight:500;font-size:14px}
+  .card.closed .rows{opacity:.5}
   .badge{font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px}
   .st-on{background:#DCFCE7;color:#166534}.st-wait{background:#FEF3C7;color:#92400E}.st-off{background:#F3F4F6;color:#6B7280}.st-week{background:#DBEAFE;color:#1E40AF}
   .preview{background:#F5F3EF;color:#404040;border:1px solid #E4E0D9;padding:10px 16px;font-weight:500;line-height:1.4;margin:8px 0 0}
@@ -73,7 +76,7 @@
     <p class="lead">Ordinarie öppettider, säsonger och avvikelser, till exempel helgdagar och lov. Ändringarna syns på webbplatsen så fort du sparar.</p>
   </div>
   <h2>Ordinarie öppettider</h2>
-  <p class="lead" style="margin:0">Gäller när ingen säsong gäller. Varje grupp är en kolumn, till exempel Receptionen eller Incheckning.</p>
+  <p class="lead" style="margin:0">Gäller när ingen säsong gäller. Varje grupp är en kolumn, till exempel Receptionen, Restaurangen eller Bastuflotten. Stängt just nu: gruppen visar en text (t.ex. Öppnar igen i maj) i stället för tiderna, som ligger kvar tills du öppnar igen.</p>
   <div class="groups" id="groups" data-s="-1"><p class="empty">Hämtar…</p></div>
   <div><button class="btn" type="button" id="addGroup">+ Ny grupp</button></div>
 
@@ -94,7 +97,7 @@
 </div></div>
 <script>
 const csrf = <?= json_encode(csrf_token()) ?>;
-const MAX = 20, GROUPS_MAX = 4, ROWS_MAX = 10, DAYS_MAX = 21, SEASONS_MAX = 8;
+const MAX = 20, GROUPS_MAX = 8, ROWS_MAX = 10, DAYS_MAX = 21, SEASONS_MAX = 8;
 const MONTHS = ['januari', 'februari', 'mars', 'april', 'maj', 'juni', 'juli', 'augusti', 'september', 'oktober', 'november', 'december'];
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const pad = (n) => String(n).padStart(2, '0');
@@ -154,10 +157,26 @@ function updateBar() {
 
 // Grupperna i de ordinarie tiderna (s = -1) och i en säsong (s = säsongens index) ritas och ändras på samma sätt.
 const groupsOf = (s) => s < 0 ? hours : seasons[s].groups;
+// Gruppens fasta namn (1.26): key, eller rubriken som namn. Samma regel som oppet_nyckel() i tider.php. Samma namn i de
+// ordinarie tiderna och i säsongerna = samma grupp: valen nedan (sidfot, stängt) gäller den överallt.
+const hoursKey = (t) => (t || '').toLowerCase().replace(/[åä]/g, 'a').replace(/ö/g, 'o').replace(/é/g, 'e').replace(/ü/g, 'u')
+  .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 30).replace(/-+$/, '') || 'grupp';
+const keyOf = (g) => g.key || hoursKey(g.title);
+const allGroups = () => [hours, ...seasons.map(x => x.groups)];
+// Ge grupperna i en lista ett namn var (samma rubrik två gånger i samma lista får -2).
+function giveKeys(gs) {
+  const used = new Set(gs.filter(g => g.key).map(g => g.key));
+  for (const g of gs) if (!g.key) { let k = hoursKey(g.title), n = 2; while (used.has(k)) k = hoursKey(g.title).slice(0, 27) + '-' + n++; g.key = k; used.add(k); }
+}
 function groupsHtml(gs, s) {
-  return gs.map((g, i) => `<section class="card" data-g="${i}">
+  return gs.map((g, i) => `<section class="card${g.stangt ? ' closed' : ''}" data-g="${i}">
     <label for="gt${s}_${i}">Rubrik</label>
     <input id="gt${s}_${i}" type="text" data-k="title" maxlength="80" value="${esc(g.title)}" placeholder="Receptionen" style="margin:0 0 12px">
+    <div class="gopts">
+      <label class="check"><input type="checkbox" data-k="sidfot" ${g.sidfot === false ? '' : 'checked'}> Visa i sidfoten och på startsidan</label>
+      <label class="check"><input type="checkbox" data-k="stangt" ${g.stangt ? 'checked' : ''}> Stängt just nu</label>
+      ${g.stangt ? `<input type="text" data-k="stangtText" maxlength="120" value="${esc(g.stangtText || '')}" placeholder="Öppnar igen i maj" aria-label="Text när det är stängt (kan vara tom)">` : ''}
+    </div>
     <div class="rows">
       <div class="r head"><span>Dag eller vad</span><span>Tid</span><span></span></div>
       ${g.rows.map((r, n) => `<div class="r" data-r="${n}">
@@ -252,7 +271,19 @@ function groupInput(e) {
   const card = e.target.closest('[data-g]');
   if (!card) return false;
   const g = groupsOf(+card.closest('[data-s]').dataset.s)[+card.dataset.g];
-  if (e.target.dataset.k === 'title') g.title = e.target.value;
+  const k = e.target.dataset.k;
+  if (k === 'title') g.title = e.target.value;
+  else if (k === 'sidfot' || k === 'stangt' || k === 'stangtText') {
+    // Samma grupp (samma namn) i de ordinarie tiderna och i alla säsonger får samma val.
+    const key = keyOf(g), v = k === 'stangtText' ? e.target.value : e.target.checked;
+    for (const gs of allGroups()) for (const x of gs) if (x === g || keyOf(x) === key) x[k] = v;
+    if (k !== 'stangtText') {
+      const sel = `[data-s="${card.closest('[data-s]').dataset.s}"] [data-g="${card.dataset.g}"] [data-k=stangtText]`;
+      render();
+      if (k === 'stangt' && v) document.querySelector(sel)?.focus();
+      return true;
+    }
+  }
   else if (e.target.dataset.c) g.rows[+e.target.closest('[data-r]').dataset.r][+e.target.dataset.c] = e.target.value;
   updateBar();
   return true;
@@ -389,7 +420,12 @@ function problem() {
 
 saveBtn.onclick = async () => {
   const clean = (s) => s.replace(/\s+/g, ' ').trim();
-  const cleanGroups = (gs) => gs.map(g => ({ title: clean(g.title), rows: g.rows.map(r => [clean(r[0]), clean(r[1])]) }));
+  const cleanGroups = (gs) => {
+    for (const g of gs) if (!g.key && clean(g.title)) g.title = clean(g.title);
+    giveKeys(gs);
+    return gs.map(g => ({ title: clean(g.title), rows: g.rows.map(r => [clean(r[0]), clean(r[1])]), key: g.key,
+      ...(g.sidfot === false ? { sidfot: false } : {}), ...(g.stangt ? { stangt: true, stangtText: clean(g.stangtText || '') } : {}) }));
+  };
   hours = cleanGroups(hours);
   seasons = seasons.map(x => ({ id: x.id, title: clean(x.title), from: x.from, to: x.to, groups: cleanGroups(x.groups) }));
   list = list.map(x => ({ ...x, title: clean(x.title), bannerText: clean(x.bannerText),
@@ -408,6 +444,8 @@ function load(d) {
   hours = d.hours;
   list = d.exceptions;
   seasons = d.seasons || [];
+  // Grupper från före 1.26 får sitt namn ur rubriken (sparas vid nästa Spara).
+  for (const gs of allGroups()) giveKeys(gs);
   saved = state();
   base = d.base;
   render();

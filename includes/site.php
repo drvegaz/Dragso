@@ -195,13 +195,13 @@ require_once __DIR__ . '/../cms/modules/oppettider/tider.php';
 // Dag- och månadsnamn och de fasta rubrikerna på sidans språk.
 function dr_hours_sprak(): array {
   $namn = [
-    'sv' => ['avvikande' => 'Avvikande öppettider', 'andra' => 'Andra tider under året', 'resten' => 'Resten av året',
+    'sv' => ['avvikande' => 'Avvikande öppettider', 'andra' => 'Andra tider under året', 'resten' => 'Resten av året', 'stangt' => 'Stängt för tillfället',
       'dagar' => ['söndag', 'måndag', 'tisdag', 'onsdag', 'torsdag', 'fredag', 'lördag'],
       'man' => ['januari', 'februari', 'mars', 'april', 'maj', 'juni', 'juli', 'augusti', 'september', 'oktober', 'november', 'december']],
-    'en' => ['avvikande' => 'Changed opening hours', 'andra' => 'Other times of the year', 'resten' => 'Rest of the year',
+    'en' => ['avvikande' => 'Changed opening hours', 'andra' => 'Other times of the year', 'resten' => 'Rest of the year', 'stangt' => 'Temporarily closed',
       'dagar' => ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
       'man' => ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']],
-    'de' => ['avvikande' => 'Geänderte Öffnungszeiten', 'andra' => 'Andere Zeiten im Jahr', 'resten' => 'Übriges Jahr',
+    'de' => ['avvikande' => 'Geänderte Öffnungszeiten', 'andra' => 'Andere Zeiten im Jahr', 'resten' => 'Übriges Jahr', 'stangt' => 'Vorübergehend geschlossen',
       'dagar' => ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'],
       'man' => ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember']],
   ];
@@ -220,6 +220,23 @@ function dr_period(string $from, string $to): string {
   $man = dr_hours_sprak()['man'];
   $f = fn(string $md) => (int)substr($md, 3, 2) . (cms_lang() === 'de' ? '. ' : ' ') . $man[(int)substr($md, 0, 2) - 1];
   return $f($from) . '–' . $f($to);
+}
+
+// Grupperna under sökvägen (hours eller hoursSeasons.<i>.groups) som ska visas: [index => grupp].
+// $vilka: 'sidfot' = de som visas i sidfoten och på startsidan (valet i Öppettider), 'alla', eller en grupps namn
+// (oppet_nyckel, t.ex. bastuflotten) för bara den.
+function dr_hours_grupper(string $path, string $vilka = 'sidfot'): array {
+  $ut = [];
+  foreach ((array)dr_get($path) as $i => $g) {
+    if (!is_array($g)) continue;
+    if ($vilka === 'sidfot' ? oppet_i_sidfot($g) : ($vilka === 'alla' || oppet_nyckel($g) === $vilka)) $ut[$i] = $g;
+  }
+  return $ut;
+}
+
+// Texten för en stängd grupp: gruppens egen (t.ex. "Öppnar igen i maj") eller "Stängt för tillfället".
+function dr_hours_stangt(string $gpath): string {
+  return trim((string)dr_get("$gpath.stangtText")) !== '' ? dr_text("$gpath.stangtText") : h(dr_hours_sprak()['stangt']);
 }
 
 // Tiderna som gäller i dag: ['path' => 'hours' eller 'hoursSeasons.<i>.groups', 'groups', 'season' => index|null,
@@ -309,7 +326,8 @@ function dr_link_text(string $safe): string {
       : '<a href="' . h(str_starts_with($m[1], '+') ? 'tel:+' . preg_replace('/\D+/', '', $m[1]) : dr_tel($m[1])) . '">' . $m[1] . '</a>', $safe));
 }
 
-// Målet för en länk i texten ([text](mål), cms-core 1.24): [adress, ny flik] eller null om målet inte är en länk.
+// Målet för en länk i texten ([text](mål), cms-core 1.24) och för knapparna i ett knappavsnitt (modulen block, 1.25):
+// [adress, ny flik] eller null om målet inte är en länk.
 // En sida på sajten (restaurang-butik, #/restaurang-butik eller /) får adressen på sidans språk.
 function dr_text_href(string $t): ?array {
   if (preg_match('#^https?://[^\s"<>]+$#', $t)) return [$t, true];

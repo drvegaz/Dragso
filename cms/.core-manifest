@@ -1,4 +1,4 @@
-# cms-core 1.24.0 – installerat 2026-12-03 18:42 av sync.php. Ändra inte för hand.
+# cms-core 1.26.0 – installerat 2026-12-03 21:53 av sync.php. Ändra inte för hand.
 .htaccess
 api.php
 bilder.php
@@ -13,6 +13,7 @@ modules/anvandare/module.php
 modules/anvandare/page.php
 modules/banners/module.php
 modules/banners/page.php
+modules/block/module.php
 modules/formular/form.js
 modules/formular/functions.php
 modules/formular/module.php

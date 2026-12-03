@@ -1,5 +1,24 @@
 [
   {
+    "version": "1.26",
+    "date": "3 december 2026",
+    "items": [
+      "<strong>Olika öppettider för olika saker.</strong> Under <span class=\"ui\">Öppettider</span> kan du ha upp till åtta grupper, till exempel Restaurangen eller Bastuflotten. Kryssa ur <span class=\"ui\">Visa i sidfoten och på startsidan</span> för de som bara ska stå på Kontakt och i avsnitt med öppettider.",
+      "<strong>Stängt just nu.</strong> Kryssa i det på en grupp så står \"Stängt för tillfället\" eller din egen text (t.ex. \"Öppnar igen i maj\") i stället för tiderna. Tiderna ligger kvar till dess.",
+      "Ett avsnitt med öppettider kan visa en enda grupp: tryck <span class=\"ui\">🕒 Vilka tider?</span> på avsnittet."
+    ]
+  },
+  {
+    "version": "1.25",
+    "date": "3 december 2026",
+    "items": [
+      "<strong>Spara utan att publicera.</strong> Tryck <span class=\"ui\">Spara</span> (eller Ctrl+S). Besökarna ser inget förrän du trycker <span class=\"ui\">Publicera</span>, och du kan fortsätta en annan dag eller på en annan dator.",
+      "Byter du sida eller trycker <span class=\"ui\">Avsluta</span> sparas ändringarna automatiskt. De publiceras inte.",
+      "<strong>Ändra texten där den står.</strong> Klicka på ett textstycke så blir det en skrivruta på samma plats. Klicka utanför när du är klar. Esc ångrar.",
+      "<strong>Lägg till avsnitt.</strong> Tryck <span class=\"ui\">+ Lägg till</span> mellan två avsnitt och välj Text, Bild med text, Knappar eller Öppettider. Håll muspekaren över ett avsnitt för att flytta det eller ta bort det."
+    ]
+  },
+  {
     "version": "1.24",
     "date": "3 december 2026",
     "items": [

@@ -8,6 +8,10 @@
 //   cms_url('camping', 'de')        // samma sida på ett annat språk
 //   cms_hreflang()                  // <link rel="alternate" hreflang=…> för sidan på alla språk som visas
 //   cms_languages()                 // [{ code, name, main?, url, current }] för en språkväljare
+//   cms_edit_user()                 // den inloggade redaktören i redigeringsläget (?edit), annars null
+//
+// I redigeringsläget visar cms_site() utkastet (sparat men inte publicerat, 1.25) för den som är inloggad, så att
+// sidan ritas som den kommer att se ut. Besökarna ser alltid det publicerade.
 //
 // Adresserna: webbplatsens .htaccess skickar /en/camping till camping.php?lang=en och /en/ till index.php?lang=en
 // (se README). Sidans namn är filnamnet utan .php, och index.php är startsidan.
@@ -68,7 +72,25 @@ function cms_site(): array {
   $f = $lang === cms_main_lang() ? SITE_JSON : ROOT . "/data/site.$lang.json";
   if (!is_file($f)) $f = SITE_JSON;
   require_once __DIR__ . '/../../standard.php';
-  return $s = cms_with_defaults(json_decode((string)file_get_contents($f), true, 512, JSON_THROW_ON_ERROR));
+  $s = cms_with_defaults(json_decode((string)file_get_contents($f), true, 512, JSON_THROW_ON_ERROR));
+  if ($lang === cms_main_lang() && cms_edit_user() !== null) {
+    $s = draft_site($s);
+    if (!headers_sent()) header('Cache-Control: no-store');
+  }
+  return $s;
+}
+
+// Redaktören som är inloggad, i redigeringsläget (?edit). Sessionen läses bara när adressen har ?edit och
+// webbläsaren har CMS:ets kaka, så att besökare inte får någon. Läses när filen laddas (före sidans första utskrift).
+function cms_edit_user(): ?string {
+  static $u = false;
+  if ($u !== false) return $u;
+  $u = null;
+  if (!isset($_GET['edit']) || !isset($_COOKIE[config()['session_name']]) || headers_sent()) return $u;
+  start_session();
+  $u = current_user();
+  session_write_close();
+  return $u;
 }
 
 function cms_languages(): array {
@@ -84,3 +106,5 @@ function cms_hreflang(): string {
   foreach ($all as $l) $out .= '<link rel="alternate" hreflang="' . h($l['code']) . '" href="' . h($base . cms_url(null, $l['code'])) . "\">\n";
   return $out . '<link rel="alternate" hreflang="x-default" href="' . h($base . cms_url(null, cms_main_lang())) . "\">\n";
 }
+
+if (isset($_GET['edit'])) cms_edit_user();

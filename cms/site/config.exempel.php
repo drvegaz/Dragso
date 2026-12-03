@@ -16,7 +16,7 @@ return [
   'mail_from' => 'noreply@dragso.se',
   'smtp' => ['host' => '', 'port' => 587, 'user' => '', 'pass' => ''],
 
-  'modules' => ['banners', 'oppettider', 'sprak', 'formular', 'anvandare', 'statistik', 'karta', 'hogtider'],
+  'modules' => ['banners', 'oppettider', 'sprak', 'formular', 'anvandare', 'statistik', 'karta', 'hogtider', 'block'],
   // Sidfilerna (sidväljaren i redigeringsläget och grupperna i översättningen).
   'pages' => [
     'index.php' => 'Startsida',
@@ -176,6 +176,10 @@ return [
   'open_roots' => ['ui'],
   'link_lists' => ['footer.links'],
   'image_lists' => ['pages.*.gallery'],   // gallerierna på stugsidorna och de flyttade sidorna
+  // Modulen block (cms-core 1.25): avsnitt som redaktören kan lägga till, flytta och ta bort – på textsidorna
+  // (includes/sidor.php), utom Områdeskartan som har en egen sidfil.
+  'block_lists' => array_values(array_map(fn($s) => "pages.$s.sections",
+    array_keys(array_diff_key(require dirname(__DIR__, 2) . '/includes/sidor.php', ['omradeskarta' => 1])))),
 
   // Språk: svenska är huvudspråket. "value" (t.ex. "2,8 km") översätts, så att decimaltecknet blir rätt.
   'language' => 'sv',

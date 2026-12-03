@@ -80,3 +80,23 @@ function oppet_idag(array $site, array $sv, int $now, int $group = 0): string {
   if (count($svRows) !== count($rows)) $svRows = $rows;
   return (string)($rows[oppet_rad_for_dag($svRows, (int)date('N', $now))][1] ?? '');
 }
+
+// Gruppens fasta namn (1.26): key, eller rubriken som namn (gemener, å/ä → a, ö → o, annat → -). Samma regel i
+// page.php och editor.js (hoursKey).
+function oppet_nyckel(array $g): string {
+  if (isset($g['key']) && is_string($g['key']) && $g['key'] !== '') return $g['key'];
+  $t = strtr(mb_strtolower((string)($g['title'] ?? '')), ['å' => 'a', 'ä' => 'a', 'ö' => 'o', 'é' => 'e', 'ü' => 'u']);
+  return substr(trim(preg_replace('/[^a-z0-9]+/', '-', $t), '-'), 0, 30) ?: 'grupp';
+}
+
+// Visas gruppen i sidfoten och på startsidan? (sidfot saknas = ja)
+function oppet_i_sidfot(array $g): bool { return ($g['sidfot'] ?? true) !== false; }
+
+// Är gruppen stängd just nu (tiderna visas inte)?
+function oppet_stangd(array $g): bool { return ($g['stangt'] ?? false) === true; }
+
+// Index för gruppen med nyckeln, eller null.
+function oppet_grupp_index(array $groups, string $key): ?int {
+  foreach (array_values($groups) as $i => $g) if (is_array($g) && oppet_nyckel($g) === $key) return $i;
+  return null;
+}

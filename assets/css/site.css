@@ -1136,6 +1136,7 @@ html { scroll-behavior: smooth; }
 /* Säsonger (cms-core 1.21): säsongens namn och period över tiderna, och "Andra tider under året" (includes/partials/hours.php). */
 .hours-sasong { margin: 0; display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: baseline; }
 .hours-sasong span { color: var(--muted, inherit); font-size: 0.9rem; }
+.hours-stangt { margin: 0 0 8px; color: var(--muted, inherit); }
 .hours-andra { border-top: 1px solid var(--line); padding-top: 10px; display: grid; gap: 8px; }
 .hours-andra summary { cursor: pointer; font-weight: 600; }
 .hours-andra[open] summary { margin-bottom: 6px; }
@@ -1150,3 +1151,9 @@ html { scroll-behavior: smooth; }
 .sida-aside .hours td:first-child { padding-right: 12px; }
 .sida-aside .hours-andra h3 { font-size: 0.95rem; }
 .sida-aside .hours-andra summary { font-size: 0.95rem; }
+
+/* Avsnitten på textsidorna är block (cms-core-modulen block, 2026-12-03). Omslaget påverkar inte rutnätet i .sida-main. */
+.sida-avsnitt { display: contents; }
+.knapp-rad { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
+.avsnitt-tider { max-width: 460px; }
+.avsnitt-tider h3 { font-size: 1rem; margin: 0; }

@@ -78,12 +78,17 @@ function images_list(): array {
     $file = ROOT . '/' . $img;
     $size = @getimagesize($file) ?: [0, 0];
     $used = [];
-    foreach ($usage[$img] ?? [] as $u) $used[$u['label']] = ($used[$u['label']] ?? 0) + 1;
+    $pages = [];   // sidorna (pages.<nyckel>) där bilden används, för "Bilder på den här sidan" (1.25)
+    foreach ($usage[$img] ?? [] as $u) {
+      $used[$u['label']] = ($used[$u['label']] ?? 0) + 1;
+      if (preg_match('/^pages\.([^.]+)\./', $u['path'], $m)) $pages[$m[1]] = true;
+    }
     $out[] = [
       'p' => $img, 'w' => (int)$size[0], 'h' => (int)$size[1],
       'kb' => (int)round(filesize($file) / 1024), 't' => filemtime($file),
       'alt' => image_alt_for($img, $meta, $usage),
       'used' => array_map(fn($l, $n) => ['label' => $l, 'n' => $n], array_keys($used), $used),
+      'pages' => array_keys($pages),
     ];
   }
   usort($out, fn($a, $b) => strnatcasecmp($a['p'], $b['p']));

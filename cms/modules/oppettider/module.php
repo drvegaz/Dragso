@@ -1,13 +1,19 @@
 <?php
 // Modulen "oppettider": ordinarie och avvikande öppettider. Ligger i site.json:
-//   hours           [{ title, rows: [[dag, tid], …] }, …]                  – ordinarie, en grupp per kolumn
+//   hours           [{ title, rows: [[dag, tid], …], key?, sidfot?, stangt?, stangtText? }, …] – ordinarie, en grupp per kolumn
+//                   key (1.26) = gruppens fasta namn (t.ex. bastuflotten), så att val på sidorna (vilken grupp ett
+//                   avsnitt visar) och samma grupp i säsongerna hänger ihop även om rubriken ändras. Saknas det räknas det
+//                   fram ur rubriken (oppet_nyckel i tider.php). sidfot = false: visas inte i sidfoten och på startsidan,
+//                   bara där webbplatsen visar alla tider. stangt = true: "Stängt just nu", med stangtText (t.ex.
+//                   "Öppnar igen i maj") i stället för tiderna. Tiderna ligger kvar till dess.
 //   hoursSeasons    [{ id, title, from: 'MM-DD', to: 'MM-DD', groups: [{ title, rows }] }, …] – säsonger som återkommer
 //                   varje år (1.21). Under säsongen gäller dess grupper i stället för hours. Se tider.php.
 //   hoursExceptions [{ id, title, days: [{ date, time }], enabled, start, end, banner, bannerText }, …]
 // Webbplatsen ritar dem själv: avvikelser vars dagar ligger i innevarande vecka visas vid öppettiderna,
 // och de med banner = true visas som banner så länge de är publicerade (start–end, tomt slut = efter sista dagen).
 
-const HOURS_GROUPS_MAX = 4;
+const HOURS_GROUPS_MAX = 8;
+const HOURS_GROUP_KEYS = ['title', 'rows', 'key', 'sidfot', 'stangt', 'stangtText'];
 const HOURS_ROWS_MAX = 10;
 const HOURS_EXC_MAX = 20;
 const HOURS_DAYS_MAX = 21;
@@ -25,9 +31,13 @@ function validate_hours($list): void {
   if (count($list) > HOURS_GROUPS_MAX) throw new InvalidArgumentException('Max ' . HOURS_GROUPS_MAX . ' grupper med öppettider');
   foreach ($list as $i => $g) {
     $where = 'öppettider ' . ($i + 1);
-    if (!is_array($g) || count($g) !== 2 || !array_key_exists('title', $g) || !array_key_exists('rows', $g))
+    if (!is_array($g) || array_is_list($g) || array_diff(array_keys($g), HOURS_GROUP_KEYS) || !array_key_exists('title', $g) || !array_key_exists('rows', $g))
       throw new InvalidArgumentException("Felaktiga fält i $where");
     hours_text($g['title'], 80, "rubriken ($where)");
+    if (isset($g['key']) && (!is_string($g['key']) || !preg_match('/^[a-z0-9-]{1,30}$/', $g['key'])))
+      throw new InvalidArgumentException("Ogiltigt namn (key) i $where");
+    foreach (['sidfot', 'stangt'] as $k) if (array_key_exists($k, $g) && !is_bool($g[$k])) throw new InvalidArgumentException("Ogiltigt val ($k) i $where");
+    if (array_key_exists('stangtText', $g)) hours_text($g['stangtText'], 120, "texten om stängt ($where)", false);
     if (!is_array($g['rows']) || !array_is_list($g['rows']) || !$g['rows'] || count($g['rows']) > HOURS_ROWS_MAX)
       throw new InvalidArgumentException("$where ska ha 1–" . HOURS_ROWS_MAX . ' rader');
     foreach ($g['rows'] as $n => $r) {
@@ -105,7 +115,7 @@ return [
   'page' => __DIR__ . '/page.php',
   'lists' => ['hours' => 'validate_hours', 'hoursSeasons' => 'validate_hours_seasons', 'hoursExceptions' => 'validate_hours_exceptions'],
   // Fält som översätts (modulen sprak). rows = [dag, tid]; tiden följer med, så att t.ex. "Stängt" kan översättas.
-  'translate' => ['hours.#.title', 'hours.#.rows.#.#', 'hoursSeasons.#.title', 'hoursSeasons.#.groups.#.title', 'hoursSeasons.#.groups.#.rows.#.#', 'hoursExceptions.#.title', 'hoursExceptions.#.bannerText', 'hoursExceptions.#.days.#.time'],
+  'translate' => ['hours.#.title', 'hours.#.rows.#.#', 'hoursSeasons.#.title', 'hoursSeasons.#.groups.#.title', 'hoursSeasons.#.groups.#.rows.#.#', 'hours.#.stangtText', 'hoursSeasons.#.groups.#.stangtText', 'hoursExceptions.#.title', 'hoursExceptions.#.bannerText', 'hoursExceptions.#.days.#.time'],
   // base = kontrollsumma av öppettiderna när sidan öppnades, så att två personer inte skriver över varandra.
   'api' => function (string $action): void {
     // Säsongerna (1.21) räknas bara in i base när de finns, så att en sida som öppnats före uppdateringen kan spara.

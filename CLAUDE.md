@@ -189,6 +189,15 @@ därifrån. Ny sida: lägg till filen + `pages.<namn>` i site.json + raderna i b
   - **Länkar i texten** (cms-core 1.24, 2026-12-03): textfält med `data-cms-links` (avsnittens body i textsida.php, mer.php,
     karta-zoner.php) har knappen Länk i CMS:et. Sparas som `[text](sidnamn|https://…|mailto:|tel:)`; `dr_link_text()` ritar dem
     (`dr_text_href()`, sidan på rätt språk, okänt mål = bara text). Mat och butik på Ankomst länkar till restaurang-butik.
+  - **Spara och block** (cms-core 1.25, 2026-12-03): Spara i CMS:et sparar utan att publicera (`cms/storage/utkast.json`,
+    gemensamt; redigeringsläget ritar utkastet via `cms_site()`). Modulen `block` är på för textsidornas avsnitt
+    (`block_lists` i config, räknas fram ur `includes/sidor.php` utom omradeskarta): + Lägg till (Text, Bild med text,
+    Knappar, Öppettider), flytta, ta bort. `includes/textsida.php` ritar efter `type`. Avsnitten har id (`tools/avsnitt-id.php`,
+    gjort lokalt och på testsidan; ids räknas fram ur sida + plats) så att en/de följer med när de flyttas.
+  - **Öppettider per grupp** (cms-core 1.26, 2026-12-03): upp till 8 grupper (t.ex. restaurang, food truck, bastuflotten).
+    Per grupp `key` (fast namn), "Visa i sidfoten och på startsidan" (`sidfot`) och "Stängt just nu" (`stangt`, `stangtText`).
+    `dr_hours_grupper($path, 'sidfot'|'alla'|<key>)` i site.php; sidfoten och startsidan visar `sidfot`, Kontakt alla, och
+    Öppettider-avsnittet på textsidorna `grupp` (tomt = alla; knappen 🕒 Vilka tider?). Inga tider påhittade – grupperna läggs till när Andreas skickar tiderna.
   - **dragsocamping.com** (egen engelsk WordPress, 54 sidor) ska bort (Andreas 2026-12-02). `dragsocamping.php` ger varje
     gammal adress en 301 till rätt sida under /en/, när domänen pekar på nya sajten (`.htaccess`, `router.php`). Testa med
     `python tools/dragsocamping.py` (lokalt med Host-rubrik, eller `--bas https://www.dragsocamping.com` efter bytet).
