@@ -64,16 +64,21 @@ omdirigeringarna (~200) och dragsocamping.com-omdirigeringen.
 
 ## Fas 1 – Ny design (grunden)
 
-- [ ] `assets/css/site.css`: typografi (Familjen Grotesk rubriker, Figtree text, IBM Plex Mono siffror), mått, komponenter:
-      kort, chips/filterknappar, faktarad, prisruta, fällbar rad, snabbfakta, mallremsa bort.
-- [ ] Mörkt läge för alla nya komponenter (finns i dag och ska behållas).
+- [x] `assets/css/site.css`: typografi (h1 600 och -0,02em, eyebrow i länkfärg med 0,12em, siffror i `--data`) och
+      komponenterna sist i filen, färdiga för mallarna i fas 2: `.btn-ljus`, `.snabbfakta`, `.faktarad`, `.prisruta`,
+      `.viktigast` (Det viktigaste), `.rutor`/`.ruta` (Så bokar du), `.fallbar` (details/summary), `.kort-lista`/`.kort`.
+      Chips minst 44 px höga. `.stat-row` och `.terms` som i förslaget.
+- [x] Mörkt läge för alla nya komponenter (provat på en provsida, ljust och mörkt).
 - [x] `header.php`: menyn från nav, sidor som inte finns hoppas över, avdelningen markeras (`dr_nav_avdelning()`:
       Fiskebyn → Bo hos oss, via sidfotens grupper). Utseendet var redan som i förslaget.
 - [x] `footer.php`: adress, ring/mejla, följ oss, tiderna, utmärkelser, alla sidor i sex grupper (fällbara i mobilen,
       `site.js`; utan skript utfällda), ©, integritet, våra andra campingar.
-- [ ] Fast knapprad längst ner i mobilen på boende- och aktivitetssidor (Boka / Ring).
+- [x] Fast knapprad längst ner i mobilen (`includes/partials/mobilbar.php`, Ring + Boka) på sidorna i sidfotens två första
+      grupper (Bo hos oss, Upplev). Under 700 px, inte i ?edit, sidan får luft under (`body:has(.mobilbar)`).
 - [x] Färgförslagen borttagna; "Isblå" (= förslagets färger) är nu grunden i `:root` (`--block`, `--kort-i-block`).
-- [ ] Gå igenom befintliga sidor (textsida, cabin, kartsidor, kontakt, boka) så att de ser rätt ut med nya grunden.
+- [x] Gå igenom befintliga sidor (textsida, cabin, kartsidor, kontakt, boka): inga fel, inget som sticker ut i sidled.
+      Brödsmulorna läser sidfotens korta namn (`dr_crumb_name()`: Camping, inte Upplev). Kvar till fas 2–3:
+      textsidornas förälder (t.ex. Bokningsregler under "Information") ska följa de nya grupperna.
 
 ## Fas 2 – Nya sidor och samlingssidor
 
@@ -153,3 +158,6 @@ bokningsbekräftelsen (fråga paxess/Andreas om den kan ändras).
 - 2026-12-04: Fas 0 klar. Fas 1 påbörjad i grenen `ombyggnad`: ny meny och sidfot (`tools/ombyggnad-in.php` kört lokalt),
   färgerna från förslaget i grunden, färgväljaren borttagen. Provat lokalt med Edge (Playwright `channel='msedge'`):
   dator, mobil, engelska, mörkt läge, inga fel i konsolen. Nästa: typografi och komponenter (fas 1, punkt 1–2).
+- 2026-12-04: Fas 1 klar (grenen `ombyggnad`): typografi, komponenterna för mallarna, mörkt läge, mobilens Ring/Boka-list,
+  brödsmulorna rättade. Provat lokalt med Edge: fiskebyn, camping, bastuflotte, bokningsregler, kontakt, områdeskartan,
+  boka, ställplatser (dator och mobil, ljust och mörkt). Nästa: fas 2 (startsidan först).

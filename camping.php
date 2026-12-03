@@ -11,7 +11,7 @@ $p = 'pages.camping';
 <?php require __DIR__ . '/includes/partials/header.php'; ?>
 <main id="innehall">
   <div class="wrap page-head">
-    <p class="crumbs"><a href="<?= h(cms_url('')) ?>"><?= dr_t('ui.home') ?></a> / <?= dr_t('nav.1.label') ?></p>
+    <p class="crumbs"><a href="<?= h(cms_url('')) ?>"><?= dr_t('ui.home') ?></a> / <?= dr_crumb_name('camping') ?></p>
     <?= dr_text("$p.title", 'h1') ?>
   </div>
   <div class="wrap">

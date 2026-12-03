@@ -51,7 +51,7 @@ $tag360 = '<span class="tag360" aria-hidden="true">360°</span>';
   </div>
   <?php endif; ?>
   <div class="wrap page-head" style="padding-bottom:0">
-    <p class="crumbs"><a href="<?= h(cms_url('')) ?>"><?= dr_t('ui.home') ?></a> / <a href="<?= h(cms_url('boende')) ?>"><?= dr_t('pages.boende.title') ?></a> / <?= dr_t("$p.title") ?></p>
+    <p class="crumbs"><a href="<?= h(cms_url('')) ?>"><?= dr_t('ui.home') ?></a> / <a href="<?= h(cms_url('boende')) ?>"><?= dr_crumb_name('boende') ?></a> / <?= dr_t("$p.title") ?></p>
     <?= dr_text("$p.title", 'h1') ?>
     <?= dr_text("$p.lead", 'p', ' class="lead"') ?>
   </div>

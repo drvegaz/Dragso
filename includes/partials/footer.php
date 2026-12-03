@@ -78,4 +78,5 @@ $utmarkelser = [
     </div>
   </div>
 </footer>
+<?php require __DIR__ . '/mobilbar.php'; ?>
 <script src="<?= h(dr_asset('/assets/js/site.js')) ?>" defer></script>

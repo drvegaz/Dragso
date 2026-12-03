@@ -12,7 +12,7 @@ $p = 'pages.stallplatser';
 <main id="innehall">
   <div class="cabin-hero"><?= dr_img("$p.image", '', false) ?></div>
   <div class="wrap page-head" style="padding-bottom:0">
-    <p class="crumbs"><a href="<?= h(cms_url('')) ?>"><?= dr_t('ui.home') ?></a> / <a href="<?= h(cms_url('camping')) ?>"><?= dr_t('nav.1.label') ?></a> / <?= dr_t("$p.title") ?></p>
+    <p class="crumbs"><a href="<?= h(cms_url('')) ?>"><?= dr_t('ui.home') ?></a> / <a href="<?= h(cms_url('camping')) ?>"><?= dr_crumb_name('camping') ?></a> / <?= dr_t("$p.title") ?></p>
     <?= dr_text("$p.title", 'h1') ?>
     <?= dr_text("$p.lead", 'p', ' class="lead"') ?>
   </div>

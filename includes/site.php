@@ -48,6 +48,10 @@ function dr_t(string $path, bool $multi = false): string {
 // annars sidans rubrik. Rubriken kan vara lång ("Camping med havet runt hörnet"), menyns namn är det besökaren känner igen.
 function dr_crumb_name(string $page): string {
   foreach ((array)dr_get('nav') as $i => $n) if (($n['page'] ?? '') === $page) return dr_t("nav.$i.label");
+  // Annars sidfotens korta namn (t.ex. "Camping"), om sidan har ett där (footer.groups, ombyggnaden).
+  foreach ((array)dr_get('footer.groups') as $g => $grp)
+    foreach ((array)($grp['items'] ?? []) as $r => $it)
+      if (($it['page'] ?? '') === $page && isset($it['label'])) return dr_t("footer.groups.$g.items.$r.label");
   return dr_t("pages.$page.title");
 }
 
