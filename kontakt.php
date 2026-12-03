@@ -32,7 +32,7 @@ if ($withForm) {
       </dl>
       <?= dr_text("$p.note", 'p', ' class="aside-note"') ?>
     </div>
-    <?php require __DIR__ . '/includes/partials/hours.php'; ?>
+    <?php $hoursUtanKontakt = true; require __DIR__ . '/includes/partials/hours.php'; ?>
   </div>
 
   <div class="band" id="forfragan">

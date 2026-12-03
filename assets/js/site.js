@@ -38,11 +38,15 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduced || !('IntersectionObserver' in window) || /[?&]edit\b/.test(location.search)) return;
   const io = new IntersectionObserver((entries) => entries.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); }
-  }), { rootMargin: '0px 0px -8% 0px' });
+    if (!e.isIntersecting) return;
+    const el = e.target;
+    el.classList.remove('pending'); io.unobserve(el);
+    // Fördröjningen gäller bara intoningen; annars blir hovringen på korten trög efteråt.
+    setTimeout(() => { el.style.transitionDelay = ''; }, 600);
+  }), { rootMargin: '0px 0px 40px 0px' });   /* börjar strax innan blocket syns (förut 8 % in i bilden) */
   document.querySelectorAll('.section-head, .path, .tile, .season, .find > *, .zone, .stat-row, .split > *, .cabin-main section, .help, .group-head, .stay').forEach(el => {
     if (el.getBoundingClientRect().top < innerHeight) return;
-    el.style.transitionDelay = (Array.prototype.indexOf.call(el.parentNode.children, el) % 4) * 80 + 'ms';
+    el.style.transitionDelay = (Array.prototype.indexOf.call(el.parentNode.children, el) % 4) * 50 + 'ms';
     el.classList.add('reveal', 'pending');
     io.observe(el);
   });

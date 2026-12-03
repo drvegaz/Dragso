@@ -13,8 +13,8 @@ $langs = cms_languages();
 <header class="site-head">
   <div class="wrap">
     <a class="logo" href="<?= h(cms_url('')) ?>" aria-label="<?= dr_t('contact.name') ?>">
-      <img class="l-light" src="/assets/img/logo.png" alt="<?= dr_t('contact.name') ?>" width="547" height="237">
-      <img class="l-dark" src="/assets/img/logo-vit.png" alt="<?= dr_t('contact.name') ?>" width="412" height="113">
+      <?php // Menyn är blå i både ljust och mörkt läge (Andreas 2026-12-03), så loggan är alltid den vita. ?>
+      <img src="/assets/img/logo-vit.png" alt="<?= dr_t('contact.name') ?>" width="412" height="113">
     </a>
     <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mainnav"><?= dr_t('ui.menu') ?></button>
     <nav class="mainnav" id="mainnav" aria-label="<?= dr_t('ui.nav') ?>">

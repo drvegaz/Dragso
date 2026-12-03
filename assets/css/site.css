@@ -62,7 +62,7 @@ p { margin: 0; }
 .wrap { max-width: var(--wrap); margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 .eyebrow { font: 500 0.78rem/1.2 var(--f-data); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 .lead { font-size: 1.2rem; max-width: 60ch; color: var(--muted); }
-.prose { max-width: 65ch; display: grid; gap: 14px; }
+.prose { max-width: 65ch; display: grid; gap: 14px; align-content: start; }   /* raderna sprids inte ut när kolumnen bredvid är högre */
 .btn { display: inline-flex; align-items: center; gap: 8px; font: 600 1rem/1 var(--f-body); padding: 14px 20px; border-radius: var(--r); text-decoration: none; border: 2px solid transparent; cursor: pointer; }
 .btn-boka { background: var(--falu); color: var(--on-falu); }
 .btn-boka:hover { filter: brightness(1.08); }
@@ -98,6 +98,30 @@ p { margin: 0; }
 .site-head.smal .mainnav.open { display: flex; }
 .site-head.smal .menu-btn { display: inline-block; margin-left: auto; }
 @media (max-width: 420px) { .head-tools .btn { padding: 10px 12px; font-size: 0.95rem; } }
+
+/* Menyn i Dragsöblå som på gamla dragso.se (Andreas 2026-12-03), i både ljust och mörkt läge (mörkt: den mörkare blå).
+   Vit text på #028dea har kontrasten 3,5:1, så länkarna är feta och minst 18,7 px (räknas som stor text, kravet 3:1).
+   Boka är vit med mörkblå text (7,3:1) så att den syns mot den blå menyn. */
+:root { --head-bg: #028dea; --head-ink: #ffffff; --head-boka-bg: #ffffff; --head-boka-ink: #035a92; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --head-bg: #035a92; } }
+:root[data-theme="dark"] { --head-bg: #035a92; }
+.site-head, body::before { background: var(--head-bg); }
+.site-head { border-bottom: 0; color: var(--head-ink); }
+.site-head .logo img { height: 44px; }
+.site-head .mainnav a { color: var(--head-ink); font-weight: 700; font-size: 1.1rem; }
+.site-head .mainnav a:hover, .site-head .mainnav a[aria-current="page"] { background: rgba(255,255,255,0.16); color: var(--head-ink); }
+.site-head .mainnav a[aria-current="page"] { box-shadow: inset 0 -3px 0 var(--head-ink); border-radius: var(--r) var(--r) 0 0; }
+.site-head .mainnav .nav-jul { color: var(--head-ink); }
+.site-head .langs a { color: var(--head-ink); font: 700 15px var(--f-body); opacity: 0.85; }
+.site-head .langs a:hover { background: rgba(255,255,255,0.16); color: var(--head-ink); opacity: 1; }
+.site-head .langs a[aria-current] { opacity: 1; color: var(--head-ink); box-shadow: inset 0 -2px 0 var(--head-ink); }
+.site-head .btn-boka { background: var(--head-boka-bg); color: var(--head-boka-ink); font-weight: 700; }
+.site-head .btn-boka:hover { background: #e6f4fd; color: var(--head-boka-ink); }
+.site-head .menu-btn { color: var(--head-ink); border-color: rgba(255,255,255,0.6); font-weight: 700; }
+.site-head :focus-visible { outline: 3px solid #ffffff; outline-offset: 2px; }
+.site-head .mainnav.open, .site-head.smal .mainnav.open { background: var(--head-bg); border-bottom: 0; box-shadow: 0 12px 24px var(--shadow); }
+@media (max-width: 920px) { .site-head .logo img { height: 34px; } }
+.site-head .mainnav.open a[aria-current="page"] { box-shadow: inset 4px 0 0 var(--head-ink); border-radius: var(--r); }   /* mobilmenyn: markering till vänster */
 
 /* ---------- Gemensamma band ---------- */
 .band { padding-block: clamp(48px, 7vw, 88px); }
@@ -217,7 +241,7 @@ body.cms-on .stay { cursor: auto; }
 @media (max-width: 920px) { .page-head.med-sida { grid-template-columns: 1fr; } .page-head.med-sida .page-head-aside { display: none; } }   /* mobilen har Boka i sidhuvudet */
 
 /* ---------- Örlogsbyn ---------- */
-.cabin-hero img { width: 100%; aspect-ratio: 21 / 8; object-fit: cover; max-width: 100%; }
+.cabin-hero img { width: 100%; aspect-ratio: 21 / 8; max-height: min(62vh, 580px); object-fit: cover; max-width: 100%; }   /* rubriken syns utan att man skrollar på stora skärmar */
 @media (max-width: 700px) { .cabin-hero img { aspect-ratio: 4 / 3; } }
 .cabin { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 48px; align-items: start; padding-block: 40px 80px; }
 .cabin-main { display: grid; gap: 40px; min-width: 0; }
@@ -309,21 +333,30 @@ body.cms-on .stay { cursor: auto; }
 
 .toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--bar); color: var(--on-bar); padding: 10px 16px; border-radius: 8px; font-size: 14px; z-index: 50; max-width: calc(100% - 32px); }
 /* ---------- Rörelse ---------- */
+/* Intoning mellan sidorna (2026-12-03): webbläsarens egen sidövergång (Edge, Chrome, Safari; Firefox byter sidan som
+   vanligt). Menyn står still, innehållet tonar över på 0,15 s. Inte för den som valt minskade rörelser. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .site-head { view-transition-name: sidhuvud; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .15s; animation-timing-function: ease; }
+  ::view-transition-group(sidhuvud) { animation-duration: 0s; }
+}
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 @keyframes settle { from { transform: scale(1.07); } to { transform: scale(1); } }
 @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
 .hero { overflow: hidden; }
-.hero-img { animation: settle 2s var(--ease) both; }
-.hero-text > * { animation: rise .8s var(--ease) both; }
-.hero-text > :nth-child(2) { animation-delay: .1s; }
-.hero-text > :nth-child(3) { animation-delay: .2s; }
-.book-card { animation: rise .9s .3s var(--ease) both; }
+.hero-img { animation: settle 1.2s var(--ease) both; }   /* tempot sänkt 2026-12-03: allt rör sig ungefär hälften så länge */
+.hero-text > * { animation: rise .5s var(--ease) both; }
+.hero-text > :nth-child(2) { animation-delay: .06s; }
+.hero-text > :nth-child(3) { animation-delay: .12s; }
+.book-card { animation: rise .5s .15s var(--ease) both; }
 [data-view]:not([hidden]) { animation: fadein .35s ease both; }
-.reveal { transition: opacity .7s ease, transform .7s var(--ease); }
-.reveal.pending { opacity: 0; transform: translateY(26px); }
+/* Intoningen när man skrollar. Måste stå efter .path/.stay, annars tar deras hover-transition bort intoningen av opacity. */
 .path, .stay { transition: transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s; }
 .path:hover, .stay:hover { transform: translateY(-4px); box-shadow: 0 16px 34px var(--shadow); border-color: transparent; }
-.stay { animation: rise .5s var(--ease) both; }
+.stay { animation: rise .35s var(--ease) both; }
+.reveal, .reveal.path, .reveal.stay { transition: opacity .4s ease, transform .4s var(--ease), box-shadow .3s var(--ease), border-color .3s; }
+.reveal.pending { opacity: 0; transform: translateY(14px); }
 .go { display: inline-block; transition: transform .3s var(--ease); }
 .path:hover .go { transform: translateX(5px); }
 .tile img { transition: transform .8s var(--ease); }
@@ -364,7 +397,7 @@ body { margin: 0; }
 @media (max-width: 920px) { .langs a { padding: 6px 5px; } }
 
 /* ---------- Aktiviteter, Hitta hit, Kontakt ---------- */
-.rent { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 12px; }
+.rent { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 12px; }
 .rent-item { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 16px 18px; display: grid; gap: 4px; align-content: start; }
 .band-alt .rent-item { background: var(--paper); }
 .rent-item h3 { font-size: 1.1rem; }
@@ -384,7 +417,8 @@ body { margin: 0; }
 .names .desc { font-size: 0.88rem; color: var(--muted); }
 
 /* ---------- Formulär (modulen formular) ---------- */
-.form-wrap { max-width: 720px; display: grid; gap: 14px; }
+.form-wrap { display: grid; gap: 14px; }
+.form-wrap > * { max-width: 720px; }   /* vänsterställt i linje med sidan; bara innehållet är smalt */
 .cms-form form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 18px; }
 .cms-form .field { display: grid; gap: 4px; }
 .cms-form .field-textarea, .cms-form .field-select, .cms-form form > :last-child { grid-column: 1 / -1; }
@@ -485,7 +519,7 @@ body { margin: 0; }
 .bild-ruta.plan img { object-fit: contain; background: #fff; padding: 6px; }
 .ruta-text { position: absolute; inset: auto 0 0 0; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 26px 8px 9px;
   font: 600 0.9rem var(--f-body); color: #fff; background: linear-gradient(transparent, rgba(5,12,25,.78)); }
-.bild-ruta.mer .ruta-text { inset: 0; padding: 0; font-size: 1.5rem; background: rgba(5,12,25,.55); }
+.bild-ruta.fler .ruta-text { inset: 0; padding: 0; font-size: 1.5rem; background: rgba(5,12,25,.55); }
 .bild-ruta.v360 { cursor: pointer; }
 .bild-ruta.v360 .tag360 { background: #fff; color: #14233f; }
 @media (max-width: 560px) {   /* en rad att bläddra i sidled */
@@ -567,8 +601,10 @@ html { scroll-behavior: smooth; }
 
 /* "Mer om …" längst ner på huvudsidorna (includes/partials/mer.php). */
 .mer { padding-block: 56px 72px; border-top: 1px solid var(--line); background: var(--surface); }
+.band-alt + .mer { background: var(--paper); }   /* efter ett block (Hitta hit på start) flyter de annars ihop */
 .mer h2 { margin: 0 0 24px; }
-.mer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px 44px; }
+.mer-grid { columns: 3 300px; column-gap: 44px; }   /* spalter: rutor med och utan bild packas utan hål */
+.mer-grid > article { break-inside: avoid; margin-bottom: 32px; }
 .mer article { display: grid; gap: 8px; align-content: start; max-width: 68ch; }
 .mer h3 { margin: 0; font-size: 1.15rem; }
 .mer .prose p { margin: 0 0 0.7em; }

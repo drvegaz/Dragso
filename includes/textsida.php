@@ -20,7 +20,8 @@ $gallery = array_filter((array)($c['gallery'] ?? []), fn($g) => ($g['image'] ?? 
 $heroWide = false;
 if (($c['image'] ?? '') !== '') {
   $sz = @getimagesize(dirname(__DIR__) . '/' . ltrim((string)$c['image'], '/'));
-  $heroWide = !$sz || $sz[0] / max(1, $sz[1]) >= 1.5;
+  // Smalare än 1200 px blir suddig över hela skärmen (Kanot, Kajak, SUP: 2026-12-03); visas då i texten.
+  $heroWide = !$sz || ($sz[0] / max(1, $sz[1]) >= 1.5 && $sz[0] >= 1200);
 }
 // En första rad som bara upprepar sidans rubrik visas inte (vanligt i de flyttade texterna). Syns i redigeringsläget.
 $skipDup = function (string $body) use ($c): string {
@@ -52,7 +53,7 @@ foreach ($gallery as $i => $g) { $idx[$i] = count($photos); $photos[] = ['src' =
   <?php endif; ?>
   <div class="wrap page-head" style="padding-bottom:0">
     <p class="crumbs"><a href="<?= h(cms_url('')) ?>"><?= dr_t('ui.home') ?></a> /
-      <?php if ($parent !== '' && dr_get("pages.$parent.title") !== null): ?><a href="<?= h(dr_url($parent)) ?>"><?= dr_t("pages.$parent.title") ?></a> / <?php endif; ?><?= dr_t("$p.title") ?></p>
+      <?php if ($parent !== '' && dr_get("pages.$parent.title") !== null): ?><a href="<?= h(dr_url($parent)) ?>"><?= dr_crumb_name($parent) ?></a> / <?php endif; ?><?= dr_t("$p.title") ?></p>
     <?= dr_text("$p.title", 'h1') ?>
     <?php // Områdeskartan framlyft på sidorna som gäller platser och ankomst (Andreas 2026-12-02).
     if (in_array($sida, ['infor-ankomst', 'ankomst-pa-dragso', 'priser-camping', 'platsstorlekar', 'obokningsbara-platser', 'kosystem-hogsasong', 'for-eftersasong'], true)): ?>

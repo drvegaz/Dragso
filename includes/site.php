@@ -44,6 +44,13 @@ function dr_t(string $path, bool $multi = false): string {
   return $multi ? nl2br($s, false) : $s;
 }
 
+// Namnet på en överordnad sida i sökvägen överst (Start / Camping / …): menyns korta namn om sidan finns i menyn,
+// annars sidans rubrik. Rubriken kan vara lång ("Camping med havet runt hörnet"), menyns namn är det besökaren känner igen.
+function dr_crumb_name(string $page): string {
+  foreach ((array)dr_get('nav') as $i => $n) if (($n['page'] ?? '') === $page) return dr_t("nav.$i.label");
+  return dr_t("pages.$page.title");
+}
+
 // data-cms-attribut, så att texten går att ändra i redigeringsläget.
 function dr_attr(string $path, bool $multi = false): string {
   return ' data-cms="' . h($path) . '"' . ($multi ? ' data-cms-multiline' : '');
@@ -308,8 +315,13 @@ function dr_head(string $titlePath, string $summaryPath, ?string $titleText = nu
 <meta property="og:title" content="<?= h($full) ?>">
 <meta property="og:description" content="<?= h($summary) ?>">
 <meta property="og:image" content="<?= h(rtrim(config()['site_url'], '/') . '/assets/img/hero-on.jpg') ?>">
-<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="<?= h(dr_asset('/assets/fonts/fonts.css')) ?>">
 <link rel="stylesheet" href="<?= h(dr_asset('/assets/css/site.css')) ?>">
+<?php if (!dr_is_live()): // Färgförslagen för avsnitten (bara testsidan, 2026-12-03). Sätts innan sidan ritas, så att den inte blinkar. ?>
+<link rel="stylesheet" href="<?= h(dr_asset('/assets/css/teman.css')) ?>">
+<script>(() => { if (/[?&]edit\b/.test(location.search)) return; let t = new URLSearchParams(location.search).get('tema'); try { if (t) localStorage.setItem('dr-tema', t); else t = localStorage.getItem('dr-tema'); } catch (e) {} const r = document.documentElement; if (t === 'mork') r.dataset.theme = 'dark'; else if (t && t !== 'nu') { r.dataset.tema = t; r.dataset.theme = 'light'; } let m = new URLSearchParams(location.search).get('meny'); try { if (m) localStorage.setItem('dr-meny', m); else m = localStorage.getItem('dr-meny'); } catch (e) {} if (m === 'djup') r.dataset.meny = 'djup'; })();</script>
+<script src="<?= h(dr_asset('/assets/js/teman.js')) ?>" defer></script>
+<?php endif; ?>
 <script defer src="/cms/stat.js"></script>
 <?php if (basename((string)($_SERVER['SCRIPT_NAME'] ?? ''), '.php') === 'index') echo dr_jsonld(); ?>
 <script>if (/[?&]edit\b/.test(location.search)) { for (const f of ['cms/server-sync.js', 'cms/editor.js']) { const s = document.createElement('script'); s.src = '/' + f; s.async = false; document.head.appendChild(s); } }</script>

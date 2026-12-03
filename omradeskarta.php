@@ -63,7 +63,7 @@ $platsJs = ['platser' => json_decode((string)file_get_contents(__DIR__ . '/inclu
 <main id="innehall" class="sok karta-sida hitta-sida" data-enkel="1" data-lager="<?= h($lager) ?>" data-karta="<?= h(json_encode($kartaJs, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)) ?>">
   <div class="wrap page-head karta-huvud">
     <p class="crumbs"><a href="<?= h(cms_url('')) ?>"><?= dr_t('ui.home') ?></a> /
-      <?php if ($parent !== '' && dr_get("pages.$parent.title") !== null): ?><a href="<?= h(dr_url($parent)) ?>"><?= dr_t("pages.$parent.title") ?></a> / <?php endif; ?><?= h($H['h1']) ?></p>
+      <?php if ($parent !== '' && dr_get("pages.$parent.title") !== null): ?><a href="<?= h(dr_url($parent)) ?>"><?= dr_crumb_name($parent) ?></a> / <?php endif; ?><?= h($H['h1']) ?></p>
     <h1><?= h($H['h1']) ?></h1>
     <p class="karta-ingress"><?= h($H['ingress']) ?></p>
   </div>
