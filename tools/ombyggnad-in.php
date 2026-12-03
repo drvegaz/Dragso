@@ -38,7 +38,7 @@ $grupper = [
     $L('for-eftersasong'), $L('lediga-platser', 'Lediga platser', 'Available pitches', 'Freie Plätze'),
   ]],
   [['Upplev', 'Things to do', 'Erleben'], [
-    $L('aktiviteter', 'Alla aktiviteter', 'All activities', 'Alle Aktivitäten'), $L('aventyrsminigolf'), $L('biljardgolf'),
+    $L('aktiviteter', 'Alla aktiviteter', 'All activities', 'Alle Aktivitäten'), $L('over-dagen'), $L('aventyrsminigolf'), $L('biljardgolf'),
     $L('shuffleboard'), $L('bastuflotte'), $L('kajak'), $L('kanot'), $L('sup'), $L('trampbat'), $L('vattencykel'),
     $L('motorbat'), $L('cykel'), $L('uthyrning'), $L('sportfiske'), $L('gaddsafari'), $L('friskvard'), $L('skattjakt'),
     $L('returnofgrim'), $L('sommarprogram'), $L('pasklov'), $L('midsommar'),

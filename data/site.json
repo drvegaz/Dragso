@@ -363,7 +363,7 @@
                         "page": "aventyrsminigolf",
                         "name": "Äventyrsminigolf",
                         "note": "18 hål",
-                        "value": "80 kr"
+                        "value": "70 kr"
                     },
                     {
                         "page": "biljardgolf",
@@ -3087,7 +3087,67 @@
                     "label": "Utflyktsmål",
                     "href": "utflyktsmal-i-narheten"
                 }
-            ]
+            ],
+            "eyebrow": "Snart dags",
+            "intro": "Inför er ankomst till Dragsö",
+            "times": {
+                "note": "Tidigare? Ring samma dag.",
+                "label": "Receptionen i dag",
+                "title": "Kommer ni sent?",
+                "text": "Säg till receptionen i förväg om ni kommer efter att den har stängt: efter 16:30 på lågsäsong och efter 22:00 på högsäsong."
+            },
+            "steps": {
+                "title": "När ni kommer fram",
+                "items": [
+                    {
+                        "name": "Parkera i incheckningsfickan",
+                        "text": "På högersidan. Kör inte fram till bommen, den är enda infarten."
+                    },
+                    {
+                        "name": "Gå in i receptionen",
+                        "text": "Har ni campingplats, ta med Camping Key Europe, Camping-ID eller legitimation."
+                    },
+                    {
+                        "name": "Hitta er plats på kartan",
+                        "text": "Skriv platsnumret från bokningsbekräftelsen, så visas platsen på områdeskartan."
+                    }
+                ],
+                "label": "Platsnummer",
+                "sub": "Visa på kartan"
+            },
+            "route": {
+                "title": "Vägbeskrivning",
+                "label": "Hitta hit",
+                "image": "assets/img/hero-on.jpg",
+                "imageAlt": "Dragsö från ovan med Karlskrona i bakgrunden"
+            },
+            "know": {
+                "title": "Bra att veta innan",
+                "items": [
+                    {
+                        "page": "bokningsregler"
+                    },
+                    {
+                        "page": "avbokning"
+                    },
+                    {
+                        "page": "platsstorlekar"
+                    },
+                    {
+                        "page": "uthyrning",
+                        "label": "Boka bastuflotte eller båt i förväg"
+                    },
+                    {
+                        "page": "vanliga-fragor"
+                    }
+                ]
+            },
+            "phone": {
+                "eyebrow": "Väl framme?",
+                "title": "Ta med På plats i mobilen",
+                "text": "Karta, din plats, öppettider och wifi på en sida. Spara sidan på hemskärmen, så har du den när du kommer fram.",
+                "label": "Öppna På plats"
+            }
         },
         "bokningsregler": {
             "title": "Bokningsregler",
@@ -4738,6 +4798,134 @@
                 "title": "Behöver du hjälp?",
                 "text": "Receptionen svarar under öppettiderna."
             }
+        },
+        "over-dagen": {
+            "title": "Över dagen",
+            "seoTitle": "Dagsutflykt till Dragsö i Karlskrona – minigolf, kajak och bastuflotte",
+            "summary": "En dag på Dragsö utan att bo här: båten från stan, minigolf, kajak, motorbåt, bad och bastuflotte. Priser och förslag på en dag.",
+            "eyebrow": "Upplev Dragsö · öppet för alla",
+            "intro": "En dag på ön, tio minuter från stan.",
+            "lead": "Du behöver inte bo här. Ta båten, cykeln eller bilen ut, och stanna så länge du vill.",
+            "label": "Se vad du kan göra",
+            "sub": "Så tar du dig hit",
+            "images": [
+                {
+                    "image": "assets/img/kajaker.jpg",
+                    "imageAlt": "Kajaker på väg ut på fjärden"
+                },
+                {
+                    "image": "assets/img/minigolf.jpg",
+                    "imageAlt": "Äventyrsminigolfen med Karlskronas byggnader i miniatyr"
+                },
+                {
+                    "image": "assets/img/badtunna.jpg",
+                    "imageAlt": "Badtunnan på bastuflotten"
+                }
+            ],
+            "travel": {
+                "title": "Så tar du dig hit",
+                "items": [
+                    {
+                        "name": "Med båt",
+                        "value": "32 kr",
+                        "text": "Skärgårdsbåten Hop-on Hop-off går från Karlskrona centrum till Dragsö på tio minuter. Sommartid, 22/6–16/8.",
+                        "label": "Tidtabellerna",
+                        "page": "skargardstrafiken"
+                    },
+                    {
+                        "name": "Med cykel eller till fots",
+                        "value": "2,8 km",
+                        "text": "En asfalterad gång- och cykelväg går hela vägen från stadskärnan, ungefär 20 minuters promenad."
+                    },
+                    {
+                        "name": "Med bil",
+                        "text": "Dragsövägen 14, 371 37 Karlskrona.",
+                        "label": "Vägbeskrivning",
+                        "page": "hitta-hit"
+                    }
+                ]
+            },
+            "do": {
+                "title": "Vad vill du göra?",
+                "items": [
+                    {
+                        "page": "aventyrsminigolf",
+                        "name": "Äventyrsminigolf",
+                        "value": "70 kr",
+                        "text": "18 hål, Karlskronas världsarv i miniatyr. Barn under 12 år 50 kr."
+                    },
+                    {
+                        "page": "bastuflotte",
+                        "name": "Bastuflotte",
+                        "value": "2 800 kr",
+                        "text": "Vedeldad bastu och badtunna på vattnet, 3 timmar för upp till 11 personer."
+                    },
+                    {
+                        "page": "kajak",
+                        "name": "Kajak och kanot",
+                        "value": "90 kr/tim",
+                        "text": "Singel eller duo. Heldag 300 kr. Paddla i Borgmästarefjärden.",
+                        "image": "assets/img/kajaker.jpg",
+                        "imageAlt": "Kajaker på fjärden"
+                    },
+                    {
+                        "page": "motorbat",
+                        "name": "Motorbåt",
+                        "value": "från 1 390 kr",
+                        "text": "Aluminiumbåt upp till 50 hk, heldag. Bokas dagen innan."
+                    },
+                    {
+                        "page": "omradeskarta",
+                        "name": "Bad och strand",
+                        "value": "gratis",
+                        "text": "Tre badplatser. Killingaviken är den stora sandstranden.",
+                        "image": "assets/img/brygga.jpg",
+                        "imageAlt": "Brygga vid lugnt vatten"
+                    },
+                    {
+                        "page": "restaurang-butik",
+                        "name": "Restaurang Havsviken",
+                        "text": "Vid entrén, med utsikt över Killingaviken. Glass och fika i butiken."
+                    }
+                ],
+                "note": "Mer att göra: biljardgolf 70 kr, SUP, trampbåt från 350 kr, vattencykel, cykel, sportfiske, gäddsafari, shuffleboard och skattjakt.",
+                "label": "Alla aktiviteter"
+            },
+            "day": {
+                "eyebrow": "Förslag på en dag",
+                "title": "Från förmiddagsbåten till bastun i solnedgången",
+                "items": [
+                    {
+                        "tag": "09:30",
+                        "name": "Båten från stan",
+                        "text": "Hop-on Hop-off från Karlskrona centrum."
+                    },
+                    {
+                        "tag": "10:00",
+                        "name": "Paddla",
+                        "text": "Kajak eller SUP runt ön."
+                    },
+                    {
+                        "tag": "12:30",
+                        "name": "Lunch vid vattnet",
+                        "text": "Restaurang Havsviken vid Killingaviken."
+                    },
+                    {
+                        "tag": "14:00",
+                        "name": "Minigolf och bad",
+                        "text": "18 hål världsarv, sedan stranden."
+                    },
+                    {
+                        "tag": "18:00",
+                        "name": "Bastuflotten",
+                        "text": "Badtunna och havsdopp till kvällen."
+                    }
+                ],
+                "label": "Boka bastuflotten",
+                "page": "bastuflotte",
+                "note": "Vill du stanna kvar?",
+                "sub": "Se lediga platser och stugor i kväll"
+            }
         }
     },
     "footer": {
@@ -4822,6 +5010,9 @@
                     {
                         "page": "aktiviteter",
                         "label": "Alla aktiviteter"
+                    },
+                    {
+                        "page": "over-dagen"
                     },
                     {
                         "page": "aventyrsminigolf"

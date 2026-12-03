@@ -1482,3 +1482,109 @@ html { scroll-behavior: smooth; }
   .genvagar b { font-size: 1.05rem; }
   .tider { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* ===== Ombyggnaden, fas 2: Över dagen (over-dagen.php, förslaget Dagbesok/DagbesokMobil) ===== */
+.dag-topp .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 48px; align-items: center; padding-block: 40px 64px; }
+.dag-topp-text { display: grid; gap: 14px; }
+.dag-topp .crumbs { margin: 0; }
+.dag-topp h1 { font-size: clamp(2.3rem, 4.8vw, 4rem); line-height: 1.04; }
+.knapprad { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin: 8px 0 0; }
+.dag-bilder { display: grid; grid-template-columns: 1.4fr 1fr; grid-template-rows: 1fr 1fr; gap: 10px; height: clamp(320px, 38vw, 480px); }
+.dag-bilder img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--r-lg); }
+.dag-bilder img:first-child { grid-row: 1 / 3; }
+.resvagar { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 16px; margin-top: 24px; }
+.resvag { background: var(--kort-i-block); border-radius: var(--r-lg); padding: 22px; display: grid; gap: 8px; align-content: start; }
+.resvag-rubrik { margin: 0; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.resvag-rubrik b { font: 600 1.3rem var(--f-display); }
+.resvag-rubrik span { font: 500 1.2rem var(--f-data); color: var(--data); white-space: nowrap; }
+.resvag p { margin: 0; color: var(--muted); }
+.resvag a { font-weight: 700; }
+.dag-h2 { margin-bottom: 24px; }
+.tidslinje { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; counter-reset: dag; }
+.tidslinje li { display: grid; gap: 4px; align-content: start; padding-top: 16px; border-top: 3px solid var(--band); }
+.tidslinje .tid { font: 500 1.3rem var(--f-data); color: var(--data); }
+.tidslinje b { font: 600 1.15rem var(--f-display); }
+.tidslinje li > span:last-child { color: var(--muted); font-size: 0.95rem; }
+.en-dag .knapprad { margin-top: 32px; }
+.en-dag .knapprad > span { color: var(--muted); }
+@media (max-width: 900px) {
+  .dag-topp .wrap { grid-template-columns: 1fr; gap: 28px; padding-block: 24px 40px; }
+  .dag-bilder { height: 300px; }
+  .tidslinje { grid-template-columns: 1fr; gap: 0; }
+  .tidslinje li { grid-template-columns: 70px 1fr; column-gap: 12px; border-top: 0; border-left: 3px solid var(--band); padding: 0 0 18px 14px; }
+  .tidslinje .tid { grid-row: span 2; font-size: 1.05rem; }
+}
+@media (max-width: 700px) {
+  .dag-topp .knapprad .btn { flex: 1 1 100%; justify-content: center; }
+  .dag-bilder { height: 240px; }
+}
+
+/* ===== Ombyggnaden, fas 2: Inför ankomst (infor-ankomst.php, förslaget InforAnkomst/InforAnkomstDator) ===== */
+.ankomst-topp { position: relative; color: #fff; background: #1a2b45; min-height: 340px; display: flex; align-items: flex-end; }
+.ankomst-bild { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ankomst-topp::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(1,36,61,.1) 20%, rgba(1,36,61,.75) 100%); }
+.ankomst-topp .wrap { position: relative; z-index: 1; width: 100%; padding-block: 80px 36px; display: grid; gap: 10px; }
+.ankomst-topp .crumbs, .ankomst-topp .crumbs a { color: #fff; margin: 0; }
+.ankomst-topp .eyebrow { color: #e3f2fd; }
+.ankomst-topp h1 { font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1.04; max-width: 20ch; }
+.btn-ram, .btn-ram:link, .btn-ram:visited { border-color: rgba(255,255,255,.8); color: #fff; font-weight: 700; background: transparent; }
+.btn-ram:hover { background: rgba(255,255,255,.1); }
+
+.ankomst-innehall { display: grid; gap: 28px; padding-block: 28px 72px; }
+.ankomst-tider { display: grid; grid-template-columns: 1fr 1fr 2fr; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
+.ankomst-tider > div { background: var(--surface); padding: 20px 22px; display: grid; gap: 4px; align-content: start; }
+.ankomst-tider .eyebrow { font-size: 0.78rem; }
+.ankomst-tider b { font: 500 1.7rem var(--f-data); color: var(--data); }
+.ankomst-tider > div > span:last-child { color: var(--muted); font-size: 0.92rem; }
+.ankomst-tider .sent { background: var(--band); color: #fff; grid-template-columns: auto 1fr; gap: 14px; align-items: start; }
+.ankomst-tider .sent p { margin: 0; display: grid; gap: 4px; }
+.ankomst-tider .sent b { font: 600 1.2rem var(--f-display); color: #fff; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ankomst-tider .sent { background: #035a92; } }
+:root[data-theme="dark"] .ankomst-tider .sent { background: #035a92; }
+
+.ankomst-steg h2 { margin-bottom: 18px; }
+.ankomst-steg ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.ankomst-steg li { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: start; background: var(--block); border-radius: var(--r-lg); padding: 22px; }
+.ankomst-steg .nr { width: 40px; height: 40px; border-radius: 50%; background: var(--band); color: #fff; display: grid; place-items: center; font: 600 1.2rem var(--f-display); }
+.ankomst-steg li b { font: 600 1.25rem/1.2 var(--f-display); }
+.ankomst-steg li p { margin: 6px 0 0; color: var(--muted); }
+.steg-sok { margin-top: 14px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 8px; }
+.steg-sok label { grid-column: 1 / -1; font-weight: 700; font-size: 0.92rem; }
+.steg-sok input { min-height: 48px; min-width: 0; padding: 0 14px; border: 1px solid var(--line); border-radius: var(--r); font: 500 1.1rem var(--f-data); background: var(--paper); color: var(--ink); }
+.steg-sok .btn { min-height: 48px; }
+
+.ankomst-rad { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
+.ankomst-vag { position: relative; display: flex; align-items: flex-end; min-height: 280px; border-radius: var(--r-lg); overflow: hidden; color: #fff; text-decoration: none; }
+.ankomst-vag img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ankomst-vag::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(1,36,61,0) 30%, rgba(1,36,61,.8) 100%); }
+.ankomst-vag > span { position: relative; z-index: 1; width: 100%; display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; flex-wrap: wrap; padding: 22px; }
+.ankomst-vag > span > span:first-child { display: grid; gap: 2px; }
+.ankomst-vag b { font: 600 1.6rem var(--f-display); }
+.ankomst-veta { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 22px 24px; }
+.ankomst-veta h2 { font-size: 1.5rem; margin-bottom: 8px; }
+.ankomst-veta a { display: flex; justify-content: space-between; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; font-weight: 600; }
+.ankomst-veta a:last-child { border-bottom: 0; }
+.ankomst-veta a span:last-child { color: var(--hav); }
+.ankomst-veta a:hover { color: var(--hav); }
+
+.ankomst-mobil { background: #035a92; color: #fff; border-radius: var(--r-lg); padding: 28px 32px; display: flex; gap: 20px 40px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+.ankomst-mobil > div { flex: 1 1 420px; display: grid; gap: 6px; }
+.ankomst-mobil .eyebrow { color: #cfe6f8; }
+.ankomst-mobil p { margin: 0; color: #dbe9f4; max-width: 60ch; }
+.ankomst-mobil .knapprad { margin: 0; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ankomst-mobil { background: #06243b; } }
+:root[data-theme="dark"] .ankomst-mobil { background: #06243b; }
+
+@media (max-width: 900px) {
+  .ankomst-tider { grid-template-columns: 1fr 1fr; }
+  .ankomst-tider .sent { grid-column: 1 / -1; }
+  .ankomst-steg ol, .ankomst-rad { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  .ankomst-topp { min-height: 260px; }
+  .ankomst-topp .wrap { padding-block: 60px 24px; }
+  .ankomst-tider b { font-size: 1.15rem; white-space: nowrap; }
+  .ankomst-tider > div { padding: 16px; }
+  .ankomst-mobil { padding: 22px 18px; }
+  .ankomst-mobil .btn { flex: 1 1 100%; justify-content: center; }
+}
