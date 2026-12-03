@@ -634,12 +634,9 @@ html { scroll-behavior: smooth; }
 .sida-aside .num a { font-size: 1.05rem; }
 @media (max-width: 920px) { .sida { grid-template-columns: 1fr; gap: 32px; } .sida .aside { position: static; } }
 
-/* Halloweek i menyn (1 sep–7 nov, se DR_HALLOWEEK i includes/site.php). */
-.mainnav .nav-halloweek::before { content: "🎃"; margin-right: .3em; }
-
-/* Jul och nyår i menyn (1 nov–31 dec, se DR_JUL i includes/site.php). */
+/* Högtider i menyn (modulen hogtider, dr_hogtider_meny i includes/site.php). Ikonen väljs i CMS:et. */
+.mainnav .nav-ikon { margin-right: .3em; }
 .mainnav .nav-jul { color: var(--rod); font-weight: 700; }
-.mainnav .nav-jul::before { content: "🎄"; margin-right: .3em; }
 
 /* "Mer om …" längst ner på huvudsidorna (includes/partials/mer.php). */
 .mer { padding-block: 56px 72px; border-top: 1px solid var(--line); background: var(--surface); }

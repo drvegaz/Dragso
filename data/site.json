@@ -6418,5 +6418,46 @@
                 "pool": "LITENT"
             }
         ]
-    }
+    },
+    "hogtider": [
+        {
+            "id": "jul",
+            "namn": "Jul & nyår",
+            "ikon": "🎄",
+            "sida": "jul-nyar",
+            "url": "",
+            "typ": "datum",
+            "from": "11-01",
+            "to": "12-31",
+            "fore": 0,
+            "efter": 0,
+            "aktiv": true
+        },
+        {
+            "id": "halloweek",
+            "namn": "Halloweek",
+            "ikon": "🎃",
+            "sida": "",
+            "url": "https://halloweek.se/",
+            "typ": "datum",
+            "from": "09-01",
+            "to": "11-07",
+            "fore": 0,
+            "efter": 0,
+            "aktiv": true
+        },
+        {
+            "id": "pask",
+            "namn": "Påsklov",
+            "ikon": "🐣",
+            "sida": "pasklov",
+            "url": "",
+            "typ": "pask",
+            "from": "",
+            "to": "",
+            "fore": 14,
+            "efter": 1,
+            "aktiv": true
+        }
+    ]
 }

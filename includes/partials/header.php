@@ -15,6 +15,9 @@ $langs = cms_languages();
   <span<?= $b['path'] ? dr_attr($b['path']) : '' ?>><?= h($b['text']) ?></span>
 </div></div>
 <?php endforeach; ?>
+<?php if ($ht = dr_hogtid_utanfor((string)$current)): // högtidssida utanför sin period (modulen hogtider) ?>
+<div class="notice notice-hogtid" role="region" aria-label="Meddelande"><div class="wrap"><span><?= h($ht) ?></span></div></div>
+<?php endif; ?>
 <header class="site-head">
   <div class="wrap">
     <a class="logo" href="<?= h(cms_url('')) ?>" aria-label="<?= dr_t('contact.name') ?>">
@@ -26,8 +29,9 @@ $langs = cms_languages();
       <?php foreach ((array)dr_get('nav') as $i => $item): ?>
       <a href="<?= h(dr_url($item['page'])) ?>"<?= $item['page'] === $current || ($item['page'] === 'boende' && $current === 'orlogsbyn') ? ' aria-current="page"' : '' ?><?= dr_attr("nav.$i.label") ?>><?= dr_t("nav.$i.label") ?></a>
       <?php endforeach; ?>
-      <?php if (dr_jul()): ?><a href="<?= h(dr_url(DR_JUL['page'])) ?>" class="nav-jul"<?= $current === DR_JUL['page'] ? ' aria-current="page"' : '' ?>><?= h(DR_JUL['label'][cms_lang()] ?? DR_JUL['label']['en']) ?></a><?php endif; ?>
-      <?php if (dr_halloweek()): ?><a href="<?= h(DR_HALLOWEEK['url']) ?>" class="nav-halloweek">Halloweek</a><?php endif; ?>
+      <?php foreach (dr_hogtider_meny() as $ht): // högtider under sin period (modulen hogtider) ?>
+      <a href="<?= h($ht['href']) ?>" class="nav-hogtid nav-<?= h($ht['id']) ?>"<?= $ht['sida'] !== '' && $ht['sida'] === $current ? ' aria-current="page"' : '' ?><?= $ht['extern'] ? ' target="_blank" rel="noopener"' : '' ?>><?php if ($ht['ikon'] !== ''): ?><span class="nav-ikon" aria-hidden="true"><?= h($ht['ikon']) ?></span><?php endif; ?><?= h($ht['namn']) ?></a>
+      <?php endforeach; ?>
     </nav>
     <div class="head-tools">
       <?php if (count($langs) > 1): ?>

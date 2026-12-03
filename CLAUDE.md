@@ -181,8 +181,11 @@ därifrån. Ny sida: lägg till filen + `pages.<namn>` i site.json + raderna i b
     avvikelser (`hoursExceptions`) via `dr_hours_exc()` i `includes/site.php`: veckans dagar under tiderna
     (`includes/partials/hours-exc.php`, rutan och sidfoten) och banner överst (header.php). Faktarutan på startsidan med
     `"hours": true` visar dagens tid (`dr_hours_today()`). Info inför ankomst har fortfarande tiderna i texten.
-  - **Jul i menyn:** "Jul & nyår" i julröd färg från 1 november till 31 december (`DR_JUL` i `includes/site.php`, ?jul visar
-    den). Menyn byter till menyknappen när länkarna inte får plats (`.smal`, `assets/js/site.js`), t.ex. på engelska/tyska.
+  - **Högtider** (cms-core 1.22, 2026-12-03): modulen hogtider (Mer → Högtider) styr Jul & nyår, Halloweek och Påsklov i
+    menyn (datum varje år eller kring påsk). `dr_hogtider_meny()` och `dr_hogtid_utanfor()` i `includes/site.php`; utanför
+    perioden står sidan kvar med "Välkommen tillbaka …" överst. ?hogtid=<id> (och ?jul, ?halloweek) visar den. Innehållet
+    flyttades in med `tools/hogtider-in.php` (lokalt och testsidan; görs på skarpa vid bytet). Påsk: 14 dagar före–annandagen.
+    Menyn byter till menyknappen när länkarna inte får plats (`.smal`, `assets/js/site.js`), t.ex. på engelska/tyska.
   - **dragsocamping.com** (egen engelsk WordPress, 54 sidor) ska bort (Andreas 2026-12-02). `dragsocamping.php` ger varje
     gammal adress en 301 till rätt sida under /en/, när domänen pekar på nya sajten (`.htaccess`, `router.php`). Testa med
     `python tools/dragsocamping.py` (lokalt med Host-rubrik, eller `--bas https://www.dragsocamping.com` efter bytet).
