@@ -124,6 +124,7 @@ class Blocks(HTMLParser):
     def __init__(self, bg=None):
         super().__init__(convert_charrefs=True)
         self.out, self.buf, self.stack, self.skip, self.cells, self.link = [], [], [], 0, None, None
+        self.tables = 0
         self.bg = bg or {}   # CSS-klass (vc_custom_…) → bakgrundsbild
         self.btn = None      # pågående knapp/länk som ska bli en länkknapp: (href, position i buf)
         # Rader som är dolda på stor skärm (vc_hidden-lg) är mobilversionen av samma innehåll: hoppas över, annars kommer
@@ -210,6 +211,7 @@ class Blocks(HTMLParser):
         if tag in ("strong", "b"): self.buf.append("\x01"); return
         if tag in ("h1", "h2", "h3", "h4", "h5", "h6", "p", "li"):
             self.flush("p"); self.stack.append(tag)
+        elif tag == "table": self.tables += 1   # varje tabell blir en egen tabell (t.ex. pristabellen direkt efter tidtabellen)
         elif tag == "tr": self.cells = []
         elif tag in ("td", "th") and self.cells is not None: self.buf = []
         elif tag == "br": self.buf.append("\n")
@@ -283,7 +285,7 @@ class Blocks(HTMLParser):
             t = re.sub(r"\s+", " ", "".join(self.buf).replace("\x01", "").replace("\x02", "")).strip(); self.buf = []
             if t: self.cells.append(t)
         elif tag == "tr" and self.cells is not None:
-            if self.cells: self.out.append(("row", " | ".join(self.cells)))
+            if self.cells: self.out.append(("row", " | ".join(self.cells), self.tables))
             self.cells = None
         elif tag in ("h1", "h2", "h3", "h4", "h5", "h6", "p", "li") and self.stack:
             self.stack.pop()
@@ -465,7 +467,7 @@ def main():
             if cur["title"] or cur["body"]:
                 text, prev = "", None
                 for kind, t in cur["body"]:
-                    sep = "" if not text else ("\n" if kind == prev and kind in ("li", "row") else "\n\n")
+                    sep = "" if not text else ("\n" if kind == prev and (kind == "li" or kind.startswith("row")) else "\n\n")
                     text += sep + t
                     prev = kind
                 sections.append({"title": cur["title"], "body": text})
@@ -485,7 +487,7 @@ def main():
                 t = re.sub(r"\n\s*\n(\s*\n)+", "\n\n", t).strip()
                 if SKIP_TEXT.match(t) or FORM_JUNK.match(t) or len(t) < 2: continue
                 if len(t) < 60: t = nice(t)   # korta rader i versaler, t.ex. "PRIS KAJAK SINGEL"
-                cur["body"].append((k, ("• " if k == "li" else "") + t))
+                cur["body"].append((f"row{b[2]}" if k == "row" else k, ("• " if k == "li" else "") + t))
             elif k == "img":
                 if not re.search(r"logo|loggo|icon|ikon|campers|booking_|hotels_|swedish_welcome|/EN\.png", b[1], re.I) and b[1] not in images:
                     images.append(b[1])
