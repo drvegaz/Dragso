@@ -159,9 +159,9 @@ function groupsHtml(gs, s) {
     <label for="gt${s}_${i}">Rubrik</label>
     <input id="gt${s}_${i}" type="text" data-k="title" maxlength="80" value="${esc(g.title)}" placeholder="Receptionen" style="margin:0 0 12px">
     <div class="rows">
-      <div class="r head"><span>Dag</span><span>Tid</span><span></span></div>
+      <div class="r head"><span>Dag eller vad</span><span>Tid</span><span></span></div>
       ${g.rows.map((r, n) => `<div class="r" data-r="${n}">
-        <input type="text" data-c="0" maxlength="40" value="${esc(r[0])}" aria-label="Dag, rad ${n + 1}" placeholder="Måndag">
+        <input type="text" data-c="0" maxlength="40" value="${esc(r[0])}" aria-label="Dag eller vad, rad ${n + 1}" placeholder="Måndag eller Incheckning">
         <input type="text" data-c="1" maxlength="60" value="${esc(r[1])}" aria-label="Tid, rad ${n + 1}" placeholder="08:30–16:00">
         <button class="btn x" type="button" data-m="delrow" aria-label="Ta bort rad ${n + 1}" ${g.rows.length < 2 ? 'disabled' : ''}>✕</button></div>`).join('')}
     </div>

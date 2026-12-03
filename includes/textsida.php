@@ -97,6 +97,7 @@ foreach ($gallery as $i => $g) { $idx[$i] = count($photos); $photos[] = ['src' =
     </div>
     <aside class="aside sida-aside" aria-label="<?= dr_t('ui.reception') ?>">
       <?= dr_text('ui.reception', 'p', ' class="eyebrow"') ?>
+      <?php if (!empty($visaOppettider)) { $hoursUtanKontakt = true; require __DIR__ . '/partials/hours.php'; } // sidfilen sätter $visaOppettider ?>
       <p class="num"><a href="<?= h(dr_tel((string)dr_get('contact.phone'))) ?>"<?= dr_attr('contact.phone') ?>><?= dr_t('contact.phone') ?></a><br>
         <a href="mailto:<?= dr_t('contact.email') ?>"<?= dr_attr('contact.email') ?>><?= dr_t('contact.email') ?></a></p>
       <a class="btn btn-boka" href="<?= h(dr_url('boka')) ?>" data-stat="Boka"<?= dr_attr('ui.book') ?>><?= dr_t('ui.book') ?></a>

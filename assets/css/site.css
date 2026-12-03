@@ -1142,3 +1142,11 @@ html { scroll-behavior: smooth; }
 .hours-andra h3 { font-size: 1rem; margin: 4px 0 0; }
 .foot-sasong { margin: -4px 0 8px; font-size: 0.85rem; }
 .hours-tider { display: grid; gap: 10px; }   /* tiderna i rutan, märkta för CMS:et (data-cms-module) */
+
+/* Öppettiderna i rutan Receptionen på textsidor ($visaOppettider, t.ex. Info inför ankomst): utan egen ram. */
+.sida-aside .hours { background: none; border: 0; padding: 0; margin-bottom: 16px; }
+.sida-aside .hours h3 { font-size: 1rem; margin: 0; }
+.sida-aside .hours table { font-size: 0.9rem; }
+.sida-aside .hours td:first-child { padding-right: 12px; }
+.sida-aside .hours-andra h3 { font-size: 0.95rem; }
+.sida-aside .hours-andra summary { font-size: 0.95rem; }
