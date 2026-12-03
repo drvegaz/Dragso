@@ -11,7 +11,7 @@ if (empty($mer['sections'])) return;
 <section class="mer" aria-labelledby="mer-rubrik">
   <div class="wrap">
     <?= dr_text("$m.title", 'h2', ' id="mer-rubrik"') ?>
-    <div class="mer-grid">
+    <div class="mer-grid<?= count($mer['sections']) <= 2 ? ' fa-' . count($mer['sections']) : '' ?>">
       <?php foreach ($mer['sections'] as $i => $s): $s_ = "$m.sections.$i"; ?>
       <article id="mer-<?= (int)$i ?>">
         <?php if (($s['image'] ?? '') !== ''): ?><?= dr_img("$s_.image", ' class="mer-bild"', true, '(max-width: 700px) 100vw, 420px') ?><?php endif; ?>

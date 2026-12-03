@@ -22,21 +22,19 @@ if ($withForm) {
     <?= dr_text("$p.lead", 'p', ' class="lead"') ?>
   </div>
 
-  <div class="wrap find" style="padding-bottom:56px">
-    <div class="prose">
+  <div class="wrap kontakt-yta">
+    <aside class="kontakt-ruta">
       <?= dr_text('ui.reception', 'h2') ?>
       <dl class="ways">
         <div><dt><?= dr_t('ui.call') ?></dt><dd class="num"><a href="<?= h(dr_tel((string)dr_get('contact.phone'))) ?>"<?= dr_attr('contact.phone') ?>><?= dr_t('contact.phone') ?></a></dd></div>
         <div><dt><?= dr_t('ui.emailLabel') ?></dt><dd><a href="mailto:<?= dr_t('contact.email') ?>"<?= dr_attr('contact.email') ?>><?= dr_t('contact.email') ?></a></dd></div>
         <div><dt><?= dr_t('ui.addressLabel') ?></dt><dd<?= dr_attr('contact.address', true) ?>><?= dr_t('contact.address', true) ?></dd></div>
       </dl>
+      <?php $hoursUtanKontakt = true; require __DIR__ . '/includes/partials/hours.php'; ?>
       <?= dr_text("$p.note", 'p', ' class="aside-note"') ?>
-    </div>
-    <?php $hoursUtanKontakt = true; require __DIR__ . '/includes/partials/hours.php'; ?>
-  </div>
+    </aside>
 
-  <div class="band" id="forfragan">
-    <div class="wrap form-wrap">
+    <div class="form-wrap" id="forfragan">
       <?php if ($withForm && ($form = form_get('bokningsforfragan')) && $form['page'] === 'kontakt.php'): ?>
       <h2><?= h($form['title']) ?></h2>
       <?php if ($form['intro'] !== ''): ?><p class="lead"><?= nl2br(h($form['intro'])) ?></p><?php endif; ?>

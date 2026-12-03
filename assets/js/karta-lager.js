@@ -176,30 +176,7 @@
   card.addEventListener('click', (e) => { if (e.target.closest('.karta-stang')) close(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) close(); });
 
-  // ---- Dra kartan med musen ----
-  // Pekskärmar flyttar kartan själva. Med mus: håll ner och dra. Ett klick som inte flyttat kartan räknas som klick.
-  let drag = null;
-  mapBox.addEventListener('pointerdown', (e) => {
-    if (e.pointerType !== 'mouse' || e.button !== 0) return;
-    drag = { x: e.clientX, y: e.clientY, l: mapBox.scrollLeft, t: mapBox.scrollTop, moved: false };
-  });
-  addEventListener('pointermove', (e) => {
-    if (!drag) return;
-    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
-    if (!drag.moved && Math.hypot(dx, dy) < 5) return;
-    if (!drag.moved) { drag.moved = true; mapBox.classList.add('drar'); }
-    mapBox.scrollLeft = drag.l - dx; mapBox.scrollTop = drag.t - dy;
-  });
-  addEventListener('pointerup', () => {
-    if (drag && drag.moved) {
-      mapBox.classList.remove('drar');
-      // Klicket som avslutar en dragning ska inte öppna en punkt.
-      const stop = (e) => { e.stopPropagation(); e.preventDefault(); };
-      mapBox.addEventListener('click', stop, { capture: true, once: true });
-      setTimeout(() => mapBox.removeEventListener('click', stop, { capture: true }), 0);
-    }
-    drag = null;
-  });
+  // Dra kartan med musen: assets/js/boka-karta.js (gäller alla kartor).
 
   // ---- Var är jag? ----
   // Kartans hörn i lat/lng (DR_SOK_KARTA, samma som de lediga platserna) → läget i procent.

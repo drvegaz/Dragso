@@ -15,13 +15,17 @@ $c = (array)dr_get($p);
 $parent = $sidor[$sida]['parent'] ?? '';
 $gallery = array_filter((array)($c['gallery'] ?? []), fn($g) => ($g['image'] ?? '') !== '');
 
-// Toppbilden över hela bredden bara om bilden är bred (minst 3:2). En logga, affisch eller ett stående foto
-// beskars annars till en smal remsa (t.ex. "Schysta villkor" på Jobba hos oss); den visas i stället hel överst i texten.
+// Toppbilden över hela bredden för liggande foton (4:3 och bredare, t.ex. Uthyrning och Bastuflotte). En logga, affisch,
+// ett stående foto eller en smal banderoll beskars annars till en remsa (t.ex. "Schysta villkor" på Jobba hos oss); den
+// visas i stället hel överst i texten. Mattias 2026-12-03: sidorna är snyggare med toppbild.
 $heroWide = false;
 if (($c['image'] ?? '') !== '') {
   $sz = @getimagesize(dirname(__DIR__) . '/' . ltrim((string)$c['image'], '/'));
-  // Smalare än 1200 px blir suddig över hela skärmen (Kanot, Kajak, SUP: 2026-12-03); visas då i texten.
-  $heroWide = !$sz || ($sz[0] / max(1, $sz[1]) >= 1.5 && $sz[0] >= 1200);
+  // Under 760 px bred blir den för suddig över hela skärmen (t.ex. SUP, 323 px).
+  $r = $sz ? $sz[0] / max(1, $sz[1]) : 2;
+  $heroWide = !$sz || ($r >= 1.25 && $r <= 3 && $sz[0] >= 760);
+  // heroITexten: bilden är ett blad eller en bild med text som inte får beskäras (t.ex. Bäddsoffa).
+  if (!empty($c['heroITexten'])) $heroWide = false;
 }
 // En första rad som bara upprepar sidans rubrik visas inte (vanligt i de flyttade texterna). Syns i redigeringsläget.
 $skipDup = function (string $body) use ($c): string {
@@ -63,13 +67,13 @@ foreach ($gallery as $i => $g) { $idx[$i] = count($photos); $photos[] = ['src' =
   <div class="wrap sida">
     <div class="sida-main">
       <?php if (($c['image'] ?? '') !== '' && !$heroWide): ?>
-      <button type="button" class="sida-bild sida-bild-topp" data-bild="0"><?= dr_img("$p.image", '', false, '(max-width: 920px) 100vw, 760px') ?></button>
+      <button type="button" class="sida-bild sida-bild-topp" data-bild="0"><?= dr_img("$p.image", '', false, '(max-width: 920px) 100vw, 1000px') ?></button>
       <?php endif; ?>
       <?php foreach ((array)($c['sections'] ?? []) as $i => $s): $s_ = "$p.sections.$i"; ?>
       <section<?= isset($secIdx[$i]) ? ' class="sida-avsnitt-bild"' : '' ?>>
         <?php if (($s['title'] ?? '') !== ''): ?><?= dr_text("$s_.title", 'h2') ?><?php endif; ?>
         <?php if (isset($secIdx[$i])): ?>
-        <button type="button" class="sida-bild" data-bild="<?= $secIdx[$i] ?>"><?= dr_img("$s_.image", '', true, '(max-width: 920px) 100vw, 760px') ?></button>
+        <button type="button" class="sida-bild" data-bild="<?= $secIdx[$i] ?>"><?= dr_img("$s_.image", '', true, '(max-width: 920px) 100vw, 1000px') ?></button>
         <?php endif; ?>
         <div class="prose"<?= dr_attr("$s_.body", true) ?>><?= dr_body_html($i === 0 ? $skipDup((string)($s['body'] ?? '')) : (string)($s['body'] ?? '')) ?></div>
       </section>

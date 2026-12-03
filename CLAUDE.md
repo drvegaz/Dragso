@@ -85,7 +85,7 @@ därifrån. Ny sida: lägg till filen + `pages.<namn>` i site.json + raderna i b
   ("här", "Läs mer") får text efter adressen/sidan (`ETIKETT_ADRESS`, `ETIKETT_SIDA`, `SIDTITEL`); mobilkopior
   (vc_hidden-lg, dfd_vc_hidden-lg) hoppas över men deras bilder behålls. Alla 49 textsidor är omgjorda på testsidan med engelska och tyska (gamla översättningar
   återanvända rad för rad där de passade, resten nyöversatt). Google-titlar/beskrivningar behölls från servern.
-  Mallen: smal toppbild visas hel i texten, upprepad rubrik döljs, e-post/telefon blir länkar (`dr_link_text`).
+  Mallen: toppbild över hela bredden för liggande foton (4:3–3:1, minst 760 px), annars visas den hel i texten (också med `heroITexten: true`, Bäddsoffa); toppbilderna valda för hand 2026-12-03 (importen tog första bilden), upprepad rubrik döljs, e-post/telefon blir länkar (`dr_link_text`).
 - Flyttade sidor (2026-12-02): 30 sidor från gamla dragso.se med samma adress (`tools/hamta-sidor.py` → sidfiler `<namn>.php`, `includes/sidor.php`, .htaccess-blocket "# Sidor från gamla sajten", `tools/sidor-import.json`; innehållet läggs in med `php tools/sidor-in.php <in> <ut> [ersätt,sidor]`). Mall `includes/textsida.php`: sections [{title, body, image?, imageAlt?}] (avsnitt med bild = ruta med bilden under
   rubriken, t.ex. affischerna på Skattjakt; bakgrundsbilder i WordPress följde inte med importen) där tom rad = stycke, "• " = lista, " | " = tabell; gallery, links, seoTitle (knappen Google). Adresser i två led (aktiviteter/sommarprogram) via CMS_PAGE (cms-core 1.17.1) och omskrivning i .htaccess/router.php; korta /sommarprogram 301 till den långa. Handgjorda sidor i `tools/sidor-manuellt.json` (ankomst). Bilder i `assets/img/sidor/`, PDF:er i `assets/pdf/`.
 - Omdirigeringar (2026-12-02): blocket "# Övriga gamla adresser från WordPress" i .htaccess (360-visningar, gamla PDF:er/kartor → senaste versionen i assets/pdf med 302, namnbyten, gamla sitemaps, temats demoinnehåll 410). `python tools/omdirigeringar.py [--bas …]` testar 202 gamla adresser (sidor, Search Console, PDF:er, QR, WordPress); kör det mot skarpa sajten efter bytet. Vid bytet: behåll /wp-content/uploads som statiska filer (skript avstängda), flytta gamla WordPress-koden utom räckhåll från webben. Nytt sommarprogram/karta: byt filen i assets/pdf och reglerna.
@@ -159,7 +159,7 @@ därifrån. Ny sida: lägg till filen + `pages.<namn>` i site.json + raderna i b
     `?lager=service`). 22 punkter med text på sv/en/de i `includes/karta-lager.php` (x/y i procent på kartbilden; flytta
     dem om kartan byts). Klick eller tryck: inzoomat utsnitt av kartan och en CSS/SVG-animation (mallarna `anim-*` i
     `omradeskarta.php`). "Var är jag?" använder GPS och `DR_SOK_KARTA`. Skript `assets/js/karta-lager.js`. Punkter med
-    `kolla` väntar på Andreas (fråga `kartlager` på /flytt).
+    `kolla` döljs; alla bekräftade av Mattias 2026-12-03, inga kvar.
   - **LABB `/karta-labb`** (`karta-labb.php`, dold för Google/sitemap via DR_HIDDEN_PAGES, inte i menyn): områdeskartan över hela
     skärmen, panel till höger (flikar, lista, sökning) som kan fällas ihop, dra kartan med musen. Samma skript som
     omradeskarta.php (`boka-karta.js` täcker ytan när `<main>` har `karta-labb`). Animationsmallarna i

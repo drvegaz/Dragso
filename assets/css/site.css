@@ -430,6 +430,18 @@ body { margin: 0; }
 /* ---------- Formulär (modulen formular) ---------- */
 .form-wrap { display: grid; gap: 14px; }
 .form-wrap > * { max-width: 720px; }   /* vänsterställt i linje med sidan; bara innehållet är smalt */
+/* Kontakt: formuläret till vänster, receptionen (kontaktuppgifter och öppettider) i en ruta till höger. På mobil kommer
+   rutan först (den står först i koden). */
+.kontakt-yta { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 400px); gap: 24px 64px; align-items: start; padding-block: 8px 72px; }
+.kontakt-yta > .form-wrap { grid-column: 1; grid-row: 1; }
+.kontakt-yta > .form-wrap > * { max-width: none; }
+.kontakt-ruta { grid-column: 2; grid-row: 1; position: sticky; top: 88px; display: grid; gap: 14px; padding: 22px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); }
+.kontakt-ruta h2 { font-size: 1.35rem; margin: 0; }
+.kontakt-ruta .ways div { grid-template-columns: 5.5rem minmax(0, 1fr); padding: 10px 0; }
+.kontakt-ruta .aside-note { margin: 0; }
+.kontakt-ruta .hours { padding: 0; border: 0; background: none; }
+.kontakt-ruta .hours h3:only-of-type { display: none; }   /* rubriken "Receptionen" står redan överst i rutan */
+@media (max-width: 920px) { .kontakt-yta { grid-template-columns: minmax(0, 1fr); } .kontakt-yta > .form-wrap, .kontakt-ruta { grid-column: 1; grid-row: auto; } .kontakt-ruta { position: static; } }
 .cms-form form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 18px; }
 .cms-form .field { display: grid; gap: 4px; }
 .cms-form .field-textarea, .cms-form .field-select, .cms-form form > :last-child { grid-column: 1 / -1; }
@@ -576,7 +588,8 @@ body { margin: 0; }
 
 /* Sidorna som flyttats från gamla sajten (includes/textsida.php). */
 .sida { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 48px; align-items: start; padding-block: 28px 80px; }
-.sida-main { display: grid; gap: 34px; min-width: 0; max-width: 72ch; }
+.sida-main { display: grid; gap: 34px; min-width: 0; }   /* bilder, galleri och rutor går fram till rutan bredvid (Mattias 2026-12-03: design före läsbarhet) */
+.sida-main .prose { max-width: 88ch; }
 .sida-main section { display: grid; gap: 12px; }
 .sida-main .prose ul { margin: 0; padding-left: 22px; display: grid; gap: 4px; }
 .tabell { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); }
@@ -616,6 +629,10 @@ html { scroll-behavior: smooth; }
 .mer h2 { margin: 0 0 24px; }
 .mer-grid { columns: 3 300px; column-gap: 44px; }   /* spalter: rutor med och utan bild packas utan hål */
 .mer-grid > article { break-inside: avoid; margin-bottom: 32px; }
+.mer-grid.fa-1, .mer-grid.fa-2 { columns: 2 320px; }   /* en eller två texter: två spalter i stället för en tom tredjedel */
+.mer-grid.fa-1 > article { break-inside: auto; }      /* en ensam text flyter över båda spalterna */
+.mer-grid.fa-1 > article > h3 { break-after: avoid; }
+.mer-grid.fa-1 :is(p, li, table, .tabell) { break-inside: avoid; }   /* bryts mellan stycken, inte mitt i ett */
 .mer article { display: grid; gap: 8px; align-content: start; max-width: 68ch; }
 .mer h3 { margin: 0; font-size: 1.15rem; }
 .mer .prose p { margin: 0 0 0.7em; }
@@ -819,6 +836,16 @@ html { scroll-behavior: smooth; }
 .karta-labb .sok-karta::-webkit-scrollbar { display: none; }
 .karta-labb .sok-karta.drar { cursor: grabbing; user-select: none; }
 .karta-labb .sok-karta.drar .karta-punkt { pointer-events: none; }
+/* Kartorna på sidorna flyttas som Google Maps (boka-karta.js): inga rullister, dra med musen eller två fingrar,
+   sidan rullar förbi kartan. touch-action: pan-y = ett finger rullar sidan, två fingrar sköts av skriptet. */
+.sok-karta.dra-karta { overflow: hidden; cursor: grab; touch-action: pan-y; overscroll-behavior: auto; }
+.sok-karta.drar { cursor: grabbing; user-select: none; }
+.sok-karta.drar :is(.karta-punkt, .sok-prick) { pointer-events: none; }
+.sok-bild { -webkit-user-drag: none; user-select: none; }
+.karta-tips { position: absolute; z-index: 5; inset: 0; display: grid; place-items: center; padding: 20px; text-align: center;
+  background: rgba(10, 30, 50, .55); color: #fff; font: 600 1.15rem/1.35 var(--f-body); border-radius: var(--r-lg);
+  pointer-events: none; opacity: 0; transition: opacity .25s; }
+.karta-tips.syns { opacity: 1; }
 .karta-labb .sok-bild img { user-select: none; -webkit-user-drag: none; }
 
 /* Verktyg uppe till vänster: Var är jag? och zoom. */
@@ -1051,7 +1078,17 @@ html { scroll-behavior: smooth; }
 .cabin .karta-vidare { margin: 8px 0 28px; }
 .hitta-topp { display: grid; gap: 10px; }
 /* Dator: kartrutan har kartbildens form och samma höjd vid alla zoomsteg. */
-@media (min-width: 961px) { .hitta-sida .sok-karta, .lediga-sida .sok-karta { aspect-ratio: 2400 / 1694; } }
+@media (min-width: 961px) {
+  .hitta-sida .sok-karta, .lediga-sida .sok-karta { aspect-ratio: 2400 / 1694; }
+  /* Kartan tar så mycket plats som skärmens höjd tillåter; panelen till höger håller sig vid 370 px (Mattias 2026-12-03).
+     Kartrutan blir aldrig bredare än kartbilden vid maxhöjden, annars hamnar zoomknapparna och Zoner bredvid kartan.
+     Är skärmen låg får panelen bredden som blir över. */
+  .hitta-sida, .lediga-sida { --karta-h: min(80vh, 920px); }
+  .hitta-sida .sok-karta, .lediga-sida .sok-karta { max-height: var(--karta-h); }
+  .hitta-sida .sok-karta-ram, .lediga-sida .sok-karta-ram { max-width: calc(var(--karta-h) * 2400 / 1694 + 2px); }
+  .hitta-yta, .lediga-sida .sok-yta { grid-template-columns: minmax(0, calc(var(--karta-h) * 2400 / 1694 + 2px)) minmax(370px, 1fr); }
+}
+}
 
 /* Textsidor: avsnitt med egen bild (t.ex. affischerna på Skattjakt). Bilden under rubriken, klick = bildvisaren. */
 .sida-avsnitt-bild { padding: 22px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }

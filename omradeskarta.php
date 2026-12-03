@@ -100,7 +100,7 @@ $platsJs = ['platser' => json_decode((string)file_get_contents(__DIR__ . '/inclu
         <button type="button" data-zoom="1" aria-label="<?= $t('zoomIn') ?>">+</button>
         <button type="button" data-zoom="-1" aria-label="<?= $t('zoomUt') ?>">−</button>
       </div>
-      <div class="sok-karta" tabindex="0" aria-label="<?= $t('kartaAria') ?>">
+      <div class="sok-karta" tabindex="0" aria-label="<?= $t('kartaAria') ?>" data-tips="<?= h(json_encode(['tva' => $T['tipsTva'], 'ctrl' => $T['tipsCtrl'], 'cmd' => $T['tipsCmd']], JSON_UNESCAPED_UNICODE)) ?>">
         <div class="sok-bild">
           <img src="/assets/img/omradeskarta.jpg" width="2400" height="1694" alt="<?= $t('kartaAlt') ?>" fetchpriority="high">
           <div class="plats-markor" hidden><span class="plats-markor-text"></span></div>

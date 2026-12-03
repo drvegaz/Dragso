@@ -50,7 +50,7 @@ $summary = is_string(dr_get("$p.summary")) && dr_get("$p.summary") !== '' ? (str
         <button type="button" data-zoom="1" aria-label="<?= $t('zoomIn') ?>">+</button>
         <button type="button" data-zoom="-1" aria-label="<?= $t('zoomUt') ?>">−</button>
       </div>
-      <div class="sok-karta" tabindex="0" aria-label="<?= $t('kartaAria') ?>">
+      <div class="sok-karta" tabindex="0" aria-label="<?= $t('kartaAria') ?>" data-tips="<?= h(json_encode(['tva' => $T['tipsTva'], 'ctrl' => $T['tipsCtrl'], 'cmd' => $T['tipsCmd']], JSON_UNESCAPED_UNICODE)) ?>">
         <div class="sok-bild">
           <img src="/assets/img/omradeskarta.jpg" width="2400" height="1694" alt="<?= $t('kartaAlt') ?>" fetchpriority="high">
           <div class="sok-prickar"></div>

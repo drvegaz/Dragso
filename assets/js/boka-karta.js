@@ -205,5 +205,73 @@
   if (cover) { mapBox.scrollLeft = img.offsetWidth * 0.42 - (mapBox.clientWidth - covered()) / 2; mapBox.scrollTop = img.offsetHeight * 0.5 - mapBox.clientHeight / 2; }
   if (z) { mapBox.scrollLeft = (img.offsetWidth - mapBox.clientWidth) * 0.35; mapBox.scrollTop = (img.offsetHeight - mapBox.clientHeight) * 0.6; }
 
+  // ---- Flytta kartan som på Google Maps (2026-12-03) ----
+  // Inga rullister: mushjulet och ett finger rullar sidan, så att man inte fastnar i kartan. Kartan flyttas genom att
+  // dra med musen eller med två fingrar; Ctrl/⌘ + hjul och två fingrar isär/ihop zoomar. Piltangenterna flyttar den.
+  // Labbet (helskärm) behåller vanlig rullning och ett finger, där finns ingen sida att rulla.
+  const TIPS = JSON.parse(mapBox.dataset.tips || '{}');
+  let tipsEl = null, tipsT = 0;
+  const tips = (text) => {
+    if (!text) return;
+    if (!tipsEl) { tipsEl = document.createElement('div'); tipsEl.className = 'karta-tips'; tipsEl.setAttribute('aria-hidden', 'true'); mapBox.parentElement.appendChild(tipsEl); }
+    tipsEl.textContent = text; tipsEl.classList.add('syns');
+    clearTimeout(tipsT); tipsT = setTimeout(() => tipsEl.classList.remove('syns'), 1400);
+  };
+  if (!cover) {
+    mapBox.classList.add('dra-karta');
+    const mac = /Mac|iPhone|iPad/.test(navigator.platform);
+    let acc = 0;
+    mapBox.addEventListener('wheel', (e) => {
+      if (!(e.ctrlKey || e.metaKey)) { tips(mac ? TIPS.cmd : TIPS.ctrl); return; }   // sidan rullar som vanligt
+      e.preventDefault();
+      acc += e.deltaY;   // styrplattans nyp ger många små steg
+      if (Math.abs(acc) >= 60) { setZoom(z + (acc < 0 ? 1 : -1)); acc = 0; }
+    }, { passive: false });
+    // Två fingrar: flytta och zooma. Ett finger: sidan rullar, tipset visas.
+    let two = null;
+    const mid = (ts) => ({ x: (ts[0].clientX + ts[1].clientX) / 2, y: (ts[0].clientY + ts[1].clientY) / 2, d: Math.hypot(ts[0].clientX - ts[1].clientX, ts[0].clientY - ts[1].clientY) });
+    mapBox.addEventListener('touchstart', (e) => {
+      if (e.touches.length === 2) { const m = mid(e.touches); two = { ...m, l: mapBox.scrollLeft, t: mapBox.scrollTop }; }
+    }, { passive: true });
+    mapBox.addEventListener('touchmove', (e) => {
+      if (e.touches.length === 2 && two) {
+        e.preventDefault();
+        const m = mid(e.touches);
+        if (m.d / two.d > 1.4 || m.d / two.d < 0.7) { setZoom(z + (m.d > two.d ? 1 : -1)); two = { ...m, l: mapBox.scrollLeft, t: mapBox.scrollTop }; return; }
+        mapBox.scrollLeft = two.l - (m.x - two.x); mapBox.scrollTop = two.t - (m.y - two.y);
+      } else if (e.touches.length === 1 && img.offsetWidth > mapBox.clientWidth + 2) tips(TIPS.tva);
+    }, { passive: false });
+    mapBox.addEventListener('touchend', (e) => { if (e.touches.length < 2) two = null; });
+    mapBox.addEventListener('keydown', (e) => {
+      const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+      if (d) { e.preventDefault(); mapBox.scrollBy({ left: d[0] * 80, top: d[1] * 80 }); }
+      else if (e.key === '+' || e.key === '-') { e.preventDefault(); setZoom(z + (e.key === '+' ? 1 : -1)); }
+    });
+  }
+
+  // Dra med musen (alla kartor). Ett klick som inte flyttat kartan räknas som klick på punkten/pricken.
+  let drag = null;
+  mapBox.addEventListener('dragstart', (e) => e.preventDefault());
+  mapBox.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    drag = { x: e.clientX, y: e.clientY, l: mapBox.scrollLeft, t: mapBox.scrollTop, moved: false };
+  });
+  addEventListener('pointermove', (e) => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!drag.moved && Math.hypot(dx, dy) < 5) return;
+    if (!drag.moved) { drag.moved = true; mapBox.classList.add('drar'); }
+    mapBox.scrollLeft = drag.l - dx; mapBox.scrollTop = drag.t - dy;
+  });
+  addEventListener('pointerup', () => {
+    if (drag && drag.moved) {
+      mapBox.classList.remove('drar');
+      const stop = (e) => { e.stopPropagation(); e.preventDefault(); };
+      mapBox.addEventListener('click', stop, { capture: true, once: true });
+      setTimeout(() => mapBox.removeEventListener('click', stop, { capture: true }), 0);
+    }
+    drag = null;
+  });
+
   if (search && (root.dataset.autosok !== '0' || new URLSearchParams(location.search).get('arrival'))) search();
 })();
