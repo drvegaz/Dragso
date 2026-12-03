@@ -197,7 +197,7 @@ därifrån. Ny sida: lägg till filen + `pages.<namn>` i site.json + raderna i b
   - **Öppettider per grupp** (cms-core 1.26, 2026-12-03): upp till 8 grupper (t.ex. restaurang, food truck, bastuflotten).
     Per grupp `key` (fast namn), "Visa i sidfoten och på startsidan" (`sidfot`) och "Stängt just nu" (`stangt`, `stangtText`).
     `dr_hours_grupper($path, 'sidfot'|'alla'|<key>)` i site.php; sidfoten och startsidan visar `sidfot`, Kontakt alla, och
-    Öppettider-avsnittet på textsidorna `grupp` (tomt = alla; knappen 🕒 Vilka tider?). Inga tider påhittade – grupperna läggs till när Andreas skickar tiderna.
+    Öppettider-avsnittet på textsidorna `grupp` (tomt = alla; knappen 🕒 Vilka tider?). Andreas lägger till grupperna själv. Hitta hit visar bara sidfotsgrupperna (bestämt 2026-12-03). 1.25–1.26 är inte synkat till På Hörnet än.
   - **dragsocamping.com** (egen engelsk WordPress, 54 sidor) ska bort (Andreas 2026-12-02). `dragsocamping.php` ger varje
     gammal adress en 301 till rätt sida under /en/, när domänen pekar på nya sajten (`.htaccess`, `router.php`). Testa med
     `python tools/dragsocamping.py` (lokalt med Host-rubrik, eller `--bas https://www.dragsocamping.com` efter bytet).
