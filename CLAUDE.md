@@ -55,7 +55,7 @@ Git: github.com/drvegaz/Dragso (privat, push via HTTPS – SSH-nyckel saknas). T
 
 Mattias har bestämt att hela sajten byggs om enligt förslaget (https://claude.ai/artifact/1vHsvWCsqMKHPQDsgfwUx9,
 kopia i `design/forslag-besokare/`). **Planen och statusen står i `PLAN-ombyggnad.md`. Läs den först och uppdatera den
-efter varje arbetspass.**
+efter varje arbetspass.** Testsidan visar grenen `ombyggnad` sedan 2026-12-04 (fas 1–2).
 
 ## Sajten (påbörjad 2026-11-12)
 
