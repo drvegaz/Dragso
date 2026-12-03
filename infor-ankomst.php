@@ -3,7 +3,7 @@
 // fas 2; förslaget InforAnkomst/InforAnkomstDator), förut en textsida. tools/hamta-sidor.py skriver inte över den
 // (EGNA_SIDOR), och avsnitten (pages.infor-ankomst.sections, den gamla texten) är inte block i CMS:et längre.
 // Tider (incheckning från Hitta hit, receptionen i dag från modulen Öppettider), tre steg med platssök (skickar till
-// områdeskartan med ?plats=), vägbeskrivning, bra att veta, På plats i mobilen.
+// områdeskartan med ?plats=), vägbeskrivning, bra att veta, På plats i mobilen (QR-kod på dator: tools/qr-pa-plats.py).
 declare(strict_types=1);
 $sidor = require __DIR__ . '/includes/sidor.php';
 if (!defined('CMS_PAGE')) define('CMS_PAGE', $sidor['infor-ankomst']['path'] ?? 'infor-ankomst');
@@ -79,6 +79,13 @@ $idag = dr_hours_today();
         <?= dr_text("$p.phone.title", 'h2', ' id="mobil-rubrik"') ?>
         <?= dr_text("$p.phone.text", 'p') ?>
       </div>
+      <?php $qr = '/assets/img/qr/pa-plats-' . (dr_is_live() ? 'live' : 'test') . '-' . cms_lang() . '.svg';
+        if ($finns('pa-plats') && is_file(__DIR__ . $qr)): ?>
+      <figure class="ankomst-qr">
+        <img src="<?= h(dr_asset($qr)) ?>" width="132" height="132" alt="<?= h(dr_t("$p.phone.imageAlt")) ?>">
+        <?= dr_text("$p.phone.note", 'figcaption') ?>
+      </figure>
+      <?php endif; ?>
       <p class="knapprad">
         <?php if ($finns('pa-plats')): ?><a class="btn btn-vit" href="<?= h(dr_url('pa-plats')) ?>"<?= dr_attr("$p.phone.label") ?>><?= dr_t("$p.phone.label") ?></a><?php endif; ?>
         <a class="btn btn-ram" href="<?= h(dr_tel((string)dr_get('contact.phone'))) ?>"><?= dr_t('ui.call') ?> <?= dr_t('contact.phone') ?></a>

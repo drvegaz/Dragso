@@ -1572,6 +1572,10 @@ html { scroll-behavior: smooth; }
 .ankomst-mobil .eyebrow { color: #cfe6f8; }
 .ankomst-mobil p { margin: 0; color: #dbe9f4; max-width: 60ch; }
 .ankomst-mobil .knapprad { margin: 0; }
+.ankomst-qr { margin: 0; display: grid; justify-items: center; gap: 6px; }
+.ankomst-qr img { width: 132px; height: 132px; border-radius: 8px; background: #fff; }
+.ankomst-qr figcaption { font-size: 0.85rem; color: #dbe9f4; }
+@media (max-width: 700px) { .ankomst-qr { display: none; } }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ankomst-mobil { background: #06243b; } }
 :root[data-theme="dark"] .ankomst-mobil { background: #06243b; }
 

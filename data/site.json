@@ -3414,7 +3414,9 @@
                 "eyebrow": "Väl framme?",
                 "title": "Ta med På plats i mobilen",
                 "text": "Karta, din plats, öppettider och wifi på en sida. Spara sidan på hemskärmen, så har du den när du kommer fram.",
-                "label": "Öppna På plats"
+                "label": "Öppna På plats",
+                "imageAlt": "QR-kod till sidan På plats",
+                "note": "Skanna med mobilen"
             }
         },
         "bokningsregler": {

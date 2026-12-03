@@ -309,6 +309,9 @@ return fn(callable $T) => [
       'Karte, Ihr Platz, Öffnungszeiten und WLAN auf einer Seite. Speichern Sie sie auf dem Startbildschirm, dann haben Sie sie bei der Ankunft.'),
     'label' => $T('Öppna På plats', 'Open On site', 'Vor Ort öffnen'),
   ],
+  // QR-koden (assets/img/qr/, tools/qr-pa-plats.py), visas på dator.
+  'pages.infor-ankomst.phone.imageAlt' => $T('QR-kod till sidan På plats', 'QR code for the On site page', 'QR-Code zur Seite Vor Ort'),
+  'pages.infor-ankomst.phone.note' => $T('Skanna med mobilen', 'Scan with your phone', 'Mit dem Handy scannen'),
 
   // ---------- Vanliga frågor (ny sida, vanliga-fragor.php) ----------
   // Exempelfrågor tills Andreas lista kommer; svaren är hämtade från sidorna (page = sidan svaret kommer från).
