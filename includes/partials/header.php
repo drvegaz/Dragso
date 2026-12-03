@@ -26,8 +26,9 @@ $langs = cms_languages();
     </a>
     <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mainnav"><?= dr_t('ui.menu') ?></button>
     <nav class="mainnav" id="mainnav" aria-label="<?= dr_t('ui.nav') ?>">
-      <?php foreach ((array)dr_get('nav') as $i => $item): ?>
-      <a href="<?= h(dr_url($item['page'])) ?>"<?= $item['page'] === $current || ($item['page'] === 'boende' && $current === 'orlogsbyn') ? ' aria-current="page"' : '' ?><?= dr_attr("nav.$i.label") ?>><?= dr_t("nav.$i.label") ?></a>
+      <?php $avdelning = dr_nav_avdelning((string)$current); ?>
+      <?php foreach ((array)dr_get('nav') as $i => $item): if (!in_array($item['page'], dr_pages(), true)) continue; // sidan finns inte än ?>
+      <a href="<?= h(dr_url($item['page'])) ?>"<?= $item['page'] === $current ? ' aria-current="page"' : ($item['page'] === $avdelning ? ' aria-current="true"' : '') ?><?= dr_attr("nav.$i.label") ?>><?= dr_t("nav.$i.label") ?></a>
       <?php endforeach; ?>
       <?php foreach (dr_hogtider_meny() as $ht): // högtider under sin period (modulen hogtider) ?>
       <a href="<?= h($ht['href']) ?>" class="nav-hogtid nav-<?= h($ht['id']) ?>"<?= $ht['sida'] !== '' && $ht['sida'] === $current ? ' aria-current="page"' : '' ?><?= $ht['extern'] ? ' target="_blank" rel="noopener"' : '' ?>><?php if ($ht['ikon'] !== ''): ?><span class="nav-ikon" aria-hidden="true"><?= h($ht['ikon']) ?></span><?php endif; ?><?= h($ht['namn']) ?></a>

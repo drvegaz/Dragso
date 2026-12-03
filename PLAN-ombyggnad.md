@@ -54,20 +54,25 @@ omdirigeringarna (~200) och dragsocamping.com-omdirigeringen.
 
 - [x] Hur arbetet visas (Mattias 2026-12-03): i git-grenen `ombyggnad`. Testsidan visar `main` tills fas 1–2 är klara;
       då laddas grenen upp dit. Rättelser på nuvarande sajt görs i `main` och slås ihop in i grenen.
-- [ ] Bestäm adresserna för de nya sidorna (förslag): `/pa-plats`, `/over-dagen`, `/vanliga-fragor`; `/infor-ankomst` finns.
-- [ ] Ny `nav` i site.json (sv/en/de): Bo hos oss, Upplev, På plats, Hitta hit, Kontakt. Områdeskartan flyttar
-      från menyn till På plats, startsidan och sidfoten.
-- [ ] Sidfotens grupper som data (ny nyckel, t.ex. `footer.groups` med sidnamn), så att nya sidor kan läggas till där.
+- [x] Adresser (Mattias 2026-12-04): Bo hos oss och Upplev behåller `/boende` och `/aktiviteter`. Nya sidor:
+      `/pa-plats`, `/over-dagen`, `/vanliga-fragor` (`pa-plats` och `vanliga-fragor` står redan i menyn/sidfoten och visas när sidan finns).
+- [x] Ny `nav` (sv/en/de) via `tools/ombyggnad-in.php`: Bo hos oss, Upplev, På plats, Hitta hit, Kontakt. Områdeskartan
+      flyttar från menyn till På plats, startsidan och sidfoten. En sida som inte finns visas inte i menyn.
+- [x] Sidfotens grupper som data: `footer.groups` [{title, items: [{page, label?}]}] via `tools/ombyggnad-in.php`.
+      Utan label visas sidans titel. **Skriptet ska köras på testsidans innehåll** (data + cms/storage/i18n, med de) när
+      grenen laddas upp, och på skarpa vid bytet. Andreas kan inte lägga till sidor i grupperna i CMS:et än (fas 3).
 
 ## Fas 1 – Ny design (grunden)
 
 - [ ] `assets/css/site.css`: typografi (Familjen Grotesk rubriker, Figtree text, IBM Plex Mono siffror), mått, komponenter:
       kort, chips/filterknappar, faktarad, prisruta, fällbar rad, snabbfakta, mallremsa bort.
 - [ ] Mörkt läge för alla nya komponenter (finns i dag och ska behållas).
-- [ ] `header.php`: blå meny enligt förslaget, Boka, språk, menyknapp i mobil.
-- [ ] `footer.php`: adress, ring/mejla, receptionen i dag, alla sidor i grupper, fällbara i mobil.
+- [x] `header.php`: menyn från nav, sidor som inte finns hoppas över, avdelningen markeras (`dr_nav_avdelning()`:
+      Fiskebyn → Bo hos oss, via sidfotens grupper). Utseendet var redan som i förslaget.
+- [x] `footer.php`: adress, ring/mejla, följ oss, tiderna, utmärkelser, alla sidor i sex grupper (fällbara i mobilen,
+      `site.js`; utan skript utfällda), ©, integritet, våra andra campingar.
 - [ ] Fast knapprad längst ner i mobilen på boende- och aktivitetssidor (Boka / Ring).
-- [ ] Ta bort färgförslagen när de inte behövs (`assets/css/teman.css`, `assets/js/teman.js`).
+- [x] Färgförslagen borttagna; "Isblå" (= förslagets färger) är nu grunden i `:root` (`--block`, `--kort-i-block`).
 - [ ] Gå igenom befintliga sidor (textsida, cabin, kartsidor, kontakt, boka) så att de ser rätt ut med nya grunden.
 
 ## Fas 2 – Nya sidor och samlingssidor
@@ -138,10 +143,13 @@ bokningsbekräftelsen (fråga paxess/Andreas om den kan ändras).
 
 ## Öppna frågor (Mattias)
 
-1. Adresser: behålla `/boende` och `/aktiviteter` (rekommenderat) eller byta till `/bo-hos-oss` och `/upplev` med 301?
+(inga just nu)
 
 ## Logg
 
 - 2026-12-03: Förslaget gjort (Design-artifact, 22 ytor: sidor, mallar, mobil och dator). Beslut: bygga om allt.
   Högtiderna använder Upplevelse-mallen med ett datumblock. Vanliga frågor: både block på sidorna och en samlad sida.
   Inför ankomst steg 3 har platssök (samma som `/plats/612`). Plan skriven, förslaget kopierat till `design/forslag-besokare/`.
+- 2026-12-04: Fas 0 klar. Fas 1 påbörjad i grenen `ombyggnad`: ny meny och sidfot (`tools/ombyggnad-in.php` kört lokalt),
+  färgerna från förslaget i grunden, färgväljaren borttagen. Provat lokalt med Edge (Playwright `channel='msedge'`):
+  dator, mobil, engelska, mörkt läge, inga fel i konsolen. Nästa: typografi och komponenter (fas 1, punkt 1–2).

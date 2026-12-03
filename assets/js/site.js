@@ -19,6 +19,23 @@
     if (document.fonts) document.fonts.ready.then(fit);
   }
 
+  // Sidfotens sidgrupper: fällbara i mobilen, alltid utfällda på bredare skärmar. Inte i redigeringsläget, där allt
+  // ska synas och rubrikerna kunna klickas för att ändras.
+  const grupper = document.querySelector('.foot-grupper');
+  if (grupper && !/[?&]edit\b/.test(location.search)) {
+    const smal = matchMedia('(max-width: 700px)');
+    const knappar = [...grupper.querySelectorAll('.foot-rubrik button')];
+    const lista = (b) => document.getElementById(b.getAttribute('aria-controls'));
+    const satt = (b, oppen) => { b.setAttribute('aria-expanded', oppen ? 'true' : 'false'); lista(b).hidden = !oppen; };
+    const lage = () => {
+      grupper.classList.toggle('fallbar', smal.matches);
+      knappar.forEach(b => { satt(b, !smal.matches); b.tabIndex = smal.matches ? 0 : -1; if (!smal.matches) b.removeAttribute('aria-expanded'); });
+    };
+    knappar.forEach(b => b.addEventListener('click', () => { if (smal.matches) satt(b, b.getAttribute('aria-expanded') !== 'true'); }));
+    smal.addEventListener('change', lage);
+    lage();
+  }
+
   // Boende: visa en grupp i taget.
   const chips = document.querySelector('[data-filter-chips]');
   if (chips) {

@@ -44,16 +44,16 @@
     },
     "nav": [
         {
-            "label": "Boende",
+            "label": "Bo hos oss",
             "page": "boende"
         },
         {
-            "label": "Camping",
-            "page": "camping"
+            "label": "Upplev",
+            "page": "aktiviteter"
         },
         {
-            "label": "Aktiviteter",
-            "page": "aktiviteter"
+            "label": "På plats",
+            "page": "pa-plats"
         },
         {
             "label": "Hitta hit",
@@ -4473,6 +4473,257 @@
             {
                 "label": "Halloweek",
                 "href": "https://halloweek.se"
+            }
+        ],
+        "groups": [
+            {
+                "title": "Bo hos oss",
+                "items": [
+                    {
+                        "page": "boende"
+                    },
+                    {
+                        "page": "orlogsbyn"
+                    },
+                    {
+                        "page": "stugsviter"
+                    },
+                    {
+                        "page": "varldsarvsbyn"
+                    },
+                    {
+                        "page": "fiskebyn"
+                    },
+                    {
+                        "page": "skargardsbyn-4",
+                        "label": "Skärgårdsbyn"
+                    },
+                    {
+                        "page": "strandstugan"
+                    },
+                    {
+                        "page": "dragsostugan"
+                    },
+                    {
+                        "page": "rum"
+                    },
+                    {
+                        "page": "baddsoffa"
+                    },
+                    {
+                        "page": "camping",
+                        "label": "Camping"
+                    },
+                    {
+                        "page": "priser-camping"
+                    },
+                    {
+                        "page": "platsstorlekar"
+                    },
+                    {
+                        "page": "stallplatser",
+                        "label": "Ställplatser"
+                    },
+                    {
+                        "page": "obokningsbara-platser"
+                    },
+                    {
+                        "page": "for-eftersasong"
+                    },
+                    {
+                        "page": "lediga-platser",
+                        "label": "Lediga platser"
+                    }
+                ]
+            },
+            {
+                "title": "Upplev",
+                "items": [
+                    {
+                        "page": "aktiviteter",
+                        "label": "Alla aktiviteter"
+                    },
+                    {
+                        "page": "aventyrsminigolf"
+                    },
+                    {
+                        "page": "biljardgolf"
+                    },
+                    {
+                        "page": "shuffleboard"
+                    },
+                    {
+                        "page": "bastuflotte"
+                    },
+                    {
+                        "page": "kajak"
+                    },
+                    {
+                        "page": "kanot"
+                    },
+                    {
+                        "page": "sup"
+                    },
+                    {
+                        "page": "trampbat"
+                    },
+                    {
+                        "page": "vattencykel"
+                    },
+                    {
+                        "page": "motorbat"
+                    },
+                    {
+                        "page": "cykel"
+                    },
+                    {
+                        "page": "uthyrning"
+                    },
+                    {
+                        "page": "sportfiske"
+                    },
+                    {
+                        "page": "gaddsafari"
+                    },
+                    {
+                        "page": "friskvard"
+                    },
+                    {
+                        "page": "skattjakt"
+                    },
+                    {
+                        "page": "returnofgrim"
+                    },
+                    {
+                        "page": "sommarprogram"
+                    },
+                    {
+                        "page": "pasklov"
+                    },
+                    {
+                        "page": "midsommar"
+                    },
+                    {
+                        "page": "jul-nyar",
+                        "label": "Jul och nyår"
+                    },
+                    {
+                        "page": "utflyktsmal-i-narheten"
+                    }
+                ]
+            },
+            {
+                "title": "På plats",
+                "items": [
+                    {
+                        "page": "pa-plats",
+                        "label": "Översikt"
+                    },
+                    {
+                        "page": "omradeskarta"
+                    },
+                    {
+                        "page": "restaurang-butik"
+                    },
+                    {
+                        "page": "internet-access-wifi"
+                    },
+                    {
+                        "page": "information"
+                    },
+                    {
+                        "page": "ordningsregler"
+                    },
+                    {
+                        "page": "stadning"
+                    },
+                    {
+                        "page": "stadlista"
+                    },
+                    {
+                        "page": "felanmalan",
+                        "label": "Felanmälan"
+                    },
+                    {
+                        "page": "skargardstrafiken"
+                    },
+                    {
+                        "page": "kosystem-hogsasong"
+                    },
+                    {
+                        "page": "vanliga-fragor",
+                        "label": "Vanliga frågor"
+                    }
+                ]
+            },
+            {
+                "title": "Före resan",
+                "items": [
+                    {
+                        "page": "hitta-hit"
+                    },
+                    {
+                        "page": "infor-ankomst"
+                    },
+                    {
+                        "page": "ankomst-pa-dragso"
+                    },
+                    {
+                        "page": "bokningsregler"
+                    },
+                    {
+                        "page": "avbokning"
+                    },
+                    {
+                        "page": "paket-erbjudanden"
+                    },
+                    {
+                        "page": "tillganlighet"
+                    }
+                ]
+            },
+            {
+                "title": "Grupper",
+                "items": [
+                    {
+                        "page": "konferens"
+                    },
+                    {
+                        "page": "event"
+                    },
+                    {
+                        "page": "foretagsboende"
+                    },
+                    {
+                        "page": "for-forening"
+                    },
+                    {
+                        "page": "seniorlager"
+                    }
+                ]
+            },
+            {
+                "title": "Om Dragsö",
+                "items": [
+                    {
+                        "page": "om-dragso"
+                    },
+                    {
+                        "page": "hallbarhet"
+                    },
+                    {
+                        "page": "jobba-hos-oss"
+                    },
+                    {
+                        "page": "forsaljare"
+                    },
+                    {
+                        "page": "fototavling"
+                    },
+                    {
+                        "page": "kontakt"
+                    }
+                ]
             }
         ]
     },

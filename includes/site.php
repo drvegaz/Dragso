@@ -151,6 +151,17 @@ function dr_url(string $page): string {
   return in_array($page, dr_pages(), true) ? cms_url(dr_sidor()[$page]['path'] ?? $page) : '#';
 }
 
+// Menylänken som en sida hör till: den första sidan i sidfotens grupp där sidan står (Fiskebyn → boende,
+// Bastuflotte → aktiviteter). Tom sträng om sidan inte står i någon grupp. Används för markeringen i menyn.
+function dr_nav_avdelning(string $page): string {
+  if ($page === '') return '';
+  foreach ((array)dr_get('footer.groups') as $g) {
+    $sidor = array_column((array)($g['items'] ?? []), 'page');
+    if (in_array($page, $sidor, true)) return (string)($sidor[0] ?? '');
+  }
+  return '';
+}
+
 function dr_tel(string $phone): string {
   return 'tel:+46' . ltrim((string)preg_replace('/\D+/', '', $phone), '0');
 }
@@ -512,11 +523,6 @@ function dr_head(string $titlePath, string $summaryPath, ?string $titleText = nu
 <meta property="og:image" content="<?= h(rtrim(config()['site_url'], '/') . '/assets/img/hero-on.jpg') ?>">
 <link rel="stylesheet" href="<?= h(dr_asset('/assets/fonts/fonts.css')) ?>">
 <link rel="stylesheet" href="<?= h(dr_asset('/assets/css/site.css')) ?>">
-<?php if (!dr_is_live()): // Färgförslagen för avsnitten (bara testsidan, 2026-12-03). Sätts innan sidan ritas, så att den inte blinkar. ?>
-<link rel="stylesheet" href="<?= h(dr_asset('/assets/css/teman.css')) ?>">
-<script>(() => { if (/[?&]edit\b/.test(location.search)) return; let t = new URLSearchParams(location.search).get('tema'); try { if (t) localStorage.setItem('dr-tema', t); else t = localStorage.getItem('dr-tema'); } catch (e) {} const r = document.documentElement; if (t === 'mork') r.dataset.theme = 'dark'; else if (t && t !== 'nu') { r.dataset.tema = t; r.dataset.theme = 'light'; } let m = new URLSearchParams(location.search).get('meny'); try { if (m) localStorage.setItem('dr-meny', m); else m = localStorage.getItem('dr-meny'); } catch (e) {} if (m === 'djup') r.dataset.meny = 'djup'; let f = new URLSearchParams(location.search).get('fot'); try { if (f) localStorage.setItem('dr-fot', f); else f = localStorage.getItem('dr-fot'); } catch (e) {} if (f === 'dragsobla' || f === 'djup') r.dataset.fot = f; let k = new URLSearchParams(location.search).get('boka'); try { if (k) localStorage.setItem('dr-boka', k); else k = localStorage.getItem('dr-boka'); } catch (e) {} if (k === 'mork' || k === 'marin') r.dataset.bokaknapp = k; })();</script>
-<script src="<?= h(dr_asset('/assets/js/teman.js')) ?>" defer></script>
-<?php endif; ?>
 <script defer src="/cms/stat.js"></script>
 <?php if (basename((string)($_SERVER['SCRIPT_NAME'] ?? ''), '.php') === 'index') echo dr_jsonld(); ?>
 <script>if (/[?&]edit\b/.test(location.search)) { for (const f of ['cms/server-sync.js', 'cms/editor.js']) { const s = document.createElement('script'); s.src = '/' + f; s.async = false; document.head.appendChild(s); } }</script>
