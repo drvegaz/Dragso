@@ -31,7 +31,7 @@
   --f-body: "Figtree", "Segoe UI", system-ui, sans-serif;
   --f-data: "IBM Plex Mono", ui-monospace, Consolas, monospace;
   --r: 6px;
-  --wrap: 1180px;
+  --wrap: 1360px;   /* var 1180px; bredare 2026-12-03 så att stora skärmar används (texten har egna gränser i ch) */
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --paper: #0c141c; --surface: #13202c; --ink: #e6edf3; --muted: #9fb0bf; --line: #24364a;
@@ -119,8 +119,8 @@ p { margin: 0; }
 .book-row:hover b { color: var(--falu); }
 .book-row b { font: 600 1.1rem var(--f-display); display: block; }
 .book-row small { color: var(--muted); font-size: 0.9rem; }
-.book-row .price { text-align: right; font-size: 0.85rem; color: var(--muted); }
-.book-row .price span { display: block; font: 500 1.1rem var(--f-data); color: var(--ink); }
+.book-row .price { text-align: right; font-size: 0.85rem; color: var(--muted); white-space: nowrap; }
+.book-row .price > span { display: block; font: 500 1.1rem var(--f-data); color: var(--ink); }
 .book-card .fine { font-size: 0.85rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 12px; }
 @media (max-width: 860px) { .hero .wrap { grid-template-columns: 1fr; } .hero::after { background: var(--hero-shade-m); } }
 
@@ -208,6 +208,13 @@ body.cms-on .stay .foot a::after { display: none; }   /* i redigeringsläget ska
 body.cms-on .stay { cursor: auto; }
 @media (max-width: 960px) { .stays { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 620px) { .stays { grid-template-columns: 1fr; } }
+@media (min-width: 1300px) { .stays { grid-template-columns: repeat(4, minmax(0, 1fr)); } }   /* fyra i bredd på stora skärmar */
+/* Sidhuvud med ruta till höger (boende.php): text till vänster, pris/Boka/telefon till höger på breda skärmar. */
+.page-head.med-sida { grid-template-columns: minmax(0, 1fr) 300px; column-gap: 48px; align-items: end; }
+.page-head.med-sida .crumbs { grid-column: 1 / -1; }
+.page-head-text { display: grid; gap: 14px; }
+.page-head-aside { position: static; }
+@media (max-width: 920px) { .page-head.med-sida { grid-template-columns: 1fr; } .page-head.med-sida .page-head-aside { display: none; } }   /* mobilen har Boka i sidhuvudet */
 
 /* ---------- Örlogsbyn ---------- */
 .cabin-hero img { width: 100%; aspect-ratio: 21 / 8; object-fit: cover; max-width: 100%; }

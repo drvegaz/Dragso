@@ -10,8 +10,9 @@ $p = 'pages.boende';
 <body>
 <?php require __DIR__ . '/includes/partials/header.php'; ?>
 <main id="innehall">
-  <div class="wrap page-head">
+  <div class="wrap page-head med-sida">
     <p class="crumbs"><a href="<?= h(cms_url('')) ?>"<?= dr_attr('ui.home') ?>><?= dr_t('ui.home') ?></a> / <?= dr_t("$p.title") ?></p>
+    <div class="page-head-text">
     <?= dr_text("$p.title", 'h1') ?>
     <?= dr_text("$p.lead", 'p', ' class="lead"') ?>
     <div class="chips" role="group" aria-label="<?= dr_t("$p.title") ?>" data-filter-chips hidden>
@@ -20,6 +21,17 @@ $p = 'pages.boende';
       <button class="chip" type="button" data-filter="g<?= $g ?>" aria-pressed="false"<?= dr_attr("$p.groups.$g.label") ?>><?= dr_t("$p.groups.$g.label") ?></button>
       <?php endforeach; ?>
     </div>
+    </div>
+    <?php // Rutan bredvid ingressen (2026-12-03): lägsta pris, Boka och telefon, så att ytan till höger används på stora skärmar.
+    $lagst = 0;
+    foreach ((array)dr_get("$p.groups") as $group) foreach ((array)($group['items'] ?? []) as $s)
+      if ((int)($s['price'] ?? 0) > 0 && (!$lagst || (int)$s['price'] < $lagst)) $lagst = (int)$s['price'];
+    $tel = (string)dr_get('contact.phone'); ?>
+    <aside class="aside page-head-aside" aria-label="<?= dr_t('ui.book') ?>">
+      <?php if ($lagst): ?><p class="price"><?= dr_t('ui.perNight') ?><b><?= dr_price($lagst) ?></b></p><?php endif; ?>
+      <a class="btn btn-boka" href="<?= h(dr_url('boka')) ?>" data-stat="Boka"<?= dr_attr('ui.bookCabin') ?>><?= dr_t('ui.bookCabin') ?></a>
+      <?php if ($tel !== ''): ?><a class="aside-datum" href="<?= h(dr_tel($tel)) ?>"><?= dr_t('ui.call') ?> <?= h($tel) ?></a><?php endif; ?>
+    </aside>
   </div>
   <div class="wrap" style="padding-bottom:72px">
     <?php foreach ((array)dr_get("$p.groups") as $g => $group): $g_ = "$p.groups.$g"; ?>
