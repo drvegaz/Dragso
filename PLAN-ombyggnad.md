@@ -101,14 +101,16 @@ omdirigeringarna (~200) och dragsocamping.com-omdirigeringen.
       uthyrning, in- och utcheckning, hjälp. "Händer i dag" väntar (se nedan).
 - [x] **Inför ankomst** (`infor-ankomst.php`, egen sidfil, undantagen från `block_lists`; gamla `sections` ligger kvar i
       innehållet): tider, sen ankomst, tre steg med platssök i steg 3, vägbeskrivning, bra att veta, "Ta med På plats i
-      mobilen" (knappar, **ingen QR-kod än**: `pip install segno` stoppades, fråga Mattias).
+      mobilen" (knappar, och QR-kod på dator: `assets/img/qr/pa-plats-<live|test>-<språk>.svg` från
+      `python tools/qr-pa-plats.py` (segno); sidan väljer live/test med `dr_is_live()`).
 - [x] **Vanliga frågor** (`vanliga-fragor.php`, ny, `assets/js/fragor.js`): sök, snabbsvar (plats, båten), ämnen, 11
       exempelfrågor med svar från sidorna. I fas 3 hämtas frågorna från blocken.
 - [x] Båttiderna (beslut 2026-12-04): eget fält `pages.pa-plats.boat` (from/to, rader, text, offText, page). Visas på
       På plats och Vanliga frågor; utanför perioden visas offText.
 - [ ] "Händer i dag": byggs när sommarprogrammet finns i CMS:et. Utanför säsongen visas rutan inte.
 
-**När grenen laddas upp till testsidan:** kör `php tools/ombyggnad-in.php` och `php tools/ombyggnad-sidor-in.php` på
+**Gjort på testsidan 2026-12-04** (grenen uppladdad, skripten körda på testsidans innehåll med de, config-raderna inlagda;
+kopia av innehållet före ändringen låg i scratchpad). **Vid bytet till skarpa, samma sak:** kör `php tools/ombyggnad-in.php` och `php tools/ombyggnad-sidor-in.php` på
 testsidans innehåll (data/ + cms/storage/i18n/, **med de**), och lägg in `pa-plats`, `over-dagen`, `vanliga-fragor` i
 `pages`/`page_content` och `'infor-ankomst' => 1` i undantagen för `block_lists` i testsidans `cms/site/config.php`.
 Samma sak på skarpa vid bytet. Innehållet till de nya delarna står i `tools/ombyggnad-sidor.php` (sv/en/de).
@@ -167,8 +169,7 @@ bokningsbekräftelsen (fråga paxess/Andreas om den kan ändras).
 
 ## Öppna frågor (Mattias)
 
-- QR-kod till På plats på Inför ankomst: får `segno` installeras (pip), eller ska koden göras på annat sätt?
-- Ska den stora kartrutan tillbaka på startsidan? Nu är det en smal rad (förslaget har ingen).
+(inga just nu. 2026-12-04: segno ja; den stora kartrutan kommer inte tillbaka på startsidan, smala raden räcker.)
 
 ## Logg
 
@@ -185,3 +186,7 @@ bokningsbekräftelsen (fråga paxess/Andreas om den kan ändras).
   Inför ankomst, Vanliga frågor. Innehållet via `tools/ombyggnad-sidor-in.php` (lokalt sv/en). Provat lokalt med Edge:
   dator och mobil, ljust och mörkt, /en/, filtren och sökningen; inga fel i konsolen, inget som sticker ut i sidled.
   Nästa: ladda upp grenen till testsidan (se fas 2), sedan fas 3 (mallar och block i cms-core).
+- 2026-12-04: Grenen uppladdad till testsidan (dragso.arcticweb.se): koden med deploy.ps1, innehållet efter
+  `ombyggnad-in.php` + `ombyggnad-sidor-in.php` (bara nya sökvägar och menyn ändrades), config.php med de nya sidorna.
+  Rättat efter kontroll på testsidan: sidhuvudet med tre språk vid 375 px, långa priser på tyska, datumfälten på Bo hos oss.
+  QR-koden på Inför ankomst. Nästa: fas 3.

@@ -111,7 +111,12 @@ p { margin: 0; }
 .site-head.smal .mainnav { display: none; position: absolute; left: 0; right: 0; top: 100%; background: var(--surface); border-bottom: 1px solid var(--line); flex-direction: column; padding: 8px max(var(--kant), env(safe-area-inset-right, 0px)) 16px max(var(--kant), env(safe-area-inset-left, 0px)); }
 .site-head.smal .mainnav.open { display: flex; }
 .site-head.smal .menu-btn { display: inline-block; margin-left: auto; }
-@media (max-width: 420px) { .head-tools .btn { padding: 10px 12px; font-size: 0.95rem; } }
+@media (max-width: 420px) {
+  .head-tools .btn { padding: 10px 12px; font-size: 0.95rem; }
+  /* Tre språk (sv, en, de) och Meny + Boka får plats på 375 px. */
+  .site-head .wrap { gap: 8px; } .head-tools { gap: 6px; } .site-head .langs a { padding: 6px 4px; }
+  .site-head .wrap .logo img { height: 28px; } .head-tools .btn { padding: 10px 9px; } .site-head .menu-btn { padding: 9px 9px; }
+}
 
 /* Menyn i Dragsöblå som på gamla dragso.se (Andreas 2026-12-03), i både ljust och mörkt läge (mörkt: den mörkare blå).
    Vit text på #028dea har kontrasten 3,5:1, så länkarna är feta och minst 18,7 px (räknas som stor text, kravet 3:1).
@@ -1239,7 +1244,8 @@ html { scroll-behavior: smooth; }
 .kort { display: grid; gap: 4px; color: var(--ink); text-decoration: none; }
 .kort img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--r-lg); margin-bottom: 6px; transition: transform .3s var(--ease); }
 .kort:hover img { transform: scale(1.02); }
-.kort .rad { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.kort-lista > * { min-width: 0; }
+.kort .rad { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 12px; }
 .kort b { font: 600 1.3rem var(--f-display); }
 .kort .pris { font: 400 0.88rem var(--f-data); color: var(--hav); white-space: nowrap; }
 .kort span:last-child { color: var(--muted); font-size: 0.95rem; }
@@ -1632,8 +1638,8 @@ html { scroll-behavior: smooth; }
 .bo-topp h1 { font-size: clamp(2.2rem, 4.6vw, 4rem); line-height: 1.04; max-width: 18ch; }
 .bo-sok { display: grid; grid-template-columns: repeat(2, minmax(0, 1.3fr)) repeat(2, minmax(0, .8fr)) auto; gap: 12px; align-items: end;
   background: var(--paper); color: var(--ink); border-radius: var(--r-lg); padding: 18px; max-width: 980px; }
-.bo-sok label { display: grid; gap: 4px; font-weight: 600; font-size: 0.9rem; }
-.bo-sok input, .bo-sok select { min-height: 48px; padding: 0 12px; border: 1px solid var(--line); border-radius: var(--r); font: inherit; font-weight: 400; font-size: 1rem; background: var(--paper); color: var(--ink); width: 100%; }
+.bo-sok label { display: grid; gap: 4px; font-weight: 600; font-size: 0.9rem; min-width: 0; }
+.bo-sok input, .bo-sok select { min-height: 48px; padding: 0 12px; min-width: 0; border: 1px solid var(--line); border-radius: var(--r); font: inherit; font-weight: 400; font-size: 1rem; background: var(--paper); color: var(--ink); width: 100%; }
 .bo-sok .btn { min-height: 48px; justify-content: center; }
 .bo-vagar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding-block: 32px 8px; }
 .bo-vagar a { display: flex; gap: 14px; align-items: center; padding: 12px; border: 1px solid var(--line); border-radius: var(--r-lg); color: var(--ink); text-decoration: none; transition: border-color .2s; }
