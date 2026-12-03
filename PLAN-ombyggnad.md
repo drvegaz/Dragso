@@ -117,6 +117,25 @@ Samma sak på skarpa vid bytet. Innehållet till de nya delarna står i `tools/o
 
 ## Fas 3 – Mallar och block (cms-core)
 
+**Läge 2026-12-04 (avbrutet mitt i, fortsätt här):**
+- Klart i cms-core (commit "PÅGÅR 1.27/1.28", inte versionsnumrerat, inte synkat färdigt):
+  - `core/modules/block/module.php`: tio nya sorter (faktarad, snabbfakta, bockar, pris, galleri, fallbar, kort, fragor,
+    formular, datum), `block_allowed_types()` (mallens `blocks`), session `blockTypes`/`templates`. `validate_change`
+    skickar sökvägen till validatorn. Tester i `test/block/test.php` (gröna).
+  - `core/editor.js`: sorterna under + Lägg till (filtreras efter mall), rader med `data-cms-rows`/`data-cms-row`
+    (+ Rad, ↑, ×), kort väljer sida, galleri inuti avsnitt. **Inte provat i webbläsaren än.**
+  - `core/modules/formular/module.php`: session `forms`.
+  - `core/lib.php`: `config_with_data_pages()` läser `data/sidor.json` (sidor skapade i CMS:et).
+  - `core/modules/sidor/module.php`: skapa/ta bort sida (api sidor, sidor_adress, sidor_skapa, sidor_ta_bort).
+    **Saknas: `page.php`** (modulsidan: lista, formulär namn/adress/mall/grupp, ta bort), README, VERSION, hjälp.
+- Klart i Dragsö (ej committat före detta): `includes/partials/block.php` ritar alla sorter; `textsida.php` använder
+  den (text identisk före/efter på 5 sidor), CSS sist i site.css ("fas 3: avsnitten").
+- Kvar: page.php för sidor; `config.php` i Dragsö: 'templates' (boende, upplevelse, information med blocks + start),
+  'sidor_grupper' => 'footer.groups', modulerna 'sidor'; `includes/mall.php` (ritar data-sidor efter mall) +
+  .htaccess/router.php (adress utan fil → mall.php, 404 om okänd); automatiska delar (lediga datum, fler stugor,
+  innehållsförteckning, Frågor?-rutan); Vanliga frågor samlar `fragor`-block från alla sidor; prova i webbläsaren;
+  synka cms-core (`php C:\Web\cms-core\sync.php "C:\Web\Dragsö"`), version 1.27.0/1.28.0, hjalp.html.
+
 - [ ] Skapa sida i CMS:et: välja mall (Boende, Upplevelse, Information), namn och adress. I dag kräver en ny sida en fil
       + config-rader; här behövs sidor som bara finns som data och ritas av en gemensam fil.
 - [ ] Nya blocktyper (i dag finns text, bild, knappar, oppettider): faktarad, snabbfakta, lista med bockar,

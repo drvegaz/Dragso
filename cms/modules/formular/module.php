@@ -6,6 +6,8 @@ require_once __DIR__ . '/functions.php';
 return [
   'title' => 'Formulär',
   'page' => __DIR__ . '/page.php',
+  // Formulären till redigeringsläget (1.27): valet i avsnittet Formulär (modulen block).
+  'session' => fn() => ['forms' => array_values(array_map(fn($f) => ['id' => $f['id'], 'title' => $f['title']], forms_load()))],
 
   // Statiska sidor (form.js) hämtar formuläret och skickar in det här. PHP-sidor använder render.php.
   'public_api' => function (string $action): void {

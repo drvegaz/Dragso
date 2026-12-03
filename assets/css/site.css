@@ -1739,3 +1739,26 @@ html { scroll-behavior: smooth; }
   .upplev-kort b { font-size: 1.15rem; }
   .upplev-kort .upplev-text { font-size: 0.9rem; }
 }
+
+/* ===== Ombyggnaden, fas 3: avsnitten (includes/partials/block.php, cms-core 1.27) ===== */
+.avsnitt > h2 { margin-bottom: 10px; }
+.avsnitt .tom-rubrik:empty { display: none; }
+.avsnitt .faktarad, .avsnitt .checks, .avsnitt .pristabell, .avsnitt .kort-lista, .avsnitt .galleri { margin-top: 4px; }
+.avsnitt-bild { width: 100%; border-radius: var(--r-lg); margin-bottom: 12px; }
+.snabbsiffror { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
+.snabbsiffror li { display: grid; gap: 2px; background: var(--block); border-radius: var(--r-lg); padding: 16px 18px; }
+.snabbsiffror b { font: 500 1.7rem/1.1 var(--f-data); color: var(--data); }
+.snabbsiffror span { color: var(--muted); font-size: 0.92rem; line-height: 1.35; }
+.pristabell { width: 100%; border-collapse: collapse; }
+.pristabell th, .pristabell td { padding: 12px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: baseline; }
+.pristabell tr:first-child > * { border-top: 1px solid var(--line); }
+.pristabell th { font-weight: 500; padding-right: 16px; }
+.pristabell td { text-align: right; font: 500 1rem var(--f-data); color: var(--data); white-space: nowrap; }
+.pris-not { margin: 10px 0 0; color: var(--muted); font-size: 0.95rem; white-space: pre-line; }
+.galleri { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(200px, 45%), 1fr)); gap: 10px; min-height: 40px; }
+.galleri img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r); }
+.kort .kort-text { color: var(--muted); font-size: 0.95rem; line-height: 1.4; }
+.fragor-block .fraga summary { font-family: var(--f-body); font-weight: 700; font-size: 1.05rem; min-height: 56px; }
+.fragor-block .fraga .innehall p { margin: 0; white-space: pre-line; }
+.datum-rad { margin: 0; font: 500 1.3rem var(--f-data); color: var(--data); }
+.avsnitt-fallbar .innehall { padding-bottom: 16px; }

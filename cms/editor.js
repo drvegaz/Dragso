@@ -546,9 +546,10 @@
   // Servern ritar avsnitten, så efter en sådan ändring sparas utkastet och sidan laddas om (där ritas utkastet).
   const patternRe = (p) => new RegExp('^' + p.split('.').map(x => x === '*' ? '[^.]+' : x === '#' ? '\\d+' : x.replace(/[.*+?^${}()|[\]\\-]/g, '\\$&')).join('\\.') + '$');
   const isBlockList = (path) => (session.blockLists || []).some(p => patternRe(p).test(path));
-  // Ändrar sökvägen hur sidan är uppbyggd (avsnitten eller knapparna i ett avsnitt), så att servern måste rita om den?
+  // Ändrar sökvägen hur sidan är uppbyggd (avsnitten, knapparna eller raderna i ett avsnitt), så att servern måste rita om den?
+  const ROW_KEYS = 'links|rows|items|list|pages|images';
   function blockStructure(path) {
-    const m = /^(.+?)(?:\.(\d+)\.links)?$/.exec(path);
+    const m = new RegExp('^(.+?)(?:\\.(\\d+)\\.(?:' + ROW_KEYS + '))?$').exec(path);
     return !!m && isBlockList(m[1]) && !!document.querySelector(`[data-cms-blocks="${CSS.escape(m[1])}"]`);
   }
   async function saveAndReload(msg, focus) {
@@ -620,7 +621,24 @@
   }
   const clone = (v) => v === undefined ? undefined : JSON.parse(JSON.stringify(v));
   const newId = () => Math.random().toString(36).slice(2, 10).replace(/^\d/, 'b');
-  const BLOCK_NAMES = { text: 'Text', bild: 'Bild med text', knappar: 'Knappar', oppettider: 'Öppettider' };
+  const BLOCK_NAMES = { text: 'Text', bild: 'Bild med text', knappar: 'Knappar', oppettider: 'Öppettider',
+    faktarad: 'Faktarad', snabbfakta: 'Snabbfakta', bockar: 'Lista med bockar', pris: 'Priser', galleri: 'Bildgalleri',
+    fallbar: 'Fällbar text', kort: 'Kort till andra sidor', fragor: 'Vanliga frågor', formular: 'Formulär', datum: 'Datum' };
+  // Raderna i varje sort (1.27): listans namn, högsta antal, och hur en ny rad ser ut (redaktören skriver sedan på sidan).
+  const BLOCK_ROWS = {
+    faktarad: ['rows', 12, () => ['Rubrik', 'Värde']], pris: ['rows', 30, () => ['Vad', '0 kr']], bockar: ['list', 30, () => 'Ny punkt'],
+    snabbfakta: ['items', 8, () => ({ value: '0', text: 'Text' })],
+    fragor: ['items', 40, (last) => ({ q: 'Ny fråga?', a: 'Skriv svaret här.', ...(last && last.topic ? { topic: last.topic } : {}) })],
+    kort: ['pages', 12, null],
+  };
+  // Sorterna som får läggas till i listan: sidans mall (session.templates), annars alla som webbplatsen har.
+  function allowedTypes(path) {
+    const ps = parse(path);
+    let tpl = null;
+    if (ps[0] === 'pages' && ps[1]) { try { tpl = get('pages.' + ps[1] + '.template'); } catch (e) { tpl = null; } }
+    const t = tpl && session.templates && session.templates[tpl];
+    return (t && t.blocks) || session.blockTypes || ['text', 'bild', 'knappar', 'oppettider'];
+  }
   const BUTTONS_MAX = 6;
 
   // Ändringarna inuti listan (en text i ett avsnitt) sedan förra ändringen av hela listan slås ihop med nästa, så att
@@ -688,6 +706,36 @@
         b.after(add(i + 1));
       });
     }
+    // Raderna i ett avsnitt (1.27, data-cms-rows="<sökväg>", varje rad data-cms-row="<index>"): ↑ och × på raden,
+    // "+ Rad" efter listan. En rad i en tabell får knapparna i sista cellen, och "+ Rad" hamnar efter tabellen.
+    for (const c of document.querySelectorAll('[data-cms-rows]')) {
+      const path = c.dataset.cmsRows;
+      if (c.dataset.cmsRowsOn || !blockStructure(path) || !Array.isArray(get(path))) continue;
+      c.dataset.cmsRowsOn = '1';
+      const spec = BLOCK_ROWS[rowsType(path)];
+      if (!spec) continue;
+      const n = get(path).length;
+      [...c.querySelectorAll('[data-cms-row]')].filter(r => r.closest('[data-cms-rows]') === c).forEach(r => {
+        const host = r.tagName === 'TR' ? r.lastElementChild : r;
+        if (!host) return;
+        if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
+        const t = document.createElement('span');
+        t.className = 'cms-row-bar';
+        t.dataset.rowPath = path;
+        t.dataset.rowI = r.dataset.cmsRow;
+        t.innerHTML = `<button type="button" data-row="up" title="Flytta upp"${+r.dataset.cmsRow === 0 ? ' disabled' : ''}>↑</button>`
+          + `<button type="button" data-row="del" title="${n <= 1 ? 'Ett avsnitt har minst en rad. Ta bort hela avsnittet i stället.' : 'Ta bort raden'}"${n <= 1 ? ' disabled' : ''}>×</button>`;
+        host.appendChild(t);
+      });
+      if (n >= spec[1]) continue;
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'cms-btn-add cms-row-add';
+      b.dataset.rowAdd = path;
+      b.textContent = rowsType(path) === 'kort' ? '+ Sida' : rowsType(path) === 'fragor' ? '+ Fråga' : '+ Rad';
+      const after = /^(TBODY|TABLE|UL|OL|DL)$/.test(c.tagName) ? (c.closest('table') || c) : null;
+      if (after) after.after(b); else c.appendChild(b);
+    }
     // "+ Knapp" i knappavsnitten (data-cms-buttons="<sökväg till links>").
     for (const c of document.querySelectorAll('[data-cms-buttons]')) {
       if (c.dataset.cmsButtonsOn || !blockStructure(c.dataset.cmsButtons)) continue;
@@ -703,11 +751,12 @@
   }
 
   function blockClick(e) {
-    const t = e.target.closest('.cms-blk-bar button, .cms-blk-add button, [data-btn-add], [data-cms-buttons] [data-cms-button]');
+    const t = e.target.closest('.cms-blk-bar button, .cms-blk-add button, [data-btn-add], [data-cms-buttons] [data-cms-button], .cms-row-bar button, [data-row-add]');
     if (!t) return false;
     e.preventDefault();
     e.stopPropagation();
     if (editing) finishInline(true);
+    if (t.dataset.row || t.dataset.rowAdd) return rowClick(t), true;
     if (t.dataset.blk) {
       const bar_ = t.closest('.cms-blk-bar'), path = bar_.dataset.blkPath, i = +bar_.dataset.blkI;
       const list = get(path), title = (list[i] && list[i].title) || '';
@@ -726,6 +775,43 @@
     else if (t.dataset.btnAdd) startButton(t, t.dataset.btnAdd, (get(t.dataset.btnAdd) || []).length);
     else startButton(t, t.closest('[data-cms-buttons]').dataset.cmsButtons, +t.dataset.cmsButton);
     return true;
+  }
+
+  // Sorten på avsnittet som listan på sökvägen hör till (pages.x.sections.2.rows → sections[2].type).
+  function rowsType(path) {
+    const m = new RegExp('^(.+)\\.(\\d+)\\.(?:' + ROW_KEYS + ')$').exec(path);
+    return m ? ((get(m[1]) || [])[+m[2]] || {}).type || 'text' : '';
+  }
+  const rowsFocus = (path) => { const m = /^(.+)\.(\d+)\.[a-z]+$/.exec(path); return m ? [m[1], +m[2]] : null; };
+  function rowClick(t) {
+    if (t.dataset.rowAdd) {
+      const path = t.dataset.rowAdd, list = get(path) || [], spec = BLOCK_ROWS[rowsType(path)];
+      if (!spec) return;
+      if (!spec[2]) return startPagePick(t, path);
+      const row = spec[2](list[list.length - 1]);
+      return blockChange(path, l => { l.push(row); return l; }, 'Raden är tillagd. Klicka på texten för att skriva i den.', rowsFocus(path));
+    }
+    const bar_ = t.closest('.cms-row-bar'), path = bar_.dataset.rowPath, i = +bar_.dataset.rowI;
+    if (t.dataset.row === 'del') {
+      if (!confirm('Ta bort raden?\n\nÅngra tar tillbaka den.')) return;
+      blockChange(path, l => l.filter((_, j) => j !== i), 'Raden är borttagen. Ångra tar tillbaka den.', rowsFocus(path));
+    } else if (i > 0) blockChange(path, l => { [l[i - 1], l[i]] = [l[i], l[i - 1]]; return l; }, 'Raden är flyttad.', rowsFocus(path));
+  }
+  // Sidorna som kan bli kort (bara webbplatsens egna sidor, med namn).
+  const cardPages = () => linkPages().filter(([v]) => /^[a-z0-9-]+$/.test(v));
+  const pageSelect = (cur) => `<select class="cms-in" data-f="page"><option value="">Välj en sida…</option>${cardPages().map(([v, l]) => `<option value="${escapeHtml(v)}"${v === cur ? ' selected' : ''}>${escapeHtml(l)}</option>`).join('')}</select>`;
+  function startPagePick(anchor, path) {
+    const box = openPop(anchor, `<label class="cms-l">Vilken sida ska få ett kort?</label>${pageSelect('')}<p class="cms-err"></p>
+      <div class="cms-row"><span class="cms-grow"></span><button class="cms-btn" data-x="cancel">Avbryt</button><button class="cms-btn cms-pri" data-x="ok">Lägg till</button></div>`, 340);
+    const sel = box.querySelector('[data-f=page]');
+    sel.focus();
+    box.querySelector('[data-x=cancel]').onclick = closePop;
+    box.querySelector('[data-x=ok]').onclick = () => {
+      if (!sel.value) { box.querySelector('.cms-err').textContent = 'Välj en sida.'; return sel.focus(); }
+      const v = sel.value;
+      closePop();
+      blockChange(path, l => { l.push(v); return l; }, 'Kortet är tillagt.', rowsFocus(path));
+    };
   }
 
   // Välj vart en knapp går: en sida på webbplatsen eller en annan adress. Samma mål som länkarna i texten.
@@ -851,8 +937,16 @@
 
   function startAddBlock(anchor, path, at, preset) {
     const hasHours = (session.menu || []).some(m => m.href === 'cms/page.php?m=oppettider');
+    const hogtider = Array.isArray(window.SITE.hogtider) ? window.SITE.hogtider : [];
+    const allowed = allowedTypes(path);
     const types = [['text', '📝', 'Rubrik och text'], ['bild', '🖼️', 'En bild med rubrik och text'],
-      ['knappar', '🔘', 'Knappar till sidor eller andra webbplatser'], ...(hasHours ? [['oppettider', '🕒', 'Tiderna från Öppettider']] : [])];
+      ['knappar', '🔘', 'Knappar till sidor eller andra webbplatser'], ...(hasHours ? [['oppettider', '🕒', 'Tiderna från Öppettider']] : []),
+      ['faktarad', '📏', 'Korta fakta på en rad, t.ex. Storlek 44 m²'], ['snabbfakta', '🔢', 'Några stora siffror med text under'],
+      ['bockar', '✅', 'En lista med bockar, t.ex. vad som ingår'], ['pris', '💰', 'En pristabell'],
+      ['galleri', '🖼️', 'Flera bilder'], ['fallbar', '🔽', 'Text som fälls ut när man klickar på rubriken'],
+      ['kort', '🗂️', 'Kort till andra sidor på webbplatsen'], ['fragor', '❓', 'Frågor och svar'],
+      ...((session.forms || []).length ? [['formular', '✉️', 'Ett formulär från Formulär']] : []),
+      ...(hogtider.length ? [['datum', '📅', 'När en högtid infaller']] : [])].filter(([t]) => allowed.includes(t));
     const box = openPop(anchor, `
       <label class="cms-l">Lägg till ett avsnitt här</label>
       <div class="cms-blk-typer">${types.map(([t, i, d]) => `<button type="button" class="cms-blk-typ" data-t="${t}"><b>${i} ${BLOCK_NAMES[t]}</b><span>${d}</span></button>`).join('')}</div>
@@ -870,8 +964,17 @@
       const imgHtml = type === 'bild' ? `<div class="cms-blk-img"><img src="${escapeHtml(url(img.p))}" alt=""><button type="button" class="cms-btn" data-x="img">Byt bild</button></div>
         <label class="cms-l">Bildbeskrivning</label><input class="cms-in" data-f="alt" type="text" maxlength="300" placeholder="Vad syns på bilden?">` : '';
       form.innerHTML = `<strong>${BLOCK_NAMES[type]}</strong>${imgHtml}
-        <label class="cms-l">Rubrik${type === 'text' || type === 'bild' ? '' : ' (kan vara tom)'}</label><input class="cms-in" data-f="title" type="text" maxlength="200">
-        ${type === 'text' || type === 'bild' ? `<label class="cms-l">Text</label><textarea class="cms-in" data-f="body" rows="5" maxlength="10000"></textarea>
+        <label class="cms-l">Rubrik${['text', 'bild', 'fallbar'].includes(type) ? '' : ' (kan vara tom)'}</label><input class="cms-in" data-f="title" type="text" maxlength="200">
+        ${type === 'faktarad' ? `<label class="cms-l">Första raden</label><div class="cms-row"><input class="cms-in" data-f="r0" type="text" maxlength="100" placeholder="T.ex. Storlek"><input class="cms-in" data-f="r1" type="text" maxlength="200" placeholder="T.ex. 44 m²"></div><p class="cms-hint">Fler rader lägger du till efteråt med "+ Rad".</p>` : ''}
+        ${type === 'pris' ? `<label class="cms-l">Första raden</label><div class="cms-row"><input class="cms-in" data-f="r0" type="text" maxlength="200" placeholder="T.ex. 3 timmar"><input class="cms-in" data-f="r1" type="text" maxlength="100" placeholder="T.ex. 2 800 kr"></div><p class="cms-hint">Fler rader lägger du till efteråt med "+ Rad". Texten under tabellen skriver du på sidan.</p>` : ''}
+        ${type === 'snabbfakta' ? `<label class="cms-l">Första siffran</label><div class="cms-row"><input class="cms-in" data-f="r0" type="text" maxlength="40" placeholder="T.ex. 18"><input class="cms-in" data-f="r1" type="text" maxlength="200" placeholder="T.ex. hål"></div>` : ''}
+        ${type === 'bockar' ? `<label class="cms-l">Punkterna, en per rad</label><textarea class="cms-in" data-f="list" rows="5"></textarea>` : ''}
+        ${type === 'kort' ? `<label class="cms-l">Första sidan</label>${pageSelect('')}<p class="cms-hint">Kortet visar sidans bild och namn. Fler lägger du till efteråt med "+ Sida".</p>` : ''}
+        ${type === 'fragor' ? `<label class="cms-l">Första frågan</label><input class="cms-in" data-f="q" type="text" maxlength="300" placeholder="T.ex. När kan vi checka in?"><label class="cms-l">Svaret</label><textarea class="cms-in" data-f="a" rows="3" maxlength="5000"></textarea>` : ''}
+        ${type === 'formular' ? `<label class="cms-l">Vilket formulär?</label><select class="cms-in" data-f="form">${(session.forms || []).map(x => `<option value="${escapeHtml(x.id)}">${escapeHtml(x.title || x.id)}</option>`).join('')}</select>` : ''}
+        ${type === 'datum' ? `<label class="cms-l">Vilken högtid?</label><select class="cms-in" data-f="hogtid">${hogtider.map(x => `<option value="${escapeHtml(x.id)}">${escapeHtml(x.namn || x.id)}</option>`).join('')}</select><p class="cms-hint">Datumen ändras under Högtider.</p>` : ''}
+        ${type === 'galleri' ? `<p class="cms-hint">Bilderna lägger du till efteråt med knappen "Lägg till bilder" i avsnittet.</p>` : ''}
+        ${type === 'text' || type === 'bild' || type === 'fallbar' ? `<label class="cms-l">Text</label><textarea class="cms-in" data-f="body" rows="5" maxlength="10000"></textarea>
           <p class="cms-hint">Tom rad = nytt stycke. Börja en rad med "• " för en punktlista. Länkar lägger du till efteråt: klicka på texten.</p>` : ''}
         ${type === 'knappar' ? `<label class="cms-l">Knapptext</label><input class="cms-in" data-f="label" type="text" maxlength="80" placeholder="T.ex. Boka bastun">
           <label class="cms-l">Knappen går till</label>${targetHtml()}<p class="cms-hint">Fler knappar lägger du till efteråt med "+ Knapp".</p>` : ''}
@@ -898,6 +1001,21 @@
         if (type === 'text') return add({ type, title, body }, 'Avsnittet');
         if (type === 'bild') return add({ type, title, body, image: img.p, imageAlt: f('alt').value.replace(/\s+/g, ' ').trim() }, 'Bilden');
         if (type === 'oppettider') return add({ type, title, ...(f('grupp').value ? { grupp: f('grupp').value } : {}) }, 'Avsnittet med öppettiderna');
+        const one = (n) => (f(n) ? f(n).value.replace(/\s+/g, ' ').trim() : '');
+        const need = (n, msg) => { if (one(n)) return true; err.textContent = msg; f(n).focus(); return false; };
+        if (type === 'fallbar') { if (!title) { err.textContent = 'Skriv en rubrik – den är det man klickar på.'; return f('title').focus(); } return add({ type, title, body }, 'Avsnittet'); }
+        if (type === 'faktarad' || type === 'pris') return need('r0', 'Skriv den första raden.') && need('r1', 'Skriv värdet på raden.') && add({ type, title, rows: [[one('r0'), one('r1')]] }, 'Avsnittet');
+        if (type === 'snabbfakta') return need('r0', 'Skriv en siffra eller ett kort värde.') && add({ type, title, items: [{ value: one('r0'), text: one('r1') }] }, 'Avsnittet');
+        if (type === 'bockar') {
+          const list = f('list').value.split('\n').map(x => x.replace(/^[•\-–*]\s*/, '').replace(/\s+/g, ' ').trim()).filter(Boolean);
+          if (!list.length) { err.textContent = 'Skriv minst en punkt.'; return f('list').focus(); }
+          return add({ type, title, list }, 'Listan');
+        }
+        if (type === 'kort') return need('page', 'Välj en sida.') && add({ type, title, pages: [f('page').value] }, 'Korten');
+        if (type === 'fragor') return need('q', 'Skriv en fråga.') && add({ type, title, items: [{ q: one('q'), a: clean(f('a').value, true) }] }, 'Frågorna');
+        if (type === 'formular') return add({ type, title, form: f('form').value }, 'Formuläret');
+        if (type === 'datum') return add({ type, title, hogtid: f('hogtid').value }, 'Datumet');
+        if (type === 'galleri') return add({ type, title, images: [] }, 'Galleriet');
         const label = f('label').value.replace(/\s+/g, ' ').trim();
         if (!label) { err.textContent = 'Skriv en knapptext.'; return f('label').focus(); }
         const href = target(err);
@@ -1242,7 +1360,7 @@
     galleryPatterns = (session.imageLists || []).map(p => new RegExp('^' + p.split('.')
       .map(s => s === '*' ? '[^.]+' : s === '#' ? '\\d+' : s.replace(/[.*+?^${}()|[\]\\-]/g, '\\$&')).join('\\.') + '$'));
   };
-  const isGallery = (path) => !!path && galleryPatterns.some(re => re.test(path));
+  const isGallery = (path) => !!path && (galleryPatterns.some(re => re.test(path)) || (/\.\d+\.images$/.test(path) && blockStructure(path)));
   const changedGalleries = new Set();
 
   function galleryButtons() {
@@ -1997,6 +2115,13 @@
       .cms-blk-add::before, .cms-blk-add::after { content: ''; flex: 1; border-top: 1px dashed #CBD5E1; }
       .cms-blk-add button, .cms-btn-add { font: 600 13px/1 system-ui, sans-serif; color: #1D4ED8; background: #fff; border: 1px dashed #93C5FD; border-radius: 999px; padding: 7px 14px; cursor: pointer; }
       .cms-btn-add { align-self: center; }
+      .cms-row-add { display: block; margin: 8px 0; }
+      .cms-row-bar { position: absolute; top: 50%; right: -6px; transform: translate(100%, -50%); display: flex; gap: 2px; z-index: 15; opacity: 0; transition: opacity .15s; }
+      [data-cms-row]:hover .cms-row-bar, .cms-row-bar:focus-within { opacity: 1; }
+      @media (hover: none) { .cms-row-bar { opacity: 1; } }
+      .cms-row-bar button { font: 600 12px/1 system-ui, sans-serif; width: 24px; height: 24px; border-radius: 6px; border: 1px solid #CBD5E1; background: #fff; color: #334155; cursor: pointer; padding: 0; }
+      .cms-row-bar button:disabled { opacity: .4; cursor: default; }
+      .cms-row-bar button[data-row=del]:not(:disabled):hover { background: #FEF2F2; color: #B91C1C; border-color: #FCA5A5; }
       .cms-blk-add button:hover, .cms-btn-add:hover { background: #EFF6FF; border-style: solid; }
       .cms-blk-typer { display: grid; gap: 8px; }
       .cms-blk-typer[hidden], .cms-blk-form[hidden], .cms-blk-cancel[hidden] { display: none; }

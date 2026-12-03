@@ -81,7 +81,24 @@ const CONFIG_DEFAULTS = [
 
 function config(): array {
   static $c = null;
-  if ($c === null) $c = (require SITE_DIR . '/config.php') + CONFIG_DEFAULTS;
+  if ($c === null) $c = config_with_data_pages((require SITE_DIR . '/config.php') + CONFIG_DEFAULTS);
+  return $c;
+}
+
+// Sidor som redaktören har skapat i CMS:et (modulen sidor, 1.28). De har ingen egen fil: webbplatsen ritar dem med sin
+// mall (pages.<namn>.template). Listan skrivs till data/sidor.json efter varje publicering ([{ namn, mall, titel }]) och
+// läggs här till i pages och page_content, och avsnitten i block_lists, som om de stod i config.php.
+const DATA_PAGES_FILE = ROOT . '/data/sidor.json';
+function config_with_data_pages(array $c): array {
+  if (!in_array('sidor', $c['modules'], true) || !is_file(DATA_PAGES_FILE)) return $c;
+  $list = json_decode((string)@file_get_contents(DATA_PAGES_FILE), true);
+  foreach (is_array($list) ? $list : [] as $p) {
+    $n = is_array($p) ? ($p['namn'] ?? '') : '';
+    if (!is_string($n) || !preg_match('/^[a-z0-9-]{2,60}$/', $n) || isset($c['pages']["$n.php"]) || isset($c['pages']["$n.html"])) continue;
+    $c['pages']["$n.php"] = (string)($p['titel'] ?? $n);
+    $c['page_content']["$n.php"] = "pages.$n";
+    if (in_array('block', $c['modules'], true)) $c['block_lists'][] = "pages.$n.sections";
+  }
   return $c;
 }
 
@@ -297,7 +314,7 @@ function validate_change($old, $new, array $path = []): void {
     // En lista som inte har ändrats kontrolleras inte igen (1.19.1): gammalt innehåll, t.ex. ett galleri vars bilder
     // har tagits bort från servern, ska inte stoppa en publicering av något annat.
     if ($old === $new) return;
-    try { $validator($new); }
+    try { $validator($new, $path); }   // sökvägen behövs t.ex. för sidans mall (modulen block, 1.27)
     catch (InvalidArgumentException $e) { throw new InvalidArgumentException($e->getMessage() . " vid $where", 0, $e); }
     return;
   }
