@@ -2786,9 +2786,20 @@
                     "body": "Sök på önskat datum för att se pris.\n\nFörsäsong: 1/4 - 13/6 2026. Eftersäsong 22/8 - 12/10 2026."
                 },
                 {
-                    "id": "a2b700c4",
+                    "id": "a2b700c4-p",
+                    "type": "pris",
                     "title": "Övrig information",
-                    "body": "Avbeställningsskydd kan köpas till på alla bokningar för 250:-/enhet (200:- via vår onlinebokning). Vid förhandsbokning tillkommer alltid en bokningsavgift om 80:-/bokning (40:- via vår onlinebokning). Vid förhandsbokning erläggs likvid senast 30 dagar före ankomst."
+                    "rows": [
+                        [
+                            "Avbeställningsskydd, per enhet",
+                            "250 kr (200 kr online)"
+                        ],
+                        [
+                            "Bokningsavgift, per bokning",
+                            "80 kr (40 kr online)"
+                        ]
+                    ],
+                    "note": "Avbeställningsskydd kan köpas till på alla bokningar. Vid förhandsbokning betalas hela beloppet senast 30 dagar före ankomst."
                 }
             ],
             "gallery": [],
@@ -3192,9 +3203,34 @@
                     "body": "Kan du hitta 5 ting på ön på rad med vårtema och få BINGO? Gå varvet runt ön och spana efter sakerna på bingobrickan. Var det en ekorre som sprang förbi…? Eller kanske en hare? Vad är det för färgglatt som syns i busken? Aktiviteten lämpar sig för de yngre med skarp syn.\nKöps och lämnas in via minigolfluckan under receptionens öppettider. Där erhålls även er belöning! Pris: 20kr."
                 },
                 {
-                    "id": "ad2b2482",
+                    "id": "ad2b2482-t",
+                    "type": "text",
                     "title": "Biljardgolf",
-                    "body": "Vår-premiär den 2 april! Premiären till ära har vi gjort biljardgolfbanan påskfin. Pris för vuxna och barn från 12 år 60 kr, barn under 12 år 40 kr. Ni kan också köpa vårt påskpass och få spela så mycket biljardgolf ni vill den 2 april- 6 april. Påskpass för vuxna och barn från 12 år 150 kr, barn under 12 år 100 kr. Påskpasset är personligt och uppvisas i minigolfluckan inför varje spel.\n\nMinigolfbanan öppnar upp om reparationsarbetet hunnit bli färdigt."
+                    "body": "Vårpremiär den 2 april! Premiären till ära har vi gjort biljardgolfbanan påskfin. Med påskpasset spelar du så mycket biljardgolf du vill 2–6 april. Påskpasset är personligt och visas i minigolfluckan före varje spel.\n\nMinigolfbanan öppnar om reparationsarbetet hunnit bli klart."
+                },
+                {
+                    "id": "ad2b2482-p",
+                    "type": "pris",
+                    "title": "Priser biljardgolf",
+                    "rows": [
+                        [
+                            "Vuxna och barn från 12 år",
+                            "60 kr"
+                        ],
+                        [
+                            "Barn under 12 år",
+                            "40 kr"
+                        ],
+                        [
+                            "Påskpass, vuxna och barn från 12 år",
+                            "150 kr"
+                        ],
+                        [
+                            "Påskpass, barn under 12 år",
+                            "100 kr"
+                        ]
+                    ],
+                    "note": ""
                 },
                 {
                     "id": "a48050a1",
@@ -3561,6 +3597,38 @@
             "imageAlt": "Bokningsregler, bild 1",
             "sections": [
                 {
+                    "id": "viktigast",
+                    "type": "pris",
+                    "title": "Det viktigaste",
+                    "rows": [
+                        [
+                            "Incheckning",
+                            "från 15:00"
+                        ],
+                        [
+                            "Utcheckning camping",
+                            "13:00"
+                        ],
+                        [
+                            "Utcheckning stuga, rum",
+                            "12:00"
+                        ],
+                        [
+                            "Bokningsavgift",
+                            "40 / 80 kr"
+                        ],
+                        [
+                            "Avbeställningsskydd",
+                            "200 / 250 kr"
+                        ],
+                        [
+                            "Slutbetalning",
+                            "30 dagar före ankomst"
+                        ]
+                    ],
+                    "note": "Det lägre priset gäller när du bokar online."
+                },
+                {
                     "id": "ae5cd89d",
                     "title": "Allmänt",
                     "body": "Dragsö Camping & Stugby är medlemmar i SCR Svensk Camping. Därför behöver ni ett Camping Key Europe eller ett Camping ID för att bo hos oss (gäller ej stugor/rum). Camping Key Europe är ett premium kort med årsavgift som ger olika rabatter, mer information hittar ni här. Camping ID är helt gratis och används endast för incheckning.\nInnehar man ej Camping Key Europe eller Camping ID kan man lösa detta på plats vid incheckning.\nVid oförutsedda händelser förbehåller vi oss rätten att byta ditt bokade boende till likvärdigt boende eller campingplats."
@@ -3875,9 +3943,36 @@
                     "body": "Njut av naturen\nupplev lugnet och\n\nKarlskrona har härliga vår- och höstdagar!\n\nVi har förmånliga för- och eftersäsongspriser för er som vill besöka oss under våren eller hösten."
                 },
                 {
-                    "id": "a1be0693",
+                    "id": "a1be0693-t",
+                    "type": "text",
                     "title": "För- och eftersäsong",
-                    "body": "Vår och höst är underbara årstider med allt vad naturen har att erbjuda och framför allt det fina fisket i Karlskrona skärgård.\nDragsö Camping erbjuder för- och eftersäsongsplatser till konkurrenskraftiga priser.\n\nFörsäsong grön och blå zon 24/3 – 19/6 2027, 8000:- exklusive el.\n\nEftersäsong grön och blå zon 21/8 – 11/10 2027, 6000:- exklusive el.\n\nElpris 2026: 3,50kr/kWh\n\nFrån 2022 tillåts inte försäsongsgäster använda golv, presenningar, plast eller mattor i förtältet. Detta för att hålla ytorna intakta under hela campingsäsongen. Kontakta oss för mer information.\nKiosk och restaurang håller öppet större delen av både för- och eftersäsongen."
+                    "body": "Vår och höst är underbara årstider, med allt naturen har att erbjuda och framför allt det fina fisket i Karlskrona skärgård. Dragsö Camping erbjuder för- och eftersäsongsplatser till konkurrenskraftiga priser.\n\nKiosk och restaurang har öppet större delen av både för- och eftersäsongen."
+                },
+                {
+                    "id": "a1be0693-p",
+                    "type": "pris",
+                    "title": "Priser 2027, grön och blå zon",
+                    "rows": [
+                        [
+                            "Försäsong 24/3–19/6 2027",
+                            "8 000 kr"
+                        ],
+                        [
+                            "Eftersäsong 21/8–11/10 2027",
+                            "6 000 kr"
+                        ],
+                        [
+                            "El (pris 2026)",
+                            "3,50 kr/kWh"
+                        ]
+                    ],
+                    "note": "Säsongspriserna är exklusive el."
+                },
+                {
+                    "id": "a1be0693-r",
+                    "type": "text",
+                    "title": "Förtältet",
+                    "body": "Sedan 2022 får försäsongsgäster inte använda golv, presenningar, plast eller mattor i förtältet, så att ytorna håller hela campingsäsongen. Kontakta oss för mer information."
                 },
                 {
                     "id": "aaf757f0",
@@ -4112,14 +4207,62 @@
                     "body": "Priser camping"
                 },
                 {
-                    "id": "ae8e2512",
-                    "title": "Information obokningsbara platser",
-                    "body": "För att alla ska få chansen att besöka oss även utan förbokad plats har vi därför obokninsbara platser.\nTänkt på att man enbart kan erhålla en obokningsbar plats när man är på anläggningen och i mån av tillgång.\n\nPlatserna är i röd zon är obokningsbara (med delvis undantag för midsommar). Obokningsbara platser är platser som man själv väljer hur länge man vill stanna på, och dessa går ej att förhandsboka.\nFörhandsbokar ni exempelvis tre nätter på en bokningsbar plats är ni då garanterade en specifik plats dessa nätter. Vill man sedan stanna längre än det som varit möjligt att boka är det viktigt att vid ankomst säga till att ni är intresserade av att stanna längre. Finns lediga obokningsbara platser vid ankomst finns då möjlighet att byta direkt. Om inte kommer vi skriva upp er på vår El-kölista som vi dagen efter i turordning delar ut de platser som blivit lediga på våra obokningsbara områden.\n\nCamping | Lågsäsong | Mellansäsong | Högsäsong | Peaksäsong | Midsommar\nPriser är per dygn och inklusive ström. | 1/1 - 25/3 29/3 - 5/5 9/5 - 15/5 5/9 - 22/10 31/10 - 31/12 | 25/3 - 29/3 15/5 - 18/6 22/8 - 5/9 | 5/5 - 9/5 18/6 - 24/6 27/6 - 2/7 8/8 - 22/8 22/10 - 31/10 | 2/7 - 8/8 | 24/6 - 27/6 Skärgårdsfesten 4/8 - 8/8\n● Röd zon | 270:- | 470:- | 540:- | 640:- | 820:-\nPriserna är per dygn och inklusive ström och moms i svenska kronor.\n\nPriser är per dygn och inklusive ström.\nLågsäsong\n1/1 - 25/3\n29/3 - 5/5\n9/5 - 15/5\n5/9 - 22/10\n31/10 - 31/12\n● Röd zon\n270:-\nMellansäsong\n25/3 - 29/3\n15/5 - 18/6\n22/8 - 5/9\n● Röd zon\n470:-\nHögsäsong\n5/5 - 9/5\n18/6 - 24/6\n27/6 - 2/7\n8/8 - 22/8\n22/10 - 31/10\n● Röd zon\n540:-\nPeaksäsong\n2/7 - 8/8\n● Röd zon\n640:-\nMidsommar\n24/6 - 27/6\nEnstaka dygn\n820:-\nSkärgårdsfesten\n4/8 - 8/8\nEnstaka dygn\n820:-\nPriserna är per dygn och inklusive ström och moms i svenska kronor."
+                    "id": "ae8e2512-t",
+                    "type": "text",
+                    "title": "Information om obokningsbara platser",
+                    "body": "För att alla ska få chansen att besöka oss, också utan förbokad plats, har vi obokningsbara platser. Du kan bara få en obokningsbar plats när du är på plats, och i mån av tillgång.\n\nPlatserna i röd zon är obokningsbara (med delvis undantag för midsommar). Där väljer du själv hur länge du vill stanna, och de går inte att förhandsboka.\n\nFörhandsbokar du till exempel tre nätter på en bokningsbar plats är du garanterad en viss plats de nätterna. Vill du sedan stanna längre än det gick att boka, säg det vid ankomst. Finns det lediga obokningsbara platser kan du byta direkt. Annars skriver vi upp dig på vår el-kölista, och dagen efter delar vi ut de platser som blivit lediga, i turordning."
                 },
                 {
-                    "id": "af315904",
-                    "title": "Priser camping",
-                    "body": "Aktuella prisuppgifter hittar ni alltid via vår onlinebokning.\nFörsäsong grön och blå zon 1/4 – 13/6 2026, 7500:- exklusive el.\nEftersäsong grön och blå zon 22/8 – 12/10 2026, 5500:- exklusive el.\nElpris: 3,50kr/kwh"
+                    "id": "ae8e2512-p",
+                    "type": "pris",
+                    "title": "Priser röd zon",
+                    "rows": [
+                        [
+                            "Lågsäsong: 1/1–25/3, 29/3–5/5, 9/5–15/5, 5/9–22/10, 31/10–31/12",
+                            "270 kr"
+                        ],
+                        [
+                            "Mellansäsong: 25/3–29/3, 15/5–18/6, 22/8–5/9",
+                            "470 kr"
+                        ],
+                        [
+                            "Högsäsong: 5/5–9/5, 18/6–24/6, 27/6–2/7, 8/8–22/8, 22/10–31/10",
+                            "540 kr"
+                        ],
+                        [
+                            "Peaksäsong: 2/7–8/8",
+                            "640 kr"
+                        ],
+                        [
+                            "Midsommar 24/6–27/6, enstaka dygn",
+                            "820 kr"
+                        ],
+                        [
+                            "Skärgårdsfesten 4/8–8/8, enstaka dygn",
+                            "820 kr"
+                        ]
+                    ],
+                    "note": "Priserna är per dygn, inklusive ström och moms."
+                },
+                {
+                    "id": "af315904-p",
+                    "type": "pris",
+                    "title": "Säsongsplatser 2026, grön och blå zon",
+                    "rows": [
+                        [
+                            "Försäsong 1/4–13/6 2026",
+                            "7 500 kr"
+                        ],
+                        [
+                            "Eftersäsong 22/8–12/10 2026",
+                            "5 500 kr"
+                        ],
+                        [
+                            "El",
+                            "3,50 kr/kWh"
+                        ]
+                    ],
+                    "note": "Säsongspriserna är exklusive el. Aktuella priser finns alltid i vår onlinebokning."
                 }
             ],
             "gallery": [
@@ -4443,14 +4586,56 @@
                     "body": "Konferera i\nkarlskrona skärgård\n\nKonferens i Karlskrona med unikt läge i skärgården\n\nDragsö i Karlskrona är den perfekta mötesplatsen för konferens, med sin naturnära miljö och närhet till havet. Hos oss upptäcker ni snart de stora fördelarna och flexibiliteten som en mindre konferensanläggning kan erbjuda. Vårt fokus ligger på att hålla en hög kvalité till konkurrenskraftiga priser och att anpassa upplägget för att ni ska få en skräddarsydd upplevelse efter just era behov. Vi kan erbjuda många olika typer av boende, från det lilla övernattningsrummet till exklusiva stugsviter med allt som ni kan tänkas behöva. Självklart med fri parkering precis intill ert boende."
                 },
                 {
-                    "id": "a1f6cc41",
+                    "id": "a1f6cc41-t",
+                    "type": "text",
                     "title": "Konferenslokal",
-                    "body": "Vår konferenslokal, som är 35 kvadratmeter, är utrustad med ljudsystem, 75tums TV med HDMI och VGA ingång, whiteboard, blädderblock och wifi.\nLokalen rymmer upp till 30 personer i biosittning eller 20 personer i ö-sittning.\n\nDagskonferens 7480:- Prisexempel 12 personer. Inkluderar konferenslokal, för- och eftermiddagsfika samt lunch. Dagskonferens med övernattning Be om offert Prisexempel 12 personer. Inkluderar konferenslokal en dag, en övernattning, för- och eftermiddagsfika, lunch och 3-rätters middag inklusive kaffe/te. Dagskonferens med övernattning och gäddsafari Be om offert Prisexempel 12 personer. Inkluderar konferenslokal en dag, en övernattning, för- och eftermiddagsfika samt lunch, 3-rätters middag inklusive kaffe/te och Gäddsafari som aktivitet.\n\nVår personal finns alltid till hands och vi skräddarsyr ert konferenspaket med boende, mat och aktiviteter, helt efter era önskemål. Kontakta oss på mail info@dragso.se eller telefon 0455-15354 så kommer vi gemensamt fram till vilket upplägg som passar just er grupp bäst."
+                    "body": "Vår konferenslokal är 35 kvadratmeter och har ljudsystem, 75-tums TV med HDMI- och VGA-ingång, whiteboard, blädderblock och wifi. Lokalen rymmer upp till 30 personer i biosittning eller 20 personer i ö-sittning.\n\nVår personal finns alltid till hands, och vi skräddarsyr ert konferenspaket med boende, mat och aktiviteter efter era önskemål. Kontakta oss, så kommer vi tillsammans fram till vilket upplägg som passar er grupp bäst."
                 },
                 {
-                    "id": "aac3ed4e",
+                    "id": "a1f6cc41-p",
+                    "type": "pris",
+                    "title": "Prisexempel för 12 personer",
+                    "rows": [
+                        [
+                            "Dagskonferens: lokal, fika för- och eftermiddag, lunch",
+                            "7 480 kr"
+                        ],
+                        [
+                            "Med övernattning: lokal en dag, en natt, fika, lunch och trerätters middag med kaffe/te",
+                            "Be om offert"
+                        ],
+                        [
+                            "Med övernattning och gäddsafari som aktivitet",
+                            "Be om offert"
+                        ]
+                    ],
+                    "note": ""
+                },
+                {
+                    "id": "aac3ed4e-t",
+                    "type": "text",
                     "title": "Grupprum i stuga",
-                    "body": "Vi erbjuder grupprum i våra populära Luxusstugor för upp till 4 personer. I stugorna finns det fullutrustat kök och toalett. Är det fint väder ute kan ni enkelt byta miljö till stugans terrass som har sex sittplatser.\n\nBrons 1500:- Endast Gruppstuga. Silver 2220:- Prisexempel 6 personer. Inkluderar gruppstuga samt för- och eftermiddagsfika.\nGuld 2850:- Prisexempel 6 personer. Inkluderar gruppstuga, för- och eftermiddagsfika samt lunch."
+                    "body": "Vi erbjuder grupprum i våra populära Luxusstugor för upp till 4 personer. Stugorna har fullutrustat kök och toalett. Är det fint väder kan ni byta miljö till stugans terrass, som har sex sittplatser."
+                },
+                {
+                    "id": "aac3ed4e-p",
+                    "type": "pris",
+                    "title": "Priser",
+                    "rows": [
+                        [
+                            "Brons: bara gruppstugan",
+                            "1 500 kr"
+                        ],
+                        [
+                            "Silver: gruppstuga och fika för- och eftermiddag (6 personer)",
+                            "2 220 kr"
+                        ],
+                        [
+                            "Guld: gruppstuga, fika och lunch (6 personer)",
+                            "2 850 kr"
+                        ]
+                    ],
+                    "note": ""
                 },
                 {
                     "id": "a3f4ac99",
@@ -4577,9 +4762,20 @@
                     "body": "Internet, tvättmaskin/torktumlare samt bastu."
                 },
                 {
-                    "id": "a8b486f3",
+                    "id": "a8b486f3-p",
+                    "type": "pris",
                     "title": "Extra som går att boka till",
-                    "body": "Sänglinnen 160 kr/set.\nSlutstädning 590:-/790:-/990:- kr beroende på stugtyp"
+                    "rows": [
+                        [
+                            "Sänglinne",
+                            "160 kr/set"
+                        ],
+                        [
+                            "Slutstädning, beroende på stugtyp",
+                            "590/790/990 kr"
+                        ]
+                    ],
+                    "note": ""
                 },
                 {
                     "id": "ae15f98b",
@@ -4858,9 +5054,34 @@
             "imageAlt": "Om Dragsö, bild 1",
             "sections": [
                 {
-                    "id": "af56a24b",
+                    "id": "af56a24b-f",
+                    "type": "faktarad",
                     "title": "",
-                    "body": "Endast 3 km från\nkarlskrona centrum\n\nBoka direkt online via vår onlinebokning!\n\nUpp till 90:- rabatt om ni bokar online\n\nOmrådeskarta"
+                    "rows": [
+                        [
+                            "Till Karlskrona centrum",
+                            "3 km"
+                        ],
+                        [
+                            "Rabatt när du bokar online",
+                            "upp till 90 kr"
+                        ]
+                    ]
+                },
+                {
+                    "id": "af56a24b-k",
+                    "type": "knappar",
+                    "title": "",
+                    "links": [
+                        {
+                            "label": "Boka online",
+                            "href": "boka"
+                        },
+                        {
+                            "label": "Områdeskartan",
+                            "href": "omradeskarta"
+                        }
+                    ]
                 },
                 {
                     "id": "a643f3f2",
@@ -4955,9 +5176,16 @@
                     "body": "4maj-11juni,\n17/aug-17/sept"
                 },
                 {
-                    "id": "a4b6e03e",
+                    "id": "a4b6e03e-p",
+                    "type": "pris",
                     "title": "Kostnad",
-                    "body": "4950:-/per person\n\nEller välkomna att kontakta oss"
+                    "rows": [
+                        [
+                            "Per person",
+                            "4 950 kr"
+                        ]
+                    ],
+                    "note": ""
                 },
                 {
                     "id": "a0270a1d",
@@ -5141,9 +5369,26 @@
                     "body": "Välkomna till dragsö\noch karlskrona skärgård\n\nKarlskrona är den bästa staden för att lägga er cup eller träningsläger!\n\nKarlskrona erbjuder flera alternativ för att anordna eller att delta i ett sportläger eller cup.\nFrån Simhallar, Idrottshallar, gymnastiksalar, idrottsplatser, fotbollsplaner, ishallar mm.\n\nFör att se utbud eller göra en bokningsförfrågan för idrottshallar, ishallar, fotbollsplaner mm finner ni HÄR"
                 },
                 {
-                    "id": "acfe43b1",
+                    "id": "acfe43b1-p",
+                    "type": "pris",
                     "title": "Prisexempel",
-                    "body": "Priset avser per person samt endast boende.\n\n60 personer Luxusstuga 175:-/pp och natt Tio Luxusstugor med fyra bäddar plus bäddsoffa. 32 personer i Fyr/trebäddsstugor 196:-/pp och natt Prisexempel 12 personer. Inkluderar konferenslokal en dag, en övernattning, för- och eftermiddagsfika, lunch och 3-rätters middag inklusive kaffe/te.\n\nVår personal finns alltid till hands och vi skräddarsyr ert cup eller läger med boende, mat och aktiviteter, helt efter era önskemål. Kontakta oss på mail info@dragso.se eller telefon 0455-15354 så kommer vi gemensamt fram till vilket upplägg som passar just er grupp bäst."
+                    "rows": [
+                        [
+                            "60 personer i tio Luxusstugor (fyra bäddar och bäddsoffa)",
+                            "175 kr per person och natt"
+                        ],
+                        [
+                            "32 personer i fyr- och trebäddsstugor",
+                            "196 kr per person och natt"
+                        ]
+                    ],
+                    "note": "Priset gäller per person och bara boende."
+                },
+                {
+                    "id": "acfe43b1-t",
+                    "type": "text",
+                    "title": "Vi skräddarsyr",
+                    "body": "Vår personal finns alltid till hands, och vi skräddarsyr er cup eller ert läger med boende, mat och aktiviteter efter era önskemål. Kontakta oss, så kommer vi tillsammans fram till vilket upplägg som passar er grupp bäst."
                 },
                 {
                     "id": "a9dc5acc",
