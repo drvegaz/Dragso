@@ -143,9 +143,20 @@ Automatiskt där det går (avsnitt → textblock), för hand: faktarad, prisruta
 | Information | bokningsregler, avbokning, ordningsregler, städning, städlista, wifi, tillgänglighet, integritet, information, platsstorlekar, priser camping, för- och eftersäsong, ankomst på Dragsö, Skärgårdstrafiken, utflyktsmål, om Dragsö, hållbarhet, jobba hos oss, försäljare, fototävling, offert |
 | Egna sidor (ingen mall) | start, Bo hos oss, Upplev, camping, Över dagen, På plats, Inför ankomst, Vanliga frågor, områdeskartan, lediga platser, boka, kontakt, felanmälan, hitta hit |
 
-- [ ] Skript som flyttar textsidorna till mallarna (behåll avsnittens id, så att en/de följer med).
-- [ ] Stugsidorna till Boende-mallen.
-- [ ] Gå igenom varje sida: faktarad, pris, frågor. Kryssa av i tabellen ovan när en sida är klar.
+- [x] Skript som flyttar textsidorna till mallarna: `php tools/mallar-in.php <data> <i18n> [ut-data ut-i18n]` (2026-12-04,
+      kört lokalt och på testsidan med en/de). 49 sidor fick `template` och fälten `lead` (+ `eyebrow` på Upplevelse).
+      Avsnitten var redan textblock med id; tre gjordes om (bastuflotte Vad ingår? och städning → bockar, ankomst
+      Utcheckning → pris) och översättningarna flyttades till de nya nycklarna. Kör det på skarpa vid bytet.
+      Den gemensamma sidmallen är nu `includes/textsida.php` (mallarnas delar); `includes/mall.php` lämnar sidor skapade i
+      CMS:et dit. Utan mall ser en sida ut som förut.
+- [~] Stugsidorna: stannar på `includes/cabin.php`, som redan är Boende-mallen i praktiken (faktarad, utrustning,
+      prisruta, galleri/360, lediga datum, fler stugor) med egna fält. Boende-mallen i textsida.php används av
+      obokningsbara platser och nya sidor. Kvar om Andreas vill lägga till avsnitt på stugsidorna: en blocklista
+      (`pages.<stuga>.sections` i block_lists) som cabin.php ritar sist.
+- [ ] Gå igenom varje sida för hand: priser i löptext → pris-avsnitt, korta fakta → snabbfakta/faktarad, frågor →
+      frågeavsnitt (med översättningarna, som i mallar-in.php). Sidor med priser i textavsnitt (antal avsnitt):
+      priser-camping (1), aventyrsminigolf (1), bastuflotte (2), motorbat (1), skargardstrafiken (4), pasklov (5), bokningsregler (1), kanot (1), trampbat (1), biljardgolf (1), for-eftersasong (1), cykel (1), obokningsbara-platser (2), kajak (2), shuffleboard (3), konferens (2), foretagsboende (1), sup (1), vattencykel (1), skattjakt (2), om-dragso (1), seniorlager (1), avbokning (1), for-forening (1).
+      Ställplatser (`stallplatser.php`) är en egen sida och har ingen mall än.
 
 ## Fas 5 – Översättning och kontroll
 
@@ -200,3 +211,6 @@ bokningsbekräftelsen (fråga paxess/Andreas om den kan ändras).
   modulen sidor; Dragsö ritar alla sorter (`partials/block.php`) och sidor skapade i CMS:et (`includes/mall.php`).
   Provat lokalt med tre provsidor (borttagna efteråt) och redigeringsläget i Edge. Uppladdat till testsidan
   (kod + config.php med mallarna och modulen sidor). Nästa: fas 4 (flytta sidorna till mallarna).
+- 2026-12-04: cms-core 1.27.0 pushad. Fas 4 påbörjad: 49 textsidor har mall (tools/mallar-in.php, lokalt och testsidan,
+  översättningarna flyttade för de tre omgjorda avsnitten), textsida.php är den gemensamma sidmallen. Alla 51 sidor
+  svarar på sv/en/de på testsidan. Kvar: handgenomgången (priser, snabbfakta, frågor) och ev. block på stugsidorna.

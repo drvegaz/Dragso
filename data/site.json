@@ -2797,7 +2797,9 @@
                     "label": "Sök datum och se priser i bokningen",
                     "href": "boka"
                 }
-            ]
+            ],
+            "template": "information",
+            "lead": ""
         },
         "aventyrsminigolf": {
             "title": "Äventyrsminigolf",
@@ -2841,7 +2843,10 @@
                     "label": "Biljardgolf",
                     "href": "biljardgolf"
                 }
-            ]
+            ],
+            "template": "upplevelse",
+            "eyebrow": "",
+            "lead": ""
         },
         "bastuflotte": {
             "title": "Bastuflotte",
@@ -2857,8 +2862,15 @@
                 },
                 {
                     "id": "a8eefe69",
+                    "type": "bockar",
                     "title": "Vad ingår?",
-                    "body": "• Lån av badrock, tofflor och handduk.\n• Uppvärmning av bastu och badtunna till behaglig temperatur inför er ankomst.\n• Ved att fylla på brasorna med.\n• Ett par flaskor med isvatten.\n• Tillgång till dusch och WC i servicebyggnad."
+                    "list": [
+                        "Lån av badrock, tofflor och handduk.",
+                        "Uppvärmning av bastu och badtunna till behaglig temperatur inför er ankomst.",
+                        "Ved att fylla på brasorna med.",
+                        "Ett par flaskor med isvatten.",
+                        "Tillgång till dusch och WC i servicebyggnad."
+                    ]
                 },
                 {
                     "id": "a8639a8e",
@@ -2907,7 +2919,10 @@
                     "label": "Bokningsförfrågan bastuflotte",
                     "href": "kontakt"
                 }
-            ]
+            ],
+            "template": "upplevelse",
+            "eyebrow": "",
+            "lead": ""
         },
         "midsommar": {
             "title": "Midsommar",
@@ -2970,7 +2985,10 @@
                     "label": "Se hela vårt aktivitetsprogram",
                     "href": "sommarprogram"
                 }
-            ]
+            ],
+            "template": "upplevelse",
+            "eyebrow": "",
+            "lead": ""
         },
         "motorbat": {
             "title": "Motorbåt",
@@ -3008,7 +3026,10 @@
                     "label": "Alla uthyrningsobjekt",
                     "href": "uthyrning"
                 }
-            ]
+            ],
+            "template": "upplevelse",
+            "eyebrow": "",
+            "lead": ""
         },
         "skargardstrafiken": {
             "title": "Skärgårdstrafiken",
@@ -3049,7 +3070,9 @@
                     "label": "Skärgårdsbåtarna (Blekingetrafiken)",
                     "href": "https://www.blekingetrafiken.se/om-oss/var-trafik/#skargardstrafik"
                 }
-            ]
+            ],
+            "template": "information",
+            "lead": ""
         },
         "pasklov": {
             "title": "Påsklov",
@@ -3142,7 +3165,10 @@
                     "label": "Lunchmeny (Havsviken)",
                     "href": "https://www.havsviken.se/lunch/"
                 }
-            ]
+            ],
+            "template": "upplevelse",
+            "eyebrow": "",
+            "lead": ""
         },
         "restaurang-butik": {
             "title": "Restaurang och butik",
@@ -3173,7 +3199,10 @@
                     "label": "Havsvikens hemsida",
                     "href": "https://www.havsviken.se/"
                 }
-            ]
+            ],
+            "template": "upplevelse",
+            "eyebrow": "",
+            "lead": ""
         },
         "ankomst-pa-dragso": {
             "title": "Ankomst på Dragsö",
@@ -3189,8 +3218,23 @@
                 },
                 {
                     "id": "a26a2fa4",
+                    "type": "pris",
                     "title": "Utcheckning",
-                    "body": "Campingplats | 13:00\nStugor och rum | 12:00\nStugor med tillköpt slutstädning | 10:00\n\nHar ni förhandsbokat en plats och vill stanna längre behöver ni byta plats till en obokningsbar plats."
+                    "rows": [
+                        [
+                            "Campingplats",
+                            "13:00"
+                        ],
+                        [
+                            "Stugor och rum",
+                            "12:00"
+                        ],
+                        [
+                            "Stugor med tillköpt slutstädning",
+                            "10:00"
+                        ]
+                    ],
+                    "note": "Har ni förhandsbokat en plats och vill stanna längre behöver ni byta plats till en obokningsbar plats."
                 },
                 {
                     "id": "a8a6d91c",
@@ -3279,7 +3323,9 @@
                     "label": "Utflyktsmål i närheten",
                     "href": "utflyktsmal-i-narheten"
                 }
-            ]
+            ],
+            "template": "information",
+            "lead": ""
         },
         "sommarprogram": {
             "title": "Sommarprogram",
@@ -3305,7 +3351,10 @@
                     "label": "2026 års sommarprogram klicka här! (PDF)",
                     "href": "assets/pdf/Sommarprogram2026.pdf"
                 }
-            ]
+            ],
+            "template": "upplevelse",
+            "eyebrow": "",
+            "lead": ""
         },
         "infor-ankomst": {
             "title": "Inför ankomst",
@@ -3500,7 +3549,9 @@
                     "label": "Platsstorlekar",
                     "href": "platsstorlekar"
                 }
-            ]
+            ],
+            "template": "information",
+            "lead": ""
         },
         "kanot": {
             "title": "Kanot",
@@ -3525,7 +3576,10 @@
                     "label": "Alla uthyrningsobjekt",
                     "href": "uthyrning"
                 }
-            ]
+            ],
+            "template": "upplevelse",
+            "eyebrow": "",
+            "lead": ""
         },
         "trampbat": {
             "title": "Trampbåt",
@@ -3550,7 +3604,10 @@
                     "label": "Alla uthyrningsobjekt",
                     "href": "uthyrning"
                 }
-            ]
+            ],
+            "template": "upplevelse",
+            "eyebrow": "",
+            "lead": ""
         },
         "jobba-hos-oss": {
             "title": "Jobba hos oss",
@@ -3566,7 +3623,9 @@
                 }
             ],
             "gallery": [],
-            "links": []
+            "links": [],
+            "template": "information",
+            "lead": ""
         },
         "ordningsregler": {
             "title": "Ordningsregler",
@@ -3582,7 +3641,9 @@
                 }
             ],
             "gallery": [],
-            "links": []
+            "links": [],
+            "template": "information",
+            "lead": ""
         },
         "gaddsafari": {
             "title": "Gäddsafari",
@@ -3608,7 +3669,10 @@
                     "label": "Dragsö Sportfishing",
                     "href": "http://www.dragsosportfishing.se"
                 }
-            ]
+            ],
+            "template": "upplevelse",
+            "eyebrow": "",
+            "lead": ""
         },
         "biljardgolf": {
             "title": "Biljardgolf",
@@ -3651,7 +3715,10 @@
                     "label": "Äventyrsminigolfbanan",
                     "href": "aventyrsminigolf"
                 }
-            ]
+            ],
+            "template": "upplevelse",
+            "eyebrow": "",
+            "lead": ""
         },
         "for-eftersasong": {
             "title": "För- och eftersäsong",
@@ -3687,7 +3754,9 @@
                     "label": "Boka Försäsong",
                     "href": "boka"
                 }
-            ]
+            ],
+            "template": "information",
+            "lead": ""
         },
         "uthyrning": {
             "title": "Uthyrning",
@@ -3777,7 +3846,10 @@
                     "label": "Aktiviteter",
                     "href": "aktiviteter"
                 }
-            ]
+            ],
+            "template": "upplevelse",
+            "eyebrow": "",
+            "lead": ""
         },
         "cykel": {
             "title": "Cykel",
@@ -3802,7 +3874,10 @@
                     "label": "Alla uthyrningsobjekt",
                     "href": "uthyrning"
                 }
-            ]
+            ],
+            "template": "upplevelse",
+            "eyebrow": "",
+            "lead": ""
         },
         "information": {
             "title": "Information",
@@ -3861,7 +3936,9 @@
                     "label": "Se vår områdeskarta (PDF)",
                     "href": "assets/pdf/Omradeskarta_DragsoCamping.pdf"
                 }
-            ]
+            ],
+            "template": "information",
+            "lead": ""
         },
         "obokningsbara-platser": {
             "title": "Obokningsbara platser",
@@ -3892,7 +3969,9 @@
                     "imageAlt": "Obokningsbara platser, bild 2"
                 }
             ],
-            "links": []
+            "links": [],
+            "template": "boende",
+            "lead": ""
         },
         "kajak": {
             "title": "Kajak",
@@ -3927,7 +4006,10 @@
                     "label": "Alla uthyrningsobjekt",
                     "href": "uthyrning"
                 }
-            ]
+            ],
+            "template": "upplevelse",
+            "eyebrow": "",
+            "lead": ""
         },
         "utflyktsmal-i-narheten": {
             "title": "Utflyktsmål i närheten",
@@ -4061,7 +4143,9 @@
                     "label": "Skärgårdsbåtarna (Blekingetrafiken)",
                     "href": "https://www.blekingetrafiken.se/reseinformation/skargardstrafik/"
                 }
-            ]
+            ],
+            "template": "information",
+            "lead": ""
         },
         "sportfiske": {
             "title": "Sportfiske",
@@ -4082,7 +4166,10 @@
                     "label": "Dragsö Sportfishing",
                     "href": "http://www.dragsosportfishing.se"
                 }
-            ]
+            ],
+            "template": "upplevelse",
+            "eyebrow": "",
+            "lead": ""
         },
         "shuffleboard": {
             "title": "Shuffleboard",
@@ -4118,7 +4205,10 @@
                     "label": "Alla uthyrningsobjekt",
                     "href": "uthyrning"
                 }
-            ]
+            ],
+            "template": "upplevelse",
+            "eyebrow": "",
+            "lead": ""
         },
         "returnofgrim": {
             "title": "Return of Grim",
@@ -4134,7 +4224,10 @@
                 }
             ],
             "gallery": [],
-            "links": []
+            "links": [],
+            "template": "upplevelse",
+            "eyebrow": "",
+            "lead": ""
         },
         "baddsoffa": {
             "title": "Bäddsoffan",
@@ -4155,7 +4248,9 @@
                     "imageAlt": "Bäddsoffan, bild 2"
                 }
             ],
-            "links": []
+            "links": [],
+            "template": "information",
+            "lead": ""
         },
         "konferens": {
             "title": "Konferens",
@@ -4220,7 +4315,10 @@
                     "label": "Havsvikens hemsida",
                     "href": "http://havsviken.se"
                 }
-            ]
+            ],
+            "template": "upplevelse",
+            "eyebrow": "",
+            "lead": ""
         },
         "event": {
             "title": "Event",
@@ -4263,7 +4361,10 @@
                     "label": "Havsvikens hemsida",
                     "href": "http://havsviken.se"
                 }
-            ]
+            ],
+            "template": "upplevelse",
+            "eyebrow": "",
+            "lead": ""
         },
         "foretagsboende": {
             "title": "Företagsboende",
@@ -4367,7 +4468,10 @@
                     "label": "Läs mer om självhushållsstugan",
                     "href": "fiskebyn"
                 }
-            ]
+            ],
+            "template": "upplevelse",
+            "eyebrow": "",
+            "lead": ""
         },
         "friskvard": {
             "title": "Friskvård",
@@ -4450,7 +4554,10 @@
                     "label": "Läs mer om att hyra cykel här",
                     "href": "cykel"
                 }
-            ]
+            ],
+            "template": "upplevelse",
+            "eyebrow": "",
+            "lead": ""
         },
         "sup": {
             "title": "SUP",
@@ -4476,7 +4583,10 @@
                     "label": "Till alla uthyrningsobjekt",
                     "href": "uthyrning"
                 }
-            ]
+            ],
+            "template": "upplevelse",
+            "eyebrow": "",
+            "lead": ""
         },
         "vattencykel": {
             "title": "Vattencykel",
@@ -4501,7 +4611,10 @@
                     "label": "Alla uthyrningsobjekt",
                     "href": "uthyrning"
                 }
-            ]
+            ],
+            "template": "upplevelse",
+            "eyebrow": "",
+            "lead": ""
         },
         "skattjakt": {
             "title": "Skattjakt",
@@ -4526,7 +4639,10 @@
                 }
             ],
             "gallery": [],
-            "links": []
+            "links": [],
+            "template": "upplevelse",
+            "eyebrow": "",
+            "lead": ""
         },
         "om-dragso": {
             "title": "Om Dragsö",
@@ -4578,7 +4694,9 @@
                     "label": "Information",
                     "href": "information"
                 }
-            ]
+            ],
+            "template": "information",
+            "lead": ""
         },
         "tillganlighet": {
             "title": "Tillgänglighet",
@@ -4599,7 +4717,9 @@
                 }
             ],
             "gallery": [],
-            "links": []
+            "links": [],
+            "template": "information",
+            "lead": ""
         },
         "seniorlager": {
             "title": "Seniorläger",
@@ -4677,7 +4797,10 @@
                     "label": "Kontakta receptionen",
                     "href": "kontakt"
                 }
-            ]
+            ],
+            "template": "upplevelse",
+            "eyebrow": "",
+            "lead": ""
         },
         "stadning": {
             "title": "Städning och utcheckning",
@@ -4698,12 +4821,19 @@
                 },
                 {
                     "id": "a4930934",
+                    "type": "bockar",
                     "title": "För er som köpt slutstädning gäller följande",
-                    "body": "• Diska eventuell disk och placera i lämpligt skåp/låda.\n\n• Släng soporna i avsedd sopsortering och container.\n\n• Meddela i receptionen om ev. skador som uppkommit under er vistelse."
+                    "list": [
+                        "Diska eventuell disk och placera i lämpligt skåp/låda.",
+                        "Släng soporna i avsedd sopsortering och container.",
+                        "Meddela i receptionen om ev. skador som uppkommit under er vistelse."
+                    ]
                 }
             ],
             "gallery": [],
-            "links": []
+            "links": [],
+            "template": "information",
+            "lead": ""
         },
         "stadlista": {
             "title": "Städlista",
@@ -4724,7 +4854,9 @@
                 }
             ],
             "gallery": [],
-            "links": []
+            "links": [],
+            "template": "information",
+            "lead": ""
         },
         "internet-access-wifi": {
             "title": "Internet och wifi",
@@ -4745,7 +4877,9 @@
                 }
             ],
             "gallery": [],
-            "links": []
+            "links": [],
+            "template": "information",
+            "lead": ""
         },
         "avbokning": {
             "title": "Avbokning",
@@ -4761,7 +4895,9 @@
                 }
             ],
             "gallery": [],
-            "links": []
+            "links": [],
+            "template": "information",
+            "lead": ""
         },
         "forsaljare": {
             "title": "Försäljare",
@@ -4782,7 +4918,9 @@
                 }
             ],
             "gallery": [],
-            "links": []
+            "links": [],
+            "template": "information",
+            "lead": ""
         },
         "for-forening": {
             "title": "För föreningar",
@@ -4834,7 +4972,10 @@
                     "label": "Havsvikens hemsida",
                     "href": "http://havsviken.se"
                 }
-            ]
+            ],
+            "template": "upplevelse",
+            "eyebrow": "",
+            "lead": ""
         },
         "paket-erbjudanden": {
             "title": "Paket och erbjudanden",
@@ -4860,7 +5001,10 @@
                     "imageAlt": "Paket och erbjudanden, bild 2"
                 }
             ],
-            "links": []
+            "links": [],
+            "template": "upplevelse",
+            "eyebrow": "",
+            "lead": ""
         },
         "hallbarhet": {
             "title": "Hållbarhet",
@@ -4901,7 +5045,9 @@
                 }
             ],
             "gallery": [],
-            "links": []
+            "links": [],
+            "template": "information",
+            "lead": ""
         },
         "kosystem-hogsasong": {
             "title": "Kösystem på högsäsong",
@@ -4927,7 +5073,9 @@
                 }
             ],
             "gallery": [],
-            "links": []
+            "links": [],
+            "template": "information",
+            "lead": ""
         },
         "platsstorlekar": {
             "title": "Platsstorlekar",
@@ -4948,7 +5096,9 @@
                     "label": "Platsstorlekar (PDF)",
                     "href": "assets/pdf/Platsstorlekar.pdf"
                 }
-            ]
+            ],
+            "template": "information",
+            "lead": ""
         },
         "fototavling": {
             "title": "Fototävling",
@@ -4969,7 +5119,9 @@
                     "imageAlt": "Fototävling, bild 2"
                 }
             ],
-            "links": []
+            "links": [],
+            "template": "information",
+            "lead": ""
         },
         "lediga-platser": {
             "title": "Lediga platser och stugor",
