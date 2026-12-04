@@ -219,7 +219,19 @@ Frågorna står på /flytt (2026-12-04, fråga 12–23, `includes/flytt-plan.php
 
 ## Öppna frågor (Mattias)
 
-(inga just nu. 2026-12-04: segno ja; den stora kartrutan kommer inte tillbaka på startsidan, smala raden räcker.)
+Läget 2026-12-04 kväll (sessionen slutade här, Mattias bytte konto):
+- Allt till och med commit ccfd526 är pushat (grenen ombyggnad). **Inte committat:** "husbil har ingen bil på platsen"
+  (lediga-platser.php, boka-karta.js, site.css, PLAN): uppladdat till testsidan men inte i git. Commit + push när Mattias säger till.
+  `tools/omdirigeringar.json` lämnas alltid utanför.
+- Testsidan är uppdaterad med allt (kod och innehåll).
+- Obesvarat från tidigare: "Utcheckning från" eller "senast"; ändringar på stugkortens bilder; fortsätta med fler sammanslagningar
+  under "Färre sidor" eller vänta på Andreas; vilken av fem eller tre växlar cyklarna har (texten nämner inga växlar nu).
+- 106 platser saknar läge på kartan (aldrig bokningsbara på nätet, inte heller vid midsommar 2027). Placeras för hand i CMS:et
+  (Mer → Områdeskartan → Platsnummer → Saknas på kartan). Fråga Andreas när/om de går att boka.
+- Vid bytet till skarpt (utöver tidigare listor): config 'platsstorlekar' och 'grupper.php'; skripten zoner-in, platsstorlekar-in,
+  grupper-in → grupper-texter-in, platser-in.
+
+(2026-12-04: segno ja; den stora kartrutan kommer inte tillbaka på startsidan, smala raden räcker.)
 
 ## Färre sidor (förslag 2026-12-04, väntar på Andreas)
 
@@ -438,5 +450,5 @@ pekas om. Efteråt: `tools/flyttlista.py --fran-json` (KEEP/QR/ERSATT), `tools/o
   kartmodul listar "Saknas på kartan" (platsstorlekarnas nummer utan läge): klick på numret och på kartan placerar platsen
   (utan kategori: med i Hitta din plats, inte på Lediga platser). Lediga platser: Ekipage (husvagn/husbil, ?ekipage=) och Längd
   först, sedan Datum; husvagn döljer husbilsplatserna (DR_BARA_HUSBIL: HUSBIL, HUSBILLI), tältplatserna döljs när ett ekipage
-  eller en längd är vald, och "Går inte" säger varför (Bara för husbil / Bara för tält / för liten). Husbil kryssar ur Bil på
-  platsen tills gästen själv ändrat rutan.
+  eller en längd är vald, och "Går inte" säger varför (Bara för husbil / Bara för tält / för liten). Husbil: rutan Bil på
+  platsen döljs och räknas inte (Mattias).

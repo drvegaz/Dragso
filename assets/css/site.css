@@ -562,6 +562,7 @@ body { margin: 0; }
 .sok-langd-hjalp { grid-column: 1 / 5; grid-row: 2; margin: -4px 0 0; font-size: 0.85rem; color: var(--muted); }
 /* Bil på platsen: under längdväljaren (samma kolumn), ikryssad från början. */
 .sok-form .sok-bil { grid-column: 5 / -1; grid-row: 2; display: flex; align-items: center; gap: 8px; margin-top: -4px; color: var(--ink); font-weight: 500; cursor: pointer; }
+.sok-form .sok-bil[hidden] { display: none; }
 .sok-form .sok-bil input { width: 20px; height: 20px; min-height: 0; padding: 0; accent-color: var(--falu); }
 /* Lediga platser: Ekipage och Längd först, sedan Datum (Andreas 2026-12-04). Bilrutan under fordonsfälten, hjälptexten bredvid. */
 .sok-form:has(.sok-ekipage) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 2.2fr) minmax(0, .7fr) minmax(0, .7fr) auto; }

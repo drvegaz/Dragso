@@ -73,7 +73,8 @@
   const typer = new Set(), valda = new Set();   // valda typer och kategorier (tomt = allt)
   // Djupet platsen behöver: husvagnen/husbilen med drag + 2 m om bilen står på platsen (på tvären).
   const fordon = () => +(form.langd?.value || 0);
-  const langd = () => fordon() && fordon() + (form.bil?.checked ? 2 : 0);
+  const medBil = () => !!form.bil?.checked && form.ekipage?.value !== 'husbil';   // husbil: ingen bil på platsen
+  const langd = () => fordon() && fordon() + (medBil() ? 2 : 0);
   const passar = (o) => { const x = storlek(o.n), L = langd(); return !L || !x || x[0] >= L; };
   // Husvagn eller husbil (Andreas 2026-12-04): husvagnar får inte husbilsplatserna (T.baraHusbil, kategorierna).
   const ekipage = () => form.ekipage?.value || '';
@@ -145,7 +146,7 @@
       <p class="sok-sum" aria-live="polite">${datum}<small>${nights} · ${esc(t('avLediga', { a: free.length, b: pools.length }))}</small></p>
       <button type="button" data-dag="1" aria-label="${esc(t('nastaDag'))}" title="${esc(t('nastaDag'))}">›</button></div>`;
     if (info) { html += `<p class="sok-info">${esc(info)}</p>`; info = ''; }
-    if (langd()) html += `<p class="sok-info">${esc(st('raknas', { n: langd(), bil: form.bil?.checked ? st('medBil', { v: fordon() }) : '' }))}</p>`;
+    if (langd()) html += `<p class="sok-info">${esc(st('raknas', { n: langd(), bil: medBil() ? st('medBil', { v: fordon() }) : '' }))}</p>`;
     if (!free.length) {
       const annat = typer.size && data.pools.some((p) => p.price !== null);
       html += `<div class="sok-tomt" role="status"><b>${esc(t(annat ? 'ingetValt' : 'ingetLedigt', { d: datum }))}</b>
@@ -292,13 +293,11 @@
     if (data) render(); else forhand();
   };
   form.langd?.addEventListener('change', nyLangd);
-  form.bil?.addEventListener('change', () => { bilRord = true; nyLangd(); });
-  // Husbil: bilen står oftast inte på platsen, så rutan kryssas ur (husvagn: i), tills gästen själv har ändrat den.
-  let bilRord = false;
-  form.ekipage?.addEventListener('change', () => {
-    if (form.bil && !bilRord && ekipage()) form.bil.checked = ekipage() === 'husvagn';
-    nyLangd();
-  });
+  form.bil?.addEventListener('change', nyLangd);
+  // Husbil (Mattias 2026-12-04): ingen bil på platsen, så rutan döljs och räknas inte.
+  const bilRuta = () => { const l = form.bil?.closest('label'); if (l) l.hidden = ekipage() === 'husbil'; };
+  form.ekipage?.addEventListener('change', () => { bilRuta(); nyLangd(); });
+  bilRuta();
   // Typerna: Allt tömmer valet, de andra slås av och på var för sig (flera samtidigt).
   root.querySelectorAll('.sok-typer button').forEach((b) => b.addEventListener('click', () => {
     const v = b.dataset.typ;

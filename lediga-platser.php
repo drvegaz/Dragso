@@ -74,7 +74,7 @@ $summary = is_string(dr_get("$p.summary")) && dr_get("$p.summary") !== '' ? (str
       <label><?= $t('vuxna') ?><select name="adults"><?php for ($i = 1; $i <= 8; $i++): ?><option<?= $i === 2 ? ' selected' : '' ?>><?= $i ?></option><?php endfor; ?></select></label>
       <label><?= $t('barn') ?><select name="childs"><?php for ($i = 0; $i <= 8; $i++): ?><option><?= $i ?></option><?php endfor; ?></select></label>
       <button class="btn btn-boka" type="submit"><?= $t('visa') ?></button>
-      <?php if ($storlekar): ?><label class="sok-bil"><input type="checkbox" name="bil" value="1"<?= ($_GET['bil'] ?? '1') !== '0' ? ' checked' : '' ?>> <?= h($S['bil']) ?></label><?php endif; ?>
+      <?php if ($storlekar): ?><label class="sok-bil"<?= $ekipage === 'husbil' ? ' hidden' : '' ?>><input type="checkbox" name="bil" value="1"<?= ($_GET['bil'] ?? '1') !== '0' ? ' checked' : '' ?>> <?= h($S['bil']) ?></label><?php endif; ?>
       <?php if ($storlekar): ?><p class="sok-langd-hjalp" id="langd-hjalp"><?= h($S['langdHjalp']) ?> <a href="<?= h(dr_url('platsstorlekar')) ?>"><?= dr_t('pages.platsstorlekar.title') ?> →</a></p><?php endif; ?>
     </form>
   </div>
