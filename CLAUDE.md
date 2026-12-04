@@ -207,6 +207,14 @@ därifrån. Ny sida: lägg till filen + `pages.<namn>` i site.json + raderna i b
     Per grupp `key` (fast namn), "Visa i sidfoten och på startsidan" (`sidfot`) och "Stängt just nu" (`stangt`, `stangtText`).
     `dr_hours_grupper($path, 'sidfot'|'alla'|<key>)` i site.php; sidfoten och startsidan visar `sidfot`, Kontakt alla, och
     Öppettider-avsnittet på textsidorna `grupp` (tomt = alla; knappen 🕒 Vilka tider?). Andreas lägger till grupperna själv. Hitta hit visar bara sidfotsgrupperna (bestämt 2026-12-03). 1.25–1.26 är inte synkat till På Hörnet än.
+  - **Sommarprogrammet** (2026-12-04): modulen `program` (Mer → Sommarprogram, `cms/site/modules/program/`, site.json → program:
+    händelser `typ` vecka (dagar 1–7, from/to) eller datum, tid/slut HH:MM, namn/plats/info/pris/anm översätts, `for` alla/barn/unga/vuxna).
+    Visas som **Händer i dag** överst på På plats (`includes/handelser.php`, `assets/js/handelser.js`: pågår nu, nästa "om 20 min",
+    filtret Alla/Barn och unga/Vuxna, i morgon när dagen är slut) och som schema på Sommarprogram (`includes/partials/program.php`,
+    bara det som inte varit). `?nu=2026-07-17T15:40` förhandsvisar (inte skarpt). 2026 års program inlagt som exempel
+    (`tools/program-in.php`, lokalt och testsidan). Skarpt: lägg 'program' i config.php och kör skriptet vid bytet.
+  - **Sparat platsnummer** (2026-12-04): På plats sparar numret från Hitta din plats i localStorage (`dr-plats`, `assets/js/min-plats.js`)
+    och visar sedan en liten rad i stället för sökrutan. Integritetssidan behöver nämna det.
   - **dragsocamping.com** (egen engelsk WordPress, 54 sidor) ska bort (Andreas 2026-12-02). `dragsocamping.php` ger varje
     gammal adress en 301 till rätt sida under /en/, när domänen pekar på nya sajten (`.htaccess`, `router.php`). Testa med
     `python tools/dragsocamping.py` (lokalt med Host-rubrik, eller `--bas https://www.dragsocamping.com` efter bytet).

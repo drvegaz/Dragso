@@ -26,6 +26,7 @@
       markor.hidden = true;
       svar.innerHTML = esc(fyll(T.saknas, { n, telefon: T.telefon }));
       svar.className = 'hitta-svar fel';
+      try { if (localStorage.getItem('dr-plats') === n) localStorage.removeItem('dr-plats'); } catch (e) {}   // sparat på På plats (min-plats.js)
       return;
     }
     const pool = D.pooler[o.pool] || { typ: 'plats', namn: '' };

@@ -3,7 +3,7 @@
 // som redan är på ön. Hälsning med dagens datum, hitta din plats (skickar till områdeskartan med ?plats=), kartan,
 // öppet i dag (alla grupper i modulen Öppettider), genvägar, båten till stan, uthyrning, in- och utcheckning, hjälp.
 // Innehållet i pages.pa-plats (tools/ombyggnad-sidor-in.php). In- och utcheckningstiderna läses från Hitta hit
-// (pages.hitta-hit.arrival), så att de bara står på ett ställe. "Händer i dag" väntar på sommarprogrammet i CMS:et.
+// (pages.hitta-hit.arrival), så att de bara står på ett ställe. "Händer i dag" läser sommarprogrammet (modulen program, 2026-12-04).
 declare(strict_types=1);
 require __DIR__ . '/includes/site.php';
 $p = 'pages.pa-plats';
@@ -33,7 +33,22 @@ if (!dr_is_live() && preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/', (string)($_
 }
 $nastaBat = [bat_nasta($bat, 0, $nuTid), bat_nasta($bat, 1, $nuTid)];
 $nuOrd = ['sv' => 'nu', 'en' => 'now', 'de' => 'jetzt'][cms_lang()] ?? 'now';
+
+// Händer i dag (includes/handelser.php, assets/js/handelser.js): sommarprogrammet från CMS:et (Mer → Sommarprogram).
+// Visas när något händer i dag eller i morgon. Förhandsvisa en sommardag med ?nu=, t.ex. ?nu=2026-07-17T15:40.
+require_once __DIR__ . '/includes/handelser.php';
+$hProg = handelser_program();
+$hT = handelser_texter();
+$hIdag = handelser_dag($hProg, $nuTid->format('Y-m-d'), $hT);
+$hImorgon = handelser_dag($hProg, $nuTid->modify('+1 day')->format('Y-m-d'), $hT);
+$hNu = (int)$nuTid->format('G') * 60 + (int)$nuTid->format('i');
+$hKvar = array_filter($hIdag, fn($h) => $h['start'] !== null && $h['slutMin'] > $hNu);
 $batNu = isset($bat['from'], $bat['to']) && oppet_i_period((string)$bat['from'], (string)$bat['to'], date('Y-m-d'));
+
+// Sparat platsnummer: texterna i den lilla rutan som ersätter sökningen (assets/js/min-plats.js).
+$PT = ['sv' => ['din' => 'Din plats', 'visa' => 'Visa på kartan', 'byt' => 'Byt plats'],
+  'en' => ['din' => 'Your pitch', 'visa' => 'Show on the map', 'byt' => 'Change'],
+  'de' => ['din' => 'Ihr Platz', 'visa' => 'Auf der Karte zeigen', 'byt' => 'Ändern']][cms_lang()] ?? ['din' => 'Your pitch', 'visa' => 'Show on the map', 'byt' => 'Change'];
 
 $ikoner = [
   'wifi' => '<path d="M2 9a15 15 0 0 1 20 0"/><path d="M5.5 12.5a10 10 0 0 1 13 0"/><path d="M9 16a5 5 0 0 1 6 0"/><path d="M12 19.5h.01"/>',
@@ -47,6 +62,8 @@ $ikoner = [
 <html lang="<?= h(cms_lang()) ?>">
 <head>
 <?php dr_head("$p.title", "$p.summary", null, null, "$p.seoTitle"); ?>
+<?php // Sparat platsnummer (bara i webbläsaren, localStorage dr-plats): före ritningen, så att den stora sökrutan inte hoppar bort. ?>
+<script>try { const n = localStorage.getItem('dr-plats'); if (/^[A-Za-z0-9]{1,6}$/.test(n || '')) { document.documentElement.classList.add('har-plats'); document.documentElement.dataset.plats = n; } } catch (e) {}</script>
 </head>
 <body>
 <?php require __DIR__ . '/includes/partials/header.php'; ?>
@@ -57,7 +74,13 @@ $ikoner = [
         <p class="eyebrow"><?= h($dag) ?></p>
         <h1><?= h($halsning) ?><br><?= dr_text("$p.welcome") ?></h1>
       </div>
-      <form class="paplats-sok" action="<?= h(dr_url('omradeskarta')) ?>" method="get">
+      <div class="min-plats" aria-live="polite">
+        <span><?= h($PT['din']) ?></span>
+        <b data-plats-nr></b>
+        <a class="btn btn-vit" data-plats-lank href="<?= h(dr_url('omradeskarta')) ?>"><?= h($PT['visa']) ?></a>
+        <button type="button" class="min-plats-byt" data-plats-byt><?= h($PT['byt']) ?></button>
+      </div>
+      <form class="paplats-sok" action="<?= h(dr_url('omradeskarta')) ?>" method="get" data-plats-form>
         <?= dr_text("$p.find.title", 'label', ' for="plats"') ?>
         <div><input id="plats" name="plats" type="text" inputmode="numeric" autocomplete="off" placeholder="612" required>
           <button class="btn btn-vit" type="submit"<?= dr_attr("$p.find.label") ?>><?= dr_t("$p.find.label") ?></button></div>
@@ -87,6 +110,36 @@ $ikoner = [
   <?php endif; ?>
 
   <div class="wrap paplats-innehall">
+    <?php if ($hIdag || $hImorgon): ?>
+    <section class="hander-idag" aria-labelledby="hander-rubrik"
+      data-handelser="<?= h(json_encode($hT + ['skillnad' => $batSkillnad, 'idag' => $nuTid->format('Y-m-d')], JSON_UNESCAPED_UNICODE)) ?>">
+      <div class="h-huvud">
+        <div>
+          <p class="eyebrow"><?= h($S['dagar'][(int)$nuTid->format('w')] . ' ' . $nuTid->format('j') . ' ' . $S['man'][(int)$nuTid->format('n') - 1]) ?></p>
+          <h2 id="hander-rubrik"><?= h($hT['rubrik']) ?></h2>
+        </div>
+        <?php if (count($hIdag) > 3): ?>
+        <div class="h-filter chips" role="group" aria-label="<?= h($hT['rubrik']) ?>">
+          <?php foreach (['alla', 'barn', 'vuxna'] as $f): ?><button type="button" class="chip" data-filter="<?= $f ?>" aria-pressed="<?= $f === 'alla' ? 'true' : 'false' ?>"><?= h($hT[$f]) ?></button><?php endforeach; ?>
+        </div>
+        <?php endif; ?>
+      </div>
+      <ol class="h-lista h-idag"><?php foreach ($hIdag as $h) echo handelser_rad($h, $hNu, $hT); ?></ol>
+      <p class="h-tomt" hidden><?= h($hT['tomt']) ?></p>
+      <p class="h-inget"<?= $hKvar ? ' hidden' : '' ?>><?= h($hT['inget']) ?></p>
+      <?php if ($hImorgon): ?>
+      <div class="h-imorgon"<?= $hKvar ? ' hidden' : '' ?>>
+        <h3><?= h($hT['imorgon']) ?></h3>
+        <ol class="h-lista"><?php foreach ($hImorgon as $h) echo handelser_rad($h, null, $hT); ?></ol>
+      </div>
+      <?php endif; ?>
+      <div class="h-fot">
+        <button type="button" class="h-visa-varit" hidden></button>
+        <?php if ($finns('sommarprogram')): ?><a href="<?= h(dr_url('sommarprogram')) ?>"><?= h($hT['hela_prog']) ?> →</a><?php endif; ?>
+      </div>
+    </section>
+    <?php endif; ?>
+
     <div class="paplats-rad">
       <a class="paplats-karta" href="<?= h(dr_url('omradeskarta')) ?>">
         <?= dr_img("$p.map.image", '', false, '(max-width: 900px) 100vw, 60vw') ?>
@@ -158,5 +211,7 @@ $ikoner = [
 </main>
 <?php require __DIR__ . '/includes/partials/footer.php'; ?>
 <?php if ($nastaBat[0] || $nastaBat[1]): ?><script src="<?= h(dr_asset('/assets/js/batar.js')) ?>" defer></script><?php endif; ?>
+<script src="<?= h(dr_asset('/assets/js/min-plats.js')) ?>" defer></script>
+<?php if ($hIdag || $hImorgon): ?><script src="<?= h(dr_asset('/assets/js/handelser.js')) ?>" defer></script><?php endif; ?>
 </body>
 </html>

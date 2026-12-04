@@ -107,7 +107,8 @@ omdirigeringarna (~200) och dragsocamping.com-omdirigeringen.
       exempelfrågor med svar från sidorna. I fas 3 hämtas frågorna från blocken.
 - [x] Båttiderna (beslut 2026-12-04): eget fält `pages.pa-plats.boat` (from/to, rader, text, offText, page). Visas på
       På plats och Vanliga frågor; utanför perioden visas offText.
-- [ ] "Händer i dag": byggs när sommarprogrammet finns i CMS:et. Utanför säsongen visas rutan inte.
+- [x] "Händer i dag" (2026-12-04): sommarprogrammet i CMS:et (Mer → Sommarprogram, modulen program), överst på På plats
+      och som schema på sidan Sommarprogram. Utanför säsongen visas rutan inte.
 
 **Gjort på testsidan 2026-12-04** (grenen uppladdad, skripten körda på testsidans innehåll med de, config-raderna inlagda;
 kopia av innehållet före ändringen låg i scratchpad). **Vid bytet till skarpa, samma sak:** kör `php tools/ombyggnad-in.php` och `php tools/ombyggnad-sidor-in.php` på
@@ -258,3 +259,14 @@ Frågorna står på /flytt (2026-12-04, fråga 12–23, `includes/flytt-plan.php
   ur Skärgårdstrafikens tre tabeller 2026, * = bara mån–fre) och `extra` för Skärgårdsfesten. Förhandsvisa med
   `?nu=2027-07-05T14:17` (inte skarpt). Andreas ombedd bekräfta tiderna och skicka 2027 (/flytt). Kör batar-in.php på skarpa
   vid bytet om testsidans innehåll inte flyttas över.
+- 2026-12-04: FÖRSLAG "Händer i dag" på På plats (testsidan, `?nu=2026-07-17T15:40`): dagens händelser, Pågår nu, nästa med
+  "om 20 min", det som varit hopfällt, filtret Alla / Barn och unga / Vuxna, i morgon när dagen är slut. Exempeldata i
+  `includes/handelser.php` (veckohändelser + datumhändelser). Väntar på Mattias: utseendet och hur programmet ska in i CMS:et.
+- 2026-12-04: Händer i dag klar (Mattias: överst, i CMS:et, behåll filtren, fråga inte Andreas om 2027). Modulen program
+  (`cms/site/modules/program/`, site.json → program, typ vecka/datum), `includes/handelser.php`, schemat på Sommarprogram
+  (`includes/partials/program.php`), hjälptexten. 2026 års exempel (38 händelser, en/de) med `tools/program-in.php`, kört lokalt
+  och på testsidan; modulen påslagen i testsidans config.php. Vid bytet: kör program-in.php (eller flytta testsidans innehåll)
+  och lägg 'program' i den skarpa config.php.
+- 2026-12-04: Sparat platsnummer på På plats (`assets/js/min-plats.js`, localStorage dr-plats, skickas aldrig till servern):
+  efter första sökningen visas "Din plats 612 · Visa på kartan · Byt plats" i stället för den stora sökrutan, och toppen blir
+  lägre. Okänt nummer glöms (hitta-plats.js). Integritetssidan säger "Inget sparas i din webbläsare" – väntar på Mattias.

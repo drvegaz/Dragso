@@ -1806,3 +1806,70 @@ html { scroll-behavior: smooth; }
   .nasta-bat-rad { grid-template-areas: "rikt tid" "om om"; }
   .bat-om { text-align: left; }
 }
+
+/* FÖRSLAG Händer i dag på På plats (pa-plats.php, includes/handelser.php, assets/js/handelser.js, 2026-12-04). */
+.hander-idag { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 24px; display: grid; gap: 14px; }
+.h-huvud { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px 24px; }
+.h-huvud .eyebrow { margin: 0 0 4px; }
+.h-huvud h2 { font-size: 1.6rem; margin: 0; }
+.h-filter { margin: 0; }
+.h-lista { list-style: none; margin: 0; padding: 0; display: grid; }
+.h-lista li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr) auto; gap: 4px 18px; align-items: baseline; padding: 12px 14px; border-top: 1px solid var(--line); }
+.h-lista li:first-child { border-top: 0; }
+.h-lista li[hidden] { display: none; }
+.h-tid { font: 500 1.05rem var(--f-data); color: var(--data); white-space: nowrap; }
+.h-text { display: grid; gap: 2px; }
+.h-text b { font-size: 1.08rem; }
+.h-meta { color: var(--muted); font-size: 0.92rem; }
+.h-taggar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.h-taggar span { font-size: 0.8rem; font-weight: 600; padding: 2px 9px; border-radius: 99px; background: var(--surface); border: 1px solid var(--line); }
+.h-taggar .gratis { background: var(--hav-soft); border-color: transparent; color: var(--data); }
+.h-status { font-size: 0.9rem; color: var(--muted); white-space: nowrap; text-align: right; }
+.h-lista li.nu, .h-lista li.nasta { border-radius: var(--r-lg); border-top-color: transparent; }
+.h-lista li.nu + li, .h-lista li.nasta + li { border-top-color: transparent; }
+.h-lista li.nu { background: var(--block); box-shadow: inset 4px 0 0 var(--hav); }
+.h-lista li.nu .h-status { color: var(--ink); font-weight: 700; display: inline-flex; align-items: center; gap: 8px; }
+.h-lista li.nu .h-status::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #2f8a47; }
+.h-lista li.nasta { box-shadow: inset 4px 0 0 var(--hav); background: var(--surface); }
+.h-lista li.nasta .h-status { color: var(--ink); font-weight: 700; }
+.h-lista li.varit { opacity: .55; }
+.h-inget, .h-tomt { margin: 0; color: var(--muted); }
+.h-imorgon h3 { font-size: 1.1rem; margin: 4px 0 4px; }
+.h-imorgon .h-lista li { opacity: .9; }
+.h-fot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: center; }
+.h-fot a { font-weight: 700; margin-left: auto; }
+.h-visa-varit { background: none; border: 0; padding: 8px 0; min-height: 44px; font: inherit; color: var(--hav); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 700px) {
+  .hander-idag { padding: 18px 14px; }
+  .h-lista li { grid-template-columns: minmax(0, 1fr) auto; padding: 12px 10px; }
+  .h-tid { grid-column: 1; }
+  .h-status { grid-column: 2; grid-row: 1; }
+  .h-text { grid-column: 1 / -1; }
+}
+/* Sommarprogrammet som schema på sidan Sommarprogram (includes/partials/program.php). Raderna delar stil med Händer i dag. */
+.program { display: grid; gap: 36px; margin-top: 32px; }
+.program-del { display: grid; gap: 14px; }
+.program h2 { font-size: 1.6rem; margin: 0; }
+.program h2 span { font: 500 1rem var(--f-data); color: var(--muted); margin-left: 8px; }
+.program h3 { font-size: 1.1rem; margin: 8px 0 0; }
+.program-vecka { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.program-dag { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 14px 16px; display: grid; gap: 6px; align-content: start; }
+.program-dag.tom { opacity: .7; }
+.program-dag p { margin: 0; color: var(--muted); }
+.program .h-lista li { grid-template-columns: 7.5rem minmax(0, 1fr); padding: 10px 0; }
+.program-dag .h-lista li { grid-template-columns: 6.6rem minmax(0, 1fr); gap: 2px 12px; }
+.program-dag .h-tid { font-size: 0.95rem; }
+.program-hela li, .program-datum li { padding-inline: 4px; }
+.program-datum .h-tid { display: grid; }
+.program-dagnamn { font-family: var(--f-body); font-weight: 700; color: var(--ink); }
+@media (max-width: 700px) { .program .h-lista li { grid-template-columns: minmax(0, 1fr); } }
+/* Sparat platsnummer på På plats (assets/js/min-plats.js): en liten rad i stället för den stora sökrutan, och lägre topp. */
+.min-plats { display: none; }
+.har-plats .min-plats { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.har-plats .paplats-sok { display: none; }
+.har-plats .paplats-topp .wrap { padding-block: 28px 26px; align-items: center; }
+.har-plats .paplats-topp h1 { font-size: clamp(1.7rem, 3.2vw, 2.5rem); }
+.min-plats > span { font-weight: 700; color: #e3f2fd; }
+.min-plats b { font: 500 1.9rem/1 var(--f-data); }
+.min-plats .btn { min-height: 44px; }
+.min-plats-byt { background: none; border: 0; padding: 8px 4px; min-height: 44px; font: inherit; color: #fff; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
