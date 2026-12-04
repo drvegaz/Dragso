@@ -21,9 +21,11 @@ foreach ((require __DIR__ . '/includes/sidor.php') as $n => $d) {
 }
 if (preg_match('#^/([a-z]{2})(?:/([a-z0-9-]*))?/?$#', $uri, $m)) { $_GET['lang'] = $m[1]; $page = ($m[2] ?? '') ?: 'index'; }
 elseif (preg_match('#^/([a-z0-9-]*)/?$#', $uri, $m)) $page = $m[1] ?: 'index';
+elseif (preg_match('#^/([a-z0-9-]+)\.php$#', $uri, $m)) $page = $m[1];   // <sida>.php för en sida utan fil (redigeringsläget)
 else $page = '';
-// Spårlänkar (modulen statistik): /sommar → cms/l.php, om det inte är en sida.
-if ($page !== '' && !is_file(__DIR__ . "/$page.php") && preg_match('#^[a-z0-9][a-z0-9-]{2,39}$#', $page)) { $_GET['s'] = $page; chdir(__DIR__ . '/cms'); require __DIR__ . '/cms/l.php'; return true; }
+// Sidor som skapats i CMS:et (modulen sidor) och spårlänkar (modulen statistik): mall.php ritar sidan om den står i
+// data/sidor.json, annars går /sommar vidare till cms/l.php.
+if ($page !== '' && !is_file(__DIR__ . "/$page.php") && preg_match('#^[a-z0-9][a-z0-9-]{1,59}$#', $page)) { $_GET['sida'] = $page; chdir(__DIR__); require __DIR__ . '/mall.php'; return true; }
 if ($page === '' || !is_file(__DIR__ . "/$page.php")) { http_response_code(404); exit('Sidan finns inte.'); }
 $_SERVER['SCRIPT_NAME'] = "/$page.php";
 chdir(__DIR__);

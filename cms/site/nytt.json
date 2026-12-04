@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.27",
+    "date": "4 december 2026",
+    "items": [
+      "<strong>Skapa nya sidor.</strong> Under <span class=\"ui\">Mer → Sidor</span> väljer du en mall (Upplevelse, Boende eller Information), ett namn och var sidan ska stå i sidfoten.",
+      "<strong>Fler sorters avsnitt</strong> under <span class=\"ui\">+ Lägg till</span>: faktarad, snabbfakta, lista med bockar, priser, bildgalleri, fällbar text, kort till andra sidor, vanliga frågor, formulär och datum.",
+      "<strong>Rader:</strong> lägg till rader med <span class=\"ui\">+ Rad</span>, och flytta eller ta bort dem med ↑ och × när du håller musen över raden.",
+      "<strong>Vanliga frågor</strong> samlar frågorna från alla sidor."
+    ]
+  },
+  {
     "version": "1.26",
     "date": "3 december 2026",
     "items": [

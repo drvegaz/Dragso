@@ -16,7 +16,7 @@ return [
   'mail_from' => 'noreply@dragso.se',
   'smtp' => ['host' => '', 'port' => 587, 'user' => '', 'pass' => ''],
 
-  'modules' => ['banners', 'oppettider', 'sprak', 'formular', 'anvandare', 'statistik', 'karta', 'hogtider', 'block'],
+  'modules' => ['banners', 'oppettider', 'sprak', 'formular', 'anvandare', 'statistik', 'karta', 'hogtider', 'block', 'sidor'],
   // Sidfilerna (sidväljaren i redigeringsläget och grupperna i översättningen).
   'pages' => [
     'index.php' => 'Startsida',
@@ -184,6 +184,38 @@ return [
   'image_lists' => ['pages.*.gallery'],   // gallerierna på stugsidorna och de flyttade sidorna
   // Modulen block (cms-core 1.25): avsnitt som redaktören kan lägga till, flytta och ta bort – på textsidorna
   // (includes/sidor.php), utom Områdeskartan som har en egen sidfil.
+  // Mallar för sidor som skapas i CMS:et (modulen sidor, cms-core 1.28) och vilka avsnitt de får ha (modulen block, 1.27).
+  // Ritas av includes/mall.php. start = avsnitten en ny sida börjar med (Andreas skriver sedan över texterna).
+  'templates' => [
+    'upplevelse' => ['name' => 'Upplevelse', 'about' => 'Aktiviteter, uthyrning, högtider och erbjudanden: toppbild, snabbfakta, priser.',
+      'fields' => ['eyebrow' => '', 'lead' => 'Skriv en kort ingress.', 'image' => '', 'imageAlt' => ''],
+      'blocks' => ['text', 'bild', 'snabbfakta', 'bockar', 'pris', 'galleri', 'fallbar', 'knappar', 'fragor', 'kort', 'oppettider', 'formular', 'datum'],
+      'start' => [
+        ['type' => 'snabbfakta', 'title' => '', 'items' => [['value' => 'Fakta', 'text' => 'Skriv en kort uppgift']]],
+        ['type' => 'text', 'title' => 'Om aktiviteten', 'body' => 'Skriv om aktiviteten här.'],
+        ['type' => 'bockar', 'title' => 'Det här ingår', 'list' => ['Skriv vad som ingår']],
+        ['type' => 'pris', 'title' => 'Priser', 'rows' => [['Vad', '0 kr']], 'note' => ''],
+      ]],
+    'boende' => ['name' => 'Boende', 'about' => 'Stugor, rum och platser: faktarad, utrustning, priser, fler boenden.',
+      'fields' => ['eyebrow' => '', 'lead' => 'Skriv en kort ingress.', 'price' => 0, 'image' => '', 'imageAlt' => '', 'gallery' => []],
+      'blocks' => ['text', 'bild', 'faktarad', 'bockar', 'pris', 'galleri', 'fallbar', 'knappar', 'fragor', 'kort'],
+      'start' => [
+        ['type' => 'faktarad', 'title' => '', 'rows' => [['Storlek', '– m²'], ['Bäddar', '–']]],
+        ['type' => 'text', 'title' => 'Så bor ni', 'body' => 'Skriv om boendet här.'],
+        ['type' => 'bockar', 'title' => 'Utrustning', 'list' => ['Skriv vad som finns']],
+        ['type' => 'pris', 'title' => 'Bra att veta när du bokar', 'rows' => [['Vad', '0 kr']], 'note' => ''],
+      ]],
+    'information' => ['name' => 'Information', 'about' => 'Regler, praktisk info och tidtabeller: det viktigaste, avsnitt, innehållsförteckning.',
+      'fields' => ['lead' => 'Skriv en kort ingress.', 'image' => '', 'imageAlt' => ''],
+      'blocks' => ['text', 'bild', 'pris', 'faktarad', 'bockar', 'fallbar', 'knappar', 'fragor', 'kort', 'oppettider', 'formular'],
+      'start' => [
+        ['type' => 'pris', 'title' => 'Det viktigaste', 'rows' => [['Vad', 'Värde']], 'note' => ''],
+        ['type' => 'text', 'title' => 'Rubrik', 'body' => 'Skriv texten här.'],
+      ]],
+  ],
+  // Modulen sidor: nya sidor väljer en grupp i sidfoten (footer.groups, samma som tools/ombyggnad-in.php la in).
+  'sidor_grupper' => 'footer.groups',
+  'sidor_upptagna' => ['plats', 'flytt', 'aktiviteter', 'information', 'boka-online', 'boka-karta'],
   'block_lists' => array_values(array_map(fn($s) => "pages.$s.sections",
     array_keys(array_diff_key(require dirname(__DIR__, 2) . '/includes/sidor.php', ['omradeskarta' => 1, 'infor-ankomst' => 1])))),
 

@@ -45,7 +45,7 @@ if (-not $remote) { $remote = '/' }
 # Filmasker i WinSCP: "|" inleder det som utesluts, "/" i slutet = mapp. Masker med sökväg börjar med */.
 $exclude = @(
   '.git/', '.vscode/', '.claude/', 'tools/', 'design/', 'uploads/', 'storage/',
-  '*/cms/site/config.php', '*/cms/site/config.server.php', '*/data/site.js', '*/data/site.*.js', '*/data/site.*.json', '*/data/languages.*',
+  '*/cms/site/config.php', '*/cms/site/config.server.php', '*/data/sidor.json', '*/data/site.js', '*/data/site.*.js', '*/data/site.*.json', '*/data/languages.*',
   'router.php', 'analys.html',
   '*.md', '.gitignore', '.gitattributes', '*.bak', '*.tmp', 'Thumbs.db', 'desktop.ini'
 )

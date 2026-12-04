@@ -12,3 +12,5 @@ uploads/
 cms/site/config.server.php
 # Flyttlistans cache (sidor och bildavtryck från gamla dragso.se).
 tools/.flytt-cache/
+# Sidor som skapats i CMS:et (modulen sidor) – skrivs på servern
+data/sidor.json

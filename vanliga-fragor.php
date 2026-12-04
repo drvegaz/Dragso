@@ -2,13 +2,24 @@
 // Vanliga frågor (/vanliga-fragor, ny i ombyggnaden, PLAN-ombyggnad.md fas 2; förslaget Fragor/FragorMobil).
 // Sök, snabbsvar (Var är min plats? och båttiderna från På plats), ämnen och frågorna (details, fungerar utan skript).
 // Innehållet i pages.vanliga-fragor (tools/ombyggnad-sidor-in.php); exempelfrågor tills Andreas lista kommer.
-// I fas 3 blir frågorna block på sidorna och den här sidan samlar dem. Skript: assets/js/fragor.js (sök och ämnen).
+// Frågeblocken (avsnitt "Vanliga frågor") på alla sidor samlas också här, under sitt ämne, med länk till sidan. Skript: assets/js/fragor.js (sök och ämnen).
 declare(strict_types=1);
 require __DIR__ . '/includes/site.php';
 $p = 'pages.vanliga-fragor';
 $finns = fn(string $page) => $page !== '' && in_array($page, dr_pages(), true);
 $amnen = (array)dr_get("$p.topics");
-$fragor = (array)dr_get("$p.items");
+// Frågorna: sidans egna (pages.vanliga-fragor.items) och frågeblocken på alla andra sidor (avsnitt med type fragor,
+// cms-core 1.27). En fråga utan ämne, eller med ett ämne som inte finns här, hamnar under det sista ämnet.
+// [sökväg till frågan, sidan den kommer från, ämne]
+$amnesId = array_map(fn($a) => (string)$a['id'], $amnen);
+$fragor = [];
+foreach ((array)dr_get("$p.items") as $i => $f) $fragor[] = ["$p.items.$i", (string)($f['page'] ?? ''), (string)($f['topic'] ?? '')];
+foreach ((array)dr_get('pages') as $namn => $sidan) {
+  if ($namn === 'vanliga-fragor' || !is_array($sidan) || !in_array((string)$namn, dr_pages(), true)) continue;
+  foreach ((array)($sidan['sections'] ?? []) as $si => $b) if (($b['type'] ?? '') === 'fragor')
+    foreach ((array)($b['items'] ?? []) as $fi => $f) $fragor[] = ["pages.$namn.sections.$si.items.$fi", (string)$namn, (string)($f['topic'] ?? '')];
+}
+$fragor = array_map(fn($x) => in_array($x[2], $amnesId, true) ? $x : [$x[0], $x[1], (string)end($amnesId)], $fragor);
 $bat = (array)dr_get('pages.pa-plats.boat');
 $batNu = isset($bat['from'], $bat['to']) && oppet_i_period((string)$bat['from'], (string)$bat['to'], date('Y-m-d'));
 ?><!doctype html>
@@ -73,7 +84,7 @@ $batNu = isset($bat['from'], $bat['to']) && oppet_i_period((string)$bat['from'],
         <?php foreach ($amnen as $ai => $a): $id = (string)$a['id']; ?>
         <section class="amne" data-amne="<?= h($id) ?>" aria-labelledby="amne-<?= h($id) ?>">
           <?= dr_text("$p.topics.$ai.title", 'h2', ' id="amne-' . h($id) . '"') ?>
-          <?php foreach ($fragor as $i => $f): if (($f['topic'] ?? '') !== $id) continue; $f_ = "$p.items.$i"; $page = (string)($f['page'] ?? ''); ?>
+          <?php foreach ($fragor as [$f_, $page, $topic]): if ($topic !== $id) continue; ?>
           <details class="fallbar fraga">
             <?= dr_text("$f_.q", 'summary') ?>
             <div class="innehall">
