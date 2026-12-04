@@ -117,33 +117,20 @@ Samma sak på skarpa vid bytet. Innehållet till de nya delarna står i `tools/o
 
 ## Fas 3 – Mallar och block (cms-core)
 
-**Läge 2026-12-04 (avbrutet mitt i, fortsätt här):**
-- Klart i cms-core (commit "PÅGÅR 1.27/1.28", inte versionsnumrerat, inte synkat färdigt):
-  - `core/modules/block/module.php`: tio nya sorter (faktarad, snabbfakta, bockar, pris, galleri, fallbar, kort, fragor,
-    formular, datum), `block_allowed_types()` (mallens `blocks`), session `blockTypes`/`templates`. `validate_change`
-    skickar sökvägen till validatorn. Tester i `test/block/test.php` (gröna).
-  - `core/editor.js`: sorterna under + Lägg till (filtreras efter mall), rader med `data-cms-rows`/`data-cms-row`
-    (+ Rad, ↑, ×), kort väljer sida, galleri inuti avsnitt. **Inte provat i webbläsaren än.**
-  - `core/modules/formular/module.php`: session `forms`.
-  - `core/lib.php`: `config_with_data_pages()` läser `data/sidor.json` (sidor skapade i CMS:et).
-  - `core/modules/sidor/module.php`: skapa/ta bort sida (api sidor, sidor_adress, sidor_skapa, sidor_ta_bort).
-    **Saknas: `page.php`** (modulsidan: lista, formulär namn/adress/mall/grupp, ta bort), README, VERSION, hjälp.
-- Klart i Dragsö (ej committat före detta): `includes/partials/block.php` ritar alla sorter; `textsida.php` använder
-  den (text identisk före/efter på 5 sidor), CSS sist i site.css ("fas 3: avsnitten").
-- Kvar: page.php för sidor; `config.php` i Dragsö: 'templates' (boende, upplevelse, information med blocks + start),
-  'sidor_grupper' => 'footer.groups', modulerna 'sidor'; `includes/mall.php` (ritar data-sidor efter mall) +
-  .htaccess/router.php (adress utan fil → mall.php, 404 om okänd); automatiska delar (lediga datum, fler stugor,
-  innehållsförteckning, Frågor?-rutan); Vanliga frågor samlar `fragor`-block från alla sidor; prova i webbläsaren;
-  synka cms-core (`php C:\Web\cms-core\sync.php "C:\Web\Dragsö"`), version 1.27.0/1.28.0, hjalp.html.
-
-- [ ] Skapa sida i CMS:et: välja mall (Boende, Upplevelse, Information), namn och adress. I dag kräver en ny sida en fil
-      + config-rader; här behövs sidor som bara finns som data och ritas av en gemensam fil.
-- [ ] Nya blocktyper (i dag finns text, bild, knappar, oppettider): faktarad, snabbfakta, lista med bockar,
-      prisruta/tabell, bildgalleri, fällbar text, kort till andra sidor, formulär, vanliga frågor, datum (högtider).
-- [ ] Varje mall bestämmer vilka block som får läggas till, och vilka den börjar med.
-- [ ] Automatiska delar: lediga datum, fler stugor, innehållsförteckning, Frågor?-rutan.
-- [ ] Vanliga frågor: varje fråga har ämne; den samlade sidan hämtar från alla sidor.
-- [ ] Tester i cms-core (`test/block/`), README, version, hjalp.html/nytt.json på sajterna.
+- [x] Skapa sida i CMS:et (cms-core 1.27, modulen `sidor`, Mer → Sidor): mall, namn, adress, grupp i sidfoten. Sidan
+      blir `pages.<adress>` + `site.json → sidor`; `data/sidor.json` (skrivs på servern, aldrig uppladdad/i git) gör att
+      `config()` känner till den. Ritas av `includes/mall.php` (via `mall.php`, `.htaccess`, `router.php`; okänd adress →
+      spårlänkarna/404). Mallarna i `config.php` → `templates` (blocks, start, fields).
+- [x] Nya blocktyper: faktarad, snabbfakta, bockar, pris, galleri, fallbar, kort, fragor, formular, datum. Rader läggs
+      till/flyttas/tas bort på sidan (`data-cms-rows`). Ritas av `includes/partials/block.php` (textsidorna och mallarna).
+- [x] Varje mall bestämmer vilka block som får läggas till (servern och + Lägg till), och vilka den börjar med.
+- [x] Automatiska delar i mallarna: lediga datum (Boende, om sidan har en kategori i `includes/lediga.php`), fler
+      boenden, innehållsförteckning (Information, vid 3+ avsnitt med rubrik), Frågor?-rutan (alla mallar).
+- [x] Vanliga frågor hämtar frågeblocken från alla sidor (ämne = `topic`, annars sista ämnet), med länk till sidan.
+- [ ] Välja ämne för en fråga i redigeringsläget (i dag ärver en ny fråga ämnet från raden ovanför; den första har inget).
+- [x] Tester (`test/block/`, `test/sidor/`), README, version 1.27.0, hjalp.html/nytt.json på Dragsö. Redigeringsläget
+      provat i Edge (+ Lägg till per mall, + Rad, ×). Synka till PIFAST/Trossö/På Hörnet när de behöver det.
+- [ ] Pusha cms-core (commit 9e8a90d ligger lokalt).
 
 ## Fas 4 – Flytta sidorna till mallarna
 
@@ -209,3 +196,7 @@ bokningsbekräftelsen (fråga paxess/Andreas om den kan ändras).
   `ombyggnad-in.php` + `ombyggnad-sidor-in.php` (bara nya sökvägar och menyn ändrades), config.php med de nya sidorna.
   Rättat efter kontroll på testsidan: sidhuvudet med tre språk vid 375 px, långa priser på tyska, datumfälten på Bo hos oss.
   QR-koden på Inför ankomst. Nästa: fas 3.
+- 2026-12-04: Fas 3 klar (utom ämnesval för frågor): cms-core 1.27.0 med tio nya avsnittssorter, rader, mallar och
+  modulen sidor; Dragsö ritar alla sorter (`partials/block.php`) och sidor skapade i CMS:et (`includes/mall.php`).
+  Provat lokalt med tre provsidor (borttagna efteråt) och redigeringsläget i Edge. Uppladdat till testsidan
+  (kod + config.php med mallarna och modulen sidor). Nästa: fas 4 (flytta sidorna till mallarna).
