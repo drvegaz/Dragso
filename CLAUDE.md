@@ -216,6 +216,15 @@ därifrån. Ny sida: lägg till filen + `pages.<namn>` i site.json + raderna i b
   - **Sparat platsnummer** (2026-12-04): På plats sparar numret från Hitta din plats i localStorage (`dr-plats`, `assets/js/min-plats.js`)
     och visar sedan en liten rad i stället för sökrutan. Integritetssidan nämner det (Cookies och statistik, `tools/integritet-plats-in.php`,
     sv/en/de, lokalt och på testsidan). Görs på skarpa vid bytet om testsidans innehåll inte flyttas över.
+  - **Upplev på På plats** (2026-12-04): genvägen Upplev → /aktiviteter först bland genvägarna (Mattias; ikonen `upplev`, en kompass),
+    sv/en/de via `tools/paplats-upplev-in.php` och sedan `tools/paplats-upplev-forst.php` (flyttar översättningsnycklarna med) (lokalt och testsidan; görs på skarpa vid bytet). Udda antal genvägar: den första tar hela bredden i mobilen.
+  - **Vanliga frågor** (2026-12-04): platssökningen och båttiderna ligger inne i svaren på frågorna vars sida är omradeskarta och
+    skargardstrafiken (vanliga-fragor.php), inte som två rutor mellan sökningen och frågorna. Svarstexterna sv/en/de via
+    `tools/fragor-svar-in.php` (lokalt och testsidan; görs på skarpa vid bytet).
+  - **Påskens datum** (2026-12-04): `dr_pask_text()` i site.php (via `dr_t()` och `dr_body_html()`, inte i ?edit) byter `{pask}`
+    (skärtorsdag–annandag med år), `{pask±N}` (dag från påskdagen; två i rad med – skrivs ihop) och `{paskar}`. Påsken i år t.o.m.
+    annandagen, sedan nästa år; `?pask=2026` förhandsvisar (inte skarpt). Påsklov använder dem (`tools/pasklov-datum-in.php`, sv/en/de,
+    testsidan; lokalt bara sv – lokala en saknade texterna). Görs på skarpa vid bytet. Hjälptexten nämner koderna.
   - **Tidtabellerna** (Andreas 2026-12-04): tabellrader vars första ruta börjar med "Dragsö" och som har klockslag får
     `tr.fran-dragso` (fetstil, ljusblå) i `dr_body_html()`. Automatiskt på alla språk, ingen märkning i texten.
   - **dragsocamping.com** (egen engelsk WordPress, 54 sidor) ska bort (Andreas 2026-12-02). `dragsocamping.php` ger varje

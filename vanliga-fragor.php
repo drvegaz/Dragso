@@ -1,6 +1,7 @@
 <?php
 // Vanliga frågor (/vanliga-fragor, ny i ombyggnaden, PLAN-ombyggnad.md fas 2; förslaget Fragor/FragorMobil).
-// Sök, snabbsvar (Var är min plats? och båttiderna från På plats), ämnen och frågorna (details, fungerar utan skript).
+// Sök, ämnen och frågorna (details, fungerar utan skript). Frågan vars sida är omradeskarta får platssökningen i svaret och
+// frågan vars sida är skargardstrafiken båttiderna från På plats (2026-12-04; förut två stora rutor mellan sökningen och frågorna).
 // Innehållet i pages.vanliga-fragor (tools/ombyggnad-sidor-in.php); exempelfrågor tills Andreas lista kommer.
 // Frågeblocken (avsnitt "Vanliga frågor") på alla sidor samlas också här, under sitt ämne, med länk till sidan. Skript: assets/js/fragor.js (sök och ämnen).
 declare(strict_types=1);
@@ -45,34 +46,6 @@ $batNu = isset($bat['from'], $bat['to']) && oppet_i_period((string)$bat['from'],
   </section>
 
   <div class="wrap fragor-innehall">
-    <div class="snabbsvar">
-      <section class="snabb-plats" aria-labelledby="snabb-plats">
-        <?= dr_text("$p.place.eyebrow", 'p', ' class="eyebrow"') ?>
-        <?= dr_text("$p.place.title", 'h2', ' id="snabb-plats"') ?>
-        <form class="steg-sok" action="<?= h(dr_url('omradeskarta')) ?>" method="get">
-          <?= dr_text("$p.place.label", 'label', ' for="plats"') ?>
-          <input id="plats" name="plats" type="text" inputmode="numeric" autocomplete="off" placeholder="612" required>
-          <button class="btn btn-boka" type="submit"<?= dr_attr("$p.place.sub") ?>><?= dr_t("$p.place.sub") ?></button>
-        </form>
-        <?= dr_text("$p.place.note", 'p') ?>
-      </section>
-      <section class="batrutan" aria-labelledby="snabb-bat">
-        <?= dr_text('pages.pa-plats.boat.eyebrow', 'p', ' class="eyebrow"') ?>
-        <?= dr_text("$p.boat.title", 'h2', ' id="snabb-bat"') ?>
-        <?php if ($batNu): ?>
-        <dl>
-          <?php foreach ((array)($bat['rows'] ?? []) as $r => $row): ?>
-          <div><?= dr_text("pages.pa-plats.boat.rows.$r.0", 'dt') ?><dd><?php foreach (preg_split('/\s+/', trim(dr_t("pages.pa-plats.boat.rows.$r.1"))) as $tid): ?><span><?= $tid ?></span><?php endforeach; ?></dd></div>
-          <?php endforeach; ?>
-        </dl>
-        <?= dr_text('pages.pa-plats.boat.text', 'p') ?>
-        <?php else: ?>
-        <?= dr_text('pages.pa-plats.boat.offText', 'p') ?>
-        <?php endif; ?>
-        <?php if ($finns((string)($bat['page'] ?? ''))): ?><a href="<?= h(dr_url((string)$bat['page'])) ?>"><?= dr_t('pages.pa-plats.boat.label') ?></a><?php endif; ?>
-      </section>
-    </div>
-
     <div class="fragor-lista">
       <nav class="amnen" aria-label="<?= h(dr_t("$p.title")) ?>" hidden>
         <button type="button" class="chip" aria-pressed="true" data-amne=""><?= dr_t("$p.label") ?></button>
@@ -89,6 +62,27 @@ $batNu = isset($bat['from'], $bat['to']) && oppet_i_period((string)$bat['from'],
             <?= dr_text("$f_.q", 'summary') ?>
             <div class="innehall">
               <?= dr_text("$f_.a", 'p') ?>
+              <?php if (str_starts_with($f_, "$p.items.") && $page === 'omradeskarta' && !($platsGjord ?? false)): $platsGjord = true; ?>
+              <form class="steg-sok" action="<?= h(dr_url('omradeskarta')) ?>" method="get">
+                <?= dr_text("$p.place.label", 'label', ' for="plats"') ?>
+                <input id="plats" name="plats" type="text" inputmode="numeric" autocomplete="off" placeholder="612" required>
+                <button class="btn btn-boka" type="submit"<?= dr_attr("$p.place.sub") ?>><?= dr_t("$p.place.sub") ?></button>
+              </form>
+              <?php elseif (str_starts_with($f_, "$p.items.") && $page === 'skargardstrafiken' && !($batGjord ?? false)): $batGjord = true; ?>
+              <div class="fraga-bat">
+                <?php if ($batNu): ?>
+                <?= dr_text('pages.pa-plats.boat.eyebrow', 'p', ' class="eyebrow"') ?>
+                <dl>
+                  <?php foreach ((array)($bat['rows'] ?? []) as $r => $row): ?>
+                  <div><?= dr_text("pages.pa-plats.boat.rows.$r.0", 'dt') ?><dd><?php foreach (preg_split('/\s+/', trim(dr_t("pages.pa-plats.boat.rows.$r.1"))) as $tid): ?><span><?= $tid ?></span><?php endforeach; ?></dd></div>
+                  <?php endforeach; ?>
+                </dl>
+                <?= dr_text('pages.pa-plats.boat.text', 'p') ?>
+                <?php else: ?>
+                <?= dr_text('pages.pa-plats.boat.offText', 'p') ?>
+                <?php endif; ?>
+              </div>
+              <?php endif; ?>
               <?php if ($finns($page)): ?><p><a href="<?= h(dr_url($page)) ?>"><?= dr_t("$p.note") ?> <?= dr_crumb_name($page) ?> →</a></p><?php endif; ?>
             </div>
           </details>

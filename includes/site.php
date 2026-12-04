@@ -40,7 +40,7 @@ function dr_get(string $path) {
 
 // Texten, säker för HTML. Flerradiga texter får <br>.
 function dr_t(string $path, bool $multi = false): string {
-  $s = h((string)(dr_get($path) ?? ''));
+  $s = h(dr_pask_text((string)(dr_get($path) ?? '')));
   return $multi ? nl2br($s, false) : $s;
 }
 
@@ -354,6 +354,7 @@ function dr_text_href(string $t): ?array {
 }
 
 function dr_body_html(string $text): string {
+  $text = dr_pask_text($text);
   $out = '';
   foreach (preg_split('/\n{2,}/', trim($text)) as $block) {
     $lines = array_values(array_filter(array_map('trim', explode("\n", $block)), fn($l) => $l !== ''));
@@ -449,6 +450,34 @@ function dr_hogtid_utanfor(string $page): ?string {
     'en' => "That's it for {namn} this time. Welcome back on {datum}!",
     'de' => "Das war's mit {namn} für dieses Mal. Willkommen zurück am {datum}!"];
   return strtr($mall[cms_lang()] ?? $mall['en'], ['{namn}' => (string)$x['hogtid']['namn'], '{datum}' => $datum]);
+}
+
+// Påskens datum i texten (2026-12-04), så att Påsklov inte behöver skrivas om varje år:
+//   {pask}    skärtorsdag–annandag påsk med år: "25–29 mars 2027", "25–29 March 2027", "25.–29. März 2027"
+//   {pask-3}  en dag räknat från påskdagen: {pask-3} skärtorsdag, {pask+0} påskdagen, {pask+1} annandagen ("25 mars")
+//   {paskar}  året
+// Gäller påsken i år till och med annandagen, sedan nästa års. Inte i redigeringsläget, där platshållarna står kvar.
+// ?pask=2027 visar ett annat år (inte skarpt).
+function dr_pask_text(string $s): string {
+  if (!str_contains($s, '{pask') || isset($_GET['edit'])) return $s;
+  $y = (int)date('Y');
+  if (!dr_is_live() && preg_match('/^20\d\d$/', (string)($_GET['pask'] ?? ''))) $y = (int)$_GET['pask'];
+  $pd = new DateTimeImmutable(hogtid_paskdag($y));
+  if (!isset($_GET['pask']) && date('Y-m-d') > $pd->modify('+1 day')->format('Y-m-d')) $pd = new DateTimeImmutable(hogtid_paskdag($y + 1));
+  $man = dr_hours_sprak()['man'];
+  $de = cms_lang() === 'de';
+  $dag = fn(DateTimeImmutable $d) => $d->format('j') . ($de ? '. ' : ' ') . $man[(int)$d->format('n') - 1];
+  // Två dagar i samma månad ({pask-2}–{pask+0}) skrivs ihop: "26–28 mars", "26.–28. März".
+  $s = preg_replace_callback('/\{pask([+-]\d{1,2})\}–\{pask([+-]\d{1,2})\}/', function ($m) use ($pd, $dag, $de) {
+    [$f, $t] = [$pd->modify($m[1] . ' days'), $pd->modify($m[2] . ' days')];
+    return $f->format('n') === $t->format('n') ? $f->format('j') . ($de ? '.' : '') . '–' . $dag($t) : $dag($f) . '–' . $dag($t);
+  }, $s);
+  return preg_replace_callback('/\{pask(?:([+-]\d{1,2})|(ar))?\}/', function ($m) use ($pd, $dag, $de) {
+    if (($m[2] ?? '') === 'ar') return $pd->format('Y');
+    if (($m[1] ?? '') !== '') return $dag($pd->modify($m[1] . ' days'));
+    [$f, $t] = [$pd->modify('-3 days'), $pd->modify('+1 day')];
+    return ($f->format('n') === $t->format('n') ? $f->format('j') . ($de ? '.' : '') : $dag($f)) . '–' . $dag($t) . ' ' . $t->format('Y');
+  }, $s);
 }
 
 // Sidor som inte ska synas i Google eller i sitemap (t.ex. felanmälan, som man når via QR-koder).

@@ -3273,12 +3273,12 @@
                 },
                 {
                     "id": "abb3059e",
-                    "title": "2 - 6 April 2026",
+                    "title": "{pask}",
                     "body": "Efter att ha ruvat ett tag kläckte vi den ägg-celenta idén om påsk på Dragsö.\nUnder påsklovet pyntas Dragsö med fjädrar, ris, påskägg och kaniner.\nMed en påskinspirerad tipsrunda och klurigt påskbingo finns aktiviteter för hela familjen.\n\nMen det verkar vara någon som försöker förstöra påsken. Hjälp oss hitta alla äggen!\n\nDetta blir också vår-premiären för biljardgolfen!\n\nLös Ubbe och Smillas skattmysterie genom att gå runt på ön och hitta de borttappade ledtrådarna! När mysteriet är löst får man en del av skatten. (hämtas i receptionen)\n\nVisa gärna ditt intresse för vårt evenemang här för att ta del av alla uppdateringar.\n\nBoka påsken direkt via vår onlinebokning!\n\nUpp till 90:- rabatt om ni bokar online"
                 },
                 {
                     "id": "a6289176",
-                    "title": "Program för påsken 2026",
+                    "title": "Program för påsken {paskar}",
                     "body": "Ubbe och Smillas skattmysterium\n\nHitta de borttappade ledtrådarna på ön, svara på frågor och lös Ubbe och Smillas mysterium! När mysteriet är löst får du en del av skatten att ta med hem! (hämtas i receptionen) Aktiviteten köps via golfluckan under receptionens öppettider!"
                 },
                 {
@@ -3295,7 +3295,7 @@
                     "id": "ad2b2482-t",
                     "type": "text",
                     "title": "Biljardgolf",
-                    "body": "Vårpremiär den 2 april! Premiären till ära har vi gjort biljardgolfbanan påskfin. Med påskpasset spelar du så mycket biljardgolf du vill 2–6 april. Påskpasset är personligt och visas i minigolfluckan före varje spel.\n\nMinigolfbanan öppnar om reparationsarbetet hunnit bli klart."
+                    "body": "Vårpremiär {pask-3}! Premiären till ära har vi gjort biljardgolfbanan påskfin. Med påskpasset spelar du så mycket biljardgolf du vill under påsken, {pask}. Påskpasset är personligt och visas i minigolfluckan före varje spel.\n\nMinigolfbanan öppnar om reparationsarbetet hunnit bli klart."
                 },
                 {
                     "id": "ad2b2482-p",
@@ -3329,27 +3329,27 @@
                 {
                     "id": "a455985c",
                     "title": "PÅSK öppettider Restaurang Havsviken",
-                    "body": "2 -6 April 2026\n\nHaru hoppat middagen?\n2 April\nÀ la carte 17:00 – 20:30"
+                    "body": "{pask}\n\nHaru hoppat middagen?\n{pask-3}\nÀ la carte 17:00 – 20:30"
                 },
                 {
                     "id": "a475af3e",
-                    "title": "3-5 April",
+                    "title": "{pask-2}–{pask+0}",
                     "body": "Lunch 12:00 – 14:30\nÀ la carte 17:00 – 21:00"
                 },
                 {
                     "id": "a3a0d466",
-                    "title": "6 April",
+                    "title": "{pask+1}",
                     "body": "Lunch 12:00 – 14:30\n\n• Á la carte meny Klicka Här!\n• Lunch meny Klicka Här!"
                 },
                 {
                     "id": "a8cb2f48",
                     "title": "Öppettider kiosk",
-                    "body": "2-6 April 2026\n\nKiosken håller påsköppet med försäljning av grillad & kokt korv, glass, dricka mm."
+                    "body": "{pask}\n\nKiosken håller påsköppet med försäljning av grillad & kokt korv, glass, dricka mm."
                 },
                 {
                     "id": "ae0d5c9c",
                     "title": "Öppettider påsk",
-                    "body": "2/4 Skärtorsdag 11:00-17:00\n\n3/4 Långfredag 08:00-17:00\n\n4/4 Påskafton 08:00-17:00\n\n5/4 Påskdagen 08:00-1700\n\n6/4 Annandag påsk 08:00-15:00\n\n7/4 – 11/4 11:00-15:00 (Endast öppet vid bra väder)\n\nLångfredag-Annandag påsk går det att förbeställa nybakade frallor i kiosken med avhämtning från kl. 08:00."
+                    "body": "Skärtorsdag {pask-3}: 11:00–17:00\n\nLångfredag {pask-2}: 08:00–17:00\n\nPåskafton {pask-1}: 08:00–17:00\n\nPåskdagen {pask+0}: 08:00–17:00\n\nAnnandag påsk {pask+1}: 08:00–15:00\n\n{pask+2}–{pask+6}: 11:00–15:00 (Endast öppet vid bra väder)\n\nLångfredag-Annandag påsk går det att förbeställa nybakade frallor i kiosken med avhämtning från kl. 08:00."
                 }
             ],
             "gallery": [
@@ -5777,6 +5777,12 @@
             },
             "shortcuts": [
                 {
+                    "page": "aktiviteter",
+                    "icon": "upplev",
+                    "name": "Upplev",
+                    "text": "Kajak, bastuflotte, minigolf och mer"
+                },
+                {
                     "page": "internet-access-wifi",
                     "icon": "wifi",
                     "name": "Wifi",
@@ -6050,13 +6056,13 @@
                     "topic": "plats",
                     "page": "omradeskarta",
                     "q": "Var är min plats?",
-                    "a": "Skriv platsnumret i rutan överst på den här sidan eller på Hitta på området, så visas platsen på kartan. Numret står i din bokningsbekräftelse."
+                    "a": "Skriv platsnumret här, så visas platsen på kartan. Numret står i din bokningsbekräftelse."
                 },
                 {
                     "topic": "plats",
                     "page": "skargardstrafiken",
                     "q": "När går skärgårdsbåten till stan?",
-                    "a": "Under sommaren går Hop-on Hop-off från Dragsö flera gånger om dagen. Tiderna står överst på den här sidan, och alla tidtabeller finns på Skärgårdstrafiken. En kort tur till stan kostar 32 kr för vuxen."
+                    "a": "Under sommaren går Hop-on Hop-off mellan Dragsö och Karlskrona centrum flera gånger om dagen."
                 },
                 {
                     "topic": "boka",

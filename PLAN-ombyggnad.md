@@ -273,3 +273,12 @@ Frågorna står på /flytt (2026-12-04, fråga 12–23, `includes/flytt-plan.php
   platsnumret, sv/en/de (`tools/integritet-plats-in.php`, lokalt och testsidan). Ingår i Andreas OK på integritetssidan.
 - 2026-12-04: Skärgårdstrafiken: tiderna från Dragsö i fetstil (Andreas), automatiskt i `dr_body_html()` för tabellrader som
   börjar med "Dragsö" och har klockslag. Uppladdat till testsidan.
+- 2026-12-04: På plats: genvägen Upplev (/aktiviteter) sist bland genvägarna, sv/en/de (`tools/paplats-upplev-in.php`, lokalt och
+  testsidan; kör på skarpa vid bytet om testsidans innehåll inte flyttas över). Mobil: den sjunde rutan tar hela bredden.
+- 2026-12-04: Vanliga frågor: rutorna "Var är min plats?" och båttiderna borta mellan sökningen och frågorna; platssökningen och
+  tiderna ligger i stället i svaren på de två frågorna (nya svarstexter sv/en/de, `tools/fragor-svar-in.php`, lokalt och testsidan).
+- 2026-12-04: Upplev först bland genvägarna på På plats (Mattias), `tools/paplats-upplev-forst.php` efter paplats-upplev-in.php
+  (flyttar översättningsnycklarna med; lokalt och testsidan). Mobil: Upplev över hela bredden.
+- 2026-12-04: Påsklov räknar fram datumen (Mattias, fråga 17): platshållarna {pask}, {pask±N}, {paskar} (`dr_pask_text()`), inlagda på
+  sidan med `tools/pasklov-datum-in.php` (sv/en/de på testsidan). Fråga 17 omskriven (bara programmet och tiderna kvar);
+  frågorna Sommarprogrammet och Nästa båt borttagna från /flytt (Mattias). Övriga frågor fick nya nummer (22 → 21 osv.).
