@@ -282,3 +282,9 @@ Frågorna står på /flytt (2026-12-04, fråga 12–23, `includes/flytt-plan.php
 - 2026-12-04: Påsklov räknar fram datumen (Mattias, fråga 17): platshållarna {pask}, {pask±N}, {paskar} (`dr_pask_text()`), inlagda på
   sidan med `tools/pasklov-datum-in.php` (sv/en/de på testsidan). Fråga 17 omskriven (bara programmet och tiderna kvar);
   frågorna Sommarprogrammet och Nästa båt borttagna från /flytt (Mattias). Övriga frågor fick nya nummer (22 → 21 osv.).
+- 2026-12-04: Tidtabellerna i CMS:et (Mattias): modulen `tidtabeller` (Mer → Tidtabeller, `cms/site/modules/tidtabeller/`, site.json →
+  tidtabeller: perioden, turer med dagar alla/mf/helg, hållplatser med tider, priser, text). Redigeras som ett kalkylblad (klistra in
+  från Excel); (KTK)/(KTD) i rutorna styr Nästa båt (`includes/tidtabeller.php`, `includes/batar.php`), som nu räknas fram ur tabellerna
+  för dagen. Skärgårdstrafiken visar dem (`includes/partials/tidtabeller.php`) i stället för de fyra textavsnitten. Flyttat med
+  `tools/tidtabeller-in.php` (sv/en/de, lokalt och testsidan; ersätter batar-in.php). Vid bytet: lägg 'tidtabeller' i den skarpa
+  config.php och kör tidtabeller-in.php (om testsidans innehåll inte flyttas över).

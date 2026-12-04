@@ -225,6 +225,12 @@ därifrån. Ny sida: lägg till filen + `pages.<namn>` i site.json + raderna i b
     (skärtorsdag–annandag med år), `{pask±N}` (dag från påskdagen; två i rad med – skrivs ihop) och `{paskar}`. Påsken i år t.o.m.
     annandagen, sedan nästa år; `?pask=2026` förhandsvisar (inte skarpt). Påsklov använder dem (`tools/pasklov-datum-in.php`, sv/en/de,
     testsidan; lokalt bara sv – lokala en saknade texterna). Görs på skarpa vid bytet. Hjälptexten nämner koderna.
+  - **Tidtabeller i CMS:et** (2026-12-04): modulen `tidtabeller` (Mer → Tidtabeller, `cms/site/modules/tidtabeller/`, site.json →
+    tidtabeller: id, titel, from/to, intro, hallplats, turer [{namn, dagar alla|mf|helg}], rader [{stopp, tider[]}], priser [{celler[]}], text).
+    Kalkylbladsredigering med inklistring från Excel. Skärgårdstrafiken ritar dem (`includes/partials/tidtabeller.php`, via textsida.php).
+    **Nästa båt** (På plats, Vanliga frågor) räknas fram ur dem: (KTK)/(TK) = till stan, (KTD)/(TD) = till Dragsö (`includes/tidtabeller.php`,
+    `includes/batar.php`). pages.pa-plats.boat har bara rubrikerna kvar. Flyttat med `tools/tidtabeller-in.php` (lokalt och testsidan).
+    Skarpt: lägg 'tidtabeller' i config.php och kör skriptet vid bytet.
   - **Tidtabellerna** (Andreas 2026-12-04): tabellrader vars första ruta börjar med "Dragsö" och som har klockslag får
     `tr.fran-dragso` (fetstil, ljusblå) i `dr_body_html()`. Automatiskt på alla språk, ingen märkning i texten.
   - **dragsocamping.com** (egen engelsk WordPress, 54 sidor) ska bort (Andreas 2026-12-02). `dragsocamping.php` ger varje

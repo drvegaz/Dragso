@@ -77,6 +77,8 @@ $T = [
 $T = $T[cms_lang()] ?? $T['en'];
 $toc = [];
 if ($mall === 'information') foreach ($sections as $i => $s) if (($s['title'] ?? '') !== '' && ($s['id'] ?? '') !== '') $toc[] = [$s['id'], "$p.sections.$i.title"];
+// Skärgårdstrafiken: tidtabellerna (Mer → Tidtabeller) står efter avsnitten och kommer med i innehållsförteckningen.
+if ($sida === 'skargardstrafiken' && $mall === 'information') foreach ((array)(dr_get('tidtabeller') ?? []) as $ti => $tt) if (is_array($tt) && ($tt['id'] ?? '') !== '') $toc[] = ['tt-' . $tt['id'], "tidtabeller.$ti.titel"];
 require_once __DIR__ . '/lediga.php';
 $kalender = $mall === 'boende' && isset(DR_LEDIGA_POOLER[$sida]);
 $crumbs = function () use ($sida, $p, $parent, $grupp): string {
@@ -147,6 +149,7 @@ $visaFalt = fn(string $k) => isset($c[$k]) && ((string)$c[$k] !== '' || $edit);
       <?php endforeach; ?>
       </div>
       <?php if ($sida === 'sommarprogram') require __DIR__ . '/partials/program.php'; // schemat från Mer → Sommarprogram ?>
+      <?php if ($sida === 'skargardstrafiken') require __DIR__ . '/partials/tidtabeller.php'; // tabellerna från Mer → Tidtabeller ?>
       <?php if ($gallery ||($edit && ($mall === '' || isset($c['gallery'])))): // data-cms-gallery: knappen "Ändra bilderna" i redigeringsläget ?>
       <section>
         <div class="bild-rutor" data-cms-gallery="<?= h("$p.gallery") ?>">

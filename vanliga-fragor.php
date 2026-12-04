@@ -22,7 +22,8 @@ foreach ((array)dr_get('pages') as $namn => $sidan) {
 }
 $fragor = array_map(fn($x) => in_array($x[2], $amnesId, true) ? $x : [$x[0], $x[1], (string)end($amnesId)], $fragor);
 $bat = (array)dr_get('pages.pa-plats.boat');
-$batNu = isset($bat['from'], $bat['to']) && oppet_i_period((string)$bat['from'], (string)$bat['to'], date('Y-m-d'));
+require_once __DIR__ . '/includes/batar.php';   // båttiderna ur tidtabellerna (Mer → Tidtabeller)
+$batNu = bat_idag(date('Y-m-d'));
 ?><!doctype html>
 <html lang="<?= h(cms_lang()) ?>">
 <head>
@@ -73,8 +74,8 @@ $batNu = isset($bat['from'], $bat['to']) && oppet_i_period((string)$bat['from'],
                 <?php if ($batNu): ?>
                 <?= dr_text('pages.pa-plats.boat.eyebrow', 'p', ' class="eyebrow"') ?>
                 <dl>
-                  <?php foreach ((array)($bat['rows'] ?? []) as $r => $row): ?>
-                  <div><?= dr_text("pages.pa-plats.boat.rows.$r.0", 'dt') ?><dd><?php foreach (preg_split('/\s+/', trim(dr_t("pages.pa-plats.boat.rows.$r.1"))) as $tid): ?><span><?= $tid ?></span><?php endforeach; ?></dd></div>
+                  <?php foreach ([0, 1] as $r): ?>
+                  <div><?= dr_text("pages.pa-plats.boat.rows.$r.0", 'dt') ?><dd data-cms-module="tidtabeller"><?php foreach (bat_avgangar($r, date('Y-m-d')) as $m): ?><span><?= bat_hhmm($m) ?></span><?php endforeach; ?></dd></div>
                   <?php endforeach; ?>
                 </dl>
                 <?= dr_text('pages.pa-plats.boat.text', 'p') ?>

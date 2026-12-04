@@ -19,7 +19,7 @@ if (cms_lang() === 'en') $dag = $S['dagar'][(int)date('w')] . ' ' . date('j') . 
 $H = dr_hours_now();
 $site = dr_site(); $sv = dr_site_sv();
 
-// Båten: tiderna visas bara under perioden (from–to, MM-DD).
+// Båten: texterna i pages.pa-plats.boat, tiderna ur tidtabellerna (Mer → Tidtabeller, includes/batar.php).
 $bat = (array)dr_get("$p.boat");
 // Nästa båt (includes/batar.php, assets/js/batar.js): visas överst när en båt går i dag eller i morgon.
 require_once __DIR__ . '/includes/batar.php';
@@ -31,7 +31,7 @@ if (!dr_is_live() && preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/', (string)($_
   $batSkillnad = $vald->getTimestamp() - $nuTid->getTimestamp();
   $nuTid = $vald;
 }
-$nastaBat = [bat_nasta($bat, 0, $nuTid), bat_nasta($bat, 1, $nuTid)];
+$nastaBat = [bat_nasta(0, $nuTid), bat_nasta(1, $nuTid)];
 $nuOrd = ['sv' => 'nu', 'en' => 'now', 'de' => 'jetzt'][cms_lang()] ?? 'now';
 
 // Händer i dag (includes/handelser.php, assets/js/handelser.js): sommarprogrammet från CMS:et (Mer → Sommarprogram).
@@ -43,7 +43,7 @@ $hIdag = handelser_dag($hProg, $nuTid->format('Y-m-d'), $hT);
 $hImorgon = handelser_dag($hProg, $nuTid->modify('+1 day')->format('Y-m-d'), $hT);
 $hNu = (int)$nuTid->format('G') * 60 + (int)$nuTid->format('i');
 $hKvar = array_filter($hIdag, fn($h) => $h['start'] !== null && $h['slutMin'] > $hNu);
-$batNu = isset($bat['from'], $bat['to']) && oppet_i_period((string)$bat['from'], (string)$bat['to'], date('Y-m-d'));
+$batNu = bat_idag($nuTid->format('Y-m-d'));
 
 // Sparat platsnummer: texterna i den lilla rutan som ersätter sökningen (assets/js/min-plats.js).
 $PT = ['sv' => ['din' => 'Din plats', 'visa' => 'Visa på kartan', 'byt' => 'Byt plats'],
@@ -92,7 +92,7 @@ $ikoner = [
 
   <?php if ($nastaBat[0] || $nastaBat[1] || isset($_GET['edit'])): ?>
   <section class="nasta-bat" aria-labelledby="nasta-bat-rubrik"<?= $nastaBat[0] || $nastaBat[1] ? '' : ' hidden' ?>
-    data-batar="<?= h(json_encode(['from' => $bat['from'] ?? null, 'to' => $bat['to'] ?? null, 'rows' => $bat['rows'] ?? [], 'extra' => $bat['extra'] ?? null], JSON_UNESCAPED_UNICODE)) ?>"
+    data-batar="<?= h(json_encode(bat_dagar($nuTid))) ?>"
     data-texter="<?= h(json_encode(['text' => (string)dr_get("$p.boat.next.text"), 'note' => (string)dr_get("$p.boat.next.note"), 'nu' => $nuOrd, 'skillnad' => $batSkillnad], JSON_UNESCAPED_UNICODE)) ?>">
     <div class="wrap">
       <?= dr_text("$p.boat.next.title", 'h2', ' id="nasta-bat-rubrik"') ?>
@@ -175,8 +175,8 @@ $ikoner = [
         <?= dr_text("$p.boat.title", 'h2', ' id="bat-rubrik"') ?>
         <?php if ($batNu): ?>
         <dl>
-          <?php foreach ((array)($bat['rows'] ?? []) as $r => $row): ?>
-          <div><?= dr_text("$p.boat.rows.$r.0", 'dt') ?><dd<?= dr_attr("$p.boat.rows.$r.1") ?>><?php foreach (preg_split('/\s+/', trim(dr_t("$p.boat.rows.$r.1"))) as $tid): ?><span><?= $tid ?></span><?php endforeach; ?></dd></div>
+          <?php foreach ([0, 1] as $r): ?>
+          <div><?= dr_text("$p.boat.rows.$r.0", 'dt') ?><dd data-cms-module="tidtabeller"><?php foreach (bat_avgangar($r, $nuTid->format('Y-m-d')) as $m): ?><span><?= bat_hhmm($m) ?></span><?php endforeach; ?></dd></div>
           <?php endforeach; ?>
         </dl>
         <?= dr_text("$p.boat.text", 'p') ?>
