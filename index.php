@@ -76,7 +76,7 @@ $timme = (int)date('G');
       <div class="kort-lista rulla">
         <?php foreach ((array)dr_get("$p.stays.cards") as $i => $c): $page = (string)($c['page'] ?? ''); if (!$finns($page)) continue; $c_ = "$p.stays.cards.$i";
           $bild = !empty($c['image']) ? "$c_.image" : dr_page_image_path($page);
-          $pris = (int)(dr_get("pages.$page.price") ?? 0); ?>
+          $pris = dr_kortpris($page); ?>
         <a class="kort" href="<?= h(dr_url($page)) ?>">
           <?= $bild === null ? '' : ($bild === "$c_.image" ? dr_img($bild, '', true, '(max-width: 700px) 80vw, 320px') : dr_img_from("$c_.image", $bild, '', true, '(max-width: 700px) 80vw, 320px')) ?>
           <span class="rad"><?= isset($c['name']) ? dr_text("$c_.name", 'b') : '<b>' . dr_crumb_name($page) . '</b>' ?>

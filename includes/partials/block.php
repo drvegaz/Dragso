@@ -71,7 +71,7 @@ $rubrik = ($s['title'] ?? '') !== '' || ($edit && $typ !== 'fallbar');
   <div class="kort-lista"<?= $rows('pages') ?>>
     <?php $usedKort = []; foreach ((array)($s['pages'] ?? []) as $j => $page): $page = (string)$page; if (!$finnsSida($page) && !$edit) continue;
       $bild = dr_page_image_path($page, $usedKort); if ($bild) $usedKort[] = dr_img_key((string)dr_get($bild));
-      $pris = (int)(dr_get("pages.$page.price") ?? 0); ?>
+      $pris = dr_kortpris($page); ?>
     <a class="kort" href="<?= h(dr_url($page)) ?>"<?= $row($j) ?>>
       <?php if ($bild): ?><?= dr_img($bild, '', true, '(max-width: 700px) 100vw, 300px') ?><?php endif; ?>
       <span class="rad"><b><?= dr_crumb_name($page) ?></b><?php if ($pris > 0): ?><span class="pris"><?= dr_price($pris, "pages.$page.price") ?></span><?php endif; ?></span>

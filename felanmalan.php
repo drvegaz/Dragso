@@ -20,6 +20,7 @@ const DR_FEL_VAD = ['dusch' => 'Dusch', 'tvatt' => 'Tvättmaskin', 'tork' => 'To
 const DR_FEL_UTRUSTNING = [
   'o1' => ['Toalett', 'Dusch', 'Handfat', 'Bastu'],
   'o2' => ['Toalett', 'Dusch', 'Tvättmaskin', 'Torktumlare', 'Diskrum', 'Kök'],
+  'o3' => ['Dusch', 'Familjedusch'],   // Andreas 2026-12-04: duschar och familjedusch; munstyckena går ofta sönder
   'o4' => ['Toalett', 'Urinoar'],
   'c1' => ['Toalett', 'Dusch'],
   'c2' => ['Kök', 'Diskmaskin', 'Ugn'],
@@ -32,7 +33,8 @@ const DR_FEL_UTRUSTNING = [
 const DR_FEL_PROBLEM = [
   'Toalett' => ['Toalettpapper slut', 'Behöver städas', 'Något är trasigt'],
   'Urinoar' => ['Behöver städas', 'Något är trasigt'],
-  'Dusch' => ['Inget varmvatten', 'Kortläsarens lampa är svart', 'Behöver städas', 'Något är trasigt'],
+  'Dusch' => ['Inget varmvatten', 'Munstycket är trasigt', 'Kortläsarens lampa är svart', 'Behöver städas', 'Något är trasigt'],
+  'Familjedusch' => ['Inget varmvatten', 'Munstycket är trasigt', 'Kortläsarens lampa är svart', 'Behöver städas', 'Något är trasigt'],
   'Handfat' => ['Inget vatten', 'Behöver städas', 'Något är trasigt'],
   'Bastu' => ['Fungerar inte', 'Behöver städas', 'Något är trasigt'],
   'Tvättmaskin' => ['Kortläsarens lampa är svart', 'Luckan går inte att öppna', 'Behöver städas', 'Något är trasigt'],

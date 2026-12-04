@@ -234,8 +234,11 @@ Läget 2026-12-04 kväll (sessionen slutade här, Mattias bytte konto):
 ## Färre sidor (förslag 2026-12-04, väntar på Andreas)
 
 Från 72 sidor till cirka 46, så att gästen hittar lättare och Andreas har färre sidor att hålla aktuella (×3 språk, egna
-Google-titlar). Frågorna till Andreas ligger på /flytt: farre-sidor (OK på förslaget), qr-langa (skyltar/papper med långa
-adresser), priser-camping och grupper. Inget är gjort.
+Google-titlar). Frågorna till Andreas ligger på /flytt: farre-sidor (OK på förslaget) och qr-langa (skyltar/papper med långa
+adresser) är obesvarade. Gjort: Grupper och företag (2026-12-04), Inför ankomst samlad på På plats (2026-12-05, DR_SAMLAD).
+Andreas 2026-12-04: Priser camping står kvar som egen sida (många klick, han har sökmotoroptimerat den), utan länk från huvudsidan.
+Uthyrningen (2026-12-05): en sida enligt Claude Design-förslaget (kajak, kanot, SUP, trampbåt, vattencykel, cykel; motorbåt och
+bastuflotte med i listan men kvar som egna sidor). Väntar på Andreas svar på /flytt (uthyrning-*, havskajak, fiskepaket-extra).
 
 Underlag: `tools/flyttlista.json` (klick från Search Console på gamla sajten): startsidan ~58 800; Boka, Områdeskartan, Stugor och
 rum, Priser camping, Äventyrsminigolf, Aktiviteter och Bastuflotte > 1 300; ~35 sidor < 100.
@@ -249,7 +252,7 @@ rum, Priser camping, Äventyrsminigolf, Aktiviteter och Bastuflotte > 1 300; ~35
 - internet-access-wifi → pa-plats + en fråga
 
 **B. Samlingssidor med ankare**
-- camping ← priser-camping, platsstorlekar, for-eftersasong (2 800 klick på priser-camping: rubriken Priser högt upp och egen
+- camping ← platsstorlekar, for-eftersasong (priser-camping står kvar, Andreas 2026-12-04) (2 800 klick på priser-camping: rubriken Priser högt upp och egen
   beskrivning; eller låt den stå kvar, fråga priser-camping)
 - uthyrning ("Hyr båt och cykel") ← kajak, kanot, sup, trampbat, vattencykel, cykel (motorbat kvar: 844 klick, egna regler)
 - aventyrsminigolf ("Äventyrsminigolf och spel") ← biljardgolf, shuffleboard (QR `sb` → #shuffleboard)
@@ -460,3 +463,11 @@ pekas om. Efteråt: `tools/flyttlista.py --fran-json` (KEEP/QR/ERSATT), `tools/o
   hoppar inte på datorn), bilrutan är en strömbrytare, raden om hur djup platsen måste vara står i listan med länk till
   Platsstorlekar. Mobilen: knapparna på en rad som sveps i sidled, längd/bil på en rad (+74 px i stället för +174), efter
   sökningen fälls formuläret ihop till datumfältet och "Husvagn · 8 m + bil · 2 vuxna [Ändra]". Blinkande prickar provades och togs bort (störande). Byte husvagn↔husbil: en kopia fälls ihop vid den gamla knappen medan lådan fälls ut vid den nya.
+- 2026-12-05: Andreas svar på /flytt genomförda (`tools/andreas-svar-in.php`, lokalt och testsidan): minigolf 80/60 kr, Monark,
+  för- och eftersäsongsplatser 2027 på Obokningsbara platser, sen ankomst 22:00 + hör av er efter stängning, sidfoten utan Inför
+  ankomst och Gäddsafari. Inga "från"-priser på stugorna (dr_kortpris, stugsidan "beror på datumen"); zonerna och tältplatserna
+  visar från–till (price + priceTo, dr_zon_pris) när båda finns, annars "se pris i bokningen" (frågan zonpriser till Andreas).
+  Inför ankomst är en hopfälld ruta överst på På plats (#ankomst öppnar den); /infor-ankomst → /pa-plats#ankomst (301),
+  /ankomst → /pa-plats (302). Felanmälan: Östra 3 har Dusch och Familjedusch, "Munstycket är trasigt". Svar till Andreas om
+  statistiken och engelskan i Google på /flytt. Lösenordet till one.com som Andreas skrev på /flytt är borttaget ur svar.json.
+  Skarpt vid bytet: kör andreas-svar-in.php.

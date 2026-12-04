@@ -7,7 +7,7 @@ header('Content-Type: application/xml; charset=utf-8');
 $base = rtrim(config()['site_url'], '/');
 $langs = cms_languages_all();
 require __DIR__ . '/includes/site.php';
-$pages = array_diff(array_map(fn($f) => $f === 'index.php' ? '' : basename($f, '.php'), array_keys(config()['pages'])), DR_HIDDEN_PAGES, array_merge(...array_values(DR_GRUPPER)));   // samlade på /grupper
+$pages = array_diff(array_map(fn($f) => $f === 'index.php' ? '' : basename($f, '.php'), array_keys(config()['pages'])), DR_HIDDEN_PAGES, array_merge(...array_values(DR_GRUPPER)), array_keys(DR_SAMLAD));   // samlade på /grupper och andra sidor
 echo "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\" xmlns:xhtml=\"http://www.w3.org/1999/xhtml\">\n";
 foreach ($pages as $page) {
   $path = dr_sidor()[$page]['path'] ?? $page;   // flyttade sidor har kvar sin gamla adress

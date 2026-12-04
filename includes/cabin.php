@@ -105,7 +105,8 @@ $tag360 = '<span class="tag360" aria-hidden="true">360°</span>';
       </section>
     </div>
     <aside class="aside" aria-label="<?= dr_t('ui.book') ?> – <?= dr_t("$p.title") ?>">
-      <p class="price"><?= dr_t('ui.perNight') ?><b><?= ($c['price'] ?? 0) ? dr_price((int)$c['price'], "$p.price") : dr_t('ui.priceInBooking') ?></b></p>
+      <?php // Inget "från"-pris (Andreas 2026-12-05): priset beror på datumen och syns i kalendern och bokningen. ?>
+      <p class="price"><?= dr_t('ui.perNight') ?><b<?= dr_attr('ui.priceDates') ?>><?= dr_t('ui.priceDates') ?></b></p>
       <?= dr_rows("$p.facts.rows", 'quick') ?>
       <?php if (!empty($c['bookByPhone'])): ?>
       <a class="btn btn-boka" href="<?= h(dr_tel((string)dr_get('contact.phone'))) ?>"<?= dr_attr('ui.bookByPhone') ?>><?= dr_t('ui.bookByPhone') ?></a>

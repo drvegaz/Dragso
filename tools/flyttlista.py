@@ -41,6 +41,7 @@ ERSATT = {
     "kontakta-oss": "Resten av gamla texten var formulär, knappar och en kartbild. Kontakt har nytt formulär och karta finns på Hitta hit.",
     "grim": "Engelska versionen av Skattjakt (/skattjakt). Texten blir den engelska översättningen, /en/skattjakt.",
     "stugsviterteman":"Temana står på Stugsviter. PDF:en (områdeskartan 2018) leder till senaste kartan.",
+    "infor-ankomst": "Samlad på På plats (rutan Inför ankomst, /pa-plats#ankomst), Andreas 2026-12-04.",
 }
 QR = {"ankomst-pa-dragso", "returnofgrim", "aktiviteter/sommarprogram", "shuffleboard", "bastuflotte", "baddsoffa"}
 # Andreas kortlänkar (Pretty Links) i QR-koder: dragso.se/<kod>. Alla ska finnas kvar med exakt samma adress.

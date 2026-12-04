@@ -99,6 +99,51 @@ $ikoner = [
     </div>
   </section>
 
+  <?php // Inför ankomst (Andreas 2026-12-04: bara På plats; länken i bokningsbekräftelsen och /ankomst går hit). Texterna ligger kvar
+  // i pages.infor-ankomst (med översättningarna); /infor-ankomst skickas hit (#ankomst öppnar rutan, assets/js/site.js).
+  // Stängd visar rutan incheckningstiden och raden om sen ankomst, så att den inte tar plats för den som redan är här.
+  $ia = 'pages.infor-ankomst';
+  if (is_array(dr_get($ia))): ?>
+  <section class="wrap paplats-ankomst" aria-label="<?= h(dr_t("$ia.title")) ?>">
+    <details id="ankomst"<?= isset($_GET['edit']) ? ' open' : '' ?>>
+      <summary>
+        <span class="eyebrow"<?= dr_attr("$ia.title") ?>><?= dr_t("$ia.title") ?></span>
+        <span class="ankomst-kort"><?= dr_text('pages.hitta-hit.arrival.rows.0.0', 'b') ?> <?= dr_text('pages.hitta-hit.arrival.rows.0.1') ?>
+          <span class="ankomst-sent"><?= dr_text("$ia.times.title") ?></span></span>
+        <svg class="ankomst-pil" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </summary>
+      <div class="ankomst-fallt">
+        <div class="ankomst-tider">
+          <div><?= dr_text('pages.hitta-hit.arrival.rows.0.0', 'span', ' class="eyebrow"') ?><?= dr_text('pages.hitta-hit.arrival.rows.0.1', 'b') ?><?= dr_text("$ia.times.note") ?></div>
+          <?php if (($idag = dr_hours_today()) !== ''): ?>
+          <div data-cms-module="oppettider"><?= dr_text("$ia.times.label", 'span', ' class="eyebrow"') ?><b><?= h($idag) ?></b></div>
+          <?php endif; ?>
+          <div class="sent"><p><?= dr_text("$ia.times.title", 'b') ?><?= dr_text("$ia.times.text") ?></p></div>
+        </div>
+        <div class="ankomst-steg">
+          <?= dr_text("$ia.steps.title", 'h2') ?>
+          <ol>
+            <?php $steg = (array)dr_get("$ia.steps.items"); foreach ($steg as $i => $s): $s_ = "$ia.steps.items.$i"; ?>
+            <li><span class="nr" aria-hidden="true"><?= $i + 1 ?></span>
+              <div><?= dr_text("$s_.name", 'b') ?><?= dr_text("$s_.text", 'p') ?>
+              <?php if ($i === array_key_last($steg)): // sista steget: platssöket står överst på sidan ?>
+              <a class="ankomst-till-sok" href="#plats"<?= dr_attr("$ia.steps.sub") ?>><?= dr_t("$ia.steps.sub") ?> ↑</a>
+              <?php endif; ?></div>
+            </li>
+            <?php endforeach; ?>
+          </ol>
+        </div>
+        <p class="ankomst-lankar">
+          <a href="<?= h(dr_url('hitta-hit')) ?>"<?= dr_attr("$ia.route.title") ?>><?= dr_t("$ia.route.title") ?> →</a>
+          <?php foreach ((array)dr_get("$ia.know.items") as $i => $k): $page = (string)($k['page'] ?? ''); if (!$finns($page) || $page === 'pa-plats') continue; ?>
+          <a href="<?= h(dr_url($page)) ?>"><?= isset($k['label']) ? dr_text("$ia.know.items.$i.label") : dr_crumb_name($page) ?> →</a>
+          <?php endforeach; ?>
+        </p>
+      </div>
+    </details>
+  </section>
+  <?php endif; ?>
+
   <?php if ($nastaBat[0] || $nastaBat[1] || isset($_GET['edit'])): ?>
   <section class="nasta-bat" aria-labelledby="nasta-bat-rubrik"<?= $nastaBat[0] || $nastaBat[1] ? '' : ' hidden' ?>
     data-batar="<?= h(json_encode(bat_dagar($nuTid))) ?>"

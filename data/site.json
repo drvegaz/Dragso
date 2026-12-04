@@ -40,7 +40,9 @@
         "floorPlan": "Planlösning",
         "close": "Stäng",
         "prevPhoto": "Föregående bild",
-        "nextPhoto": "Nästa bild"
+        "nextPhoto": "Nästa bild",
+        "priceRange": "från {fran} till {till} kr",
+        "priceDates": "beror på datumen"
     },
     "nav": [
         {
@@ -363,7 +365,7 @@
                         "page": "aventyrsminigolf",
                         "name": "Äventyrsminigolf",
                         "note": "18 hål",
-                        "value": "70 kr"
+                        "value": "80 kr"
                     },
                     {
                         "page": "biljardgolf",
@@ -942,35 +944,40 @@
                         "color": "rod",
                         "bookable": false,
                         "price": 0,
-                        "text": "Direkt vid havet. Går bara att få vid ankomst eller byte under vistelsen, i mån av plats."
+                        "text": "Direkt vid havet. Går bara att få vid ankomst eller byte under vistelsen, i mån av plats.",
+                        "priceTo": 0
                     },
                     {
                         "name": "Lila zon",
                         "color": "lila",
                         "bookable": true,
                         "price": 260,
-                        "text": "Direkt vid vattnet eller med havsutsikt, främst på västra sidan. Nytt för 2026: lila platser vid vattnet även på östra sidan."
+                        "text": "Direkt vid vattnet eller med havsutsikt, främst på västra sidan. Nytt för 2026: lila platser vid vattnet även på östra sidan.",
+                        "priceTo": 0
                     },
                     {
                         "name": "Blå zon",
                         "color": "bla",
                         "bookable": true,
                         "price": 260,
-                        "text": "Utspridd över hela ön, nära servicehusen eller med större ytor."
+                        "text": "Utspridd över hela ön, nära servicehusen eller med större ytor.",
+                        "priceTo": 0
                     },
                     {
                         "name": "Grön zon",
                         "color": "gron",
                         "bookable": true,
                         "price": 260,
-                        "text": "Två områden: sydöstra delen nära receptionen och nordöstra sidan av ön."
+                        "text": "Två områden: sydöstra delen nära receptionen och nordöstra sidan av ön.",
+                        "priceTo": 0
                     },
                     {
                         "name": "Orange zon",
                         "color": "orange",
                         "bookable": true,
                         "price": 0,
-                        "text": "Mindre platser för mindre husvagnar och husbilar."
+                        "text": "Mindre platser för mindre husvagnar och husbilar.",
+                        "priceTo": 0
                     }
                 ]
             },
@@ -986,7 +993,8 @@
                 "imageAlt": "Person på en brygga ute vid klipporna",
                 "name": "Tältplatser",
                 "short": "Små och stora tältplatser. Du väljer tältplats i bokningen.",
-                "price": 230
+                "price": 230,
+                "priceTo": 0
             },
             "more": {
                 "title": "Bra att veta om campingplatserna",
@@ -1120,11 +1128,11 @@
                 "rows": [
                     [
                         "Vuxna och barn från 12 år",
-                        "70 kr"
+                        "80 kr"
                     ],
                     [
                         "Barn under 12 år",
-                        "50 kr"
+                        "60 kr"
                     ],
                     [
                         "Båda banorna, barn / vuxen",
@@ -1205,7 +1213,7 @@
                     {
                         "id": "aventyrsminigolf",
                         "page": "aventyrsminigolf",
-                        "tag": "18 hål · 70 kr",
+                        "tag": "18 hål · 80 kr",
                         "name": "Äventyrsminigolf",
                         "text": "Karlskronas världsarv i miniatyr, med Kungsholms fort och Repslagarbanan.",
                         "image": "assets/img/minigolf.jpg",
@@ -1328,8 +1336,8 @@
                         "page": "aventyrsminigolf",
                         "topic": "land",
                         "name": "Äventyrsminigolf",
-                        "value": "70 kr",
-                        "text": "18 hål, Karlskronas världsarv i miniatyr. Barn under 12 år 50 kr.",
+                        "value": "80 kr",
+                        "text": "18 hål, Karlskronas världsarv i miniatyr. Barn under 12 år 60 kr.",
                         "image": "",
                         "imageAlt": ""
                     },
@@ -3769,7 +3777,7 @@
                 {
                     "id": "a275d8f9",
                     "title": "Incheckningstider",
-                    "body": "Incheckningstiden är tidigast kl. 15.00.\nAnkomster senare än 16:30 skall meddelas under låg och mellansäsong.\nAlla ankomster senare än 20:00 skall meddelas under hög och peaksäsong.\nTänk på att stugor alltid måste vara betalda innan tillträde ges, det går bra att betala vid ankomst enligt våra öppettider för sen bokning.\nVid sent bokat och ankomst efter stängning kan betalning ske via Swish efter överenskommelse med receptionen för att få tillträde till enheten."
+                    "body": "Incheckningstiden är tidigast kl. 15.00.\nAnkomster senare än 16:30 skall meddelas under låg och mellansäsong.\nAlla ankomster senare än 22:00 skall meddelas under hög och peaksäsong.\nKommer ni efter att receptionen har stängt? Hör av er i förväg, så berättar vi hur ni gör.\nTänk på att stugor alltid måste vara betalda innan tillträde ges, det går bra att betala vid ankomst enligt våra öppettider för sen bokning.\nVid sent bokat och ankomst efter stängning kan betalning ske via Swish efter överenskommelse med receptionen för att få tillträde till enheten."
                 },
                 {
                     "id": "abde3298",
@@ -4284,7 +4292,7 @@
                     "id": "a898c596-t",
                     "type": "text",
                     "title": "Cykla in till stan",
-                    "body": "Cykeln är det perfekta sättet att ta sig in till Karlskrona centrum. Det går en cykelväg hela vägen, och det är bara cirka 3 km till stadskärnan.\n\nVi har 20 cyklar för uthyrning, av märket Crescent med 3 växlar, korg fram och pakethållare bak."
+                    "body": "Cykeln är det perfekta sättet att ta sig in till Karlskrona centrum. Det går en cykelväg hela vägen, och det är bara cirka 3 km till stadskärnan.\n\nVi har 20 cyklar för uthyrning, av märket Monark, med korg fram och pakethållare bak."
                 },
                 {
                     "id": "a898c596-p",
@@ -4432,15 +4440,15 @@
                 {
                     "id": "af315904-p",
                     "type": "pris",
-                    "title": "Säsongsplatser 2026, grön och blå zon",
+                    "title": "För- och eftersäsongsplatser 2027, grön och blå zon",
                     "rows": [
                         [
-                            "Försäsong 1/4–13/6 2026",
-                            "7 500 kr"
+                            "Försäsong 24/3–19/6 2027",
+                            "8 000 kr"
                         ],
                         [
-                            "Eftersäsong 22/8–12/10 2026",
-                            "5 500 kr"
+                            "Eftersäsong 21/8–11/10 2027",
+                            "6 000 kr"
                         ],
                         [
                             "El",
@@ -5977,8 +5985,8 @@
                     {
                         "page": "aventyrsminigolf",
                         "name": "Äventyrsminigolf",
-                        "value": "70 kr",
-                        "text": "18 hål, Karlskronas världsarv i miniatyr. Barn under 12 år 50 kr."
+                        "value": "80 kr",
+                        "text": "18 hål, Karlskronas världsarv i miniatyr. Barn under 12 år 60 kr."
                     },
                     {
                         "page": "bastuflotte",
@@ -6447,9 +6455,6 @@
                         "page": "sportfiske"
                     },
                     {
-                        "page": "gaddsafari"
-                    },
-                    {
                         "page": "friskvard"
                     },
                     {
@@ -6525,9 +6530,6 @@
                 "items": [
                     {
                         "page": "hitta-hit"
-                    },
-                    {
-                        "page": "infor-ankomst"
                     },
                     {
                         "page": "ankomst-pa-dragso"

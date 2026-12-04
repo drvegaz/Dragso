@@ -102,7 +102,7 @@ $zoner = (array)dr_get('pages.camping.zones.list');
             <?php elseif ($fran): ?><?= dr_img_from("$s_.image", $fran, '', true, '(max-width: 700px) 100vw, 400px') ?><?php endif; ?>
             <?php if ($f['storlek']): ?><?= dr_text("{$f['storlek']}.1", 'span', ' class="storlek"') ?><?php endif; ?>
           </span>
-          <span class="rad"><?= dr_text("$s_.name", 'b') ?><span class="pris"><?= (int)($s['price'] ?? 0) > 0 ? dr_price((int)$s['price'], "$s_.price") : dr_t('ui.priceInBooking') ?></span></span>
+          <span class="rad"><?= dr_text("$s_.name", 'b') ?></span><?php // inget "från"-pris (Andreas 2026-12-05) ?>
           <?= dr_text("$s_.text", 'span', ' class="stuga-text"') ?>
           <span class="stuga-fakta">
             <?php if ($f['baddar']): ?><span><?= dr_t("{$f['baddar']}.0") ?>: <?= dr_t("{$f['baddar']}.1") ?></span><?php endif; ?>
@@ -129,12 +129,12 @@ $zoner = (array)dr_get('pages.camping.zones.list');
           <?php foreach ($zoner as $z => $zon): $z_ = "pages.camping.zones.list.$z"; ?>
           <li><span class="zonprick z-<?= h((string)($zon['color'] ?? '')) ?>" aria-hidden="true"></span>
             <span><?= dr_text("$z_.name", 'b') ?><?= dr_text("$z_.text", 'small') ?></span>
-            <span class="pris"><?= empty($zon['bookable']) ? dr_t('ui.notBookable') : ((int)($zon['price'] ?? 0) > 0 ? dr_price((int)$zon['price'], "$z_.price") : dr_t('ui.priceInBooking')) ?></span></li>
+            <span class="pris"><?= empty($zon['bookable']) ? dr_t('ui.notBookable') : dr_zon_pris($zon, $z_) ?></span></li>
           <?php endforeach; ?>
           <?php if (dr_get('pages.camping.tent.name')): // tältplatserna sist i listan (Andreas 2026-12-04) ?>
           <li><svg class="zonprick zon-talt" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1 .5 15h15L8 1Zm0 7.5L10.5 15h-5L8 8.5Z" fill="currentColor" fill-rule="evenodd"/></svg>
             <span><?= dr_text('pages.camping.tent.name', 'b') ?><?= dr_text('pages.camping.tent.short', 'small') ?></span>
-            <span class="pris"><?= (int)dr_get('pages.camping.tent.price') > 0 ? dr_price((int)dr_get('pages.camping.tent.price'), 'pages.camping.tent.price') : dr_t('ui.priceInBooking') ?></span></li>
+            <span class="pris"><?= dr_zon_pris((array)dr_get('pages.camping.tent'), 'pages.camping.tent') ?></span></li>
           <?php endif; ?>
         </ul>
         <?php if (dr_get("$p.campingPart.sizes.title")): // platsstorlekarna syns före bokningen (Andreas 2026-12-04) ?>

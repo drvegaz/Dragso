@@ -261,6 +261,11 @@ därifrån. Ny sida: lägg till filen + `pages.<namn>` i site.json + raderna i b
     (rutan Bil på platsen, ?bil=0 utan; Andreas), Hitta din plats, sparade platsen på På plats och sidan Platsstorlekar
     visar storleken. Före sökningen visar Lediga platser campingplatserna som räcker direkt (utan bokningen). Datumen väljs i
     ett fält med kalender (`assets/js/datumval.js`, alla sökformulär). Data ur PDF:en med `tools/platsstorlekar-in.php` (lokalt och testsidan; skarpt: config + skriptet vid bytet).
+  - **Priser och Inför ankomst** (Andreas 2026-12-04/05): inga "från"-priser på stugorna och rummet (`dr_kortpris()` i site.php,
+    stugsidan "Pris per natt: beror på datumen", ui.priceDates). Zonerna och tältplatserna visar från–till (`price` + `priceTo`,
+    `dr_zon_pris()`, ui.priceRange) när båda finns, annars "se pris i bokningen". Inför ankomst är samlad på På plats (`DR_SAMLAD`
+    i site.php, hopfälld ruta #ankomst med texterna i pages.infor-ankomst); /ankomst går till /pa-plats. `tools/andreas-svar-in.php`
+    (lokalt och testsidan; skarpt vid bytet).
   - **Grupper och företag** (2026-12-04): `grupper.php` samlar Konferens, Event, Friskvård, För föreningar, Seniorläger och Paket
     (`DR_GRUPPER` i site.php). Innehållet ligger kvar i pages.<sida>; sidfilerna är omdirigeringar (`includes/samlad.php`) och
     `dr_url()` ger /grupper#<sida>. Texter `tools/grupper-in.php`; 'grupper.php' i config (båda filerna). Skarpt vid bytet.

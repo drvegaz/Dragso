@@ -119,8 +119,7 @@ $visaFalt = fn(string $k) => isset($c[$k]) && ((string)$c[$k] !== '' || $edit);
     <?php if ($visaFalt('eyebrow')): ?><?= dr_text("$p.eyebrow", 'p', ' class="eyebrow"') ?><?php endif; ?>
     <?= dr_text("$p.title", 'h1') ?>
     <?php if ($visaFalt('lead')): ?><?= dr_text("$p.lead", 'p', ' class="lead"') ?><?php endif; ?>
-    <?php if ($mall === 'boende' && isset($c['price']) && ((int)$c['price'] > 0 || $edit)): ?>
-    <p class="mall-pris"><?= dr_price((int)$c['price'], "$p.price") ?> <span><?= h($T['perNatt']) ?></span></p>
+    <?php if ($mall === 'boende' && isset($c['price'])): // inget "från"-pris (Andreas 2026-12-05), bara knapparna ?>
     <p class="knapprad"><a class="btn btn-boka" href="<?= h(dr_url('boka')) ?>" data-stat="Boka"<?= dr_attr('ui.book') ?>><?= dr_t('ui.book') ?></a>
       <?php if ($kalender): ?><a class="btn btn-ljus" href="#lediga"><?= h($T['lediga']) ?></a><?php endif; ?></p>
     <?php endif; ?>
@@ -177,7 +176,7 @@ $visaFalt = fn(string $k) => isset($c[$k]) && ((string)$c[$k] !== '' || $edit);
       <section class="avsnitt mall-fler">
         <h2><?= h($T['fler']) ?></h2>
         <div class="kort-lista">
-          <?php $usedF = []; foreach ($fler as $pg): $bild = dr_page_image_path($pg, $usedF); if ($bild) $usedF[] = dr_img_key((string)dr_get($bild)); $pris = (int)(dr_get("pages.$pg.price") ?? 0); ?>
+          <?php $usedF = []; foreach ($fler as $pg): $bild = dr_page_image_path($pg, $usedF); if ($bild) $usedF[] = dr_img_key((string)dr_get($bild)); $pris = dr_kortpris($pg); ?>
           <a class="kort" href="<?= h(dr_url($pg)) ?>">
             <?php if ($bild): ?><?= dr_img($bild, '', true, '(max-width: 700px) 100vw, 300px') ?><?php endif; ?>
             <span class="rad"><b><?= dr_crumb_name($pg) ?></b><?php if ($pris > 0): ?><span class="pris"><?= dr_price($pris, "pages.$pg.price") ?></span><?php endif; ?></span>

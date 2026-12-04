@@ -68,3 +68,14 @@
     io.observe(el);
   });
 })();
+
+// En länk till en hopfälld ruta (<details id="…">, t.ex. /pa-plats#ankomst) öppnar den, också när adressen ändras på sidan.
+(() => {
+  const oppna = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const el = id && document.getElementById(id);
+    if (el && el.tagName === 'DETAILS' && !el.open) { el.open = true; el.scrollIntoView({ block: 'start' }); }
+  };
+  oppna();
+  window.addEventListener('hashchange', oppna);
+})();

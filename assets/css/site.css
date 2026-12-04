@@ -1515,6 +1515,32 @@ html { scroll-behavior: smooth; }
 :root[data-theme="dark"] .paplats-topp { --head-bg: #035a92; }
 
 .paplats-innehall { display: grid; gap: 24px; padding-block: 32px 72px; }
+/* Inför ankomst på På plats (Andreas 2026-12-04, förut egen sida): en hopfälld ruta under toppen. Stängd syns incheckningstiden
+   och "Kommer ni sent?"; öppen tiderna, de tre stegen och länkarna. Stilarna för tiderna och stegen är Inför ankomst-sidans. */
+.paplats-ankomst { padding-top: 20px; }
+.paplats-ankomst details { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+.paplats-ankomst summary { display: flex; align-items: center; gap: 8px 18px; flex-wrap: wrap; padding: 14px 20px; min-height: 52px; cursor: pointer; list-style: none; }
+.paplats-ankomst summary::-webkit-details-marker { display: none; }
+.paplats-ankomst summary .eyebrow { margin: 0; }
+.ankomst-kort { flex: 1 1 auto; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.ankomst-kort b { font-weight: 700; }
+.ankomst-sent { color: var(--muted); }
+.ankomst-sent::before { content: "·"; margin-right: 8px; }
+.ankomst-pil { flex: none; color: var(--link, var(--hav)); transition: transform .2s; }
+.paplats-ankomst details[open] .ankomst-pil { transform: rotate(180deg); }
+.paplats-ankomst summary:focus-visible { outline: 3px solid var(--hav); outline-offset: 2px; border-radius: var(--r-lg); }
+.ankomst-fallt { display: grid; gap: 22px; padding: 4px 20px 22px; }
+.ankomst-fallt .ankomst-steg h2 { font-size: 1.4rem; margin-bottom: 12px; }
+.ankomst-till-sok { display: inline-block; margin-top: 8px; font-weight: 700; }
+.ankomst-lankar { margin: 0; display: flex; flex-wrap: wrap; gap: 8px 22px; font-weight: 600; }
+.paplats-ankomst details { scroll-margin-top: 90px; }
+@media (max-width: 700px) {
+  .paplats-ankomst summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 12px 16px; }
+  .paplats-ankomst summary .ankomst-pil { grid-column: 2; grid-row: 1 / span 2; }
+  .ankomst-fallt { padding: 4px 14px 18px; }
+  .ankomst-sent { flex-basis: 100%; }
+  .ankomst-sent::before { content: none; }
+}
 .paplats-rad { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 24px; align-items: stretch; }
 .paplats-karta { position: relative; display: block; min-height: 300px; border-radius: var(--r-lg); overflow: hidden; color: #fff; text-decoration: none; }
 .paplats-karta img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .4s var(--ease); }

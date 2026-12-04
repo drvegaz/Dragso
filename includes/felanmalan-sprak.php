@@ -50,7 +50,7 @@ $texter = [
   'Tack! Receptionen har fått din felanmälan och tittar på det så snart vi kan.'
     => ['Thank you! Reception has received your report and will look at it as soon as we can.', 'Danke! Die Rezeption hat Ihre Meldung erhalten und kümmert sich so schnell wie möglich darum.'],
   // Vad gäller det?
-  'Toalett' => ['Toilet', 'Toilette'], 'Urinoar' => ['Urinal', 'Urinal'], 'Dusch' => ['Shower', 'Dusche'],
+  'Toalett' => ['Toilet', 'Toilette'], 'Urinoar' => ['Urinal', 'Urinal'], 'Dusch' => ['Shower', 'Dusche'], 'Familjedusch' => ['Family shower', 'Familiendusche'],
   'Handfat' => ['Wash basin', 'Waschbecken'], 'Bastu' => ['Sauna', 'Sauna'], 'Tvättmaskin' => ['Washing machine', 'Waschmaschine'],
   'Torktumlare' => ['Tumble dryer', 'Wäschetrockner'], 'Kök' => ['Kitchen', 'Küche'], 'Diskrum' => ['Washing-up room', 'Spülraum'],
   'Diskmaskin' => ['Dishwasher', 'Geschirrspüler'], 'Ugn' => ['Oven', 'Backofen'], 'Latrin' => ['Chemical toilet disposal', 'Chemietoiletten-Entsorgung'],
