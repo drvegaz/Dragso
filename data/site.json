@@ -1186,6 +1186,7 @@
             "top": {
                 "items": [
                     {
+                        "id": "bastuflotte",
                         "page": "bastuflotte",
                         "tag": "Året runt · upp till 11 pers",
                         "name": "Bastuflotte med badtunna",
@@ -1194,6 +1195,7 @@
                         "imageAlt": "Badtunna på bastuflotten i solnedgång"
                     },
                     {
+                        "id": "aventyrsminigolf",
                         "page": "aventyrsminigolf",
                         "tag": "18 hål · 70 kr",
                         "name": "Äventyrsminigolf",
@@ -1202,10 +1204,13 @@
                         "imageAlt": "Äventyrsminigolf med modeller av Karlskronas byggnader"
                     },
                     {
+                        "id": "motorbat",
                         "page": "motorbat",
                         "tag": "Upp till 50 hk",
                         "name": "Egen båt i skärgården",
-                        "text": "Hyr en motorbåt för dagen, från 1 390 kr."
+                        "text": "Hyr en motorbåt för dagen, från 1 390 kr.",
+                        "image": "",
+                        "imageAlt": ""
                     }
                 ]
             },
@@ -1241,6 +1246,7 @@
                 ],
                 "items": [
                     {
+                        "id": "kajak",
                         "page": "kajak",
                         "topic": "vatten",
                         "name": "Kajak",
@@ -1250,106 +1256,147 @@
                         "imageAlt": "Kajaker på fjärden"
                     },
                     {
+                        "id": "kanot",
                         "page": "kanot",
                         "topic": "vatten",
                         "name": "Kanot",
                         "value": "90 kr/tim",
-                        "text": "Linder-kanoter. Heldag 300 kr."
+                        "text": "Linder-kanoter. Heldag 300 kr.",
+                        "image": "",
+                        "imageAlt": ""
                     },
                     {
+                        "id": "sup",
                         "page": "sup",
                         "topic": "vatten",
                         "name": "SUP",
                         "value": "125 kr/tim",
-                        "text": "Fast eller uppblåsbar bräda. Heldag 350 kr."
+                        "text": "Fast eller uppblåsbar bräda. Heldag 350 kr.",
+                        "image": "",
+                        "imageAlt": ""
                     },
                     {
+                        "id": "trampbat",
                         "page": "trampbat",
                         "topic": "vatten",
                         "name": "Trampbåt",
                         "value": "350 kr/tim",
-                        "text": "För upp till fyra personer. Heldag 800 kr."
+                        "text": "För upp till fyra personer. Heldag 800 kr.",
+                        "image": "",
+                        "imageAlt": ""
                     },
                     {
+                        "id": "vattencykel",
                         "page": "vattencykel",
                         "topic": "vatten",
                         "name": "Vattencykel",
                         "value": "150 kr/tim",
-                        "text": "Singel, eller duo för 250 kr/tim."
+                        "text": "Singel, eller duo för 250 kr/tim.",
+                        "image": "",
+                        "imageAlt": ""
                     },
                     {
+                        "id": "motorbat",
                         "page": "motorbat",
                         "topic": "vatten",
                         "name": "Motorbåt",
                         "value": "från 1 390 kr",
-                        "text": "Aluminiumbåt upp till 50 hk. Bokas dagen innan."
+                        "text": "Aluminiumbåt upp till 50 hk. Bokas dagen innan.",
+                        "image": "",
+                        "imageAlt": ""
                     },
                     {
+                        "id": "bastuflotte",
                         "page": "bastuflotte",
                         "topic": "vatten",
                         "name": "Bastuflotte",
                         "value": "från 2 800 kr",
-                        "text": "Bastu och badtunna, 3 timmar för upp till 11 personer."
+                        "text": "Bastu och badtunna, 3 timmar för upp till 11 personer.",
+                        "image": "",
+                        "imageAlt": ""
                     },
                     {
+                        "id": "aventyrsminigolf",
                         "page": "aventyrsminigolf",
                         "topic": "land",
                         "name": "Äventyrsminigolf",
                         "value": "70 kr",
-                        "text": "18 hål, Karlskronas världsarv i miniatyr. Barn under 12 år 50 kr."
+                        "text": "18 hål, Karlskronas världsarv i miniatyr. Barn under 12 år 50 kr.",
+                        "image": "",
+                        "imageAlt": ""
                     },
                     {
+                        "id": "biljardgolf",
                         "page": "biljardgolf",
                         "topic": "land",
                         "name": "Biljardgolf",
                         "value": "70 kr",
-                        "text": "Golf i ståhöjd med biljardkö. Båda banorna 130 kr."
+                        "text": "Golf i ståhöjd med biljardkö. Båda banorna 130 kr.",
+                        "image": "",
+                        "imageAlt": ""
                     },
                     {
+                        "id": "shuffleboard",
                         "page": "shuffleboard",
                         "topic": "land",
                         "name": "Shuffleboard",
                         "value": "295 kr",
-                        "text": "På Havsvikens terrass, 55 minuter. Dart och beer pong 100 kr."
+                        "text": "På Havsvikens terrass, 55 minuter. Dart och beer pong 100 kr.",
+                        "image": "",
+                        "imageAlt": ""
                     },
                     {
+                        "id": "cykel",
                         "page": "cykel",
                         "topic": "land",
                         "name": "Cykel",
                         "value": "100 kr",
-                        "text": "Monark med korg, 4 timmar. Heldag 150 kr."
+                        "text": "Monark med korg, 4 timmar. Heldag 150 kr.",
+                        "image": "",
+                        "imageAlt": ""
                     },
                     {
+                        "id": "friskvard",
                         "page": "friskvard",
                         "topic": "land",
                         "name": "Friskvård",
                         "value": "friskvårdsbidrag",
-                        "text": "Paddla, fiska och träna för ditt friskvårdsbidrag, via Epassi och liknande appar."
+                        "text": "Paddla, fiska och träna för ditt friskvårdsbidrag, via Epassi och liknande appar.",
+                        "image": "",
+                        "imageAlt": ""
                     },
                     {
+                        "id": "sportfiske",
                         "page": "sportfiske",
                         "topic": "fiske",
                         "name": "Sportfiske",
                         "value": "",
-                        "text": "Ett av Sveriges största fiskecamp, med inriktning på gädda."
+                        "text": "Ett av Sveriges största fiskecamp, med inriktning på gädda.",
+                        "image": "",
+                        "imageAlt": ""
                     },
                     {
-                        "page": "gaddsafari",
-                        "topic": "fiske",
-                        "name": "Gäddsafari",
-                        "value": "250 kr",
-                        "text": "Guidad fisketur i skärgården på torsdagskvällar under sommaren. Förhandsbokas."
-                    },
-                    {
+                        "id": "skattjakt",
                         "page": "skattjakt",
                         "topic": "barn",
                         "name": "Skattjakt",
                         "value": "gratis för gäster",
-                        "text": "Kapten Grims skatt från 5 år, Ubbe och Smilla 3–7 år. Andra betalar 20 kr.",
+                        "text": "Jakten på Kapten Grims skatt, för barn från 5 år. Andra betalar 20 kr.",
                         "image": "assets/img/sidor/skattjakt/kapten-grims-skatt.jpg",
                         "imageAlt": "Skattkartan till Kapten Grims skatt"
                     },
                     {
+                        "id": "ubbe-och-smilla",
+                        "page": "skattjakt",
+                        "topic": "barn",
+                        "name": "Ubbes och Smillas skattmysterium",
+                        "value": "gratis för gäster",
+                        "text": "Hitta de försvunna bilderna runt om på ön och lös mysteriet. För barn 3–7 år, andra betalar 20 kr.",
+                        "image": "assets/img/sidor/skattjakt/ubbe-och-smillas-skattmysterium.jpg",
+                        "imageAlt": "Karta över Dragsö med Ubbe och Smilla"
+                    },
+                    {
+                        "id": "sommarprogram",
                         "page": "sommarprogram",
                         "topic": "barn",
                         "name": "Sommarprogram och Kids Club",
@@ -2950,7 +2997,7 @@
                 {
                     "id": "a03fce1b",
                     "title": "Bastuflotte med badtunna i Karlskrona",
-                    "body": "Bokningsbar året runt\n\nNjut av en värmande bastu och badtunna i Karlskrona skärgård. Hyr vår fina bastuflotte med familj, vänner eller företaget och njut av doften av vedeldad bastu tillsammans med den friska havsbrisen. Bastuflotten ligger belägen vid brygga på Dragsö för enkel åtkomst och parkeringsmöjlighet. Kombinera ert bastubad med boende eller andra aktiviteter såsom gäddsafari, konferens och restaurangbesök."
+                    "body": "Bokningsbar året runt\n\nNjut av en värmande bastu och badtunna i Karlskrona skärgård. Hyr vår fina bastuflotte med familj, vänner eller företaget och njut av doften av vedeldad bastu tillsammans med den friska havsbrisen. Bastuflotten ligger belägen vid brygga på Dragsö för enkel åtkomst och parkeringsmöjlighet. Kombinera ert bastubad med boende eller andra aktiviteter såsom konferens och restaurangbesök."
                 },
                 {
                     "id": "a8eefe69",
@@ -4717,7 +4764,7 @@
         "konferens": {
             "title": "Konferens",
             "seoTitle": "Konferens i Karlskrona med unik aktivitet för ert företag.",
-            "summary": "Dragsö i Karlskrona är den perfekta mötesplatsen för konferens för ert företag. Gäddsafari som konferensaktivitet kombinerat med måltider.",
+            "summary": "Dragsö i Karlskrona är den perfekta mötesplatsen för konferens för ert företag, med aktiviteter och måltider.",
             "image": "assets/img/sidor/konferens/01.jpg",
             "imageAlt": "Konferens, bild 1",
             "sections": [
@@ -4743,10 +4790,6 @@
                         ],
                         [
                             "Med övernattning: lokal en dag, en natt, fika, lunch och trerätters middag med kaffe/te",
-                            "Be om offert"
-                        ],
-                        [
-                            "Med övernattning och gäddsafari som aktivitet",
                             "Be om offert"
                         ]
                     ],
@@ -4781,7 +4824,7 @@
                 {
                     "id": "a3f4ac99",
                     "title": "Aktiviteter",
-                    "body": "Gäddfiske från båt är vår specialitet!Få ett välförtjänt avbrott från er konferens och kombinera er vistelse hos oss med aktiviteter så som Gäddsafari. Gäddsafari är en fisketävling mellan konferensdeltagarna där man delar upp sig i lag om fyra. Varje lag blir tilldelat en egen motorbåt där man tillsammans med fiskeguiderna åker ut för att fiska gädda. I slutet av tävlingen koras vinnarna och det hålls prisutdelning.\nDenna typ av aktivitet är vi unika med i Sverige.\nVi har även andra aktiviteter så som äventyrsminigolf, teambuilding, dryckesprovning, jacuzzi, m.m."
+                    "body": "Få ett välförtjänt avbrott från er konferens och kombinera er vistelse hos oss med aktiviteter som äventyrsminigolf, teambuilding, dryckesprovning och jacuzzi."
                 }
             ],
             "gallery": [
@@ -4839,7 +4882,7 @@
                 {
                     "id": "adcdd204",
                     "title": "Aktiviteter",
-                    "body": "Gäddfiske från båt är vår specialitet!Få ett välförtjänt avbrott från er konferens och kombinera er vistelse hos oss med aktiviteter så som Gäddsafari. Gäddsafari är en fisketävling mellan konferensdeltagarna där man delar upp sig i lag om fyra. Varje lag blir tilldelat en egen motorbåt där man tillsammans med fiskeguiderna åker ut för att fiska gädda. I slutet av tävlingen koras vinnarna och det hålls prisutdelning.\nDenna typ av aktivitet är vi unika med i Sverige.\nVi har även andra aktiviteter så som äventyrsminigolf, teambuilding, dryckesprovning, jacuzzi, m.m."
+                    "body": "Få ett välförtjänt avbrott från er konferens och kombinera er vistelse hos oss med aktiviteter som äventyrsminigolf, teambuilding, dryckesprovning och jacuzzi."
                 }
             ],
             "gallery": [
@@ -5003,7 +5046,7 @@
                 {
                     "id": "a212a9f2",
                     "title": "Här på Dragsö erbjuder vi populära",
-                    "body": "friskvårdsaktiviteter.\n\nBastuflotte med badtunna i Karlskrona\n\nBokningsbar året om!\n\nBokningsbar året runt\n\nNjut av en värmande bastu och badtunna i Karlskrona skärgård. Hyr vår fina bastuflotte med familj, vänner eller företaget och njut av doften av vedeldad bastu tillsammans med den friska havsbrisen. Bastuflotten ligger belägen vid brygga på Dragsö för enkel åtkomst och parkeringsmöjlighet. Kombinera ert bastubad med boende eller andra aktiviteter såsom gäddsafari, konferens och restaurangbesök."
+                    "body": "friskvårdsaktiviteter.\n\nBastuflotte med badtunna i Karlskrona\n\nBokningsbar året om!\n\nBokningsbar året runt\n\nNjut av en värmande bastu och badtunna i Karlskrona skärgård. Hyr vår fina bastuflotte med familj, vänner eller företaget och njut av doften av vedeldad bastu tillsammans med den friska havsbrisen. Bastuflotten ligger belägen vid brygga på Dragsö för enkel åtkomst och parkeringsmöjlighet. Kombinera ert bastubad med boende eller andra aktiviteter såsom konferens och restaurangbesök."
                 },
                 {
                     "id": "a314efa9",
@@ -5549,7 +5592,7 @@
                 {
                     "id": "a9dc5acc",
                     "title": "Aktiviteter",
-                    "body": "Gäddfiske från båt är vår specialitet!Vi erbjuder även aktiviteter hos oss på Dragsö Gäddsafari är vår specialitet. Gäddsafari är en fisketävling där man delar upp sig i lag om fyra. Varje lag blir tilldelat en egen motorbåt där man tillsammans med fiskeguiderna åker ut för att fiska gädda.I slutet av tävlingen koras vinnarna och det hålls prisutdelning. Denna typ av aktivitet är vi unika med i Sverige. Vi har även andra aktiviteter så som äventyrsminigolf, teambuilding."
+                    "body": "Vi erbjuder även aktiviteter hos oss på Dragsö, till exempel äventyrsminigolf och teambuilding."
                 }
             ],
             "gallery": [
@@ -5928,7 +5971,7 @@
                         "text": "Vid entrén, med utsikt över Killingaviken. Glass och fika i butiken."
                     }
                 ],
-                "note": "Mer att göra: biljardgolf 70 kr, SUP, trampbåt från 350 kr, vattencykel, cykel, sportfiske, gäddsafari, shuffleboard och skattjakt.",
+                "note": "Mer att göra: biljardgolf 70 kr, SUP, trampbåt från 350 kr, vattencykel, cykel, sportfiske, shuffleboard och skattjakt.",
                 "label": "Alla aktiviteter"
             },
             "day": {

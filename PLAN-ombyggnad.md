@@ -288,3 +288,20 @@ Frågorna står på /flytt (2026-12-04, fråga 12–23, `includes/flytt-plan.php
   för dagen. Skärgårdstrafiken visar dem (`includes/partials/tidtabeller.php`) i stället för de fyra textavsnitten. Flyttat med
   `tools/tidtabeller-in.php` (sv/en/de, lokalt och testsidan; ersätter batar-in.php). Vid bytet: lägg 'tidtabeller' i den skarpa
   config.php och kör tidtabeller-in.php (om testsidans innehåll inte flyttas över).
+- 2026-12-04: Lediga platser (Mattias): "i kväll"-länkarna (dörren på start, Boende, Över dagen) går till `/lediga-platser?ikvall`
+  och söker i natt direkt. Knapparna Dagen före / Nästa dag, tydlig ruta när inget är ledigt och lapp på kartan,
+  flera typer och kategorier kan väljas samtidigt (valen ligger kvar vid ny sökning). `boka-karta.js`, texter sv/en/de i
+  `includes/karta-sprak.php`. Uppladdat till testsidan.
+- 2026-12-04: I kväll (Andreas: minst två nätter, men under högsäsong öppnas en natt): söker en natt; är inget ledigt och
+  bokningen kräver minst N nätter söks N nätter direkt med raden "En natt går inte att boka de här datumen, så här visas N nätter."
+  Pilen Sök nästa dag i den röda rutan borttagen (Mattias). Uppladdat till testsidan.
+- 2026-12-04: Upplev (Andreas): Gäddsafari borta helt (kortet, sidan, sidfoten, Över dagens lista, Bastuflottens text; gamla adresser →
+  Sportfiske), "Ubbes och Smillas skattmysterium" som eget kort till Skattjakt, Skattjaktens kort bara om Kapten Grim. Andreas kunde
+  inte lägga till/ta bort kort: modulen `aktiviteter` (Mer → Aktiviteter) med knapp på sidan i redigeringsläget; korten har id så att
+  översättningarna följer med. `tools/aktiviteter-in.php` (sv/en/de, lokalt och testsidan), modulen påslagen i testsidans config.php.
+  Vid bytet: 'aktiviteter' i den skarpa config.php, gaddsafari-raderna bort där, kör aktiviteter-in.php.
+- 2026-12-04: Gäddsafarin bort också från Konferens (texten, sammanfattningen och prisraden "Med övernattning och gäddsafari"),
+  Event, För förening och Friskvård (Mattias), sv/en/de med `tools/gaddsafari-bort.php` (lokalt och testsidan; kör på skarpa vid bytet).
+  Gäddfisket med egen båt (Sportfiske, fiskepaketen, Friskvårds fisketext) är kvar.
+- 2026-12-04: Bild på nya aktivitetskort (Andreas kunde inte): korten får tomma image/imageAlt (`tools/aktiviteter-bildfalt.php`, lokalt och
+  testsidan; modulen för nya kort), och ett kort utan bild visar i redigeringsläget "+ Klicka för att lägga till bild". Kör skriptet på skarpa vid bytet.

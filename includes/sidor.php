@@ -19,7 +19,6 @@ return [
   'trampbat' => ['path' => 'trampbat', 'parent' => 'aktiviteter'],
   'jobba-hos-oss' => ['path' => 'kontakta-oss/jobba-hos-oss', 'parent' => 'kontakt'],
   'ordningsregler' => ['path' => 'information/ordningsregler', 'parent' => 'information'],
-  'gaddsafari' => ['path' => 'aktiviteter/gaddsafari', 'parent' => 'aktiviteter'],
   'biljardgolf' => ['path' => 'aktiviteter/biljardgolf', 'parent' => 'aktiviteter'],
   'for-eftersasong' => ['path' => 'camping-karlskrona/for-eftersasong', 'parent' => 'camping'],
   'uthyrning' => ['path' => 'aktiviteter/uthyrning', 'parent' => 'aktiviteter'],

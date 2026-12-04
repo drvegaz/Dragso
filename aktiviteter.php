@@ -5,18 +5,24 @@
 // och villkor; korten leder dit. Bilden är kortets egen eller sidans första (dr_page_image_path).
 // De gamla avsnitten (summer, rent, sauna, golf, terrace, more) ligger kvar i innehållet men visas inte här längre;
 // samma uppgifter står på aktiviteternas egna sidor. Under året läser pages.start.year (samma lista som startsidan).
-// Skript: assets/js/upplev.js (filtret).
+// Skript: assets/js/upplev.js (filtret). Korten läggs till, tas bort och flyttas i CMS:et (Mer → Aktiviteter, modulen
+// aktiviteter); i redigeringsläget visar knappen $aktKnapp vägen dit.
 declare(strict_types=1);
 require __DIR__ . '/includes/site.php';
 $p = 'pages.aktiviteter';
 $finns = fn(string $page) => $page !== '' && in_array($page, dr_pages(), true);
 $amnen = (array)dr_get("$p.all.topics");
+$aktKnapp = fn() => isset($_GET['edit']) ? '<p class="upplev-cms" data-cms-module="aktiviteter" data-cms-module-text="Kort läggs till, tas bort och flyttas under Aktiviteter i CMS:et (menyn Mer). Där väljer du också vilken sida kortet leder till och under vilket filter det visas. Namn, pris, text och bild ändrar du direkt här på sidan."><span class="btn btn-ljus">+ Lägg till, ta bort eller flytta aktiviteter</span></p>' : '';
 $used = [];
 // Kortets bild: egen, annars sidans första som inte redan visats.
 $bild = function (array $a, string $a_, string $sizes) use (&$used): string {
   if (!empty($a['image'])) { $used[] = dr_img_key((string)$a['image']); return dr_img("$a_.image", '', true, $sizes); }
   $fran = dr_page_image_path((string)($a['page'] ?? ''), $used);
-  if ($fran === null) return '<span class="upplev-utan-bild" aria-hidden="true"></span>';
+  // Ingen bild alls: i redigeringsläget en ruta som går att klicka på för att lägga till en (Andreas 2026-12-04).
+  if ($fran === null) return isset($_GET['edit'])
+    ? '<img class="upplev-utan-bild" src="data:image/svg+xml,' . rawurlencode('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400"><rect width="600" height="400" fill="#e6eef5"/><text x="300" y="215" font-family="sans-serif" font-size="34" font-weight="600" fill="#4b6478" text-anchor="middle">+ Klicka för att lägga till bild</text></svg>')
+      . '" alt="" data-cms-img="' . h("$a_.image") . '" data-cms-alt="' . h("$a_.imageAlt") . '">'
+    : '<span class="upplev-utan-bild" aria-hidden="true"></span>';
   $used[] = dr_img_key((string)dr_get($fran));
   return dr_img_from("$a_.image", $fran, '', true, $sizes);
 };
@@ -52,6 +58,7 @@ $bild = function (array $a, string $a_, string $sizes) use (&$used): string {
       </span>
     </a>
     <?php endforeach; ?>
+    <?= $aktKnapp() ?>
   </section>
 
   <section class="band" aria-labelledby="alla-rubrik">
@@ -78,6 +85,7 @@ $bild = function (array $a, string $a_, string $sizes) use (&$used): string {
         <?php endforeach; ?>
       </div>
       <?= dr_text("$p.all.note", 'p', ' class="upplev-tomt" hidden') ?>
+      <?= $aktKnapp() ?>
     </div>
   </section>
 

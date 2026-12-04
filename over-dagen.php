@@ -79,7 +79,7 @@ $finns = fn(string $page) => $page !== '' && in_array($page, dr_pages(), true);
       </ol>
       <p class="knapprad">
         <?php if ($finns((string)dr_get("$p.day.page"))): ?><a class="btn btn-boka" href="<?= h(dr_url((string)dr_get("$p.day.page"))) ?>"<?= dr_attr("$p.day.label") ?>><?= dr_t("$p.day.label") ?></a><?php endif; ?>
-        <span><?= dr_text("$p.day.note") ?> <?php if ($finns('lediga-platser')): ?><a href="<?= h(dr_url('lediga-platser')) ?>"<?= dr_attr("$p.day.sub") ?>><?= dr_t("$p.day.sub") ?></a><?php endif; ?></span>
+        <span><?= dr_text("$p.day.note") ?> <?php if ($finns('lediga-platser')): ?><a href="<?= h(dr_url('lediga-platser') . '?ikvall') ?>"<?= dr_attr("$p.day.sub") ?>><?= dr_t("$p.day.sub") ?></a><?php endif; ?></span>
       </p>
     </div>
   </section>

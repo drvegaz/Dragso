@@ -50,7 +50,7 @@ SHORT = ["HG", "TF", "FC1", "FC2", "FO1", "FO2", "FO3", "FO4", "FV1", "FV2", "FV
          "icj1", "review", "ankomst", "sb", "ba", "1", "c"]
 SKIP = {"test", "exempelsida", "footer", "360-2", "social-media"}   # sidor som inte är riktigt innehåll
 # Sidor som tagits bort med avsikt och inte ska flyttas (visas inte i listan). Adressen leder vidare enligt .htaccess.
-BORTTAGNA = {"husbaten"}   # såld 2026-12-02, /husbaten → /boende
+BORTTAGNA = {"husbaten", "aktiviteter/gaddsafari"}   # husbåten såld 2026-12-02 (→ /boende), gäddsafarin borta 2026-12-04 (→ sportfiske)
 
 
 def get(url, binary=False, retries=3):

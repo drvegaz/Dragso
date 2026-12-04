@@ -152,7 +152,7 @@ $zoner = (array)dr_get('pages.camping.zones.list');
         <?= dr_text("$p.motorhome.title", 'h2', ' id="husbil-rubrik"') ?>
         <?= dr_text('pages.stallplatser.lead', 'p', ' class="lead"') ?>
         <p class="knapprad">
-          <?php if ($finns('lediga-platser')): ?><a class="btn btn-boka" href="<?= h(dr_url('lediga-platser')) ?>"<?= dr_attr("$p.motorhome.label") ?>><?= dr_t("$p.motorhome.label") ?></a><?php endif; ?>
+          <?php if ($finns('lediga-platser')): ?><a class="btn btn-boka" href="<?= h(dr_url('lediga-platser') . '?ikvall') ?>"<?= dr_attr("$p.motorhome.label") ?>><?= dr_t("$p.motorhome.label") ?></a><?php endif; ?>
           <?php if ($finns('stallplatser')): ?><a class="btn btn-ljus" href="<?= h(dr_url('stallplatser')) ?>"<?= dr_attr("$p.motorhome.sub") ?>><?= dr_t("$p.motorhome.sub") ?></a><?php endif; ?>
         </p>
       </div>

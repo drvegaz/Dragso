@@ -558,10 +558,28 @@ body { margin: 0; }
 .sok-stang { position: absolute; top: 6px; right: 6px; width: 36px; height: 36px; border: 0; border-radius: 50%; background: none; font-size: 24px; color: var(--ink); cursor: pointer; }
 .sok-lista { display: grid; gap: 8px; max-height: min(72vh, 640px); overflow: auto; padding-right: 4px; }
 .sok-sum { margin: 0 0 4px; font-weight: 600; }
+.sok-dagar { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 8px; align-items: center;
+  background: var(--paper); padding-bottom: 6px; }
+.sok-dagar .sok-sum { grid-column: 1 / -1; order: -1; margin: 0; } .sok-dagar .sok-sum small { font-weight: 400; color: var(--muted); font-size: 0.9rem; margin-left: 6px; }
+.sok-dagar [data-dag="-1"] { justify-self: start; } .sok-dagar [data-dag="1"] { justify-self: end; }
+.sok-dagar button { font: 600 0.88rem var(--f-body); color: var(--ink); background: var(--surface); border: 1.5px solid var(--line); border-radius: 999px;
+  padding: 8px 12px; min-height: 40px; cursor: pointer; white-space: nowrap; }
+.sok-dagar button:hover:not(:disabled) { border-color: var(--ink); }
+.sok-dagar button:disabled { opacity: .4; cursor: default; }
+.sok-info { margin: 0; padding: 10px 14px; border-radius: var(--r); background: var(--hav-soft); color: var(--ink); font-size: 0.92rem; }
+.sok-tomt { border: 2px solid var(--rod); border-radius: var(--r); padding: 16px 18px; background: color-mix(in srgb, var(--rod) 7%, var(--surface)); }
+.sok-tomt b { display: block; font-size: 1.15rem; color: var(--ink); }
+.sok-tomt p { margin: 4px 0 0; color: var(--ink); }
+.sok-tom-karta { position: absolute; left: 50%; top: 16px; transform: translateX(-50%); margin: 0; padding: 10px 18px; border-radius: 999px;
+  background: var(--ink); color: var(--paper); font-weight: 600; box-shadow: 0 2px 10px rgb(0 0 0 / .2); pointer-events: none; max-width: calc(100% - 120px); text-align: center; }
+@media (min-width: 961px) { .sok-dagar { position: sticky; top: 0; z-index: 1; } }
+@media (max-width: 420px) { .sok-dagar button { padding: 8px 10px; font-size: 0.8rem; } }
 .sok-msg { color: var(--muted); padding: 24px 0; margin: 0; } .sok-fel { color: var(--rod); }
 .sok-pool { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; gap: 12px; align-items: center; text-align: left; width: 100%;
   font: inherit; color: var(--ink); background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--r); padding: 12px 14px; cursor: pointer; }
-.sok-pool:hover, .sok-pool.on { border-color: var(--ink); }
+.sok-pool:hover { border-color: var(--ink); }
+.sok-pool.on { border-color: var(--hav); background: var(--hav-soft); box-shadow: inset 0 0 0 1px var(--hav); }
+.sok-pool.on .sok-dot { box-shadow: 0 0 0 3px var(--paper), 0 0 0 5px var(--hav); }
 .sok-pool.av { cursor: default; opacity: .85; grid-template-columns: 14px minmax(0, 1fr); }
 .sok-pool.av .sok-lor { grid-column: 2; justify-self: start; }
 .sok-namn { display: grid; gap: 2px; } .sok-namn b { font-weight: 600; } .sok-namn small, .sok-pris small { color: var(--muted); font-size: 0.82rem; }
@@ -1891,3 +1909,6 @@ html { scroll-behavior: smooth; }
 .tidtabell .tabell tr.fran-dragso td small { color: inherit; }
 .tidtabell .tidtabell-priser td:first-child { font-weight: 400; min-width: 220px; }
 .tidtabell .prose p { margin: 0 0 6px; }
+
+/* Upplev i redigeringsläget: vägen till Mer → Aktiviteter (aktiviteter.php). */
+.upplev-cms { grid-column: 1 / -1; margin: 16px 0 0; }

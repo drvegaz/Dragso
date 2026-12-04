@@ -36,7 +36,7 @@ $timme = (int)date('G');
       <?= dr_text("$p.doors.title", 'h2', ' id="dorrar-rubrik" class="sr"') ?>
       <div class="dorr-lista">
         <?php foreach ((array)dr_get("$p.doors.items") as $i => $d): if (!$finns((string)($d['page'] ?? ''))) continue; $d_ = "$p.doors.items.$i"; ?>
-        <a class="dorr" href="<?= h(dr_url((string)$d['page'])) ?>">
+        <a class="dorr" href="<?= h(dr_url((string)$d['page']) . ($d['page'] === 'lediga-platser' ? '?ikvall' : '')) ?>">
           <?= dr_img("$d_.image", '', true, '(max-width: 700px) 100vw, 340px') ?>
           <span class="dorr-text">
             <?= dr_text("$d_.eyebrow", 'span', ' class="eyebrow"') ?>

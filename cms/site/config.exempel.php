@@ -16,7 +16,7 @@ return [
   'mail_from' => 'noreply@dragso.se',
   'smtp' => ['host' => '', 'port' => 587, 'user' => '', 'pass' => ''],
 
-  'modules' => ['banners', 'oppettider', 'sprak', 'formular', 'anvandare', 'statistik', 'karta', 'program', 'tidtabeller', 'hogtider', 'block', 'sidor'],
+  'modules' => ['banners', 'oppettider', 'sprak', 'formular', 'anvandare', 'statistik', 'karta', 'program', 'tidtabeller', 'aktiviteter', 'hogtider', 'block', 'sidor'],
   // Sidfilerna (sidväljaren i redigeringsläget och grupperna i översättningen).
   'pages' => [
     'index.php' => 'Startsida',
@@ -59,7 +59,6 @@ return [
     'trampbat.php' => 'Trampbåt',
     'jobba-hos-oss.php' => 'Jobba hos oss',
     'ordningsregler.php' => 'Ordningsregler',
-    'gaddsafari.php' => 'Gäddsafari',
     'biljardgolf.php' => 'Biljardgolf',
     'for-eftersasong.php' => 'För- och eftersäsong',
     'uthyrning.php' => 'Uthyrning',
@@ -136,7 +135,6 @@ return [
     'trampbat.php' => 'pages.trampbat',
     'jobba-hos-oss.php' => 'pages.jobba-hos-oss',
     'ordningsregler.php' => 'pages.ordningsregler',
-    'gaddsafari.php' => 'pages.gaddsafari',
     'biljardgolf.php' => 'pages.biljardgolf',
     'for-eftersasong.php' => 'pages.for-eftersasong',
     'uthyrning.php' => 'pages.uthyrning',

@@ -17,7 +17,7 @@ foreach ($sidor as $s) $sidNamn[$s] = (string)(load_site()['site']['pages'][$s][
   <?= brand_css() ?>
   *{box-sizing:border-box}
   body{margin:0;background:#F5F3EF;color:#1F2937;font:15px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif}
-  header{background:#404040;color:#fff}
+  header{background:#404040;color:#fff;position:sticky;top:0;z-index:20}
   header div{max-width:1400px;margin:0 auto;padding:12px 16px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
   header a{color:#fff}
   main{max-width:1400px;margin:0 auto;padding:20px 16px 120px;display:grid;gap:14px}
@@ -52,7 +52,7 @@ foreach ($sidor as $s) $sidNamn[$s] = (string)(load_site()['site']['pages'][$s][
   .bild.liten .pl{min-width:9px;width:9px;height:9px;padding:0;font-size:0;border:1.5px solid #fff}   /* utzoomat: prickar, numret syns vid hovring och inzoomat */
   .bild.liten .pl.vald{width:14px;height:14px}
   .bild.punktlage .pl{display:none}
-  .panel{background:#fff;border:1px solid #E4E0D9;border-radius:8px;padding:16px;display:grid;gap:12px;position:sticky;top:12px}
+  .panel{background:#fff;border:1px solid #E4E0D9;border-radius:8px;padding:16px;display:grid;gap:12px;position:sticky;top:58px}
   label{display:block;font-weight:600;font-size:14px;margin:0 0 4px}
   input[type=text],select,textarea{width:100%;height:38px;padding:0 10px;border:1px solid #CFC9BF;font:inherit;background:#fff;border-radius:4px}
   textarea{height:auto;min-height:90px;padding:8px 10px;resize:vertical}

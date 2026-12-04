@@ -37,7 +37,7 @@ SIDOR = {
     "aktiviteter/sommarprogram": ("sommarprogram", "aktiviteter"), "infor-ankomst": ("infor-ankomst", "hitta-hit"),
     "information/bokningsregler": ("bokningsregler", "information"), "kanot": ("kanot", "aktiviteter"),
     "trampbat": ("trampbat", "aktiviteter"), "kontakta-oss/jobba-hos-oss": ("jobba-hos-oss", "kontakt"),
-    "information/ordningsregler": ("ordningsregler", "information"), "aktiviteter/gaddsafari": ("gaddsafari", "aktiviteter"),
+    "information/ordningsregler": ("ordningsregler", "information"),   # gaddsafari borttagen 2026-12-04
     "aktiviteter/biljardgolf": ("biljardgolf", "aktiviteter"), "camping-karlskrona/for-eftersasong": ("for-eftersasong", "camping"),
     "aktiviteter/uthyrning": ("uthyrning", "aktiviteter"), "cykel": ("cykel", "aktiviteter"), "information": ("information", ""),
     "obokningsbara-platser": ("obokningsbara-platser", "camping"), "kajak": ("kajak", "aktiviteter"),

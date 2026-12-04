@@ -166,6 +166,9 @@ därifrån. Ny sida: lägg till filen + `pages.<namn>` i site.json + raderna i b
     (`display: contents`). **Lediga platser** = `/lediga-platser` (`lediga-platser.php`, för den som planerar): datum,
     karta med prickar, lista med pris, Boka (`boka-karta.js`). Inte i menyn; länkas från Boka/Camping/start (karta-cta),
     stugsidorna (`cabin.php`) och Hitta på området. `/boka-karta` och `/omradeskarta?arrival=…` skickas dit.
+    `?ikvall` = sök i natt direkt (länkarna "i kväll" på start, Boende, Över dagen, 2026-12-04). En natt först (högsäsong öppnar för
+    en natt, Andreas); är inget ledigt och bokningen säger "minst N nätter" söks N nätter direkt, med en rad om det. Dagen före / Nästa dag flyttar
+    vistelsen, inget ledigt = röd ruta och en lapp på kartan, typerna och kategorierna kan väljas flera samtidigt.
     Rubriker och knapptexter i `includes/karta-sprak.php` ('hitta', 'lediga'), inte i CMS:et (titeln för lediga läses från
     pages.lediga-platser om den finns). Knappen **Zoner** på kartan (`includes/partials/karta-zoner.php`) visar
     zonförklaringen och texten pages.omradeskarta.sections. Punkter med `kolla` visas inte. Animationerna och livet på ön
@@ -225,6 +228,19 @@ därifrån. Ny sida: lägg till filen + `pages.<namn>` i site.json + raderna i b
     (skärtorsdag–annandag med år), `{pask±N}` (dag från påskdagen; två i rad med – skrivs ihop) och `{paskar}`. Påsken i år t.o.m.
     annandagen, sedan nästa år; `?pask=2026` förhandsvisar (inte skarpt). Påsklov använder dem (`tools/pasklov-datum-in.php`, sv/en/de,
     testsidan; lokalt bara sv – lokala en saknade texterna). Görs på skarpa vid bytet. Hjälptexten nämner koderna.
+  - **Aktiviteter i CMS:et** (2026-12-04, Andreas kunde inte lägga till/ta bort): modulen `aktiviteter` (Mer → Aktiviteter,
+    `cms/site/modules/aktiviteter/`) styr listorna pages.aktiviteter.top.items och all.items (lägga till, ta bort, flytta, sida, ämne).
+    Korten har id (sidans namn), så översättningarna är `…items.@<id>.name`. Texter och bild ändras fortfarande på sidan; i ?edit
+    visar knappen "+ Lägg till, ta bort eller flytta aktiviteter" (data-cms-module) vägen. `tools/aktiviteter-in.php` gav id,
+    tog bort Gäddsafari och lade till Ubbes och Smillas skattmysterium (→ skattjakt), sv/en/de, lokalt och testsidan.
+    **Gäddsafarin finns inte längre** (Andreas 2026-12-04): sidan gaddsafari.php och raderna i config borta, /aktiviteter/gaddsafari
+    och /gaddsafari → /aktiviteter/sportfiske (301, efter blocket "# /Sidor från gamla sajten"), BORTTAGNA i flyttlista.py.
+    Bilderna i assets/img/sidor/gaddsafari ligger kvar (Sportfiske använder 02.jpg). Skarpt: lägg 'aktiviteter' i config.php,
+    ta bort gaddsafari-raderna där och kör aktiviteter-in.php vid bytet. `tools/gaddsafari-bort.php` tog bort gäddsafarin från Konferens
+    (också prisraden), Event, För förening och Friskvård (sv/en/de); gäddfisket med egen båt (Sportfiske, fiskepaketen) är kvar.
+    Kör det också på skarpa vid bytet.
+    Korten har alltid image/imageAlt (tomma utan egen bild; `tools/aktiviteter-bildfalt.php`, modulen gör det för nya), annars går
+    bilden inte att lägga till på sidan (editor.js byter bara fält som finns). Utan bild alls visar ?edit rutan "+ Klicka för att lägga till bild".
   - **Tidtabeller i CMS:et** (2026-12-04): modulen `tidtabeller` (Mer → Tidtabeller, `cms/site/modules/tidtabeller/`, site.json →
     tidtabeller: id, titel, from/to, intro, hallplats, turer [{namn, dagar alla|mf|helg}], rader [{stopp, tider[]}], priser [{celler[]}], text).
     Kalkylbladsredigering med inklistring från Excel. Skärgårdstrafiken ritar dem (`includes/partials/tidtabeller.php`, via textsida.php).

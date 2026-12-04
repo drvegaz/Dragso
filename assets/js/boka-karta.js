@@ -2,7 +2,11 @@
 // skriptet bara zoomen. Hämtar /api/sok.php och visar
 // - listan med kategorier: pris för hela vistelsen, antal lediga, eller varför det inte går (t.ex. "Lör-Lör"),
 // - de lediga platserna som prickar på kartan, i zonens färg. Klick på en prick visar platsen och Boka.
-// Typknapparna (Camping, Stugor, Rum) och klick på en kategori filtrerar kartan.
+// Typknapparna (Camping, Stugor, Rum) och klick på kategorier filtrerar kartan; flera kan väljas samtidigt (2026-12-04).
+// ?ikvall (länkarna "i kväll" på start, Boende, Över dagen) = sök i natt direkt. Dagen före / Nästa dag flyttar vistelsen
+// en dag. Inget ledigt = en tydlig ruta (pilarna ovanför tar en till nästa dag).
+// I kväll söker en natt (under högsäsong öppnar campingen för en natt, Andreas 2026-12-04). Är inget ledigt och bokningen
+// kräver minst N nätter söks N nätter direkt, en gång, med en rad om det.
 (() => {
   const root = document.querySelector('main.sok');
   if (!root) return;
@@ -39,8 +43,11 @@
   if (start < today) start = new Date(today.getFullYear() + 1, 6, 1);
   while (start.getDay() !== 6) start = addDays(start, 1);
   form.arrival.min = iso(today); form.arrival.max = iso(addDays(today, 395));
+  const ikvall = qs.has('ikvall') && !qs.get('arrival');
+  if (ikvall) start = today;
   form.arrival.value = qs.get('arrival') || iso(start);
-  form.departure.value = qs.get('departure') || iso(addDays(start, 7));
+  form.departure.value = qs.get('departure') || iso(addDays(start, ikvall ? 1 : 7));
+  root.dataset.ikvall = ikvall ? '1' : '';
   if (qs.get('adults')) form.adults.value = qs.get('adults');
   if (qs.get('childs')) form.childs.value = qs.get('childs');
   const syncMin = () => { form.departure.min = form.arrival.value ? iso(addDays(parse(form.arrival.value), 1)) : ''; };
@@ -50,19 +57,29 @@
   });
   syncMin();
 
-  let data = null, typ = '', only = null, seq = 0;
+  let data = null, seq = 0, info = '', ikvallKvar = ikvall;
+  const typer = new Set(), valda = new Set();   // valda typer och kategorier (tomt = allt)
 
   search = async () => {
     const q = new URLSearchParams(new FormData(form));
     history.replaceState(null, '', '?' + q);
     const my = ++seq;
     list.innerHTML = `<p class="sok-msg">${esc(t('soker'))}</p>`;
-    dots.innerHTML = ''; card.hidden = true; only = null;
+    dots.innerHTML = ''; card.hidden = true;   // valen ligger kvar (t.ex. vid Nästa dag)
     try {
       const r = await fetch('/api/sok.php?' + q);
       const j = await r.json();
       if (my !== seq) return;
       if (!r.ok) throw new Error(j.kod && T[j.kod] ? t(j.kod) : (j.fel || t('fel')));
+      if (ikvallKvar) {
+        ikvallKvar = false;
+        const min = Math.min(...j.pools.map((p) => +((p.reason || '').match(/minst\s+(\d+)\s+nätter/i) || [])[1] || Infinity));
+        if (j.nights === 1 && !j.pools.some((p) => p.price !== null) && min > 1 && min <= 7) {
+          form.departure.value = iso(addDays(parse(form.arrival.value), min)); syncMin();
+          info = t('minNatter', { n: min });
+          return search();
+        }
+      }
       data = j;
       root.querySelector('.sok-typer').hidden = false;
       render();
@@ -71,18 +88,35 @@
     }
   };
 
-  const visible = (p) => (!typ || p.type === typ) && (!only || p.id === only);
+  const avTyp = (p) => !typer.size || typer.has(p.type);
+  const visible = (p) => avTyp(p) && (!valda.size || valda.has(p.id));
+  // Flytta vistelsen n dagar (lika många nätter) och sök igen.
+  const flytta = (n) => {
+    const a = addDays(parse(form.arrival.value), n), d = addDays(parse(form.departure.value), n);
+    if (a < today) return;
+    form.arrival.value = iso(a); form.departure.value = iso(d); syncMin(); search();
+  };
 
   const render = () => {
     if (!data) return;
     const { arrival, departure } = data.q;
     const n = data.nights, nights = n === 1 ? t('natt1') : t('natter_n', { n });
-    const pools = data.pools.filter((p) => !typ || p.type === typ);
+    const pools = data.pools.filter(avTyp);
     const free = pools.filter((p) => p.price !== null).sort((a, b) => a.price - b.price);
     const no = pools.filter((p) => p.price === null);
-    let html = `<p class="sok-sum">${fmt(arrival)} – ${fmt(departure)} · ${nights} · ${esc(t('avLediga', { a: free.length, b: pools.length }))}</p>`;
+    const datum = `${fmt(arrival)} – ${fmt(departure)}`, forst = parse(arrival) <= today;
+    let html = `<div class="sok-dagar">
+      <button type="button" data-dag="-1"${forst ? ' disabled' : ''}><span aria-hidden="true">←</span> ${esc(t('dagenFore'))}</button>
+      <p class="sok-sum">${datum} · ${nights}<small>· ${esc(t('avLediga', { a: free.length, b: pools.length }))}</small></p>
+      <button type="button" data-dag="1">${esc(t('nastaDag'))} <span aria-hidden="true">→</span></button></div>`;
+    if (info) { html += `<p class="sok-info">${esc(info)}</p>`; info = ''; }
+    if (!free.length) {
+      const annat = typer.size && data.pools.some((p) => p.price !== null);
+      html += `<div class="sok-tomt" role="status"><b>${esc(t(annat ? 'ingetValt' : 'ingetLedigt', { d: datum }))}</b>
+        <p>${esc(t(annat ? 'tomtValt' : 'tomtText'))}</p></div>`;
+    }
     html += free.map((p) => `
-      <button type="button" class="sok-pool${only === p.id ? ' on' : ''}" data-id="${esc(p.id)}" aria-pressed="${only === p.id}">
+      <button type="button" class="sok-pool${valda.has(p.id) ? ' on' : ''}" data-id="${esc(p.id)}" aria-pressed="${valda.has(p.id)}">
         <span class="sok-dot z-${color(p)}" aria-hidden="true"></span>
         <span class="sok-namn"><b>${esc(tr(p.title))}</b>${p.sub ? `<small>${esc(tr(p.sub))}</small>` : ''}</span>
         <span class="sok-pris"><b>${kr(p.price)}</b><small>${esc(p.objects.length ? t('paKartan', { n: p.objects.length }) : t('ledigt'))}</small></span>
@@ -107,6 +141,10 @@
       `<button type="button" class="sok-prick z-${color(p)}" style="left:${o.x}%;top:${o.y}%" data-id="${esc(p.id)}" data-n="${esc(o.n)}"
         aria-label="${esc(t('plats'))} ${esc(o.n)}, ${esc(tr(p.title))}, ${kr(p.price)}"></button>`)).join('');
     mapBox.classList.toggle('har-urval', !!data);
+    let tom = mapBox.parentElement.querySelector('.sok-tom-karta');
+    const inga = !data.pools.some((p) => avTyp(p) && p.price !== null);
+    if (inga && !tom) { tom = document.createElement('p'); tom.className = 'sok-tom-karta'; mapBox.parentElement.appendChild(tom); }
+    if (tom) { tom.hidden = !inga; tom.textContent = t('kartaTom'); }
     fitDots();
   };
 
@@ -148,9 +186,12 @@
   };
 
   form.addEventListener('submit', (e) => { e.preventDefault(); if (form.arrival.value && form.departure.value) search(); });
+  // Typerna: Allt tömmer valet, de andra slås av och på var för sig (flera samtidigt).
   root.querySelectorAll('.sok-typer button').forEach((b) => b.addEventListener('click', () => {
-    typ = b.dataset.typ; only = null;
-    root.querySelectorAll('.sok-typer button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const v = b.dataset.typ;
+    if (!v) typer.clear(); else if (typer.has(v)) typer.delete(v); else typer.add(v);
+    for (const id of [...valda]) if (!avTyp(data.pools.find((p) => p.id === id) || {})) valda.delete(id);
+    root.querySelectorAll('.sok-typer button').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.typ ? typer.has(x.dataset.typ) : !typer.size)));
     render();
   }));
   list.addEventListener('click', (e) => {
@@ -161,9 +202,11 @@
       form.arrival.value = iso(d); form.departure.value = iso(addDays(d, 7)); syncMin(); search();
       return;
     }
+    const dag = e.target.closest('[data-dag]');
+    if (dag) { flytta(Number(dag.dataset.dag)); return; }
     const b = e.target.closest('.sok-pool[data-id]');
     if (!b) return;
-    only = only === b.dataset.id ? null : b.dataset.id;
+    if (valda.has(b.dataset.id)) valda.delete(b.dataset.id); else valda.add(b.dataset.id);
     render();
   });
   list.addEventListener('mouseover', (e) => {
@@ -276,5 +319,5 @@
     drag = null;
   });
 
-  if (search && (root.dataset.autosok !== '0' || new URLSearchParams(location.search).get('arrival'))) search();
+  if (search && (root.dataset.autosok !== '0' || root.dataset.ikvall || new URLSearchParams(location.search).get('arrival'))) search();
 })();

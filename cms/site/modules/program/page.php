@@ -13,7 +13,7 @@
   <?= brand_css() ?>
   *{box-sizing:border-box}
   body{margin:0;background:#F5F3EF;color:#1F2937;font:15px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif}
-  header{background:#404040;color:#fff}
+  header{background:#404040;color:#fff;position:sticky;top:0;z-index:20}
   header div{max-width:960px;margin:0 auto;padding:12px 16px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
   header a{color:#fff}
   main{max-width:960px;margin:0 auto;padding:24px 16px 120px;display:grid;gap:16px}
