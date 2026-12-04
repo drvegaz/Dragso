@@ -1,5 +1,5 @@
 <?php
-// Flytten av dragso.se: framsteg och frågor till Andreas (bara testsidan, kräver hemlig länk).
+// Flytten av dragso.se: framsteg och frågor till Andreas (bara testsidan; öppen sedan 2026-12-04, se flytt-access.php).
 // Plan och frågor: includes/flytt-plan.php. Svar: api/flytt.php (cms/storage/flytt/). Siffror: includes/flytt-status.json.
 declare(strict_types=1);
 require __DIR__ . '/includes/site.php';
@@ -18,7 +18,7 @@ foreach ($plan['fragor'] as $q) if (empty($svar[$q['id']]) && !empty($q['svar'])
 
 $punkter = array_merge(...array_column($plan['steg'], 'punkter'));
 $klara = count(array_filter($punkter, fn($p) => $p[0] === 'klar'));
-$besvarade = count(array_filter($plan['fragor'], fn($q) => trim((string)($svar[$q['id']]['text'] ?? '')) !== '' || !empty($svar[$q['id']]['filer'])));
+$besvarade = count(array_filter($plan['fragor'], fn($q) => !empty($q['klar']) || trim((string)($svar[$q['id']]['text'] ?? '')) !== '' || !empty($svar[$q['id']]['filer'])));
 $pct = fn($a, $b) => $b ? (int)round($a / $b * 100) : 0;
 $label = ['klar' => ['Klart', 'ok'], 'pagar' => ['Pågår', 'go'], 'nasta' => ['Nästa', 'next'], 'vantar' => ['Väntar på svar', 'wait'], 'bytet' => ['Vid bytet', 'later']];
 $tid = fn($t) => $t ? (new DateTimeImmutable($t))->setTimezone(new DateTimeZone('Europe/Stockholm'))->format('j/n H:i') : '';
@@ -83,6 +83,10 @@ h1 { font-size:clamp(2rem,5vw,2.8rem); } h2 { font-size:1.55rem; margin:52px 0 6
 .serp-d { font-size:.86rem; line-height:1.45; color:#4d5156; }
 .t-why { font-size:.9rem; color:var(--ink); margin:10px 0; }
 .q.titel h3 small { font:400 .85rem "Figtree",sans-serif; color:var(--muted); }
+.del-rubrik { margin:32px 0 6px; font-size:1.25rem; }
+details.besvarade { margin:28px 0 8px; border:1px solid var(--line); border-radius:12px; padding:4px 18px; background:#fff; }
+details.besvarade > summary { cursor:pointer; font-weight:700; font-size:1.1rem; padding:14px 0; }
+details.besvarade[open] > summary { border-bottom:1px solid var(--line); margin-bottom:12px; }
 footer { max-width:980px; margin:56px auto 0; padding:20px 20px 60px; color:var(--muted); font-size:.88rem; border-top:1px solid var(--line); }
 </style>
 </head>
@@ -103,9 +107,11 @@ footer { max-width:980px; margin:56px auto 0; padding:20px 20px 60px; color:var(
     <div class="tile"><b><span data-besvarade><?= $besvarade ?></span>/<?= count($plan['fragor']) ?></b><span>frågor besvarade</span><div class="bar"><i data-fbar style="width:<?= $pct($besvarade, count($plan['fragor'])) ?>%"></i></div></div>
   </div>
 
-  <h2 id="fragor">Frågor till dig</h2>
-  <p class="lead">Skriv svaret i rutan och tryck på Spara. Du kan ändra svaret när du vill. Skriv inga lösenord här.</p>
-  <?php foreach ($plan['fragor'] as $i => $q): $s = $svar[$q['id']] ?? []; $done = trim((string)($s['text'] ?? '')) !== '' || !empty($s['filer']); ?>
+  <?php
+  // Frågorna och titelförslagen: det som väntar på svar överst, det besvarade hopfällt under (Mattias 2026-12-04).
+  // Numren står kvar, så att "fråga 12" i stegen stämmer. En fråga som besvaras flyttas först när sidan laddas om.
+  $visaFraga = function (array $q, int $i) use ($svar, $tid): void {
+    $s = $svar[$q['id']] ?? []; $done = !empty($q['klar']) || trim((string)($s['text'] ?? '')) !== '' || !empty($s['filer']); ?>
   <section class="q<?= $done ? ' done' : '' ?>" data-id="<?= h($q['id']) ?>">
     <div class="q-head"><h3><?= $i + 1 ?>. <?= h($q['rubrik']) ?></h3><span class="chip <?= $done ? 'ok' : 'wait' ?>"><?= $done ? 'Besvarad' : 'Väntar på svar' ?></span></div>
     <p><?= h($q['text']) ?></p>
@@ -120,11 +126,8 @@ footer { max-width:980px; margin:56px auto 0; padding:20px 20px 60px; color:var(
       <span class="saved"><?= !empty($s['tid']) ? 'Senast ändrat av ' . h((string)$s['av']) . ' ' . h($tid($s['tid'])) : '' ?></span>
     </div>
   </section>
-  <?php endforeach; ?>
-
-  <h2 id="titlar">Förslag på Google-titlar</h2>
-  <p class="lead">Så här kan de stora sidorna se ut i Google. Förslagen bygger på vad folk söker på enligt Search Console. Tryck på <b>Använd förslaget</b> om det är bra, eller skriv din egen titel och text i rutan. Inget ändras på sajten förrän du har svarat. Efteråt ändrar du titlarna själv med knappen Google i redigeringsläget.</p>
-  <?php foreach (require __DIR__ . '/includes/titlar.php' as $t):
+  <?php };
+  $visaTitel = function (array $t) use ($svar, $tid): void {
     $id = 'titel-' . $t['sida']; $s = $svar[$id] ?? []; $done = trim((string)($s['text'] ?? '')) !== '';
     $pg = (array)dr_get('pages.' . $t['sida']);
     $pt = (string)($pg['title'] ?? '');   // samma regel som dr_head(): egen Google-titel, annars "Sidans titel – Dragsö Camping & Stugby"
@@ -146,7 +149,34 @@ footer { max-width:980px; margin:56px auto 0; padding:20px 20px 60px; color:var(
       <span class="saved"><?= !empty($s['tid']) ? 'Senast ändrat av ' . h((string)$s['av']) . ' ' . h($tid($s['tid'])) : '' ?></span>
     </div>
   </section>
-  <?php endforeach; ?>
+  <?php };
+  $avklarade = array_column(array_filter($plan['fragor'], fn($q) => !empty($q['klar'])), 'id');   // avklarade av Mattias svar
+  $besvarad = fn(string $id) => in_array($id, $avklarade, true) || trim((string)($svar[$id]['text'] ?? '')) !== '' || !empty($svar[$id]['filer']);
+  $titlar = require __DIR__ . '/includes/titlar.php';
+  $oppnaF = array_filter($plan['fragor'], fn($q) => !$besvarad($q['id']));
+  $oppnaT = array_filter($titlar, fn($t) => !$besvarad('titel-' . $t['sida']));
+  $antalBesvarade = count($plan['fragor']) - count($oppnaF) + count($titlar) - count($oppnaT);
+  ?>
+  <h2 id="fragor">Väntar på ditt svar<?= ($oppnaF || $oppnaT) ? ' (' . (count($oppnaF) + count($oppnaT)) . ')' : '' ?></h2>
+  <?php if ($oppnaF || $oppnaT): ?>
+  <p class="lead">Skriv svaret i rutan och tryck på Spara. Du kan ändra svaret när du vill. Skriv inga lösenord här.</p>
+  <?php foreach ($oppnaF as $i => $q) $visaFraga($q, $i); ?>
+  <?php if ($oppnaT): ?>
+  <h3 class="del-rubrik" id="titlar">Förslag på Google-titlar</h3>
+  <p class="lead">Så här kan de stora sidorna se ut i Google. Förslagen bygger på vad folk söker på enligt Search Console. Tryck på <b>Använd förslaget</b> om det är bra, eller skriv din egen titel och text i rutan. Inget ändras på sajten förrän du har svarat. Efteråt ändrar du titlarna själv med knappen Google i redigeringsläget.</p>
+  <?php foreach ($oppnaT as $t) $visaTitel($t); ?>
+  <?php endif; ?>
+  <?php else: ?>
+  <p class="lead">Allt är besvarat. Tack! Vi hör av oss om det kommer nya frågor.</p>
+  <?php endif; ?>
+
+  <?php if ($antalBesvarade): ?>
+  <details class="besvarade">
+    <summary>Besvarade (<?= $antalBesvarade ?>)</summary>
+    <?php foreach ($plan['fragor'] as $i => $q) if ($besvarad($q['id'])) $visaFraga($q, $i); ?>
+    <?php foreach ($titlar as $t) if ($besvarad('titel-' . $t['sida'])) $visaTitel($t); ?>
+  </details>
+  <?php endif; ?>
 
   <h2>Var vi är</h2>
   <p class="lead">Hela planen för flytten. Sidorna och bilderna stäms av i <a href="/flyttlista.html">flyttlistan</a>, som uppdateras allteftersom vi flyttar.</p>
@@ -159,7 +189,7 @@ footer { max-width:980px; margin:56px auto 0; padding:20px 20px 60px; color:var(
   </div>
   <?php endforeach; ?>
 </main>
-<footer>Siffrorna om sidor och bilder uppdaterades <?= h((string)($st['skapad'] ?? '')) ?>. Du är inloggad via din personliga länk som <?= h($user) ?>.</footer>
+<footer>Siffrorna om sidor och bilder uppdaterades <?= h((string)($st['skapad'] ?? '')) ?>. Dina svar sparas med namnet <?= h($user) ?>.</footer>
 <script>
 (() => {
   const qs = document.querySelectorAll('.q');
