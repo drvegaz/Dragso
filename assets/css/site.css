@@ -564,12 +564,6 @@ body { margin: 0; }
 .sok-form .sok-bil { grid-column: 5 / -1; grid-row: 2; display: flex; align-items: center; gap: 8px; margin-top: -4px; color: var(--ink); font-weight: 500; cursor: pointer; }
 .sok-form .sok-bil[hidden] { display: none; }
 .sok-form .sok-bil input { width: 20px; height: 20px; min-height: 0; padding: 0; accent-color: var(--falu); }
-/* Lediga platser: Ekipage och Längd först, sedan Datum (Andreas 2026-12-04). Bilrutan under fordonsfälten, hjälptexten bredvid. */
-.sok-form:has(.sok-ekipage) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 2.2fr) minmax(0, .7fr) minmax(0, .7fr) auto; }
-.sok-form:has(.sok-ekipage) .dv { grid-column: span 1; }
-.sok-ekipage select { width: 100%; }
-.sok-form:has(.sok-ekipage) .sok-bil { grid-column: 1 / 3; }
-.sok-form:has(.sok-ekipage) .sok-langd-hjalp { grid-column: 3 / -1; align-self: center; }
 .sok-langd-hjalp a { font-weight: 600; white-space: nowrap; }
 .sok-storlek { display: grid; gap: 2px; margin: 6px 0; font-size: 0.95rem; }
 .sok-storlek small { color: var(--muted); font-size: 0.8rem; line-height: 1.35; }
@@ -670,10 +664,8 @@ body { margin: 0; }
   .sok-form, .sok-form:has(.sok-langd) { grid-template-columns: 1fr 1fr; } .sok-form .btn, .sok-form .sok-langd { grid-column: 1 / -1; }
   .sok-form .sok-bil, .sok-langd-hjalp { grid-column: 1 / -1; grid-row: auto; }
   .sok-form .sok-langd ~ .btn { order: 1; }
-  .sok-form:has(.sok-ekipage) { grid-template-columns: 1fr 1fr; }
-  .sok-form:has(.sok-ekipage) .dv, .sok-form:has(.sok-ekipage) .sok-bil, .sok-form:has(.sok-ekipage) .sok-langd-hjalp { grid-column: 1 / -1; grid-row: auto; }
-  .sok-form:has(.sok-ekipage) .sok-langd { grid-column: auto; }
-  .sok-form .sok-ekipage, .sok-form .sok-langd { order: -2; } .sok-form .sok-bil, .sok-form .sok-langd-hjalp { order: -1; }
+  .sok-form.med-typ { grid-template-columns: 1fr 1fr; }
+  .sok-form.med-typ .dv { grid-column: 1 / -1; }
 }
 @media (max-width: 700px) {
   .sok-karta { max-height: 62vh; }
@@ -2137,4 +2129,39 @@ html { scroll-behavior: smooth; }
   .dv-manader { grid-template-columns: 1fr; }
   .dv-dag { height: 44px; }
   .dv-fot { position: sticky; bottom: 0; background: var(--surface); }
+}
+
+/* Lediga platser, Hur vill du bo? (Mattias 2026-12-04): valet överst som knappar (radioknappar), raden med längd och bil
+   bara för husvagn/husbil, sedan datum med dagspilar, gäster och Visa lediga. Ersätter Ekipage och typknapparna. */
+.sok-form.med-typ { grid-template-columns: minmax(0, 2.6fr) minmax(0, .7fr) minmax(0, .7fr) auto; row-gap: 16px; }
+.sok-form.med-typ .dv { grid-column: span 1; }
+.sok-typ { grid-column: 1 / -1; border: 0; margin: 0; padding: 0; min-width: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.sok-typ legend { padding: 0; margin-bottom: 6px; font-size: 0.85rem; font-weight: 600; color: var(--muted); }
+.sok-typ label { position: relative; display: block; cursor: pointer; }
+.sok-typ input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.sok-typ span { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px; border-radius: 999px; border: 1.5px solid var(--line);
+  background: var(--surface); color: var(--ink); font: 600 0.95rem var(--f-body); }
+.sok-typ label:hover span { border-color: var(--ink); }
+.sok-typ input:checked + span { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.sok-typ input:focus-visible + span { outline: 3px solid var(--hav); outline-offset: 2px; }
+.sok-fordon { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 20px; }
+.sok-fordon[hidden] { display: none; }
+.sok-fordon .sok-langd { min-width: 160px; }
+.sok-fordon .sok-bil { margin: 0 0 12px; }
+.sok-fordon .sok-langd-hjalp { flex: 1 1 260px; margin: 0 0 12px; }
+.dv-rad { display: flex; gap: 6px; align-items: stretch; }
+.dv-rad .dv-falt { flex: 1; min-width: 0; }
+.dv-dagpil { flex: none; width: 46px; border: 1px solid var(--line); border-radius: var(--r); background: var(--paper); color: var(--ink); font-size: 22px; line-height: 1; cursor: pointer; }
+.dv-dagpil:hover:not(:disabled) { border-color: var(--ink); }
+.dv-dagpil:disabled { opacity: .35; cursor: default; }
+.dv-dagpil:focus-visible { outline: 3px solid var(--hav); outline-offset: 1px; }
+.sok-sum-rad { margin: 0 0 10px; font-weight: 700; }
+.sok-sum-rad small { margin-left: 8px; font-weight: 400; color: var(--muted); font-size: 0.9rem; }
+@media (max-width: 700px) {
+  .sok-form.med-typ { grid-template-columns: 1fr 1fr; }
+  .sok-form.med-typ .dv { grid-column: 1 / -1; }
+  .sok-typ { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sok-typ span { justify-content: center; width: 100%; padding-inline: 8px; }
+  .sok-fordon .sok-langd { flex: 1 1 100%; }
+  .sok-fordon .sok-bil, .sok-fordon .sok-langd-hjalp { margin: 0; }
 }

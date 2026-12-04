@@ -450,3 +450,9 @@ pekas om. Efteråt: `tools/flyttlista.py --fran-json` (KEEP/QR/ERSATT), `tools/o
   först, sedan Datum; husvagn döljer husbilsplatserna (DR_BARA_HUSBIL: HUSBIL, HUSBILLI), tältplatserna döljs när ett ekipage
   eller en längd är vald, och "Går inte" säger varför (Bara för husbil / Bara för tält / för liten). Husbil: rutan Bil på
   platsen döljs och räknas inte (Mattias).
+- 2026-12-04 kväll (nytt konto): Lediga platser omgjord efter förslaget. "Hur vill du bo?" (Allt, Husvagn, Husbil, Tält, Stuga,
+  Rum; radioknappar `typ`, ?typ=, gamla ?ekipage= fungerar) ersätter Ekipage och typknapparna: husvagn = camping utan
+  husbilsplatser och tält, med längd och bil; husbil = camping utan tält, längd utan bil; tält, stuga, rum = bara de. Det som inte
+  passar valet döljs (inte under Går inte). Raden med längd syns bara för husvagn/husbil och räknar fram djupet. Dagspilarna sitter
+  i datumfältet (`data-dagpilar`, datumval.js skickar 'datumval-flytta'); listan har bara "3 av 5 lediga · 7 nätter". Kartan före
+  sökningen visar också stugor och rum (T.platser sort). karta-labb har kvar typknapparna och pilarna ovanför listan.

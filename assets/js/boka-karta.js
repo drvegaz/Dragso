@@ -71,34 +71,41 @@
 
   let data = null, seq = 0, info = '', ikvallKvar = ikvall;
   const typer = new Set(), valda = new Set();   // valda typer och kategorier (tomt = allt)
-  // Djupet platsen behöver: husvagnen/husbilen med drag + 2 m om bilen står på platsen (på tvären).
-  const fordon = () => +(form.langd?.value || 0);
-  const medBil = () => !!form.bil?.checked && form.ekipage?.value !== 'husbil';   // husbil: ingen bil på platsen
+  // Hur vill du bo? (Mattias 2026-12-04, radioknapparna typ på Lediga platser): ett val styr både filtret och fälten.
+  // husvagn: campingplatser utom husbilsplatserna (T.baraHusbil) och tält, längd + bil; husbil: campingplatser utom tält,
+  // längd utan bil; talt: tältplatserna; stuga, rum: de boendena; tomt = allt. karta-labb har typknapparna i stället.
+  const typ = () => form.querySelector('input[name="typ"]:checked')?.value || '';
+  const BARA_HUSBIL = T.baraHusbil || [];
+  const fordonTyp = () => typ() === 'husvagn' || typ() === 'husbil';
+  const talt = (p) => /^tält/i.test(p.title);
+  // Djupet platsen behöver: husvagnen/husbilen med drag + 2 m om bilen står på platsen (på tvären, bara husvagn).
+  const fordon = () => fordonTyp() ? +(form.langd?.value || 0) : 0;
+  const medBil = () => !!form.bil?.checked && typ() === 'husvagn';
   const langd = () => fordon() && fordon() + (medBil() ? 2 : 0);
   const passar = (o) => { const x = storlek(o.n), L = langd(); return !L || !x || x[0] >= L; };
-  // Husvagn eller husbil (Andreas 2026-12-04): husvagnar får inte husbilsplatserna (T.baraHusbil, kategorierna).
-  const ekipage = () => form.ekipage?.value || '';
-  const BARA_HUSBIL = T.baraHusbil || [];
-  const fordonsval = () => !!(langd() || ekipage());
-  const talt = (p) => /^tält/i.test(p.title);
-  // Tältplatserna (kategorierna "Tältplats …", numren 1, 2 … i bokningen) är inte för husvagn eller husbil, så de räknas
-  // inte när ett ekipage eller en längd är vald.
-  const objs = (p) => (fordonsval() && talt(p)) || (ekipage() === 'husvagn' && BARA_HUSBIL.includes(p.id)) ? [] : p.objects.filter(passar);
-  // Varför ett ledigt boende med platser på kartan inte passar ekipaget (eller null): tält, bara husbil, för liten.
-  const hinder = (p) => p.price === null || !p.objects.length ? null
-    : fordonsval() && talt(p) ? st('baraTalt')
-    : ekipage() === 'husvagn' && BARA_HUSBIL.includes(p.id) ? st('baraHusbil')
-    : !objs(p).length ? st('forLiten', { n: langd() }) : null;
+  const typPool = (p) => {
+    switch (typ()) {
+      case 'husvagn': return p.type === 'camping' && !talt(p) && !BARA_HUSBIL.includes(p.id);
+      case 'husbil': return p.type === 'camping' && !talt(p);
+      case 'talt': return p.type === 'camping' && talt(p);
+      case 'stuga': return p.type === 'stuga';
+      case 'rum': return p.type === 'rum';
+      default: return true;
+    }
+  };
+  const objs = (p) => p.objects.filter(passar);
+  // Ett ledigt boende med platser på kartan där ingen räcker för längden räknas som "går inte".
+  const hinder = (p) => p.price === null || !p.objects.length || objs(p).length ? null : st('forLiten', { n: langd() });
   const forLiten = (p) => !!hinder(p);
 
   search = async () => {
     const q = new URLSearchParams(new FormData(form));
-    if (!q.get('langd')) q.delete('langd');
-    if (!q.get('ekipage')) q.delete('ekipage');
+    if (!q.get('langd') || !fordonTyp()) q.delete('langd');
+    if (!q.get('typ')) q.delete('typ');
     q.delete('bil');
-    if (form.bil && !form.bil.checked) q.set('bil', '0');   // ikryssad är standard och syns inte i adressen
+    if (form.bil && !form.bil.checked && typ() === 'husvagn') q.set('bil', '0');   // ikryssad är standard och syns inte i adressen
     history.replaceState(null, '', '?' + q);
-    q.delete('langd'); q.delete('bil'); q.delete('ekipage');   // bokningen bryr sig inte om längden, den filtreras här
+    q.delete('langd'); q.delete('bil'); q.delete('typ');   // bokningen bryr sig inte om dem, de filtreras här   // bokningen bryr sig inte om längden, den filtreras här
     const my = ++seq;
     list.innerHTML = `<p class="sok-msg">${esc(t('soker'))}</p>`;
     dots.innerHTML = ''; card.hidden = true;   // valen ligger kvar (t.ex. vid Nästa dag)
@@ -117,14 +124,15 @@
         }
       }
       data = j;
-      root.querySelector('.sok-typer').hidden = false;
+      const typerEl = root.querySelector('.sok-typer');
+      if (typerEl) typerEl.hidden = false;
       render();
     } catch (e) {
       if (my === seq) list.innerHTML = `<p class="sok-msg sok-fel">${esc(e instanceof TypeError ? t('svarar') : e.message)}</p>`;
     }
   };
 
-  const avTyp = (p) => !typer.size || typer.has(p.type);
+  const avTyp = (p) => typPool(p) && (!typer.size || typer.has(p.type));
   const visible = (p) => avTyp(p) && (!valda.size || valda.has(p.id));
   // Flytta vistelsen n dagar (lika många nätter) och sök igen.
   const flytta = (n) => {
@@ -141,14 +149,16 @@
     const free = pools.filter((p) => p.price !== null && !forLiten(p)).sort((a, b) => a.price - b.price);
     const no = pools.filter((p) => p.price === null || forLiten(p));
     const datum = `${fmt(arrival)} – ${fmt(departure)}`, forst = parse(arrival) <= today;
-    let html = `<div class="sok-dagar">
+    // Med pilarna i datumfältet (data-dagpilar, Lediga platser) står bara sammanfattningen här; karta-labb har kvar pilarna.
+    let html = form.dataset.dagpilar !== undefined
+      ? `<p class="sok-sum sok-sum-rad" aria-live="polite">${esc(t('avLediga', { a: free.length, b: pools.length }))}<small>${nights}</small></p>`
+      : `<div class="sok-dagar">
       <button type="button" data-dag="-1" aria-label="${esc(t('dagenFore'))}" title="${esc(t('dagenFore'))}"${forst ? ' disabled' : ''}>‹</button>
       <p class="sok-sum" aria-live="polite">${datum}<small>${nights} · ${esc(t('avLediga', { a: free.length, b: pools.length }))}</small></p>
       <button type="button" data-dag="1" aria-label="${esc(t('nastaDag'))}" title="${esc(t('nastaDag'))}">›</button></div>`;
     if (info) { html += `<p class="sok-info">${esc(info)}</p>`; info = ''; }
-    if (langd()) html += `<p class="sok-info">${esc(st('raknas', { n: langd(), bil: medBil() ? st('medBil', { v: fordon() }) : '' }))}</p>`;
     if (!free.length) {
-      const annat = typer.size && data.pools.some((p) => p.price !== null);
+      const annat = (typer.size || typ()) && data.pools.some((p) => p.price !== null);
       html += `<div class="sok-tomt" role="status"><b>${esc(t(annat ? 'ingetValt' : 'ingetLedigt', { d: datum }))}</b>
         <p>${esc(t(annat ? 'tomtValt' : 'tomtText'))}</p></div>`;
     }
@@ -227,22 +237,25 @@
     return `<p class="sok-storlek"><b><span aria-hidden="true">📏</span> ${mat}</b>${x[3] ? `<small>* ${esc(st('sakerhet'))}</small>` : ''}${x[4] ? `<small>** ${esc(st('oregelbunden'))}</small>` : ''}</p>`;
   };
 
-  // Före sökningen (inga datum än): alla campingplatser på kartan (T.platser: [nr, x, y, färg, tält], ur områdeskartans
-  // platser), utom de som är för små för den valda längden. Kräver inget anrop till bokningen. Klick visar platsens storlek.
+  // Före sökningen (inga datum än): platserna och stugorna på kartan efter valet (T.platser: [nr, x, y, färg, sort], ur
+  // områdeskartans platser; sort camping, husbil, talt, stuga, rum), utan de som är för små för den valda längden. Kräver
+  // inget anrop till bokningen. Klick visar platsens storlek.
   const PL = T.platser || [];
+  const ordPlats = (sort) => sort === 'stuga' ? 'stuga' : sort === 'rum' ? 'rumEtt' : 'plats';
   const startText = list.querySelector('.sok-msg')?.textContent || '';   // "Välj datum och antal gäster …" från sidan
-  const forhandPts = () => PL.filter(([n, , , , tlt, husbil]) => !(fordonsval() && tlt) && !(ekipage() === 'husvagn' && husbil) && passar({ n }))
-    .map(([n, x, y, c]) => ({ n, x, y, c }));
+  const SORTER = { '': null, husvagn: ['camping'], husbil: ['camping', 'husbil'], talt: ['talt'], stuga: ['stuga'], rum: ['rum'] };
+  const forhandPts = () => PL.filter(([n, , , , sort]) => (!SORTER[typ()] || SORTER[typ()].includes(sort)) && passar({ n }))
+    .map(([n, x, y, c, sort]) => ({ n, x, y, c, sort }));
   forhand = () => {
     if (data || !PL.length) return;
     const pts = forhandPts();
     dots.innerHTML = pts.map((o) => `<button type="button" class="sok-prick forhand z-${o.c}" style="left:${o.x}%;top:${o.y}%" data-n="${esc(o.n)}"
-      aria-label="${esc(t('plats'))} ${esc(o.n)}"></button>`).join('');
-    list.innerHTML = `<p class="sok-info">${esc(langd() ? st('forhandAntal', { n: pts.length, l: langd() }) : st('forhandAlla', { n: pts.length }))}</p>
-      <p class="sok-msg">${esc(startText)}</p>`;
+      aria-label="${esc(t(ordPlats(o.sort)))} ${esc(o.n)}"></button>`).join('');
+    const rad = langd() ? st('forhandAntal', { n: pts.length, l: langd() }) : fordonTyp() ? st('forhandAlla', { n: pts.length }) : '';
+    list.innerHTML = (rad ? `<p class="sok-info">${esc(rad)}</p>` : '') + `<p class="sok-msg">${esc(startText)}</p>`;
     card.hidden = true;
     visaTips();
-    fitDots(langd() ? pts : []);
+    fitDots(typ() ? pts : []);
   };
   const visaForhand = (btn) => {
     const p = PL.find(([n]) => String(n) === btn.dataset.n);
@@ -251,8 +264,8 @@
     btn.classList.add('vald');
     card.innerHTML = `
       <button type="button" class="sok-stang" aria-label="${esc(t('stang'))}">×</button>
-      <p class="eyebrow"><span class="sok-dot z-${p[3]}"></span> ${esc(t('plats'))} ${esc(p[0])}</p>
-      ${storlekRad(p[0], { type: 'camping', title: p[4] ? 'Tält' : '' })}
+      <p class="eyebrow"><span class="sok-dot z-${p[3]}"></span> ${esc(t(ordPlats(p[4])))} ${esc(p[0])}</p>
+      ${storlekRad(p[0], { type: p[4] === 'stuga' || p[4] === 'rum' ? p[4] : 'camping', title: p[4] === 'talt' ? 'Tält' : '' })}
       <p class="sok-sub">${esc(st('forhandKort'))}</p>`;
     card.hidden = false;
     try { sessionStorage.setItem('dr-prick', '1'); } catch {}
@@ -286,18 +299,30 @@
   const nyLangd = () => {
     const u = new URL(location.href);
     if (fordon()) u.searchParams.set('langd', fordon()); else u.searchParams.delete('langd');
-    if (ekipage()) u.searchParams.set('ekipage', ekipage()); else u.searchParams.delete('ekipage');
-    if (form.bil && !form.bil.checked) u.searchParams.set('bil', '0'); else u.searchParams.delete('bil');
+    if (typ()) u.searchParams.set('typ', typ()); else u.searchParams.delete('typ');
+    u.searchParams.delete('ekipage');
+    if (form.bil && !form.bil.checked && typ() === 'husvagn') u.searchParams.set('bil', '0'); else u.searchParams.delete('bil');
+    visaFordon();
     history.replaceState(null, '', u);
-    for (const id of [...valda]) { const p = data?.pools.find((x) => x.id === id); if (p && forLiten(p)) valda.delete(id); }
+    for (const id of [...valda]) { const p = data?.pools.find((x) => x.id === id); if (p && (forLiten(p) || !avTyp(p))) valda.delete(id); }
     if (data) render(); else forhand();
   };
   form.langd?.addEventListener('change', nyLangd);
   form.bil?.addEventListener('change', nyLangd);
-  // Husbil (Mattias 2026-12-04): ingen bil på platsen, så rutan döljs och räknas inte.
-  const bilRuta = () => { const l = form.bil?.closest('label'); if (l) l.hidden = ekipage() === 'husbil'; };
-  form.ekipage?.addEventListener('change', () => { bilRuta(); nyLangd(); });
-  bilRuta();
+  // Fälten följer valet: längd för husvagn och husbil, bilrutan bara för husvagn (husbil har ingen bil på platsen), och
+  // raden under räknar fram hur djup platsen måste vara.
+  const fordonRad = root.querySelector('.sok-fordon'), krav = root.querySelector('.sok-krav');
+  const visaFordon = () => {
+    if (fordonRad) fordonRad.hidden = !fordonTyp();
+    const bil = form.bil?.closest('label');
+    if (bil) bil.hidden = typ() !== 'husvagn';
+    if (krav) krav.textContent = langd() ? st('krav', { n: langd() }) + (medBil() ? st('kravBil', { v: fordon() }) : '') + '.'
+      : typ() === 'husvagn' ? st('langdHjalp') : st('kravTom');
+  };
+  form.querySelectorAll('input[name="typ"]').forEach((r) => r.addEventListener('change', nyLangd));
+  visaFordon();
+  // Pilarna i datumfältet (assets/js/datumval.js) flyttar vistelsen en dag; efter en sökning söks det igen direkt.
+  form.addEventListener('datumval-flytta', () => { syncMin(); if (data) search(); else forhand(); });
   // Typerna: Allt tömmer valet, de andra slås av och på var för sig (flera samtidigt).
   root.querySelectorAll('.sok-typer button').forEach((b) => b.addEventListener('click', () => {
     const v = b.dataset.typ;

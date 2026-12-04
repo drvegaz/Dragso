@@ -4,15 +4,17 @@
 // ankomsten, andra avresan. Två månader bredvid varandra (i mobilen under varandra), måndag först.
 // Andra skript som ändrar datumen (t.ex. Nästa dag på Lediga platser) skickar händelsen 'datumval' på formuläret, så
 // skrivs fältet om. När gästen valt skickas 'change' på båda fälten och 'datumval-klar' på formuläret.
+// data-dagpilar på formuläret (Lediga platser, Mattias 2026-12-04): pilar ‹ › på var sida om fältet flyttar vistelsen en
+// dag (lika många nätter) och skickar 'datumval-flytta' på formuläret.
 (() => {
   const lang = (document.documentElement.lang || 'sv').slice(0, 2);
   const ALLA = {
     sv: { datum: 'Datum', valj: 'Välj datum', ankomst: 'Välj ankomstdag', avresa: 'Välj avresedag', rensa: 'Rensa', klar: 'Klar',
-      natt1: '1 natt', natter: '{n} nätter', forra: 'Förra månaden', nasta: 'Nästa månad', kalender: 'Välj ankomst och avresa', locale: 'sv-SE' },
+      natt1: '1 natt', natter: '{n} nätter', forra: 'Förra månaden', nasta: 'Nästa månad', kalender: 'Välj ankomst och avresa', dagFore: 'Dagen före', dagEfter: 'Nästa dag', locale: 'sv-SE' },
     en: { datum: 'Dates', valj: 'Choose dates', ankomst: 'Choose arrival date', avresa: 'Choose departure date', rensa: 'Clear', klar: 'Done',
-      natt1: '1 night', natter: '{n} nights', forra: 'Previous month', nasta: 'Next month', kalender: 'Choose arrival and departure', locale: 'en-GB' },
+      natt1: '1 night', natter: '{n} nights', forra: 'Previous month', nasta: 'Next month', kalender: 'Choose arrival and departure', dagFore: 'Previous day', dagEfter: 'Next day', locale: 'en-GB' },
     de: { datum: 'Datum', valj: 'Datum wählen', ankomst: 'Anreisetag wählen', avresa: 'Abreisetag wählen', rensa: 'Löschen', klar: 'Fertig',
-      natt1: '1 Nacht', natter: '{n} Nächte', forra: 'Vorheriger Monat', nasta: 'Nächster Monat', kalender: 'Anreise und Abreise wählen', locale: 'de-DE' },
+      natt1: '1 Nacht', natter: '{n} Nächte', forra: 'Vorheriger Monat', nasta: 'Nächster Monat', kalender: 'Anreise und Abreise wählen', dagFore: 'Vortag', dagEfter: 'Nächster Tag', locale: 'de-DE' },
   };
   const S = ALLA[lang] || ALLA.en;
   const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -29,12 +31,14 @@
     const id = 'dv' + ++nr;
     const la = fa.closest('label'), ld = fd.closest('label');
     // Fältet i stället för de två etiketterna (fälten flyttas in i det och blir dolda).
-    const box = document.createElement('div');
-    box.className = 'dv';
+    const box = document.createElement('div'), pilar = form.dataset.dagpilar !== undefined;
+    box.className = 'dv' + (pilar ? ' med-pilar' : '');
     box.innerHTML = `<span class="dv-etikett" id="${id}-e">${S.datum}</span>
+      <div class="dv-rad">${pilar ? `<button type="button" class="dv-dagpil" data-flytta="-1" aria-label="${S.dagFore}" title="${S.dagFore}">‹</button>` : ''}
       <button type="button" class="dv-falt" aria-haspopup="dialog" aria-expanded="false" aria-controls="${id}-p" aria-labelledby="${id}-e ${id}-v">
         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>
         <span id="${id}-v" class="dv-varde"></span></button>
+      ${pilar ? `<button type="button" class="dv-dagpil" data-flytta="1" aria-label="${S.dagEfter}" title="${S.dagEfter}">›</button>` : ''}</div>
       <div class="dv-pop" id="${id}-p" role="dialog" aria-label="${S.kalender}" hidden>
         <div class="dv-huvud"><button type="button" class="dv-pil" data-steg="-1" aria-label="${S.forra}">‹</button>
           <p class="dv-hjalp" aria-live="polite"></p>
@@ -51,8 +55,11 @@
     const sista = addDays(idag, 395);
     let a = '', d = '', hover = '', visad = null;   // visad = första månaden som visas
 
+    const pilFore = box.querySelector('[data-flytta="-1"]'), pilEfter = box.querySelector('[data-flytta="1"]');
     const text = () => {
-      if (!fa.value || !fd.value) { varde.textContent = S.valj; box.classList.add('tom'); return; }
+      const tomt = !fa.value || !fd.value;
+      if (pilFore) { pilFore.disabled = tomt || parse(fa.value) <= idag; pilEfter.disabled = tomt || parse(fd.value) >= sista; }
+      if (tomt) { varde.textContent = S.valj; box.classList.add('tom'); return; }
       box.classList.remove('tom');
       const n = natter(fa.value, fd.value);
       varde.innerHTML = `${kort(fa.value)} – ${kort(fd.value)} <small>${n === 1 ? S.natt1 : S.natter.replace('{n}', n)}</small>`;
@@ -114,6 +121,15 @@
     };
 
     knapp.addEventListener('click', () => (pop.hidden ? oppna() : stang()));
+    box.querySelectorAll('[data-flytta]').forEach((b) => b.addEventListener('click', () => {
+      if (!fa.value || !fd.value) return;
+      const n = Number(b.dataset.flytta), na = addDays(parse(fa.value), n), nd = addDays(parse(fd.value), n);
+      if (na < idag || nd > sista) return;
+      fa.value = iso(na); fd.value = iso(nd);
+      stang();
+      text();
+      form.dispatchEvent(new CustomEvent('datumval-flytta', { bubbles: true, detail: n }));
+    }));
     pop.addEventListener('click', (e) => {
       const steg = e.target.closest('[data-steg]');
       if (steg) { visad = new Date(visad.getFullYear(), visad.getMonth() + Number(steg.dataset.steg), 1); rita(); return; }

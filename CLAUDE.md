@@ -141,7 +141,8 @@ därifrån. Ny sida: lägg till filen + `pages.<namn>` i site.json + raderna i b
     skarpa sajten vid bytet. Lediga platser placerar prickarna efter bokningens karta (DR_SOK_KARTA), så en ny kartbild måste ha samma utsnitt. Platsnummer som
     saknades (bokade vid importen) lades till med `tools/platser-in.php` (2026-12-04, 322 platser); 106 platser i platsstorlekarna
     finns aldrig i bokningen på nätet (inte heller vid midsommar) och placeras för hand: kartmodulen listar dem under
-    Platsnummer → Saknas på kartan. Lediga platser har också Ekipage (husvagn/husbil): husvagn döljer DR_BARA_HUSBIL.
+    Platsnummer → Saknas på kartan. Lediga platser börjar med "Hur vill du bo?" (?typ=husvagn|husbil|talt|stuga|rum): husvagn döljer
+    DR_BARA_HUSBIL och tält, längden syns bara för husvagn/husbil, dagspilarna sitter i datumfältet (data-dagpilar).
   - **Tyska:** ett AI-utkast (1 374 texter) ligger i `cms/storage/i18n/de.json` på testsidan, med en kopia i
     `tools/oversattning-de.json`. Språket visas på testsidan. **Vid bytet ska tyskan vara dold** (published: false i
     `cms/storage/i18n/languages.json`) tills Andreas har sagt ja och texten är granskad.
