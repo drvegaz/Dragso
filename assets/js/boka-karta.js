@@ -127,6 +127,7 @@
       const typerEl = root.querySelector('.sok-typer');
       if (typerEl) typerEl.hidden = false;
       render();
+      fallIhop();
     } catch (e) {
       if (my === seq) list.innerHTML = `<p class="sok-msg sok-fel">${esc(e instanceof TypeError ? t('svarar') : e.message)}</p>`;
     }
@@ -151,7 +152,7 @@
     const datum = `${fmt(arrival)} – ${fmt(departure)}`, forst = parse(arrival) <= today;
     // Med pilarna i datumfältet (data-dagpilar, Lediga platser) står bara sammanfattningen här; karta-labb har kvar pilarna.
     let html = form.dataset.dagpilar !== undefined
-      ? `<p class="sok-sum sok-sum-rad" aria-live="polite">${esc(t('avLediga', { a: free.length, b: pools.length }))}<small>${nights}</small></p>`
+      ? `<p class="sok-sum sok-sum-rad" aria-live="polite">${esc(t('avLediga', { a: free.length, b: pools.length }))}<small>${nights}</small></p>${kravRad(false)}`
       : `<div class="sok-dagar">
       <button type="button" data-dag="-1" aria-label="${esc(t('dagenFore'))}" title="${esc(t('dagenFore'))}"${forst ? ' disabled' : ''}>‹</button>
       <p class="sok-sum" aria-live="polite">${datum}<small>${nights} · ${esc(t('avLediga', { a: free.length, b: pools.length }))}</small></p>
@@ -252,7 +253,7 @@
     dots.innerHTML = pts.map((o) => `<button type="button" class="sok-prick forhand z-${o.c}" style="left:${o.x}%;top:${o.y}%" data-n="${esc(o.n)}"
       aria-label="${esc(t(ordPlats(o.sort)))} ${esc(o.n)}"></button>`).join('');
     const rad = langd() ? st('forhandAntal', { n: pts.length, l: langd() }) : fordonTyp() ? st('forhandAlla', { n: pts.length }) : '';
-    list.innerHTML = (rad ? `<p class="sok-info">${esc(rad)}</p>` : '') + `<p class="sok-msg">${esc(startText)}</p>`;
+    list.innerHTML = (rad ? `<p class="sok-info">${esc(rad)}</p>` : '') + kravRad(true) + `<p class="sok-msg">${esc(startText)}</p>`;
     card.hidden = true;
     visaTips();
     fitDots(typ() ? pts : []);
@@ -309,17 +310,73 @@
   };
   form.langd?.addEventListener('change', nyLangd);
   form.bil?.addEventListener('change', nyLangd);
-  // Fälten följer valet: längd för husvagn och husbil, bilrutan bara för husvagn (husbil har ingen bil på platsen), och
-  // raden under räknar fram hur djup platsen måste vara.
-  const fordonRad = root.querySelector('.sok-fordon'), krav = root.querySelector('.sok-krav');
+  // Fälten följer valet: längd och bil fälls ut till höger om husvagn/husbil (order efter den valda knappen; i mobilen en rad
+  // under), bilrutan bara för husvagn (husbil har ingen bil på platsen). Hur djup platsen måste vara står i listan (kravRad).
+  const fordonRad = root.querySelector('.sok-fordon');
+  const typRadio = [...form.querySelectorAll('input[name="typ"]')];
   const visaFordon = () => {
-    if (fordonRad) fordonRad.hidden = !fordonTyp();
     const bil = form.bil?.closest('label');
-    if (bil) bil.hidden = typ() !== 'husvagn';
-    if (krav) krav.textContent = langd() ? st('krav', { n: langd() }) + (medBil() ? st('kravBil', { v: fordon() }) : '') + '.'
-      : typ() === 'husvagn' ? st('langdHjalp') : st('kravTom');
+    if (!fordonRad) { if (bil) bil.hidden = typ() !== 'husvagn'; return; }
+    const oppen = !!fordonTyp(), ord = String(typRadio.findIndex((r) => r.checked) * 2 + 1), var_ = fordonRad.classList.contains('oppen');
+    if (oppen && var_ && fordonRad.style.order !== ord && !matchMedia('(max-width: 700px)').matches) {
+      // Från husvagn till husbil (eller tvärtom) på datorn: en kopia fälls ihop vid den gamla knappen medan lådan fälls ut vid
+      // den nya, samtidigt. Bredden i raden är då nästan densamma hela tiden, så knapparna däremellan glider i stället för att hoppa.
+      document.querySelectorAll('.sok-fordon.spoke').forEach((g) => g.remove());
+      const spoke = fordonRad.cloneNode(true);
+      spoke.classList.add('spoke');
+      spoke.inert = true;
+      spoke.setAttribute('aria-hidden', 'true');
+      spoke.querySelectorAll('[name]').forEach((e) => e.removeAttribute('name'));   // följer inte med i formuläret
+      const s1 = spoke.querySelector('select'); if (s1) s1.value = form.langd.value;
+      fordonRad.after(spoke);
+      fordonRad.classList.add('utan-anim');
+      fordonRad.classList.remove('oppen');
+      fordonRad.style.order = ord;
+      void fordonRad.offsetWidth;
+      fordonRad.classList.remove('utan-anim');
+      spoke.classList.remove('oppen');
+      setTimeout(() => spoke.remove(), 450);
+    } else if (oppen) fordonRad.style.order = ord;
+    if (bil) bil.hidden = typ() !== 'husvagn';   // efter kopian, som ska ha den gamla bredden
+    fordonRad.classList.toggle('oppen', oppen);
+    fordonRad.inert = !oppen;
   };
-  form.querySelectorAll('input[name="typ"]').forEach((r) => r.addEventListener('change', nyLangd));
+  // Raden i listan om hur djupa platserna är (kort: före sökningen, där antalet redan står), med länk till Platsstorlekar.
+  const kravRad = (kort) => {
+    if (!fordonTyp() || !SZ) return '';
+    const bilText = medBil() ? st('kravBil', { v: fordon() }) : '';
+    const x = !langd() ? (typ() === 'husvagn' ? st('langdHjalp') : '')
+      : kort ? (bilText ? bilText.trim().replace(/^\(|\)$/g, '') + '.' : '') : st('krav', { n: langd() }) + bilText + '.';
+    return `<p class="sok-krav-rad">${x ? esc(x) + ' ' : ''}<a href="${esc(T.storlekUrl || '#')}">${esc(T.storlekNamn || '')} →</a></p>`;
+  };
+  typRadio.forEach((r) => r.addEventListener('change', () => {
+    nyLangd();
+    if (mobil.matches) r.closest('label').scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
+  }));
+  // Mobilen: efter en sökning fälls formuläret ihop till datumfältet (med dagspilarna) och en rad med valet, gästerna och
+  // Ändra, så att kartan och listan får skärmen. Visa lediga fäller ihop det igen.
+  const mobil = matchMedia('(max-width: 700px)');
+  let ihopRad = null;
+  const fallIhop = () => {
+    if (form.dataset.dagpilar === undefined || !SZ) return;
+    if (!ihopRad) {
+      ihopRad = document.createElement('div');
+      ihopRad.className = 'sok-ihop';
+      ihopRad.innerHTML = `<span class="sok-ihop-text"></span><button type="button">${esc(st('andra'))}</button>`;
+      ihopRad.querySelector('button').addEventListener('click', () => {
+        form.classList.remove('ihop');
+        (typRadio.find((r) => r.checked) || typRadio[0])?.focus({ preventScroll: true });
+      });
+      form.append(ihopRad);
+    }
+    const v = +form.adults.value, b = +form.childs.value, vald = typRadio.find((r) => r.checked);
+    const delar = [vald?.nextElementSibling?.textContent || ''];
+    if (fordon()) delar.push(st('m', { n: fordon() }) + (medBil() ? ' + ' + st('bilOrd') : ''));
+    delar.push(st(v === 1 ? 'vuxen1' : 'vuxnaN', { n: v }) + (b ? ', ' + st(b === 1 ? 'barn1' : 'barnN', { n: b }) : ''));
+    ihopRad.firstElementChild.textContent = delar.filter(Boolean).join(' · ');
+    form.classList.toggle('ihop', mobil.matches);
+  };
+
   visaFordon();
   // Pilarna i datumfältet (assets/js/datumval.js) flyttar vistelsen en dag; efter en sökning söks det igen direkt.
   form.addEventListener('datumval-flytta', () => { syncMin(); if (data) search(); else forhand(); });

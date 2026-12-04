@@ -2089,7 +2089,7 @@ html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { .grupper-knapp, .grupper-knapp .pil { transition: none; } }
 /* Datumväljaren med från och till i ett fält (assets/js/datumval.js, Andreas 2026-12-04): tar de två datumfältens plats i
    formulären på Bo hos oss, Lediga platser och karta-labb. Kalendern öppnas under fältet; i mobilen som ett blad nerifrån. */
-.dv { grid-column: span 2; position: relative; display: grid; gap: 4px; min-width: 0; }
+.dv { grid-column: span 2; position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; min-width: 0; }
 .dv-etikett { font-size: 0.85rem; font-weight: 600; color: var(--muted); }
 .bo-sok .dv-etikett { font-size: 0.9rem; color: inherit; }
 .dv-falt { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 46px; padding: 8px 12px; text-align: left; cursor: pointer;
@@ -2136,19 +2136,47 @@ html { scroll-behavior: smooth; }
 .sok-form.med-typ { grid-template-columns: minmax(0, 2.6fr) minmax(0, .7fr) minmax(0, .7fr) auto; row-gap: 16px; }
 .sok-form.med-typ .dv { grid-column: span 1; }
 .sok-typ { grid-column: 1 / -1; border: 0; margin: 0; padding: 0; min-width: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.sok-typ-val { display: contents; }   /* datorn: knapparna ligger direkt i raden, så att utfällningen kan sortera in sig (order) */
 .sok-typ legend { padding: 0; margin-bottom: 6px; font-size: 0.85rem; font-weight: 600; color: var(--muted); }
-.sok-typ label { position: relative; display: block; cursor: pointer; }
-.sok-typ input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-.sok-typ span { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px; border-radius: 999px; border: 1.5px solid var(--line);
-  background: var(--surface); color: var(--ink); font: 600 0.95rem var(--f-body); }
-.sok-typ label:hover span { border-color: var(--ink); }
-.sok-typ input:checked + span { background: var(--ink); border-color: var(--ink); color: var(--paper); }
-.sok-typ input:focus-visible + span { outline: 3px solid var(--hav); outline-offset: 2px; }
-.sok-fordon { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 20px; }
-.sok-fordon[hidden] { display: none; }
-.sok-fordon .sok-langd { min-width: 160px; }
-.sok-fordon .sok-bil { margin: 0 0 12px; }
-.sok-fordon .sok-langd-hjalp { flex: 1 1 260px; margin: 0 0 12px; }
+.sok-typ-val label { position: relative; display: block; cursor: pointer; }
+.sok-typ-val input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.sok-typ-val span { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px; border-radius: 999px; border: 1.5px solid var(--line);
+  background: var(--surface); color: var(--ink); font: 600 0.95rem var(--f-body); transition: border-radius .2s, background-color .15s, color .15s; }
+@media (hover: hover) { .sok-typ-val label:hover span { border-color: var(--ink); } }
+.sok-typ-val input:checked + span { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.sok-typ-val input:focus-visible + span { outline: 3px solid var(--hav); outline-offset: 2px; }
+/* Utfällningen (Mattias 2026-12-04): längd och bil fälls ut ur den valda knappen åt höger, som en fortsättning på den.
+   Knappen blir rak på höger sida och lådan tar vid med samma kant, ljust tonad. Bredden växer (grid 0fr → 1fr), så att
+   knapparna efter glider undan i stället för att hoppa. */
+.sok-form .sok-fordon { display: grid; grid-template-columns: 0fr; margin-left: -8px; opacity: 0; visibility: hidden;
+  transition: grid-template-columns .34s cubic-bezier(.2, .8, .2, 1), opacity .18s, visibility 0s linear .34s; }
+.sok-form .sok-fordon.oppen { grid-template-columns: 1fr; opacity: 1; visibility: visible;
+  transition: grid-template-columns .34s cubic-bezier(.2, .8, .2, 1), opacity .25s .06s, visibility 0s; }
+.sok-typ:has(.sok-fordon.oppen) input:checked + span { border-radius: 999px 0 0 999px; }
+.sok-fordon-inne { min-width: 0; overflow: hidden; display: flex; align-items: center; white-space: nowrap;
+  border: 1.5px solid var(--ink); border-left: 0; border-radius: 0 999px 999px 0; background: color-mix(in srgb, var(--ink) 6%, var(--surface)); }
+.sok-form .sok-fordon.utan-anim { transition: none; }
+.sok-form .sok-fordon label { display: flex; align-items: center; gap: 10px; margin: 0; cursor: pointer; color: var(--ink); }
+.sok-form .sok-fordon .sok-langd { padding: 0 8px 0 16px; font-size: 0.85rem; font-weight: 600; color: var(--muted); }
+.sok-form .sok-fordon select { min-height: 34px; padding: 4px 8px 4px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--paper);
+  font: 700 0.95rem var(--f-body); color: var(--ink); cursor: pointer; }
+.sok-form .sok-fordon select:focus-visible { outline: 3px solid var(--hav); outline-offset: 1px; }
+.sok-form .sok-fordon .sok-bil { align-self: stretch; padding: 0 18px 0 14px; border-left: 1px solid var(--line); font: 600 0.9rem var(--f-body); }
+.sok-form .sok-fordon .sok-bil[hidden] { display: none; }
+.sok-fordon .sok-bil .kort { display: none; }
+/* Bilrutan som strömbrytare (role="switch"): på från början. */
+.sok-form .sok-fordon .sok-bil input { appearance: none; -webkit-appearance: none; position: relative; flex: none; width: 38px; height: 22px; min-height: 0;
+  margin: 0; padding: 0; border: 0; border-radius: 999px; background: var(--line); cursor: pointer; transition: background-color .2s; }
+.sok-form .sok-fordon .sok-bil input::before { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%;
+  background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.3); transition: transform .2s cubic-bezier(.2, .8, .2, 1); }
+.sok-form .sok-fordon .sok-bil input:checked { background: var(--falu); }
+.sok-form .sok-fordon .sok-bil input:checked::before { transform: translateX(16px); }
+.sok-form .sok-fordon .sok-bil input:focus-visible { outline: 3px solid var(--hav); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .sok-form .sok-fordon, .sok-form .sok-fordon.oppen, .sok-typ-val span { transition: none; } }
+/* Raden i listan om hur djupa platserna måste vara (förr under längden i formuläret). */
+.sok-krav-rad { margin: -4px 0 12px; font-size: 0.85rem; color: var(--muted); }
+.sok-krav-rad a { font-weight: 600; white-space: nowrap; }
+.sok-ihop { display: none; }
 .dv-rad { display: flex; gap: 6px; align-items: stretch; }
 .dv-rad .dv-falt { flex: 1; min-width: 0; }
 .dv-dagpil { flex: none; width: 46px; border: 1px solid var(--line); border-radius: var(--r); background: var(--paper); color: var(--ink); font-size: 22px; line-height: 1; cursor: pointer; }
@@ -2159,9 +2187,31 @@ html { scroll-behavior: smooth; }
 .sok-sum-rad small { margin-left: 8px; font-weight: 400; color: var(--muted); font-size: 0.9rem; }
 @media (max-width: 700px) {
   .sok-form.med-typ { grid-template-columns: 1fr 1fr; }
-  .sok-form.med-typ .dv { grid-column: 1 / -1; }
-  .sok-typ { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .sok-typ span { justify-content: center; width: 100%; padding-inline: 8px; }
-  .sok-fordon .sok-langd { flex: 1 1 100%; }
-  .sok-fordon .sok-bil, .sok-fordon .sok-langd-hjalp { margin: 0; }
+  .sok-form.med-typ .dv { grid-column: 1 / -1; min-width: 0; }
+  /* Mobilen: knapparna på en rad som sveps i sidled (ut till skärmkanten, tonas ut där), längd och bil på en rad under
+     som fälls ned. */
+  .sok-typ-val { display: flex; flex: 1 1 100%; gap: 8px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none;
+    margin-inline: calc(-1 * var(--kant)); padding: 2px var(--kant);
+    mask-image: linear-gradient(90deg, transparent, #000 var(--kant), #000 calc(100% - 28px), transparent); }
+  .sok-typ-val::-webkit-scrollbar { display: none; }
+  .sok-typ-val label { flex: none; scroll-snap-align: start; scroll-margin-inline: var(--kant); }
+  .sok-typ-val span { padding-inline: 16px; }
+  .sok-form .sok-fordon { order: 99 !important; flex: 1 1 100%; margin: 0; grid-template-columns: 1fr; grid-template-rows: 0fr;
+    transition: grid-template-rows .3s cubic-bezier(.2, .8, .2, 1), opacity .18s, visibility 0s linear .3s; }
+  .sok-form .sok-fordon.oppen { grid-template-rows: 1fr; transition: grid-template-rows .3s cubic-bezier(.2, .8, .2, 1), opacity .25s .05s, visibility 0s; }
+  .sok-typ:has(.sok-fordon.oppen) input:checked + span { border-radius: 999px; }
+  .sok-fordon-inne { min-height: 0; border: 1.5px solid var(--line); border-radius: 14px; align-items: stretch; }
+  .sok-form .sok-fordon .sok-langd { flex: 1 1 0; min-width: 0; flex-direction: column; align-items: stretch; gap: 2px; padding: 8px 10px 10px 14px; font-size: 0.78rem; }
+  .sok-form .sok-fordon .sok-langd select { width: 100%; }
+  .sok-form .sok-fordon .sok-bil { flex: none; padding: 0 14px 0 12px; }
+  .sok-fordon .sok-bil .lang { display: none; }
+  .sok-fordon .sok-bil .kort { display: inline; }
+  /* Efter sökningen: bara datumfältet och en rad med valet och Ändra. */
+  .sok-form.med-typ.ihop { row-gap: 8px; }
+  .sok-form.ihop > .sok-typ, .sok-form.ihop > label, .sok-form.ihop > .btn, .sok-form.ihop .dv-etikett { display: none; }
+  .sok-form.ihop .sok-ihop { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    font-size: 0.9rem; color: var(--muted); }
+  .sok-ihop-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sok-ihop button { flex: none; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1.5px solid currentColor; background: none;
+    color: var(--hav); font: 600 0.9rem var(--f-body); cursor: pointer; }
 }

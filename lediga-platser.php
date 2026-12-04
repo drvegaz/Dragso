@@ -25,7 +25,7 @@ foreach (DR_LEDIGA_POOLER as $sida => $pool) $js['sidor'][$sida] = dr_url($sida)
 // 2026-12-04: 8 m husvagn + bil får plats först på en 10 m-plats), rutan "Bil på platsen" är ikryssad från början. Storlekarna från modulen platsstorlekar; saknas de syns inte fältet.
 $S = dr_storlek_texter();
 $storlekar = dr_platsstorlekar_js();
-if ($storlekar) $js += ['storlekar' => $storlekar, 'st' => $S];
+if ($storlekar) $js += ['storlekar' => $storlekar, 'st' => $S, 'storlekUrl' => dr_url('platsstorlekar'), 'storlekNamn' => html_entity_decode(strip_tags(dr_t('pages.platsstorlekar.title')), ENT_QUOTES)];
 // Platserna och stugorna på kartan före sökningen (Andreas 2026-12-04: välj först, så syns platserna som räcker direkt,
 // utan bokningen): [nr, x, y, färg, sort] ur områdeskartans platser. Sort: camping (husvagn och husbil), husbil (bara husbil:
 // Blå zon Husbil/tält, Lila zon Husbilsplats), talt, stuga, rum. Platser utan kategori (går inte att boka på nätet) är inte med.
@@ -64,19 +64,21 @@ $summary = is_string(dr_get("$p.summary")) && dr_get("$p.summary") !== '' ? (str
     <form class="sok-form med-typ" novalidate data-dagpilar>
       <fieldset class="sok-typ">
         <legend><?= h($S['hurBo']) ?></legend>
-        <?php foreach ($typer as $v => $namn): ?><label><input type="radio" name="typ" value="<?= h($v) ?>"<?= $typ === $v ? ' checked' : '' ?>><span><?= h($namn) ?></span></label><?php endforeach; ?>
+        <?php // Valen som knappar. Längd och bil fälls ut till höger om husvagn/husbil (order sätts här och i boka-karta.js);
+        // i mobilen ligger knapparna på en rad som sveps i sidled och längd och bil på en rad under. ?>
+        <div class="sok-typ-val"><?php $i = 0; foreach ($typer as $v => $namn): ?><label style="order:<?= $i++ * 2 ?>"><input type="radio" name="typ" value="<?= h($v) ?>"<?= $typ === $v ? ' checked' : '' ?>><span><?= h($namn) ?></span></label><?php endforeach; ?></div>
+        <?php if ($storlekar): $fordonOppen = in_array($typ, ['husvagn', 'husbil'], true); ?>
+        <div class="sok-fordon<?= $fordonOppen ? ' oppen' : '' ?>" style="order:<?= array_search($typ, array_keys($typer), true) * 2 + 1 ?>"<?= $fordonOppen ? '' : ' inert' ?>>
+          <div class="sok-fordon-inne">
+            <label class="sok-langd"><span><?= h($S['langd']) ?></span><select name="langd">
+              <option value=""><?= h($S['alla']) ?></option>
+              <?php for ($i = 4; $i <= 13; $i++): ?><option value="<?= $i ?>"<?= $langd === $i ? ' selected' : '' ?>><?= h(str_replace('{n}', (string)$i, $S['m'])) ?></option><?php endfor; ?>
+            </select></label>
+            <label class="sok-bil"<?= $typ === 'husvagn' ? '' : ' hidden' ?>><input type="checkbox" role="switch" name="bil" value="1" aria-label="<?= h($S['bil']) ?>"<?= ($_GET['bil'] ?? '1') !== '0' ? ' checked' : '' ?>><span class="lang" aria-hidden="true"><?= h($S['bil']) ?></span><span class="kort" aria-hidden="true"><?= h($S['bilKort']) ?></span></label>
+          </div>
+        </div>
+        <?php endif; ?>
       </fieldset>
-      <?php if ($storlekar): ?>
-      <div class="sok-fordon"<?= in_array($typ, ['husvagn', 'husbil'], true) ? '' : ' hidden' ?>>
-        <label class="sok-langd"><?= h($S['langd']) ?><select name="langd" aria-describedby="sok-krav">
-          <option value=""><?= h($S['alla']) ?></option>
-          <?php for ($i = 4; $i <= 13; $i++): ?><option value="<?= $i ?>"<?= $langd === $i ? ' selected' : '' ?>><?= h(str_replace('{n}', (string)$i, $S['m'])) ?></option><?php endfor; ?>
-        </select></label>
-        <label class="sok-bil"<?= $typ === 'husvagn' ? '' : ' hidden' ?>><input type="checkbox" name="bil" value="1"<?= ($_GET['bil'] ?? '1') !== '0' ? ' checked' : '' ?>> <?= h($S['bil']) ?></label>
-        <p class="sok-langd-hjalp"><span class="sok-krav" id="sok-krav" aria-live="polite"><?= h($S['langdHjalp']) ?></span>
-          <a href="<?= h(dr_url('platsstorlekar')) ?>" title="<?= h($S['langdHjalp']) ?>"><?= dr_t('pages.platsstorlekar.title') ?> →</a></p>
-      </div>
-      <?php endif; ?>
       <label><?= $t('ankomst') ?><input type="date" name="arrival" required></label>
       <label><?= $t('avresa') ?><input type="date" name="departure" required></label>
       <label><?= $t('vuxna') ?><select name="adults"><?php for ($i = 1; $i <= 8; $i++): ?><option<?= $i === 2 ? ' selected' : '' ?>><?= $i ?></option><?php endfor; ?></select></label>

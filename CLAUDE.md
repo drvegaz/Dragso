@@ -142,7 +142,7 @@ därifrån. Ny sida: lägg till filen + `pages.<namn>` i site.json + raderna i b
     saknades (bokade vid importen) lades till med `tools/platser-in.php` (2026-12-04, 322 platser); 106 platser i platsstorlekarna
     finns aldrig i bokningen på nätet (inte heller vid midsommar) och placeras för hand: kartmodulen listar dem under
     Platsnummer → Saknas på kartan. Lediga platser börjar med "Hur vill du bo?" (?typ=husvagn|husbil|talt|stuga|rum): husvagn döljer
-    DR_BARA_HUSBIL och tält, längden syns bara för husvagn/husbil, dagspilarna sitter i datumfältet (data-dagpilar).
+    DR_BARA_HUSBIL och tält, längd och bil fälls ut till höger om den valda knappen (.sok-fordon, order; mobilen: knapparna sveps i sidled, längd/bil på en rad under), hur djup platsen måste vara står i listan (kravRad), byte husvagn↔husbil fäller ihop en kopia (.spoke) medan lådan fälls ut, mobilen fäller ihop formuläret efter sökningen (.ihop, Ändra), dagspilarna sitter i datumfältet (data-dagpilar).
   - **Tyska:** ett AI-utkast (1 374 texter) ligger i `cms/storage/i18n/de.json` på testsidan, med en kopia i
     `tools/oversattning-de.json`. Språket visas på testsidan. **Vid bytet ska tyskan vara dold** (published: false i
     `cms/storage/i18n/languages.json`) tills Andreas har sagt ja och texten är granskad.

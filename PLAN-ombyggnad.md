@@ -456,3 +456,7 @@ pekas om. Efteråt: `tools/flyttlista.py --fran-json` (KEEP/QR/ERSATT), `tools/o
   passar valet döljs (inte under Går inte). Raden med längd syns bara för husvagn/husbil och räknar fram djupet. Dagspilarna sitter
   i datumfältet (`data-dagpilar`, datumval.js skickar 'datumval-flytta'); listan har bara "3 av 5 lediga · 7 nätter". Kartan före
   sökningen visar också stugor och rum (T.platser sort). karta-labb har kvar typknapparna och pilarna ovanför listan.
+- 2026-12-04 kväll: Lediga platser lägre och stillare: längd och bil fälls ut till höger om Husvagn/Husbil (samma rad, formuläret
+  hoppar inte på datorn), bilrutan är en strömbrytare, raden om hur djup platsen måste vara står i listan med länk till
+  Platsstorlekar. Mobilen: knapparna på en rad som sveps i sidled, längd/bil på en rad (+74 px i stället för +174), efter
+  sökningen fälls formuläret ihop till datumfältet och "Husvagn · 8 m + bil · 2 vuxna [Ändra]". Blinkande prickar provades och togs bort (störande). Byte husvagn↔husbil: en kopia fälls ihop vid den gamla knappen medan lådan fälls ut vid den nya.
