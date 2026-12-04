@@ -378,7 +378,10 @@ function dr_body_html(string $text): string {
       $out .= '<div class="tabell"><table>';
       foreach ($lines as $i => $l) {
         $tag = $i === 0 && count($lines) > 2 && !preg_match('/\d{1,2}[:.]\d{2}/', $l) ? 'th' : 'td';   // rubrikrad, men inte en rad med klockslag
-        $out .= '<tr>' . implode('', array_map(fn($cell) => "<$tag>" . dr_link_text(h(trim($cell))) . "</$tag>", explode(' | ', $l))) . '</tr>';
+        // Tidtabellerna (Skärgårdstrafiken): raderna där båten går från Dragsö i fetstil (Andreas 2026-12-04), på alla
+        // språk och utan märkning, så att de följer med när tabellerna byts. Första rutan börjar med Dragsö och raden har klockslag.
+        $franDragso = $tag === 'td' && str_starts_with($l, 'Dragsö') && preg_match('/\d{1,2}[:.]\d{2}/', $l);
+        $out .= '<tr' . ($franDragso ? ' class="fran-dragso"' : '') . '>' . implode('', array_map(fn($cell) => "<$tag>" . dr_link_text(h(trim($cell))) . "</$tag>", explode(' | ', $l))) . '</tr>';
       }
       $out .= '</table></div>';
     } else {

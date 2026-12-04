@@ -1873,3 +1873,5 @@ html { scroll-behavior: smooth; }
 .min-plats b { font: 500 1.9rem/1 var(--f-data); }
 .min-plats .btn { min-height: 44px; }
 .min-plats-byt { background: none; border: 0; padding: 8px 4px; min-height: 44px; font: inherit; color: #fff; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+/* Tidtabellerna: raderna där båten går från Dragsö (dr_body_html, Andreas 2026-12-04). */
+.tabell tr.fran-dragso td { font-weight: 700; background: var(--hav-soft); }

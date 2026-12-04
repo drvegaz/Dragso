@@ -216,6 +216,8 @@ därifrån. Ny sida: lägg till filen + `pages.<namn>` i site.json + raderna i b
   - **Sparat platsnummer** (2026-12-04): På plats sparar numret från Hitta din plats i localStorage (`dr-plats`, `assets/js/min-plats.js`)
     och visar sedan en liten rad i stället för sökrutan. Integritetssidan nämner det (Cookies och statistik, `tools/integritet-plats-in.php`,
     sv/en/de, lokalt och på testsidan). Görs på skarpa vid bytet om testsidans innehåll inte flyttas över.
+  - **Tidtabellerna** (Andreas 2026-12-04): tabellrader vars första ruta börjar med "Dragsö" och som har klockslag får
+    `tr.fran-dragso` (fetstil, ljusblå) i `dr_body_html()`. Automatiskt på alla språk, ingen märkning i texten.
   - **dragsocamping.com** (egen engelsk WordPress, 54 sidor) ska bort (Andreas 2026-12-02). `dragsocamping.php` ger varje
     gammal adress en 301 till rätt sida under /en/, när domänen pekar på nya sajten (`.htaccess`, `router.php`). Testa med
     `python tools/dragsocamping.py` (lokalt med Host-rubrik, eller `--bas https://www.dragsocamping.com` efter bytet).
