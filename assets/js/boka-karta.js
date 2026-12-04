@@ -11,7 +11,11 @@
   const root = document.querySelector('main.sok');
   if (!root) return;
   // Boka: sidan Boka (bokningen inbäddad). data-autosok="0": sök först när gästen väljer datum (eller datum finns i adressen).
+  // Datum, gäster och kategori följer med (bokningen läser arrival, departure, adults, children, poolid, poolType).
   const BOOK = root.dataset.boka || 'https://boka.dragso.se/';
+  const POOLTYPE = { camping: 0, stuga: 1, rum: 3 };
+  const bokaHref = (p, q) => BOOK + (BOOK.includes('?') ? '&' : '?') + new URLSearchParams({ arrival: q.arrival, departure: q.departure,
+    adults: q.adults, children: q.childs || 0, poolid: p.id, poolType: POOLTYPE[p.type] ?? 0 });
   const BOOK_EXT = /^https?:/.test(BOOK);
   const $ = (s) => root.querySelector(s);
   const form = $('.sok-form'), list = $('.sok-lista'), dots = $('.sok-prickar'), card = $('.sok-kort');
@@ -179,7 +183,7 @@
       ${p.sub ? `<p class="sok-sub">${esc(tr(p.sub))}</p>` : ''}
       <p class="sok-kpris"><b>${kr(p.price)}</b> ${esc(t('for'))} ${esc(n === 1 ? t('natt1') : t('natter_n', { n }))}</p>
       ${p.fee ? `<p class="sok-sub">${esc(t('platsval', { n: kr(p.fee) }))}</p>` : ''}
-      <a class="btn btn-boka" href="${esc(BOOK)}" data-stat="Boka"${BOOK_EXT ? ' target="_blank" rel="noopener"' : ''}>${esc(t('boka'))}</a>
+      <a class="btn btn-boka" href="${esc(bokaHref(p, data.q))}" data-stat="Boka"${BOOK_EXT ? ' target="_blank" rel="noopener"' : ''}>${esc(t('boka'))}</a>
       <p class="sok-sub">${esc(t('oppnar', { d: `${fmt(data.q.arrival)} – ${fmt(data.q.departure)}` }) + (p.fee ? t('ochPlats', { n: btn.dataset.n }) : ''))}.</p>
       ${p.page ? `<a class="sok-las" href="${esc((T.sidor || {})[p.page] || '/' + p.page)}">${esc(t('lasMer', { n: tr(p.title) }))}</a>` : ''}`;
     card.hidden = false;

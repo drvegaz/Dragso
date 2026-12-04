@@ -2,7 +2,7 @@
 // Prototyp: egen sökning med karta (boka-karta.php). Läser samma anrop som bokningssidan själv gör (inget officiellt
 // API): loadPools (kategorierna), poolAvailable (pris eller varför det inte går) och getAvailablePools (lediga platser
 // med koordinater, samma som bokningens karta). Varje sökning sparas tio minuter i cms/storage/sok/, kategorierna en timme.
-// Valet kan inte skickas vidare till bokningens varukorg: Boka öppnar bokningen, där gästen väljer igen.
+// Boka öppnar bokningen med datum, gäster och kategori ifyllda (dr_boka_url(), 2026-12-04); platsen väljs där.
 declare(strict_types=1);
 
 const DR_SOK_BAS = 'https://boka.dragso.se';

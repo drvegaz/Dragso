@@ -17,8 +17,9 @@ $p = 'pages.boka';
   </div>
   <div class="wrap"><?php $ctaKompakt = true; require __DIR__ . '/includes/partials/karta-cta.php'; ?></div>
   <div class="wrap booking">
-    <!-- Bokningssystemet (paxess TurBo2an), inbäddat som på gamla /boka-online/. Det går inte att förvälja stuga eller datum. -->
-    <iframe class="booking-frame" src="<?= h(DR_BOOKING_URL) ?>" title="<?= dr_t("$p.frame.label") ?>" loading="eager"></iframe>
+    <!-- Bokningssystemet (paxess TurBo2an), inbäddat som på gamla /boka-online/. Datum, gäster och stuga/kategori från
+         Lediga platser och stugsidorna följer med (dr_booking_src()). -->
+    <iframe class="booking-frame" src="<?= h(dr_booking_src()) ?>" title="<?= dr_t("$p.frame.label") ?>" loading="eager"></iframe>
     <script>
     // Sidhuvudets höjd till CSS:en, och när man börjar använda bokningen rullar sidan så att ramen fyller fönstret.
     // Klick inne i ramen syns inte här, men fönstret tappar fokus till ramen (blur).
@@ -33,7 +34,7 @@ $p = 'pages.boka';
       }));
     })();
     </script>
-    <p class="booking-alt"><?= dr_t("$p.fallback.text") ?> <a href="<?= h(DR_BOOKING_URL) ?>" target="_blank" rel="noopener"<?= dr_attr("$p.fallback.label") ?>><?= dr_t("$p.fallback.label") ?></a> ↗</p>
+    <p class="booking-alt"><?= dr_t("$p.fallback.text") ?> <a href="<?= h(dr_booking_src()) ?>" target="_blank" rel="noopener"<?= dr_attr("$p.fallback.label") ?>><?= dr_t("$p.fallback.label") ?></a> ↗</p>
   </div>
   <div class="wrap prose" style="padding-block:24px 72px">
     <?= dr_text("$p.help.title", 'h2') ?>

@@ -305,3 +305,6 @@ Frågorna står på /flytt (2026-12-04, fråga 12–23, `includes/flytt-plan.php
   Gäddfisket med egen båt (Sportfiske, fiskepaketen, Friskvårds fisketext) är kvar.
 - 2026-12-04: Bild på nya aktivitetskort (Andreas kunde inte): korten får tomma image/imageAlt (`tools/aktiviteter-bildfalt.php`, lokalt och
   testsidan; modulen för nya kort), och ett kort utan bild visar i redigeringsläget "+ Klicka för att lägga till bild". Kör skriptet på skarpa vid bytet.
+- 2026-12-04: Bokningen förväljs (Mattias hittade adressformatet): boka.dragso.se läser ?arrival, departure, adults, children, poolid,
+  poolType och söker direkt (provat). Boka på Lediga platser skickar datum, gäster och kategori via /boka (`dr_boka_url()`, iframe-adressen
+  `dr_booking_src()`), stugsidornas Boka skickar stugan. Gästen behöver inte fylla i allt igen. Uppladdat till testsidan.

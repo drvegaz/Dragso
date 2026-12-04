@@ -37,7 +37,7 @@ return [
       'prisVuxna' => 'Priset gäller hela vistelsen för {n} vuxna', 'prisBarn' => ' och {n} barn',
       'prisSlut' => '. Det slutliga priset ser du i bokningen.', 'plats' => 'Plats', 'stuga' => 'Stuga', 'rumEtt' => 'Rum',
       'stang' => 'Stäng', 'for' => 'för', 'platsval' => 'Vill du ha just den här platsen: +{n} för platsval.', 'boka' => 'Boka',
-      'oppnar' => 'Öppnar bokningen. Välj {d} där', 'ochPlats' => ' och plats {n} på kartan', 'lasMer' => 'Läs mer om {n} →',
+      'oppnar' => 'Bokningen öppnas med {d} och dina gäster ifyllda', 'ochPlats' => '. Välj plats {n} på kartan där', 'lasMer' => 'Läs mer om {n} →',
     ],
     'termer' => [],
   ],
@@ -74,7 +74,7 @@ return [
       'prisVuxna' => 'The price is for the whole stay for {n} adults', 'prisBarn' => ' and {n} children',
       'prisSlut' => '. You will see the final price in the booking.', 'plats' => 'Pitch', 'stuga' => 'Cabin', 'rumEtt' => 'Room',
       'stang' => 'Close', 'for' => 'for', 'platsval' => 'If you want this particular pitch: +{n} to choose it.', 'boka' => 'Book',
-      'oppnar' => 'Opens the booking. Choose {d} there', 'ochPlats' => ' and pitch {n} on the map', 'lasMer' => 'Read more about {n} →',
+      'oppnar' => 'The booking opens with {d} and your guests filled in', 'ochPlats' => '. Choose pitch {n} on the map there', 'lasMer' => 'Read more about {n} →',
     ],
     'termer' => [
       ['Du måste boka Lör-Lör.', 'Saturday to Saturday bookings only.'],
@@ -120,7 +120,7 @@ return [
       'prisVuxna' => 'Der Preis gilt für den ganzen Aufenthalt für {n} Erwachsene', 'prisBarn' => ' und {n} Kinder',
       'prisSlut' => '. Den endgültigen Preis siehst du in der Buchung.', 'plats' => 'Platz', 'stuga' => 'Hütte', 'rumEtt' => 'Zimmer',
       'stang' => 'Schließen', 'for' => 'für', 'platsval' => 'Wenn du genau diesen Platz möchtest: +{n} für die Platzwahl.', 'boka' => 'Buchen',
-      'oppnar' => 'Öffnet die Buchung. Wähle dort {d}', 'ochPlats' => ' und Platz {n} auf der Karte', 'lasMer' => 'Mehr über {n} →',
+      'oppnar' => 'Die Buchung öffnet sich mit {d} und deinen Gästen', 'ochPlats' => '. Wähle dort Platz {n} auf der Karte', 'lasMer' => 'Mehr über {n} →',
     ],
     'termer' => [
       ['Du måste boka Lör-Lör.', 'Nur Buchungen von Samstag bis Samstag.'],

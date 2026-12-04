@@ -9,6 +9,28 @@ require_once __DIR__ . '/../cms/modules/sprak/lang.php';
 
 // Bokningssystemet. Boka-knapparna går till sidan /boka (boka.php), som bäddar in det.
 const DR_BOOKING_URL = 'https://boka.dragso.se/';
+
+// Det gästen redan har valt följer med till bokningen (2026-12-04, Mattias): bokningen läser ?arrival, departure (Y-m-d),
+// adults, children, poolid (kategori, t.ex. ÖRLOGSBY) och poolType (0 camping, 1 stugor, 3 rum, 4 övrigt), fyller i
+// sökningen och söker direkt; med poolid visas bara den kategorin. Provat mot boka.dragso.se 2026-12-04.
+// dr_boka_url() = sidan Boka med valet, dr_booking_src() = bokningens adress med valet från sidan Boka (bara giltiga värden).
+function dr_boka_val(array $q): array {
+  $ut = [];
+  foreach (['arrival', 'departure'] as $k)
+    if (isset($q[$k]) && is_string($q[$k]) && preg_match('/^\d{4}-\d\d-\d\d$/', $q[$k])) $ut[$k] = $q[$k];
+  foreach (['adults' => [1, 9], 'children' => [0, 9], 'poolType' => [0, 4]] as $k => [$min, $max])
+    if (isset($q[$k]) && is_scalar($q[$k]) && preg_match('/^\d$/', (string)$q[$k]) && (int)$q[$k] >= $min && (int)$q[$k] <= $max) $ut[$k] = (int)$q[$k];
+  if (isset($q['poolid']) && is_string($q['poolid']) && preg_match('/^[\p{Lu}\d_-]{1,20}$/u', $q['poolid'])) $ut['poolid'] = $q['poolid'];
+  return $ut;
+}
+function dr_boka_url(array $q = []): string {
+  $v = dr_boka_val($q);
+  return dr_url('boka') . ($v ? '?' . http_build_query($v) : '');
+}
+function dr_booking_src(): string {
+  $v = dr_boka_val($_GET);
+  return DR_BOOKING_URL . ($v ? '?' . http_build_query($v) : '');
+}
 const DR_LIVE_URL = 'https://www.dragso.se';
 
 // Bara den riktiga sajten ska hamna hos sökmotorerna. Lokalt och på testservrar (site_url i config.php är något

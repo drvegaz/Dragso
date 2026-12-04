@@ -1,7 +1,7 @@
 <?php
 // Lediga platser och stugor (/lediga-platser, 2026-12-02, Mattias): för gästen som planerar. Datum och gäster → vilka
 // kategorier som är lediga med pris för vistelsen (eller varför inte, t.ex. Lör-Lör), och de lediga platserna som prickar
-// på områdeskartan. Boka går till sidan Boka (valet kan inte skickas med till bokningen än, väntar på paxess API).
+// på områdeskartan. Boka går till sidan Boka med datum, gäster och kategori ifyllda (dr_boka_url()).
 // Bokningens egna anrop via includes/sok.php och /api/sok.php, skript assets/js/boka-karta.js (samma som förut på
 // /omradeskarta). Kartan för den som redan är på plats är omradeskarta.php (Hitta på området).
 // Länkas från Boka, Camping, stugsidorna och Hitta på området; inte i menyn. /boka-karta och /omradeskarta?arrival=…
