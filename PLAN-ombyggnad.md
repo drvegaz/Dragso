@@ -269,4 +269,5 @@ Frågorna står på /flytt (2026-12-04, fråga 12–23, `includes/flytt-plan.php
   och lägg 'program' i den skarpa config.php.
 - 2026-12-04: Sparat platsnummer på På plats (`assets/js/min-plats.js`, localStorage dr-plats, skickas aldrig till servern):
   efter första sökningen visas "Din plats 612 · Visa på kartan · Byt plats" i stället för den stora sökrutan, och toppen blir
-  lägre. Okänt nummer glöms (hitta-plats.js). Integritetssidan säger "Inget sparas i din webbläsare" – väntar på Mattias.
+  lägre. Okänt nummer glöms (hitta-plats.js). Integritetssidan ändrad (Mattias 2026-12-04): "Statistiken sparar inget i din webbläsare" och ett stycke om
+  platsnumret, sv/en/de (`tools/integritet-plats-in.php`, lokalt och testsidan). Ingår i Andreas OK på integritetssidan.
