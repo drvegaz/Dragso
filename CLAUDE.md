@@ -75,7 +75,7 @@ därifrån. Ny sida: lägg till filen + `pages.<namn>` i site.json + raderna i b
 - Språk: cms-core-modulen `sprak` (`lang.php`), `.htaccess` gör `/en/…`. Engelska är översatt (754 texter, via
   AI-flödet) men bara lokalt – `data/site.en.*` och `cms/storage/` ligger inte i git. Första uppladdningen tar med
   dem (`deploy.ps1 -ForstaGangen`).
-- Lediga datum (2026-12-02, samma som På Hörnet): stugsidorna (`includes/cabin.php`) visar en kalender (`assets/js/lediga.js`) som hämtar `/api/lediga.php?stuga=<sida>&m=YYYY-MM`. Den läser bokningens `loadPoolCalendar` och sparar svaret en timme i `cms/storage/lediga/`. Sida → kategori i `includes/lediga.php` (ÖRLOGSBY, STUGSVIT, SS7, SS6, CS4, CS3, CS2, CS16, VHEM). Tolv månader, pris per natt, gult = sista lediga. Leverantören gav OK för På Hörnet 2026-12-01; bekräfta att det gäller Dragsö också innan skarpt.
+- Lediga datum (2026-12-02, samma som På Hörnet): stugsidorna (`includes/cabin.php`) visar en kalender (`assets/js/lediga.js`) som hämtar `/api/lediga.php?stuga=<sida>&m=YYYY-MM`. Den läser bokningens `loadPoolCalendar` och sparar svaret en timme i `cms/storage/lediga/`. Sida → kategori i `includes/lediga.php` (ÖRLOGSBY, STUGSVIT, SS7, SS6, CS4, CS3, CS2, CS16, VHEM). Tolv månader, pris per natt, gult = sista lediga. Gästen kan välja nätter (klick på ankomst, klick på sista natten) och trycka Boka, som öppnar /boka med datumen och stugan (2026-12-04). Leverantören gav OK för På Hörnet 2026-12-01; bekräfta att det gäller Dragsö också innan skarpt.
 - Boka (2026-12-02): `boka.php` bäddar in bokningen (iframe, som gamla /boka-online/ och På Hörnet), och alla Boka-knappar går dit via `dr_url('boka')` (ingen ny flik). `/boka-online` → `/boka` i .htaccess. Bokningen läser `?arrival, departure, adults, children, poolid, poolType` (provat 2026-12-04): `dr_boka_url()` / `dr_booking_src()` i site.php skickar vidare det gästen valt; Lediga platser (datum, gäster, kategori) och stugsidorna (stugan) använder det, med poolid visas bara den kategorin.
 - PROTOTYP Hitta boende (2026-12-02, för Andreas): `/boka-karta` (`boka-karta.php`, `assets/js/boka-karta.js`, `/api/sok.php` → `includes/sok.php`). Datum och gäster → alla kategorier med pris för vistelsen eller orsak (t.ex. Lör-Lör), och lediga platser som prickar på områdeskartan (`assets/img/omradeskarta.jpg`, kopierad från bokningens getMap; koordinater från getAvailablePools). Ca 32 anrop per ny sökning (parallellt, ~7 s), sparas 10 min i `cms/storage/sok/`. Inte i config/meny/sitemap. Boka öppnar dagens bokning (valet kan inte skickas med). Ta bort eller bestäm innan skarpt.
 - Färger (2026-12-02): Dragsöblå med blå sidfot (Andreas val) i :root i site.css, också mörkt läge. --falu är Boka-knappen (blå, namnet kvar), --rod felmeddelanden. Ljust läge skilde inte avsnitten åt (#f5f9fc mot vitt), så 2026-12-03 kom färgförslag för
@@ -138,7 +138,10 @@ därifrån. Ny sida: lägg till filen + `pages.<namn>` i site.json + raderna i b
     och ändras genom att dra och klicka på kartan. Sidorna läser via `dr_karta()` (`includes/karta-data.php`); utan `karta` i
     innehållet används `includes/karta-lager.php` och `includes/platser.json` som förut. `tools/karta-in.php` flyttade in dem
     (gjort lokalt och på testsidan, med en/de som godkända översättningar, nyckel `karta.punkter.@<id>.namn`). Görs på den
-    skarpa sajten vid bytet. Lediga platser placerar prickarna efter bokningens karta (DR_SOK_KARTA), så en ny kartbild måste ha samma utsnitt.
+    skarpa sajten vid bytet. Lediga platser placerar prickarna efter bokningens karta (DR_SOK_KARTA), så en ny kartbild måste ha samma utsnitt. Platsnummer som
+    saknades (bokade vid importen) lades till med `tools/platser-in.php` (2026-12-04, 322 platser); 106 platser i platsstorlekarna
+    finns aldrig i bokningen på nätet (inte heller vid midsommar) och placeras för hand: kartmodulen listar dem under
+    Platsnummer → Saknas på kartan. Lediga platser har också Ekipage (husvagn/husbil): husvagn döljer DR_BARA_HUSBIL.
   - **Tyska:** ett AI-utkast (1 374 texter) ligger i `cms/storage/i18n/de.json` på testsidan, med en kopia i
     `tools/oversattning-de.json`. Språket visas på testsidan. **Vid bytet ska tyskan vara dold** (published: false i
     `cms/storage/i18n/languages.json`) tills Andreas har sagt ja och texten är granskad.
@@ -224,6 +227,8 @@ därifrån. Ny sida: lägg till filen + `pages.<namn>` i site.json + raderna i b
   - **Vanliga frågor** (2026-12-04): platssökningen och båttiderna ligger inne i svaren på frågorna vars sida är omradeskarta och
     skargardstrafiken (vanliga-fragor.php), inte som två rutor mellan sökningen och frågorna. Svarstexterna sv/en/de via
     `tools/fragor-svar-in.php` (lokalt och testsidan; görs på skarpa vid bytet).
+  - **Andreas FAQ** (2026-12-04): 19 frågor sist i pages.vanliga-fragor.items (sv/en/de), `tools/fragor-andreas-in.php`
+    (lokalt och testsidan; görs på skarpa vid bytet). Frågorna läggs sist så att översättningsnycklarna (index) inte flyttas.
   - **Påskens datum** (2026-12-04): `dr_pask_text()` i site.php (via `dr_t()` och `dr_body_html()`, inte i ?edit) byter `{pask}`
     (skärtorsdag–annandag med år), `{pask±N}` (dag från påskdagen; två i rad med – skrivs ihop) och `{paskar}`. Påsken i år t.o.m.
     annandagen, sedan nästa år; `?pask=2026` förhandsvisar (inte skarpt). Påsklov använder dem (`tools/pasklov-datum-in.php`, sv/en/de,
@@ -247,6 +252,17 @@ därifrån. Ny sida: lägg till filen + `pages.<namn>` i site.json + raderna i b
     **Nästa båt** (På plats, Vanliga frågor) räknas fram ur dem: (KTK)/(TK) = till stan, (KTD)/(TD) = till Dragsö (`includes/tidtabeller.php`,
     `includes/batar.php`). pages.pa-plats.boat har bara rubrikerna kvar. Flyttat med `tools/tidtabeller-in.php` (lokalt och testsidan).
     Skarpt: lägg 'tidtabeller' i config.php och kör skriptet vid bytet.
+  - **Zonlistan på Bo hos oss** (Andreas 2026-12-04): röd zon först, Tältplatser sist (pages.camping.tent.name/short/price),
+    rutan "Får ditt ekipage plats?" (pages.boende.campingPart.sizes, länk till PDF:en i pages.platsstorlekar.links.0), knappen
+    "Priser för camping". `tools/zoner-in.php` (lokalt och testsidan; görs på skarpa vid bytet).
+  - **Platsstorlekar** (2026-12-04): modulen `platsstorlekar` (Mer → Platsstorlekar; site.json → platsstorlekar), läses via
+    `includes/platsstorlekar.php`. Lediga platser filtrerar på husvagnens/husbilens längd (?langd=) + 2 m för bilen på tvären
+    (rutan Bil på platsen, ?bil=0 utan; Andreas), Hitta din plats, sparade platsen på På plats och sidan Platsstorlekar
+    visar storleken. Före sökningen visar Lediga platser campingplatserna som räcker direkt (utan bokningen). Datumen väljs i
+    ett fält med kalender (`assets/js/datumval.js`, alla sökformulär). Data ur PDF:en med `tools/platsstorlekar-in.php` (lokalt och testsidan; skarpt: config + skriptet vid bytet).
+  - **Grupper och företag** (2026-12-04): `grupper.php` samlar Konferens, Event, Friskvård, För föreningar, Seniorläger och Paket
+    (`DR_GRUPPER` i site.php). Innehållet ligger kvar i pages.<sida>; sidfilerna är omdirigeringar (`includes/samlad.php`) och
+    `dr_url()` ger /grupper#<sida>. Texter `tools/grupper-in.php`; 'grupper.php' i config (båda filerna). Skarpt vid bytet.
   - **Tidtabellerna** (Andreas 2026-12-04): tabellrader vars första ruta börjar med "Dragsö" och som har klockslag får
     `tr.fran-dragso` (fetstil, ljusblå) i `dr_body_html()`. Automatiskt på alla språk, ingen märkning i texten.
   - **dragsocamping.com** (egen engelsk WordPress, 54 sidor) ska bort (Andreas 2026-12-02). `dragsocamping.php` ger varje
@@ -267,5 +283,9 @@ därifrån. Ny sida: lägg till filen + `pages.<namn>` i site.json + raderna i b
 - Varje cms-core-uppdatering på en sajt får en rad under "Nytt i CMS:et" i sajtens `cms/site/hjalp.html`.
 - Uppladdning görs med WinSCP och ett `tools/deploy.ps1` som i pifast/Trossö: förhandsvisning först, aldrig
   `cms/storage/`, `cms/site/config.php`, levande data eller uppladdade bilder. Fråga alltid innan något laddas upp.
-  dragso.se ligger också hos one.com, men Mattias har ingen WinSCP-inloggning sparad för den än.
+  dragso.se hos one.com: WinSCP-sessionen `dragso.se@ssh.dragso.se` (SFTP, sparad 2026-12-04; inget skal, så `call`/mysqldump går inte).
+  Webbroten är hemkatalogen `/customers/3/f/9/dragso.se/httpd.www` (WordPress), bredvid `httpd.private`, `backups` (2016) och `tmp`.
+  Backup av filerna 2026-12-04: `C:\Web\Dragsö-backup\2026-12-04\` (49 529 filer, 4,1 GB + gamla backups 0,8 GB; utanför git,
+  innehåller wp-config.php med lösenord). Databasen (phpMyAdmin-export, 137 MB, 150 tabeller, hel) ligger i samma mapp:
+  `dragso_se_mysql_service_one_com.sql`.
 - Lösenord, SMTP och liknande hamnar aldrig i git eller i chatten.

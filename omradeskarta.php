@@ -49,6 +49,9 @@ $pooler['STORTÄLT'] = ['typ' => 'talt', 'zon' => 'lila', 'namn' => $T['plats'][
 foreach (DR_LEDIGA_POOLER as $sida => $pool) $pooler[$pool] = ['typ' => $pool === 'VHEM' ? 'rum' : 'stuga', 'zon' => 'falu', 'namn' => dr_t("pages.$sida.title"), 'href' => dr_url($sida)];
 $platsJs = ['platser' => $K['platser'], 'pooler' => $pooler,
   'texter' => $T['plats'] + ['telefon' => (string)dr_get('contact.phone'), 'ingen' => $H['ingen']]];
+// Platsens storlek i svaret (modulen platsstorlekar, 2026-12-04).
+require_once __DIR__ . '/includes/platsstorlekar.php';
+if ($sz = dr_platsstorlekar_js()) $platsJs += ['storlekar' => $sz, 'st' => dr_storlek_texter()];
 ?><!doctype html>
 <html lang="<?= h($lang) ?>">
 <head>

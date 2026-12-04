@@ -99,11 +99,18 @@ p { margin: 0; }
 .head-tools { display: flex; align-items: center; gap: 12px; }
 .head-tools .lang { font: 500 13px var(--f-data); color: var(--muted); text-decoration: none; }
 .head-tools .btn { padding: 11px 18px; }
-.menu-btn { display: none; background: none; border: 1px solid var(--line); color: var(--ink); border-radius: var(--r); padding: 9px 12px; font: 500 15px var(--f-body); cursor: pointer; }
+.menu-btn { display: none; background: none; border: 0; color: var(--ink); border-radius: var(--r); width: 44px; height: 44px; padding: 0; cursor: pointer; }
+.menu-btn svg { display: block; margin: auto; } .menu-btn .ikon-stang, .menu-btn[aria-expanded="true"] .ikon-meny { display: none; }
+.menu-btn[aria-expanded="true"] .ikon-stang { display: block; }
+.langs-meny { display: none; }
 @media (max-width: 920px) {
   .mainnav { display: none; position: absolute; left: 0; right: 0; top: 100%; background: var(--surface); border-bottom: 1px solid var(--line); flex-direction: column; padding: 8px max(var(--kant), env(safe-area-inset-right, 0px)) 16px max(var(--kant), env(safe-area-inset-left, 0px)); }
   .mainnav.open { display: flex; }
-  .menu-btn { display: inline-block; margin-left: auto; }
+  /* Mobilen (skissen): logga, Boka och ☰ längst till höger. Språken ligger längst ner i menyn. */
+  .menu-btn { display: block; order: 3; margin-left: -6px; }
+  .head-tools { margin-left: auto; }
+  .head-tools .langs { display: none; }
+  .langs-meny { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 10px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.35); }
   .head-tools .lang { display: none; }
   .logo img { height: 38px; }
 }
@@ -111,12 +118,11 @@ p { margin: 0; }
    sätter .smal på sidhuvudet. Media-frågan ovan finns kvar så att mobilmenyn fungerar utan JavaScript. */
 .site-head.smal .mainnav { display: none; position: absolute; left: 0; right: 0; top: 100%; background: var(--surface); border-bottom: 1px solid var(--line); flex-direction: column; padding: 8px max(var(--kant), env(safe-area-inset-right, 0px)) 16px max(var(--kant), env(safe-area-inset-left, 0px)); }
 .site-head.smal .mainnav.open { display: flex; }
-.site-head.smal .menu-btn { display: inline-block; margin-left: auto; }
+.site-head.smal .menu-btn { display: block; order: 3; }
+.site-head.smal .head-tools { margin-left: auto; }
 @media (max-width: 420px) {
-  .head-tools .btn { padding: 10px 12px; font-size: 0.95rem; }
-  /* Tre språk (sv, en, de) och Meny + Boka får plats på 375 px. */
-  .site-head .wrap { gap: 8px; } .head-tools { gap: 6px; } .site-head .langs a { padding: 6px 4px; }
-  .site-head .wrap .logo img { height: 28px; } .head-tools .btn { padding: 10px 9px; } .site-head .menu-btn { padding: 9px 9px; }
+  .site-head .wrap { gap: 8px; }
+  .site-head .wrap .logo img { height: 32px; } .head-tools .btn { padding: 9px 14px; font-size: 0.95rem; }
 }
 
 /* Menyn i Dragsöblå som på gamla dragso.se (Andreas 2026-12-03), i både ljust och mörkt läge (mörkt: den mörkare blå).
@@ -137,7 +143,10 @@ p { margin: 0; }
 .site-head .langs a[aria-current] { opacity: 1; color: var(--head-ink); box-shadow: inset 0 -2px 0 var(--head-ink); }
 .site-head .btn-boka { background: var(--head-boka-bg); color: var(--head-boka-ink); font-weight: 700; }
 .site-head .btn-boka:hover { background: #e6f4fd; color: var(--head-boka-ink); }
-.site-head .menu-btn { color: var(--head-ink); border-color: rgba(255,255,255,0.6); font-weight: 700; background: rgba(0,32,64,.28); }
+.site-head .menu-btn { color: var(--head-ink); }
+.site-head .menu-btn:hover { background: rgba(255,255,255,0.16); }
+.site-head .langs-meny a { font-size: 1rem; font-weight: 600; padding: 8px 12px; }
+.site-head .langs-meny a[aria-current] { box-shadow: inset 0 -3px 0 var(--head-ink); border-radius: var(--r) var(--r) 0 0; }
 .site-head :focus-visible { outline: 3px solid #ffffff; outline-offset: 2px; }
 .site-head .mainnav.open, .site-head.smal .mainnav.open { background: var(--head-bg); border-bottom: 0; box-shadow: 0 12px 24px var(--shadow); }
 @media (max-width: 920px) { .site-head .logo img { height: 34px; } }
@@ -314,6 +323,24 @@ body.cms-on .stay { cursor: auto; }
 .lediga-grid .full, .lediga-legend .full { background: var(--led-full); color: var(--on-led-full); }
 .lediga-grid .full { text-decoration: line-through; }
 .lediga-grid .past { color: var(--muted); opacity: .45; }
+/* Välja nätter (lediga.js): lediga dagar är knappar, valda nätter blå. */
+.lediga-grid button.day { border: 0; padding: 0; font: inherit; font-size: 0.95rem; font-weight: 500; cursor: pointer; }
+.lediga-grid button.day:hover { outline: 2px solid var(--hav); outline-offset: -2px; }
+.lediga-grid button.day:focus-visible { outline: 3px solid var(--ink); outline-offset: 1px; }
+.lediga-grid .day.sel { background: var(--falu); color: #fff; border-radius: 4px; }
+.lediga-grid .day.sel-start { border-top-left-radius: var(--r); border-bottom-left-radius: var(--r); }
+.lediga-grid .day.sel-slut { border-top-right-radius: var(--r); border-bottom-right-radius: var(--r); }
+.lediga-val { border-top: 1px solid var(--line); padding-top: 12px; display: grid; gap: 10px; }
+.lediga-text { margin: 0; }
+.lediga-text b { font-size: 1.02rem; }
+.lediga-text small { display: block; margin-top: 4px; color: var(--muted); font-size: 0.85rem; }
+.lediga-tips { display: block; color: var(--ink); font-weight: 500; }
+.lediga-fel { display: block; margin-bottom: 6px; color: var(--rod); font-weight: 600; }
+.lediga-boka { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.lediga-boka label { display: flex; align-items: center; gap: 6px; font-size: 0.9rem; }
+.lediga-boka select { padding: 6px 8px; border: 1.5px solid var(--line); border-radius: var(--r); background: var(--surface); color: var(--ink); font: inherit; }
+.lediga-boka .btn { margin-left: auto; }
+.lediga-rensa { border: 0; background: none; padding: 4px 0; color: var(--muted); text-decoration: underline; cursor: pointer; font: inherit; font-size: 0.88rem; }
 .lediga-msg { grid-column: 1 / -1; padding: 48px 8px; margin: 0; text-align: center; color: var(--muted); }
 .lediga-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 4px 0 0; padding: 0; list-style: none; font-size: 0.88rem; color: var(--muted); }
 .lediga-legend li { display: flex; align-items: center; gap: 7px; }
@@ -530,6 +557,32 @@ body { margin: 0; }
 .sok-form label { display: grid; gap: 4px; font-size: 0.85rem; font-weight: 600; color: var(--muted); }
 .sok-form input, .sok-form select { font: 500 1rem var(--f-body); color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); padding: 10px; min-height: 46px; }
 .sok-form .btn { min-height: 46px; justify-content: center; padding-inline: 28px; }
+/* Ekipagets längd på Lediga platser (platsstorlekarna, 2026-12-04): en kolumn till, och hjälpraden under hela formuläret. */
+.sok-form:has(.sok-langd) { grid-template-columns: repeat(2, minmax(0, 1.3fr)) repeat(2, minmax(0, 0.8fr)) minmax(0, 1.2fr) auto; }
+.sok-langd-hjalp { grid-column: 1 / 5; grid-row: 2; margin: -4px 0 0; font-size: 0.85rem; color: var(--muted); }
+/* Bil på platsen: under längdväljaren (samma kolumn), ikryssad från början. */
+.sok-form .sok-bil { grid-column: 5 / -1; grid-row: 2; display: flex; align-items: center; gap: 8px; margin-top: -4px; color: var(--ink); font-weight: 500; cursor: pointer; }
+.sok-form .sok-bil input { width: 20px; height: 20px; min-height: 0; padding: 0; accent-color: var(--falu); }
+/* Lediga platser: Ekipage och Längd först, sedan Datum (Andreas 2026-12-04). Bilrutan under fordonsfälten, hjälptexten bredvid. */
+.sok-form:has(.sok-ekipage) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 2.2fr) minmax(0, .7fr) minmax(0, .7fr) auto; }
+.sok-form:has(.sok-ekipage) .dv { grid-column: span 1; }
+.sok-ekipage select { width: 100%; }
+.sok-form:has(.sok-ekipage) .sok-bil { grid-column: 1 / 3; }
+.sok-form:has(.sok-ekipage) .sok-langd-hjalp { grid-column: 3 / -1; align-self: center; }
+.sok-langd-hjalp a { font-weight: 600; white-space: nowrap; }
+.sok-storlek { display: grid; gap: 2px; margin: 6px 0; font-size: 0.95rem; }
+.sok-storlek small { color: var(--muted); font-size: 0.8rem; line-height: 1.35; }
+.sok-storlek.okand { color: var(--muted); font-size: 0.85rem; }
+/* Tabellen på sidan Platsstorlekar: sökruta, rullbar tabell med fast rubrikrad. */
+.platsstorlekar .ps-sok { display: grid; gap: 4px; max-width: 260px; margin: 16px 0 10px; font-size: 0.85rem; font-weight: 600; color: var(--muted); }
+.platsstorlekar .ps-sok input { font: 500 1rem var(--f-body); color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); padding: 10px; min-height: 46px; }
+.platsstorlekar .ps-tabell { max-height: 480px; overflow: auto; max-width: 460px; border: 1px solid var(--line); border-radius: var(--r); }
+.platsstorlekar .ps-tabell table { width: 100%; margin: 0; font-variant-numeric: tabular-nums; }
+.platsstorlekar .ps-tabell thead th { position: sticky; top: 0; background: var(--surface); z-index: 1; }
+.platsstorlekar .ps-tabell tbody th { font-weight: 600; text-align: left; }
+.platsstorlekar .ps-not { color: var(--muted); font-size: 0.9rem; margin: 6px 0; }
+.hitta-storlek { display: block; margin-top: 4px; font-weight: 600; }
+.hitta-storlek small { display: block; font-weight: 400; color: var(--muted); font-size: 0.8rem; }
 .sok-typer { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
 .sok-typer button { font: 600 0.95rem var(--f-body); padding: 8px 16px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
 .sok-typer button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
@@ -558,28 +611,48 @@ body { margin: 0; }
 .sok-stang { position: absolute; top: 6px; right: 6px; width: 36px; height: 36px; border: 0; border-radius: 50%; background: none; font-size: 24px; color: var(--ink); cursor: pointer; }
 .sok-lista { display: grid; gap: 8px; max-height: min(72vh, 640px); overflow: auto; padding-right: 4px; }
 .sok-sum { margin: 0 0 4px; font-weight: 600; }
-.sok-dagar { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 8px; align-items: center;
+.sok-dagar { display: grid; grid-template-columns: 38px minmax(0, 1fr) 38px; gap: 10px; align-items: center;
   background: var(--paper); padding-bottom: 6px; }
-.sok-dagar .sok-sum { grid-column: 1 / -1; order: -1; margin: 0; } .sok-dagar .sok-sum small { font-weight: 400; color: var(--muted); font-size: 0.9rem; margin-left: 6px; }
-.sok-dagar [data-dag="-1"] { justify-self: start; } .sok-dagar [data-dag="1"] { justify-self: end; }
-.sok-dagar button { font: 600 0.88rem var(--f-body); color: var(--ink); background: var(--surface); border: 1.5px solid var(--line); border-radius: 999px;
-  padding: 8px 12px; min-height: 40px; cursor: pointer; white-space: nowrap; }
-.sok-dagar button:hover:not(:disabled) { border-color: var(--ink); }
-.sok-dagar button:disabled { opacity: .4; cursor: default; }
+/* Bläddra en dag: samma runda pilknappar som månadsbytet i stugornas kalender (.lediga-nav), inte chips. */
+.sok-dagar .sok-sum { margin: 0; text-align: center; font-weight: 700; }
+.sok-dagar .sok-sum small { display: block; font-weight: 400; color: var(--muted); font-size: 0.9rem; }
+.sok-dagar button { width: 38px; height: 38px; padding: 0; border: 1.5px solid var(--line); border-radius: 50%; background: none;
+  font-size: 22px; line-height: 1; color: var(--ink); cursor: pointer; }
+.sok-dagar button:hover:not(:disabled) { border-color: var(--hav); }
+.sok-dagar button:disabled { opacity: .3; cursor: default; }
 .sok-info { margin: 0; padding: 10px 14px; border-radius: var(--r); background: var(--hav-soft); color: var(--ink); font-size: 0.92rem; }
 .sok-tomt { border: 2px solid var(--rod); border-radius: var(--r); padding: 16px 18px; background: color-mix(in srgb, var(--rod) 7%, var(--surface)); }
 .sok-tomt b { display: block; font-size: 1.15rem; color: var(--ink); }
 .sok-tomt p { margin: 4px 0 0; color: var(--ink); }
 .sok-tom-karta { position: absolute; left: 50%; top: 16px; transform: translateX(-50%); margin: 0; padding: 10px 18px; border-radius: 999px;
   background: var(--ink); color: var(--paper); font-weight: 600; box-shadow: 0 2px 10px rgb(0 0 0 / .2); pointer-events: none; max-width: calc(100% - 120px); text-align: center; }
-@media (min-width: 961px) { .sok-dagar { position: sticky; top: 0; z-index: 1; } }
-@media (max-width: 420px) { .sok-dagar button { padding: 8px 10px; font-size: 0.8rem; } }
+@media (min-width: 961px) {
+  .sok-dagar { position: sticky; top: 0; z-index: 3; } /* över korten (.sok-hoger har z-index 1) */
+  .sok-dagar::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 12px; pointer-events: none; opacity: 0;
+    background: linear-gradient(to bottom, rgb(0 0 0 / .12), transparent); transition: opacity .2s; }
+  .sok-lista.rullad .sok-dagar::after { opacity: 1; }
+}
+@media (min-width: 961px) and (prefers-reduced-motion: reduce) { .sok-dagar::after { transition: none; } }
 .sok-msg { color: var(--muted); padding: 24px 0; margin: 0; } .sok-fel { color: var(--rod); }
 .sok-pool { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; gap: 12px; align-items: center; text-align: left; width: 100%;
   font: inherit; color: var(--ink); background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--r); padding: 12px 14px; cursor: pointer; }
 .sok-pool:hover { border-color: var(--ink); }
-.sok-pool.on { border-color: var(--hav); background: var(--hav-soft); box-shadow: inset 0 0 0 1px var(--hav); }
-.sok-pool.on .sok-dot { box-shadow: 0 0 0 3px var(--paper), 0 0 0 5px var(--hav); }
+/* Ett ledigt boende: kortet (prick, namn, Välj bland N) | pris över Boka (boka-karta.js). Knappens ::after täcker hela
+   kortet, så att ett klick var som helst väljer boendet; Boka ligger ovanpå. */
+.sok-rad { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 10px;
+  padding-right: 12px; background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--r); }
+.sok-rad:hover { border-color: var(--ink); }
+.sok-rad .sok-pool, .sok-rad .sok-pool:hover { position: static; border: 0; background: none; padding: 10px 0 10px 14px; grid-template-columns: 14px minmax(0, 1fr); }
+.sok-rad .sok-pool::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.sok-rad .sok-pool:focus-visible { outline: none; } .sok-rad:has(.sok-pool:focus-visible) { outline: 3px solid var(--ink); outline-offset: 2px; }
+.sok-rad .sok-namn b { overflow-wrap: anywhere; }
+.sok-hoger { position: relative; z-index: 1; display: grid; justify-items: end; gap: 4px; padding: 10px 0; pointer-events: none; }
+.sok-hoger .sok-boka { pointer-events: auto; }
+.sok-rad .sok-pris b { font-size: 1rem; }
+.sok-namn small.sok-valj { color: var(--hav); font-weight: 600; }
+.sok-rad.on { border-color: var(--hav); background: var(--hav-soft); box-shadow: inset 0 0 0 1px var(--hav); }
+.sok-rad.on .sok-dot { box-shadow: 0 0 0 3px var(--paper), 0 0 0 5px var(--hav); }
+.sok-boka { padding: 7px 18px; min-height: 36px; font-size: 0.95rem; }
 .sok-pool.av { cursor: default; opacity: .85; grid-template-columns: 14px minmax(0, 1fr); }
 .sok-pool.av .sok-lor { grid-column: 2; justify-self: start; }
 .sok-namn { display: grid; gap: 2px; } .sok-namn b { font-weight: 600; } .sok-namn small, .sok-pris small { color: var(--muted); font-size: 0.82rem; }
@@ -593,7 +666,13 @@ body { margin: 0; }
 @media (max-width: 960px) {
   .sok-yta { grid-template-columns: 1fr; }
   .sok-lista { max-height: none; overflow: visible; }
-  .sok-form { grid-template-columns: 1fr 1fr; } .sok-form .btn { grid-column: 1 / -1; }
+  .sok-form, .sok-form:has(.sok-langd) { grid-template-columns: 1fr 1fr; } .sok-form .btn, .sok-form .sok-langd { grid-column: 1 / -1; }
+  .sok-form .sok-bil, .sok-langd-hjalp { grid-column: 1 / -1; grid-row: auto; }
+  .sok-form .sok-langd ~ .btn { order: 1; }
+  .sok-form:has(.sok-ekipage) { grid-template-columns: 1fr 1fr; }
+  .sok-form:has(.sok-ekipage) .dv, .sok-form:has(.sok-ekipage) .sok-bil, .sok-form:has(.sok-ekipage) .sok-langd-hjalp { grid-column: 1 / -1; grid-row: auto; }
+  .sok-form:has(.sok-ekipage) .sok-langd { grid-column: auto; }
+  .sok-form .sok-ekipage, .sok-form .sok-langd { order: -2; } .sok-form .sok-bil, .sok-form .sok-langd-hjalp { order: -1; }
 }
 @media (max-width: 700px) {
   .sok-karta { max-height: 62vh; }
@@ -1424,17 +1503,23 @@ html { scroll-behavior: smooth; }
 @media (max-width: 700px) { .hero .eyebrow { letter-spacing: .06em; } }
 
 /* ===== Ombyggnaden, fas 2: På plats (pa-plats.php, förslaget PaPlats/PaPlatsDator) ===== */
-.paplats-topp { background: var(--band-text); color: #fff; }
+/* Toppen i samma blå som sidhuvudet, som i skissen (2026-12-04). Vitt på #028dea är 3,5:1, så texten på det blå är stor eller
+   fet och stor (≥ 18,7 px); den lilla hjälptexten står i det vita sökkortet. */
+.paplats-topp { background: var(--head-bg); color: #fff; }
 .paplats-topp .wrap { display: flex; flex-wrap: wrap; gap: 28px 48px; align-items: flex-end; justify-content: space-between; padding-block: 48px 44px; }
-.paplats-topp .eyebrow { color: #e3f2fd; }
+.paplats-topp .eyebrow { color: #fff; font: 700 1.17rem/1.2 var(--f-body); letter-spacing: 0; text-transform: none; }
+.paplats-topp .eyebrow::first-letter { text-transform: uppercase; }
 .paplats-topp h1 { font-size: clamp(2rem, 4.4vw, 3.4rem); line-height: 1.05; margin-top: 8px; }
-.paplats-sok { flex: 0 1 420px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+/* Sökningen är ett vitt kort (skissen); i mobilen sticker det ut nedanför det blå. */
+.paplats-sok { flex: 0 1 420px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; background: var(--surface); color: var(--ink);
+  border: 1px solid var(--line); border-radius: var(--r-lg); padding: 16px; box-shadow: 0 8px 24px rgb(0 0 0 / .12); }
 .paplats-sok label { font-weight: 700; }
 .paplats-sok > div { display: flex; gap: 8px; }
-.paplats-sok input { flex: 1; min-width: 0; min-height: 52px; padding: 0 16px; border-radius: var(--r); border: 0; font: 500 1.2rem var(--f-data); color: #282828; background: #fff; color-scheme: light; }
-.paplats-sok p { margin: 0; font-size: 0.92rem; color: #e3f2fd; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .paplats-topp { background: #035a92; } }
-:root[data-theme="dark"] .paplats-topp { background: #035a92; }
+.paplats-sok input { flex: 1; min-width: 0; min-height: 52px; padding: 0 16px; border-radius: var(--r); border: 1.5px solid var(--line); font: 500 1.2rem var(--f-data); color: var(--ink); background: var(--paper); }
+.paplats-sok .btn-vit { background: var(--falu); color: #fff; }
+.paplats-sok p { margin: 0; font-size: 0.92rem; color: var(--muted); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .paplats-topp { --head-bg: #035a92; } }
+:root[data-theme="dark"] .paplats-topp { --head-bg: #035a92; }
 
 .paplats-innehall { display: grid; gap: 24px; padding-block: 32px 72px; }
 .paplats-rad { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 24px; align-items: stretch; }
@@ -1483,10 +1568,11 @@ html { scroll-behavior: smooth; }
 .paplats-rad-3 { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
 .utcheckning { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 24px; }
 .utcheckning h2 { font-size: 1.5rem; margin-bottom: 14px; }
-.tider { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px 20px; }
-.tider > div { display: grid; gap: 2px; }
-.tider b { font: 500 1.5rem var(--f-data); color: var(--data); }
-.tider span { color: var(--muted); font-size: 0.92rem; line-height: 1.35; }
+/* Tiderna som rader, som Öppet i dag (skissen PaPlats, Mattias 2026-12-04): vad till vänster, tiden till höger. */
+.tider { display: grid; }
+.tider > div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+.tider > div > span { order: -1; }
+.tider b { font: 500 1rem var(--f-data); white-space: nowrap; }
 .utcheckning > p { margin: 16px 0 0; color: var(--muted); }
 .hjalp-ruta { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 24px; display: grid; gap: 16px; align-content: center; }
 .hjalp-ruta p { margin: 0; display: grid; gap: 2px; }
@@ -1499,15 +1585,24 @@ html { scroll-behavior: smooth; }
   .paplats-karta { min-height: 220px; }
 }
 @media (max-width: 700px) {
-  .paplats-topp .wrap { padding-block: 28px; }
+  .paplats-topp .wrap { padding-block: 28px 0; gap: 20px; }
   .paplats-sok { flex-basis: 100%; min-width: 0; }
+  /* Det blå slutar 48 px före sektionens slut, så att sökkortet sticker ut nedanför (skissen). */
+  .paplats-topp { background: linear-gradient(var(--head-bg) calc(100% - 48px), transparent 0); }
+  /* Uthyrningen som ett lågt kort med liten bild (skissen PaPlats mobil). */
+  .hyr-ruta { display: grid; grid-template-columns: 88px minmax(0, 1fr); align-items: center; gap: 14px; min-height: 0; padding: 12px;
+    background: var(--surface); border: 1px solid var(--line); color: var(--ink); }
+  .hyr-ruta img { position: static; width: 88px; height: 88px; border-radius: var(--r); }
+  .hyr-ruta::after { display: none; }
+  .hyr-ruta > span { padding: 0; }
+  .hyr-ruta b { font-size: 1.15rem; }
+  .hyr-ruta > span > :last-child { color: var(--muted); font-size: 0.92rem; }
   .paplats-innehall { padding-top: 20px; gap: 16px; }
   .genvagar { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .genvagar a { padding: 14px; }
   .genvagar svg { width: 24px; height: 24px; margin-bottom: 4px; }
   .genvagar b { font-size: 1.05rem; }
   .genvagar a:first-child:nth-last-child(odd) { grid-column: 1 / -1; }   /* udda antal: den första (Upplev) över hela bredden */
-  .tider { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 /* ===== Ombyggnaden, fas 2: Över dagen (over-dagen.php, förslaget Dagbesok/DagbesokMobil) ===== */
@@ -1650,7 +1745,7 @@ html { scroll-behavior: smooth; }
 .fragor-tomt p { margin: 0; }
 @media (max-width: 900px) {
   .fragor-lista { grid-template-columns: 1fr; }
-  .amnen { position: static; display: flex; flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(-1 * var(--kant)); padding: 0 var(--kant) 4px; }
+  .amnen { position: static; display: flex; flex-wrap: wrap; gap: 8px; }   /* bryter rad, ingen scroll i sidled (2026-12-04) */
   .amnen .chip { width: auto; flex: none; white-space: nowrap; border-radius: 99px; }
 }
 @media (max-width: 700px) {
@@ -1697,9 +1792,15 @@ html { scroll-behavior: smooth; }
 .zonprick { width: 14px; height: 14px; border-radius: 50%; }
 .bo-camping-bild { position: relative; }
 .bo-camping-bild img, .bo-husbil > img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-lg); }
-.bo-talt { position: absolute; left: 16px; right: 16px; bottom: 16px; display: grid; gap: 2px; background: var(--paper); color: var(--ink); padding: 14px 18px; border-radius: var(--r-lg); max-width: 360px; }
-.bo-talt b { font: 600 1.2rem var(--f-display); }
-.bo-talt small { color: var(--muted); font-size: 0.9rem; }
+/* Tältplatserna sist i zonlistan: ett tält i stället för en färgprick, eftersom tälten inte är en zon (Andreas 2026-12-04). */
+.zonprick.zon-talt { width: 16px; height: 16px; margin-left: -1px; border-radius: 0; color: var(--ink); }
+/* Får ditt ekipage plats? Platsstorlekarna ska ses innan man bokar (Andreas 2026-12-04). */
+.bo-storlek { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: start; margin: 0 0 24px; padding: 16px 18px;
+  background: var(--paper); border: 1px solid var(--line); border-left: 4px solid var(--z-orange); border-radius: var(--r-lg); }
+.bo-storlek > svg { color: var(--z-orange); margin-top: 2px; }
+.bo-storlek b { font: 600 1.15rem var(--f-display); display: block; }
+.bo-storlek p { margin: 4px 0 8px; color: var(--muted); font-size: 0.95rem; line-height: 1.45; }
+.bo-storlek a { font-weight: 600; }
 .bo-veta { margin-bottom: 24px; }
 .bo-lankar { margin: 0; }
 .bo-lankar a { font-weight: 600; }
@@ -1714,9 +1815,10 @@ html { scroll-behavior: smooth; }
   .bo-topp .wrap { padding-block: 48px 24px; }
   .bo-sok { padding: 14px; }
   .bo-filter { gap: 8px; }
-  .bo-filter .chips { flex-wrap: nowrap; overflow-x: auto; width: calc(100% + 2 * var(--kant)); margin-inline: calc(-1 * var(--kant)); padding: 0 var(--kant) 4px; }
-  .bo-filter .chip { flex: none; white-space: nowrap; }
-  .bo-talt { position: static; margin-top: 12px; max-width: none; border: 1px solid var(--line); }
+  /* Mobil: frågan på egen rad och chipsen bryter rad, ingen scroll i sidled (Mattias 2026-12-04). */
+  .bo-filter .chips { flex-wrap: wrap; gap: 8px; }
+  .bo-filter .chips > span { flex-basis: 100%; }
+  .bo-filter .chip { white-space: nowrap; }
 }
 .bo-topp .crumbs, .bo-topp .crumbs a { color: rgba(255,255,255,.88); margin: 0; }
 
@@ -1754,7 +1856,7 @@ html { scroll-behavior: smooth; }
 }
 @media (max-width: 700px) {
   .upplev-topp .wrap { padding-block: 56px 72px; }
-  .upplev-filter { flex-wrap: nowrap; overflow-x: auto; width: calc(100% + 2 * var(--kant)); margin-inline: calc(-1 * var(--kant)); padding: 0 var(--kant) 4px; }
+  .upplev-filter { flex-wrap: wrap; }   /* bryter rad, ingen scroll i sidled (2026-12-04) */
   .upplev-filter .chip { flex: none; white-space: nowrap; }
   .upplev-stor-text > span:last-child { font-size: 0.9rem; }
   .upplev-alla { gap: 0; }
@@ -1887,16 +1989,21 @@ html { scroll-behavior: smooth; }
 .program-datum .h-tid { display: grid; }
 .program-dagnamn { font-family: var(--f-body); font-weight: 700; color: var(--ink); }
 @media (max-width: 700px) { .program .h-lista li { grid-template-columns: minmax(0, 1fr); } }
-/* Sparat platsnummer på På plats (assets/js/min-plats.js): en liten rad i stället för den stora sökrutan, och lägre topp. */
+/* Sparat platsnummer på På plats (assets/js/min-plats.js): ett vitt kort som sökrutan (2026-12-04), med Din plats och Byt plats
+   överst och numret och Visa på kartan under, i stället för den stora sökrutan. */
 .min-plats { display: none; }
-.har-plats .min-plats { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.har-plats .min-plats { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "rubrik byt" "nr visa" "storlek storlek"; align-items: center;
+  gap: 4px 14px; flex: 0 1 420px; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: var(--r-lg);
+  padding: 12px 16px 16px; box-shadow: 0 8px 24px rgb(0 0 0 / .12); }
 .har-plats .paplats-sok { display: none; }
 .har-plats .paplats-topp .wrap { padding-block: 28px 26px; align-items: center; }
 .har-plats .paplats-topp h1 { font-size: clamp(1.7rem, 3.2vw, 2.5rem); }
-.min-plats > span { font-weight: 700; color: #e3f2fd; }
-.min-plats b { font: 500 1.9rem/1 var(--f-data); }
-.min-plats .btn { min-height: 44px; }
-.min-plats-byt { background: none; border: 0; padding: 8px 4px; min-height: 44px; font: inherit; color: #fff; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.min-plats > span { grid-area: rubrik; font-weight: 700; }
+.min-plats b { grid-area: nr; font: 500 2.2rem/1 var(--f-data); color: var(--data); }
+.min-plats-storlek { grid-area: storlek; color: var(--muted); font-size: 0.95rem; }
+.min-plats .btn { grid-area: visa; min-height: 48px; background: var(--falu); color: #fff; }
+.min-plats-byt { grid-area: byt; justify-self: end; background: none; border: 0; padding: 8px 0; min-height: 44px; font: 500 0.95rem var(--f-body); color: var(--muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+@media (max-width: 700px) { .har-plats .paplats-topp .wrap { padding-bottom: 0; } .har-plats .min-plats { flex-basis: 100%; } }
 /* Tidtabellerna: raderna där båten går från Dragsö (dr_body_html, Andreas 2026-12-04). */
 .tabell tr.fran-dragso td { font-weight: 700; background: var(--hav-soft); }
 
@@ -1912,3 +2019,121 @@ html { scroll-behavior: smooth; }
 
 /* Upplev i redigeringsläget: vägen till Mer → Aktiviteter (aktiviteter.php). */
 .upplev-cms { grid-column: 1 / -1; margin: 16px 0 0; }
+
+/* Boka med ett val (boka.php, $direkt): kort rad i stället för rubrik och kartruta. */
+.boka-direkt { padding-block: 14px 10px; }
+.boka-direkt .crumbs { margin: 0 0 4px; }
+.boka-val { margin: 0; color: var(--muted); }
+.boka-val a { font-weight: 600; white-space: nowrap; }
+
+/* Lediga platser: lappen om att välja en viss plats på kartan, och "Välj bland N på kartan" i listan (boka-karta.js). */
+.sok-tips-plats { position: absolute; left: 50%; top: 16px; transform: translateX(-50%); margin: 0; padding: 10px 18px 10px 14px; border-radius: 999px;
+  background: var(--falu); color: var(--on-falu, #fff); font-weight: 600; box-shadow: 0 2px 12px rgb(0 0 0 / .25); pointer-events: none;
+  max-width: calc(100% - 120px); text-align: center; animation: tips-in .4s ease-out; }
+.sok-tips-plats::before { content: "👆 "; }
+@keyframes tips-in { from { opacity: 0; transform: translate(-50%, -8px); } }
+@media (prefers-reduced-motion: reduce) { .sok-tips-plats { animation: none; } }
+@media (max-width: 640px) { .sok-tips-plats { font-size: 0.85rem; max-width: calc(100% - 90px); left: 12px; transform: none; } @keyframes tips-in { from { opacity: 0; } } }
+.sok-pris small.sok-valj { color: var(--hav); font-weight: 600; }
+
+/* ===== Grupper och företag (grupper.php, Andreas 2026-12-04): först valet, sedan bara den delen (assets/js/grupper.js) ===== */
+.grupper-valruta { padding-block: clamp(32px, 5vw, 56px) 8px; }
+.grupper-fraga { margin: 0 0 16px; font-size: clamp(1.4rem, 2.4vw, 1.9rem); }
+.grupper-val { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.grupper-knapp { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 20px; min-height: 96px;
+  background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-lg); color: var(--ink); text-decoration: none;
+  transition: border-color .2s, background .2s; }
+.grupper-knapp > span:first-child { display: grid; gap: 4px; }
+.grupper-knapp b { font: 600 1.2rem var(--f-display); }
+.grupper-knapp small { color: var(--muted); font-size: 0.9rem; line-height: 1.35; }
+.grupper-knapp .pil { color: var(--hav); font-size: 1.2rem; transition: transform .2s; }
+.grupper-knapp:hover { border-color: var(--hav); }
+.grupper-knapp:hover .pil { transform: translateX(3px); }
+.grupper-knapp[aria-current] { border: 2px solid var(--hav); background: var(--hav-soft); padding: 17px 19px; }
+.grupper-knapp[aria-current] .pil { transform: rotate(90deg); }
+.val-js .grupp-del:not(.vald) { display: none; }
+.grupp-del { padding-block: 24px 8px; scroll-margin-top: 80px; }
+.grupp-del:focus, .grupp-sida:focus { outline: none; }
+.grupp-del > .wrap > .grupp-genvagar, .grupp-del > .wrap > .grupp-vidare { max-width: 860px; }
+.grupp-sida .sida-avsnitt > *, .grupp-sida .sida-lankar { max-width: 860px; }
+.grupp-rubrik { font-size: 0.85rem; letter-spacing: .08em; text-transform: uppercase; color: var(--hav); margin: 0 0 8px; font-family: var(--f-body); }
+.grupp-genvagar { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
+.grupp-genvagar a { padding: 6px 14px; border: 1px solid var(--line); border-radius: 99px; background: var(--paper); color: var(--ink); text-decoration: none; font-size: 0.92rem; font-weight: 600; }
+.grupp-genvagar a:hover { border-color: var(--hav); }
+.grupp-sida { padding-top: 28px; scroll-margin-top: 80px; display: grid; gap: 30px; min-width: 0; }   /* som .sida-main */
+.grupp-sida section { display: grid; gap: 12px; }
+.grupp-sida .prose { max-width: 88ch; }
+.grupp-sida .sida-lankar { margin: 0; }
+.grupp-sida + .grupp-sida { border-top: 1px solid var(--line); margin-top: 28px; }
+.grupp-sida-huvud { display: grid; gap: 24px; align-items: center; }
+.grupp-sida-huvud.med-bild { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.grupp-sida-text { display: grid; gap: 12px; align-content: center; }
+.grupp-sida-text h2 { margin: 0; font-size: clamp(1.8rem, 3.4vw, 2.6rem); line-height: 1.1; }
+.grupp-sida-text .lead { margin: 0; font-size: 1.1rem; color: var(--muted); }
+.grupp-fakta { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.grupp-fakta li { padding: 6px 14px; border-radius: 99px; background: var(--hav-soft); color: var(--hav); font-weight: 600; font-size: 0.9rem; }
+.grupp-sida-bild { display: block; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: var(--r-lg); overflow: hidden; }
+.grupp-sida-bild img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; transition: transform .3s; }
+.grupp-sida-bild:hover img { transform: scale(1.02); }
+.grupp-bilder { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.grupp-sida .avsnitt h2 { font-size: 1.25rem; }
+.grupp-vidare { display: flex; align-items: center; gap: 12px; margin-top: 32px; padding: 14px 18px; border-radius: var(--r); background: var(--hav-soft); color: var(--ink); text-decoration: none; }
+.grupp-vidare > span { display: grid; gap: 2px; }
+.grupp-vidare small { color: var(--muted); font-size: 0.9rem; }
+.grupp-vidare b { font-weight: 600; color: var(--hav); }
+.grupper-kontakt { margin-block: 40px 56px; }
+@media (max-width: 1000px) { .grupper-val { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .grupp-sida-huvud.med-bild { grid-template-columns: 1fr; }
+  .grupp-sida-bild { order: -1; }
+  .grupp-bilder { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) { .grupp-sida-bild img { transition: none; } }
+@media (max-width: 560px) {
+  .grupper-val { grid-template-columns: 1fr; }
+  .grupper-knapp { min-height: 0; padding-block: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .grupper-knapp, .grupper-knapp .pil { transition: none; } }
+/* Datumväljaren med från och till i ett fält (assets/js/datumval.js, Andreas 2026-12-04): tar de två datumfältens plats i
+   formulären på Bo hos oss, Lediga platser och karta-labb. Kalendern öppnas under fältet; i mobilen som ett blad nerifrån. */
+.dv { grid-column: span 2; position: relative; display: grid; gap: 4px; min-width: 0; }
+.dv-etikett { font-size: 0.85rem; font-weight: 600; color: var(--muted); }
+.bo-sok .dv-etikett { font-size: 0.9rem; color: inherit; }
+.dv-falt { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 46px; padding: 8px 12px; text-align: left; cursor: pointer;
+  font: 500 1rem var(--f-body); color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); }
+.bo-sok .dv-falt { min-height: 48px; }
+.dv-falt svg { flex: none; color: var(--hav); }
+.dv-varde { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dv-varde small { color: var(--muted); font-weight: 500; margin-left: 6px; }
+.dv.tom .dv-varde { color: var(--muted); }
+.dv.oppen .dv-falt, .dv-falt:focus-visible { outline: 3px solid var(--hav); outline-offset: 1px; }
+.dv-pop { position: absolute; z-index: 30; top: calc(100% + 8px); left: 0; width: min(640px, calc(100vw - 32px)); background: var(--surface); color: var(--ink);
+  border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: 0 16px 40px rgb(0 0 0 / .18); padding: 14px 16px 16px; display: grid; gap: 10px; }
+.dv-pop[hidden] { display: none; }
+.dv-huvud { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.dv-hjalp { margin: 0; font-weight: 700; text-align: center; }
+.dv-pil { width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid var(--line); background: none; color: var(--ink); font-size: 22px; line-height: 1; cursor: pointer; }
+.dv-pil:disabled { opacity: .3; cursor: default; }
+.dv-manader { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.dv-namn { margin: 0 0 6px; text-align: center; font-weight: 700; text-transform: capitalize; }
+.dv-rutnat { display: grid; grid-template-columns: repeat(7, 1fr); row-gap: 2px; }
+.dv-vd { text-align: center; font-size: 0.78rem; color: var(--muted); padding-bottom: 4px; text-transform: capitalize; }
+.dv-dag { height: 40px; border: 0; background: none; color: var(--ink); font: 500 0.95rem var(--f-body); cursor: pointer; border-radius: var(--r); }
+.dv-dag:hover:not(:disabled, .start, .slut) { background: var(--hav-soft); }
+.dv-dag:disabled { color: var(--muted); opacity: .4; cursor: default; }
+.dv-dag.idag { text-decoration: underline; text-underline-offset: 3px; }
+.dv-dag.mellan { background: var(--hav-soft); border-radius: 0; }
+.dv-dag.start, .dv-dag.slut { background: var(--falu); color: #fff; font-weight: 700; }
+.dv-dag.start { border-radius: var(--r) 0 0 var(--r); } .dv-dag.slut { border-radius: 0 var(--r) var(--r) 0; }
+.dv-dag:focus-visible { outline: 3px solid var(--hav); outline-offset: -3px; }
+.dv-fot { display: flex; align-items: center; gap: 12px; border-top: 1px solid var(--line); padding-top: 10px; }
+.dv-rensa { background: none; border: 0; padding: 8px 0; min-height: 44px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; font: 500 0.95rem var(--f-body); cursor: pointer; }
+.dv-sum { flex: 1; text-align: right; font-weight: 600; font-size: 0.95rem; }
+.dv-klar { min-height: 44px; padding-inline: 22px; }
+.dv-klar:disabled { opacity: .45; cursor: default; }
+@media (max-width: 700px) {
+  .dv-pop { position: fixed; z-index: 60; inset: auto 0 0 0; top: auto; width: auto; max-height: 85vh; box-shadow: 0 0 0 100vmax rgb(0 0 0 / .4); overflow: auto; border-radius: var(--r-lg) var(--r-lg) 0 0; padding-bottom: max(16px, env(safe-area-inset-bottom)); }
+  .dv-manader { grid-template-columns: 1fr; }
+  .dv-dag { height: 44px; }
+  .dv-fot { position: sticky; bottom: 0; background: var(--surface); }
+}

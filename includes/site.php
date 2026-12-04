@@ -172,8 +172,24 @@ function dr_sidor(): array {
   return $s ??= (is_file(__DIR__ . '/sidor.php') ? require __DIR__ . '/sidor.php' : []);
 }
 
+// Grupper och företag (grupper.php, Andreas 2026-12-04): en sida där besökaren först väljer vad gruppen är, och sedan bara
+// ser det som gäller den. Innehållet ligger kvar i sidorna nedan (pages.<sida>, med översättningar och avsnitt); deras
+// gamla adresser skickas till /grupper#<sida> (includes/samlad.php), och dr_url() leder dit.
+const DR_GRUPPER = [
+  'foretag' => ['konferens', 'event', 'friskvard'],
+  'forening' => ['for-forening'],
+  'seniorer' => ['seniorlager'],
+  'sallskap' => ['paket-erbjudanden'],
+];
+function dr_samlad(string $page): ?string {
+  foreach (DR_GRUPPER as $sidor) if (in_array($page, $sidor, true)) return 'grupper';
+  return null;
+}
+
 // Adress till en sida på samma språk. Sidor som inte är byggda än får "#". Flyttade sidor får sin gamla adress.
+// Sidor som samlats på Grupper och företag får /grupper#<sida>.
 function dr_url(string $page): string {
+  if (($samlad = dr_samlad($page)) && in_array($samlad, dr_pages(), true)) return dr_url($samlad) . '#' . $page;
   return in_array($page, dr_pages(), true) ? cms_url(dr_sidor()[$page]['path'] ?? $page) : '#';
 }
 

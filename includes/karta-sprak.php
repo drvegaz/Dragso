@@ -28,7 +28,7 @@ return [
     'js' => [
       'locale' => 'sv-SE', 'kr' => '{n} kr', 'soker' => 'Söker…', 'fel' => 'Något gick fel.', 'svarar' => 'Bokningen svarar inte just nu.',
       'datum' => 'Välj datum och antal gäster.', 'ar' => 'Välj ett ankomstdatum inom ett år.', 'natter' => 'Välj mellan 1 och 28 nätter.',
-      'natt1' => '1 natt', 'natter_n' => '{n} nätter', 'avLediga' => '{a} av {b} lediga', 'paKartan' => '{n} lediga på kartan',
+      'natt1' => '1 natt', 'natter_n' => '{n} nätter', 'avLediga' => '{a} av {b} lediga', 'paKartan' => 'Välj bland {n} på kartan', 'valjPlats' => 'Vill du ha en viss plats? Klicka på en prick på kartan.',
       'ledigt' => 'ledigt', 'garInte' => 'Går inte de här datumen', 'fullbokat' => 'Fullbokat', 'lorLor' => 'Sök lördag–lördag',
       'minNatter' => 'En natt går inte att boka de här datumen, så här visas {n} nätter.', 'dagenFore' => 'Dagen före', 'nastaDag' => 'Nästa dag',
       'ingetLedigt' => 'Inget ledigt {d}', 'tomtText' => 'Allt är fullbokat eller stängt de här datumen. Prova nästa dag eller välj andra datum ovan.',
@@ -65,7 +65,7 @@ return [
     'js' => [
       'locale' => 'en-GB', 'kr' => 'SEK {n}', 'soker' => 'Searching…', 'fel' => 'Something went wrong.', 'svarar' => 'The booking system is not responding right now.',
       'datum' => 'Choose dates and number of guests.', 'ar' => 'Choose an arrival date within a year.', 'natter' => 'Choose between 1 and 28 nights.',
-      'natt1' => '1 night', 'natter_n' => '{n} nights', 'avLediga' => '{a} of {b} available', 'paKartan' => '{n} available on the map',
+      'natt1' => '1 night', 'natter_n' => '{n} nights', 'avLediga' => '{a} of {b} available', 'paKartan' => 'Choose from {n} on the map', 'valjPlats' => 'Want a particular pitch? Click a dot on the map.',
       'ledigt' => 'available', 'garInte' => 'Not available on these dates', 'fullbokat' => 'Fully booked', 'lorLor' => 'Search Saturday–Saturday',
       'minNatter' => 'One night cannot be booked on these dates, so {n} nights are shown.', 'dagenFore' => 'Day before', 'nastaDag' => 'Next day',
       'ingetLedigt' => 'Nothing available {d}', 'tomtText' => 'Everything is fully booked or closed on these dates. Try the next day or choose other dates above.',
@@ -111,7 +111,7 @@ return [
     'js' => [
       'locale' => 'de-DE', 'kr' => '{n} SEK', 'soker' => 'Suche…', 'fel' => 'Etwas ist schiefgelaufen.', 'svarar' => 'Das Buchungssystem antwortet gerade nicht.',
       'datum' => 'Wähle Daten und Anzahl der Gäste.', 'ar' => 'Wähle ein Anreisedatum innerhalb eines Jahres.', 'natter' => 'Wähle zwischen 1 und 28 Nächten.',
-      'natt1' => '1 Nacht', 'natter_n' => '{n} Nächte', 'avLediga' => '{a} von {b} frei', 'paKartan' => '{n} frei auf der Karte',
+      'natt1' => '1 Nacht', 'natter_n' => '{n} Nächte', 'avLediga' => '{a} von {b} frei', 'paKartan' => 'Aus {n} auf der Karte wählen', 'valjPlats' => 'Möchtest du einen bestimmten Platz? Klicke auf einen Punkt auf der Karte.',
       'ledigt' => 'frei', 'garInte' => 'An diesen Daten nicht möglich', 'fullbokat' => 'Ausgebucht', 'lorLor' => 'Samstag–Samstag suchen',
       'minNatter' => 'Eine Nacht ist an diesen Daten nicht buchbar, daher werden {n} Nächte angezeigt.', 'dagenFore' => 'Tag davor', 'nastaDag' => 'Nächster Tag',
       'ingetLedigt' => 'Nichts frei {d}', 'tomtText' => 'An diesen Daten ist alles ausgebucht oder geschlossen. Versuchen Sie den nächsten Tag oder wählen Sie oben andere Daten.',

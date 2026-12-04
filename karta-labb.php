@@ -101,6 +101,7 @@ $panelText = ['sv' => ['Dölj listan', 'Visa listan'], 'en' => ['Hide list', 'Sh
   </div>
   <?php require __DIR__ . '/includes/partials/karta-anim.php'; ?>
 </main>
+<script src="<?= h(dr_asset('/assets/js/datumval.js')) ?>" defer></script>
 <script src="<?= h(dr_asset('/assets/js/boka-karta.js')) ?>" defer></script>
 <script src="<?= h(dr_asset('/assets/js/karta-lager.js')) ?>" defer></script>
 <script>

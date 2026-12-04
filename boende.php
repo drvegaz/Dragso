@@ -131,7 +131,22 @@ $zoner = (array)dr_get('pages.camping.zones.list');
             <span><?= dr_text("$z_.name", 'b') ?><?= dr_text("$z_.text", 'small') ?></span>
             <span class="pris"><?= empty($zon['bookable']) ? dr_t('ui.notBookable') : ((int)($zon['price'] ?? 0) > 0 ? dr_price((int)$zon['price'], "$z_.price") : dr_t('ui.priceInBooking')) ?></span></li>
           <?php endforeach; ?>
+          <?php if (dr_get('pages.camping.tent.name')): // tältplatserna sist i listan (Andreas 2026-12-04) ?>
+          <li><svg class="zonprick zon-talt" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1 .5 15h15L8 1Zm0 7.5L10.5 15h-5L8 8.5Z" fill="currentColor" fill-rule="evenodd"/></svg>
+            <span><?= dr_text('pages.camping.tent.name', 'b') ?><?= dr_text('pages.camping.tent.short', 'small') ?></span>
+            <span class="pris"><?= (int)dr_get('pages.camping.tent.price') > 0 ? dr_price((int)dr_get('pages.camping.tent.price'), 'pages.camping.tent.price') : dr_t('ui.priceInBooking') ?></span></li>
+          <?php endif; ?>
         </ul>
+        <?php if (dr_get("$p.campingPart.sizes.title")): // platsstorlekarna syns före bokningen (Andreas 2026-12-04) ?>
+        <div class="bo-storlek">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18M3 8v8M21 8v8M3 16h18M7 8v3M11 8v4M15 8v3M19 8v4"/></svg>
+          <div>
+            <?= dr_text("$p.campingPart.sizes.title", 'b') ?>
+            <?= dr_text("$p.campingPart.sizes.text", 'p') ?>
+            <a href="<?= h(dr_url('platsstorlekar')) ?>"<?= dr_attr("$p.campingPart.sizes.label") ?>><?= dr_t("$p.campingPart.sizes.label") ?> →</a>
+          </div>
+        </div>
+        <?php endif; ?>
         <p class="knapprad">
           <?php if ($finns('lediga-platser')): ?><a class="btn btn-boka" href="<?= h(dr_url('lediga-platser')) ?>"<?= dr_attr("$p.campingPart.label") ?>><?= dr_t("$p.campingPart.label") ?></a><?php endif; ?>
           <?php if ($finns('priser-camping')): ?><a class="btn btn-ljus" href="<?= h(dr_url('priser-camping')) ?>"<?= dr_attr("$p.campingPart.sub") ?>><?= dr_t("$p.campingPart.sub") ?></a><?php endif; ?>
@@ -139,7 +154,6 @@ $zoner = (array)dr_get('pages.camping.zones.list');
       </div>
       <div class="bo-camping-bild">
         <?= dr_img("$p.campingPart.image", '', true, '(max-width: 900px) 100vw, 45vw') ?>
-        <div class="bo-talt"><?= dr_text('pages.camping.tent.eyebrow', 'span', ' class="eyebrow"') ?><?= dr_text('pages.camping.tent.title', 'b') ?><?= dr_text('pages.camping.tent.text', 'small') ?></div>
       </div>
     </div>
   </section>
@@ -174,6 +188,7 @@ $zoner = (array)dr_get('pages.camping.zones.list');
   <?php require __DIR__ . '/includes/partials/mer.php'; ?>
 </main>
 <?php require __DIR__ . '/includes/partials/footer.php'; ?>
+<script src="<?= h(dr_asset('/assets/js/datumval.js')) ?>" defer></script>
 <script src="<?= h(dr_asset('/assets/js/boende.js')) ?>" defer></script>
 </body>
 </html>

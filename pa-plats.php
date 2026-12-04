@@ -50,6 +50,14 @@ $PT = ['sv' => ['din' => 'Din plats', 'visa' => 'Visa på kartan', 'byt' => 'Byt
   'en' => ['din' => 'Your pitch', 'visa' => 'Show on the map', 'byt' => 'Change'],
   'de' => ['din' => 'Ihr Platz', 'visa' => 'Auf der Karte zeigen', 'byt' => 'Ändern']][cms_lang()] ?? ['din' => 'Your pitch', 'visa' => 'Show on the map', 'byt' => 'Change'];
 
+// Platsens storlek i rutan (modulen platsstorlekar, Mattias 2026-12-04): NR => "10,2 × 8,0 m (djup × bredd)".
+require_once __DIR__ . '/includes/platsstorlekar.php';
+$ST = dr_storlek_texter();
+$platsMatt = [];
+foreach (dr_platsstorlekar() as $nr => $x)
+  $platsMatt[$nr] = [($x['bredd'] !== '' ? strtr($ST['storlek'], ['{d}' => $x['djup'], '{b}' => $x['bredd']]) . ' (' . $ST['djupBredd'] . ')'
+    : strtr($ST['storlekD'], ['{d}' => $x['djup']])), $x['s'] ? 1 : 0, $x['o'] ? 1 : 0];
+
 $ikoner = [
   'wifi' => '<path d="M2 9a15 15 0 0 1 20 0"/><path d="M5.5 12.5a10 10 0 0 1 13 0"/><path d="M9 16a5 5 0 0 1 6 0"/><path d="M12 19.5h.01"/>',
   'verktyg' => '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.5-.5-.5-2.5z"/>',
@@ -78,6 +86,7 @@ $ikoner = [
       <div class="min-plats" aria-live="polite">
         <span><?= h($PT['din']) ?></span>
         <b data-plats-nr></b>
+        <small class="min-plats-storlek" data-plats-storlek hidden></small>
         <a class="btn btn-vit" data-plats-lank href="<?= h(dr_url('omradeskarta')) ?>"><?= h($PT['visa']) ?></a>
         <button type="button" class="min-plats-byt" data-plats-byt><?= h($PT['byt']) ?></button>
       </div>
@@ -212,6 +221,7 @@ $ikoner = [
 </main>
 <?php require __DIR__ . '/includes/partials/footer.php'; ?>
 <?php if ($nastaBat[0] || $nastaBat[1]): ?><script src="<?= h(dr_asset('/assets/js/batar.js')) ?>" defer></script><?php endif; ?>
+<?php if ($platsMatt): ?><script type="application/json" id="plats-storlekar"><?= json_encode(['matt' => $platsMatt, 's' => $ST['sakerhet'], 'o' => $ST['oregelbunden']], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?></script><?php endif; ?>
 <script src="<?= h(dr_asset('/assets/js/min-plats.js')) ?>" defer></script>
 <?php if ($hIdag || $hImorgon): ?><script src="<?= h(dr_asset('/assets/js/handelser.js')) ?>" defer></script><?php endif; ?>
 </body>

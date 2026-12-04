@@ -7,6 +7,7 @@
 // en dag. Inget ledigt = en tydlig ruta (pilarna ovanför tar en till nästa dag).
 // I kväll söker en natt (under högsäsong öppnar campingen för en natt, Andreas 2026-12-04). Är inget ledigt och bokningen
 // kräver minst N nätter söks N nätter direkt, en gång, med en rad om det.
+// Före sökningen (inga datum) visar kartan campingplatserna, och med en vald längd bara de som räcker (2026-12-04).
 (() => {
   const root = document.querySelector('main.sok');
   if (!root) return;
@@ -19,6 +20,9 @@
   const BOOK_EXT = /^https?:/.test(BOOK);
   const $ = (s) => root.querySelector(s);
   const form = $('.sok-form'), list = $('.sok-lista'), dots = $('.sok-prickar'), card = $('.sok-kort');
+  // Skugga under datumraden när listan rullats, så att det syns att innehållet går in under den (Mattias 2026-12-04).
+  const skugga = () => list?.classList.toggle('rullad', list.scrollTop > 2);
+  list?.addEventListener('scroll', skugga, { passive: true });
   const mapBox = $('.sok-karta'), img = $('.sok-bild');
   // Texterna på sidans språk (includes/karta-sprak.php via data-texter). t('natter_n', {n: 3}) → "3 nätter".
   // tr() översätter bokningens svenska kategorinamn och orsaker med listan termer (hela ord).
@@ -33,24 +37,28 @@
   const parse = (s) => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
   const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
   const fmt = (s) => parse(s).toLocaleDateString(LOC, { weekday: 'short', day: 'numeric', month: 'short' });
+  // Ekipagets längd (Andreas 2026-12-04): platsstorlekarna (modulen platsstorlekar) som [djup, "djup", "bredd", *, **] per
+  // platsnummer. Platser med mindre djup än längden visas inte; platser utan känd storlek visas.
+  const SZ = T.storlekar || null, ST = T.st || {};
+  const st = (k, v = {}) => String(ST[k] ?? k).replace(/\{(\w+)\}/g, (_, x) => v[x] ?? '');
+  const storlek = (n) => SZ && SZ[String(n).toUpperCase()];
 
   // Zonens färg, som på områdeskartan.
   const color = (p) => /lila/i.test(p.title) ? 'lila' : /blå/i.test(p.title) ? 'bla' : /grön/i.test(p.title) ? 'gron'
     : p.type === 'camping' ? 'orange' : p.type === 'rum' ? 'hav' : 'falu';
 
-  let search = null;
+  let search = null, forhand = null;
   if (form) {
-  // Datum: från adressen, annars första lördagen i juli (en vecka) – så att det syns något direkt.
+  // Datum: från adressen, i kväll med ?ikvall, annars tomma: gästen väljer längd först (kartan visar platserna som räcker
+  // direkt) och sedan datum (Andreas 2026-12-04). Datumväljaren (assets/js/datumval.js) skrivs om via 'datumval'.
   const today = new Date(); today.setHours(0, 0, 0, 0);
   const qs = new URLSearchParams(location.search);
-  let start = new Date(today.getFullYear(), 6, 1);
-  if (start < today) start = new Date(today.getFullYear() + 1, 6, 1);
-  while (start.getDay() !== 6) start = addDays(start, 1);
   form.arrival.min = iso(today); form.arrival.max = iso(addDays(today, 395));
   const ikvall = qs.has('ikvall') && !qs.get('arrival');
-  if (ikvall) start = today;
-  form.arrival.value = qs.get('arrival') || iso(start);
-  form.departure.value = qs.get('departure') || iso(addDays(start, ikvall ? 1 : 7));
+  form.arrival.value = qs.get('arrival') || (ikvall ? iso(today) : '');
+  form.departure.value = qs.get('departure') || (ikvall ? iso(addDays(today, 1)) : '');
+  const nyaDatum = () => form.dispatchEvent(new Event('datumval'));
+  nyaDatum();
   root.dataset.ikvall = ikvall ? '1' : '';
   if (qs.get('adults')) form.adults.value = qs.get('adults');
   if (qs.get('childs')) form.childs.value = qs.get('childs');
@@ -63,10 +71,33 @@
 
   let data = null, seq = 0, info = '', ikvallKvar = ikvall;
   const typer = new Set(), valda = new Set();   // valda typer och kategorier (tomt = allt)
+  // Djupet platsen behöver: husvagnen/husbilen med drag + 2 m om bilen står på platsen (på tvären).
+  const fordon = () => +(form.langd?.value || 0);
+  const langd = () => fordon() && fordon() + (form.bil?.checked ? 2 : 0);
+  const passar = (o) => { const x = storlek(o.n), L = langd(); return !L || !x || x[0] >= L; };
+  // Husvagn eller husbil (Andreas 2026-12-04): husvagnar får inte husbilsplatserna (T.baraHusbil, kategorierna).
+  const ekipage = () => form.ekipage?.value || '';
+  const BARA_HUSBIL = T.baraHusbil || [];
+  const fordonsval = () => !!(langd() || ekipage());
+  const talt = (p) => /^tält/i.test(p.title);
+  // Tältplatserna (kategorierna "Tältplats …", numren 1, 2 … i bokningen) är inte för husvagn eller husbil, så de räknas
+  // inte när ett ekipage eller en längd är vald.
+  const objs = (p) => (fordonsval() && talt(p)) || (ekipage() === 'husvagn' && BARA_HUSBIL.includes(p.id)) ? [] : p.objects.filter(passar);
+  // Varför ett ledigt boende med platser på kartan inte passar ekipaget (eller null): tält, bara husbil, för liten.
+  const hinder = (p) => p.price === null || !p.objects.length ? null
+    : fordonsval() && talt(p) ? st('baraTalt')
+    : ekipage() === 'husvagn' && BARA_HUSBIL.includes(p.id) ? st('baraHusbil')
+    : !objs(p).length ? st('forLiten', { n: langd() }) : null;
+  const forLiten = (p) => !!hinder(p);
 
   search = async () => {
     const q = new URLSearchParams(new FormData(form));
+    if (!q.get('langd')) q.delete('langd');
+    if (!q.get('ekipage')) q.delete('ekipage');
+    q.delete('bil');
+    if (form.bil && !form.bil.checked) q.set('bil', '0');   // ikryssad är standard och syns inte i adressen
     history.replaceState(null, '', '?' + q);
+    q.delete('langd'); q.delete('bil'); q.delete('ekipage');   // bokningen bryr sig inte om längden, den filtreras här
     const my = ++seq;
     list.innerHTML = `<p class="sok-msg">${esc(t('soker'))}</p>`;
     dots.innerHTML = ''; card.hidden = true;   // valen ligger kvar (t.ex. vid Nästa dag)
@@ -79,7 +110,7 @@
         ikvallKvar = false;
         const min = Math.min(...j.pools.map((p) => +((p.reason || '').match(/minst\s+(\d+)\s+nätter/i) || [])[1] || Infinity));
         if (j.nights === 1 && !j.pools.some((p) => p.price !== null) && min > 1 && min <= 7) {
-          form.departure.value = iso(addDays(parse(form.arrival.value), min)); syncMin();
+          form.departure.value = iso(addDays(parse(form.arrival.value), min)); syncMin(); nyaDatum();
           info = t('minNatter', { n: min });
           return search();
         }
@@ -98,7 +129,7 @@
   const flytta = (n) => {
     const a = addDays(parse(form.arrival.value), n), d = addDays(parse(form.departure.value), n);
     if (a < today) return;
-    form.arrival.value = iso(a); form.departure.value = iso(d); syncMin(); search();
+    form.arrival.value = iso(a); form.departure.value = iso(d); syncMin(); nyaDatum(); search();
   };
 
   const render = () => {
@@ -106,31 +137,37 @@
     const { arrival, departure } = data.q;
     const n = data.nights, nights = n === 1 ? t('natt1') : t('natter_n', { n });
     const pools = data.pools.filter(avTyp);
-    const free = pools.filter((p) => p.price !== null).sort((a, b) => a.price - b.price);
-    const no = pools.filter((p) => p.price === null);
+    const free = pools.filter((p) => p.price !== null && !forLiten(p)).sort((a, b) => a.price - b.price);
+    const no = pools.filter((p) => p.price === null || forLiten(p));
     const datum = `${fmt(arrival)} – ${fmt(departure)}`, forst = parse(arrival) <= today;
     let html = `<div class="sok-dagar">
-      <button type="button" data-dag="-1"${forst ? ' disabled' : ''}><span aria-hidden="true">←</span> ${esc(t('dagenFore'))}</button>
-      <p class="sok-sum">${datum} · ${nights}<small>· ${esc(t('avLediga', { a: free.length, b: pools.length }))}</small></p>
-      <button type="button" data-dag="1">${esc(t('nastaDag'))} <span aria-hidden="true">→</span></button></div>`;
+      <button type="button" data-dag="-1" aria-label="${esc(t('dagenFore'))}" title="${esc(t('dagenFore'))}"${forst ? ' disabled' : ''}>‹</button>
+      <p class="sok-sum" aria-live="polite">${datum}<small>${nights} · ${esc(t('avLediga', { a: free.length, b: pools.length }))}</small></p>
+      <button type="button" data-dag="1" aria-label="${esc(t('nastaDag'))}" title="${esc(t('nastaDag'))}">›</button></div>`;
     if (info) { html += `<p class="sok-info">${esc(info)}</p>`; info = ''; }
+    if (langd()) html += `<p class="sok-info">${esc(st('raknas', { n: langd(), bil: form.bil?.checked ? st('medBil', { v: fordon() }) : '' }))}</p>`;
     if (!free.length) {
       const annat = typer.size && data.pools.some((p) => p.price !== null);
       html += `<div class="sok-tomt" role="status"><b>${esc(t(annat ? 'ingetValt' : 'ingetLedigt', { d: datum }))}</b>
         <p>${esc(t(annat ? 'tomtValt' : 'tomtText'))}</p></div>`;
     }
+    // Varje ledigt boende: kortet (klick = visa på kartan), priset och Boka med datum, gäster och kategori (2026-12-04).
+    // Namnet till vänster, pris över Boka till höger (Mattias ville ha lägre kort). Hela kortet väljer (sok-pool::after), utom Boka.
     html += free.map((p) => `
-      <button type="button" class="sok-pool${valda.has(p.id) ? ' on' : ''}" data-id="${esc(p.id)}" aria-pressed="${valda.has(p.id)}">
+      <div class="sok-rad${valda.has(p.id) ? ' on' : ''}">
+      <button type="button" class="sok-pool" data-id="${esc(p.id)}" aria-pressed="${valda.has(p.id)}">
         <span class="sok-dot z-${color(p)}" aria-hidden="true"></span>
-        <span class="sok-namn"><b>${esc(tr(p.title))}</b>${p.sub ? `<small>${esc(tr(p.sub))}</small>` : ''}</span>
-        <span class="sok-pris"><b>${kr(p.price)}</b><small>${esc(p.objects.length ? t('paKartan', { n: p.objects.length }) : t('ledigt'))}</small></span>
-      </button>`).join('');
+        <span class="sok-namn"><b>${esc(tr(p.title))}</b>${p.sub ? `<small>${esc(tr(p.sub))}</small>` : ''}${objs(p).length ? `<small class="sok-valj">${esc(t('paKartan', { n: objs(p).length }))}</small>` : ''}</span>
+      </button>
+      <span class="sok-hoger"><span class="sok-pris"><b>${kr(p.price)}</b></span>
+      <a class="btn btn-boka sok-boka" href="${esc(bokaHref(p, data.q))}" data-stat="Boka"${BOOK_EXT ? ' target="_blank" rel="noopener"' : ''}
+        aria-label="${esc(t('boka') + ': ' + tr(p.title))}">${esc(t('boka'))}</a></span></div>`).join('');
     if (no.length) {
       html += `<p class="sok-rubrik">${esc(t('garInte'))}</p>`;
       html += no.map((p) => {
         const sat = /lör-lör/i.test(p.reason || '');
         return `<div class="sok-pool av"><span class="sok-dot z-${color(p)}" aria-hidden="true"></span>
-          <span class="sok-namn"><b>${esc(tr(p.title))}</b><small>${esc(p.reason ? tr(p.reason) : t('fullbokat'))}</small></span>
+          <span class="sok-namn"><b>${esc(tr(p.title))}</b><small>${esc(forLiten(p) ? hinder(p) : p.reason ? tr(p.reason) : t('fullbokat'))}</small></span>
           ${sat ? `<button type="button" class="sok-lor">${esc(t('lorLor'))}</button>` : ''}</div>`;
       }).join('');
     }
@@ -141,21 +178,31 @@
 
   const drawDots = () => {
     card.hidden = true;
-    dots.innerHTML = data.pools.filter(visible).flatMap((p) => p.objects.map((o) =>
+    dots.innerHTML = data.pools.filter(visible).flatMap((p) => objs(p).map((o) =>
       `<button type="button" class="sok-prick z-${color(p)}" style="left:${o.x}%;top:${o.y}%" data-id="${esc(p.id)}" data-n="${esc(o.n)}"
         aria-label="${esc(t('plats'))} ${esc(o.n)}, ${esc(tr(p.title))}, ${kr(p.price)}"></button>`)).join('');
     mapBox.classList.toggle('har-urval', !!data);
     let tom = mapBox.parentElement.querySelector('.sok-tom-karta');
-    const inga = !data.pools.some((p) => avTyp(p) && p.price !== null);
+    const inga = !data.pools.some((p) => avTyp(p) && p.price !== null && !forLiten(p));
     if (inga && !tom) { tom = document.createElement('p'); tom.className = 'sok-tom-karta'; mapBox.parentElement.appendChild(tom); }
     if (tom) { tom.hidden = !inga; tom.textContent = t('kartaTom'); }
+    visaTips();
     fitDots();
+  };
+
+  // Lappen "Vill du ha en viss plats? Klicka på en prick" (Mattias 2026-12-04: många missar att man kan välja plats på kartan).
+  // Syns när det finns prickar och ingen ruta är öppen, tills gästen har klickat på en prick (den här besöket).
+  let tips = null;
+  const klickat = () => { try { return sessionStorage.getItem('dr-prick') === '1'; } catch { return false; } };
+  const visaTips = () => {
+    const syns = !!dots.querySelector('.sok-prick') && card.hidden && !klickat();
+    if (syns && !tips) { tips = document.createElement('p'); tips.className = 'sok-tips-plats'; tips.setAttribute('role', 'note'); mapBox.parentElement.appendChild(tips); }
+    if (tips) { tips.hidden = !syns; tips.textContent = t('valjPlats'); }
   };
 
   // Zooma så att alla synliga prickar får plats (efter sökning, typbyte eller val i listan): det största zoomsteget där
   // prickarnas ruta ryms i den del av kartan som syns, och centrera. Inga prickar = helt utzoomat.
-  const fitDots = () => {
-    const pts = data.pools.filter(visible).flatMap((p) => p.objects);
+  const fitDots = (pts = data.pools.filter(visible).flatMap(objs)) => {
     if (!pts.length) { setZoom(0); return; }
     const xs = pts.map((o) => o.x), ys = pts.map((o) => o.y);
     const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
@@ -170,6 +217,47 @@
     mapBox.scrollTo({ left: cx - vw / 2, top: cy - vh / 2, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   };
 
+  // Platsens storlek i rutan: "10,2 × 8,0 m (djup × bredd)" och stjärnornas förklaring.
+  const storlekRad = (n, p) => {
+    if (!SZ || p.type !== 'camping') return '';
+    const x = storlek(n);
+    if (!x) return /^tält/i.test(p.title) ? '' : `<p class="sok-storlek okand">${esc(st('okand'))}</p>`;
+    const mat = x[2] ? st('storlek', { d: x[1], b: x[2] }) + ` <small>(${esc(st('djupBredd'))})</small>` : esc(st('storlekD', { d: x[1] }));
+    return `<p class="sok-storlek"><b><span aria-hidden="true">📏</span> ${mat}</b>${x[3] ? `<small>* ${esc(st('sakerhet'))}</small>` : ''}${x[4] ? `<small>** ${esc(st('oregelbunden'))}</small>` : ''}</p>`;
+  };
+
+  // Före sökningen (inga datum än): alla campingplatser på kartan (T.platser: [nr, x, y, färg, tält], ur områdeskartans
+  // platser), utom de som är för små för den valda längden. Kräver inget anrop till bokningen. Klick visar platsens storlek.
+  const PL = T.platser || [];
+  const startText = list.querySelector('.sok-msg')?.textContent || '';   // "Välj datum och antal gäster …" från sidan
+  const forhandPts = () => PL.filter(([n, , , , tlt, husbil]) => !(fordonsval() && tlt) && !(ekipage() === 'husvagn' && husbil) && passar({ n }))
+    .map(([n, x, y, c]) => ({ n, x, y, c }));
+  forhand = () => {
+    if (data || !PL.length) return;
+    const pts = forhandPts();
+    dots.innerHTML = pts.map((o) => `<button type="button" class="sok-prick forhand z-${o.c}" style="left:${o.x}%;top:${o.y}%" data-n="${esc(o.n)}"
+      aria-label="${esc(t('plats'))} ${esc(o.n)}"></button>`).join('');
+    list.innerHTML = `<p class="sok-info">${esc(langd() ? st('forhandAntal', { n: pts.length, l: langd() }) : st('forhandAlla', { n: pts.length }))}</p>
+      <p class="sok-msg">${esc(startText)}</p>`;
+    card.hidden = true;
+    visaTips();
+    fitDots(langd() ? pts : []);
+  };
+  const visaForhand = (btn) => {
+    const p = PL.find(([n]) => String(n) === btn.dataset.n);
+    if (!p) return;
+    dots.querySelectorAll('.vald').forEach((b) => b.classList.remove('vald'));
+    btn.classList.add('vald');
+    card.innerHTML = `
+      <button type="button" class="sok-stang" aria-label="${esc(t('stang'))}">×</button>
+      <p class="eyebrow"><span class="sok-dot z-${p[3]}"></span> ${esc(t('plats'))} ${esc(p[0])}</p>
+      ${storlekRad(p[0], { type: 'camping', title: p[4] ? 'Tält' : '' })}
+      <p class="sok-sub">${esc(st('forhandKort'))}</p>`;
+    card.hidden = false;
+    try { sessionStorage.setItem('dr-prick', '1'); } catch {}
+    visaTips();
+  };
+
   const showCard = (btn) => {
     const p = data.pools.find((x) => x.id === btn.dataset.id);
     if (!p) return;
@@ -181,15 +269,36 @@
       <p class="eyebrow"><span class="sok-dot z-${color(p)}"></span> ${esc(t(p.type === 'stuga' ? 'stuga' : p.type === 'rum' ? 'rumEtt' : 'plats'))} ${esc(btn.dataset.n)}</p>
       <h3>${esc(tr(p.title))}</h3>
       ${p.sub ? `<p class="sok-sub">${esc(tr(p.sub))}</p>` : ''}
+      ${storlekRad(btn.dataset.n, p)}
       <p class="sok-kpris"><b>${kr(p.price)}</b> ${esc(t('for'))} ${esc(n === 1 ? t('natt1') : t('natter_n', { n }))}</p>
       ${p.fee ? `<p class="sok-sub">${esc(t('platsval', { n: kr(p.fee) }))}</p>` : ''}
       <a class="btn btn-boka" href="${esc(bokaHref(p, data.q))}" data-stat="Boka"${BOOK_EXT ? ' target="_blank" rel="noopener"' : ''}>${esc(t('boka'))}</a>
       <p class="sok-sub">${esc(t('oppnar', { d: `${fmt(data.q.arrival)} – ${fmt(data.q.departure)}` }) + (p.fee ? t('ochPlats', { n: btn.dataset.n }) : ''))}.</p>
       ${p.page ? `<a class="sok-las" href="${esc((T.sidor || {})[p.page] || '/' + p.page)}">${esc(t('lasMer', { n: tr(p.title) }))}</a>` : ''}`;
     card.hidden = false;
+    try { sessionStorage.setItem('dr-prick', '1'); } catch {}
+    visaTips();
   };
 
   form.addEventListener('submit', (e) => { e.preventDefault(); if (form.arrival.value && form.departure.value) search(); });
+  // Längden filtrerar det som redan hämtats; ingen ny sökning. Valet står i adressen (?langd=8, ?bil=0 utan bil).
+  const nyLangd = () => {
+    const u = new URL(location.href);
+    if (fordon()) u.searchParams.set('langd', fordon()); else u.searchParams.delete('langd');
+    if (ekipage()) u.searchParams.set('ekipage', ekipage()); else u.searchParams.delete('ekipage');
+    if (form.bil && !form.bil.checked) u.searchParams.set('bil', '0'); else u.searchParams.delete('bil');
+    history.replaceState(null, '', u);
+    for (const id of [...valda]) { const p = data?.pools.find((x) => x.id === id); if (p && forLiten(p)) valda.delete(id); }
+    if (data) render(); else forhand();
+  };
+  form.langd?.addEventListener('change', nyLangd);
+  form.bil?.addEventListener('change', () => { bilRord = true; nyLangd(); });
+  // Husbil: bilen står oftast inte på platsen, så rutan kryssas ur (husvagn: i), tills gästen själv har ändrat den.
+  let bilRord = false;
+  form.ekipage?.addEventListener('change', () => {
+    if (form.bil && !bilRord && ekipage()) form.bil.checked = ekipage() === 'husvagn';
+    nyLangd();
+  });
   // Typerna: Allt tömmer valet, de andra slås av och på var för sig (flera samtidigt).
   root.querySelectorAll('.sok-typer button').forEach((b) => b.addEventListener('click', () => {
     const v = b.dataset.typ;
@@ -203,7 +312,7 @@
     if (lor) {   // närmaste lördag från vald ankomst, en vecka
       let d = parse(form.arrival.value);
       while (d.getDay() !== 6) d = addDays(d, 1);
-      form.arrival.value = iso(d); form.departure.value = iso(addDays(d, 7)); syncMin(); search();
+      form.arrival.value = iso(d); form.departure.value = iso(addDays(d, 7)); syncMin(); nyaDatum(); search();
       return;
     }
     const dag = e.target.closest('[data-dag]');
@@ -212,13 +321,16 @@
     if (!b) return;
     if (valda.has(b.dataset.id)) valda.delete(b.dataset.id); else valda.add(b.dataset.id);
     render();
+    // I mobilen ligger kartan ovanför listan: visa den, så att man ser platserna och kan klicka på en.
+    if (valda.has(b.dataset.id) && matchMedia('(max-width: 960px)').matches)
+      mapBox.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   });
   list.addEventListener('mouseover', (e) => {
     const b = e.target.closest('.sok-pool[data-id]');
     dots.querySelectorAll('.sok-prick').forEach((d) => d.classList.toggle('lys', !!b && d.dataset.id === b.dataset.id));
   });
   list.addEventListener('mouseleave', () => dots.querySelectorAll('.lys').forEach((d) => d.classList.remove('lys')));
-  dots.addEventListener('click', (e) => { const b = e.target.closest('.sok-prick'); if (b) showCard(b); });
+  dots.addEventListener('click', (e) => { const b = e.target.closest('.sok-prick'); if (b) (data ? showCard : visaForhand)(b); });
   const hideCard = () => { card.hidden = true; dots.querySelectorAll('.vald').forEach((b) => b.classList.remove('vald')); };
   card.addEventListener('click', (e) => { if (e.target.closest('.sok-stang')) hideCard(); });
   // Klick utanför rutan stänger den, som på Hitta på området (dragningar av kartan räknas inte som klick).
@@ -324,4 +436,5 @@
   });
 
   if (search && (root.dataset.autosok !== '0' || root.dataset.ikvall || new URLSearchParams(location.search).get('arrival'))) search();
+  else if (forhand) forhand();
 })();

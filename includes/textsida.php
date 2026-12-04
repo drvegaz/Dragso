@@ -150,6 +150,7 @@ $visaFalt = fn(string $k) => isset($c[$k]) && ((string)$c[$k] !== '' || $edit);
       </div>
       <?php if ($sida === 'sommarprogram') require __DIR__ . '/partials/program.php'; // schemat från Mer → Sommarprogram ?>
       <?php if ($sida === 'skargardstrafiken') require __DIR__ . '/partials/tidtabeller.php'; // tabellerna från Mer → Tidtabeller ?>
+      <?php if ($sida === 'platsstorlekar') require __DIR__ . '/partials/platsstorlekar.php'; // tabellen från Mer → Platsstorlekar ?>
       <?php if ($gallery ||($edit && ($mall === '' || isset($c['gallery'])))): // data-cms-gallery: knappen "Ändra bilderna" i redigeringsläget ?>
       <section>
         <div class="bild-rutor" data-cms-gallery="<?= h("$p.gallery") ?>">

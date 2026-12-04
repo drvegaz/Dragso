@@ -221,6 +221,62 @@ Frågorna står på /flytt (2026-12-04, fråga 12–23, `includes/flytt-plan.php
 
 (inga just nu. 2026-12-04: segno ja; den stora kartrutan kommer inte tillbaka på startsidan, smala raden räcker.)
 
+## Färre sidor (förslag 2026-12-04, väntar på Andreas)
+
+Från 72 sidor till cirka 46, så att gästen hittar lättare och Andreas har färre sidor att hålla aktuella (×3 språk, egna
+Google-titlar). Frågorna till Andreas ligger på /flytt: farre-sidor (OK på förslaget), qr-langa (skyltar/papper med långa
+adresser), priser-camping och grupper. Inget är gjort.
+
+Underlag: `tools/flyttlista.json` (klick från Search Console på gamla sajten): startsidan ~58 800; Boka, Områdeskartan, Stugor och
+rum, Priser camping, Äventyrsminigolf, Aktiviteter och Bastuflotte > 1 300; ~35 sidor < 100.
+
+**A. Dubbletter (först, ingen text skrivs om)**
+- information → pa-plats (bara kopior av karta, kösystem, obokningsbara, wifi)
+- kosystem-hogsasong + obokningsbara-platser → obokningsbara-platser ("Röda platser och kö"; samma tre avsnitt på båda)
+- stadlista → stadning ("Utcheckning och städning")
+- avbokning → bokningsregler#avbokning
+- ankomst-pa-dragso → pa-plats (QR `ankomst` pekas om)
+- internet-access-wifi → pa-plats + en fråga
+
+**B. Samlingssidor med ankare**
+- camping ← priser-camping, platsstorlekar, for-eftersasong (2 800 klick på priser-camping: rubriken Priser högt upp och egen
+  beskrivning; eller låt den stå kvar, fråga priser-camping)
+- uthyrning ("Hyr båt och cykel") ← kajak, kanot, sup, trampbat, vattencykel, cykel (motorbat kvar: 844 klick, egna regler)
+- aventyrsminigolf ("Äventyrsminigolf och spel") ← biljardgolf, shuffleboard (QR `sb` → #shuffleboard)
+- skattjakt ← returnofgrim (QR `HG` → #grim)
+- konferens ("Grupper och företag") ← event, friskvard, for-forening, seniorlager, paket-erbjudanden (en eller två sidor: fråga grupper)
+- om-dragso ← hallbarhet, fototavling; kontakt ← forsaljare
+
+**C. Korta svar blir frågeblock** (type fragor) på sidan där de hör hemma; vanliga-fragor.php samlar dem: wifi, avbokning i korthet,
+röda platser, platsstorlek, utcheckning/städning.
+
+**D. Kvar:** stugsidorna (kalender/kategori), camping, stallplatser, pa-plats, omradeskarta, lediga-platser, vanliga-fragor,
+restaurang-butik, skargardstrafiken, ordningsregler, hitta-hit, infor-ankomst, bokningsregler, tillganlighet, aktiviteter, over-dagen,
+bastuflotte, motorbat, sportfiske, utflyktsmal-i-narheten, högtiderna, sommarprogram, foretagsboende, jobba-hos-oss, integritet.
+Bara QR, inte i sidfoten: felanmalan, baddsoffa (`icj1`).
+
+**Gör så här (per flytt):** ett skript som flyttar avsnitten med id och flyttar översättningsnycklarna för en/de
+(pages.<gammal>.sections.@id… → pages.<ny>.sections.@id…, som paplats-upplev-forst.php), tar bort sidan ur config (båda
+filerna), sidfoten och `includes/sidor.php`, och lägger 301 med ankare i .htaccess (+ router.php om det behövs). QR-koderna är 302 och
+pekas om. Efteråt: `tools/flyttlista.py --fran-json` (KEEP/QR/ERSATT), `tools/omdirigeringar.py`, sitemap. Sidfoten städas
+(~80 → ~45 länkar; `gaddsafari` ligger fortfarande kvar i footer.groups, syns inte men ska bort).
+
+## Idéer till senare
+
+- **Drömplatsen är upptagen** (Mattias 2026-12-04, bara en tanke; tas upp senare). Gästen hittar en viss plats på kartan
+  (Lediga platser) men den är inte ledig de datumen. Bokningen ger lediga platser per datumintervall (getAvailablePools) och lediga
+  per zon och dag (loadPoolCalendar), men ingen känd kalender per plats. Tre nivåer:
+  1. Visa upptagna platser som grå prickar (lägena finns i includes/platser.json). Klick: "Plats 612 är upptagen de här
+     datumen", lediga platser i närheten i samma zon (från koordinaterna) och zonens kalender (som stugsidorna). Inga extra anrop.
+     Rekommenderad start.
+  2. Knappen "Hitta datum för den här platsen": samma antal nätter några gånger framåt/bakåt (t.ex. ±5 dagar eller samma
+     veckodagar fyra veckor), 6–10 anrop per tryck, sparade 10 min. Lista med datum där platsen är ledig → Lediga platser med
+     datumen och platsen markerad. Andreas bör nämna det för paxess.
+  3. Kalender per plats: undersök först om bokningens egna skript har ett anrop per plats (bookByMap, objectNumberMandatory) –
+     bara läsning. Annars nattlig körning natt för natt för säsongen (~150–180 anrop), kräver tydligt OK från paxess.
+  Att tänka på: bokningen kan inte förvälja en plats via adressen (bara zonen); bevakning ("meddela mig när den blir ledig")
+  kräver e-post, lagring och integritetstext – vänta. Fråga Andreas om gästerna oftare vill ha en viss plats eller en viss zon.
+
 ## Logg
 
 - 2026-12-03: Förslaget gjort (Design-artifact, 22 ytor: sidor, mallar, mobil och dator). Beslut: bygga om allt.
@@ -308,3 +364,79 @@ Frågorna står på /flytt (2026-12-04, fråga 12–23, `includes/flytt-plan.php
 - 2026-12-04: Bokningen förväljs (Mattias hittade adressformatet): boka.dragso.se läser ?arrival, departure, adults, children, poolid,
   poolType och söker direkt (provat). Boka på Lediga platser skickar datum, gäster och kategori via /boka (`dr_boka_url()`, iframe-adressen
   `dr_booking_src()`), stugsidornas Boka skickar stugan. Gästen behöver inte fylla i allt igen. Uppladdat till testsidan.
+- 2026-12-04: Lediga platser: Boka på varje ledigt boende i listan (Mattias såg ingen Boka-knapp; den fanns bara i rutan för en prick på
+  kartan). Kortet visar fortfarande boendet på kartan vid klick. Uppladdat till testsidan.
+- 2026-12-04: Boka med ett val (datum eller kategori i adressen) är kompakt: ingen ingress eller kartruta, en rad "Bokningen visar ditt val"
+  med länk tillbaka till lediga platser, och sidan rullar direkt till bokningen så att resultatet med pris och Boka syns (Mattias).
+- 2026-12-04: Lediga platser: tydligare att man väljer en viss plats på kartan (Mattias): lappen "Vill du ha en viss plats? Klicka på en
+  prick på kartan." överst på kartan tills man klickat på en prick (sessionStorage dr-prick), "Välj bland N på kartan" i listan, och i
+  mobilen rullar sidan till kartan när man väljer ett boende i listan. sv/en/de. Uppladdat till testsidan.
+- 2026-12-04: Stugsidornas kalender (Mattias): lediga dagar är knappar. Klick = ankomstnatten, nästa klick = sista natten (också i en
+  annan månad; fullbokat emellan ger ett felmeddelande). Under kalendern: datumen, antal nätter, ungefärligt pris (summan av nätterna),
+  vuxna/barn, Boka (öppnar /boka med datumen, gästerna och stugan) och Välj om. Sidospaltens och mobillistens Boka följer valet.
+  `assets/js/lediga.js` (sv/en/de), data-boka/-pool/-pooltype i `includes/cabin.php`. Uppladdat till testsidan.
+- 2026-12-04: Lediga platser: Dagen före / Nästa dag var piller med text, lika filterchipsen (Mattias). Nu runda pilknappar ‹ › på var
+  sin sida om datumen, samma som månadsbytet i stugornas kalender (namnet i aria-label/title); nätter och antal lediga på raden under.
+- 2026-12-04: Lediga platser (dator): mjuk skugga under den fasta datumraden när listan har rullats (`.sok-lista.rullad`, boka-karta.js),
+  så att det syns att korten går in under den.
+- 2026-12-04: Lediga platser: lägre kort (Mattias). Pris över Boka i en högerkolumn, "Välj bland N på kartan" under namnet; hela kortet
+  är klickbart (knappens ::after täcker kortet, Boka ligger ovanpå). Ca 95 px i stället för 140.
+- 2026-12-04: Vanliga frågor: Andreas FAQ (21 frågor). 19 nya sist i pages.vanliga-fragor.items med ämne och sida, lätt språkgranskade,
+  sv/en/de (`tools/fragor-andreas-in.php`, lokalt och testsidan; görs på skarpa vid bytet). In-/utcheckning och lakan fanns redan med
+  samma svar. Nu 30 frågor. Rättat efter Mattias: gäddan 40–75 cm och en per dag (inte 30–50), Brändaholm "en av Sveriges mest
+  fotograferade platser", Swish-svaret nämner också sen ankomst (som Bokningsregler, länk dit); skriptet uppdaterar svar och
+  sida om frågorna redan finns. Exempelfrågorna står kvar.
+- 2026-12-04: Mobilens sidhuvud som i skissen (Mattias tyckte menyn var klumpig): logga, Boka och en ☰-ikon längst till höger (✕ när
+  menyn är öppen, ordet Meny för skärmläsare). Språken står längst ner i mobilmenyn med hela namnen (`.langs-meny`), inte som tre
+  rutor i sidhuvudet. Gäller ≤ 920 px; på bredare skärmar där menyn inte får plats (.smal) står språken kvar i sidhuvudet.
+  På plats: In- och utcheckning som rader (vad till vänster, tid till höger) som Öppet i dag, i stället för stora siffror i två spalter.
+- 2026-12-04: På plats som i skissen (Mattias): toppen i sidhuvudets blå (`--head-bg`; texten på det blå är stor/fet, datumet 18,7 px fet),
+  sökningen ett vitt kort som i mobilen sticker ut nedanför det blå (gradient, inte vid sparad plats), uthyrningen ett lågt kort med
+  liten bild i mobilen (datorn som förut). Filterchipsen på Bo hos oss, Vanliga frågor och Upplev bryter rad i mobilen i stället för
+  att scrolla i sidled.
+- 2026-12-04: Öppettiderna på en/de (testsidan): Andreas delade In- och utcheckning i Incheckning och Utcheckning; översättningarna var
+  kvar från den gamla gruppen (14:00) eller saknades. `tools/oppettider-sprak-in.php` översätter texter i hours vars översättning
+  saknas eller är gjord från en annan svensk text, och bygger om hours i site.en/de.json. Kört på testsidan.
+- 2026-12-04: På plats med sparad plats: samma vita kort som sökrutan (Din plats och Byt plats överst, numret och Visa på kartan under),
+  som i mobilen sticker ut nedanför det blå.
+- 2026-12-04: Bo hos oss, campingdelen (Andreas): röd zon först i zonlistan (också på Camping), raden Tältplatser (från 230 kr) sist
+  i listan och tältrutan på bilden borta, rutan "Får ditt ekipage plats?" med länk till Platsstorlekar.pdf, knappen under zonerna
+  heter "Priser för camping" och Priser camping har fått länken till PDF:en. `tools/zoner-in.php` (sv/en/de, flyttar zonernas
+  översättningsnycklar), kört lokalt och på testsidan. Görs på skarpa vid bytet. Väntar: sökning på ekipagets längd (förslag till Mattias).
+- 2026-12-04: Platsstorlekar (Andreas: alla som bokar ska först se om ekipaget får plats): modulen `platsstorlekar` (Mer → Platsstorlekar,
+  `cms/site/modules/platsstorlekar/`, site.json → platsstorlekar {version, platser [{nr, djup, bredd, sakerhet, oregelbunden}]},
+  inklistring från Excel). 358 platser ur PDF:en (`tools/platsstorlekar.txt` → `tools/platsstorlekar-in.php`). Lediga platser: fältet
+  Ekipagets längd (?langd=9) döljer platser med mindre djup och tältkategorierna, rutan för en prick visar storleken; Hitta din plats
+  visar storleken; sidan Platsstorlekar har tabellen med sökruta. `includes/platsstorlekar.php` (texterna sv/en/de). Bo hos oss-rutan
+  länkar till sidan. Lokalt och testsidan (också 'platsstorlekar' i testsidans config). Skarpt: config + kör skriptet vid bytet.
+- 2026-12-04: Grupper och företag (Andreas: en sida, först väljer man vad man är): `grupper.php`, val Företag (Konferens, Event,
+  Friskvård) / Förening eller lag / Seniorer / Vänner och sällskap (`DR_GRUPPER` i site.php, `assets/js/grupper.js`, #foretag).
+  Innehållet ligger kvar i pages.<sida> och ritas där; de sex sidfilerna skickar till /grupper#<sida> (`includes/samlad.php`, 301;
+  ?edit → grupper?edit), `dr_url()` leder dit, sitemap utan dem. Sidfotens grupp Grupper: Grupper och företag + Företagsboende.
+  Texter `tools/grupper-in.php` (sv/en/de), config 'grupper.php' (båda filerna och testsidans). Lokalt och testsidan; skarpt vid bytet.
+  Första steget i "Färre sidor" (B, konferens-raden).
+- 2026-12-04: Grupper och företag, utseende och texter (Mattias: den lilla bilden bredvid rubriken var inte bra). Varje del som skissen
+  MallUpplevelse: rubrik, ingress (pages.<sida>.lead) och faktapiller (pages.<sida>.fakta) till vänster, stor bild till höger, och en
+  rad med upp till fyra bilder ur galleriet (utan toppbilden och loggor); alla bilder i bildvisaren. Avsnitt som är exakta kopior i
+  samma del visas en gång (Aktiviteter på Konferens och Event). `tools/grupper-texter-in.php` (sv/en/de): nya inledningar för
+  Konferens, Event, Friskvård, Föreningar, Seniorläger och Paket, Konferens får lokalen som bild, seniorlägrets schema dag för dag.
+  Lokalt och testsidan; skarpt vid bytet (efter grupper-in.php).
+- 2026-12-04 kväll: Friskvårdens delar om fiske, paddling, minigolf och cykel omskrivna (sv/en/de, i grupper-texter-in.php; cykelns
+  växlar struken, de gamla raderna sa både fem och tre). Längdvalet på Lediga platser: "Husvagn/husbil med drag" + rutan "Bil på
+  platsen (+2 m)", ikryssad från början (Andreas: bilen står på tvären, 8 m husvagn + bil = 10 m-plats; ?bil=0 utan bil). Texten på
+  Bo hos oss säger samma sak (zoner-in.php, körd igen). På plats visar storleken på den sparade platsen. Lokalt och testsidan.
+- 2026-12-04 kväll: Datumväljare med från och till i ett fält (`assets/js/datumval.js`) i alla sökformulär (Bo hos oss, Lediga
+  platser, karta-labb); utan skript syns de två datumfälten. Lediga platser börjar utan datum (utom ?ikvall/?arrival) och visar
+  campingplatserna på kartan direkt, och de som räcker när längden väljs, utan anrop till bokningen (T.platser ur områdeskartan,
+  zonfärg per kategori i DR_ZONFARG). Datum + Visa lediga ger sedan de lediga som förut.
+- 2026-12-04 kväll: Platser som saknades på kartan. Kartans platsnummer kom från bokningens lediga platser vid en sökning (maj
+  2027), så bokade platser saknades. `tools/platser-in.php` lade till 22–24 platser med läge ur bokningen (`tools/platser-bokningen.json`:
+  sparade sökningar + getAvailablePools för två datum, 14 anrop); lokalt och testsidan (322 platser). 106 platser i storlekstabellen
+  finns aldrig i bokningen på nätet (röd zon, säsongsplatser m.fl.) och måste placeras för hand i CMS:et (Mer → Områdeskarta, + Ny).
+  Skarpt: kör skriptet vid bytet.
+- 2026-12-04 kväll: Midsommar 2027 kontrollerad (7 anrop): inga nya platser, bokningen har 279 campingplatser med läge. CMS:ets
+  kartmodul listar "Saknas på kartan" (platsstorlekarnas nummer utan läge): klick på numret och på kartan placerar platsen
+  (utan kategori: med i Hitta din plats, inte på Lediga platser). Lediga platser: Ekipage (husvagn/husbil, ?ekipage=) och Längd
+  först, sedan Datum; husvagn döljer husbilsplatserna (DR_BARA_HUSBIL: HUSBIL, HUSBILLI), tältplatserna döljs när ett ekipage
+  eller en längd är vald, och "Går inte" säger varför (Bara för husbil / Bara för tält / för liten). Husbil kryssar ur Bil på
+  platsen tills gästen själv ändrat rutan.

@@ -16,9 +16,29 @@ $V = $T['lediga'];
 $t = fn(string $k): string => h($T[$k]);
 require_once __DIR__ . '/includes/lediga.php';
 require_once __DIR__ . '/includes/karta-data.php';
+require_once __DIR__ . '/includes/platsstorlekar.php';
 $K = dr_karta();   // kartbilden (ändras i CMS:et, modulen karta)
 $js = $T['js'] + ['termer' => $T['termer'], 'sidor' => []];
 foreach (DR_LEDIGA_POOLER as $sida => $pool) $js['sidor'][$sida] = dr_url($sida);
+// Ekipagets längd (Andreas 2026-12-04: alla som bokar ska först se om ekipaget får plats): platser vars djup är mindre
+// än längden visas inte. Längden är husvagnen/husbilen med drag; bilen står på tvären och tar 2 m till (Andreas
+// 2026-12-04: 8 m husvagn + bil får plats först på en 10 m-plats), rutan "Bil på platsen" är ikryssad från början. Storlekarna från modulen platsstorlekar; saknas de syns inte fältet.
+$S = dr_storlek_texter();
+$storlekar = dr_platsstorlekar_js();
+if ($storlekar) $js += ['storlekar' => $storlekar, 'st' => $S];
+// Campingplatserna på kartan före sökningen (Andreas 2026-12-04: välj längd först, så syns platserna som räcker direkt,
+// utan bokningen): [nr, x, y, zonens färg, tält, bara husbil] ur områdeskartans platser. Stugor och rum är inte med.
+// Husbilsplatserna (Blå zon Husbil/tält, Lila zon Husbilsplats): inte för husvagn.
+const DR_BARA_HUSBIL = ['HUSBIL', 'HUSBILLI'];
+const DR_ZONFARG = ['ELGRÖN' => 'gron', 'ELLILA' => 'lila', 'HUSBILLI' => 'lila', 'ELBLÅ' => 'bla', 'HUSBIL' => 'bla', 'STORTÄLT' => 'orange', 'LITENT' => 'orange'];
+$js['platser'] = [];
+foreach ($K['platser'] as $nr => $pl)
+  if (isset(DR_ZONFARG[$pl['pool'] ?? ''])) $js['platser'][] = [(string)$nr, $pl['x'], $pl['y'], DR_ZONFARG[$pl['pool']], in_array($pl['pool'], ['STORTÄLT', 'LITENT'], true) ? 1 : 0,
+    in_array($pl['pool'], DR_BARA_HUSBIL, true) ? 1 : 0];
+// Husvagn eller husbil (Andreas 2026-12-04): husvagnar ska inte få husbilsplatserna (kategorierna i DR_BARA_HUSBIL).
+$ekipage = in_array($_GET['ekipage'] ?? '', ['husvagn', 'husbil'], true) ? $_GET['ekipage'] : '';
+$js['baraHusbil'] = DR_BARA_HUSBIL;
+$langd = filter_var($_GET['langd'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 4, 'max_range' => 16]]);
 $title = is_string(dr_get("$p.title")) && dr_get("$p.title") !== '' ? (string)dr_get("$p.title") : $V['h1'];
 $summary = is_string(dr_get("$p.summary")) && dr_get("$p.summary") !== '' ? (string)dr_get("$p.summary") : $V['summary'];
 ?><!doctype html>
@@ -38,11 +58,24 @@ $summary = is_string(dr_get("$p.summary")) && dr_get("$p.summary") !== '' ? (str
 
   <div class="wrap">
     <form class="sok-form" novalidate>
+      <label class="sok-ekipage"><?= h($S['ekipage']) ?><select name="ekipage">
+        <option value=""><?= h($S['ekAlla']) ?></option>
+        <option value="husvagn"<?= $ekipage === 'husvagn' ? ' selected' : '' ?>><?= h($S['husvagn']) ?></option>
+        <option value="husbil"<?= $ekipage === 'husbil' ? ' selected' : '' ?>><?= h($S['husbil']) ?></option>
+      </select></label>
+      <?php if ($storlekar): ?>
+      <label class="sok-langd" title="<?= h($S['langdHjalp']) ?>"><?= h($S['langd']) ?><select name="langd" aria-describedby="langd-hjalp">
+        <option value=""><?= h($S['alla']) ?></option>
+        <?php for ($i = 4; $i <= 13; $i++): ?><option value="<?= $i ?>"<?= $langd === $i ? ' selected' : '' ?>><?= h(str_replace('{n}', (string)$i, $S['m'])) ?></option><?php endfor; ?>
+      </select></label>
+      <?php endif; ?>
       <label><?= $t('ankomst') ?><input type="date" name="arrival" required></label>
       <label><?= $t('avresa') ?><input type="date" name="departure" required></label>
       <label><?= $t('vuxna') ?><select name="adults"><?php for ($i = 1; $i <= 8; $i++): ?><option<?= $i === 2 ? ' selected' : '' ?>><?= $i ?></option><?php endfor; ?></select></label>
       <label><?= $t('barn') ?><select name="childs"><?php for ($i = 0; $i <= 8; $i++): ?><option><?= $i ?></option><?php endfor; ?></select></label>
       <button class="btn btn-boka" type="submit"><?= $t('visa') ?></button>
+      <?php if ($storlekar): ?><label class="sok-bil"><input type="checkbox" name="bil" value="1"<?= ($_GET['bil'] ?? '1') !== '0' ? ' checked' : '' ?>> <?= h($S['bil']) ?></label><?php endif; ?>
+      <?php if ($storlekar): ?><p class="sok-langd-hjalp" id="langd-hjalp"><?= h($S['langdHjalp']) ?> <a href="<?= h(dr_url('platsstorlekar')) ?>"><?= dr_t('pages.platsstorlekar.title') ?> →</a></p><?php endif; ?>
     </form>
   </div>
 
@@ -76,6 +109,7 @@ $summary = is_string(dr_get("$p.summary")) && dr_get("$p.summary") !== '' ? (str
   </div>
 </main>
 <?php require __DIR__ . '/includes/partials/footer.php'; ?>
+<script src="<?= h(dr_asset('/assets/js/datumval.js')) ?>" defer></script>
 <script src="<?= h(dr_asset('/assets/js/boka-karta.js')) ?>" defer></script>
 </body>
 </html>

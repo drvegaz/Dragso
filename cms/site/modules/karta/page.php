@@ -5,6 +5,10 @@
 $sidor = karta_sidor();
 $sidNamn = [];
 foreach ($sidor as $s) $sidNamn[$s] = (string)(load_site()['site']['pages'][$s]['title'] ?? $s);
+// Platsnumren i platsstorlekarna (modulen platsstorlekar): de som inte finns på kartan listas under Platsnummer, så att de
+// går att placera med två klick (Mattias 2026-12-04: 106 platser finns aldrig i bokningen på nätet och saknade läge).
+$storlekNr = [];
+foreach ((array)(load_site()['site']['platsstorlekar']['platser'] ?? []) as $ps) if (isset($ps['nr'])) $storlekNr[] = (string)$ps['nr'];
 ?><!DOCTYPE html>
 <html lang="sv">
 <head>
@@ -67,6 +71,9 @@ foreach ($sidor as $s) $sidNamn[$s] = (string)(load_site()['site']['pages'][$s][
   .lista{max-height:260px;overflow:auto;border:1px solid #E5E7EB;border-radius:6px}
   .lista button{display:flex;gap:8px;width:100%;text-align:left;border:0;border-bottom:1px solid #F3F4F6;background:#fff;padding:7px 10px;font:inherit;cursor:pointer}
   .lista button:hover{background:#F9FAFB}
+  .saknas{display:flex;flex-wrap:wrap;gap:4px;max-height:220px;overflow:auto}
+  .saknas button{min-width:46px;height:32px;border:1px solid #E5E7EB;border-radius:6px;background:#fff;font:600 13px/1 inherit;cursor:pointer}
+  .saknas button:hover{background:#FEF3C7;border-color:#F59E0B}
   .save{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #E4E0D9;box-shadow:0 -6px 20px rgba(0,0,0,.08);z-index:10}
   .save div{max-width:1400px;margin:0 auto;padding:12px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
   .save .msg{flex:1;min-width:200px;font-size:14px;color:#6B7280}
@@ -103,6 +110,7 @@ foreach ($sidor as $s) $sidNamn[$s] = (string)(load_site()['site']['pages'][$s][
 <script>
 const csrf = <?= json_encode(csrf_token()) ?>;
 const SIDOR = <?= json_encode($sidNamn, JSON_UNESCAPED_UNICODE) ?>;
+const STORLEK_NR = <?= json_encode($storlekNr, JSON_UNESCAPED_UNICODE) ?>;
 const IKONER = ['🏖️', '🪨', '🏊', '🧖', '♨️', '🛶', '⛳', '🛝', '🎾', '⚽', '🏐', '🎣', '🍽️', '☕', '🍦', '🛒', '🚿', '🚻', '🧺', '🍳', '♻️', '🔌', '🚐', '🅿️', 'ℹ️', '🛎️', '🐕', '⛺', '🔥', '🌲'];
 const ANIM = { '': 'Ingen', bad: 'Bad (vågor)', bastu: 'Bastu', bubblor: 'Bubblor', golf: 'Golf', troll: 'Troll' };
 const VATTEN = { vanster: 'Till vänster', hoger: 'Till höger', upp: 'Uppåt' };
@@ -111,6 +119,8 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<'
 const $ = (id) => document.getElementById(id);
 const ram = $('ram'), bild = $('bild'), img = $('img'), markorer = $('markorer'), panel = $('panel'), msg = $('msg');
 let k = null, saved = '', base = '', orig = { bild: '', w: 0, h: 0 }, lage = 'punkt', vald = null, laggTill = false, zoom = 1;
+let placera = null;   // platsnumret som ska placeras med nästa klick (listan Saknas på kartan)
+const saknas = () => { const har = new Set(k.platser.map(p => p.nr.toUpperCase())); return STORLEK_NR.filter(n => !har.has(n.toUpperCase())); };
 
 async function api(action, body, form) {
   const r = await fetch('api.php?action=' + action, { method: body || form ? 'POST' : 'GET',
@@ -176,10 +186,11 @@ bild.addEventListener('click', (e) => {
     valj(k.punkter.length - 1);
     panel.querySelector('[data-k=namn]')?.focus();
   } else {
-    const nr = String(Math.max(0, ...k.platser.map(p => parseInt(p.nr, 10) || 0)) + 1);
+    const nr = placera || String(Math.max(0, ...k.platser.map(p => parseInt(p.nr, 10) || 0)) + 1);
     k.platser.push({ nr, x, y, pool: '' });
-    valj(k.platser.length - 1);
-    panel.querySelector('[data-k=nr]')?.select();
+    const fran = placera; placera = null;
+    if (fran) { valj(null); setMsg('Plats ' + fran + ' är placerad. Spara när du är klar.', 'warn'); }
+    else { valj(k.platser.length - 1); panel.querySelector('[data-k=nr]')?.select(); }
   }
   satLaggTill(false);
   updateBar();
@@ -188,7 +199,8 @@ function satLaggTill(on) {
   laggTill = on;
   ram.classList.toggle('laga', on);
   $('ny').classList.toggle('on', on);
-  $('ny').textContent = on ? 'Klicka på kartan där den ska ligga …' : (lage === 'punkt' ? '+ Ny punkt' : '+ Ny plats');
+  if (!on) placera = null;
+  $('ny').textContent = on ? (placera ? 'Klicka på kartan där plats ' + placera + ' ligger …' : 'Klicka på kartan där den ska ligga …') : (lage === 'punkt' ? '+ Ny punkt' : '+ Ny plats');
 }
 $('ny').onclick = () => satLaggTill(!laggTill);
 document.querySelectorAll('[data-lage]').forEach(b => b.onclick = () => {
@@ -232,6 +244,10 @@ function ritaPanel() {
     if (!p) {
       panel.innerHTML = `<h2>Platsnummer (${k.platser.length})</h2><p class="hint">Gästerna söker på numret under <em>Hitta din plats</em>. Klicka på ett nummer på kartan eller sök här.</p>
         <div><label for="sok">Sök platsnummer</label><input type="text" id="sok" placeholder="T.ex. 612"></div>`;
+      const s = saknas();
+      if (s.length) panel.innerHTML += `<div><h2 style="margin-top:8px">Saknas på kartan (${s.length})</h2>
+        <p class="hint">Platserna har en storlek men inget läge. Klicka på ett nummer och sedan på kartan där platsen ligger. Platser utan kategori syns i <em>Hitta din plats</em> men inte på <em>Lediga platser</em>.</p>
+        <div class="saknas">${s.map(n => `<button type="button" data-placera="${esc(n)}">${esc(n)}</button>`).join('')}</div></div>`;
       return;
     }
     const pooler = [...new Set(k.platser.map(x => x.pool).filter(Boolean))].sort();
@@ -264,6 +280,7 @@ panel.addEventListener('input', (e) => {
 panel.addEventListener('click', (e) => {
   const b = e.target.closest('button');
   if (!b) return;
+  if (b.dataset.placera) { placera = b.dataset.placera; if (zoom < 2) satZoom(2); satLaggTill(true); return; }
   if (b.dataset.ikon) { k.punkter[vald].ikon = b.dataset.ikon; ritaPanel(); ritaMarkorer(); updateBar(); }
   else if ('valj' in b.dataset) { b.dataset.valj === '' ? valj(null) : (valj(+b.dataset.valj), visa(k.punkter[+b.dataset.valj])); }
   else if (b.id === 'tabort') {

@@ -18,13 +18,22 @@
   // "plats 612", " t 12 ", "41a" → 612, T12, 41A.
   const norm = (s) => String(s).toUpperCase().replace(/^(PLATS|STUGA|PITCH|CABIN|PLATZ|HÜTTE)\s*/, '').replace(/[^0-9A-ZÅÄÖ]/g, '');
 
+  // Platsens storlek (modulen platsstorlekar): "📏 10,2 × 8,0 m (djup × bredd)".
+  const storlek = (n) => {
+    const x = D.storlekar && D.storlekar[n], S = D.st || {};
+    if (!x) return '';
+    const mat = x[2] ? fyll(S.storlek, { d: x[1], b: x[2] }) + ` (${S.djupBredd})` : fyll(S.storlekD, { d: x[1] });
+    return `<span class="hitta-storlek"><span aria-hidden="true">📏</span> ${esc(mat)}${x[3] ? ' *' : ''}${x[4] ? ' **' : ''}`
+      + `${x[3] ? `<small>* ${esc(S.sakerhet)}</small>` : ''}${x[4] ? `<small>** ${esc(S.oregelbunden)}</small>` : ''}</span>`;
+  };
+
   function visa(raw, fran) {
     const n = norm(raw);
     if (!n) { svar.textContent = T.tom; svar.className = 'hitta-svar fel'; return; }
     const o = D.platser[n];
     if (!o) {
       markor.hidden = true;
-      svar.innerHTML = esc(fyll(T.saknas, { n, telefon: T.telefon }));
+      svar.innerHTML = esc(fyll(T.saknas, { n, telefon: T.telefon })) + storlek(n);   // storleken finns ofta ändå (platsstorlekar)
       svar.className = 'hitta-svar fel';
       try { if (localStorage.getItem('dr-plats') === n) localStorage.removeItem('dr-plats'); } catch (e) {}   // sparat på På plats (min-plats.js)
       return;
@@ -41,7 +50,8 @@
     requestAnimationFrame(() => mapBox.scrollTo({ left: markor.offsetLeft - mapBox.clientWidth / 2, top: markor.offsetTop - mapBox.clientHeight / 2, behavior: fran === 'start' ? 'auto' : 'smooth' }));
     svar.className = 'hitta-svar ok';
     svar.innerHTML = `<b>${esc(etikett)}</b> <span class="sok-dot z-${esc(pool.zon || 'falu')}" aria-hidden="true"></span> ${esc(pool.namn)}`
-      + (pool.href ? ` · <a href="${esc(pool.href)}">${esc(fyll(T.lasMer, { n: pool.namn }))}</a>` : '');
+      + (pool.href ? ` · <a href="${esc(pool.href)}">${esc(fyll(T.lasMer, { n: pool.namn }))}</a>` : '')
+      + storlek(n);
     if (fran !== 'start') frame.scrollIntoView({ block: 'center', behavior: 'smooth' });
     const u = new URL(location.href);
     u.searchParams.set('plats', n);

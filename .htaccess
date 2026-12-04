@@ -134,10 +134,11 @@ RewriteRule ^plats/([A-Za-z0-9]{1,6})/?$ /omradeskarta?plats=$1 [R=302,L,NE]
 # Andreas kortlänkar i QR-koder (från Pretty Links i WordPress, 2026-12-02). Samma korta adress som i dag,
 # stora eller små bokstäver. 302, så att målet kan ändras utan att webbläsare minns det. Se tools/flyttlista.py.
 # Felanmälan: platsen och vad det gäller fylls i från adressen (felanmalan.php).
-RewriteRule ^(?:FO1)/?$ /felanmalan?plats=o1 [NC,R=302,L,NE]
-RewriteRule ^(?:FO2)/?$ /felanmalan?plats=o2 [NC,R=302,L,NE]
-RewriteRule ^(?:FO3)/?$ /felanmalan?plats=o3 [NC,R=302,L,NE]
-RewriteRule ^(?:FO4)/?$ /felanmalan?plats=o4 [NC,R=302,L,NE]
+# F01–F04 med nolla (så skrev Andreas listan 2026-12-04) leder också till Östra; gamla sajten gav 404 på dem.
+RewriteRule ^(?:FO1|F01)/?$ /felanmalan?plats=o1 [NC,R=302,L,NE]
+RewriteRule ^(?:FO2|F02)/?$ /felanmalan?plats=o2 [NC,R=302,L,NE]
+RewriteRule ^(?:FO3|F03)/?$ /felanmalan?plats=o3 [NC,R=302,L,NE]
+RewriteRule ^(?:FO4|F04)/?$ /felanmalan?plats=o4 [NC,R=302,L,NE]
 RewriteRule ^(?:FC1)/?$ /felanmalan?plats=c1 [NC,R=302,L,NE]
 RewriteRule ^(?:FC2)/?$ /felanmalan?plats=c2 [NC,R=302,L,NE]
 RewriteRule ^(?:FV1)/?$ /felanmalan?plats=v1 [NC,R=302,L,NE]

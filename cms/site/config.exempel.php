@@ -16,7 +16,7 @@ return [
   'mail_from' => 'noreply@dragso.se',
   'smtp' => ['host' => '', 'port' => 587, 'user' => '', 'pass' => ''],
 
-  'modules' => ['banners', 'oppettider', 'sprak', 'formular', 'anvandare', 'statistik', 'karta', 'program', 'tidtabeller', 'aktiviteter', 'hogtider', 'block', 'sidor'],
+  'modules' => ['banners', 'oppettider', 'sprak', 'formular', 'anvandare', 'statistik', 'karta', 'program', 'tidtabeller', 'platsstorlekar', 'aktiviteter', 'hogtider', 'block', 'sidor'],
   // Sidfilerna (sidväljaren i redigeringsläget och grupperna i översättningen).
   'pages' => [
     'index.php' => 'Startsida',
@@ -73,6 +73,7 @@ return [
     'baddsoffa.php' => 'Bäddsoffan',
     'konferens.php' => 'Konferens',
     'event.php' => 'Event',
+    'grupper.php' => 'Grupper och företag',
     'foretagsboende.php' => 'Företagsboende',
     'friskvard.php' => 'Friskvård',
     'sup.php' => 'SUP',
@@ -149,6 +150,7 @@ return [
     'baddsoffa.php' => 'pages.baddsoffa',
     'konferens.php' => 'pages.konferens',
     'event.php' => 'pages.event',
+    'grupper.php' => 'pages.grupper',
     'foretagsboende.php' => 'pages.foretagsboende',
     'friskvard.php' => 'pages.friskvard',
     'sup.php' => 'pages.sup',

@@ -92,7 +92,8 @@ $tag360 = '<span class="tag360" aria-hidden="true">360°</span>';
         <ul class="equip"><?php foreach ((array)dr_get("$p.equipment.list") as $i => $x): ?><li<?= dr_attr("$p.equipment.list.$i") ?>><?= dr_t("$p.equipment.list.$i") ?></li><?php endforeach; ?></ul>
       </section>
       <?php if ($calendar): ?>
-      <section class="lediga" id="lediga" data-lediga="<?= h($cabin) ?>" hidden></section><?php /* fylls av assets/js/lediga.js */ ?>
+      <?php // data-boka/-pool/-pooltype: valda nätter i kalendern blir en Boka-länk med datumen och stugan (2026-12-04). ?>
+      <section class="lediga" id="lediga" data-lediga="<?= h($cabin) ?>" data-boka="<?= h(dr_url('boka')) ?>" data-pool="<?= h(DR_LEDIGA_POOLER[$cabin]) ?>" data-pooltype="<?= DR_LEDIGA_POOLER[$cabin] === 'VHEM' ? 3 : 1 ?>" hidden></section><?php /* fylls av assets/js/lediga.js */ ?>
       <?php endif; ?>
       <?php if (empty($c['bookByPhone'])): $kartSprak = require __DIR__ . '/karta-sprak.php'; $KS = $kartSprak[cms_lang()] ?? $kartSprak['en']; // Lediga platser (2026-12-02) ?>
       <a class="karta-vidare" href="<?= h(dr_url('lediga-platser')) ?>"><span aria-hidden="true">📅</span><span><small><?= h($KS['hitta']['ledigaRubrik']) ?></small><b><?= h($KS['cta']['lediga']) ?> <span class="pil" aria-hidden="true">→</span></b></span></a>

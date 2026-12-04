@@ -43,6 +43,8 @@ return [
       ['klar', 'Sidorna har fått sin mall', '50 sidor visar priser som tabeller, snabbfakta överst (till exempel bastuflotten och kajak) och en ruta med Frågor? längst ner. Bokningsregler har Det viktigaste överst och en innehållsförteckning.', '/information/bokningsregler'],
       ['klar', 'Kontroll av läsbarhet och mobil', 'Kontrast, tangentbord och storlek på knappar är kontrollerade och rättade, och alla sidor fungerar från liten mobil till stor skärm.', ''],
       ['vantar', 'Du går igenom de nya sidorna', 'Titta på startsidan, Bo hos oss, Upplev, Över dagen, På plats, Inför ankomst och Vanliga frågor, och svara på frågorna nedan (från fråga 12).', '/'],
+      ['klar', 'Dina vanliga frågor', '19 nya frågor på Vanliga frågor, på svenska, engelska och tyska. In- och utcheckning och lakan fanns redan. Gäddan rättad till 40–75 cm och en per dag.', '/vanliga-fragor'],
+      ['vantar', 'Färre sidor: från 72 till cirka 46', 'Förslag att slå ihop sidor som säger samma sak eller är mycket korta, så att gästen hittar lättare och du har färre sidor att hålla aktuella (på tre språk). Se frågorna "Färre sidor" nedan.', ''],
     ]],
     ['rubrik' => 'Bytet', 'punkter' => [
       ['vantar', 'Inloggning hos one.com', 'Behövs för att förbereda bytet (fråga 6).', ''],
@@ -74,7 +76,35 @@ Alla sidor på dragsocamping.com är kopplade till samma sida på engelska, till
     ['id' => 'jul', 'rubrik' => 'Julerbjudande', 'text' => 'Har du ett erbjudande för i år som ska med på sidan om jul och nyår?', 'mattias' => 'Fixat. "Jul & nyår" syns i menyn i röd färg med en julgran från 1 november till och med 31 december och leder till nya jul- och nyårssidan. Den syns redan nu på testsidan. dragso.se/jul-nyar fungerar som förut. Har du ett erbjudande för i år, skriv det här så lägger jag in det på sidan.'],
     ['id' => 'tid', 'klar' => true, 'rubrik' => 'När vill du göra bytet?', 'text' => 'Gärna under lågsäsongen, så att Google hinner vänja sig vid nya sajten före sommaren.', 'mattias' => 'Bra. När du har gått igenom testsidan och svarat på frågorna här bestämmer vi en dag. En vardag mitt i veckan är bäst, så hinner vi rätta det som dyker upp innan helgen.'],
     ['id' => 'utrustning', 'rubrik' => 'Felanmälan: vad finns i varje servicehus?', 'text' => 'Felanmälan visar nu bara det som finns i servicehuset gästen står vid (från dina gamla formulär): Östra 1 toalett, dusch, handfat, bastu · Östra 2 toalett, dusch, tvättmaskin, torktumlare, diskrum, kök · Östra 4 toalett, urinoar · Centrala FC1 toalett, dusch · Centrala FC2 kök, diskmaskin, ugn · Västra 1 toalett, dusch · Västra 2 toalett, dusch, tvättmaskin, torktumlare · Västra 3 toalett, tvättmaskin, torktumlare · Västra 4 kök, diskmaskin, ugn, latrin. "Annat" går alltid att välja. Stämmer det? Och vad finns i Östra 3? (Det gamla formuläret frågade om vatten och munstycke, är det latrintömningen?) Prova: dragso.arcticweb.se/FO1'],
-    ['id' => 'fragelista', 'rubrik' => 'Vanliga frågor', 'text' => 'Vilka frågor får ni oftast i receptionen och i telefon? Skriv dem här, gärna med svaret. Sidan Vanliga frågor har elva exempelfrågor med svar hämtade från sajten tills din lista kommer. Vi vet redan om: var är min plats och när går skärgårdsbåten.'],
+    ['id' => 'fragelista', 'klar' => true, 'rubrik' => 'Vanliga frågor', 'text' => 'Vilka frågor får ni oftast i receptionen och i telefon? Skriv dem här, gärna med svaret. Sidan Vanliga frågor har elva exempelfrågor med svar hämtade från sajten tills din lista kommer. Vi vet redan om: var är min plats och när går skärgårdsbåten.', 'mattias' => 'Tack för listan! 19 av dina 21 frågor är inlagda på svenska, engelska och tyska (in- och utcheckning och lakan fanns redan). Två saker är ändrade: gäddan får behållas om den är 40–75 cm, högst en per dag (enligt reglerna för Östersjökusten), och Swish-svaret nämner också att den som kommer sent kan betala med Swish efter överenskommelse. Exempelfrågorna står kvar. Prova: dragso.arcticweb.se/vanliga-fragor'],
+    ['id' => 'farre-sidor', 'rubrik' => 'Färre sidor: är förslaget OK?', 'text' => 'Sajten har 72 sidor. Många har nästan inga besök från Google, och flera säger samma sak som en annan sida. Förslaget är att slå ihop dem till cirka 46. Varje borttagen sida skickar vidare till sin nya plats, så gamla länkar, Google och QR-koder fungerar som förut. Inga QR-koder behöver tryckas om: de korta adresserna (sb, HG, ankomst …) kan vi peka om.
+
+Samma sak på två ställen, slås ihop:
+• Information → På plats (den innehöll bara kopior av karta, kösystem och wifi)
+• Kösystem på högsäsong + Obokningsbara platser → en sida "Röda platser och kö"
+• Städlista → Städning och utcheckning
+• Avbokning → Bokningsregler
+• Ankomst på Dragsö → På plats (dragso.se/ankomst leder dit)
+• Internet och wifi → På plats och Vanliga frågor
+
+En sida per ämne:
+• Camping: med priser, platsstorlekar och för- och eftersäsong (se nästa fråga)
+• Hyr båt och cykel: kajak, kanot, SUP, trampbåt, vattencykel och cykel på en sida (Motorbåt behåller sin egen sida)
+• Äventyrsminigolf och spel: med biljardgolf och shuffleboard (dragso.se/sb leder till shuffleboard)
+• Skattjakt: med Return of Grim (dragso.se/HG leder dit)
+• Grupper och företag: konferens, event, friskvård, föreningar, seniorläger och paket (se frågan om grupper)
+• Om Dragsö: med hållbarhet och fototävlingen
+• Kontakt: med försäljare
+
+Korta svar blir vanliga frågor, till exempel wifi, avbokning och röda platser. De skrivs på ett ställe och syns både på sidan och under Vanliga frågor.
+
+Kvar som i dag: stugsidorna, Camping, Ställplatser, På plats, Områdeskartan, Lediga platser, Restaurang och butik, Skärgårdstrafiken, Ordningsregler, Hitta hit, Inför ankomst, Bokningsregler, Tillgänglighet, Aktiviteter, Över dagen, Bastuflotte, Motorbåt, Sportfiske, Utflyktsmål, högtiderna, Företagsboende, Jobba hos oss. Felanmälan och Bäddsoffan finns kvar för QR-koderna.
+
+Är det OK? Skriv gärna om någon sida måste vara kvar som den är.'],
+    ['id' => 'qr-langa', 'rubrik' => 'Färre sidor: skyltar och papper med långa adresser', 'text' => 'Finns det skyltar, papper i stugorna, välkomstbrev eller QR-koder som leder till en lång adress, till exempel dragso.se/stadlista eller dragso.se/internet-access-wifi? De fortsätter att fungera, men vi vill veta vilka de är så att de leder till rätt ställe på den nya sidan.', 'bild' => true],
+    ['id' => 'priser-camping', 'rubrik' => 'Färre sidor: Priser camping på Camping-sidan?', 'text' => 'Priser camping är en av de mest besökta sidorna från Google (cirka 2 800 klick). Förslaget är att priserna står direkt på Camping-sidan, högt upp, så att gästen ser plats och pris på samma ställe, och att dragso.se/priser-camping leder dit. Google brukar flytta över placeringen, men det är inte säkert. Vill du hellre att Priser camping står kvar som egen sida?'],
+    ['id' => 'grupper', 'rubrik' => 'Färre sidor: grupper på en eller två sidor?', 'text' => 'Konferens, Event, Friskvård, För föreningar, Seniorläger och Paket och erbjudanden har alla få besök. Ska de bli en sida, "Grupper och företag", med en del per sorts grupp? Eller två sidor: en för företag (konferens, event, friskvård) och en för föreningar och seniorläger? Företagsboende står kvar som egen sida, eftersom den är för en annan sorts gäst.',
+      'svar' => ['text' => 'En sida där man först väljer vad man är, och sedan bara ser det som gäller en (Andreas). Gjort: dragso.arcticweb.se/grupper. De gamla adresserna går dit.', 'av' => 'Mattias (från Andreas)', 'tid' => '2026-12-04T18:00:00+01:00']],
     ['id' => 'tider-mat', 'rubrik' => 'Öppettider för restaurangen och butiken', 'text' => 'Vilka tider har restaurangen och kiosken/butiken, och vilka tider gäller receptionen under högsäsong? Du kan också lägga in dem själv under Öppettider i redigeringsläget (upp till åtta grupper).'],
     ['id' => 'priser-saknas', 'rubrik' => 'Priser som saknas', 'text' => 'Vad kostar en plats i orange zon, en ställplats för husbil och sportfisket? Nu står det "se pris i bokningen" eller inget pris alls.'],
     ['id' => 'minigolf', 'rubrik' => 'Minigolf: 70 eller 80 kr?', 'text' => 'Gamla dragso.se säger två olika priser: 70 kr (barn 50 kr) på Aktiviteter och 80 kr (barn 60 kr) på sidan Äventyrsminigolf. Vilket stämmer?'],

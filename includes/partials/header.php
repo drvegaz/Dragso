@@ -24,7 +24,8 @@ $langs = cms_languages();
       <?php // Menyn är blå i både ljust och mörkt läge (Andreas 2026-12-03), så loggan är alltid den vita. ?>
       <img src="/assets/img/logo-vit.png" alt="<?= dr_t('contact.name') ?>" width="412" height="113">
     </a>
-    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mainnav"><?= dr_t('ui.menu') ?></button>
+    <?php // Menyknappen är en ikon (☰, ✕ när menyn är öppen) som i skissen; ordet Meny läses av skärmläsare (2026-12-04). ?>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mainnav"><svg class="ikon-meny" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="ikon-stang" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="sr"><?= dr_t('ui.menu') ?></span></button>
     <nav class="mainnav" id="mainnav" aria-label="<?= dr_t('ui.nav') ?>">
       <?php $avdelning = dr_nav_avdelning((string)$current); ?>
       <?php foreach ((array)dr_get('nav') as $i => $item): if (!in_array($item['page'], dr_pages(), true)) continue; // sidan finns inte än ?>
@@ -33,6 +34,13 @@ $langs = cms_languages();
       <?php foreach (dr_hogtider_meny() as $ht): // högtider under sin period (modulen hogtider) ?>
       <a href="<?= h($ht['href']) ?>" class="nav-hogtid nav-<?= h($ht['id']) ?>"<?= $ht['sida'] !== '' && $ht['sida'] === $current ? ' aria-current="page"' : '' ?><?= $ht['extern'] ? ' target="_blank" rel="noopener"' : '' ?>><?php if ($ht['ikon'] !== ''): ?><span class="nav-ikon" aria-hidden="true"><?= h($ht['ikon']) ?></span><?php endif; ?><?= h($ht['namn']) ?></a>
       <?php endforeach; ?>
+      <?php if (count($langs) > 1): // språken längst ner i mobilmenyn; i mobilens sidhuvud står bara Boka och menyknappen ?>
+      <div class="langs-meny" aria-label="<?= dr_t('ui.language') ?>" role="group">
+        <?php foreach ($langs as $l): ?>
+        <a href="<?= h($l['url']) ?>" hreflang="<?= h($l['code']) ?>" lang="<?= h($l['code']) ?>"<?= $l['current'] ? ' aria-current="true"' : '' ?>><?= h($l['name']) ?></a>
+        <?php endforeach; ?>
+      </div>
+      <?php endif; ?>
     </nav>
     <div class="head-tools">
       <?php if (count($langs) > 1): ?>

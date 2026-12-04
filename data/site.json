@@ -670,9 +670,14 @@
                 "title": "Välj zon efter läge. Zonen styr priset.",
                 "text": "Campingen går som ett U runt ön, på små fält. Västra sidan är lummig, den östra har utsikt över Karlskrona. Du väljer din egen plats på kartan när du bokar.",
                 "label": "Se lediga platser på kartan",
-                "sub": "Priser och platsstorlekar",
+                "sub": "Priser för camping",
                 "image": "assets/img/camping-trad.jpg",
-                "imageAlt": "Husvagn under höga träd vid vattnet"
+                "imageAlt": "Husvagn under höga träd vid vattnet",
+                "sizes": {
+                    "title": "Får ditt ekipage plats?",
+                    "text": "Platserna är olika stora. Kolla hur djup och bred platsen är innan du bokar. Djupet ska räcka för husvagnen eller husbilen med drag, plus 2 m för bilen, som står på tvären: en husvagn på 8 m och en bil behöver en plats på minst 10 m. Välj längden när du söker lediga platser, så ser du bara platserna som räcker. Orange zon är för mindre ekipage.",
+                    "label": "Se storleken på varje plats"
+                }
             },
             "motorhome": {
                 "eyebrow": "Ställplats för husbil",
@@ -933,6 +938,13 @@
                 "lead": "Zonen styr priset. Du ser zonerna på kartan när du bokar och kan välja en egen plats där.",
                 "list": [
                     {
+                        "name": "Röd zon",
+                        "color": "rod",
+                        "bookable": false,
+                        "price": 0,
+                        "text": "Direkt vid havet. Går bara att få vid ankomst eller byte under vistelsen, i mån av plats."
+                    },
+                    {
                         "name": "Lila zon",
                         "color": "lila",
                         "bookable": true,
@@ -959,13 +971,6 @@
                         "bookable": true,
                         "price": 0,
                         "text": "Mindre platser för mindre husvagnar och husbilar."
-                    },
-                    {
-                        "name": "Röd zon",
-                        "color": "rod",
-                        "bookable": false,
-                        "price": 0,
-                        "text": "Direkt vid havet. Går bara att få vid ankomst eller byte under vistelsen, i mån av plats."
                     }
                 ]
             },
@@ -978,7 +983,10 @@
                 "title": "Tältplatser från 230 kr",
                 "text": "Tält bokas på samma sätt som husvagn, och du väljer zon i bokningen.",
                 "image": "assets/img/brygga.jpg",
-                "imageAlt": "Person på en brygga ute vid klipporna"
+                "imageAlt": "Person på en brygga ute vid klipporna",
+                "name": "Tältplatser",
+                "short": "Små och stora tältplatser. Du väljer tältplats i bokningen.",
+                "price": 230
             },
             "more": {
                 "title": "Bra att veta om campingplatserna",
@@ -2882,6 +2890,10 @@
                 {
                     "label": "Sök datum och se priser i bokningen",
                     "href": "boka"
+                },
+                {
+                    "label": "Platsstorlekar (PDF)",
+                    "href": "assets/pdf/Platsstorlekar.pdf"
                 }
             ],
             "template": "information",
@@ -4765,13 +4777,13 @@
             "title": "Konferens",
             "seoTitle": "Konferens i Karlskrona med unik aktivitet för ert företag.",
             "summary": "Dragsö i Karlskrona är den perfekta mötesplatsen för konferens för ert företag, med aktiviteter och måltider.",
-            "image": "assets/img/sidor/konferens/01.jpg",
+            "image": "assets/img/sidor/konferens/04.jpg",
             "imageAlt": "Konferens, bild 1",
             "sections": [
                 {
                     "id": "a8137f44",
                     "title": "",
-                    "body": "Konferera i\nkarlskrona skärgård\n\nKonferens i Karlskrona med unikt läge i skärgården\n\nDragsö i Karlskrona är den perfekta mötesplatsen för konferens, med sin naturnära miljö och närhet till havet. Hos oss upptäcker ni snart de stora fördelarna och flexibiliteten som en mindre konferensanläggning kan erbjuda. Vårt fokus ligger på att hålla en hög kvalité till konkurrenskraftiga priser och att anpassa upplägget för att ni ska få en skräddarsydd upplevelse efter just era behov. Vi kan erbjuda många olika typer av boende, från det lilla övernattningsrummet till exklusiva stugsviter med allt som ni kan tänkas behöva. Självklart med fri parkering precis intill ert boende."
+                    "body": "Dragsö ligger i Karlskrona skärgård, några minuter från stan. Hos oss får ni det en mindre anläggning är bra på: vi anpassar upplägget efter era behov och håller hög kvalitet till ett bra pris.\n\nBoendet finns i många storlekar, från enkla rum till stugsviter med allt ni behöver, och ni parkerar gratis precis intill."
                 },
                 {
                     "id": "a1f6cc41-t",
@@ -4865,7 +4877,13 @@
             ],
             "template": "upplevelse",
             "eyebrow": "",
-            "lead": ""
+            "lead": "En mindre konferensanläggning vid havet, med boende, mat och aktiviteter på samma ö.",
+            "fakta": [
+                "Lokal för upp till 30 personer",
+                "Grupprum i stuga",
+                "Dagskonferens för 12 från 7 480 kr",
+                "Fri parkering"
+            ]
         },
         "event": {
             "title": "Event",
@@ -4877,7 +4895,7 @@
                 {
                     "id": "ac555c7e",
                     "title": "",
-                    "body": "Vi annordnar event\nför företag!\n\nHär på Dragsö anordnar vi företagsevent för det lilla eller för det stora företaget!\n\nEventyta\nVår inhägnade eventyta är på 4000kvm och lämpar sig till grupper på upp till 200personer. Den är lämplig för större eventtält och för utomhusaktiviteter. Stor mängd toaletter finns i anslutning och området vätter ut mot badstrand. På området finns gott om eluttag som lämpar sig för utställningar, belysning, musikanläggningar och till catering.\nÖnskas övernattning?\nPå anläggningen finns högkvalitativa stugor med totalt 100bäddar i dubbelrum. Totalt finns 224 bäddar på anläggningen.\n\nMaten och aktiviteten är det viktigaste under eventet!\n\nMat\nI vår restaurang Havsviken anordnas alla måltider upp till 80 personer inomhus eller totalt ca 140 personer med uteserveringen i västerläge.\nVid större grupper sker servering i serveringstält på eventområdet. Restaurang Havsviken står för catering och har fullständiga rättigheter.\nAktiviteter:\nVi är experter på utomhusaktiviter.\nFiskeäventyr, Äventyrsgolf, biljardgolf, paddling, skattjakter, teambildning, tipspromenader, mordgåtor är exempel på aktiviteter vi ofta anordnara\nGillar ni Musik?\nVi anordnar musikquizer, har trubadurkvällar eller varför inte dansa loss till DJ?\n\nVår personal finns alltid till hands och vi skräddarsyr ert eventpaket med boende, mat och aktiviteter, helt efter era önskemål. Kontakta oss på mail info@dragso.se eller telefon 0455-15354 så kommer vi gemensamt fram till vilket upplägg som passar just er grupp bäst."
+                    "body": "Eventytan är inhägnad, 4 000 kvadratmeter stor och rymmer grupper på upp till 200 personer. Där får större eventtält plats, och det finns gott om eluttag för utställningar, belysning, musik och catering. Toaletterna ligger nära, och ytan vetter mot badstranden.\n\nMat: Restaurang Havsviken serverar upp till 80 personer inomhus, eller cirka 140 med uteserveringen i västerläge. Större grupper äter i serveringstält på eventytan. Havsviken sköter cateringen och har fullständiga rättigheter.\n\nAktiviteter: vi är vana att ordna aktiviteter utomhus, till exempel fiske, äventyrsgolf, biljardgolf, paddling, skattjakt, teambuilding, tipspromenad och mordgåta. Vill ni ha musik ordnar vi musikquiz, trubadur eller DJ.\n\nBoende: stugorna har 100 bäddar i dubbelrum, och på hela anläggningen finns 224 bäddar.\n\nVi skräddarsyr ert event med boende, mat och aktiviteter efter era önskemål. Hör av er till info@dragso.se eller 0455-153 54, så kommer vi fram till ett upplägg tillsammans."
                 },
                 {
                     "id": "adcdd204",
@@ -4911,7 +4929,13 @@
             ],
             "template": "upplevelse",
             "eyebrow": "",
-            "lead": ""
+            "lead": "Företagsevent för upp till 200 personer: eventyta vid stranden, mat från Restaurang Havsviken och boende på ön.",
+            "fakta": [
+                "Upp till 200 personer",
+                "Eventyta på 4 000 m²",
+                "Catering från Havsviken",
+                "224 bäddar"
+            ]
         },
         "foretagsboende": {
             "title": "Företagsboende",
@@ -5041,32 +5065,32 @@
                 {
                     "id": "a492ef7a",
                     "title": "",
-                    "body": "HOS OSS KAN NI ANVÄNDA ERT FRISKVÅRDS BIDRAG\nVIA APPARNA EPASSY OCH BENEFITS"
+                    "body": "Ni betalar med friskvårdsbidraget via apparna Epassi och Benefits. Här är aktiviteterna som går att boka."
                 },
                 {
                     "id": "a212a9f2",
                     "title": "Här på Dragsö erbjuder vi populära",
-                    "body": "friskvårdsaktiviteter.\n\nBastuflotte med badtunna i Karlskrona\n\nBokningsbar året om!\n\nBokningsbar året runt\n\nNjut av en värmande bastu och badtunna i Karlskrona skärgård. Hyr vår fina bastuflotte med familj, vänner eller företaget och njut av doften av vedeldad bastu tillsammans med den friska havsbrisen. Bastuflotten ligger belägen vid brygga på Dragsö för enkel åtkomst och parkeringsmöjlighet. Kombinera ert bastubad med boende eller andra aktiviteter såsom konferens och restaurangbesök."
+                    "body": "Bokningsbar året runt.\n\nHyr bastuflotten med badtunna för familjen, vännerna eller företaget och njut av vedeldad bastu och havsbris. Flotten ligger vid en brygga på Dragsö med parkering nära. Kombinera bastun med boende, konferens eller middag i restaurangen."
                 },
                 {
                     "id": "a314efa9",
                     "title": "Sportfiskedag med båt",
-                    "body": "Ni som är fiskeintresserade, se hit! Visste ni att Karlskrona kallas för ”gäddans huvudstad”?\nNu har ni möjlighet att använda ert friskvårdsbidrag för att komma ut och fiska med en av våra motorbåtar med upp till 50 Hästkrafter!"
+                    "body": "Karlskrona kallas gäddans huvudstad, och fiskevattnen börjar vid bryggan. Hyr en av våra motorbåtar, upp till 50 hästkrafter, och ge er ut en dag i skärgården. Båten betalar ni med friskvårdsbidraget."
                 },
                 {
                     "id": "a4decbdb",
                     "title": "Paddla kanot eller kajak",
-                    "body": "Välkommen att paddla kajak i Karlskrona skärgård hos oss på Dragsö! Att paddla kajak i Karlskrona och framför allt inne i Borgmästarefjärden är en fantastiskt upplevelse!"
+                    "body": "Paddla kanot eller kajak direkt från Dragsö. Borgmästarefjärden ligger skyddad bakom ön och passar både nybörjare och vana paddlare, och vill ni längre ut väntar resten av Karlskronas skärgård."
                 },
                 {
                     "id": "aaf6d729",
                     "title": "Äventyrsminigolf",
-                    "body": "Välkommen att spela minigolf / äventyrsminigolf på Dragsö Camping i karlskrona!\nMinigolfbanan består av 18 hål och är en miniatyr av Karlskronas världsarv.\n\nHär kan ni se vår träfigur Rosenbom samt Kung Karl den XI och kända byggnader t.ex Kungsholms fort, Repslagarbanan, Grevagården med flera. Kom och spela äventyrsminigolf hos oss!"
+                    "body": "Äventyrsminigolfen har 18 hål och är byggd som en miniatyr av Karlskronas världsarv. Ni spelar förbi Kungsholms fort, Repslagarbanan och Grevagården, och träfiguren Rosenbom och Karl XI håller koll på banan."
                 },
                 {
                     "id": "a789d098",
                     "title": "Hyra cykel",
-                    "body": "Cykel är det perfekta transportmedlet att ta sig fram och tillbaka in till Karlskrona centrum . Det finns en cykelväg hela vägen från oss in till centrum och det är endast cirka 3km till stadskärnan.\n\nCykel med fem växlar med pakethållare och korg fram.\nVi erhåller 20 stycken cyklar för uthyrning.\nMärket är av Monark och med 3 växlar."
+                    "body": "Cykeln är det enklaste sättet att ta sig in till stan. En cykelväg går hela vägen från Dragsö till centrum, ungefär 3 km.\r\n\r\nVi hyr ut 20 cyklar från Monark, med pakethållare och korg fram."
                 }
             ],
             "gallery": [
@@ -5115,7 +5139,12 @@
             ],
             "template": "upplevelse",
             "eyebrow": "",
-            "lead": ""
+            "lead": "Använd friskvårdsbidraget till bastu, fiske, paddling, minigolf eller cykel på Dragsö.",
+            "fakta": [
+                "Epassi och Benefits",
+                "Bastuflotte året runt",
+                "Fiske, paddling och cykel"
+            ]
         },
         "sup": {
             "title": "SUP",
@@ -5357,22 +5386,22 @@
                 {
                     "id": "ad23d67f",
                     "title": "",
-                    "body": "Dragsö Camping & Stugby\nVälkommen till oss på"
+                    "body": "Följ med på seniorläger i Karlskrona skärgård: tävling på äventyrsgolfen, guidad båttur, mordgåta, vinprovning och middagar i restaurangen."
                 },
                 {
                     "id": "a8ced367",
                     "title": "Seniorläger i Karlskrona skärgård",
-                    "body": "Bokningsbar året runt\n\nHäng med på Seniorläger i Karlskrona Skärgård!\nSeniorkollot är för dig som kan klara sig själv, ta sig fram i lätt kuperad terräng och kan gå i trappor."
+                    "body": "Lägret är för dig som klarar dig själv, kan gå i lätt kuperad terräng och i trappor."
                 },
                 {
                     "id": "a19e68b7",
                     "title": "Om boendet",
-                    "body": "Bondet är i exklusiva stugor som har dusch och toalett samt eget kök. Alla stugor en är rökfria.\nlägerdeltagarna bor två, tre eller fyra i stugorna."
+                    "body": "Ni bor i stugor med dusch, toalett och eget kök, två, tre eller fyra i varje stuga. Alla stugor är rökfria."
                 },
                 {
                     "id": "a7c35390",
                     "title": "Datum",
-                    "body": "4maj-11juni,\n17/aug-17/sept"
+                    "body": "4 maj–11 juni och 17 augusti–17 september."
                 },
                 {
                     "id": "a4b6e03e-p",
@@ -5388,8 +5417,8 @@
                 },
                 {
                     "id": "a0270a1d",
-                    "title": "Aktiviteter och schema",
-                    "body": "Söndag\n\n• Egen transport till Dragsö.\n• 15:00 Ankomst till Dragsö och inkvartering i stugorna.\n• 17:45 Genomgång av lägret med välkomstdrink.\n• 18:00 Tre rätters middag i Restaurangen med vinprovning av fem viner."
+                    "title": "Söndag",
+                    "body": "• Egen transport till Dragsö.\n• 15:00 Ankomst till Dragsö och inkvartering i stugorna.\n• 17:45 Genomgång av lägret med välkomstdrink.\n• 18:00 Tre rätters middag i Restaurangen med vinprovning av fem viner."
                 },
                 {
                     "id": "a655b28e",
@@ -5399,7 +5428,7 @@
                 {
                     "id": "af43cad7",
                     "title": "Tisdag",
-                    "body": "08:00 Gemensam frukost i restaurangen .\n10:00 Mysteriedag -lös tillsammans en spännande mordgåta på ön.\n12:00 Lunch i Restaurangen .\n15:00 Fika på stranden med kubb.\n18:00 Middag i restaurangen med lösning av Murder Mystery och därefter hemligt uppdrag. Dryck tillkommer."
+                    "body": "• 08:00 Gemensam frukost i restaurangen .\n• 10:00 Mysteriedag -lös tillsammans en spännande mordgåta på ön.\n• 12:00 Lunch i Restaurangen .\n• 15:00 Fika på stranden med kubb.\n• 18:00 Middag i restaurangen med lösning av Murder Mystery och därefter hemligt uppdrag. Dryck tillkommer."
                 },
                 {
                     "id": "ae082260",
@@ -5433,7 +5462,12 @@
             ],
             "template": "upplevelse",
             "eyebrow": "",
-            "lead": ""
+            "lead": "Fyra dagar i skärgården med boende i stuga, måltider, båttur och sällskap.",
+            "fakta": [
+                "4 950 kr per person",
+                "Söndag–onsdag",
+                "Maj–juni och augusti–september"
+            ]
         },
         "stadning": {
             "title": "Städning och utcheckning",
@@ -5565,7 +5599,7 @@
                 {
                     "id": "a9f88f9e",
                     "title": "",
-                    "body": "Välkomna till dragsö\noch karlskrona skärgård\n\nKarlskrona är den bästa staden för att lägga er cup eller träningsläger!\n\nKarlskrona erbjuder flera alternativ för att anordna eller att delta i ett sportläger eller cup.\nFrån Simhallar, Idrottshallar, gymnastiksalar, idrottsplatser, fotbollsplaner, ishallar mm.\n\nFör att se utbud eller göra en bokningsförfrågan för idrottshallar, ishallar, fotbollsplaner mm finner ni HÄR"
+                    "body": "Karlskrona har det mesta en cup eller ett läger behöver: simhallar, idrottshallar, gymnastiksalar, idrottsplatser, fotbollsplaner och ishallar. Kommunen hyr ut dem, se länken Idrott och motion i Karlskrona längre ned.\n\nPå Dragsö bor laget tillsammans i stugor, och vi ordnar mat och aktiviteter om ni vill."
                 },
                 {
                     "id": "acfe43b1-p",
@@ -5625,7 +5659,12 @@
             ],
             "template": "upplevelse",
             "eyebrow": "",
-            "lead": ""
+            "lead": "Lägg er cup eller ert träningsläger i Karlskrona och bo tillsammans på Dragsö.",
+            "fakta": [
+                "Från 175 kr per person och natt",
+                "Stugor för hela laget",
+                "Mat och aktiviteter"
+            ]
         },
         "paket-erbjudanden": {
             "title": "Paket och erbjudanden",
@@ -5637,12 +5676,12 @@
                 {
                     "id": "a192230a",
                     "title": "Burgare & ölprovning",
-                    "body": "För sällskap för 2-5 personer\n\nTesta att maxa din vistelse i Karlskrona med boende hos oss tillsammans med en smakupplevelse på Biobaren! De har satt ihop en provning som kombinerar deras grymmaste mini-burgare med riktigt spännande öl från deras gästkranar. Avslappnat, smakrikt och väldigt trevligt.\n\nDu får tre mini-burgare – handplockade favoriter från menyn – tillsammans med tre utvalda öl i provstorlek. Vi snackar humliga IPAs, lekfulla suröl och andra roliga tappningar beroende på vad som är på kran just nu. Alltid noga utvalt, alltid något att upptäcka.\n\nPerfekt som en lugn kvällsaktivitet, en dejt, eller en perfekt start på kvällen. Kom hungrig, kom nyfiken!"
+                    "body": "För sällskap på 2–5 personer.\n\nKombinera boendet hos oss med en provning på Biobaren i Karlskrona: tre mini-burgare, favoriter från menyn, och tre utvalda öl i provstorlek från gästkranarna, till exempel humlig IPA eller suröl beroende på vad som finns just då.\n\nPassar som en lugn kväll, en dejt eller en start på kvällen."
                 },
                 {
                     "id": "af546fb1",
                     "title": "Ölprovning för större sällskap",
-                    "body": "För bokning av sex eller fler personer.\n\nUtforska spännande ölsorter under din vistelse i Karlskrona med boende hos oss tillsammans med en smakupplevelse på Biobaren! Här får ni testa ett flertal olika stilar samtidigt som ni får en genomgång av grunderna inom bryggning, stilar och trender. Passar bra när ni vill testa olika öl och lära er mer om öl. Vi provar 6 öl i olika stilar, både klassisk, modernt och trendigt.\nMiddag ingår i provningen!"
+                    "body": "För sex personer eller fler.\n\nProva sex öl i olika stilar, klassiska, moderna och trendiga, och få en genomgång av hur öl bryggs. Middag ingår."
                 }
             ],
             "gallery": [
@@ -5654,7 +5693,11 @@
             "links": [],
             "template": "upplevelse",
             "eyebrow": "",
-            "lead": ""
+            "lead": "Bo hos oss och avsluta dagen med burgare och ölprovning på Biobaren i stan.",
+            "fakta": [
+                "2–5 personer eller fler",
+                "Biobaren i Karlskrona"
+            ]
         },
         "hallbarhet": {
             "title": "Hållbarhet",
@@ -6121,8 +6164,161 @@
                     "page": "bastuflotte",
                     "q": "Kan vi avboka bastuflotten?",
                     "a": "Fri avbokning fram till 15 dagar innan. Från 14 dagar och fram till dagen före får ni tillbaka 50 % (avboka senast kl. 16:00). Senare än så återbetalas inget."
+                },
+                {
+                    "topic": "plats",
+                    "page": "",
+                    "q": "Vilken plats har mina vänner bokat?",
+                    "a": "Vi får inte lämna ut uppgifter om någon annans bokning, bara om din egen (GDPR). Fråga dina vänner innan ni checkar in om ni vill försöka få platser nära varandra."
+                },
+                {
+                    "topic": "plats",
+                    "page": "skargardstrafiken",
+                    "q": "Hur tar jag mig runt med skärgårdstrafiken?",
+                    "a": "Det finns flera olika turer, så svaret beror på vart du ska. Enklast är att kliva på vid Dragsös brygga och kliva av där igen om du bara vill åka runt i skärgården. Ska du in till Karlskrona centrum kliver du av vid Fisketorget."
+                },
+                {
+                    "topic": "plats",
+                    "page": "hitta-hit",
+                    "q": "Går det bussar till Dragsö?",
+                    "a": "Nej. Närmaste busshållplats ligger på grannön Saltö, ungefär 15 minuters promenad från Dragsö."
+                },
+                {
+                    "topic": "plats",
+                    "page": "omradeskarta",
+                    "q": "Hur tar jag mig till Brändaholm?",
+                    "a": "Enklast är att gå, Brändaholm ligger här på Dragsö. Missa inte en av Sveriges mest fotograferade platser!"
+                },
+                {
+                    "topic": "plats",
+                    "page": "restaurang-butik",
+                    "q": "Måste jag förboka frallor?",
+                    "a": "Nej, på sommaren förbokar vi inte frallor, så det är först till kvarn som gäller. Frallorna säljs i Havsvikens butik."
+                },
+                {
+                    "topic": "akt",
+                    "page": "sportfiske",
+                    "q": "Var får jag fiska?",
+                    "a": "I havet är fisket fritt, men inte vid badplatserna på Dragsö. Tänk på att du bara får behålla en gädda per dag och att den ska vara mellan 40 och 75 cm lång. Andra gäddor ska tillbaka i havet."
+                },
+                {
+                    "topic": "plats",
+                    "page": "omradeskarta",
+                    "q": "Får hunden vara på badstranden?",
+                    "a": "Hundar är välkomna på badplatserna men ska vara kopplade och får inte bada där. Vill hunden bada finns hundbadplatsen nära den lilla badplatsen på norra delen av campingen, se kartan."
+                },
+                {
+                    "topic": "camping",
+                    "page": "ordningsregler",
+                    "q": "Mellan vilka tider kan man köra in på området?",
+                    "a": "Bommen vid entrén är öppen 06:00–23:00. Efter 23:00 är bommarna låsta."
+                },
+                {
+                    "topic": "camping",
+                    "page": "hitta-hit",
+                    "q": "Finns det parkering om vi har med oss mer än en bil?",
+                    "a": "Ja. Sväng höger precis före receptionen, där finns en större parkering där du får stå upp till 24 timmar. Läs skyltarna noga, parkeringen sköts av Karlskrona kommun."
+                },
+                {
+                    "topic": "camping",
+                    "page": "obokningsbara-platser",
+                    "q": "Kan man boka de röda platserna?",
+                    "a": "Nej, de röda platserna går inte att boka. De delas ut i mån av plats och i turordning. Vill du ha en röd plats, kom till receptionen och skriv upp dig på kölistan."
+                },
+                {
+                    "topic": "plats",
+                    "page": "internet-access-wifi",
+                    "q": "Finns det internet?",
+                    "a": "Ja, gratis wifi finns på nästan hela området. Vi kan inte lova att det fungerar på just din plats. Räcker det inte där är du välkommen att sitta i matsalen i det centrala servicehuset."
+                },
+                {
+                    "topic": "camping",
+                    "page": "obokningsbara-platser",
+                    "q": "Kan jag ställa mig i kö för de röda platserna innan jag är på campingen?",
+                    "a": "Nej, du måste vara på Dragsö och anmäla dig i receptionen för att få en röd plats."
+                },
+                {
+                    "topic": "camping",
+                    "page": "",
+                    "q": "Har ni säsongsplatser?",
+                    "a": "Inte just nu, men det finns en kölista för säsongsplatser som du kan skriva upp dig på i receptionen. Välkommen!"
+                },
+                {
+                    "topic": "akt",
+                    "page": "motorbat",
+                    "q": "Kan jag hyra en båt samma dag?",
+                    "a": "Nej, hyrbåtar måste bokas senast dagen innan."
+                },
+                {
+                    "topic": "boka",
+                    "page": "kontakt",
+                    "q": "Kan jag stanna en natt till på min plats?",
+                    "a": "Det beror på om platsen går att boka, för då kan den redan vara bokad. Kontakta receptionen så hjälper de dig att se vilka möjligheter som finns."
+                },
+                {
+                    "topic": "plats",
+                    "page": "skargardstrafiken",
+                    "q": "Får jag ta med cykel på skärgårdsbåten?",
+                    "a": "Hur många cyklar som får plats varierar mellan båtar och turer, och personalen ombord avgör alltid om cykeln kan följa med på ett säkert sätt. Vi kan därför inte lova att cykeln får plats."
+                },
+                {
+                    "topic": "boka",
+                    "page": "infor-ankomst",
+                    "q": "Måste jag ha Camping-ID?",
+                    "a": "Ja, alla som checkar in hos oss på Dragsö behöver ett Camping-ID. Det kostar inget och ordnas när du checkar in, men du måste ha giltig legitimation med dig."
+                },
+                {
+                    "topic": "plats",
+                    "page": "skargardstrafiken",
+                    "q": "Vad kostar båten in till stan?",
+                    "a": "En resa mellan Dragsö och Karlskrona centrum kostar 32 kr för vuxen (2026)."
+                },
+                {
+                    "topic": "boka",
+                    "page": "bokningsregler",
+                    "q": "Kan man betala med Swish?",
+                    "a": "Nej, i receptionen tar vi bara kort eller kontanter. Det finns två undantag: har du bokat sent och kommer efter att receptionen har stängt kan du betala med Swish efter överenskommelse med receptionen, och vissa utomhusaktiviteter går att betala med Swish under lågsäsong, när receptionen inte är bemannad."
                 }
             ]
+        },
+        "grupper": {
+            "image": "assets/img/sidor/konferens/01.jpg",
+            "val": [
+                {
+                    "id": "foretag",
+                    "namn": "Företag",
+                    "text": "Konferens, event och friskvård"
+                },
+                {
+                    "id": "forening",
+                    "namn": "Förening eller lag",
+                    "text": "Cuper, läger och träningsresor"
+                },
+                {
+                    "id": "seniorer",
+                    "namn": "Seniorer",
+                    "text": "Seniorläger i skärgården"
+                },
+                {
+                    "id": "sallskap",
+                    "namn": "Vänner och sällskap",
+                    "text": "Boende med burgare och ölprovning"
+                }
+            ],
+            "title": "Grupper och företag",
+            "seoTitle": "Grupper, konferens och föreningar - Dragsö Camping & Stugby i Karlskrona",
+            "summary": "Konferens och event för företag, cuper och läger för föreningar, seniorläger och paket för sällskap på Dragsö i Karlskrona skärgård.",
+            "lead": "Konferens, event, läger eller en helg med vännerna. Välj vad som passar er, så visar vi det som gäller just er.",
+            "imageAlt": "Konferens på Dragsö",
+            "fraga": "Vad söker ni?",
+            "foretagsboende": {
+                "text": "Ska någon bo här i tjänsten, en natt eller några veckor?"
+            },
+            "kontakt": {
+                "title": "Berätta vad ni vill göra",
+                "text": "Vi skräddarsyr boende, mat och aktiviteter efter er grupp. Skicka en förfrågan, ring eller mejla.",
+                "label": "Skicka en förfrågan"
+            }
         }
     },
     "footer": {
@@ -6354,19 +6550,10 @@
                 "title": "Grupper",
                 "items": [
                     {
-                        "page": "konferens"
-                    },
-                    {
-                        "page": "event"
+                        "page": "grupper"
                     },
                     {
                         "page": "foretagsboende"
-                    },
-                    {
-                        "page": "for-forening"
-                    },
-                    {
-                        "page": "seniorlager"
                     }
                 ]
             },
@@ -8497,6 +8684,150 @@
                 "x": 41.94,
                 "y": 32.48,
                 "pool": "LITENT"
+            },
+            {
+                "nr": "16",
+                "x": 23.38,
+                "y": 24.6,
+                "pool": "LITENT"
+            },
+            {
+                "nr": "116",
+                "x": 29.55,
+                "y": 76.67,
+                "pool": "ELGRÖN"
+            },
+            {
+                "nr": "117",
+                "x": 30.4,
+                "y": 82.84,
+                "pool": "ELGRÖN"
+            },
+            {
+                "nr": "130",
+                "x": 26.3,
+                "y": 77.5,
+                "pool": "ELGRÖN"
+            },
+            {
+                "nr": "142",
+                "x": 23.49,
+                "y": 78.84,
+                "pool": "ELGRÖN"
+            },
+            {
+                "nr": "210",
+                "x": 24.44,
+                "y": 85.36,
+                "pool": "ELLILA"
+            },
+            {
+                "nr": "218",
+                "x": 32.41,
+                "y": 84.88,
+                "pool": "ELLILA"
+            },
+            {
+                "nr": "220",
+                "x": 34.37,
+                "y": 84.71,
+                "pool": "ELLILA"
+            },
+            {
+                "nr": "305",
+                "x": 40,
+                "y": 80.14,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "502",
+                "x": 32.29,
+                "y": 70.5,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "517",
+                "x": 31.82,
+                "y": 56.21,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "522",
+                "x": 36.76,
+                "y": 59.71,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "524",
+                "x": 35.94,
+                "y": 57.57,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "532",
+                "x": 29.24,
+                "y": 43.67,
+                "pool": "ELLILA"
+            },
+            {
+                "nr": "601",
+                "x": 31.43,
+                "y": 44.23,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "605",
+                "x": 31.15,
+                "y": 37.23,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "708",
+                "x": 38.39,
+                "y": 30.25,
+                "pool": "HUSBIL"
+            },
+            {
+                "nr": "709",
+                "x": 36.73,
+                "y": 29.88,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "717",
+                "x": 40.74,
+                "y": 26.65,
+                "pool": "HUSBIL"
+            },
+            {
+                "nr": "728",
+                "x": 45.1,
+                "y": 25.07,
+                "pool": "HUSBIL"
+            },
+            {
+                "nr": "729",
+                "x": 44.51,
+                "y": 23.06,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "749",
+                "x": 46.93,
+                "y": 25.61,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "751",
+                "x": 46.87,
+                "y": 23.41,
+                "pool": "ELBLÅ"
+            },
+            {
+                "nr": "752",
+                "x": 48.38,
+                "y": 22.66,
+                "pool": "ELBLÅ"
             }
         ]
     },
@@ -10028,5 +10359,2516 @@
             ],
             "text": ""
         }
-    ]
+    ],
+    "platsstorlekar": {
+        "version": "2025-06-21",
+        "platser": [
+            {
+                "nr": "101",
+                "djup": "12,0",
+                "bredd": "7,2",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "102",
+                "djup": "9,7",
+                "bredd": "9,4",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "103",
+                "djup": "9,8",
+                "bredd": "8,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "104",
+                "djup": "9,8",
+                "bredd": "7,3",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "105",
+                "djup": "10,2",
+                "bredd": "9,8",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "106",
+                "djup": "10,2",
+                "bredd": "7,9",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "107",
+                "djup": "10,0",
+                "bredd": "8,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "108",
+                "djup": "10,0",
+                "bredd": "7,6",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "109",
+                "djup": "9,4",
+                "bredd": "5,5",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "110",
+                "djup": "9,7",
+                "bredd": "5,9",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "111",
+                "djup": "9,4",
+                "bredd": "7,9",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "112",
+                "djup": "9,4",
+                "bredd": "8,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "113",
+                "djup": "9,4",
+                "bredd": "7,6",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "114",
+                "djup": "9,4",
+                "bredd": "8,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "115",
+                "djup": "9,2",
+                "bredd": "8,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "116",
+                "djup": "9,2",
+                "bredd": "8,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "117",
+                "djup": "10,2",
+                "bredd": "8,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "118",
+                "djup": "10,2",
+                "bredd": "8,9",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "119",
+                "djup": "10,4",
+                "bredd": "8,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "120",
+                "djup": "10,6",
+                "bredd": "7,9",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "121",
+                "djup": "10,6",
+                "bredd": "8,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "122",
+                "djup": "10,9",
+                "bredd": "8,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "123",
+                "djup": "10,9",
+                "bredd": "10,2",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "125",
+                "djup": "10,4",
+                "bredd": "7,8",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "126",
+                "djup": "10,4",
+                "bredd": "7,9",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "127",
+                "djup": "9,9",
+                "bredd": "7,9",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "128",
+                "djup": "9,9",
+                "bredd": "8,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "129",
+                "djup": "9,4",
+                "bredd": "8,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "130",
+                "djup": "9,4",
+                "bredd": "9,8",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "131",
+                "djup": "9,7",
+                "bredd": "8,4",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "132",
+                "djup": "9,7",
+                "bredd": "8,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "133",
+                "djup": "10,2",
+                "bredd": "8,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "134",
+                "djup": "10,2",
+                "bredd": "8,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "135",
+                "djup": "10,0",
+                "bredd": "8,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "136",
+                "djup": "10,0",
+                "bredd": "6,8",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "137",
+                "djup": "10,2",
+                "bredd": "7-3,4",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "138",
+                "djup": "10,2",
+                "bredd": "8,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "139",
+                "djup": "9,9",
+                "bredd": "8,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "140",
+                "djup": "8,5",
+                "bredd": "8,2",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "141",
+                "djup": "7,8",
+                "bredd": "7,8",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "142",
+                "djup": "7,8",
+                "bredd": "9,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "143",
+                "djup": "9,6",
+                "bredd": "8,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "144",
+                "djup": "9,6",
+                "bredd": "8,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "145",
+                "djup": "10,4",
+                "bredd": "8,2",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "146",
+                "djup": "11,2",
+                "bredd": "9,5",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "147",
+                "djup": "10,1",
+                "bredd": "5,9",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "148",
+                "djup": "10,0",
+                "bredd": "7,9",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "149",
+                "djup": "10,0",
+                "bredd": "8,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "150",
+                "djup": "10,0",
+                "bredd": "7,8",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "151",
+                "djup": "10,1",
+                "bredd": "11,7",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "152",
+                "djup": "10,6",
+                "bredd": "7,9",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "153",
+                "djup": "10,4",
+                "bredd": "8,6",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "201",
+                "djup": "10,5",
+                "bredd": "8,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "202",
+                "djup": "10,5",
+                "bredd": "8,4",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "203",
+                "djup": "11,0",
+                "bredd": "8,7",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "206",
+                "djup": "7,6",
+                "bredd": "4,7",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "207",
+                "djup": "11,5",
+                "bredd": "9,4",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "208",
+                "djup": "10,7",
+                "bredd": "9,4",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "209",
+                "djup": "10,8",
+                "bredd": "9,4",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "210",
+                "djup": "11,0",
+                "bredd": "10,7",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "211",
+                "djup": "13,0",
+                "bredd": "8,5",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "212",
+                "djup": "13,0",
+                "bredd": "9,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "213",
+                "djup": "15,0",
+                "bredd": "7,7",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "214",
+                "djup": "15,0",
+                "bredd": "7,4",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "215",
+                "djup": "13,3",
+                "bredd": "8,6",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "216",
+                "djup": "13,3",
+                "bredd": "8,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "217",
+                "djup": "11,6",
+                "bredd": "8,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "218",
+                "djup": "11,6",
+                "bredd": "8,1",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "219",
+                "djup": "10,9",
+                "bredd": "8,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "220",
+                "djup": "11,4",
+                "bredd": "8,3",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "221",
+                "djup": "12,2",
+                "bredd": "7,5",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "222",
+                "djup": "12,2",
+                "bredd": "8,6",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "223",
+                "djup": "12,5",
+                "bredd": "8,4",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "224",
+                "djup": "11,4",
+                "bredd": "7,3",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "225",
+                "djup": "11,4",
+                "bredd": "7,3",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "226",
+                "djup": "10,5",
+                "bredd": "6,7",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "227",
+                "djup": "10,3",
+                "bredd": "7,7",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "228",
+                "djup": "9,8",
+                "bredd": "8,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "229",
+                "djup": "10,0",
+                "bredd": "8,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "230",
+                "djup": "9,5",
+                "bredd": "8,2",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "231",
+                "djup": "9,3",
+                "bredd": "8,2",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "232",
+                "djup": "9,2",
+                "bredd": "8,6",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "233",
+                "djup": "9,0",
+                "bredd": "8,4",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "234",
+                "djup": "9,6",
+                "bredd": "8,7",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "235",
+                "djup": "10,2",
+                "bredd": "7,7",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "236",
+                "djup": "10,2",
+                "bredd": "8,1",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "237",
+                "djup": "11,4",
+                "bredd": "8,4",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "238",
+                "djup": "12,0",
+                "bredd": "8,2",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "239",
+                "djup": "11,5",
+                "bredd": "8,7",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "240",
+                "djup": "13,2",
+                "bredd": "7,5",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "241",
+                "djup": "12,6",
+                "bredd": "7,8",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "242",
+                "djup": "11,6",
+                "bredd": "8,1",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "243",
+                "djup": "10,7",
+                "bredd": "8,4",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "244",
+                "djup": "9,2",
+                "bredd": "8,6",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "245",
+                "djup": "10,5",
+                "bredd": "7,8",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "246",
+                "djup": "10,7",
+                "bredd": "10,6",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "247",
+                "djup": "7,2",
+                "bredd": "5,3",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "301",
+                "djup": "7,4",
+                "bredd": "8,2",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "302",
+                "djup": "11,4",
+                "bredd": "7,7",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "303",
+                "djup": "10,1",
+                "bredd": "5,2-3,4",
+                "sakerhet": true,
+                "oregelbunden": true
+            },
+            {
+                "nr": "304",
+                "djup": "10,5",
+                "bredd": "3,7",
+                "sakerhet": true,
+                "oregelbunden": false
+            },
+            {
+                "nr": "305",
+                "djup": "8,4",
+                "bredd": "6,5",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "306",
+                "djup": "10,0",
+                "bredd": "5,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "307",
+                "djup": "11,4",
+                "bredd": "5,9",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "308",
+                "djup": "10,0",
+                "bredd": "6,7",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "309",
+                "djup": "8,1",
+                "bredd": "7,5",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "310",
+                "djup": "10,2",
+                "bredd": "7,1",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "311",
+                "djup": "10,0",
+                "bredd": "6,5",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "312",
+                "djup": "9,0",
+                "bredd": "6,6",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "313",
+                "djup": "10,8",
+                "bredd": "5,5",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "314",
+                "djup": "10,6",
+                "bredd": "4,0",
+                "sakerhet": true,
+                "oregelbunden": false
+            },
+            {
+                "nr": "315",
+                "djup": "8,6",
+                "bredd": "10,1",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "316",
+                "djup": "10,1",
+                "bredd": "8,8",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "317",
+                "djup": "9,9",
+                "bredd": "8,1",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "318",
+                "djup": "9,1",
+                "bredd": "9,3",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "319",
+                "djup": "8,0",
+                "bredd": "8,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "320",
+                "djup": "6,0",
+                "bredd": "9,1",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "321",
+                "djup": "15,4",
+                "bredd": "6,0-1,8",
+                "sakerhet": true,
+                "oregelbunden": true
+            },
+            {
+                "nr": "322",
+                "djup": "7,5",
+                "bredd": "4,2",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "323",
+                "djup": "10,3",
+                "bredd": "8,3",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "324",
+                "djup": "9,7",
+                "bredd": "8,3",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "325",
+                "djup": "9,8",
+                "bredd": "8,1",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "326",
+                "djup": "11,0",
+                "bredd": "8,2",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "327",
+                "djup": "11,5",
+                "bredd": "8,1",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "328",
+                "djup": "11,5",
+                "bredd": "7,4",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "329",
+                "djup": "9,8",
+                "bredd": "7,8",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "330",
+                "djup": "9,3",
+                "bredd": "10-4,3",
+                "sakerhet": false,
+                "oregelbunden": true
+            },
+            {
+                "nr": "331",
+                "djup": "9,6",
+                "bredd": "8,1",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "332",
+                "djup": "9,4",
+                "bredd": "8,1",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "333",
+                "djup": "9,2",
+                "bredd": "8,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "334",
+                "djup": "8,7",
+                "bredd": "8,1",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "335",
+                "djup": "10,1",
+                "bredd": "7,6",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "336",
+                "djup": "9,0",
+                "bredd": "8,7-6,0",
+                "sakerhet": false,
+                "oregelbunden": true
+            },
+            {
+                "nr": "337",
+                "djup": "9,0",
+                "bredd": "8,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "338",
+                "djup": "9,7",
+                "bredd": "8,1",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "339",
+                "djup": "9,7",
+                "bredd": "8,1",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "340",
+                "djup": "9,9",
+                "bredd": "8,1",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "341",
+                "djup": "9,0",
+                "bredd": "7,1",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "342",
+                "djup": "6,3",
+                "bredd": "5,1",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "343",
+                "djup": "7,7",
+                "bredd": "6,2",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "344",
+                "djup": "7,7",
+                "bredd": "6,4",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "345",
+                "djup": "7,4",
+                "bredd": "6,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "346",
+                "djup": "7,5",
+                "bredd": "6,3",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "400",
+                "djup": "10",
+                "bredd": "7",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "402",
+                "djup": "6,1",
+                "bredd": "8,4",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "403",
+                "djup": "6,2",
+                "bredd": "8,7",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "404",
+                "djup": "7,2",
+                "bredd": "8,1",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "405",
+                "djup": "11,0",
+                "bredd": "8,6",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "406",
+                "djup": "11,0",
+                "bredd": "8,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "407",
+                "djup": "15,0",
+                "bredd": "9,6",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "408",
+                "djup": "10,6",
+                "bredd": "8,5",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "409",
+                "djup": "9,6",
+                "bredd": "8,4",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "410",
+                "djup": "8,3",
+                "bredd": "9,7",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "411",
+                "djup": "9,4",
+                "bredd": "8,9",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "412",
+                "djup": "9,3",
+                "bredd": "8,5",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "413",
+                "djup": "9,6",
+                "bredd": "8,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "414",
+                "djup": "9,8",
+                "bredd": "7,2",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "415",
+                "djup": "8,6",
+                "bredd": "8,4",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "416",
+                "djup": "9,7",
+                "bredd": "8,6",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "417",
+                "djup": "9,7",
+                "bredd": "8,4",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "418",
+                "djup": "9,0",
+                "bredd": "8,5",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "419",
+                "djup": "9,5",
+                "bredd": "8,4",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "420",
+                "djup": "9,7",
+                "bredd": "9,6",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "421",
+                "djup": "9,8",
+                "bredd": "8,4",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "422",
+                "djup": "10,0",
+                "bredd": "8,3",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "423",
+                "djup": "10,0",
+                "bredd": "8,4",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "424",
+                "djup": "9,8",
+                "bredd": "8,3",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "425",
+                "djup": "9,8",
+                "bredd": "8,9",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "426",
+                "djup": "9,9",
+                "bredd": "8,1",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "427",
+                "djup": "10,0",
+                "bredd": "8,5",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "428",
+                "djup": "10,0",
+                "bredd": "8,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "429",
+                "djup": "10,0",
+                "bredd": "8,2",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "430",
+                "djup": "12,8",
+                "bredd": "5,1",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "431",
+                "djup": "13,0",
+                "bredd": "5,9",
+                "sakerhet": true,
+                "oregelbunden": false
+            },
+            {
+                "nr": "432",
+                "djup": "8,1",
+                "bredd": "8,7",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "433",
+                "djup": "7,8",
+                "bredd": "8,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "434",
+                "djup": "8,5",
+                "bredd": "9,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "435",
+                "djup": "8,3",
+                "bredd": "8,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "436",
+                "djup": "7,9",
+                "bredd": "8,9",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "437",
+                "djup": "8,0",
+                "bredd": "8,1",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "438",
+                "djup": "8,0",
+                "bredd": "9,4",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "439",
+                "djup": "8,8",
+                "bredd": "7,5",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "440",
+                "djup": "9,7",
+                "bredd": "7,9",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "501",
+                "djup": "10,1",
+                "bredd": "7,0-3,9",
+                "sakerhet": false,
+                "oregelbunden": true
+            },
+            {
+                "nr": "502",
+                "djup": "10,7",
+                "bredd": "8,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "503",
+                "djup": "8,1",
+                "bredd": "10,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "504",
+                "djup": "12,5",
+                "bredd": "8,1",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "505",
+                "djup": "10,5",
+                "bredd": "6,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "506",
+                "djup": "7,8",
+                "bredd": "6,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "507",
+                "djup": "10,0",
+                "bredd": "8,2",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "508",
+                "djup": "9,0",
+                "bredd": "9,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "509",
+                "djup": "9,1",
+                "bredd": "9,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "510",
+                "djup": "8,0",
+                "bredd": "9,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "511",
+                "djup": "7,5",
+                "bredd": "8,8",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "512",
+                "djup": "9,7",
+                "bredd": "7,2",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "513",
+                "djup": "9,0",
+                "bredd": "7,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "514",
+                "djup": "8,6",
+                "bredd": "3,6",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "515",
+                "djup": "10,8",
+                "bredd": "11,4",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "516",
+                "djup": "9,9",
+                "bredd": "10,7",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "517",
+                "djup": "8,7",
+                "bredd": "4,4",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "518",
+                "djup": "8,8",
+                "bredd": "8,1",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "519",
+                "djup": "8,8",
+                "bredd": "10,8",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "520",
+                "djup": "6,9",
+                "bredd": "11,1",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "521",
+                "djup": "13,7",
+                "bredd": "4,2",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "522",
+                "djup": "9,3",
+                "bredd": "8,6",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "523",
+                "djup": "10,4",
+                "bredd": "7,1",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "524",
+                "djup": "9,6",
+                "bredd": "9,2",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "525",
+                "djup": "8,7",
+                "bredd": "10",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "526",
+                "djup": "7,6",
+                "bredd": "7,9",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "527",
+                "djup": "9,2",
+                "bredd": "8,7",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "528",
+                "djup": "9,6",
+                "bredd": "8,9",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "529",
+                "djup": "12,1",
+                "bredd": "7",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "530",
+                "djup": "9,0",
+                "bredd": "6,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "531",
+                "djup": "9,5",
+                "bredd": "6,4",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "532",
+                "djup": "9,2",
+                "bredd": "7,9",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "533",
+                "djup": "9,3",
+                "bredd": "6,7",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "534",
+                "djup": "11,3",
+                "bredd": "4,4",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "535",
+                "djup": "13,2",
+                "bredd": "5,5",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "536",
+                "djup": "10,6",
+                "bredd": "6,7",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "537",
+                "djup": "8,7",
+                "bredd": "5",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "538",
+                "djup": "8,5",
+                "bredd": "4,4",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "601",
+                "djup": "9,5",
+                "bredd": "7,8",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "602",
+                "djup": "7,8",
+                "bredd": "8,2",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "603",
+                "djup": "7,9",
+                "bredd": "8,2",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "604",
+                "djup": "10,5",
+                "bredd": "5,5",
+                "sakerhet": true,
+                "oregelbunden": false
+            },
+            {
+                "nr": "605",
+                "djup": "8,3",
+                "bredd": "7,9",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "606",
+                "djup": "7,7",
+                "bredd": "10,3",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "607",
+                "djup": "6,7",
+                "bredd": "9,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "608",
+                "djup": "11",
+                "bredd": "3,9",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "609",
+                "djup": "12,9",
+                "bredd": "4,1",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "610",
+                "djup": "8,3",
+                "bredd": "6,5",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "611",
+                "djup": "8,3",
+                "bredd": "6,8",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "612",
+                "djup": "6,8",
+                "bredd": "5,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "613",
+                "djup": "6,8",
+                "bredd": "5,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "614",
+                "djup": "10,1",
+                "bredd": "5,9",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "615",
+                "djup": "8,2",
+                "bredd": "8,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "615B",
+                "djup": "9,0",
+                "bredd": "5,5",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "616",
+                "djup": "8,2",
+                "bredd": "4,5",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "617",
+                "djup": "9,2",
+                "bredd": "7,2",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "618",
+                "djup": "13,0",
+                "bredd": "6,3",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "619",
+                "djup": "11,8",
+                "bredd": "8,1",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "620",
+                "djup": "9,8",
+                "bredd": "5,2",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "621",
+                "djup": "8,4",
+                "bredd": "6,3",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "622",
+                "djup": "9,3",
+                "bredd": "6,3",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "623",
+                "djup": "10,5",
+                "bredd": "6,3",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "624",
+                "djup": "12,2",
+                "bredd": "3,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "625",
+                "djup": "8,4",
+                "bredd": "4,2",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "626",
+                "djup": "7,0",
+                "bredd": "5,3",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "627",
+                "djup": "9,0",
+                "bredd": "3,5",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "628",
+                "djup": "8,5",
+                "bredd": "5,4",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "629",
+                "djup": "8,2",
+                "bredd": "4,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "630",
+                "djup": "6,6",
+                "bredd": "4,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "631",
+                "djup": "10,2",
+                "bredd": "8,8",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "632",
+                "djup": "9,9",
+                "bredd": "8,8",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "633",
+                "djup": "9,4",
+                "bredd": "8,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "634",
+                "djup": "10,7",
+                "bredd": "5,1",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "635",
+                "djup": "12",
+                "bredd": "7",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "636",
+                "djup": "7,2",
+                "bredd": "8,5",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "637",
+                "djup": "8,7",
+                "bredd": "8,6",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "638",
+                "djup": "11,8",
+                "bredd": "7,7",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "639",
+                "djup": "12,7",
+                "bredd": "4,2",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "640",
+                "djup": "9,4",
+                "bredd": "8,5",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "641",
+                "djup": "9,4",
+                "bredd": "8,5",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "642",
+                "djup": "10,2",
+                "bredd": "10,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "643",
+                "djup": "10,4",
+                "bredd": "6,8",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "644",
+                "djup": "6,8",
+                "bredd": "4,2",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "645",
+                "djup": "10,5",
+                "bredd": "7,5",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "646",
+                "djup": "8,0",
+                "bredd": "7,3",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "647",
+                "djup": "8,0",
+                "bredd": "8,1",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "702",
+                "djup": "10,0",
+                "bredd": "7,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "703",
+                "djup": "7,8",
+                "bredd": "9,6",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "705",
+                "djup": "10,0",
+                "bredd": "7,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "706",
+                "djup": "11,0",
+                "bredd": "6,5",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "707",
+                "djup": "9,7",
+                "bredd": "6,3",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "708",
+                "djup": "9,0",
+                "bredd": "6,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "709",
+                "djup": "9,4",
+                "bredd": "9,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "711",
+                "djup": "9,0",
+                "bredd": "5,3",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "712",
+                "djup": "7,3",
+                "bredd": "5,4",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "713",
+                "djup": "8,6",
+                "bredd": "6,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "714",
+                "djup": "10,3",
+                "bredd": "5,9",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "715",
+                "djup": "9,0",
+                "bredd": "5,5",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "716",
+                "djup": "8,2",
+                "bredd": "4,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "717",
+                "djup": "8,0",
+                "bredd": "3,9",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "718",
+                "djup": "13,5",
+                "bredd": "5,5",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "719",
+                "djup": "7,7",
+                "bredd": "5,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "720",
+                "djup": "14,0",
+                "bredd": "6,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "721",
+                "djup": "10,0",
+                "bredd": "8,4",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "722",
+                "djup": "9,5",
+                "bredd": "7,5",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "723",
+                "djup": "10,0",
+                "bredd": "6,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "724",
+                "djup": "8,7",
+                "bredd": "6,3",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "725",
+                "djup": "12,25",
+                "bredd": "5,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "726",
+                "djup": "7,3",
+                "bredd": "4,6",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "727",
+                "djup": "9,1",
+                "bredd": "5,1",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "728",
+                "djup": "8,2",
+                "bredd": "6,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "729",
+                "djup": "8,9",
+                "bredd": "7,7",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "730",
+                "djup": "7,1",
+                "bredd": "3,8",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "731",
+                "djup": "6,4",
+                "bredd": "3,4",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "735",
+                "djup": "6,5",
+                "bredd": "4,1",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "736",
+                "djup": "6,5",
+                "bredd": "4,5",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "737",
+                "djup": "6,5",
+                "bredd": "4,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "738",
+                "djup": "6,5",
+                "bredd": "4,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "743",
+                "djup": "11,3",
+                "bredd": "8,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "744",
+                "djup": "10,0",
+                "bredd": "7,8",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "745",
+                "djup": "11,9",
+                "bredd": "7,2",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "746",
+                "djup": "11,3",
+                "bredd": "8,3",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "747",
+                "djup": "12,2",
+                "bredd": "6,5",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "748",
+                "djup": "11,5",
+                "bredd": "7,6",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "749",
+                "djup": "9,5",
+                "bredd": "6,5",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "750",
+                "djup": "6,9",
+                "bredd": "10,2",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "751",
+                "djup": "9,3",
+                "bredd": "7,5",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "752",
+                "djup": "10,0",
+                "bredd": "7,6",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "753",
+                "djup": "9,2",
+                "bredd": "8,1",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "754",
+                "djup": "10,2",
+                "bredd": "8,7",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "755",
+                "djup": "6,5",
+                "bredd": "6,3",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "756",
+                "djup": "8,0",
+                "bredd": "6,4",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "757",
+                "djup": "11,5",
+                "bredd": "7,3",
+                "sakerhet": true,
+                "oregelbunden": false
+            },
+            {
+                "nr": "758",
+                "djup": "9,8",
+                "bredd": "6,5",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "759",
+                "djup": "9,0",
+                "bredd": "5,1",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "801",
+                "djup": "8,0",
+                "bredd": "7,4",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "802",
+                "djup": "8,6",
+                "bredd": "7,4",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "803",
+                "djup": "10,1",
+                "bredd": "7,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "804",
+                "djup": "7,1",
+                "bredd": "10,3",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "805",
+                "djup": "7,5",
+                "bredd": "12,6",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "806",
+                "djup": "8,4",
+                "bredd": "10,5",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "807",
+                "djup": "12,0",
+                "bredd": "9,8",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "808",
+                "djup": "10,6",
+                "bredd": "9,5",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "809",
+                "djup": "9,0",
+                "bredd": "6,5",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "810",
+                "djup": "9,7",
+                "bredd": "10,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "811",
+                "djup": "9,0",
+                "bredd": "6,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "812",
+                "djup": "9,0",
+                "bredd": "6,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "813",
+                "djup": "10,4",
+                "bredd": "5,5",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "814",
+                "djup": "9,7",
+                "bredd": "6,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "815",
+                "djup": "9,5",
+                "bredd": "7,9",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "816",
+                "djup": "9,0",
+                "bredd": "7,9",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "817",
+                "djup": "7,0",
+                "bredd": "5,5",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "818",
+                "djup": "6,9",
+                "bredd": "5,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "819",
+                "djup": "12,2",
+                "bredd": "3,8",
+                "sakerhet": true,
+                "oregelbunden": false
+            },
+            {
+                "nr": "820",
+                "djup": "10,5",
+                "bredd": "4,8",
+                "sakerhet": true,
+                "oregelbunden": false
+            },
+            {
+                "nr": "821",
+                "djup": "7,4",
+                "bredd": "9,1",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "822",
+                "djup": "9,0",
+                "bredd": "8,5",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "823",
+                "djup": "8,5",
+                "bredd": "11,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "824",
+                "djup": "8,5",
+                "bredd": "11,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "825",
+                "djup": "7,4",
+                "bredd": "11,1",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "826",
+                "djup": "8,6",
+                "bredd": "6,5",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "827",
+                "djup": "11,9",
+                "bredd": "6",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "828",
+                "djup": "10",
+                "bredd": "9,4",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "829",
+                "djup": "10",
+                "bredd": "3,5/11,5",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "830",
+                "djup": "4,8",
+                "bredd": "12",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "831",
+                "djup": "8,5",
+                "bredd": "12,6",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "832",
+                "djup": "11,4",
+                "bredd": "9,1",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "833",
+                "djup": "10,7",
+                "bredd": "9,4",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "834",
+                "djup": "8,5",
+                "bredd": "12,2",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "835",
+                "djup": "4,4",
+                "bredd": "8,8",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "836",
+                "djup": "7,9",
+                "bredd": "7,1",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "837",
+                "djup": "9,2",
+                "bredd": "7,9",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "838",
+                "djup": "10,0",
+                "bredd": "7,0",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "839",
+                "djup": "10,6",
+                "bredd": "9,3",
+                "sakerhet": false,
+                "oregelbunden": false
+            },
+            {
+                "nr": "840",
+                "djup": "8,0",
+                "bredd": "4,4",
+                "sakerhet": false,
+                "oregelbunden": false
+            }
+        ]
+    }
 }

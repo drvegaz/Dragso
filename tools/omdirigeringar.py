@@ -69,7 +69,7 @@ def main():
     for f in sorted(CACHE.glob("media-pdf-*.json")):
         raw = f.read_text(encoding="utf-8")
         for x in json.loads(raw[raw.find("["):]): add(x["source_url"], "pdf")
-    for code in ["HG", "TF", "FC1", "FC2", "FO1", "FO2", "FO3", "FO4", "FV1", "FV2", "FV3", "FV4", "FTT", "FT", "DU", "so",
+    for code in ["HG", "TF", "FC1", "FC2", "FO1", "FO2", "FO3", "FO4", "F01", "F02", "F03", "F04", "FV1", "FV2", "FV3", "FV4", "FTT", "FT", "DU", "so",
                  "icj1", "review", "ankomst", "sb", "ba", "c"]:
         add("/" + code, "qr")
     for p in EXTRA: add(p, "wordpress")

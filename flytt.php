@@ -114,7 +114,7 @@ footer { max-width:980px; margin:56px auto 0; padding:20px 20px 60px; color:var(
     $s = $svar[$q['id']] ?? []; $done = !empty($q['klar']) || trim((string)($s['text'] ?? '')) !== '' || !empty($s['filer']); ?>
   <section class="q<?= $done ? ' done' : '' ?>" data-id="<?= h($q['id']) ?>">
     <div class="q-head"><h3><?= $i + 1 ?>. <?= h($q['rubrik']) ?></h3><span class="chip <?= $done ? 'ok' : 'wait' ?>"><?= $done ? 'Besvarad' : 'Väntar på svar' ?></span></div>
-    <p><?= h($q['text']) ?></p>
+    <?php foreach (preg_split('/\n\s*\n/', $q['text']) as $para): ?><p><?= nl2br(h(trim($para)), false) ?></p><?php endforeach; ?>
     <textarea aria-label="Ditt svar: <?= h($q['rubrik']) ?>" placeholder="Ditt svar…"><?= h((string)($s['text'] ?? '')) ?></textarea>
     <div class="files"><?php foreach ((array)($s['filer'] ?? []) as $f): $u = '/api/flytt.php?fil=' . rawurlencode($f); ?>
       <?= str_ends_with($f, '.pdf') ? '<a class="pdf" href="' . h($u) . '" target="_blank">PDF</a>' : '<a href="' . h($u) . '" target="_blank"><img src="' . h($u) . '" alt="Uppladdad bild"></a>' ?>
