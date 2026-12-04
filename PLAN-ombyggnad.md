@@ -162,15 +162,27 @@ Automatiskt där det går (avsnitt → textblock), för hand: faktarad, prisruta
       bastuflotte, minigolf, biljardgolf, motorbåt, kanot, kajak, SUP, trampbåt; faktarad + knappar på Om Dragsö.
       Står kvar som text: bokningsregler/avbokning (villkor), Skärgårdstrafiken (tidtabeller), skattjakt och påsklovets
       övriga aktiviteter (ett pris var). Frågeavsnitt väntar på Andreas lista. Kör skriptet på skarpa vid bytet.
-- [ ] Ställplatser (`stallplatser.php`) är en egen sida och har ingen mall än.
+- [x] Ställplatser: mallsida (Boende) med sex avsnitt och länkar (`php tools/stallplatser-in.php <data> <i18n> [ut…]`,
+      lokalt och testsidan; `stallplatser` tillagd i block_lists i båda config och testsidans). Kör på skarpa vid bytet.
 
 ## Fas 5 – Översättning och kontroll
 
-- [ ] Engelska och tyska för alla nya texter (AI-flödet, granska). Tyskan döljs vid bytet tills Andreas sagt ja.
-- [ ] Tillgänglighet: kontrast, fokus, tangentbord, 44 px, rubrikordning, alt-texter.
-- [ ] Mobil 375–430 px och dator 1280–1440 px på alla sidtyper.
-- [ ] `python tools/flyttlista.py` och `python tools/omdirigeringar.py`: inga gamla adresser tappas.
-- [ ] Integritetssidan stämmer fortfarande (inga externa tjänster tillkommer).
+- [x] Engelska och tyska: `python tools/oversattning-kolla.py <data> [--lista]` på testsidans innehåll. Allt som är kvar på
+      svenska är namn (stugteman, Havsviken, utflyktsmål) utom Andreas egna tillägg: kartpunkterna Lekplats, Fotbollsplan,
+      Reception och öppettidsgruppen Utcheckning (förslag "Check-out" väntar på godkännande i CMS:et). Dem översätter
+      han i CMS:et. Mina texter är AI-utkast (godkända som "mattias (AI-utkast)") och bör läsas av någon som kan språken.
+      Tyskan döljs vid bytet tills Andreas sagt ja.
+- [x] Tillgänglighet: `python tools/tillganglighet.py` (egen kontroll i Playwright: lang, h1, rubrikordning, alt, namn,
+      etiketter, tryckytor, kontrast; axe-core stoppades av behörigheten). Rättat: menyn 18,7 px fet, språkval och Meny
+      med mörkare bakgrund, kartrutans Hitta och länk i `--data`, `--band-text` (#026fb8) där liten vit text ligger på
+      blått (På plats, Kommer ni sent?, bannern), sidfotens länkar 24 px höga, fokus i datumfälten. Kvar i rapporten är
+      text på bilder och skärmläsartext (falsklarm) och en telefonlänk i löptext (undantagen i WCAG).
+- [x] Mobil 375/430 och dator 1440 på 21 sidtyper: inget sticker ut efter rättelser (På plats platssök, pristabellen
+      bryter långa värden i mobilen), inga konsolfel.
+- [x] `python tools/omdirigeringar.py --bas https://dragso.arcticweb.se`: 202 adresser, 0 fel (2026-12-04).
+      `flyttlista.py` inte omkörd (hämtar hela gamla sajten igen); kör den före bytet.
+- [x] Integritetssidan stämmer: inget nytt laddas från andra webbplatser (bara bokningens iframe på /boka, som redan
+      står där; Google Maps är en länk).
 
 ## Fas 6 – Lansering
 
@@ -190,6 +202,7 @@ bokningsbekräftelsen (fråga paxess/Andreas om den kan ändras).
   bort i genomgången. Ska den stå någonstans?
 - Obokningsbara platser visar säsongsplatser 2026 (7 500/5 500 kr), För- och eftersäsong 2027 (8 000/6 000 kr).
   Ta bort 2026 eller byta till 2027?
+- Öppettidsgruppen Utcheckning: raderna säger "Campingplats från 13:00", men utcheckning är senast 13:00. Byta "från" mot "senast"?
 - Sen ankomst i högsäsong: Bokningsregler säger 20:00, gamla Info inför ankomst 22:00. Inför ankomst använder 22:00,
   Vanliga frågor tar inte upp det.
 - Sommarprogrammet: hur det läggs in (för "Händer i dag").
@@ -229,3 +242,6 @@ bokningsbekräftelsen (fråga paxess/Andreas om den kan ändras).
 - 2026-12-04: Fas 4 klar utom ställplatser: genomgången för hand i tre omgångar (35 avsnitt på 21 sidor, sv/en/de),
   lokalt och på testsidan; alla 51 sidor svarar på sv/en/de. Nya frågor till Andreas (cykelmärke, påsk 2027,
   föreningar, säsongspriser 2026/2027). Nästa: fas 5 (översättning och kontroll).
+- 2026-12-04: Ställplatser fick mall. Fas 5 klar: översättningen kontrollerad (bara Andreas egna nya texter kvar),
+  tillgänglighet och bredder kontrollerade och rättade, 202 gamla adresser går rätt, integritetssidan stämmer.
+  Uppladdat till testsidan. Nästa: fas 6 (lansering) när Andreas har svarat på frågorna och godkänt.
