@@ -169,8 +169,7 @@ Automatiskt där det går (avsnitt → textblock), för hand: faktarad, prisruta
 
 - [x] Engelska och tyska: `python tools/oversattning-kolla.py <data> [--lista]` på testsidans innehåll. Allt som är kvar på
       svenska är namn (stugteman, Havsviken, utflyktsmål) utom Andreas egna tillägg: kartpunkterna Lekplats, Fotbollsplan,
-      Reception och öppettidsgruppen Utcheckning (förslag "Check-out" väntar på godkännande i CMS:et). Dem översätter
-      han i CMS:et. Mina texter är AI-utkast (godkända som "mattias (AI-utkast)") och bör läsas av någon som kan språken.
+      Reception (översätts i CMS:et). Öppettidsgruppen Utcheckning på testsidan är Mattias test, inte innehåll. Mina texter är AI-utkast (godkända som "mattias (AI-utkast)") och bör läsas av någon som kan språken.
       Tyskan döljs vid bytet tills Andreas sagt ja.
 - [x] Tillgänglighet: `python tools/tillganglighet.py` (egen kontroll i Playwright: lang, h1, rubrikordning, alt, namn,
       etiketter, tryckytor, kontrast; axe-core stoppades av behörigheten). Rättat: menyn 18,7 px fet, språkval och Meny
@@ -191,6 +190,10 @@ bokningsbekräftelsen (fråga paxess/Andreas om den kan ändras).
 
 ## Väntar på Andreas
 
+Frågorna står på /flytt (2026-12-04, fråga 12–23, `includes/flytt-plan.php`), där Andreas svarar direkt; svaren i
+`cms/storage/flytt/svar.json` på testsidan. Där finns också gruppen "Ombyggnaden efter besökarnas resor" med det nya.
+
+
 - Listan med vanliga frågor (Mattias frågar 2026-12-04). Kända: var är min plats, när går skärgårdsbåten.
 - Öppettider för restaurangen och kiosken/butiken (`[tid]` i förslaget), högsäsongens tider.
 - Pris för orange zon och för ställplats (`[pris]`), pris för sportfiske. Ställplatskortet på startsidan visar inget pris.
@@ -202,7 +205,6 @@ bokningsbekräftelsen (fråga paxess/Andreas om den kan ändras).
   bort i genomgången. Ska den stå någonstans?
 - Obokningsbara platser visar säsongsplatser 2026 (7 500/5 500 kr), För- och eftersäsong 2027 (8 000/6 000 kr).
   Ta bort 2026 eller byta till 2027?
-- Öppettidsgruppen Utcheckning: raderna säger "Campingplats från 13:00", men utcheckning är senast 13:00. Byta "från" mot "senast"?
 - Sen ankomst i högsäsong: Bokningsregler säger 20:00, gamla Info inför ankomst 22:00. Inför ankomst använder 22:00,
   Vanliga frågor tar inte upp det.
 - Sommarprogrammet: hur det läggs in (för "Händer i dag").
@@ -245,3 +247,4 @@ bokningsbekräftelsen (fråga paxess/Andreas om den kan ändras).
 - 2026-12-04: Ställplatser fick mall. Fas 5 klar: översättningen kontrollerad (bara Andreas egna nya texter kvar),
   tillgänglighet och bredder kontrollerade och rättade, 202 gamla adresser går rätt, integritetssidan stämmer.
   Uppladdat till testsidan. Nästa: fas 6 (lansering) när Andreas har svarat på frågorna och godkänt.
+- 2026-12-04: Frågorna till Andreas och det nya inlagt på /flytt (testsidan).
