@@ -1784,3 +1784,25 @@ html { scroll-behavior: smooth; }
 .bo-sok :is(input, select):focus, .karta-cta-form input:focus { outline: 3px solid var(--hav); outline-offset: 1px; }
 /* Fas 5: långa värden i pristabellen bryts i mobilen (t.ex. "30 dagar före ankomst"). */
 @media (max-width: 700px) { .pristabell td { white-space: normal; text-align: right; } .pristabell th { width: 55%; } }
+
+/* Nästa båt överst på På plats (pa-plats.php, assets/js/batar.js, 2026-12-04). */
+.nasta-bat { background: var(--block); border-bottom: 1px solid var(--line); }
+.nasta-bat .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px 28px; align-items: center; padding-block: 18px; }
+.nasta-bat h2 { font-size: 1.15rem; margin: 0; }
+.nasta-bat-rader { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.nasta-bat-rad { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "rikt tid" "rikt om"; gap: 0 14px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 12px 16px; }
+.nasta-bat-rad[hidden] { display: none; }
+.bat-riktning { grid-area: rikt; display: grid; }
+.bat-riktning b { font-size: 1.05rem; }
+.bat-riktning small { color: var(--muted); font-size: 0.85rem; }
+.bat-tid { grid-area: tid; font: 500 1.9rem/1.1 var(--f-data); color: var(--data); text-align: right; }
+.bat-om { grid-area: om; color: var(--muted); font-size: 0.88rem; text-align: right; }
+.nasta-bat-rad.snart { border-color: var(--hav); box-shadow: inset 4px 0 0 var(--hav); }
+.nasta-bat-rad.snart .bat-om { color: var(--ink); font-weight: 700; }
+.nasta-bat-lank { font-weight: 600; white-space: nowrap; }
+@media (max-width: 700px) {
+  .nasta-bat .wrap { grid-template-columns: 1fr; padding-block: 14px; }
+  .nasta-bat-lank { justify-self: start; }
+  .nasta-bat-rad { grid-template-areas: "rikt tid" "om om"; }
+  .bat-om { text-align: left; }
+}

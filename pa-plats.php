@@ -21,6 +21,18 @@ $site = dr_site(); $sv = dr_site_sv();
 
 // Båten: tiderna visas bara under perioden (from–to, MM-DD).
 $bat = (array)dr_get("$p.boat");
+// Nästa båt (includes/batar.php, assets/js/batar.js): visas överst när en båt går i dag eller i morgon.
+require_once __DIR__ . '/includes/batar.php';
+$nuTid = new DateTimeImmutable('now', new DateTimeZone('Europe/Stockholm'));
+// Förhandsvisa en annan tid, t.ex. en sommardag: ?nu=2027-07-05T14:17 (bara testsidan och lokalt, aldrig skarpt).
+$batSkillnad = 0;
+if (!dr_is_live() && preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/', (string)($_GET['nu'] ?? ''))) {
+  $vald = new DateTimeImmutable((string)$_GET['nu'], new DateTimeZone('Europe/Stockholm'));
+  $batSkillnad = $vald->getTimestamp() - $nuTid->getTimestamp();
+  $nuTid = $vald;
+}
+$nastaBat = [bat_nasta($bat, 0, $nuTid), bat_nasta($bat, 1, $nuTid)];
+$nuOrd = ['sv' => 'nu', 'en' => 'now', 'de' => 'jetzt'][cms_lang()] ?? 'now';
 $batNu = isset($bat['from'], $bat['to']) && oppet_i_period((string)$bat['from'], (string)$bat['to'], date('Y-m-d'));
 
 $ikoner = [
@@ -53,6 +65,26 @@ $ikoner = [
       </form>
     </div>
   </section>
+
+  <?php if ($nastaBat[0] || $nastaBat[1] || isset($_GET['edit'])): ?>
+  <section class="nasta-bat" aria-labelledby="nasta-bat-rubrik"<?= $nastaBat[0] || $nastaBat[1] ? '' : ' hidden' ?>
+    data-batar="<?= h(json_encode(['from' => $bat['from'] ?? null, 'to' => $bat['to'] ?? null, 'rows' => $bat['rows'] ?? [], 'extra' => $bat['extra'] ?? null], JSON_UNESCAPED_UNICODE)) ?>"
+    data-texter="<?= h(json_encode(['text' => (string)dr_get("$p.boat.next.text"), 'note' => (string)dr_get("$p.boat.next.note"), 'nu' => $nuOrd, 'skillnad' => $batSkillnad], JSON_UNESCAPED_UNICODE)) ?>">
+    <div class="wrap">
+      <?= dr_text("$p.boat.next.title", 'h2', ' id="nasta-bat-rubrik"') ?>
+      <div class="nasta-bat-rader">
+        <?php foreach ([0 => ['label', 'lead'], 1 => ['sub', 'intro']] as $r => [$rubrik, $varifran]): $n = $nastaBat[$r]; ?>
+        <div class="nasta-bat-rad<?= $n && !$n['imorgon'] && $n['min'] <= 15 ? ' snart' : '' ?>" data-rad="<?= $r ?>"<?= $n ? '' : ' hidden' ?>>
+          <span class="bat-riktning"><?= dr_text("$p.boat.next.$rubrik", 'b') ?><?= dr_text("$p.boat.next.$varifran", 'small') ?></span>
+          <span class="bat-tid"><?= $n ? h($n['tid']) : '–' ?></span>
+          <span class="bat-om"><?= $n ? ($n['imorgon'] ? str_replace('{tid}', h($n['tid']), dr_t("$p.boat.next.note")) : ($n['min'] === 0 ? h($nuOrd) : str_replace('{min}', (string)$n['min'], dr_t("$p.boat.next.text")))) : '' ?></span>
+        </div>
+        <?php endforeach; ?>
+      </div>
+      <?php if ($finns((string)($bat['page'] ?? ''))): ?><a class="nasta-bat-lank" href="<?= h(dr_url((string)$bat['page'])) ?>"<?= dr_attr("$p.boat.label") ?>><?= dr_t("$p.boat.label") ?> →</a><?php endif; ?>
+    </div>
+  </section>
+  <?php endif; ?>
 
   <div class="wrap paplats-innehall">
     <div class="paplats-rad">
@@ -125,5 +157,6 @@ $ikoner = [
   </div>
 </main>
 <?php require __DIR__ . '/includes/partials/footer.php'; ?>
+<?php if ($nastaBat[0] || $nastaBat[1]): ?><script src="<?= h(dr_asset('/assets/js/batar.js')) ?>" defer></script><?php endif; ?>
 </body>
 </html>
