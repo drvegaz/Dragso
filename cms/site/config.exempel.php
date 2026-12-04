@@ -217,7 +217,7 @@ return [
   'sidor_grupper' => 'footer.groups',
   'sidor_upptagna' => ['plats', 'flytt', 'aktiviteter', 'information', 'boka-online', 'boka-karta'],
   'block_lists' => array_values(array_map(fn($s) => "pages.$s.sections",
-    array_keys(array_diff_key(require dirname(__DIR__, 2) . '/includes/sidor.php', ['omradeskarta' => 1, 'infor-ankomst' => 1])))),
+    array_keys(array_diff_key(require dirname(__DIR__, 2) . '/includes/sidor.php', ['omradeskarta' => 1, 'infor-ankomst' => 1]) + ['stallplatser' => 1]))),
 
   // Språk: svenska är huvudspråket. "value" (t.ex. "2,8 km") översätts, så att decimaltecknet blir rätt.
   'language' => 'sv',

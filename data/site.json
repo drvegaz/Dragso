@@ -1497,54 +1497,82 @@
             "lead": "Ställ husbilen på ön mitt i Karlskronas skärgård, tre kilometer från stan. Välj en plats i lummig grönska eller direkt vid vattnet.",
             "image": "assets/img/stallplats.jpg",
             "imageAlt": "Husbil parkerad under ett träd vid vattnet",
-            "place": {
-                "title": "Så hittar du rätt plats",
-                "text": "Platserna för husbil har en husbilssymbol med platsnummer på områdeskartan. Varje plats har en egen brandsäkerhetsplan för hur husbilen ska stå. Den ser du på kartan och på bomkortet du får vid incheckningen, och vi berättar också när du checkar in.",
-                "note": "Platserna direkt vid vattnet ligger i röd zon och går inte att förhandsboka. De delas ut vid ankomst i mån av plats. Vill du helst stå där, boka en plats i en annan zon för säkerhets skull, särskilt på sommaren."
-            },
-            "service": {
-                "title": "Service på campingen",
-                "list": [
-                    "Servicehus med dusch och toalett",
-                    "Tvättstuga",
-                    "Kök",
-                    "Wifi",
-                    "Tömning och påfyllning av vatten",
-                    "Camperclean för toalettkassetter"
-                ],
-                "note": "Tvättmaskin, torktumlare och Camperclean (20 kr) betalas vid utcheckningen. Camperclean tömmer, sköljer och fyller kassetten med rätt mängd vatten och ett mikrobiologiskt medel."
-            },
-            "more": {
-                "title": "Bra att veta om ställplatserna",
-                "sections": [
-                    {
-                        "title": "Lummigt eller vid vattnet",
-                        "body": "Precis utanför Karlskrona, på ön Dragsö, finns våra ställplatser – både i lite lummigare miljö och direkt vid vattnet. På områdeskartan har husbilsplatserna en husbilssymbol med platsnumret i."
-                    },
-                    {
-                        "title": "Så ska husbilen stå",
-                        "body": "Varje ställplats har en egen brandsäkerhetsplan för hur husbilen ska placeras. På områdeskartan pekar husbilssymbolen åt det håll fronten ska stå. Det står också på bomkortet du får vid incheckningen, och vi berättar när du checkar in."
-                    },
-                    {
-                        "title": "Röd zon",
-                        "body": "Platserna direkt vid vattnet ligger i röd zon. De går inte att förhandsboka utan delas ut vid ankomst i mån av plats. Vill du ha en plats i röd zon rekommenderar vi att du förhandsbokar en plats i en annan zon, särskilt på sommaren, och byter när det blir ledigt."
-                    }
-                ],
-                "links": [
-                    {
-                        "label": "Områdeskarta",
-                        "href": "omradeskarta"
-                    },
-                    {
-                        "label": "Obokningsbara platser",
-                        "href": "obokningsbara-platser"
-                    },
-                    {
-                        "label": "Platsstorlekar",
-                        "href": "platsstorlekar"
-                    }
-                ]
-            }
+            "template": "boende",
+            "eyebrow": "Husbil",
+            "sections": [
+                {
+                    "id": "lummigt",
+                    "type": "text",
+                    "title": "Lummigt eller vid vattnet",
+                    "body": "Precis utanför Karlskrona, på ön Dragsö, finns våra ställplatser – både i lite lummigare miljö och direkt vid vattnet. På områdeskartan har husbilsplatserna en husbilssymbol med platsnumret i."
+                },
+                {
+                    "id": "sa-sta",
+                    "type": "text",
+                    "title": "Så ska husbilen stå",
+                    "body": "Varje ställplats har en egen brandsäkerhetsplan för hur husbilen ska placeras. På områdeskartan pekar husbilssymbolen åt det håll fronten ska stå. Det står också på bomkortet du får vid incheckningen, och vi berättar när du checkar in."
+                },
+                {
+                    "id": "rod-zon",
+                    "type": "text",
+                    "title": "Röd zon",
+                    "body": "Platserna direkt vid vattnet ligger i röd zon. De går inte att förhandsboka utan delas ut vid ankomst i mån av plats. Vill du ha en plats i röd zon rekommenderar vi att du förhandsbokar en plats i en annan zon, särskilt på sommaren, och byter när det blir ledigt."
+                },
+                {
+                    "id": "service",
+                    "type": "bockar",
+                    "title": "Service på campingen",
+                    "list": [
+                        "Servicehus med dusch och toalett",
+                        "Tvättstuga",
+                        "Kök",
+                        "Wifi",
+                        "Tömning och påfyllning av vatten",
+                        "Camperclean för toalettkassetter"
+                    ]
+                },
+                {
+                    "id": "kostnad",
+                    "type": "pris",
+                    "title": "Kostnad",
+                    "rows": [
+                        [
+                            "Camperclean",
+                            "20 kr"
+                        ]
+                    ],
+                    "note": "Tvättmaskin, torktumlare och Camperclean betalas vid utcheckningen. Camperclean tömmer, sköljer och fyller kassetten med rätt mängd vatten och ett mikrobiologiskt medel."
+                },
+                {
+                    "id": "boka",
+                    "type": "knappar",
+                    "title": "",
+                    "links": [
+                        {
+                            "label": "Boka en plats",
+                            "href": "boka"
+                        },
+                        {
+                            "label": "Lediga platser på kartan",
+                            "href": "lediga-platser"
+                        }
+                    ]
+                }
+            ],
+            "links": [
+                {
+                    "label": "Områdeskarta",
+                    "href": "omradeskarta"
+                },
+                {
+                    "label": "Obokningsbara platser",
+                    "href": "obokningsbara-platser"
+                },
+                {
+                    "label": "Platsstorlekar",
+                    "href": "platsstorlekar"
+                }
+            ]
         },
         "jul-nyar": {
             "title": "Jul och nyår på Dragsö",
