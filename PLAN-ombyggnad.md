@@ -153,10 +153,16 @@ Automatiskt där det går (avsnitt → textblock), för hand: faktarad, prisruta
       prisruta, galleri/360, lediga datum, fler stugor) med egna fält. Boende-mallen i textsida.php används av
       obokningsbara platser och nya sidor. Kvar om Andreas vill lägga till avsnitt på stugsidorna: en blocklista
       (`pages.<stuga>.sections` i block_lists) som cabin.php ritar sist.
-- [ ] Gå igenom varje sida för hand: priser i löptext → pris-avsnitt, korta fakta → snabbfakta/faktarad, frågor →
-      frågeavsnitt (med översättningarna, som i mallar-in.php). Sidor med priser i textavsnitt (antal avsnitt):
-      priser-camping (1), aventyrsminigolf (1), bastuflotte (2), motorbat (1), skargardstrafiken (4), pasklov (5), bokningsregler (1), kanot (1), trampbat (1), biljardgolf (1), for-eftersasong (1), cykel (1), obokningsbara-platser (2), kajak (2), shuffleboard (3), konferens (2), foretagsboende (1), sup (1), vattencykel (1), skattjakt (2), om-dragso (1), seniorlager (1), avbokning (1), for-forening (1).
-      Ställplatser (`stallplatser.php`) är en egen sida och har ingen mall än.
+- [x] Genomgången för hand (2026-12-04): `php tools/handgenomgang-in.php <data> <i18n> [ut-data ut-i18n]` med innehållet i
+      `tools/handgenomgang.php` (sv/en/de, `ersatt` = byt avsnitt, `fore` = lägg in före). Kört lokalt och på testsidan.
+      Pristabeller: bastuflotte (pris + mat), kajak, kanot, SUP, trampbåt, vattencykel, cykel, motorbåt (+ villkor som
+      fällbar text), minigolf, biljardgolf, shuffleboard, påsklov (biljardgolf), konferens (paket + gruppstuga),
+      företagsboende, föreningar, seniorläger, priser camping, för- och eftersäsong, obokningsbara platser (röd zon en
+      gång i stället för två kopior, säsongsplatser 2026). "Det viktigaste" överst på bokningsregler. Snabbfakta på
+      bastuflotte, minigolf, biljardgolf, motorbåt, kanot, kajak, SUP, trampbåt; faktarad + knappar på Om Dragsö.
+      Står kvar som text: bokningsregler/avbokning (villkor), Skärgårdstrafiken (tidtabeller), skattjakt och påsklovets
+      övriga aktiviteter (ett pris var). Frågeavsnitt väntar på Andreas lista. Kör skriptet på skarpa vid bytet.
+- [ ] Ställplatser (`stallplatser.php`) är en egen sida och har ingen mall än.
 
 ## Fas 5 – Översättning och kontroll
 
@@ -178,6 +184,12 @@ bokningsbekräftelsen (fråga paxess/Andreas om den kan ändras).
 - Pris för orange zon och för ställplats (`[pris]`), pris för sportfiske. Ställplatskortet på startsidan visar inget pris.
 - Minigolf: gamla dragso.se säger 70/50 kr på Aktiviteter men 80/60 kr på Äventyrsminigolf. Nya sajten använder 70/50 kr
   (start, Över dagen, Upplev); sidan /aventyrsminigolf säger fortfarande 80/60.
+- Cykel: sidan säger cyklar av märket Crescent, sammanfattningen (och Upplev) säger Monark. Vilket stämmer?
+- Påsklov: sidan gäller 2026 (2–6 april). Datum och program för 2027?
+- Föreningar: en mening om konferenspaket (12 personer, konferenslokal, middag) stod bland boendepriserna; den togs
+  bort i genomgången. Ska den stå någonstans?
+- Obokningsbara platser visar säsongsplatser 2026 (7 500/5 500 kr), För- och eftersäsong 2027 (8 000/6 000 kr).
+  Ta bort 2026 eller byta till 2027?
 - Sen ankomst i högsäsong: Bokningsregler säger 20:00, gamla Info inför ankomst 22:00. Inför ankomst använder 22:00,
   Vanliga frågor tar inte upp det.
 - Sommarprogrammet: hur det läggs in (för "Händer i dag").
@@ -214,3 +226,6 @@ bokningsbekräftelsen (fråga paxess/Andreas om den kan ändras).
 - 2026-12-04: cms-core 1.27.0 pushad. Fas 4 påbörjad: 49 textsidor har mall (tools/mallar-in.php, lokalt och testsidan,
   översättningarna flyttade för de tre omgjorda avsnitten), textsida.php är den gemensamma sidmallen. Alla 51 sidor
   svarar på sv/en/de på testsidan. Kvar: handgenomgången (priser, snabbfakta, frågor) och ev. block på stugsidorna.
+- 2026-12-04: Fas 4 klar utom ställplatser: genomgången för hand i tre omgångar (35 avsnitt på 21 sidor, sv/en/de),
+  lokalt och på testsidan; alla 51 sidor svarar på sv/en/de. Nya frågor till Andreas (cykelmärke, påsk 2027,
+  föreningar, säsongspriser 2026/2027). Nästa: fas 5 (översättning och kontroll).

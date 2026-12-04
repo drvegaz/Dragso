@@ -2820,6 +2820,25 @@
             "imageAlt": "Äventyrsminigolf, bild 1",
             "sections": [
                 {
+                    "id": "snabbfakta",
+                    "type": "snabbfakta",
+                    "title": "",
+                    "items": [
+                        {
+                            "value": "18",
+                            "text": "banor, Karlskronas världsarv i miniatyr"
+                        },
+                        {
+                            "value": "80 kr",
+                            "text": "vuxna och barn från 12 år"
+                        },
+                        {
+                            "value": "60 kr",
+                            "text": "barn under 12 år"
+                        }
+                    ]
+                },
+                {
                     "id": "a69b5a7b",
                     "title": "",
                     "body": "Välkomna och spela\nÄventyrsminigolf hos oss!\nMiniatyr av\nKarlskronas världsarv.\n18 banor i en härlig miljö!"
@@ -2877,6 +2896,29 @@
             "image": "assets/img/sidor/bastuflotte/01.jpg",
             "imageAlt": "Bastuflotte, bild 1",
             "sections": [
+                {
+                    "id": "snabbfakta",
+                    "type": "snabbfakta",
+                    "title": "",
+                    "items": [
+                        {
+                            "value": "Upp till 11",
+                            "text": "personer"
+                        },
+                        {
+                            "value": "2 800 kr",
+                            "text": "för 3 timmar"
+                        },
+                        {
+                            "value": "Året runt",
+                            "text": "bokningsbar"
+                        },
+                        {
+                            "value": "Vid bryggan",
+                            "text": "parkering nära"
+                        }
+                    ]
+                },
                 {
                     "id": "a03fce1b",
                     "title": "Bastuflotte med badtunna i Karlskrona",
@@ -3055,6 +3097,25 @@
             "image": "assets/img/sidor/motorbat/01.jpg",
             "imageAlt": "Motorbåt, bild 1",
             "sections": [
+                {
+                    "id": "snabbfakta",
+                    "type": "snabbfakta",
+                    "title": "",
+                    "items": [
+                        {
+                            "value": "Upp till 50 hk",
+                            "text": "aluminiumbåt med GPS"
+                        },
+                        {
+                            "value": "1 390 kr",
+                            "text": "per dag och uppåt"
+                        },
+                        {
+                            "value": "Dagen innan",
+                            "text": "boka senast"
+                        }
+                    ]
+                },
                 {
                     "id": "a2a2da1c-t",
                     "type": "text",
@@ -3714,6 +3775,25 @@
             "imageAlt": "Kanot, bild 1",
             "sections": [
                 {
+                    "id": "snabbfakta",
+                    "type": "snabbfakta",
+                    "title": "",
+                    "items": [
+                        {
+                            "value": "5",
+                            "text": "kanoter av märket Linder"
+                        },
+                        {
+                            "value": "3 vuxna",
+                            "text": "eller 2 vuxna och 2 barn per kanot"
+                        },
+                        {
+                            "value": "90 kr",
+                            "text": "per timme"
+                        }
+                    ]
+                },
+                {
                     "id": "afbec87e-t",
                     "type": "text",
                     "title": "Paddla kanot i Karlskronas skärgård",
@@ -3758,6 +3838,25 @@
             "image": "assets/img/sidor/trampbat/01.jpg",
             "imageAlt": "Trampbåt, bild 1",
             "sections": [
+                {
+                    "id": "snabbfakta",
+                    "type": "snabbfakta",
+                    "title": "",
+                    "items": [
+                        {
+                            "value": "5",
+                            "text": "trampbåtar"
+                        },
+                        {
+                            "value": "Högst 4",
+                            "text": "personer per båt"
+                        },
+                        {
+                            "value": "350 kr",
+                            "text": "första timmen"
+                        }
+                    ]
+                },
                 {
                     "id": "a9606d33-t",
                     "type": "text",
@@ -3876,6 +3975,25 @@
             "image": "assets/img/sidor/biljardgolf/01.jpg",
             "imageAlt": "Biljardgolf, bild 1",
             "sections": [
+                {
+                    "id": "snabbfakta",
+                    "type": "snabbfakta",
+                    "title": "",
+                    "items": [
+                        {
+                            "value": "18",
+                            "text": "banor med olika svårighetsgrad"
+                        },
+                        {
+                            "value": "70 kr",
+                            "text": "vuxna och barn från 12 år"
+                        },
+                        {
+                            "value": "130 kr",
+                            "text": "kombo med minigolf, vuxen"
+                        }
+                    ]
+                },
                 {
                     "id": "a159280b",
                     "title": "",
@@ -4282,6 +4400,21 @@
             "image": "assets/img/sidor/uthyrning/06.jpg",
             "imageAlt": "Kajak, bild 1",
             "sections": [
+                {
+                    "id": "snabbfakta",
+                    "type": "snabbfakta",
+                    "title": "",
+                    "items": [
+                        {
+                            "value": "90 kr",
+                            "text": "per timme, singel"
+                        },
+                        {
+                            "value": "130 kr",
+                            "text": "per timme, duo"
+                        }
+                    ]
+                },
                 {
                     "id": "a4280a2b",
                     "title": "",
@@ -4940,6 +5073,21 @@
             "image": "assets/img/sidor/sup/01.jpg",
             "imageAlt": "SUP, bild 1",
             "sections": [
+                {
+                    "id": "snabbfakta",
+                    "type": "snabbfakta",
+                    "title": "",
+                    "items": [
+                        {
+                            "value": "2 sorter",
+                            "text": "fast och uppblåsbar"
+                        },
+                        {
+                            "value": "125 kr",
+                            "text": "per timme"
+                        }
+                    ]
+                },
                 {
                     "id": "a8434652",
                     "title": "",

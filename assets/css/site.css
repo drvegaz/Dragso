@@ -1747,7 +1747,7 @@ html { scroll-behavior: smooth; }
 .avsnitt-bild { width: 100%; border-radius: var(--r-lg); margin-bottom: 12px; }
 .snabbsiffror { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
 .snabbsiffror li { display: grid; gap: 2px; background: var(--block); border-radius: var(--r-lg); padding: 16px 18px; }
-.snabbsiffror b { font: 500 1.7rem/1.1 var(--f-data); color: var(--data); }
+.snabbsiffror b { font: 500 1.35rem/1.15 var(--f-data); color: var(--data); }
 .snabbsiffror span { color: var(--muted); font-size: 0.92rem; line-height: 1.35; }
 .pristabell { width: 100%; border-collapse: collapse; }
 .pristabell th, .pristabell td { padding: 12px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: baseline; }

@@ -322,4 +322,61 @@ return fn(callable $T) => [
     ['id' => 'af56a24b-k', 'type' => 'knappar', 'title' => '',
      'links' => [['label' => $T('Boka online', 'Book online', 'Online buchen'), 'href' => 'boka'], ['label' => $T('Områdeskartan', 'Campsite map', 'Lageplan'), 'href' => 'omradeskarta']]],
   ]],
+
+  // ---------- Omgång 3: snabbfakta överst på upplevelsesidorna (uppgifterna står på sidan) ----------
+  ['sida' => 'bastuflotte', 'fore' => 'a03fce1b', 'med' => [
+    ['id' => 'snabbfakta', 'type' => 'snabbfakta', 'title' => '', 'items' => [
+      ['value' => $T('Upp till 11', 'Up to 11', 'Bis zu 11'), 'text' => $T('personer', 'people', 'Personen')],
+      ['value' => $T('2 800 kr', 'SEK 2,800', '2.800 SEK'), 'text' => $T('för 3 timmar', 'for 3 hours', 'für 3 Stunden')],
+      ['value' => $T('Året runt', 'All year', 'Ganzjährig'), 'text' => $T('bokningsbar', 'bookable', 'buchbar')],
+      ['value' => $T('Vid bryggan', 'At the jetty', 'Am Steg'), 'text' => $T('parkering nära', 'parking nearby', 'Parkplatz in der Nähe')],
+    ]],
+  ]],
+  ['sida' => 'aventyrsminigolf', 'fore' => 'a69b5a7b', 'med' => [
+    ['id' => 'snabbfakta', 'type' => 'snabbfakta', 'title' => '', 'items' => [
+      ['value' => '18', 'text' => $T('banor, Karlskronas världsarv i miniatyr', 'holes, Karlskrona’s World Heritage in miniature', 'Bahnen, Karlskronas Welterbe in Miniatur')],
+      ['value' => $T('80 kr', 'SEK 80', '80 SEK'), 'text' => $T('vuxna och barn från 12 år', 'adults and children from 12', 'Erwachsene und Kinder ab 12')],
+      ['value' => $T('60 kr', 'SEK 60', '60 SEK'), 'text' => $T('barn under 12 år', 'children under 12', 'Kinder unter 12')],
+    ]],
+  ]],
+  ['sida' => 'biljardgolf', 'fore' => 'a159280b', 'med' => [
+    ['id' => 'snabbfakta', 'type' => 'snabbfakta', 'title' => '', 'items' => [
+      ['value' => '18', 'text' => $T('banor med olika svårighetsgrad', 'holes of varying difficulty', 'Bahnen mit verschiedenen Schwierigkeitsgraden')],
+      ['value' => $T('70 kr', 'SEK 70', '70 SEK'), 'text' => $T('vuxna och barn från 12 år', 'adults and children from 12', 'Erwachsene und Kinder ab 12')],
+      ['value' => $T('130 kr', 'SEK 130', '130 SEK'), 'text' => $T('kombo med minigolf, vuxen', 'combo with mini golf, adult', 'Kombi mit Minigolf, Erwachsene')],
+    ]],
+  ]],
+  ['sida' => 'motorbat', 'fore' => 'a2a2da1c-t', 'med' => [
+    ['id' => 'snabbfakta', 'type' => 'snabbfakta', 'title' => '', 'items' => [
+      ['value' => $T('Upp till 50 hk', 'Up to 50 hp', 'Bis zu 50 PS'), 'text' => $T('aluminiumbåt med GPS', 'aluminium boat with GPS', 'Aluminiumboot mit GPS')],
+      ['value' => $T('1 390 kr', 'SEK 1,390', '1.390 SEK'), 'text' => $T('per dag och uppåt', 'per day and up', 'pro Tag und mehr')],
+      ['value' => $T('Dagen innan', 'The day before', 'Am Vortag'), 'text' => $T('boka senast', 'book no later than', 'spätestens buchen')],
+    ]],
+  ]],
+  ['sida' => 'kanot', 'fore' => 'afbec87e-t', 'med' => [
+    ['id' => 'snabbfakta', 'type' => 'snabbfakta', 'title' => '', 'items' => [
+      ['value' => '5', 'text' => $T('kanoter av märket Linder', 'Linder canoes', 'Kanus der Marke Linder')],
+      ['value' => $T('3 vuxna', '3 adults', '3 Erwachsene'), 'text' => $T('eller 2 vuxna och 2 barn per kanot', 'or 2 adults and 2 children per canoe', 'oder 2 Erwachsene und 2 Kinder pro Kanu')],
+      ['value' => $T('90 kr', 'SEK 90', '90 SEK'), 'text' => $T('per timme', 'per hour', 'pro Stunde')],
+    ]],
+  ]],
+  ['sida' => 'kajak', 'fore' => 'a4280a2b', 'med' => [
+    ['id' => 'snabbfakta', 'type' => 'snabbfakta', 'title' => '', 'items' => [
+      ['value' => $T('90 kr', 'SEK 90', '90 SEK'), 'text' => $T('per timme, singel', 'per hour, single', 'pro Stunde, Einer')],
+      ['value' => $T('130 kr', 'SEK 130', '130 SEK'), 'text' => $T('per timme, duo', 'per hour, double', 'pro Stunde, Zweier')],
+    ]],
+  ]],
+  ['sida' => 'sup', 'fore' => 'a8434652', 'med' => [
+    ['id' => 'snabbfakta', 'type' => 'snabbfakta', 'title' => '', 'items' => [
+      ['value' => $T('2 sorter', '2 kinds', '2 Arten'), 'text' => $T('fast och uppblåsbar', 'hard and inflatable', 'fest und aufblasbar')],
+      ['value' => $T('125 kr', 'SEK 125', '125 SEK'), 'text' => $T('per timme', 'per hour', 'pro Stunde')],
+    ]],
+  ]],
+  ['sida' => 'trampbat', 'fore' => 'a9606d33-t', 'med' => [
+    ['id' => 'snabbfakta', 'type' => 'snabbfakta', 'title' => '', 'items' => [
+      ['value' => '5', 'text' => $T('trampbåtar', 'pedal boats', 'Tretboote')],
+      ['value' => $T('Högst 4', 'Up to 4', 'Bis zu 4'), 'text' => $T('personer per båt', 'people per boat', 'Personen pro Boot')],
+      ['value' => $T('350 kr', 'SEK 350', '350 SEK'), 'text' => $T('första timmen', 'the first hour', 'die erste Stunde')],
+    ]],
+  ]],
 ];
