@@ -2819,9 +2819,20 @@
                     "body": "Välkommen att spela minigolf / äventyrsminigolf på Dragsö Camping i karlskrona!\nMinigolfbanan består av 18 hål och är en miniatyr av Karlskronas världsarv.\n\nHär kan ni se vår träfigur Rosenbom samt Kung Karl den XI och kända byggnader t.ex Kungsholms fort, Repslagarbanan, Grevagården med flera. Kom och spela äventyrsminigolf hos oss!\n\nKanske kan du slå vårt banrekord på endast 34 slag på röd bana?"
                 },
                 {
-                    "id": "aeb99be2",
+                    "id": "aeb99be2-p",
+                    "type": "pris",
                     "title": "Pris",
-                    "body": "Vuxna och barn tolv år och uppåt 80:-\nBarn under 12 år 60:-\n\nVi har även paketpris för grupper över 20 personer.\nKommer ni 15 eller fler personer ring gärna och boka på telefon 0455 – 153 54\n\nPassa på att även testa vår Biljardgolf kombinerat med minigolf!"
+                    "rows": [
+                        [
+                            "Vuxna och barn från 12 år",
+                            "80 kr"
+                        ],
+                        [
+                            "Barn under 12 år",
+                            "60 kr"
+                        ]
+                    ],
+                    "note": "Grupper över 20 personer får paketpris. Är ni 15 eller fler, ring gärna och boka på 0455-153 54.\n\nPassa på att också prova biljardgolfen, kombinerad med minigolf."
                 }
             ],
             "gallery": [
@@ -2873,14 +2884,50 @@
                     ]
                 },
                 {
-                    "id": "a8639a8e",
+                    "id": "a8639a8e-p",
+                    "type": "pris",
                     "title": "Pris för upp till 11 personer",
-                    "body": "3 timmar 2800 kr\n4 timmar 3200 kr\nFörsta tiden från kl. 13:00\n\nHeldag kl. 09:00-21:00. Uppvärmning till ankomst ingår ej,\nved för heldag ingår. 6000 kr"
+                    "rows": [
+                        [
+                            "3 timmar",
+                            "2 800 kr"
+                        ],
+                        [
+                            "4 timmar",
+                            "3 200 kr"
+                        ],
+                        [
+                            "Heldag 09:00–21:00",
+                            "6 000 kr"
+                        ]
+                    ],
+                    "note": "Första tiden från kl. 13:00. Heldag: ved ingår, uppvärmning till ankomst ingår inte."
                 },
                 {
-                    "id": "aac3b5ee",
-                    "title": "Mat och dryck",
-                    "body": "• Charkbricka (159:-/per person)\n• Havsvikens ostbricka (159:-/per person)\n• Chark & Ostbricka (179:- /per person)\n\nNär Restaurang Havsviken är öppen går det även beställa Pizza till bastuflotten.\n\n• Bastuflotten är bokningsbar online mellan 1/5 -31/8\n• Andra datum görs bokningsförfrågan nedan.\n\nEller välkomna att kontakta oss"
+                    "id": "aac3b5ee-p",
+                    "type": "pris",
+                    "title": "Mat och dryck till flotten",
+                    "rows": [
+                        [
+                            "Charkbricka",
+                            "159 kr/person"
+                        ],
+                        [
+                            "Havsvikens ostbricka",
+                            "159 kr/person"
+                        ],
+                        [
+                            "Chark- och ostbricka",
+                            "179 kr/person"
+                        ]
+                    ],
+                    "note": "När Restaurang Havsviken är öppen går det även att beställa pizza till bastuflotten."
+                },
+                {
+                    "id": "aac3b5ee-t",
+                    "type": "text",
+                    "title": "Så bokar du",
+                    "body": "Bastuflotten går att boka online 1 maj–31 augusti. Andra datum skickar du en bokningsförfrågan, eller kontaktar oss."
                 },
                 {
                     "id": "a8457c78",
@@ -2998,9 +3045,47 @@
             "imageAlt": "Motorbåt, bild 1",
             "sections": [
                 {
-                    "id": "a2a2da1c",
-                    "title": "",
-                    "body": "Hyr en motorbåt hos oss under semestern\nMaster 500 den perfekta uthyrningsbåten\nKontakta receptionen\nför mer information\n\nVälkomna att hyra en båt eller motorbåt i Karlskronas vackra skärgård i Blekinge. Exklusiv aluminiumbåt med upp till 50 hästkrafter.\n\nDet finns två typer av uthyrningsbåtar:\nMaster 500 Pro med 50 hästkrafter samt Watersnake/Minn Kota frontmonterad elmotor.\n\nMaster 500 med 30-50 hästkrafter.\n\nAlla båtar är utrustade med Lowrance plotter (GPS) och givetvis spöhållare!\nVarje uthyrning inkluderar även lån av inplastat sjökort, flytvästar och ankare.\n\n*Exklusive bensin (man betalar för vad man förbrukar). Båtarna är ej försäkrade, uppstår skada på båt betalas detta av kund enligt offert ifrån marina. Ifylld kreditkortsfullmakt är obligatoriskt vid hyra av motorbåtarna, detta görs vid uthyrningstillfället.\nMotorbåt samt havskajaker måste bokas senast en dag i förväg. Utlämning sker 08:15-10:00 och inlämning innan 18:00 (sommarsäsongen).\n\nNi som älskar att fiska ta gärna en titt på vår sportfiskesida!\nDragsosportfishing\n\nMaster 500 Pro 2230:- 50 Hästkrafter\n(Endast incheckade gäster) Master 500 1630:- 40-50 Hästkrafter\n(Endast incheckade gäster) Master 500 1390:- 30 Hästkrafter\n\nFör frågor eller om ni vill boka.\nKontakta receptionen 0455-15354 info@dragso.se"
+                    "id": "a2a2da1c-t",
+                    "type": "text",
+                    "title": "Master 500, den perfekta uthyrningsbåten",
+                    "body": "Hyr en båt i Karlskronas vackra skärgård: en exklusiv aluminiumbåt med upp till 50 hästkrafter.\n\nDet finns två sorters båtar:\n• Master 500 Pro med 50 hästkrafter och frontmonterad elmotor (Watersnake/Minn Kota)\n• Master 500 med 30–50 hästkrafter\n\nAlla båtar har Lowrance plotter (GPS) och spöhållare. Lån av inplastat sjökort, flytvästar och ankare ingår."
+                },
+                {
+                    "id": "a2a2da1c-p",
+                    "type": "pris",
+                    "title": "Priser per dag",
+                    "rows": [
+                        [
+                            "Master 500 Pro, 50 hk",
+                            "2 230 kr"
+                        ],
+                        [
+                            "Master 500, 40–50 hk (bara incheckade gäster)",
+                            "1 630 kr"
+                        ],
+                        [
+                            "Master 500, 30 hk (bara incheckade gäster)",
+                            "1 390 kr"
+                        ]
+                    ],
+                    "note": "Exklusive bensin: du betalar för det du förbrukar."
+                },
+                {
+                    "id": "a2a2da1c-v",
+                    "type": "fallbar",
+                    "title": "Villkor",
+                    "body": "• Motorbåten bokas senast dagen innan.\n• Utlämning 08:15–10:00 och inlämning före 18:00 (sommarsäsongen).\n• En ifylld kreditkortsfullmakt krävs när du hyr, och görs när båten lämnas ut.\n• Båtarna är inte försäkrade. Uppstår skada på båten betalar du den enligt offert från marinan."
+                },
+                {
+                    "id": "a2a2da1c-k",
+                    "type": "knappar",
+                    "title": "Älskar du att fiska?",
+                    "links": [
+                        {
+                            "label": "Sportfiske på Dragsö",
+                            "href": "sportfiske"
+                        }
+                    ]
                 }
             ],
             "gallery": [
@@ -3561,9 +3646,26 @@
             "imageAlt": "Kanot, bild 1",
             "sections": [
                 {
-                    "id": "afbec87e",
-                    "title": "",
-                    "body": "Paddla kanot i Karlskronas härliga skärgård!\n\nVälkommen att paddla kanot i Karlskrona skärgård hos oss på Dragsö Camping! Att paddla kanot I Karlskrona och framför allt i Borgmästarefjärden är en fantastiskt upplevelse!\n\nDet finns fem kanoter för uthyrning och är av märker Linder.\n\nRekommenderat antal i kanoten är tre vuxna eller två vuxna med två barn.\n\nKanoterna finns nere vid den stora badstranden vid entrén till campingen.\n\nEndast heldag kan förhandsbokas.\nVill ni hyra för timmar så är det bara att komma till receptionen när ni behöver kanoten. (i mån av ledighet.)\n\nHeldag 300:- Kan förhandsbokas Per timme 90:-\n\nVid frågor eller om ni vill boka.\nKontakta receptionen 0455-15354 info@dragso.se"
+                    "id": "afbec87e-t",
+                    "type": "text",
+                    "title": "Paddla kanot i Karlskronas skärgård",
+                    "body": "Välkommen att paddla kanot i Karlskrona skärgård hos oss på Dragsö Camping! Att paddla i Borgmästarefjärden är en fantastisk upplevelse.\n\nVi har fem kanoter av märket Linder för uthyrning. Rekommenderat antal är tre vuxna, eller två vuxna med två barn.\n\nKanoterna finns vid den stora badstranden vid entrén till campingen."
+                },
+                {
+                    "id": "afbec87e-p",
+                    "type": "pris",
+                    "title": "Priser",
+                    "rows": [
+                        [
+                            "Per timme",
+                            "90 kr"
+                        ],
+                        [
+                            "Heldag",
+                            "300 kr"
+                        ]
+                    ],
+                    "note": "Bara heldag kan förhandsbokas. Vill ni hyra några timmar kommer ni till receptionen när ni behöver kanoten, i mån av ledighet."
                 }
             ],
             "gallery": [],
@@ -3589,9 +3691,34 @@
             "imageAlt": "Trampbåt, bild 1",
             "sections": [
                 {
-                    "id": "a9606d33",
-                    "title": "",
-                    "body": "Hyr en trampbåt hos oss i sommar! Exklusiv trampbåt för familjen, par eller vänner.\n\nDet finns fem stycken trampbåtar. Tre utav dem kommer finnas vid den stora badplatsen vid sidan om entrén till campingen och de andra två är på vår stora brygga som ligger i Borgmästare fjärden.\n\nRekommenderat antal i trampbåten är max fyra personer.\n\nVid hyra inkluderas även lån av sjökort och flytvästar.\n\nHeldag 800:- Kan förhandsbokas 4 timmar 680:- 2 timmar 550:- 1 timme 350:-\n\nFör frågor eller om ni vill boka.\nKontakta receptionen 0455-15354 info@dragso.se"
+                    "id": "a9606d33-t",
+                    "type": "text",
+                    "title": "Trampbåt för hela familjen",
+                    "body": "Hyr en trampbåt hos oss i sommar, för familjen, paret eller vännerna.\n\nVi har fem trampbåtar: tre vid den stora badplatsen bredvid entrén till campingen och två på vår stora brygga i Borgmästarefjärden. En trampbåt rymmer högst fyra personer."
+                },
+                {
+                    "id": "a9606d33-p",
+                    "type": "pris",
+                    "title": "Priser",
+                    "rows": [
+                        [
+                            "1 timme",
+                            "350 kr"
+                        ],
+                        [
+                            "2 timmar",
+                            "550 kr"
+                        ],
+                        [
+                            "4 timmar",
+                            "680 kr"
+                        ],
+                        [
+                            "Heldag",
+                            "800 kr"
+                        ]
+                    ],
+                    "note": "Heldag kan förhandsbokas. Lån av sjökort och flytvästar ingår."
                 }
             ],
             "gallery": [],
@@ -3687,9 +3814,24 @@
                     "body": "Utmana familj eller vänner\npå Biljardgolf!\n18 banor med olika\nsvårighetsgrader!\nBanorna spelas med olika bollar\nsom har varierade egenskaper.\n\nBiljardgolfen är öppen. Välkomna!\n\nBiljardgolf är en miniatyr av en golfbana i ståhöjd som man spelar med biljardkö.\n\nBanan har 18 hål med olika hinder från bana till bana."
                 },
                 {
-                    "id": "afcb2f62",
+                    "id": "afcb2f62-p",
+                    "type": "pris",
                     "title": "Pris",
-                    "body": "Vuxna och barn tolv år och uppåt 70:-\n\nBarn under 12 år 50:-\n\nMissa inte kombopriset ihop med äventyrsminigolfbanan, 100 kr respektive 130kr!\n\nVi har även paketpris för grupper över 20 personer.\nKommer ni 15 eller fler personer ring gärna och boka på telefon 0455 – 153 54"
+                    "rows": [
+                        [
+                            "Vuxna och barn från 12 år",
+                            "70 kr"
+                        ],
+                        [
+                            "Barn under 12 år",
+                            "50 kr"
+                        ],
+                        [
+                            "Kombo med äventyrsminigolf, barn / vuxen",
+                            "100 kr / 130 kr"
+                        ]
+                    ],
+                    "note": "Grupper över 20 personer får paketpris. Är ni 15 eller fler, ring gärna och boka på 0455-153 54."
                 }
             ],
             "gallery": [
@@ -3859,9 +4001,26 @@
             "imageAlt": "Cykel, bild 1",
             "sections": [
                 {
-                    "id": "a898c596",
-                    "title": "",
-                    "body": "Cykel hyr ni hos oss på Dragsö i Karlskronas härliga skärgård!\n\nCykel är det perfekta transportmedlet att ta sig fram och tillbaka in till Karlskrona centrum . Det finns en cykelväg hela vägen från oss in till centrum och det är endast cirka 3km till stadskärnan.\n\nVi erhåller 20 stycken cyklar för uthyrning.\nMärket är av Crescent med 3 växlar, korg fram och pakethållare bak.\n\nEndast heldag kan förhandsbokas.\nVill ni hyra för fyra timmar så är det bara att komma till receptionen när ni behöver cykeln i mån av ledighet.\n\nHeldag 150:- Kan förhandsbokas 4 timmar 100:-\n\nVid frågor eller om ni vill boka.\nKontakta receptionen 0455-15354 info@dragso.se"
+                    "id": "a898c596-t",
+                    "type": "text",
+                    "title": "Cykla in till stan",
+                    "body": "Cykeln är det perfekta sättet att ta sig in till Karlskrona centrum. Det går en cykelväg hela vägen, och det är bara cirka 3 km till stadskärnan.\n\nVi har 20 cyklar för uthyrning, av märket Crescent med 3 växlar, korg fram och pakethållare bak."
+                },
+                {
+                    "id": "a898c596-p",
+                    "type": "pris",
+                    "title": "Priser",
+                    "rows": [
+                        [
+                            "4 timmar",
+                            "100 kr"
+                        ],
+                        [
+                            "Heldag",
+                            "150 kr"
+                        ]
+                    ],
+                    "note": "Bara heldag kan förhandsbokas. Fyra timmar hyr ni i receptionen när ni behöver cykeln, i mån av ledighet."
                 }
             ],
             "gallery": [],
@@ -3986,14 +4145,28 @@
                     "body": "Paddla kajak i Karlskronas härliga skärgård!\n\nVälkommen att paddla kajak i Karlskrona skärgård hos oss på Dragsö Camping! Att paddla kajak i Karlskrona och framför allt inne i Borgmästarefjärden är en fantastiskt upplevelse!\n\nVi hyr ut två typer av “sit on top” kajaker singel och duo.\n\nKajakerna finns nere vid den stora badstranden vid entrén till campingen.\n\nEndast heldag kan förhandsbokas.\nVill ni hyra i timmar så är det bara att komma till receptionen när ni behöver kajaken så hjälper vi er. (i mån av ledighet.)"
                 },
                 {
-                    "id": "aefa583a",
-                    "title": "Pris kajak singel",
-                    "body": "Heldag 300:- Kan förhandsbokas Per timme 90:-"
-                },
-                {
-                    "id": "ae6b2932",
-                    "title": "Pris kajak duo",
-                    "body": "Heldag 400:- Kan förhandsbokas Per timme 130:-\n\nVid frågor eller om ni vill boka.\nKontakta receptionen 0455-15354 info@dragso.se"
+                    "id": "aefa583a-p",
+                    "type": "pris",
+                    "title": "Priser",
+                    "rows": [
+                        [
+                            "Kajak singel, per timme",
+                            "90 kr"
+                        ],
+                        [
+                            "Kajak singel, heldag",
+                            "300 kr"
+                        ],
+                        [
+                            "Kajak duo, per timme",
+                            "130 kr"
+                        ],
+                        [
+                            "Kajak duo, heldag",
+                            "400 kr"
+                        ]
+                    ],
+                    "note": "Heldag kan förhandsbokas."
                 }
             ],
             "gallery": [],
@@ -4184,19 +4357,24 @@
                     "body": "Välkomna till Havsvikens underbara terrass!\n\nHavsvikens restaurangs terrass erbjuder en härlig miljö precis vi Dragsös stora badplats.\nHär kan ni spela Shuffleboard, Dart och Beer Pong som aktiviteter.\nHär kan ni även köpa mat eller lättare tilltugg både från Restaurangen och Beach Loungen.\nHavsvikens Restaurang har fullständiga rättigheter även på Terrassen."
                 },
                 {
-                    "id": "aaa6ded3",
-                    "title": "Shuffleboard",
-                    "body": "55 Minuter 295:- Förhandsbokas hela timmar.\nPriset är per bana."
-                },
-                {
-                    "id": "afbccfa6",
-                    "title": "Dart",
-                    "body": "55 Minuter 100:- Förhandsbokas hela timmar."
-                },
-                {
-                    "id": "aef9b23d",
-                    "title": "Beer pong",
-                    "body": "55 Minuter 100:- Förhandsbokas hela timmar.\n\nVid frågor eller om ni vill boka.\nKontakta Havsvikens Restaurang +46 (0) 733 777 670  info@havsviken.se"
+                    "id": "aaa6ded3-p",
+                    "type": "pris",
+                    "title": "Priser",
+                    "rows": [
+                        [
+                            "Shuffleboard, 55 minuter (per bana)",
+                            "295 kr"
+                        ],
+                        [
+                            "Dart, 55 minuter",
+                            "100 kr"
+                        ],
+                        [
+                            "Beer pong, 55 minuter",
+                            "100 kr"
+                        ]
+                    ],
+                    "note": "Förbokas i hela timmar hos Restaurang Havsviken: 0733-777 670, info@havsviken.se."
                 }
             ],
             "gallery": [],
@@ -4572,9 +4750,20 @@
                     "body": "Paddla SUP i Karlskronas härliga skärgård!\n\nVi hyr ut två typer av SUPÁR fast och uppblåsbar.\n\nSupparna finns nere vid den stora badstranden vid entrén till campingen.\n\nEndast heldag kan förhandsbokas.\nVill ni hyra för timmar så är det bara att komma till receptionen när ni behöver kanoten. (i mån av ledighet.)"
                 },
                 {
-                    "id": "a45bac7e",
-                    "title": "Pris sup",
-                    "body": "Heldag 350:- Kan förhandsbokas Per timme 125:-\n\nVid frågor eller om ni vill boka.\nKontakta receptionen 0455-15354 info@dragso.se"
+                    "id": "a45bac7e-p",
+                    "type": "pris",
+                    "title": "Priser",
+                    "rows": [
+                        [
+                            "Per timme",
+                            "125 kr"
+                        ],
+                        [
+                            "Heldag",
+                            "350 kr"
+                        ]
+                    ],
+                    "note": "Heldag kan förhandsbokas."
                 }
             ],
             "gallery": [],
@@ -4596,9 +4785,26 @@
             "imageAlt": "Vattencykel, bild 1",
             "sections": [
                 {
-                    "id": "af1c8065",
-                    "title": "",
-                    "body": "Vattencyklarna är en av årets stora nyhet 2024!!\n\nDet finns två typer av vattencyklar. Singel för en person eller duo för två personer.\n\nDet kommer finnas båda typer av vattenscyklar vid den stora badplatsen vid sidan om entrén till campingen samt på vår stora brygga som ligger i Borgmästare fjärden.\n\nVid hyra inkluderas även lån av flytvästar.\n\nSingel Per timme 150:- DUO Per timme 250:-\n\nFör frågor eller om ni vill boka.\nKontakta receptionen 0455-15354 info@dragso.se"
+                    "id": "af1c8065-t",
+                    "type": "text",
+                    "title": "Singel eller duo",
+                    "body": "Vattencyklarna är nya sedan 2024. Det finns två sorter: singel för en person och duo för två.\n\nBåda sorterna finns vid den stora badplatsen bredvid entrén till campingen och på vår stora brygga i Borgmästarefjärden."
+                },
+                {
+                    "id": "af1c8065-p",
+                    "type": "pris",
+                    "title": "Priser",
+                    "rows": [
+                        [
+                            "Singel, per timme",
+                            "150 kr"
+                        ],
+                        [
+                            "Duo, per timme",
+                            "250 kr"
+                        ]
+                    ],
+                    "note": "Lån av flytvästar ingår."
                 }
             ],
             "gallery": [],
