@@ -253,3 +253,8 @@ Frågorna står på /flytt (2026-12-04, fråga 12–23, `includes/flytt-plan.php
   tillgänglighet och bredder kontrollerade och rättade, 202 gamla adresser går rätt, integritetssidan stämmer.
   Uppladdat till testsidan. Nästa: fas 6 (lansering) när Andreas har svarat på frågorna och godkänt.
 - 2026-12-04: Frågorna till Andreas och det nya inlagt på /flytt (testsidan).
+- 2026-12-04: Nästa båt överst på På plats (`includes/batar.php`, `assets/js/batar.js`, data via `tools/batar-in.php`, kört
+  lokalt och på testsidan): båtfältets rader är nu "Från Dragsö till stan" / "Från stan till Dragsö" (alla korta turer KTK/KTD
+  ur Skärgårdstrafikens tre tabeller 2026, * = bara mån–fre) och `extra` för Skärgårdsfesten. Förhandsvisa med
+  `?nu=2027-07-05T14:17` (inte skarpt). Andreas ombedd bekräfta tiderna och skicka 2027 (/flytt). Kör batar-in.php på skarpa
+  vid bytet om testsidans innehåll inte flyttas över.
