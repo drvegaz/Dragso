@@ -127,6 +127,11 @@ Samma sak på skarpa vid bytet. Innehållet till de nya delarna står i `tools/o
 - [x] Automatiska delar i mallarna: lediga datum (Boende, om sidan har en kategori i `includes/lediga.php`), fler
       boenden, innehållsförteckning (Information, vid 3+ avsnitt med rubrik), Frågor?-rutan (alla mallar).
 - [x] Vanliga frågor hämtar frågeblocken från alla sidor (ämne = `topic`, annars sista ämnet), med länk till sidan.
+- [ ] **När Andreas svarat på fråga 12 på /flytt (id `fragelista`, svaren i `cms/storage/flytt/svar.json` på testsidan):**
+      lägg in frågeavsnitt (sorten `fragor`) på de sidor frågorna hör till, med `topic` = ämnena på Vanliga frågor
+      (`pages.vanliga-fragor.topics`), via `tools/handgenomgang.php` (`fore`/`ersatt`, sv/en/de) och kör det lokalt och på
+      testsidan. Vanliga frågor samlar dem automatiskt; ta då bort exempelfrågor som blir dubbletter (pages.vanliga-fragor.items).
+      Läget 2026-12-04: inte besvarad än.
 - [ ] Välja ämne för en fråga i redigeringsläget (i dag ärver en ny fråga ämnet från raden ovanför; den första har inget).
 - [x] Tester (`test/block/`, `test/sidor/`), README, version 1.27.0, hjalp.html/nytt.json på Dragsö. Redigeringsläget
       provat i Edge (+ Lägg till per mall, + Rad, ×). Synka till PIFAST/Trossö/På Hörnet när de behöver det.
