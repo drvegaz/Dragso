@@ -220,9 +220,7 @@ Frågorna står på /flytt (2026-12-04, fråga 12–23, `includes/flytt-plan.php
 ## Öppna frågor (Mattias)
 
 Läget 2026-12-04 kväll (sessionen slutade här, Mattias bytte konto):
-- Allt till och med commit ccfd526 är pushat (grenen ombyggnad). **Inte committat:** "husbil har ingen bil på platsen"
-  (lediga-platser.php, boka-karta.js, site.css, PLAN): uppladdat till testsidan men inte i git. Commit + push när Mattias säger till.
-  `tools/omdirigeringar.json` lämnas alltid utanför.
+- Allt är committat och pushat (grenen ombyggnad). `tools/omdirigeringar.json` lämnas alltid utanför.
 - Testsidan är uppdaterad med allt (kod och innehåll).
 - Obesvarat från tidigare: "Utcheckning från" eller "senast"; ändringar på stugkortens bilder; fortsätta med fler sammanslagningar
   under "Färre sidor" eller vänta på Andreas; vilken av fem eller tre växlar cyklarna har (texten nämner inga växlar nu).
