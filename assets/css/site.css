@@ -1562,7 +1562,7 @@ html { scroll-behavior: smooth; }
 .hjalp-ruta .btn { justify-content: center; }
 
 @media (max-width: 900px) {
-  .paplats-rad, .paplats-rad-2, .paplats-rad-3 { grid-template-columns: 1fr; }
+  .paplats-rad, .paplats-rad-2, .paplats-rad-3, .paplats-rad-3:has(.wifi-ruta) { grid-template-columns: 1fr; }
   .paplats-karta { min-height: 220px; }
 }
 @media (max-width: 700px) {
