@@ -612,3 +612,9 @@ pekas om. Efteråt: `tools/flyttlista.py --fran-json` (KEEP/QR/ERSATT), `tools/o
   `api/karta3d.php` sparar lägena i `cms/storage/karta3d.json` (inloggning + CSRF, förra versionen i karta3d.forra.json).
   Väntar på ett nytt skript från Claude Design som läser inställningarna och sparar till servern (prompten i chatten).
   Lägena gäller den här modellen; en ny modell = placera om en gång. På plats: Öppet i dag visar läget med prick och text.
+- 2026-12-05: Startsidans överrad i tre rader som Andreas vill: ★★★★ / Dragsö Camping & Stugby / Karlskrona (en: Camping &
+  Cabins, de: Camping & Hüttendorf). Stjärnorna på egen rad i mallen, texten flerradig (`tools/arkiv/hero-eyebrow-in.php`,
+  testsidan). Inloggningen i CMS:et har Dragsös utseende och Kom ihåg mig (cms-core 1.28, `cms/site/login.css`).
+- 2026-12-05: Hitta hit: in- och utcheckningen stod två gånger. Rutan visar bara receptionen; Inför ankomst och På plats läser
+  tiderna ur modulen Öppettider (grupperna incheckning och utcheckning, `dr_hours_in_ut()`), inte `pages.hitta-hit.arrival.rows`
+  (reserv om grupperna saknas). Mindre luft mellan Utflykter, Vidare härifrån och Vanliga frågor.
