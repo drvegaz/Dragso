@@ -13,6 +13,9 @@ $edit = isset($_GET['edit']);
 $finns = fn(string $page) => $page !== '' && in_array($page, dr_pages(), true);
 $parent = 'aktiviteter';
 $tel = dr_tel((string)dr_get('contact.phone'));
+// Förboka: ett mejl med ämnet ifyllt, och Ring bredvid (Andreas 2026-12-05, frågan uthyrning-boka på /flytt).
+$amne = ['sv' => 'Förbokning', 'en' => 'Advance booking', 'de' => 'Vorbuchung'][cms_lang()] ?? 'Förbokning';
+$mejl = fn(string $namn) => 'mailto:' . dr_get('contact.email') . '?subject=' . rawurlencode("$amne: $namn");
 $items = (array)dr_get("$p.list.items");
 $filter = (array)dr_get("$p.list.filters");
 // Ikon för rader utan bild: cykel eller vågor.
@@ -100,8 +103,12 @@ $pil = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="curr
               <?php foreach ((array)($it['priser'] ?? []) as $k => $_): ?>
               <div><?= dr_text("$i_.priser.$k.0", 'span') ?><?= dr_text("$i_.priser.$k.1", 'b') ?></div>
               <?php endforeach; ?>
-              <?php // Knappen ringer receptionen tills Andreas har bestämt hur förbokningen ska gå till (frågan uthyrning-boka på /flytt). ?>
+              <?php if (($it['bokaTyp'] ?? 'ja') === 'nej'): // går inte att förboka: knappen ringer ?>
               <a class="btn btn-boka" href="<?= h($tel) ?>"<?= dr_attr("$i_.knapp") ?>><?= dr_t("$i_.knapp") ?></a>
+              <?php else: ?>
+              <a class="btn btn-boka" href="<?= h($mejl((string)($it['name'] ?? ''))) ?>"<?= dr_attr("$i_.knapp") ?>><?= dr_t("$i_.knapp") ?></a>
+              <a class="uth-ring" href="<?= h($tel) ?>"><?= dr_t('ui.call') ?> <?= dr_t('contact.phone') ?></a>
+              <?php endif; ?>
               <?php if (!empty($it['sidtext']) && $finns($page)): ?><a class="uth-sida" href="<?= h(dr_url($page)) ?>"<?= dr_attr("$i_.sidtext") ?>><?= dr_t("$i_.sidtext") ?> →</a><?php endif; ?>
             </div>
           </div></div></div>

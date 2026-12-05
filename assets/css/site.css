@@ -2251,6 +2251,7 @@ body:has(.sok-kort:not([hidden])) .mobilbar { display: none; }
 .uth-priser > div b { font: 500 1rem var(--f-data); color: var(--hav); white-space: nowrap; }
 .uth-priser .btn { margin-top: 6px; justify-content: center; }
 .uth-sida { font-weight: 700; text-align: center; }
+.uth-ring { text-align: center; font-size: 0.92rem; color: var(--muted); }   /* under Förboka: ring i stället för att mejla */
 .uth-not { margin: 16px 0 0; font-size: 0.92rem; color: var(--muted); }
 
 .uth-steg { padding-block: 80px; }

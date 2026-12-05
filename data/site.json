@@ -647,7 +647,7 @@
                     },
                     {
                         "title": "Priser och villkor",
-                        "body": "Sök på önskat datum i bokningen för att se priset.\nAlla priser är i svenska kronor, inklusive moms.\n\n• Under hög- och peaksäsong bokas stugorna lördag–lördag, utom Örlogsbyn, stugsviterna och rummen. Övriga datum minst två nätter.\n• Slutstädning kan köpas till för 590–990 kr beroende på stuga.\n• Lakan och handduk kan hyras för 160 kr per set.\n• Bokningsavgift 80 kr per bokning (40 kr när du bokar online).\n• Avbeställningsskydd 250 kr per enhet (200 kr när du bokar online).\n• Vid förhandsbokning betalas hela beloppet senast 30 dagar före ankomst.\n• Parkering för båttrailer bokas i förväg mot en tilläggsavgift.\n• Duscharna i servicehusen har kortsystem: 5 kr för 3 minuter varmvatten.\n• Internet ingår för vecko- och dygnsgäster där det finns signal."
+                        "body": "Sök på önskat datum i bokningen för att se priset.\nAlla priser är i svenska kronor, inklusive moms.\n\n• Under hög- och peaksäsong bokas stugorna lördag–lördag, utom Örlogsbyn, stugsviterna och rummen. Övriga datum minst två nätter.\n• Slutstädning kan köpas till för 590–990 kr beroende på stuga.\n• Lakan och handduk kan hyras för 160 kr per set.\n• Parkering för båttrailer bokas i förväg mot en tilläggsavgift.\n• Duscharna i servicehusen ingår.\n• Internet ingår för vecko- och dygnsgäster där det finns signal."
                     }
                 ],
                 "links": [
@@ -735,15 +735,15 @@
                     },
                     {
                         "value": "40 kr",
-                        "text": "Bokningsavgift när du bokar online (80 kr annars)."
+                        "text": "Bokningsavgift när du bokar online (80 kr på telefon eller mejl)."
                     },
                     {
                         "value": "200 kr",
-                        "text": "Avbeställningsskydd online, per enhet."
+                        "text": "Avbeställningsskydd online, per enhet (250 kr annars). Online sparar du 90 kr."
                     },
                     {
-                        "value": "30 dagar",
-                        "text": "före ankomst betalar du det som är kvar."
+                        "value": "30 %",
+                        "text": "betalar du inom 14 dagar, resten senast 30 dagar före ankomst. Bokar du senare betalar du allt direkt."
                     }
                 ],
                 "pages": [
@@ -1152,7 +1152,7 @@
                     }
                 ],
                 "other": "Övriga platser för för- och eftersäsong bokar du genom att kontakta receptionen.",
-                "cta": "Boka säsongsplats online"
+                "cta": "Boka för- eller eftersäsong online"
             },
             "moreToggle": {
                 "open": "Läs mer om campingen",
@@ -1168,7 +1168,7 @@
                     },
                     {
                         "q": "Har ni säsongsplatser?",
-                        "a": "Inte just nu, men det finns en kölista för säsongsplatser som du kan skriva upp dig på i receptionen. Välkommen!",
+                        "a": "Platser för hela säsongen har en kö på cirka tio år, så de bokas inte här. För- och eftersäsongsplatser kan du boka, se För- och eftersäsong här på sidan.",
                         "topic": "camping"
                     }
                 ]
@@ -3797,7 +3797,9 @@
                     "id": "bkvuftbr",
                     "type": "text",
                     "title": "Havsvikens Beach Lounge – semesterkänsla på hemmaplan!",
-                    "body": "Dröm dig bort till Medelhavet utan att lämna Karlskrona. På Havsvikens Beach Lounge väntar en avslappnad atmosfär, sköna loungeplatser, härlig sommarmusik och fantastisk utsikt över havet.\n\nNjut av smakrika burgare, fräscha sallader och goda snacks från vår foodtruck. Slå dig ner i solen, umgås med vänner och låt den härliga semesterkänslan ta över.\n\nHär möts internationell beach club-känsla och den svenska skärgårdens charm. Från lata sommardagar till magiska solnedgångar – en plats där du gärna stannar lite längre.\n\nSol, hav & härliga sommardagar – välkommen till Havsvikens Beach Lounge!"
+                    "body": "Dröm dig bort till Medelhavet utan att lämna Karlskrona. På Havsvikens Beach Lounge väntar en avslappnad atmosfär, sköna loungeplatser, härlig sommarmusik och fantastisk utsikt över havet.\n\nNjut av smakrika burgare, fräscha sallader och goda snacks från vår foodtruck. Slå dig ner i solen, umgås med vänner och låt den härliga semesterkänslan ta över.\n\nHär möts internationell beach club-känsla och den svenska skärgårdens charm. Från lata sommardagar till magiska solnedgångar – en plats där du gärna stannar lite längre.\n\nSol, hav & härliga sommardagar – välkommen till Havsvikens Beach Lounge!",
+                    "imageAlt": "Terrassen vid Beach Loungen, med shuffleboard och utsikt över vattnet",
+                    "image": "assets/img/shuffleboard.jpg"
                 },
                 {
                     "id": "cymmmwzj",
@@ -3813,7 +3815,9 @@
                 {
                     "id": "a9fc79e5",
                     "title": "Kiosk & Butik",
-                    "body": "Under sommartid är vår butik och kiosk öppen.\n\nBörja dagen hos oss med nybakade frallor och nybryggt kaffe!\nNär ni behöver något läskande eller bara tar en paus i strandhänget, kom då in till oss!\nVi har fikabröd, läsk, färsk frukt och “stauns” godaste mjukglass, styckglass och kulglass i olika smaker mm.\nVi har det ni behöver under er vistelse här hos oss:\nMejeri, bröd, basvaror, konfektyr, hygien, leksaker, fiskedrag och allt för er grillafton.\n\nHär finns också tillbehören till dig som har husvagn, husbil och tält.\n\nVälkommen in och besök oss!"
+                    "body": "Under sommartid är vår butik och kiosk öppen.\n\nBörja dagen hos oss med nybakade frallor och nybryggt kaffe!\nNär ni behöver något läskande eller bara tar en paus i strandhänget, kom då in till oss!\nVi har fikabröd, läsk, färsk frukt och “stauns” godaste mjukglass, styckglass och kulglass i olika smaker mm.\nVi har det ni behöver under er vistelse här hos oss:\nMejeri, bröd, basvaror, konfektyr, hygien, leksaker, fiskedrag och allt för er grillafton.\n\nHär finns också tillbehören till dig som har husvagn, husbil och tält.\n\nVälkommen in och besök oss!",
+                    "imageAlt": "Kiosken och butiken med glass och fika",
+                    "image": "assets/img/sidor/ankomst-pa-dragso/05.jpg"
                 },
                 {
                     "id": "fq-restaurang-butik",
@@ -3828,12 +3832,7 @@
                     ]
                 }
             ],
-            "gallery": [
-                {
-                    "image": "assets/img/sidor/ankomst-pa-dragso/05.jpg",
-                    "imageAlt": "Restaurang och butik, bild 2"
-                }
-            ],
+            "gallery": [],
             "links": [
                 {
                     "label": "Havsvikens hemsida",
@@ -3841,8 +3840,8 @@
                 }
             ],
             "template": "upplevelse",
-            "eyebrow": "",
-            "lead": ""
+            "eyebrow": "Mat och fika",
+            "lead": "Restaurang Havsviken, Beach Loungen med foodtruck och kiosken med butik ligger vid Killingaviken, Dragsös stora badstrand."
         },
         "ankomst-pa-dragso": {
             "title": "Ankomst på Dragsö",
@@ -4196,7 +4195,7 @@
                 {
                     "id": "a3e19ba8",
                     "title": "Fiskeregler",
-                    "body": "Fiskepaketen är generellt för tre personer, vid extra personer tillkommer en kostnad och detta måste meddelas senast vid ankomst.\n(Våra rekommendationer är att man inte är fler än tre personer i båtarna då transportsträckorna tar för lång tid pga. att båten blir för tung för planing.)\nFör att gäddbeståndet skall bevaras är det Catch and Release fiske som gäller. En gädda per person och båt är tillåtet att ta upp för att äta. Denna måste vara mellan 40-75cm. Rovfiske är absolut förbjudet. Man kan därmed avvisas från båt utan återbetalning om detta upptäcks."
+                    "body": "Fiskepaketen är generellt för tre personer, extra person i stuga tillkommer med 750 kr per helg eller 1 500 kr per vecka och måste meddelas senast vid ankomst.\n(Våra rekommendationer är att man inte är fler än tre personer i båtarna då transportsträckorna tar för lång tid pga. att båten blir för tung för planing.)\nFör att gäddbeståndet skall bevaras är det Catch and Release fiske som gäller. En gädda per person och båt är tillåtet att ta upp för att äta. Denna måste vara mellan 40-75cm. Rovfiske är absolut förbjudet. Man kan därmed avvisas från båt utan återbetalning om detta upptäcks."
                 },
                 {
                     "id": "aae6811d",
@@ -5051,11 +5050,11 @@
                     },
                     {
                         "name": "Hämta i receptionen",
-                        "text": "Betala i receptionen. Kajaker, kanoter, SUP:ar och trampbåtar ligger vid stora badstranden vid entrén. Hyr du motorbåt fyller du i en kreditkortsfullmakt."
+                        "text": "Du hyr, betalar och hämtar under receptionens öppettider. Kajaker, kanoter, SUP:ar och trampbåtar ligger vid stora badstranden vid entrén. Hyr du motorbåt fyller du i en kreditkortsfullmakt."
                     },
                     {
                         "name": "Lämna tillbaka",
-                        "text": "Lämna allt där du hämtade det. Motorbåten lämnas före 18:00 på sommaren."
+                        "text": "Lämna allt där du hämtade det. I högsäsong senast en timme innan receptionen stänger; andra tider får du veta när du hyr. Motorbåten lämnas före 18:00 på sommaren."
                     }
                 ]
             },
@@ -5072,7 +5071,7 @@
                     },
                     {
                         "title": "Tre personer per båt.",
-                        "text": "Med fler blir båten för tung för att plana, och det tar för lång tid att komma ut. Fiskepaketen är för tre personer; en extra person kostar extra och meddelas senast vid ankomst."
+                        "text": "Med fler blir båten för tung för att plana, och det tar för lång tid att komma ut. Fiskepaketen är för tre personer. En extra person i stugan kostar 750 kr per helg eller 1 500 kr per vecka och meddelas senast vid ankomst."
                     },
                     {
                         "title": "Catch and release.",
@@ -5112,7 +5111,11 @@
                     },
                     {
                         "q": "Vad händer om något går sönder?",
-                        "a": "Båtarna är inte försäkrade. Skada på båt eller motor betalar du själv, enligt offert från marinan. Därför fyller alla som hyr motorbåt i en kreditkortsfullmakt."
+                        "a": "Båtarna är inte försäkrade. Skada på båt eller motor betalar du själv, enligt offert från marinan, och därför fyller alla som hyr motorbåt i en kreditkortsfullmakt. Går kajak, kanot, SUP, trampbåt, vattencykel eller cykel sönder genom vårdslöshet får du betala för det."
+                    },
+                    {
+                        "q": "Finns det en åldersgräns?",
+                        "a": "Den som hyr i receptionen måste vara 18 år. För barnen som paddlar eller trampar finns ingen åldersgräns."
                     }
                 ]
             },
@@ -6977,8 +6980,8 @@
                     },
                     {
                         "page": "restaurang-butik",
-                        "name": "Restaurang Havsviken",
-                        "text": "Vid entrén, med utsikt över Killingaviken. Glass och fika i butiken."
+                        "name": "Restaurang och Beach Lounge",
+                        "text": "Vid entrén och Killingaviken: Restaurang Havsviken och Beach Loungen med foodtruck. Glass och fika i butiken."
                     }
                 ],
                 "note": "Mer att göra: biljardgolf 70 kr, SUP, trampbåt från 350 kr, vattencykel, cykel, sportfiske, shuffleboard och skattjakt.",
