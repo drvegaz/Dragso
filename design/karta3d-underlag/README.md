@@ -47,3 +47,6 @@ Bifoga `hojd.png`, `lager.json` och `oversikt.png`.
 
 **Efter det nya skriptet:** lägena i `cms/storage/karta3d.json` gäller den gamla modellen. Töm filen (`{"lagen": {}}`) på
 testsidan och placera om objekten i flyttläget.
+
+`lagen-kartdata.json`: lägena som placerades med den här versionen (kartdatan) på testsidan, sparade 2026-12-05 när
+version 4 (prototypen med färre träd) tog över. De gäller bara kartdataversionen (commit a10b29a).

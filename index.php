@@ -1,7 +1,6 @@
 <?php
 declare(strict_types=1);
 require __DIR__ . '/includes/site.php';
-require __DIR__ . '/includes/karta3d.php'; dr_karta3d_cfg();   // TEST: 3D-kartan (läser inloggningen före första utskriften)
 $p = 'pages.start';
 // Startsidan efter ombyggnaden (PLAN-ombyggnad.md, fas 2; förslaget design/forslag-besokare/Main.dc.html):
 // toppbild, fyra dörrar efter vad besökaren vill, fakta, boende, över dagen, redan på ön, under året, grupper.
@@ -171,7 +170,5 @@ $timme = (int)date('G');
   <?php require __DIR__ . '/includes/partials/mer.php'; ?>
 </main>
 <?php require __DIR__ . '/includes/partials/footer.php'; ?>
-<?php /* TEST 2026-12-05: områdeskartan i 3D. Ta bort: se includes/karta3d.php. */ ?>
-<?= dr_karta3d_script() ?>
 </body>
 </html>

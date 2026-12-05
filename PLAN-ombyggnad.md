@@ -629,3 +629,6 @@ pekas om. Efteråt: `tools/flyttlista.py --fran-json` (KEEP/QR/ERSATT), `tools/o
   `design/qr/`. Mattias svar i flytt-plan.php. Restaurang och butik (`tools/arkiv/restaurang-beach-in.php`): rubrikrad och
   ingress, Beach Loungen (terrassens bild tills Andreas skickar en) och kiosken med bild, Beach Loungen översatt, galleriet bort;
   Över dagen-kortet "Restaurang och Beach Lounge". Menyerna länkar till havsviken.se. /havskajak → /aktiviteter/uthyrning#havskajak.
+- 2026-12-05: 3D-kartan version 4 från Claude Design (prototypen med färre träd) i `assets/karta3d/`. Fliken ligger nu på Upplev
+  (aktiviteter.php), inte på startsidan. Testsidans lägen från kartdataversionen sparade i `design/karta3d-underlag/lagen-kartdata.json`;
+  prototypens fem lägen (`design/karta3d-gammal/karta3d.json`) tillbaka i `cms/storage/karta3d.json`.

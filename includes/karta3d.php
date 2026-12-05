@@ -1,11 +1,11 @@
 <?php
-// Områdeskartan i 3D (TEST 2026-12-05, assets/karta3d/): inställningarna till skriptet.
+// Områdeskartan i 3D (TEST 2026-12-05, assets/karta3d/): inställningarna till skriptet. Fliken visas på Upplev (aktiviteter.php).
 //   window.DragsoKarta3D = { redigera, lagen, sparaUrl, csrf }
 // - redigera: true bara för den som är inloggad i CMS:et. Sessionen läses bara om webbläsaren redan har CMS:ets kaka,
 //   så att besökare inte får någon (som cms_edit_user() i modulen sprak). Måste anropas före sidans första utskrift.
 // - lagen: objektens lägen {grupp: {x, z, r}} från cms/storage/karta3d.json (sparas av api/karta3d.php). Grupper som
 //   inte står där ligger där modellen placerar dem. Lägena gäller den här modellen: en ny modell = placera om en gång.
-// Ta bort testet: raderna i index.php, den här filen, api/karta3d.php, assets/karta3d/ och cms/storage/karta3d.json.
+// Ta bort testet: raderna i aktiviteter.php, den här filen, api/karta3d.php, assets/karta3d/ och cms/storage/karta3d.json.
 
 const DR_KARTA3D_FIL = __DIR__ . '/../cms/storage/karta3d.json';
 

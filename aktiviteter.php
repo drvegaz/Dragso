@@ -9,6 +9,7 @@
 // aktiviteter); i redigeringsläget visar knappen $aktKnapp vägen dit.
 declare(strict_types=1);
 require __DIR__ . '/includes/site.php';
+require __DIR__ . '/includes/karta3d.php'; dr_karta3d_cfg();   // TEST: 3D-kartan (läser inloggningen före första utskriften)
 $p = 'pages.aktiviteter';
 $finns = fn(string $page) => $page !== '' && in_array($page, dr_pages(), true);
 $amnen = (array)dr_get("$p.all.topics");
@@ -133,5 +134,7 @@ $bild = function (array $a, string $a_, string $sizes) use (&$used): string {
 </main>
 <?php require __DIR__ . '/includes/partials/footer.php'; ?>
 <script src="<?= h(dr_asset('/assets/js/upplev.js')) ?>" defer></script>
+<?php /* TEST 2026-12-05: områdeskartan i 3D, fliken på Upplev (Mattias 2026-12-05; förut startsidan). Ta bort: se includes/karta3d.php. */ ?>
+<?= dr_karta3d_script() ?>
 </body>
 </html>
