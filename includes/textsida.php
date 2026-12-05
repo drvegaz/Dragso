@@ -33,9 +33,6 @@ if (in_array('formular', array_map(fn($x) => $x['type'] ?? 'text', $sections), t
   cms_forms_handle();
 }
 // Brödsmulan: föräldern i includes/sidor.php, annars gruppen i sidfoten där sidan står.
-$parent = $sidor[$sida]['parent'] ?? '';
-$grupp = null;
-if ($parent === '') foreach ((array)dr_get('footer.groups') as $g => $gr) foreach ((array)($gr['items'] ?? []) as $it) if (($it['page'] ?? '') === $sida) $grupp ??= $g;
 
 // Toppbilden över hela bredden för liggande foton (4:3 och bredare, t.ex. Uthyrning och Bastuflotte). En logga, affisch,
 // ett stående foto eller en smal banderoll beskars annars till en remsa (t.ex. "Schysta villkor" på Jobba hos oss); den
@@ -81,12 +78,7 @@ if ($mall === 'information') foreach ($sections as $i => $s) if (($s['title'] ??
 if ($sida === 'skargardstrafiken' && $mall === 'information') foreach ((array)(dr_get('tidtabeller') ?? []) as $ti => $tt) if (is_array($tt) && ($tt['id'] ?? '') !== '') $toc[] = ['tt-' . $tt['id'], "tidtabeller.$ti.titel"];
 require_once __DIR__ . '/lediga.php';
 $kalender = $mall === 'boende' && isset(DR_LEDIGA_POOLER[$sida]);
-$crumbs = function () use ($sida, $p, $parent, $grupp): string {
-  $out = '<a href="' . h(cms_url('')) . '">' . dr_t('ui.home') . '</a> / ';
-  if ($parent !== '' && dr_get("pages.$parent.title") !== null) $out .= '<a href="' . h(dr_url($parent)) . '">' . dr_crumb_name($parent) . '</a> / ';
-  elseif ($grupp !== null) $out .= dr_t("footer.groups.$grupp.title") . ' / ';
-  return $out . dr_t("$p.title");
-};
+$crumbs = fn(): string => dr_crumbs($sida, dr_t("$p.title"));   // föräldern som i sidfoten (dr_crumb_parent)
 $visaFalt = fn(string $k) => isset($c[$k]) && ((string)$c[$k] !== '' || $edit);
 ?><!doctype html>
 <html lang="<?= h(cms_lang()) ?>">

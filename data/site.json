@@ -54,6 +54,10 @@
             "page": "aktiviteter"
         },
         {
+            "label": "Över dagen",
+            "page": "over-dagen"
+        },
+        {
             "label": "På plats",
             "page": "pa-plats"
         },
@@ -301,7 +305,7 @@
                     },
                     {
                         "eyebrow": "Bara över dagen?",
-                        "name": "Upplev Dragsö",
+                        "name": "En dag på ön",
                         "text": "Minigolf, bastuflotte, kajak och båt. Ingen övernattning behövs.",
                         "label": "Se vad du kan göra →",
                         "page": "over-dagen",
@@ -606,14 +610,6 @@
                     }
                 ],
                 "links": [
-                    {
-                        "label": "Bokningsregler",
-                        "href": "bokningsregler"
-                    },
-                    {
-                        "label": "Avbokning",
-                        "href": "avbokning"
-                    },
                     {
                         "label": "Städning och utcheckning",
                         "href": "stadning"
@@ -3031,8 +3027,12 @@
                     "href": "boka"
                 },
                 {
-                    "label": "Platsstorlekar (PDF)",
-                    "href": "assets/pdf/Platsstorlekar.pdf"
+                    "label": "Platsstorlekar: hitta en plats som räcker",
+                    "href": "platsstorlekar"
+                },
+                {
+                    "label": "För- och eftersäsong",
+                    "href": "for-eftersasong"
                 }
             ],
             "template": "information",
@@ -3324,7 +3324,7 @@
         "midsommar": {
             "title": "Midsommar",
             "seoTitle": "Midsommar i Karlskrona på traditionellt vis på Dragsö Camping & Stugby",
-            "summary": "Dragsö Camping är en populärt besöksmål under midsommar. Vi anordnar traditionell midsfommarfirande dans kring midsommarstången med aktiviteter. Välkomna!",
+            "summary": "Dragsö Camping är ett populärt besöksmål under midsommar. Vi anordnar traditionellt midsommarfirande med dans kring midsommarstången och aktiviteter. Välkomna!",
             "image": "assets/img/sidor/midsommar/01.jpg",
             "imageAlt": "Midsommar, bild 1",
             "sections": [
@@ -3340,7 +3340,7 @@
                 },
                 {
                     "id": "abfa4637",
-                    "title": "Karlskronas Nationaldag",
+                    "title": "Lövmarknaden i Karlskrona",
                     "body": "På torsdagen midsommarveckan inträffar alltid Karlskronas berömda Lövmarknad som har fortgått sedan 1900-talets början. En tradition då Stortorget och stadens gator fylls med marknadshandlare, mat och underhållning för hela familjen i en uppsluppen folkfest. Missa inte detta!"
                 },
                 {
@@ -3499,7 +3499,7 @@
         },
         "skargardstrafiken": {
             "title": "Skärgårdstrafiken",
-            "seoTitle": "Skårgårdstrafiken - Dragsö Camping & Stugby i Karlskrona skärgård",
+            "seoTitle": "Skärgårdstrafiken - Dragsö Camping & Stugby i Karlskrona skärgård",
             "summary": "Något vi lägger väldigt mycket tid på i receptionen är att förklara hur man läser skärgårdstrafikens tidtabeller. Därför har vi sammanställt dessa",
             "image": "",
             "imageAlt": "",
@@ -3535,7 +3535,7 @@
                 {
                     "id": "abb3059e",
                     "title": "{pask}",
-                    "body": "Efter att ha ruvat ett tag kläckte vi den ägg-celenta idén om påsk på Dragsö.\nUnder påsklovet pyntas Dragsö med fjädrar, ris, påskägg och kaniner.\nMed en påskinspirerad tipsrunda och klurigt påskbingo finns aktiviteter för hela familjen.\n\nMen det verkar vara någon som försöker förstöra påsken. Hjälp oss hitta alla äggen!\n\nDetta blir också vår-premiären för biljardgolfen!\n\nLös Ubbe och Smillas skattmysterie genom att gå runt på ön och hitta de borttappade ledtrådarna! När mysteriet är löst får man en del av skatten. (hämtas i receptionen)\n\nVisa gärna ditt intresse för vårt evenemang här för att ta del av alla uppdateringar.\n\nBoka påsken direkt via vår onlinebokning!\n\nUpp till 90:- rabatt om ni bokar online"
+                    "body": "Efter att ha ruvat ett tag kläckte vi den ägg-celenta idén om påsk på Dragsö.\nUnder påsklovet pyntas Dragsö med fjädrar, ris, påskägg och kaniner.\nMed en påskinspirerad tipsrunda och klurigt påskbingo finns aktiviteter för hela familjen.\n\nMen det verkar vara någon som försöker förstöra påsken. Hjälp oss hitta alla äggen!\n\nDetta blir också vår-premiären för biljardgolfen!\n\nLös Ubbe och Smillas skattmysterie genom att gå runt på ön och hitta de borttappade ledtrådarna! När mysteriet är löst får man en del av skatten. (hämtas i receptionen)\n\nVisa gärna ditt intresse för [evenemanget på Facebook](https://fb.me/e/2A5s5q2Va) för att ta del av alla uppdateringar.\n\nBoka påsken direkt via vår onlinebokning!\n\nUpp till 90:- rabatt om ni bokar online"
                 },
                 {
                     "id": "a6289176",
@@ -3585,7 +3585,7 @@
                 {
                     "id": "a48050a1",
                     "title": "Tipspromenad",
-                    "body": "En påskinspirerad tipspromenad runt hela Dragsö. Ett quiz för barn och ett för vuxna. Tipslapp kan köpas i minigolfluckan under receptionens öppettider. Vinnaren dras efter Påsklovets slut och presenteras på vår Facebooksida. Pris 20kr/tipslapp.\n\nFör att få notiser följ gärna vårt Facebook evenemang här."
+                    "body": "En påskinspirerad tipspromenad runt hela Dragsö. Ett quiz för barn och ett för vuxna. Tipslapp kan köpas i minigolfluckan under receptionens öppettider. Vinnaren dras efter Påsklovets slut och presenteras på vår Facebooksida. Pris 20kr/tipslapp.\n\nFör att få notiser, följ gärna [evenemanget på Facebook](https://fb.me/e/2A5s5q2Va)."
                 },
                 {
                     "id": "a455985c",
@@ -3600,7 +3600,7 @@
                 {
                     "id": "a3a0d466",
                     "title": "{pask+1}",
-                    "body": "Lunch 12:00 – 14:30\n\n• Á la carte meny Klicka Här!\n• Lunch meny Klicka Här!"
+                    "body": "Lunch 12:00 – 14:30\n\n• [À la carte-meny](https://www.havsviken.se/a-la-carte-lagsasong-2/)\n• [Lunchmeny](https://www.havsviken.se/lunch/)"
                 },
                 {
                     "id": "a8cb2f48",
@@ -3998,7 +3998,7 @@
                 {
                     "id": "ae1c2c17",
                     "title": "Vid bokning",
-                    "body": "Vid bokning utfärdas i regel en bokningsbekräftelse som sändes till gästen via e-post, alternativt post om e-post saknas.\nOm ni inte har mottagit bokningsbekräftelsen eller fakturan måste detta meddelas snarast.\nFör att bokningen skall gälla krävs att anmälningsavgift jämte bokningsavgift och eventuellt avbeställningsskydd inbetalats senast 14 dagar efter bokningen gjorts. Anmälningsavgiften är 30% av totalbeloppet dock lägst 500 kronor. Är det totala värdet av bokningen lägre, skall hela beloppet inbetalas.\nSenast 30 dagar innan ankomst skall slutlikvid erläggas för hela bokningen. Bokning närmre än 30 dagar innan ankomst skall betalas till fullo direkt vid bokningstillfället och avbeställningsskydd kan ej läggas till i efterhand. Bokningsavgift tillkommer med 80:- eller 40:- om man bokar via vår online-bokning.\n\nVid avbokning:\nAvbeställningsskyddet gäller per enhet och kostar 250:- eller 200:- om man bokar via vår online-bokning och gäller vid sjukdom/olycksfall fram till dagen innan ankomst senast klockan 13:00. Återbetalning sker mot uppvisande av läkarintyg med avdrag för avbeställningsskydd och expeditionsavgift. Avbokning med avbeställningsskydd återbetalas med avdrag om avbokning sker senast 15 dagar innan ankomst utan krav på läkarintyg (avdrag vid online-bokning 490:- annars 580:-). Vid påbörjad vistelse sker ingen återbetalning. Sker ingen avbeställning och det bokade objektet inte tas i anspråk av gästen har campingplatsen rätt att tillgodoräkna sig den totala inbetalningen för bokningen och objektet kan nyttjas av anläggningen till annan kund. Sent bokat, ej betalt objekt hålles för kunden såvitt annat inte avtalats, till klockan 18.00 tillträdesdagen.\nAvbokning sker skriftligt via formuläret https://www.dragso.se/avbokning/\nHar du inget avbeställningsskydd gäller ingen återbetalning."
+                    "body": "Vid bokning utfärdas i regel en bokningsbekräftelse som sändes till gästen via e-post, alternativt post om e-post saknas.\nOm ni inte har mottagit bokningsbekräftelsen eller fakturan måste detta meddelas snarast.\nFör att bokningen skall gälla krävs att anmälningsavgift jämte bokningsavgift och eventuellt avbeställningsskydd inbetalats senast 14 dagar efter bokningen gjorts. Anmälningsavgiften är 30% av totalbeloppet dock lägst 500 kronor. Är det totala värdet av bokningen lägre, skall hela beloppet inbetalas.\nSenast 30 dagar innan ankomst skall slutlikvid erläggas för hela bokningen. Bokning närmre än 30 dagar innan ankomst skall betalas till fullo direkt vid bokningstillfället och avbeställningsskydd kan ej läggas till i efterhand. Bokningsavgift tillkommer med 80:- eller 40:- om man bokar via vår online-bokning.\n\nVid avbokning:\nAvbeställningsskyddet gäller per enhet och kostar 250:- eller 200:- om man bokar via vår online-bokning och gäller vid sjukdom/olycksfall fram till dagen innan ankomst senast klockan 13:00. Återbetalning sker mot uppvisande av läkarintyg med avdrag för avbeställningsskydd och expeditionsavgift. Avbokning med avbeställningsskydd återbetalas med avdrag om avbokning sker senast 15 dagar innan ankomst utan krav på läkarintyg (avdrag vid online-bokning 490:- annars 580:-). Vid påbörjad vistelse sker ingen återbetalning. Sker ingen avbeställning och det bokade objektet inte tas i anspråk av gästen har campingplatsen rätt att tillgodoräkna sig den totala inbetalningen för bokningen och objektet kan nyttjas av anläggningen till annan kund. Sent bokat, ej betalt objekt hålles för kunden såvitt annat inte avtalats, till klockan 18.00 tillträdesdagen.\nAvbokning sker skriftligt till receptionen, se [Kontakt](kontakt).\nHar du inget avbeställningsskydd gäller ingen återbetalning."
                 },
                 {
                     "id": "ab8605f0",
@@ -5605,7 +5605,7 @@
                 },
                 {
                     "label": "Havsvikens hemsida",
-                    "href": "http://havsviken.se"
+                    "href": "https://havsviken.se"
                 }
             ],
             "template": "upplevelse",
@@ -5657,7 +5657,7 @@
                 },
                 {
                     "label": "Havsvikens hemsida",
-                    "href": "http://havsviken.se"
+                    "href": "https://havsviken.se"
                 }
             ],
             "template": "upplevelse",
@@ -5765,7 +5765,7 @@
                 },
                 {
                     "label": "En hel villa i Nättraby",
-                    "href": "https://www,pahornet.se/"
+                    "href": "https://www.pahornet.se/"
                 },
                 {
                     "label": "Läs mer om Örlogsbyn",
@@ -6002,8 +6002,8 @@
                 },
                 {
                     "id": "a12f5eb2",
-                    "title": "The return of Captain Grim",
-                    "body": "For hundreds of years, Captain Grim’s treasure has lain hidden on Dragsö.\nBut no one knew that the treasure concealed an ancient secret…\n\nIt is said that every year, when the autumn fog rolls in over Karlskrona\nand Halloweek arrives, the old curse awakens.\n\nJust as darkness falls, the deep blast of a ship’s horn echoes across the sea.\n\nOut of the mist, Captain Grim’s two black pirate ships sail forth, silent as shadows. Their sails flutter even though the wind is still, and Grim’s old pirate crew paces along the railings. At the bow of the largest ship stands Captain Grim himself.\n\nHis long black beard has turned silver-grey from the sea mist, his gold\nrings gleam in the moonlight, and the scar across his eye glows a faint green. No one knows if he is alive or a ghost, but his dark laughter can be heard across the entire island.\n\n“My treasure remains hidden…\nBut no one shall take it without first proving their courage!”\n\nDuring Halloweek, Captain Grim scatters new secret symbols across Dragsö. Mysterious letters, strange marks, and enigmatic clues appear where no one has seen them before.\n\nBut the night is also full of danger…\n\nGrim’s ghost pirates patrol the island with flickering lanterns, searching for anyone daring enough to challenge their captain. If you hear the rattling of their sabers or see a faint green light among the trees, you must be brave and press on. Captain Grim has promised that whoever manages to find all the secret signs before sunrise will get to open the magical treasure chest once more.\n\nBut anyone who gives up will have to wait until the next Halloweek for the chance to return. So gather your courage, keep your eyes open, and follow the clues through the fog. Perhaps you will be the treasure hunters who manage to break Captain Grim’s curse and find his legendary treasure.\n\nThe Halloweek adventure begins now… if you dare!",
+                    "title": "Kapten Grims återkomst",
+                    "body": "I hundratals år har Kapten Grims skatt legat gömd på Dragsö.\nMen ingen visste att skatten dolde en uråldrig hemlighet …\n\nDet sägs att varje år, när höstdimman rullar in över Karlskrona och Halloweek kommer, vaknar den gamla förbannelsen.\n\nPrecis när mörkret faller ekar det djupa ljudet av ett skeppshorn över havet.\n\nUr dimman seglar Kapten Grims två svarta piratskepp fram, tysta som skuggor. Seglen fladdrar fast det är vindstilla, och Grims gamla piratbesättning vandrar längs relingen. I fören på det största skeppet står Kapten Grim själv.\n\nHans långa svarta skägg har blivit silvergrått av havsdimman, guldringarna glimmar i månskenet och ärret över ögat lyser svagt grönt. Ingen vet om han lever eller är ett spöke, men hans mörka skratt hörs över hela ön.\n\n”Min skatt är fortfarande gömd …\nMen ingen ska ta den utan att först visa sitt mod!”\n\nUnder Halloweek sprider Kapten Grim ut nya hemliga tecken över Dragsö. Mystiska bokstäver, konstiga märken och gåtfulla ledtrådar dyker upp där ingen har sett dem förut.\n\nMen natten är också full av faror …\n\nGrims spökpirater patrullerar ön med fladdrande lyktor och letar efter den som vågar utmana deras kapten. Hör du sablarna skramla eller ser ett svagt grönt ljus bland träden måste du vara modig och fortsätta. Kapten Grim har lovat att den som hittar alla hemliga tecken före soluppgången får öppna den magiska skattkistan en gång till.\n\nMen den som ger upp får vänta till nästa Halloweek på chansen att komma tillbaka. Så samla ditt mod, håll ögonen öppna och följ ledtrådarna genom dimman. Kanske är det ni som blir skattjägarna som bryter Kapten Grims förbannelse och hittar hans legendariska skatt.\n\nHalloweek-äventyret börjar nu … om du vågar!",
                     "image": "assets/img/sidor/returnofgrim/01.jpg",
                     "imageAlt": "Return of Grim, bild 1"
                 }
@@ -6059,7 +6059,7 @@
                 {
                     "id": "affc85d7",
                     "title": "Campingzoner",
-                    "body": "Dragsö Camping erbjuder fem olika zoner: orange, grön, blå, lila och röd zon.\n\nVarför zoner? Jo, för att hjälpa våra gäster att välja plats utifrån storlek, pris,\nläge och avstånd till havet eller servicehus.\n\nSvårt att välja? Du är alltid välkommen att höra av dig till oss för tips på telefon 0455-15354 eller e-post info@dragso.se så hälper vi er med att ni får rätt plats.\n\nDen gröna zonen är uppdelad på två olika områden. Den ena ligger belägen på sydöstra delen av ön, nära receptionen. Den andra delen är belägen på nordöstra sidan av ön.\nDen blå zonen finns utspridd över hela ön och dessa platser ligger närmare till servicehus eller har större ytor. Lila zon finner ni huvudsakligen på västra delen av ön och dessa platser ligger antingen direkt intill vattnet eller med fin havsutsikt. Nytt för säsong 2026 är att det nu även finns en lila zon direkt vid vattnet på den populära östra sidan av ön. De lila platserna är även de bokningsbara på förhand!\n\nDen röda zonen har direktkontakt med havet och dessa platser går inte att förhandsboka utan kan endast erhållas vid ankomst till Dragsö.\nOrange zon omfattar mindre platser avsedda för mindre husvagnar eller husbilar.\n\nFör närvarande erbjuder vi förhandsbokning på samtliga platser utom röd zon.\n\nDen röda zonen som ej går att förhandsboka kallar vi obokningsbara platser. Obokningsbara platser kan endast erhållas vid byte och i mån av ledighet vid ankomst eller under er vistelse. Läs mer om våra obokningsbara platser här.\n\nSveriges soligaste stad!\n\nKarlskrona har blivit utnämnd till Sveriges soligaste stad ett flertal gånger!"
+                    "body": "Dragsö Camping erbjuder fem olika zoner: orange, grön, blå, lila och röd zon.\n\nVarför zoner? Jo, för att hjälpa våra gäster att välja plats utifrån storlek, pris,\nläge och avstånd till havet eller servicehus.\n\nSvårt att välja? Du är alltid välkommen att höra av dig till oss för tips på telefon 0455-15354 eller e-post info@dragso.se så hälper vi er med att ni får rätt plats.\n\nDen gröna zonen är uppdelad på två olika områden. Den ena ligger belägen på sydöstra delen av ön, nära receptionen. Den andra delen är belägen på nordöstra sidan av ön.\nDen blå zonen finns utspridd över hela ön och dessa platser ligger närmare till servicehus eller har större ytor. Lila zon finner ni huvudsakligen på västra delen av ön och dessa platser ligger antingen direkt intill vattnet eller med fin havsutsikt. Nytt för säsong 2026 är att det nu även finns en lila zon direkt vid vattnet på den populära östra sidan av ön. De lila platserna är även de bokningsbara på förhand!\n\nDen röda zonen har direktkontakt med havet och dessa platser går inte att förhandsboka utan kan endast erhållas vid ankomst till Dragsö.\nOrange zon omfattar mindre platser avsedda för mindre husvagnar eller husbilar.\n\nFör närvarande erbjuder vi förhandsbokning på samtliga platser utom röd zon.\n\nDen röda zonen som ej går att förhandsboka kallar vi obokningsbara platser. Obokningsbara platser kan endast erhållas vid byte och i mån av ledighet vid ankomst eller under er vistelse. Läs mer om våra [obokningsbara platser](obokningsbara-platser).\n\nSveriges soligaste stad!\n\nKarlskrona har blivit utnämnd till Sveriges soligaste stad ett flertal gånger!"
                 },
                 {
                     "id": "a28bbe71",
@@ -6147,7 +6147,7 @@
                 {
                     "id": "a5b6513c",
                     "title": "Hitta hit",
-                    "body": "Kommer du med bil, husbil eller husvagn till oss så kör du till Karlskrona C. Från infartsleden till Karlskrona så är det skyltat till Dragsö Camping.\n\nKarlskronas centralstation ligger endast 3 kilometer från campingen. Det är fina cykelvägar hela vägen från stationen till Dragsö. Dragsö är skyltat med bruna skyltar för cyklister. Det tar cirka 10 minuter att cykla och 30 minuter att gå från stationen till campingen.\n\nVill ni åka ut med affärsverkens båtar? Följ denna länken för att se tider: https://www.affarsverken.se/skargardstrafiken/"
+                    "body": "Kommer du med bil, husbil eller husvagn till oss så kör du till Karlskrona C. Från infartsleden till Karlskrona så är det skyltat till Dragsö Camping.\n\nKarlskronas centralstation ligger endast 3 kilometer från campingen. Det är fina cykelvägar hela vägen från stationen till Dragsö. Dragsö är skyltat med bruna skyltar för cyklister. Det tar cirka 10 minuter att cykla och 30 minuter att gå från stationen till campingen.\n\nVill ni åka ut med skärgårdsbåtarna? Tiderna finns på sidan [Skärgårdstrafiken](skargardstrafiken)."
                 }
             ],
             "gallery": [],
@@ -6445,7 +6445,7 @@
                 },
                 {
                     "label": "Havsvikens hemsida",
-                    "href": "http://havsviken.se"
+                    "href": "https://havsviken.se"
                 }
             ],
             "template": "upplevelse",
@@ -6916,7 +6916,7 @@
                 }
             ],
             "label": "Alla frågor",
-            "note": "Från sidan",
+            "note": "Läs mer på sidan",
             "items": [
                 {
                     "topic": "plats",
@@ -7050,7 +7050,11 @@
                     },
                     {
                         "page": "skargardsbyn-4",
-                        "label": "Skärgårdsbyn"
+                        "label": "Skärgårdsbyn 4 bäddar"
+                    },
+                    {
+                        "page": "skargardsbyn-3",
+                        "label": "Skärgårdsbyn 3 bäddar"
                     },
                     {
                         "page": "strandstugan"
@@ -7170,7 +7174,13 @@
                         "page": "hitta-hit"
                     },
                     {
+                        "page": "infor-ankomst"
+                    },
+                    {
                         "page": "bokningsregler"
+                    },
+                    {
+                        "page": "avbokning"
                     },
                     {
                         "page": "paket-erbjudanden"

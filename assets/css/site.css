@@ -1404,7 +1404,6 @@ html { scroll-behavior: smooth; }
   .start-fakta b { font-size: 1.35rem; }
   .start-fakta span { font-size: 0.88rem; line-height: 1.3; }
 }
-.start-karta { padding-top: 36px; }
 
 /* Boende: rubrik med knapp till höger, korten rullar i sidled i mobilen. */
 .rubrik-rad { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; margin-bottom: 28px; }
@@ -2109,6 +2108,7 @@ html { scroll-behavior: smooth; }
 .grupp-vidare > span { display: grid; gap: 2px; }
 .grupp-vidare small { color: var(--muted); font-size: 0.9rem; }
 .grupp-vidare b { font-weight: 600; color: var(--hav); }
+.grupp-vidare-topp { margin: 16px 0 8px; max-width: 860px; }
 .grupper-kontakt { margin-block: 40px 56px; }
 @media (max-width: 1000px) { .grupper-val { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 760px) {
@@ -2646,3 +2646,14 @@ html { scroll-behavior: smooth; }
   .aret-rad::-webkit-scrollbar { display: none; }
   .aret-rad a { flex: none; min-width: 190px; }
 }
+
+/* Läs också längst ned på sidan (includes/partials/relaterat.php, 2026-12-05) */
+.relaterat { padding: 40px 0 48px; border-top: 1px solid var(--line); }
+.relaterat h2 { margin: 0 0 14px; }
+.relaterat-lista { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: 12px; }
+.relaterat-lista a { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 44px; padding: 14px 18px;
+  border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--paper); color: var(--ink); text-decoration: none;
+  font: 600 1.05rem var(--f-display); transition: border-color .2s, transform .2s var(--ease); }
+.relaterat-lista a:hover { border-color: var(--hav); transform: translateY(-2px); }
+.relaterat-lista .pil { color: var(--hav); }
+.relaterat-tillbaka { margin: 16px 0 0; }

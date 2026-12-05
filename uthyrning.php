@@ -134,7 +134,7 @@ $pil = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="curr
           <li><?= dr_text("$b_.title", 'b') ?> <?= dr_text("$b_.text", 'span') ?></li>
           <?php endforeach; ?>
         </ul>
-        <?php if ($finns('bokningsregler')): ?><a class="uth-lank" href="<?= h(dr_url('bokningsregler')) ?>"<?= dr_attr("$p.boat.label") ?>><?= dr_t("$p.boat.label") ?> →</a><?php endif; ?>
+        <?php if ($finns('bokningsregler')): ?><a class="uth-lank" href="<?= h(dr_url('bokningsregler')) ?>#a-a3e19ba8"<?= dr_attr("$p.boat.label") ?>><?= dr_t("$p.boat.label") ?> →</a><?php endif; ?>
       </div>
     </div>
   </section>

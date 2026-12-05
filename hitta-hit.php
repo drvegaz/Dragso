@@ -2,6 +2,19 @@
 declare(strict_types=1);
 require __DIR__ . '/includes/site.php';
 $p = 'pages.hitta-hit';
+// Vidare härifrån (Claude Design 2026-12-05: sidan var en återvändsgränd). Sidans titel från innehållet, raden under här.
+$vidare = [
+  'sv' => ['rubrik' => 'Vidare härifrån', 'over-dagen' => 'Kommer du för en dag? Allt du hinner med.', 'skargardstrafiken' => 'Båten från stan och tidtabellerna.',
+    'utflyktsmal-i-narheten' => 'Mer att se i Karlskrona och skärgården.', 'omradeskarta' => 'Var platserna, stugorna och servicehusen ligger.',
+    'tillganlighet' => 'Anpassade stugor, servicehus och bad.', 'pa-plats' => 'När du är framme: tider, wifi och båten.'],
+  'en' => ['rubrik' => 'Where next', 'over-dagen' => 'Coming for the day? Everything you can do.', 'skargardstrafiken' => 'The boat from town and the timetables.',
+    'utflyktsmal-i-narheten' => 'More to see in Karlskrona and the archipelago.', 'omradeskarta' => 'Where the pitches, cabins and service buildings are.',
+    'tillganlighet' => 'Accessible cabins, service buildings and beach.', 'pa-plats' => 'Once you are here: hours, wifi and the boat.'],
+  'de' => ['rubrik' => 'Weiter von hier', 'over-dagen' => 'Nur für einen Tag? Alles, was du schaffst.', 'skargardstrafiken' => 'Das Boot aus der Stadt und die Fahrpläne.',
+    'utflyktsmal-i-narheten' => 'Mehr zu sehen in Karlskrona und den Schären.', 'omradeskarta' => 'Wo Plätze, Hütten und Servicehäuser liegen.',
+    'tillganlighet' => 'Barrierefreie Hütten, Servicehäuser und Badestelle.', 'pa-plats' => 'Wenn du da bist: Zeiten, WLAN und das Boot.'],
+];
+$VH = $vidare[cms_lang()] ?? $vidare['en'];
 $map = 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode('Dragsö Camping, ' . str_replace("\n", ', ', (string)dr_get('contact.address')));
 ?><!doctype html>
 <html lang="<?= h(cms_lang()) ?>">
@@ -55,6 +68,16 @@ $map = 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode('Drags�
       </div>
     </div>
   </div>
+  <section class="band" aria-labelledby="vidare-rubrik">
+    <div class="wrap">
+      <h2 id="vidare-rubrik"><?= h($VH['rubrik']) ?></h2>
+      <nav class="genvagar" aria-labelledby="vidare-rubrik">
+        <?php foreach (['over-dagen', 'skargardstrafiken', 'utflyktsmal-i-narheten', 'omradeskarta', 'tillganlighet', 'pa-plats'] as $vs): if (!in_array($vs, dr_pages(), true)) continue; ?>
+        <a href="<?= h(dr_url($vs)) ?>"><b><?= dr_t("pages.$vs.title") ?></b><span><?= h($VH[$vs]) ?></span></a>
+        <?php endforeach; ?>
+      </nav>
+    </div>
+  </section>
   <?php $fragorPath = "$p.faq"; require __DIR__ . '/includes/partials/fragor.php'; ?>
 </main>
 <?php require __DIR__ . '/includes/partials/footer.php'; ?>

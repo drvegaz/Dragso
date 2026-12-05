@@ -36,6 +36,9 @@
     rader.forEach((r) => { r.hidden = false; visa(r, r === rad); });
     filter?.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.kat === 'alla')));
     rad.scrollIntoView({ block: 'start' });
+    // En rad ovanför som fälls ihop (byte via #adress på samma sida) flyttar raden uppåt medan den animeras: scrolla
+    // igen när animationen är klar.
+    setTimeout(() => rad.scrollIntoView({ block: 'start' }), 450);
   };
   franAdress();
   window.addEventListener('hashchange', franAdress);

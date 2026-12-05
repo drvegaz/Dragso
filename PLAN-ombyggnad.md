@@ -524,3 +524,27 @@ pekas om. Efteråt: `tools/flyttlista.py --fran-json` (KEEP/QR/ERSATT), `tools/o
   tre stora korten (etiketten Nu när en högtid pågår, Mer → Högtider), Påsklov visar nästa påsk ({pask}, också på startsidan).
   Skarpt vid bytet: kör skriptet.
 
+- 2026-12-05: Länkar och navigering, prio 1 av den sammanslagna listan (Claudes ingångsanalys + Claude Designs genomgång; kvar: prio 2–4,
+  t.ex. Över dagen i menyn, blocket Relaterat, Vanliga frågor/Om Dragsö/Tillgänglighet med fler ingångar, brödsmulorna, småfel i texter).
+  Gjort: kartrutan borta från startsidan; Hitta hit har "Vidare härifrån" (genvägsrutor till Över dagen, Skärgårdstrafiken, Utflyktsmål,
+  Områdeskartan, Tillgänglighet, På plats; texter i hitta-hit.php sv/en/de); Lediga platser med ?ikvall länkar till Obokningsbara platser
+  ("Fullt i kväll?", karta-sprak.php); "Läs alla fiske- och båtregler" på Uthyrning → bokningsregler#a-a3e19ba8; kommat i
+  https://www,pahornet.se rättat i testsidans data (sv/en/de) och lokalt. Skarpt: rättelsen följer med om testsidans innehåll flyttas,
+  annars samma sed på data/site*.
+- 2026-12-05: Länkar och navigering, prio 2 (lokalt och testsidan). `tools/lankar-prio2-in.php` (sv/en/de, godkända översättningar):
+  Över dagen i menyn efter Upplev (menyns nycklar nav.N byggda om, den gamla överblivna nav.5 borta), startsidans dörr "En dag på ön",
+  Bo hos oss: Mer om-länkarna till Bokningsregler/Avbokning borta (står i Bra att veta), Priser camping: PDF-länken → camping#platsstorlekar
+  + För- och eftersäsong. **Läs också** längst ned på sidorna: `includes/relaterat.php` (DR_RELATERAT: sida → länkar, texter sv/en/de,
+  sidor i menyn heter som i menyn) och `includes/partials/relaterat.php` (från footer.php), med länk tillbaka till avdelningen
+  (dr_nav_avdelning). Ger stugsidorna, upplevelsesidorna (Över dagen + Så tar du dig hit), Sportfiske (fiskereglerna), sidorna under
+  På plats, Kontakt/Boka/startsidan (Vanliga frågor, Om Dragsö), Boende/Vanliga frågor (Tillgänglighet) och Över dagen/Påsklov
+  (Skattjakt) nya ingångar. Skarpt vid bytet: kör skriptet. Kvar: prio 3 (brödsmulor, sidfot) och 4 (småfel i texter).
+- 2026-12-05: Länkar och navigering, prio 3 och 4 (lokalt och testsidan). **Brödsmulorna följer sidfoten**: `dr_crumbs()` /
+  `dr_crumb_parent()` i site.php (sidor i menyn ingen förälder; förälder i sidor.php om den står i samma sidfotsgrupp, annars gruppens
+  första sida; DR_CRUMB_FORALDER: Bokningsregler → Bo hos oss). Används av textsida.php, jul-nyar.php och omradeskarta.php.
+  `dr_sidnamn()` gör adress i två led → sidans namn (också för dr_nav_avdelning, så menyns markering fungerar på t.ex. Minigolf).
+  Grupper: Företagsboende direkt under rubriken Företag. `tools/lankar-prio34-in.php` (sv/en/de): sidfoten Skärgårdsbyn 4/3 bäddar
+  var för sig, Före resan + Inför ankomst och Avbokning; Påsklov inline-länkar (Facebook-evenemanget, Havsvikens menyer), Om Dragsö
+  → obokningsbara platser, Bokningsregler utan gamla avbokningsformuläret, Tillgänglighet → Skärgårdstrafiken, Midsommar
+  (Lövmarknaden, stavfel), Skärgårdstrafiken (seoTitle), Havsviken https, Kapten Grims återkomst på svenska, Vanliga frågor
+  "Läs mer på sidan". Frågor till Andreas: boende-villkor, avbokning-hur. Skarpt vid bytet: kör skriptet.

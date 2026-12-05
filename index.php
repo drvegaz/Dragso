@@ -59,9 +59,6 @@ $timme = (int)date('G');
     </div>
   </div>
 
-  <?php // Områdeskartan framlyft (Andreas 2026-12-02: de flesta som ringer frågar efter kartan och sin plats). ?>
-  <div class="wrap start-karta"><?php $ctaKompakt = true; require __DIR__ . '/includes/partials/karta-cta.php'; ?></div>
-
   <section class="band start-bo" aria-labelledby="bo-rubrik">
     <div class="wrap">
       <div class="rubrik-rad">

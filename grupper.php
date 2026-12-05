@@ -58,6 +58,12 @@ foreach ((array)dr_get("$p.val") as $vi => $v) if (isset(DR_GRUPPER[$v['id'] ?? 
       <?php if (count($delSidor) > 1): ?>
       <p class="grupp-genvagar"><?php foreach ($delSidor as $sd): ?><a href="#<?= h($sd) ?>"><?= dr_t("pages.$sd.title") ?></a><?php endforeach; ?></p>
       <?php endif; ?>
+      <?php // Företagsboende direkt under Företag (Claude Design 2026-12-05: sist i avdelningen såg den ut att höra till Friskvård). ?>
+      <?php if ($id === 'foretag' && in_array('foretagsboende', dr_pages(), true)): ?>
+      <a class="grupp-vidare grupp-vidare-topp" href="<?= h(dr_url('foretagsboende')) ?>">
+        <span><?= dr_text("$p.foretagsboende.text", 'small') ?><b><?= dr_t('pages.foretagsboende.title') ?> <span class="pil" aria-hidden="true">→</span></b></span>
+      </a>
+      <?php endif; ?>
       <?php foreach ($delSidor as $sd):
         $c = (array)dr_get("pages.$sd");
         $sections = (array)($c['sections'] ?? []);
@@ -119,11 +125,6 @@ foreach ((array)dr_get("$p.val") as $vi => $v) if (isset(DR_GRUPPER[$v['id'] ?? 
         <?php endif; ?>
       </article>
       <?php endforeach; ?>
-      <?php if ($id === 'foretag' && in_array('foretagsboende', dr_pages(), true)): ?>
-      <a class="grupp-vidare" href="<?= h(dr_url('foretagsboende')) ?>">
-        <span><?= dr_text("$p.foretagsboende.text", 'small') ?><b><?= dr_t('pages.foretagsboende.title') ?> <span class="pil" aria-hidden="true">→</span></b></span>
-      </a>
-      <?php endif; ?>
     </div>
   </section>
   <?php endforeach; ?>

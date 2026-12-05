@@ -12,7 +12,7 @@ $p = 'pages.jul-nyar';
 <main id="innehall">
   <div class="cabin-hero"><?= dr_img("$p.image", '', false) ?></div>
   <div class="wrap page-head">
-    <p class="crumbs"><a href="<?= h(cms_url('')) ?>"><?= dr_t('ui.home') ?></a> / <?= dr_t("$p.title") ?></p>
+    <p class="crumbs"><?= dr_crumbs('jul-nyar', dr_t("$p.title")) ?></p>
     <?= dr_text("$p.title", 'h1') ?>
     <?= dr_text("$p.lead", 'p', ' class="lead"') ?>
   </div>

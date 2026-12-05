@@ -22,7 +22,6 @@ if (isset($_GET['arrival'])) {
 }
 $p = 'pages.omradeskarta';
 $c = (array)dr_get($p);
-$parent = $sidor['omradeskarta']['parent'] ?? 'camping';
 $sprak = require __DIR__ . '/includes/karta-sprak.php';
 $T = $sprak[cms_lang()] ?? $sprak['en'];
 $H = $T['hitta'];
@@ -61,8 +60,7 @@ if ($sz = dr_platsstorlekar_js()) $platsJs += ['storlekar' => $sz, 'st' => dr_st
 <?php require __DIR__ . '/includes/partials/header.php'; ?>
 <main id="innehall" class="sok karta-sida hitta-sida" data-enkel="1" data-lager="<?= h($lager) ?>" data-karta="<?= h(json_encode($kartaJs, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)) ?>">
   <div class="wrap page-head karta-huvud">
-    <p class="crumbs"><a href="<?= h(cms_url('')) ?>"><?= dr_t('ui.home') ?></a> /
-      <?php if ($parent !== '' && dr_get("pages.$parent.title") !== null): ?><a href="<?= h(dr_url($parent)) ?>"><?= dr_crumb_name($parent) ?></a> / <?php endif; ?><?= h($H['h1']) ?></p>
+    <p class="crumbs"><?= dr_crumbs('omradeskarta', h($H['h1'])) ?></p>
     <h1><?= h($H['h1']) ?></h1>
     <p class="karta-ingress"><?= h($H['ingress']) ?></p>
   </div>

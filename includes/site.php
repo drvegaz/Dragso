@@ -235,12 +235,47 @@ function dr_url(string $page): string {
 // Menylänken som en sida hör till: den första sidan i sidfotens grupp där sidan står (Fiskebyn → boende,
 // Bastuflotte → aktiviteter). Tom sträng om sidan inte står i någon grupp. Används för markeringen i menyn.
 function dr_nav_avdelning(string $page): string {
+  $page = dr_sidnamn($page);
   if ($page === '') return '';
   foreach ((array)dr_get('footer.groups') as $g) {
     $sidor = array_column((array)($g['items'] ?? []), 'page');
     if (in_array($page, $sidor, true)) return (string)($sidor[0] ?? '');
   }
   return '';
+}
+
+// Sidans namn från cms_page(), som för sidor med adress i två led ger adressen ('aktiviteter/aventyrsminigolf').
+function dr_sidnamn(string $s): string {
+  if ($s === '' || in_array($s, dr_pages(), true)) return $s;
+  foreach (dr_sidor() as $namn => $info) if (($info['path'] ?? '') === $s) return (string)$namn;
+  return $s;
+}
+
+// Föräldern i brödsmulan (Claude Design 2026-12-05: brödsmulorna ska följa sidfoten). Sidor i menyn har ingen. Annars
+// sidans förälder i includes/sidor.php om den står i samma grupp i sidfoten (Priser camping → Camping), annars gruppens
+// första sida (Restaurang och butik → På plats, Påsklov → Upplev). Sidor utan grupp: föräldern i sidor.php.
+// DR_CRUMB_FORALDER går före allt: Bokningsregler står under Före resan i sidfoten, vars första sida är Hitta hit.
+const DR_CRUMB_FORALDER = ['bokningsregler' => 'boende'];
+function dr_crumb_parent(string $page): string {
+  $page = dr_sidnamn($page);
+  $finns = fn(string $p) => $p !== '' && $p !== $page && in_array($p, dr_pages(), true);
+  if (isset(DR_CRUMB_FORALDER[$page])) return $finns(DR_CRUMB_FORALDER[$page]) ? DR_CRUMB_FORALDER[$page] : '';
+  if (in_array($page, array_column((array)dr_get('nav'), 'page'), true)) return '';
+  $parent = (string)(dr_sidor()[$page]['parent'] ?? '');
+  foreach ((array)dr_get('footer.groups') as $g) {
+    $sidor = array_column((array)($g['items'] ?? []), 'page');
+    if (!in_array($page, $sidor, true)) continue;
+    if (in_array($parent, $sidor, true) && $finns($parent)) return $parent;
+    return $finns((string)($sidor[0] ?? '')) ? (string)$sidor[0] : '';
+  }
+  return $finns($parent) ? $parent : '';
+}
+
+// Brödsmulan som HTML: Start / förälder / sidan. $namn = sidans text (redan escapad, t.ex. dr_t("pages.x.title")).
+function dr_crumbs(string $page, string $namn): string {
+  $out = '<a href="' . h(cms_url('')) . '">' . dr_t('ui.home') . '</a> / ';
+  if (($f = dr_crumb_parent($page)) !== '') $out .= '<a href="' . h(dr_url($f)) . '">' . dr_crumb_name($f) . '</a> / ';
+  return $out . $namn;
 }
 
 function dr_tel(string $phone): string {

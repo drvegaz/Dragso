@@ -106,6 +106,10 @@ $summary = is_string(dr_get("$p.summary")) && dr_get("$p.summary") !== '' ? (str
       <div class="sok-lista" aria-live="polite">
         <p class="sok-msg"><?= $t('start') ?></p>
       </div>
+      <?php // Fullt i kväll? (Claude Design 2026-12-05): husbilen på genomresa kan ta en obokningsbar plats. Bara med ?ikvall. ?>
+      <?php if (isset($_GET['ikvall']) && in_array('obokningsbara-platser', dr_pages(), true)): ?>
+      <a class="karta-vidare" href="<?= h(dr_url('obokningsbara-platser')) ?>"><span aria-hidden="true">🚐</span><span><small><?= h($V['fulltRubrik']) ?></small><b><?= h($V['fulltLank']) ?> →</b></span></a>
+      <?php endif; ?>
       <a class="karta-vidare" href="<?= h(dr_url('omradeskarta')) ?>"><span aria-hidden="true">📍</span><span><small><?= h($V['hittaRubrik']) ?></small><b><?= h($V['hittaLank']) ?> →</b></span></a>
     </div>
   </div>

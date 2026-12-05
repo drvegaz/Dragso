@@ -16,6 +16,7 @@ $utmarkelser = [
   ['/assets/img/utmarkelser/booking-2025.png', 250, 250, $F['bo'], ''],
 ];
 ?>
+<?php require __DIR__ . '/relaterat.php'; ?>
 <footer class="site-foot">
   <div class="wrap">
     <div class="foot-top">
