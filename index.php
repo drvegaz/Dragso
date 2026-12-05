@@ -170,5 +170,7 @@ $timme = (int)date('G');
   <?php require __DIR__ . '/includes/partials/mer.php'; ?>
 </main>
 <?php require __DIR__ . '/includes/partials/footer.php'; ?>
+<?php /* TEST 2026-12-05: områdeskartan i 3D (assets/karta3d/). Ta bort = den här raden + mappen assets/karta3d/. */ ?>
+<script src="/assets/karta3d/karta3d.js" defer></script>
 </body>
 </html>
