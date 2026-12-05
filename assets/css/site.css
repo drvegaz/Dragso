@@ -1370,6 +1370,8 @@ body:has(.sok-kort:not([hidden])) .mobilbar { display: none; }
   .rulla { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--kant); gap: 12px; margin-inline: calc(-1 * var(--kant)); padding: 0 var(--kant) 6px; }
   .rulla > * { flex: none; width: 250px; scroll-snap-align: start; }
   .bo-stugor.rulla > * { width: min(300px, 80vw); }   /* stugkorten har mer text */
+  .rulla { scrollbar-width: none; }   /* ingen rullningslist: nästa kort som skymtar visar att det går att svepa */
+  .rulla::-webkit-scrollbar { display: none; }
 }
 
 /* Över dagen: bild med båtlappen, text med prislista. */
