@@ -219,19 +219,26 @@ Frågorna står på /flytt (2026-12-04, fråga 12–23, `includes/flytt-plan.php
 
 ## Öppna frågor (Mattias)
 
-Läget 2026-12-04 kväll (sessionen slutade här, Mattias bytte konto):
-- Allt är committat och pushat (grenen ombyggnad). `tools/omdirigeringar.json` lämnas alltid utanför.
+Läget 2026-12-05 (sparat på Mattias begäran):
+- Allt är committat och pushat (grenen ombyggnad, senast 1a4c73d). `tools/omdirigeringar.json` lämnas alltid utanför.
+  Märkningen `fore-farre-sidor` (2d4ff93) är läget före uthyrningen och sammanslagningarna.
 - Testsidan är uppdaterad med allt (kod och innehåll).
-- Obesvarat från tidigare: "Utcheckning från" eller "senast"; ändringar på stugkortens bilder; fortsätta med fler sammanslagningar
-  under "Färre sidor" eller vänta på Andreas; vilken av fem eller tre växlar cyklarna har (texten nämner inga växlar nu).
+- Gjort 2026-12-05: Lediga platser (Hur vill du bo?, utfällning, mobil), Andreas svar på /flytt (priser, minigolf, Monark,
+  försäsong, sen ankomst, Östra 3), Inför ankomst på På plats, Uthyrning, Färre sidor steg 1–3 + C (cirka 46 sidor), Camping
+  efter Claude Design, wifi på På plats, frågeblock, Bäddsoffan bara via QR, Utflyktsmål länkad, högtiderna högt upp på Upplev.
+- Väntar på Andreas (/flytt): zonpriser från–till, uthyrning (förboka, tider, återlämning, ålder, skador, havskajak, fiskepaket),
+  QR vid stranden (/hyr), utflyktsmål, svaret om säsongsplatser, qr-langa, farre-sidor.
+- Att bygga sen: modulen för uthyrningen (Idéer till senare). QR-koderna efter sammanslagningarna.
+- Obesvarat från tidigare: "Utcheckning från" eller "senast"; ändringar på stugkortens bilder.
 - 106 platser saknar läge på kartan (aldrig bokningsbara på nätet, inte heller vid midsommar 2027). Placeras för hand i CMS:et
   (Mer → Områdeskartan → Platsnummer → Saknas på kartan). Fråga Andreas när/om de går att boka.
 - Vid bytet till skarpt (utöver tidigare listor): config 'platsstorlekar' och 'grupper.php'; skripten zoner-in, platsstorlekar-in,
-  grupper-in → grupper-texter-in, platser-in.
+  grupper-in → grupper-texter-in, platser-in, andreas-svar-in, uthyrning-in, uthyrning-lankar-in, farre-sidor-1, farre-sidor-2,
+  camping-in, fragor-block-in, sista-sidorna-in (i den ordningen).
 
 (2026-12-04: segno ja; den stora kartrutan kommer inte tillbaka på startsidan, smala raden räcker.)
 
-## Färre sidor (förslag 2026-12-04, väntar på Andreas)
+## Färre sidor (förslag 2026-12-04, Andreas ja 2026-12-05, gjort utom QR-koderna)
 
 Från 72 sidor till cirka 46, så att gästen hittar lättare och Andreas har färre sidor att hålla aktuella (×3 språk, egna
 Google-titlar). Frågorna till Andreas ligger på /flytt: farre-sidor (OK på förslaget) och qr-langa (skyltar/papper med långa
