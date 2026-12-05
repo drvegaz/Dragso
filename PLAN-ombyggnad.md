@@ -229,16 +229,14 @@ till one.com i stället för att skripten körs om på gamla innehållet. Alla r
 ## Kvar före bytet (läget 2026-12-05)
 
 Andreas svar: `cms/storage/flytt/svar.json` på testsidan. Mattias svar tillbaka: fältet `mattias` i `includes/flytt-plan.php`.
-Läs båda innan listan ändras. /flytt visar samma läge (38 av 45 steg klara, 26 av 40 frågor besvarade).
+Läs båda innan listan ändras. /flytt visar samma läge (2026-12-05 kväll: 34 av 38 frågor besvarade).
 
-**Väntar på Andreas (14 obesvarade frågor på /flytt):**
-- Helheten: `ok-forslaget` (går igenom de nya sidorna) och de flyttade sidornas texter (priser och datum 2027).
-- Priser och villkor: `zonpriser` (från–till per zon 2027), `boende-villkor` (samma villkor två gånger på Bo hos oss),
-  `avbokning-hur` (mejl eller formulär; Bokningsregler säger tills vidare "skriftligt till receptionen").
-- Camping: `sasongsplatser-svar` (hur svaret om säsongsplatser ska lyda).
-- Uthyrningen: `uthyrning-boka`, `uthyrning-tider`, `uthyrning-tillbaka`, `uthyrning-alder`, `uthyrning-skada`, `havskajak`,
-  `fiskepaket-extra`, `hyr-qr`.
-- `utflyktsmal` (stämmer listan).
+**Väntar på Andreas (läget 2026-12-05 kväll; alla 14 frågor från i dag besvarade, Mattias svar inlagda):**
+- `ok-forslaget`: vilka fler undersidor han vill ha fixade (han nämnde Restaurang och butik, nu gjord med Beach Loungen).
+  Bild på Beach Loungen saknas (terrassens bild tills vidare).
+- `zonpriser`: han fyller i från–till per zon själv. Utcheckningens "från 13:00" i Öppettider ändrar han själv.
+- `uthyrning-tillbaka`: ska motorbåten (före 18:00) också följa receptionen? Frågan står i Mattias svar.
+- Öppettider för restaurangen och kiosken saknas i modulen (bara receptionen och in-/utcheckning).
 - Tyskan: ja till att granska och visa den (offerten). Dold vid bytet tills dess.
 - Utan fråga på /flytt: påskprogrammet 2027 ("förmodligen samma") och årets Facebook-evenemang, julerbjudandet.
 
@@ -254,7 +252,6 @@ Läs båda innan listan ändras. /flytt visar samma läge (38 av 45 steg klara, 
 - Kör `tools/flyttlista.py` igen (siffrorna på /flytt är från 2026-12-02: 196 av 201 bilder, 81 av 82 sidor).
 - Småsaker: Dragsöstugans Google-titel saknar sajtens namn; beskrivningen på Städning är för kort (49 tecken), Felanmälan och
   engelska/tyska Skattjakt lite för långa (171–182).
-- Pusha cms-core (commit 9e8a90d ligger lokalt).
 
 **Vid och efter bytet:** Fas 6 steg 7–9 (WordPress utom räckhåll, omdirigeringar, dragsocamping.com, formulären, Search Console,
 säkerhetskopia).
@@ -264,17 +261,17 @@ i CMS:et, Andreas lista med vanliga frågor (fråga 12 är avbockad men listan k
 
 ## Öppna frågor (Mattias)
 
-Läget 2026-12-05 (sparat på Mattias begäran):
-- Allt är committat och pushat (grenen ombyggnad, senast 1a4c73d). `tools/omdirigeringar.json` lämnas alltid utanför.
-  Märkningen `fore-farre-sidor` (2d4ff93) är läget före uthyrningen och sammanslagningarna.
+Läget 2026-12-05 kväll (sparat på Mattias begäran):
+- Allt är committat och pushat (grenen ombyggnad, senast 8e0ef15; cms-core 1.28.0, 5731d40). `tools/omdirigeringar.json`
+  lämnas alltid utanför (havskajak-raden ändrad för hand 2026-12-05).
 - Testsidan är uppdaterad med allt (kod och innehåll).
-- Gjort 2026-12-05: Lediga platser (Hur vill du bo?, utfällning, mobil), Andreas svar på /flytt (priser, minigolf, Monark,
-  försäsong, sen ankomst, Östra 3), Inför ankomst på På plats, Uthyrning, Färre sidor steg 1–3 + C (cirka 46 sidor), Camping
-  efter Claude Design, wifi på På plats, frågeblock, Bäddsoffan bara via QR, Utflyktsmål länkad, högtiderna högt upp på Upplev.
-- Väntar på Andreas (/flytt): zonpriser från–till, uthyrning (förboka, tider, återlämning, ålder, skador, havskajak, fiskepaket),
-  QR vid stranden (/hyr), utflyktsmål, svaret om säsongsplatser, qr-langa, farre-sidor.
+- Gjort 2026-12-05 kväll: Kom ihåg mig och Dragsös utseende på CMS-inloggningen (cms-core 1.28), startsidans överrad i tre
+  rader, Hitta hit (in-/utcheckning från Öppettider, mindre luft), stugkorten i sidled i mobilen, fasta Boka-raden dold med vald
+  plats, Andreas svar på /flytt inlagda, Restaurang och butik med Beach Loungen, QR-koden /hyr (`design/qr/`, skicka till
+  Andreas; skanna innan tryck), 3D-kartan version 4 med fliken på Upplev.
+- 3D-kartan: flyttläget och Spara som inloggad är inte provade med version 4. Prototypens fem lägen ligger på testsidan.
 - Att bygga sen: modulen för uthyrningen (Idéer till senare). QR-koderna efter sammanslagningarna.
-- Obesvarat från tidigare: "Utcheckning från" eller "senast"; ändringar på stugkortens bilder.
+- Obesvarat från tidigare: ändringar på stugkortens bilder. ("Utcheckning från": Andreas ändrar själv i Öppettider.)
 - 106 platser saknar läge på kartan (aldrig bokningsbara på nätet, inte heller vid midsommar 2027). Placeras för hand i CMS:et
   (Mer → Områdeskartan → Platsnummer → Saknas på kartan). Fråga Andreas när/om de går att boka.
 - (Ersatt 2026-12-05: testsidans innehåll flyttas, se Fas 6.) Vid bytet till skarpt (utöver tidigare listor): config 'platsstorlekar' och 'grupper.php'; skripten zoner-in, platsstorlekar-in,
