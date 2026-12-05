@@ -1601,24 +1601,6 @@
             "arrival": {
                 "eyebrow": "Inför ankomst",
                 "title": "Incheckning och utcheckning",
-                "rows": [
-                    [
-                        "Incheckning",
-                        "från 15:00"
-                    ],
-                    [
-                        "Utcheckning, campingplats",
-                        "13:00"
-                    ],
-                    [
-                        "Utcheckning, stuga och rum",
-                        "12:00"
-                    ],
-                    [
-                        "Utcheckning med beställd slutstädning",
-                        "10:00"
-                    ]
-                ],
                 "list": [
                     "Vill du komma tidigare? Ring samma dag, så ser vi om det går.",
                     "Kommer du sent? Hör av dig i förväg om du kommer efter att receptionen har stängt.",

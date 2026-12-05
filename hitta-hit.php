@@ -48,7 +48,7 @@ $map = 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode('Drags�
       <div class="prose">
         <?= dr_text("$p.arrival.eyebrow", 'p', ' class="eyebrow"') ?>
         <?= dr_text("$p.arrival.title", 'h2') ?>
-        <?= dr_hours_in_ut("$p.arrival.rows") /* tiderna från modulen Öppettider, inte från texten */ ?>
+        <?= dr_hours_in_ut() /* tiderna från modulen Öppettider, inte från texten */ ?>
         <?= dr_list("$p.arrival.list") ?>
       </div>
       <?= dr_img("$p.arrival.image") ?>

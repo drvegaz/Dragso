@@ -10,7 +10,7 @@ $p = 'pages.pa-plats';
 $finns = fn(string $page) => in_array($page, dr_pages(), true);
 $S = dr_hours_sprak();
 $inUt = dr_hours_in_ut_grupper();
-$inRad = ($g = dr_hours_grupp('incheckning')) ? "$g.rows.0" : 'pages.hitta-hit.arrival.rows.0';   // incheckningstiden
+$inRad = ($g = dr_hours_grupp('incheckning')) ? "$g.rows.0" : null;   // incheckningstiden
 $timme = (int)date('G');
 $halsning = (['sv' => ['God morgon!', 'Hej!', 'God kväll!'], 'en' => ['Good morning!', 'Hello!', 'Good evening!'],
   'de' => ['Guten Morgen!', 'Hallo!', 'Guten Abend!']][cms_lang()] ?? ['Good morning!', 'Hello!', 'Good evening!'])[$timme < 10 ? 0 : ($timme < 18 ? 1 : 2)];
@@ -110,13 +110,13 @@ $ikoner = [
     <details id="ankomst"<?= isset($_GET['edit']) ? ' open' : '' ?>>
       <summary>
         <span class="eyebrow"<?= dr_attr("$ia.title") ?>><?= dr_t("$ia.title") ?></span>
-        <span class="ankomst-kort" data-cms-module="oppettider"><?= dr_text("$inRad.0", 'b') ?> <?= dr_text("$inRad.1") ?>
+        <span class="ankomst-kort" data-cms-module="oppettider"><?php if ($inRad): ?><?= dr_text("$inRad.0", 'b') ?> <?= dr_text("$inRad.1") ?><?php endif; ?>
           <span class="ankomst-sent"><?= dr_text("$ia.times.title") ?></span></span>
         <svg class="ankomst-pil" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
       </summary>
       <div class="ankomst-fallt">
         <div class="ankomst-tider">
-          <div data-cms-module="oppettider"><?= dr_text("$inRad.0", 'span', ' class="eyebrow"') ?><?= dr_text("$inRad.1", 'b') ?><?= dr_text("$ia.times.note") ?></div>
+          <?php if ($inRad): ?><div data-cms-module="oppettider"><?= dr_text("$inRad.0", 'span', ' class="eyebrow"') ?><?= dr_text("$inRad.1", 'b') ?><?= dr_text("$ia.times.note") ?></div><?php endif; ?>
           <?php if (($idag = dr_hours_today()) !== ''): ?>
           <div data-cms-module="oppettider"><?= dr_text("$ia.times.label", 'span', ' class="eyebrow"') ?><b><?= h($idag) ?></b></div>
           <?php endif; ?>
@@ -260,13 +260,11 @@ $ikoner = [
       <section class="utcheckning" aria-labelledby="ut-rubrik">
         <?= dr_text("$p.checkout.title", 'h2', ' id="ut-rubrik"') ?>
         <div class="tider" data-cms-module="oppettider">
-          <?php if ($inUt): foreach ($inUt as $g => $rubrik): ?>
+          <?php foreach ($inUt as $g => $rubrik): ?>
           <?= $rubrik ? dr_text("$g.title", 'span', ' class="eyebrow tider-grupp"') : '' ?>
           <?php foreach ((array)dr_get("$g.rows") as $r => $row): ?>
           <div><?= dr_text("$g.rows.$r.1", 'b') ?><?= dr_text("$g.rows.$r.0") ?></div>
-          <?php endforeach; endforeach; else: foreach ((array)dr_get('pages.hitta-hit.arrival.rows') as $r => $row): ?>
-          <div><?= dr_text("pages.hitta-hit.arrival.rows.$r.1", 'b') ?><?= dr_text("pages.hitta-hit.arrival.rows.$r.0") ?></div>
-          <?php endforeach; endif; ?>
+          <?php endforeach; endforeach; ?>
         </div>
         <?php if (dr_get('pages.hitta-hit.arrival.list.3') !== null): ?><?= dr_text('pages.hitta-hit.arrival.list.3', 'p') ?><?php endif; ?>
       </section>

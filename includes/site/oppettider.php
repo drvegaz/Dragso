@@ -178,9 +178,9 @@ function dr_hours_in_ut_grupper(): array {
   return $ut;
 }
 
-// Samma som rader [[rubrik, värde], …] (Hitta hit, Inför ankomst). Saknas grupperna visas $reserv.
-function dr_hours_in_ut(string $reserv): string {
+// Samma som rader [[rubrik, värde], …] (Hitta hit, Inför ankomst). Tomt om grupperna saknas.
+function dr_hours_in_ut(): string {
   $html = '';
   foreach (dr_hours_in_ut_grupper() as $g => $rubrik) $html .= ($rubrik ? dr_text("$g.title", 'h3', ' class="in-ut-grupp"') : '') . dr_rows("$g.rows");
-  return $html === '' ? dr_rows($reserv) : '<div class="in-ut" data-cms-module="oppettider">' . $html . '</div>';
+  return $html === '' ? '' : '<div class="in-ut" data-cms-module="oppettider">' . $html . '</div>';
 }
