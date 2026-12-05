@@ -90,7 +90,7 @@ $zoner = (array)dr_get('pages.camping.zones.list');
           <button type="button" class="chip" data-krav="djur" aria-pressed="false"<?= dr_attr("$p.cabins.list.1") ?>><?= dr_t("$p.cabins.list.1") ?></button>
         </div>
       </div>
-      <div class="kort-lista bo-stugor">
+      <div class="kort-lista bo-stugor rulla"><?php // rullar i sidled i mobilen, som Var vill du sova? på startsidan (Andreas 2026-12-05) ?>
         <?php $used = []; foreach ($kort as ['s' => $s, 'path' => $s_, 'f' => $f]):
           $fran = ($s['image'] ?? '') === '' ? dr_page_image_path((string)($s['page'] ?? ''), $used) : null;
           $vald = ($s['image'] ?? '') !== '' ? (string)$s['image'] : ($fran ? (string)dr_get($fran) : '');

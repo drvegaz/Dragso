@@ -1309,6 +1309,8 @@ html { scroll-behavior: smooth; }
   body:has(.mobilbar) { padding-bottom: calc(70px + env(safe-area-inset-bottom, 0px)); }
 }
 @media print { .mobilbar { display: none; } }
+/* Lediga platser: med en vald plats har kortet en egen Boka med datum och plats, så listens Boka (utan datum) behövs inte. */
+body:has(.sok-kort:not([hidden])) .mobilbar { display: none; }
 
 /* ===== Ombyggnaden, fas 2: startsidan (index.php, förslaget Main/MainMobil) ===== */
 .start-hero { min-height: min(640px, 82vh); display: flex; align-items: flex-end; }
@@ -1367,6 +1369,7 @@ html { scroll-behavior: smooth; }
 @media (max-width: 700px) {
   .rulla { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--kant); gap: 12px; margin-inline: calc(-1 * var(--kant)); padding: 0 var(--kant) 6px; }
   .rulla > * { flex: none; width: 250px; scroll-snap-align: start; }
+  .bo-stugor.rulla > * { width: min(300px, 80vw); }   /* stugkorten har mer text */
 }
 
 /* Över dagen: bild med båtlappen, text med prislista. */

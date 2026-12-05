@@ -616,5 +616,9 @@ pekas om. Efteråt: `tools/flyttlista.py --fran-json` (KEEP/QR/ERSATT), `tools/o
   Cabins, de: Camping & Hüttendorf). Stjärnorna på egen rad i mallen, texten flerradig (`tools/arkiv/hero-eyebrow-in.php`,
   testsidan). Inloggningen i CMS:et har Dragsös utseende och Kom ihåg mig (cms-core 1.28, `cms/site/login.css`).
 - 2026-12-05: Hitta hit: in- och utcheckningen stod två gånger. Rutan visar bara receptionen; Inför ankomst och På plats läser
-  tiderna ur modulen Öppettider (grupperna incheckning och utcheckning, `dr_hours_in_ut()`), inte `pages.hitta-hit.arrival.rows`
-  (reserv om grupperna saknas). Mindre luft mellan Utflykter, Vidare härifrån och Vanliga frågor.
+  tiderna ur modulen Öppettider (grupperna incheckning och utcheckning, `dr_hours_in_ut()`).
+  Mindre luft mellan Utflykter, Vidare härifrån och Vanliga frågor. Texten pages.hitta-hit.arrival.rows borttagen (sv/en/de
+  och översättningarna, `tools/arkiv/hitta-hit-tider-bort.php`), ingen reserv längre.
+- 2026-12-05: Boende: stugkorten rullar i sidled i mobilen som Var vill du sova? på startsidan (Andreas). Lediga platser: den
+  fasta raden Ring/Boka döljs i mobilen när en plats är vald (kortet har en egen Boka med datum och plats).
+  3D-kartan: den förra versionen och dess lägen sparade i `design/karta3d-gammal/`; den nya ligger kvar på testsidan.

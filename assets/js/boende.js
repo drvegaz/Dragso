@@ -6,6 +6,7 @@
   const tomt = document.querySelector('.bo-tomt');
   if (!filter || !antal || !tomt) return;
   filter.hidden = false; antal.hidden = false;
+  const lista = document.querySelector('.bo-stugor');
   const kort = [...document.querySelectorAll('.bo-stugor .stuga')];
   const pers = [...filter.querySelectorAll('[data-pers]')], krav = [...filter.querySelectorAll('[data-krav]')];
   let min = 0;
@@ -19,6 +20,7 @@
     });
     antal.textContent = antal.dataset.mall.replace('{antal}', n).replace('{totalt}', antal.dataset.totalt);
     tomt.hidden = n > 0;
+    if (lista) lista.scrollLeft = 0;   // i mobilen rullar korten i sidled: börja från första efter ett nytt val
   };
   // 1–2 → minst 2 bäddar, 3–4 → minst 4 osv. (min − 1 ovan: en stuga med 3 bäddar räcker för tre personer i 3–4)
   pers.forEach(b => b.addEventListener('click', () => {
