@@ -713,6 +713,16 @@
                     "avbokning",
                     "paket-erbjudanden"
                 ]
+            },
+            "faq": {
+                "title": "Vanliga frågor",
+                "items": [
+                    {
+                        "q": "Får vi ta med hund i stugan?",
+                        "a": "I vissa stugor. Under Husdjur på varje stugsida står vilka.",
+                        "topic": "boende"
+                    }
+                ]
             }
         },
         "orlogsbyn": {
@@ -1108,6 +1118,21 @@
             "moreToggle": {
                 "open": "Läs mer om campingen",
                 "close": "Fäll ihop"
+            },
+            "faq": {
+                "title": "Vanliga frågor",
+                "items": [
+                    {
+                        "q": "Får husvagnen plats?",
+                        "a": "Platserna varierar i storlek. Under Får ditt ekipage plats? på sidan Camping söker du på platsnumret och skriver ekipagets längd, så ser du om det räcker. Orange zon är för mindre husvagnar och husbilar.",
+                        "topic": "camping"
+                    },
+                    {
+                        "q": "Har ni säsongsplatser?",
+                        "a": "Inte just nu, men det finns en kölista för säsongsplatser som du kan skriva upp dig på i receptionen. Välkommen!",
+                        "topic": "camping"
+                    }
+                ]
             }
         },
         "aktiviteter": {
@@ -1578,6 +1603,21 @@
                     {
                         "name": "Wämöparken",
                         "text": "Park med minizoo och promenadstigar en bit utanför Karlskrona."
+                    }
+                ]
+            },
+            "faq": {
+                "title": "Vanliga frågor",
+                "items": [
+                    {
+                        "q": "Går det bussar till Dragsö?",
+                        "a": "Nej. Närmaste busshållplats ligger på grannön Saltö, ungefär 15 minuters promenad från Dragsö.",
+                        "topic": "plats"
+                    },
+                    {
+                        "q": "Finns det parkering om vi har med oss mer än en bil?",
+                        "a": "Ja. Sväng höger precis före receptionen, där finns en större parkering där du får stå upp till 24 timmar. Läs skyltarna noga, parkeringen sköts av Karlskrona kommun.",
+                        "topic": "camping"
                     }
                 ]
             }
@@ -3222,6 +3262,23 @@
                     "id": "a8457c78",
                     "title": "Bokningsvillkor",
                     "body": "Priserna ovan är inklusive moms. Betalning sker i förskott (faktura skickas till din e-post). Om ni har otur och måste avboka så är det fri avbokning fram till 15 dagar innan uthyrningstillfället. 14 dagar och fram till dagen före uthyrningen återbetalas 50% (måste avbokas senast kl. 16:00). Vid senare avbokning gäller ingen återbetalning. Ni städar själva efter er och lämnar bastuflotten i det skick ni fann den. Sopor sorteras och slängs i miljöstationen på området. Det går bra att ta med egen dryck men det tillåts inga glasflaskor i badet eller bastun (plastglas finns tillgängliga).\n\nBeställaren ansvarar för att samtliga deltagare är försäkrade. Bastuflotten används på eget ansvar. Dragsö camping och stugby avsäger sig allt ansvar för eventuella skador eller olyckor. Vid eventuell skadegörelse debiteras beställaren en kostnad av arbetstimmar och materialkostnad för att reparera skadan/skadorna. Dessa bokningsvillkor har tillhandahållits beställaren vid bokningsbekräftelsen och beställaren ansvarar för att deltagarna tillhandahållits informationen. Under uthyrningen har beställaren ansvar för bastuflotten och samtliga deltagare."
+                },
+                {
+                    "id": "fq-bastuflotte",
+                    "type": "fragor",
+                    "title": "Vanliga frågor",
+                    "items": [
+                        {
+                            "q": "Får vi ta med egen dryck till bastuflotten?",
+                            "a": "Ja, men inga glasflaskor i badet eller bastun. Det finns plastglas att använda.",
+                            "topic": "akt"
+                        },
+                        {
+                            "q": "Kan vi avboka bastuflotten?",
+                            "a": "Fri avbokning fram till 15 dagar innan. Från 14 dagar och fram till dagen före får ni tillbaka 50 % (avboka senast kl. 16:00). Senare än så återbetalas inget.",
+                            "topic": "akt"
+                        }
+                    ]
                 }
             ],
             "gallery": [
@@ -3392,6 +3449,18 @@
                         {
                             "label": "Sportfiske på Dragsö",
                             "href": "sportfiske"
+                        }
+                    ]
+                },
+                {
+                    "id": "fq-motorbat",
+                    "type": "fragor",
+                    "title": "Vanliga frågor",
+                    "items": [
+                        {
+                            "q": "Kan jag hyra en båt samma dag?",
+                            "a": "Nej, hyrbåtar måste bokas senast dagen innan.",
+                            "topic": "akt"
                         }
                     ]
                 }
@@ -3584,6 +3653,18 @@
                     "id": "a9fc79e5",
                     "title": "Kiosk & Butik",
                     "body": "Under sommartid är vår butik och kiosk öppen.\n\nBörja dagen hos oss med nybakade frallor och nybryggt kaffe!\nNär ni behöver något läskande eller bara tar en paus i strandhänget, kom då in till oss!\nVi har fikabröd, läsk, färsk frukt och “stauns” godaste mjukglass, styckglass och kulglass i olika smaker mm.\nVi har det ni behöver under er vistelse här hos oss:\nMejeri, bröd, basvaror, konfektyr, hygien, leksaker, fiskedrag och allt för er grillafton.\n\nHär finns också tillbehören till dig som har husvagn, husbil och tält.\n\nVälkommen in och besök oss!"
+                },
+                {
+                    "id": "fq-restaurang-butik",
+                    "type": "fragor",
+                    "title": "Vanliga frågor",
+                    "items": [
+                        {
+                            "q": "Måste jag förboka frallor?",
+                            "a": "Nej, på sommaren förbokar vi inte frallor, så det är först till kvarn som gäller. Frallorna säljs i Havsvikens butik.",
+                            "topic": "plats"
+                        }
+                    ]
                 }
             ],
             "gallery": [
@@ -3964,6 +4045,43 @@
                     "id": "aae6811d",
                     "title": "OBS båtarna är inte försäkrade",
                     "body": "Skulle skada på båt eller motor uppstå får man stå för hela kostnaden själv. Allt efter offert ifrån Marina. Alla som hyr båt på Dragsö Camping & Stugby AB fyller i en kreditkortsfullmakt som infattar betalning vid eventuell skada. Denna fullmakt kan delas upp på max två personer.\n\nNär anmälningsavgiften är betalad eller kunden incheckad godkänns bokningsregler ovan."
+                },
+                {
+                    "id": "fq-bokningsregler",
+                    "type": "fragor",
+                    "title": "Vanliga frågor",
+                    "items": [
+                        {
+                            "q": "När ska allt vara betalt?",
+                            "a": "Vid förhandsbokning betalas hela beloppet senast 30 dagar före ankomst.",
+                            "topic": "boka"
+                        },
+                        {
+                            "q": "När kan vi checka in och ut?",
+                            "a": "Incheckning från 15:00. Utcheckning senast 13:00 från campingplatser och 12:00 från stugor och rum, eller 10:00 om du har lagt till slutstädning.",
+                            "topic": "boende"
+                        },
+                        {
+                            "q": "Ingår lakan och handdukar?",
+                            "a": "Nej, men du kan hyra ett set med lakan och handduk för 160 kr. Täcken och kuddar finns i stugan.",
+                            "topic": "boende"
+                        },
+                        {
+                            "q": "Hur många bilar får vi ha vid platsen?",
+                            "a": "En bil per incheckad plats eller stuga, två per stuga i Världsarvsbyn och Örlogsbyn. Extra bilar står på gästparkeringen utanför campingområdet.",
+                            "topic": "camping"
+                        },
+                        {
+                            "q": "Kan man betala med Swish?",
+                            "a": "Nej, i receptionen tar vi bara kort eller kontanter. Det finns två undantag: har du bokat sent och kommer efter att receptionen har stängt kan du betala med Swish efter överenskommelse med receptionen, och vissa utomhusaktiviteter går att betala med Swish under lågsäsong, när receptionen inte är bemannad.",
+                            "topic": "boka"
+                        },
+                        {
+                            "q": "Kan jag avboka?",
+                            "a": "Ja. Med avbeställningsskydd (200 kr när du bokar online, annars 250 kr) får du tillbaka pengarna vid sjukdom eller olycksfall fram till dagen före ankomst, mot läkarintyg och med avdrag för skyddet och en expeditionsavgift. Avbokar du senast 15 dagar före ankomst behövs inget läkarintyg, men 490 kr dras av (580 kr om du inte bokade online). Utan avbeställningsskydd blir det ingen återbetalning.",
+                            "topic": "boka"
+                        }
+                    ]
                 }
             ],
             "gallery": [],
@@ -4153,6 +4271,18 @@
                     "id": "a7379c52",
                     "title": "",
                     "body": "Ordningsregler\n\n• En generell regel är att visa hänsyn. Klockan 23:00-07:00 ska det vara tyst på campingplatsen.\n• Stör inte lugnet på campingplatsen, kör i gånghastighet och så lite som möjligt.\n• Bommen hålls stängd kl. 23:00-06:00. Den som kommer till campingplatsen efter kl. 23:00 måste\n\ndärför parkera bilen på gästparkeringen utanför området.\n• En bil per incheckad enhet är tillåten innanför campingens bommar (undantag för stugorna i Världsarvsbyn samt Örlogsbyn, där gäller två bilar per stuga).\n• Besökare är endast välkomna dagtid. Gästen ansvarar för att besökaren följer de regler och anvisningar som finns.\n\nBesökare ska parkera sina bilar på gästparkeringen utanför campingen.\n• Biltvätt endast tillåten på avsedd plats.\n• Husvagnstoaletter eller spillvattenlungor tömmes endast i servicebyggnadens utslagsback.\n• Öppen eld på mark samt engångsgrillar är förbjudna. Grillar måste ha minst 30 cm höga ben och de ska vara släckta senast 23:00.\n• Husvagnar samt husbilar ska ha fungerande brandvarnare samt handbrandsläckare.\n• Grillning endast med kol eller gasol. I campingens murade grillar är endast kol tillåtet.\n• Båtar och surfingbrädor får ej användas inom avbojat strandområde.\n• Hjälp barnen att hitta platser som är lämpliga för lek och bollspel. Att kasta eller sparka boll bland tält och husvagnar accepteras inte.\n• Hjälp oss att hålla campingen ren och fri från skräp. Använd miljöstationen och sortera dina sopor där.\n• All form av försäljning eller marknadsföring inom campingområdet är förbjudet.\n• Campingvärden eller personal ansvarar inte för skador på eller förlust av campinggästernas ägodelar."
+                },
+                {
+                    "id": "fq-ordningsregler",
+                    "type": "fragor",
+                    "title": "Vanliga frågor",
+                    "items": [
+                        {
+                            "q": "Mellan vilka tider kan man köra in på området?",
+                            "a": "Bommen vid entrén är öppen 06:00–23:00. Efter 23:00 är bommarna låsta.",
+                            "topic": "camping"
+                        }
+                    ]
                 }
             ],
             "gallery": [],
@@ -5014,6 +5144,23 @@
                         ]
                     ],
                     "note": "Säsongspriserna är exklusive el. Aktuella priser finns alltid i vår onlinebokning."
+                },
+                {
+                    "id": "fq-obokningsbara-platser",
+                    "type": "fragor",
+                    "title": "Vanliga frågor",
+                    "items": [
+                        {
+                            "q": "Kan man boka de röda platserna?",
+                            "a": "Nej, de röda platserna går inte att boka. De delas ut i mån av plats och i turordning. Vill du ha en röd plats, kom till receptionen och skriv upp dig på kölistan.",
+                            "topic": "camping"
+                        },
+                        {
+                            "q": "Kan jag ställa mig i kö för de röda platserna innan jag är på campingen?",
+                            "a": "Nej, du måste vara på Dragsö och anmäla dig i receptionen för att få en röd plats.",
+                            "topic": "camping"
+                        }
+                    ]
                 }
             ],
             "gallery": [
@@ -5240,6 +5387,18 @@
                     "id": "a1ce3d15",
                     "title": "",
                     "body": "Visste du att Dragsö Camping har ett av Sveriges största fiskecamp?\nVi har specialiserat oss på gäddfiske från motorbåt. Vår fiskeverksamhet startade 1995 och vi växer för varje år. Till dagens datum består vår camp av 31 uthyrningsstugor och 18 motorbåtar av varierande klass och storlekar.\n\nVåra fiskepaket kan hyras under vår och höst då ingår det båt och stuga för tre personer. Man kan boka minimum torsdag-söndag .\n\nVi använder oss av Masterbåtar i modellerna 500 samt 410 utrustade med moderna och miljövänliga 4-taktsmotorer som har 25-50hk.\nNi som bor hos oss under sommar har som förmån att även hyra de större båtarna."
+                },
+                {
+                    "id": "fq-sportfiske",
+                    "type": "fragor",
+                    "title": "Vanliga frågor",
+                    "items": [
+                        {
+                            "q": "Var får jag fiska?",
+                            "a": "I havet är fisket fritt, men inte vid badplatserna på Dragsö. Tänk på att du bara får behålla en gädda per dag och att den ska vara mellan 40 och 75 cm lång. Andra gäddor ska tillbaka i havet.",
+                            "topic": "akt"
+                        }
+                    ]
                 }
             ],
             "gallery": [],
@@ -6107,6 +6266,18 @@
                         "Släng soporna i avsedd sopsortering och container.",
                         "Meddela i receptionen om ev. skador som uppkommit under er vistelse."
                     ]
+                },
+                {
+                    "id": "fq-stadning",
+                    "type": "fragor",
+                    "title": "Vanliga frågor",
+                    "items": [
+                        {
+                            "q": "När ska stugan vara städad?",
+                            "a": "Senast 12:00 på avresedagen, städad och klar för besiktning. Har du köpt slutstädning checkar du ut senast 10:00. Besiktning eller slutstädning beställer du i receptionen senast dagen före avresa.",
+                            "topic": "boende"
+                        }
+                    ]
                 }
             ],
             "gallery": [],
@@ -6541,6 +6712,26 @@
                 "label": "Nätverk",
                 "network": "Cloud Dragso FREE",
                 "text": "Gratis och öppet, cirka 10/10 Mbit/s. Det täcker cirka 95 % av området, och hastigheten kan variera med platsen. Räcker det inte där du bor är du välkommen att sitta i matsalen i det centrala servicehuset."
+            },
+            "faq": {
+                "title": "Vanliga frågor",
+                "items": [
+                    {
+                        "q": "Vad ska jag ha med till incheckningen?",
+                        "a": "Har du campingplats, ha Camping Key Europe, Camping-ID eller legitimation redo när du checkar in.",
+                        "topic": "boka"
+                    },
+                    {
+                        "q": "Finns det internet?",
+                        "a": "Ja, gratis wifi på nästan hela området: anslut till Cloud Dragso FREE. Vi kan inte lova att det fungerar på just din plats. Räcker det inte där är du välkommen att sitta i matsalen i det centrala servicehuset.",
+                        "topic": "plats"
+                    },
+                    {
+                        "q": "Måste jag ha Camping-ID?",
+                        "a": "Ja, alla som checkar in hos oss på Dragsö behöver ett Camping-ID. Det kostar inget och ordnas när du checkar in, men du måste ha giltig legitimation med dig.",
+                        "topic": "boka"
+                    }
+                ]
             }
         },
         "over-dagen": {
@@ -6731,60 +6922,6 @@
                     "a": "Under sommaren går Hop-on Hop-off mellan Dragsö och Karlskrona centrum flera gånger om dagen."
                 },
                 {
-                    "topic": "boka",
-                    "page": "infor-ankomst",
-                    "q": "Vad ska jag ha med till incheckningen?",
-                    "a": "Har du campingplats, ha Camping Key Europe, Camping-ID eller legitimation redo när du checkar in."
-                },
-                {
-                    "topic": "boka",
-                    "page": "bokningsregler",
-                    "q": "När ska allt vara betalt?",
-                    "a": "Vid förhandsbokning betalas hela beloppet senast 30 dagar före ankomst."
-                },
-                {
-                    "topic": "boende",
-                    "page": "bokningsregler",
-                    "q": "När kan vi checka in och ut?",
-                    "a": "Incheckning från 15:00. Utcheckning senast 13:00 från campingplatser och 12:00 från stugor och rum, eller 10:00 om du har lagt till slutstädning."
-                },
-                {
-                    "topic": "boende",
-                    "page": "boende",
-                    "q": "Får vi ta med hund i stugan?",
-                    "a": "I vissa stugor. Under Husdjur på varje stugsida står vilka."
-                },
-                {
-                    "topic": "boende",
-                    "page": "bokningsregler",
-                    "q": "Ingår lakan och handdukar?",
-                    "a": "Nej, men du kan hyra ett set med lakan och handduk för 160 kr. Täcken och kuddar finns i stugan."
-                },
-                {
-                    "topic": "camping",
-                    "page": "bokningsregler",
-                    "q": "Hur många bilar får vi ha vid platsen?",
-                    "a": "En bil per incheckad plats eller stuga, två per stuga i Världsarvsbyn och Örlogsbyn. Extra bilar står på gästparkeringen utanför campingområdet."
-                },
-                {
-                    "topic": "camping",
-                    "page": "platsstorlekar",
-                    "q": "Får husvagnen plats?",
-                    "a": "Platserna varierar i storlek. Orange zon är för mindre husvagnar och husbilar. Se Platsstorlekar, eller kontakta oss så hittar vi rätt plats."
-                },
-                {
-                    "topic": "akt",
-                    "page": "bastuflotte",
-                    "q": "Får vi ta med egen dryck till bastuflotten?",
-                    "a": "Ja, men inga glasflaskor i badet eller bastun. Det finns plastglas att använda."
-                },
-                {
-                    "topic": "akt",
-                    "page": "bastuflotte",
-                    "q": "Kan vi avboka bastuflotten?",
-                    "a": "Fri avbokning fram till 15 dagar innan. Från 14 dagar och fram till dagen före får ni tillbaka 50 % (avboka senast kl. 16:00). Senare än så återbetalas inget."
-                },
-                {
                     "topic": "plats",
                     "page": "",
                     "q": "Vilken plats har mina vänner bokat?",
@@ -6798,75 +6935,15 @@
                 },
                 {
                     "topic": "plats",
-                    "page": "hitta-hit",
-                    "q": "Går det bussar till Dragsö?",
-                    "a": "Nej. Närmaste busshållplats ligger på grannön Saltö, ungefär 15 minuters promenad från Dragsö."
-                },
-                {
-                    "topic": "plats",
                     "page": "omradeskarta",
                     "q": "Hur tar jag mig till Brändaholm?",
                     "a": "Enklast är att gå, Brändaholm ligger här på Dragsö. Missa inte en av Sveriges mest fotograferade platser!"
                 },
                 {
                     "topic": "plats",
-                    "page": "restaurang-butik",
-                    "q": "Måste jag förboka frallor?",
-                    "a": "Nej, på sommaren förbokar vi inte frallor, så det är först till kvarn som gäller. Frallorna säljs i Havsvikens butik."
-                },
-                {
-                    "topic": "akt",
-                    "page": "sportfiske",
-                    "q": "Var får jag fiska?",
-                    "a": "I havet är fisket fritt, men inte vid badplatserna på Dragsö. Tänk på att du bara får behålla en gädda per dag och att den ska vara mellan 40 och 75 cm lång. Andra gäddor ska tillbaka i havet."
-                },
-                {
-                    "topic": "plats",
                     "page": "omradeskarta",
                     "q": "Får hunden vara på badstranden?",
                     "a": "Hundar är välkomna på badplatserna men ska vara kopplade och får inte bada där. Vill hunden bada finns hundbadplatsen nära den lilla badplatsen på norra delen av campingen, se kartan."
-                },
-                {
-                    "topic": "camping",
-                    "page": "ordningsregler",
-                    "q": "Mellan vilka tider kan man köra in på området?",
-                    "a": "Bommen vid entrén är öppen 06:00–23:00. Efter 23:00 är bommarna låsta."
-                },
-                {
-                    "topic": "camping",
-                    "page": "hitta-hit",
-                    "q": "Finns det parkering om vi har med oss mer än en bil?",
-                    "a": "Ja. Sväng höger precis före receptionen, där finns en större parkering där du får stå upp till 24 timmar. Läs skyltarna noga, parkeringen sköts av Karlskrona kommun."
-                },
-                {
-                    "topic": "camping",
-                    "page": "obokningsbara-platser",
-                    "q": "Kan man boka de röda platserna?",
-                    "a": "Nej, de röda platserna går inte att boka. De delas ut i mån av plats och i turordning. Vill du ha en röd plats, kom till receptionen och skriv upp dig på kölistan."
-                },
-                {
-                    "topic": "plats",
-                    "page": "internet-access-wifi",
-                    "q": "Finns det internet?",
-                    "a": "Ja, gratis wifi på nästan hela området: anslut till Cloud Dragso FREE. Vi kan inte lova att det fungerar på just din plats. Räcker det inte där är du välkommen att sitta i matsalen i det centrala servicehuset."
-                },
-                {
-                    "topic": "camping",
-                    "page": "obokningsbara-platser",
-                    "q": "Kan jag ställa mig i kö för de röda platserna innan jag är på campingen?",
-                    "a": "Nej, du måste vara på Dragsö och anmäla dig i receptionen för att få en röd plats."
-                },
-                {
-                    "topic": "camping",
-                    "page": "",
-                    "q": "Har ni säsongsplatser?",
-                    "a": "Inte just nu, men det finns en kölista för säsongsplatser som du kan skriva upp dig på i receptionen. Välkommen!"
-                },
-                {
-                    "topic": "akt",
-                    "page": "motorbat",
-                    "q": "Kan jag hyra en båt samma dag?",
-                    "a": "Nej, hyrbåtar måste bokas senast dagen innan."
                 },
                 {
                     "topic": "boka",
@@ -6881,22 +6958,10 @@
                     "a": "Hur många cyklar som får plats varierar mellan båtar och turer, och personalen ombord avgör alltid om cykeln kan följa med på ett säkert sätt. Vi kan därför inte lova att cykeln får plats."
                 },
                 {
-                    "topic": "boka",
-                    "page": "infor-ankomst",
-                    "q": "Måste jag ha Camping-ID?",
-                    "a": "Ja, alla som checkar in hos oss på Dragsö behöver ett Camping-ID. Det kostar inget och ordnas när du checkar in, men du måste ha giltig legitimation med dig."
-                },
-                {
                     "topic": "plats",
                     "page": "skargardstrafiken",
                     "q": "Vad kostar båten in till stan?",
                     "a": "En resa mellan Dragsö och Karlskrona centrum kostar 32 kr för vuxen (2026)."
-                },
-                {
-                    "topic": "boka",
-                    "page": "bokningsregler",
-                    "q": "Kan man betala med Swish?",
-                    "a": "Nej, i receptionen tar vi bara kort eller kontanter. Det finns två undantag: har du bokat sent och kommer efter att receptionen har stängt kan du betala med Swish efter överenskommelse med receptionen, och vissa utomhusaktiviteter går att betala med Swish under lågsäsong, när receptionen inte är bemannad."
                 }
             ]
         },

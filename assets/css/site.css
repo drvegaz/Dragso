@@ -2620,3 +2620,8 @@ html { scroll-behavior: smooth; }
   .camp-mer details { padding: 20px var(--kant); }
   .camp-mer-rubrik { font-size: 1.5rem; }
 }
+/* Frågor på de egna sidorna (includes/partials/fragor.php, 2026-12-05). */
+.sida-fragor { padding-block: 56px 72px; max-width: calc(860px + 2 * var(--kant)); }
+.sida-fragor h2 { margin: 0 0 16px; }
+.paplats .sida-fragor { padding-top: 0; }
+@media (max-width: 700px) { .sida-fragor { padding-block: 32px 40px; } }

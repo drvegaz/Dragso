@@ -265,6 +265,8 @@ därifrån. Ny sida: lägg till filen + `pages.<namn>` i site.json + raderna i b
     `includes/site.php` (sida → [målsida, ankare]); sidfilen blir `includes/samlad.php` (301), innehållet ligger kvar i pages.<sida>
     och en kopia i `tools/sparade-sidor/<sida>.json`. Ångra = ta bort raden och återställ sidfilen. Skripten `tools/farre-sidor-1.php`,
     `farre-sidor-2.php`, `camping-in.php`. Camping (`camping.php`, `assets/js/camping.js`) samlar Platsstorlekar och För- och eftersäsong.
+    Frågeblock (2026-12-05): frågor står på sin sida (avsnitt type fragor, eller pages.<sida>.faq via `includes/partials/fragor.php`
+    på de egna sidorna), och Vanliga frågor samlar dem (`tools/fragor-block-in.php`).
   - **Uthyrning** (2026-12-05, Claude Design): `uthyrning.php` (egen sidfil, EGNA_SIDOR), pages.uthyrning från
     `tools/uthyrning-in.php`, `assets/js/uthyrning.js`. Kajak, kanot, SUP, trampbåt, vattencykel och cykel är rader där
     (DR_SAMLAD → /aktiviteter/uthyrning#<id>); motorbåt och bastuflotte har kvar egna sidor. "Förboka" ringer receptionen

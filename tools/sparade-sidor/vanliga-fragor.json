@@ -1,0 +1,1830 @@
+{
+    "sparad": "2026-12-05T00:46:20+00:00",
+    "om": "pages.vanliga-fragor innan frågorna flyttades till frågeblock (tools/fragor-block-in.php).",
+    "sidor": {
+        "sv": {
+            "title": "Vanliga frågor",
+            "seoTitle": "Vanliga frågor – Dragsö Camping & Stugby i Karlskrona",
+            "summary": "Svar på det gäster oftast frågar: var platsen ligger, när båten går, in- och utcheckning, husdjur, bilar och bastuflotten.",
+            "lead": "Det gäster oftast frågar receptionen om, samlat på ett ställe.",
+            "search": {
+                "label": "Sök bland frågorna",
+                "note": "t.ex. hund, båt, avboka",
+                "text": "Ingen fråga matchar det du sökte på.",
+                "sub": "Visa alla frågor"
+            },
+            "place": {
+                "eyebrow": "Vanligaste frågan",
+                "title": "Var är min plats?",
+                "label": "Platsnummer",
+                "sub": "Visa på kartan",
+                "note": "Numret står i din bokningsbekräftelse."
+            },
+            "boat": {
+                "title": "När går skärgårdsbåten?"
+            },
+            "topics": [
+                {
+                    "id": "plats",
+                    "title": "På plats"
+                },
+                {
+                    "id": "boka",
+                    "title": "Boka och betala"
+                },
+                {
+                    "id": "boende",
+                    "title": "Stugor och rum"
+                },
+                {
+                    "id": "camping",
+                    "title": "Camping"
+                },
+                {
+                    "id": "akt",
+                    "title": "Aktiviteter"
+                }
+            ],
+            "label": "Alla frågor",
+            "note": "Från sidan",
+            "items": [
+                {
+                    "topic": "plats",
+                    "page": "omradeskarta",
+                    "q": "Var är min plats?",
+                    "a": "Skriv platsnumret här, så visas platsen på kartan. Numret står i din bokningsbekräftelse."
+                },
+                {
+                    "topic": "plats",
+                    "page": "skargardstrafiken",
+                    "q": "När går skärgårdsbåten till stan?",
+                    "a": "Under sommaren går Hop-on Hop-off mellan Dragsö och Karlskrona centrum flera gånger om dagen."
+                },
+                {
+                    "topic": "boka",
+                    "page": "infor-ankomst",
+                    "q": "Vad ska jag ha med till incheckningen?",
+                    "a": "Har du campingplats, ha Camping Key Europe, Camping-ID eller legitimation redo när du checkar in."
+                },
+                {
+                    "topic": "boka",
+                    "page": "bokningsregler",
+                    "q": "När ska allt vara betalt?",
+                    "a": "Vid förhandsbokning betalas hela beloppet senast 30 dagar före ankomst."
+                },
+                {
+                    "topic": "boende",
+                    "page": "bokningsregler",
+                    "q": "När kan vi checka in och ut?",
+                    "a": "Incheckning från 15:00. Utcheckning senast 13:00 från campingplatser och 12:00 från stugor och rum, eller 10:00 om du har lagt till slutstädning."
+                },
+                {
+                    "topic": "boende",
+                    "page": "boende",
+                    "q": "Får vi ta med hund i stugan?",
+                    "a": "I vissa stugor. Under Husdjur på varje stugsida står vilka."
+                },
+                {
+                    "topic": "boende",
+                    "page": "bokningsregler",
+                    "q": "Ingår lakan och handdukar?",
+                    "a": "Nej, men du kan hyra ett set med lakan och handduk för 160 kr. Täcken och kuddar finns i stugan."
+                },
+                {
+                    "topic": "camping",
+                    "page": "bokningsregler",
+                    "q": "Hur många bilar får vi ha vid platsen?",
+                    "a": "En bil per incheckad plats eller stuga, två per stuga i Världsarvsbyn och Örlogsbyn. Extra bilar står på gästparkeringen utanför campingområdet."
+                },
+                {
+                    "topic": "camping",
+                    "page": "platsstorlekar",
+                    "q": "Får husvagnen plats?",
+                    "a": "Platserna varierar i storlek. Orange zon är för mindre husvagnar och husbilar. Se Platsstorlekar, eller kontakta oss så hittar vi rätt plats."
+                },
+                {
+                    "topic": "akt",
+                    "page": "bastuflotte",
+                    "q": "Får vi ta med egen dryck till bastuflotten?",
+                    "a": "Ja, men inga glasflaskor i badet eller bastun. Det finns plastglas att använda."
+                },
+                {
+                    "topic": "akt",
+                    "page": "bastuflotte",
+                    "q": "Kan vi avboka bastuflotten?",
+                    "a": "Fri avbokning fram till 15 dagar innan. Från 14 dagar och fram till dagen före får ni tillbaka 50 % (avboka senast kl. 16:00). Senare än så återbetalas inget."
+                },
+                {
+                    "topic": "plats",
+                    "page": "",
+                    "q": "Vilken plats har mina vänner bokat?",
+                    "a": "Vi får inte lämna ut uppgifter om någon annans bokning, bara om din egen (GDPR). Fråga dina vänner innan ni checkar in om ni vill försöka få platser nära varandra."
+                },
+                {
+                    "topic": "plats",
+                    "page": "skargardstrafiken",
+                    "q": "Hur tar jag mig runt med skärgårdstrafiken?",
+                    "a": "Det finns flera olika turer, så svaret beror på vart du ska. Enklast är att kliva på vid Dragsös brygga och kliva av där igen om du bara vill åka runt i skärgården. Ska du in till Karlskrona centrum kliver du av vid Fisketorget."
+                },
+                {
+                    "topic": "plats",
+                    "page": "hitta-hit",
+                    "q": "Går det bussar till Dragsö?",
+                    "a": "Nej. Närmaste busshållplats ligger på grannön Saltö, ungefär 15 minuters promenad från Dragsö."
+                },
+                {
+                    "topic": "plats",
+                    "page": "omradeskarta",
+                    "q": "Hur tar jag mig till Brändaholm?",
+                    "a": "Enklast är att gå, Brändaholm ligger här på Dragsö. Missa inte en av Sveriges mest fotograferade platser!"
+                },
+                {
+                    "topic": "plats",
+                    "page": "restaurang-butik",
+                    "q": "Måste jag förboka frallor?",
+                    "a": "Nej, på sommaren förbokar vi inte frallor, så det är först till kvarn som gäller. Frallorna säljs i Havsvikens butik."
+                },
+                {
+                    "topic": "akt",
+                    "page": "sportfiske",
+                    "q": "Var får jag fiska?",
+                    "a": "I havet är fisket fritt, men inte vid badplatserna på Dragsö. Tänk på att du bara får behålla en gädda per dag och att den ska vara mellan 40 och 75 cm lång. Andra gäddor ska tillbaka i havet."
+                },
+                {
+                    "topic": "plats",
+                    "page": "omradeskarta",
+                    "q": "Får hunden vara på badstranden?",
+                    "a": "Hundar är välkomna på badplatserna men ska vara kopplade och får inte bada där. Vill hunden bada finns hundbadplatsen nära den lilla badplatsen på norra delen av campingen, se kartan."
+                },
+                {
+                    "topic": "camping",
+                    "page": "ordningsregler",
+                    "q": "Mellan vilka tider kan man köra in på området?",
+                    "a": "Bommen vid entrén är öppen 06:00–23:00. Efter 23:00 är bommarna låsta."
+                },
+                {
+                    "topic": "camping",
+                    "page": "hitta-hit",
+                    "q": "Finns det parkering om vi har med oss mer än en bil?",
+                    "a": "Ja. Sväng höger precis före receptionen, där finns en större parkering där du får stå upp till 24 timmar. Läs skyltarna noga, parkeringen sköts av Karlskrona kommun."
+                },
+                {
+                    "topic": "camping",
+                    "page": "obokningsbara-platser",
+                    "q": "Kan man boka de röda platserna?",
+                    "a": "Nej, de röda platserna går inte att boka. De delas ut i mån av plats och i turordning. Vill du ha en röd plats, kom till receptionen och skriv upp dig på kölistan."
+                },
+                {
+                    "topic": "plats",
+                    "page": "internet-access-wifi",
+                    "q": "Finns det internet?",
+                    "a": "Ja, gratis wifi på nästan hela området: anslut till Cloud Dragso FREE. Vi kan inte lova att det fungerar på just din plats. Räcker det inte där är du välkommen att sitta i matsalen i det centrala servicehuset."
+                },
+                {
+                    "topic": "camping",
+                    "page": "obokningsbara-platser",
+                    "q": "Kan jag ställa mig i kö för de röda platserna innan jag är på campingen?",
+                    "a": "Nej, du måste vara på Dragsö och anmäla dig i receptionen för att få en röd plats."
+                },
+                {
+                    "topic": "camping",
+                    "page": "",
+                    "q": "Har ni säsongsplatser?",
+                    "a": "Inte just nu, men det finns en kölista för säsongsplatser som du kan skriva upp dig på i receptionen. Välkommen!"
+                },
+                {
+                    "topic": "akt",
+                    "page": "motorbat",
+                    "q": "Kan jag hyra en båt samma dag?",
+                    "a": "Nej, hyrbåtar måste bokas senast dagen innan."
+                },
+                {
+                    "topic": "boka",
+                    "page": "kontakt",
+                    "q": "Kan jag stanna en natt till på min plats?",
+                    "a": "Det beror på om platsen går att boka, för då kan den redan vara bokad. Kontakta receptionen så hjälper de dig att se vilka möjligheter som finns."
+                },
+                {
+                    "topic": "plats",
+                    "page": "skargardstrafiken",
+                    "q": "Får jag ta med cykel på skärgårdsbåten?",
+                    "a": "Hur många cyklar som får plats varierar mellan båtar och turer, och personalen ombord avgör alltid om cykeln kan följa med på ett säkert sätt. Vi kan därför inte lova att cykeln får plats."
+                },
+                {
+                    "topic": "boka",
+                    "page": "infor-ankomst",
+                    "q": "Måste jag ha Camping-ID?",
+                    "a": "Ja, alla som checkar in hos oss på Dragsö behöver ett Camping-ID. Det kostar inget och ordnas när du checkar in, men du måste ha giltig legitimation med dig."
+                },
+                {
+                    "topic": "plats",
+                    "page": "skargardstrafiken",
+                    "q": "Vad kostar båten in till stan?",
+                    "a": "En resa mellan Dragsö och Karlskrona centrum kostar 32 kr för vuxen (2026)."
+                },
+                {
+                    "topic": "boka",
+                    "page": "bokningsregler",
+                    "q": "Kan man betala med Swish?",
+                    "a": "Nej, i receptionen tar vi bara kort eller kontanter. Det finns två undantag: har du bokat sent och kommer efter att receptionen har stängt kan du betala med Swish efter överenskommelse med receptionen, och vissa utomhusaktiviteter går att betala med Swish under lågsäsong, när receptionen inte är bemannad."
+                }
+            ]
+        },
+        "en": {
+            "title": "Frequently asked questions",
+            "seoTitle": "FAQ – Dragsö Camping & Cabins in Karlskrona",
+            "summary": "Answers to what guests ask most: where your pitch is, when the boat leaves, check-in and check-out, pets, cars and the sauna raft.",
+            "lead": "What guests most often ask reception, in one place.",
+            "search": {
+                "label": "Search the questions",
+                "note": "e.g. dog, boat, cancel",
+                "text": "No question matches your search.",
+                "sub": "Show all questions"
+            },
+            "place": {
+                "eyebrow": "The most common question",
+                "title": "Where is my pitch?",
+                "label": "Pitch number",
+                "sub": "Show on the map",
+                "note": "The number is in your booking confirmation."
+            },
+            "boat": {
+                "title": "When does the archipelago boat leave?"
+            },
+            "topics": [
+                {
+                    "id": "plats",
+                    "title": "På plats"
+                },
+                {
+                    "id": "boka",
+                    "title": "Boka och betala"
+                },
+                {
+                    "id": "boende",
+                    "title": "Stugor och rum"
+                },
+                {
+                    "id": "camping",
+                    "title": "Camping"
+                },
+                {
+                    "id": "akt",
+                    "title": "Aktiviteter"
+                }
+            ],
+            "label": "All questions",
+            "note": "From the page",
+            "items": [
+                {
+                    "topic": "plats",
+                    "page": "omradeskarta",
+                    "q": "Where is my pitch?",
+                    "a": "Enter your pitch number here and the pitch is shown on the map. The number is in your booking confirmation."
+                },
+                {
+                    "topic": "plats",
+                    "page": "skargardstrafiken",
+                    "q": "When does the archipelago boat go to town?",
+                    "a": "In summer the Hop-on hop-off boat runs between Dragsö and Karlskrona centre several times a day."
+                },
+                {
+                    "topic": "boka",
+                    "page": "infor-ankomst",
+                    "q": "What should I bring to check-in?",
+                    "a": "If you have a pitch, have your Camping Key Europe, Camping ID or other ID ready when you check in."
+                },
+                {
+                    "topic": "boka",
+                    "page": "bokningsregler",
+                    "q": "When does everything have to be paid?",
+                    "a": "For advance bookings the full amount is due no later than 30 days before arrival."
+                },
+                {
+                    "topic": "boende",
+                    "page": "bokningsregler",
+                    "q": "When can we check in and out?",
+                    "a": "Check-in from 15:00. Check-out by 13:00 from pitches and by 12:00 from cabins and rooms, or by 10:00 if you have added final cleaning."
+                },
+                {
+                    "topic": "boende",
+                    "page": "boende",
+                    "q": "Can we bring a dog to the cabin?",
+                    "a": "In some cabins. Each cabin page says which under Pets."
+                },
+                {
+                    "topic": "boende",
+                    "page": "bokningsregler",
+                    "q": "Are sheets and towels included?",
+                    "a": "No, but you can rent a set of sheets and a towel for SEK 160. Duvets and pillows are in the cabin."
+                },
+                {
+                    "topic": "camping",
+                    "page": "bokningsregler",
+                    "q": "How many cars can we have at the pitch?",
+                    "a": "One car per checked-in pitch or cabin, two per cabin in Världsarvsbyn and Örlogsbyn. Extra cars park in the guest car park outside the campsite."
+                },
+                {
+                    "topic": "camping",
+                    "page": "platsstorlekar",
+                    "q": "Will our caravan fit?",
+                    "a": "Pitches vary in size. The orange zone is for smaller caravans and motorhomes. See Pitch sizes, or contact us and we will find the right pitch."
+                },
+                {
+                    "topic": "akt",
+                    "page": "bastuflotte",
+                    "q": "Can we bring our own drinks to the sauna raft?",
+                    "a": "Yes, but no glass bottles in the tub or the sauna. There are plastic glasses to use."
+                },
+                {
+                    "topic": "akt",
+                    "page": "bastuflotte",
+                    "q": "Can we cancel the sauna raft?",
+                    "a": "Free cancellation up to 15 days before. From 14 days up to the day before you get 50% back (cancel by 16:00). After that, nothing is refunded."
+                },
+                {
+                    "topic": "plats",
+                    "page": "",
+                    "q": "Which pitch have my friends booked?",
+                    "a": "Because of GDPR we can only give out information about your own booking, not anyone else’s. Ask your friends before check-in if you want to try to get pitches close to each other."
+                },
+                {
+                    "topic": "plats",
+                    "page": "skargardstrafiken",
+                    "q": "How do I get around by archipelago boat?",
+                    "a": "There are several different routes, so it depends on where you are going. The easiest is to board at the Dragsö jetty and get off there again if you just want a trip around the archipelago. If you are going to Karlskrona centre, get off at Fisketorget."
+                },
+                {
+                    "topic": "plats",
+                    "page": "hitta-hit",
+                    "q": "Are there buses to Dragsö?",
+                    "a": "No. The nearest bus stop is on the neighbouring island of Saltö, about a 15-minute walk from Dragsö."
+                },
+                {
+                    "topic": "plats",
+                    "page": "omradeskarta",
+                    "q": "How do I get to Brändaholm?",
+                    "a": "The easiest way is to walk – Brändaholm is right here on Dragsö. Don’t miss one of the most photographed places in Sweden!"
+                },
+                {
+                    "topic": "plats",
+                    "page": "restaurang-butik",
+                    "q": "Do I need to pre-order bread rolls?",
+                    "a": "No, in summer we don’t take pre-orders for bread rolls – it’s first come, first served. The rolls are sold in the Havsviken shop."
+                },
+                {
+                    "topic": "akt",
+                    "page": "sportfiske",
+                    "q": "Where am I allowed to fish?",
+                    "a": "Fishing in the sea is free, but not at the bathing areas on Dragsö. Remember that you may only keep one pike per day, and it must be between 40 and 75 cm long. Any other pike must go back into the sea."
+                },
+                {
+                    "topic": "plats",
+                    "page": "omradeskarta",
+                    "q": "Can I bring my dog to the beach?",
+                    "a": "Dogs are welcome at the bathing areas but must be kept on a lead and may not swim there. If your dog wants a swim, use the dog beach near the small bathing area in the northern part of the campsite – see the map."
+                },
+                {
+                    "topic": "camping",
+                    "page": "ordningsregler",
+                    "q": "When can I drive into the site?",
+                    "a": "The barrier at the entrance is open 06:00–23:00. After 23:00 the barriers are locked."
+                },
+                {
+                    "topic": "camping",
+                    "page": "hitta-hit",
+                    "q": "Is there parking if we bring more than one car?",
+                    "a": "Yes. Turn right just before reception, where there is a larger car park with parking for up to 24 hours. Read the signs carefully – the car park is run by Karlskrona Municipality."
+                },
+                {
+                    "topic": "camping",
+                    "page": "obokningsbara-platser",
+                    "q": "Can I book the red pitches?",
+                    "a": "No, the red pitches can’t be booked. They are given out when available, in order of arrival on the waiting list. If you want a red pitch, come to reception and put your name on the list."
+                },
+                {
+                    "topic": "plats",
+                    "page": "internet-access-wifi",
+                    "q": "Is there internet?",
+                    "a": "Yes, free wifi covers almost the whole site: connect to Cloud Dragso FREE. We can’t guarantee that it works at your particular pitch. If it doesn’t reach you, you are welcome to sit in the dining room in the central service building."
+                },
+                {
+                    "topic": "camping",
+                    "page": "obokningsbara-platser",
+                    "q": "Can I join the queue for the red pitches before I arrive?",
+                    "a": "No, you need to be on Dragsö and sign up at reception to get a red pitch."
+                },
+                {
+                    "topic": "camping",
+                    "page": "",
+                    "q": "Do you have seasonal pitches?",
+                    "a": "Not at the moment, but there is a waiting list for seasonal pitches that you can join at reception. Welcome!"
+                },
+                {
+                    "topic": "akt",
+                    "page": "motorbat",
+                    "q": "Can I rent a boat on the same day?",
+                    "a": "No, rental boats must be booked no later than the day before."
+                },
+                {
+                    "topic": "boka",
+                    "page": "kontakt",
+                    "q": "Can I stay an extra night at my pitch?",
+                    "a": "It depends on whether the pitch is bookable, because then it may already be booked. Contact reception and they will help you see what is possible."
+                },
+                {
+                    "topic": "plats",
+                    "page": "skargardstrafiken",
+                    "q": "Can I take my bike on the archipelago boat?",
+                    "a": "The number of bikes that fit varies between boats and departures, and the crew always decide whether a bike can be carried safely. So we can’t guarantee room for your bike."
+                },
+                {
+                    "topic": "boka",
+                    "page": "infor-ankomst",
+                    "q": "Do I need a Camping ID?",
+                    "a": "Yes, everyone who checks in with us on Dragsö needs a Camping ID. It is free and arranged when you check in, but you must bring valid photo ID."
+                },
+                {
+                    "topic": "plats",
+                    "page": "skargardstrafiken",
+                    "q": "How much is the boat into town?",
+                    "a": "A trip between Dragsö and Karlskrona centre costs SEK 32 for adults (2026)."
+                },
+                {
+                    "topic": "boka",
+                    "page": "bokningsregler",
+                    "q": "Can I pay with Swish?",
+                    "a": "No, at reception we only take cards or cash. There are two exceptions: if you book late and arrive after reception has closed, you can pay with Swish by arrangement with reception, and some outdoor activities can be paid with Swish in the low season, when reception is not staffed."
+                }
+            ]
+        },
+        "de": {
+            "title": "Häufige Fragen",
+            "seoTitle": "Häufige Fragen – Dragsö Camping & Hütten in Karlskrona",
+            "summary": "Antworten auf die häufigsten Fragen: wo Ihr Platz ist, wann das Boot fährt, An- und Abreise, Haustiere, Autos und das Saunafloß.",
+            "lead": "Was Gäste die Rezeption am häufigsten fragen, an einem Ort.",
+            "search": {
+                "label": "Fragen durchsuchen",
+                "note": "z. B. Hund, Boot, stornieren",
+                "text": "Keine Frage passt zu Ihrer Suche.",
+                "sub": "Alle Fragen anzeigen"
+            },
+            "place": {
+                "eyebrow": "Die häufigste Frage",
+                "title": "Wo ist mein Platz?",
+                "label": "Platznummer",
+                "sub": "Auf der Karte zeigen",
+                "note": "Die Nummer steht in Ihrer Buchungsbestätigung."
+            },
+            "boat": {
+                "title": "Wann fährt das Schärenboot?"
+            },
+            "topics": [
+                {
+                    "id": "plats",
+                    "title": "På plats"
+                },
+                {
+                    "id": "boka",
+                    "title": "Boka och betala"
+                },
+                {
+                    "id": "boende",
+                    "title": "Stugor och rum"
+                },
+                {
+                    "id": "camping",
+                    "title": "Camping"
+                },
+                {
+                    "id": "akt",
+                    "title": "Aktiviteter"
+                }
+            ],
+            "label": "Alle Fragen",
+            "note": "Von der Seite",
+            "items": [
+                {
+                    "topic": "plats",
+                    "page": "omradeskarta",
+                    "q": "Wo ist mein Platz?",
+                    "a": "Geben Sie hier Ihre Platznummer ein, dann wird der Platz auf der Karte angezeigt. Die Nummer steht in Ihrer Buchungsbestätigung."
+                },
+                {
+                    "topic": "plats",
+                    "page": "skargardstrafiken",
+                    "q": "Wann fährt das Schärenboot in die Stadt?",
+                    "a": "Im Sommer fährt das Hop-on-Hop-off-Boot mehrmals täglich zwischen Dragsö und dem Zentrum von Karlskrona."
+                },
+                {
+                    "topic": "boka",
+                    "page": "infor-ankomst",
+                    "q": "Was brauche ich beim Check-in?",
+                    "a": "Mit Stellplatz: Halten Sie beim Check-in Camping Key Europe, Camping-ID oder einen Ausweis bereit."
+                },
+                {
+                    "topic": "boka",
+                    "page": "bokningsregler",
+                    "q": "Wann muss alles bezahlt sein?",
+                    "a": "Bei Vorausbuchung ist der gesamte Betrag spätestens 30 Tage vor Ankunft fällig."
+                },
+                {
+                    "topic": "boende",
+                    "page": "bokningsregler",
+                    "q": "Wann können wir an- und abreisen?",
+                    "a": "Check-in ab 15:00. Check-out bis 13:00 von Stellplätzen und bis 12:00 von Hütten und Zimmern, oder bis 10:00, wenn Sie die Endreinigung dazugebucht haben."
+                },
+                {
+                    "topic": "boende",
+                    "page": "boende",
+                    "q": "Dürfen wir einen Hund in die Hütte mitbringen?",
+                    "a": "In manchen Hütten. Auf jeder Hüttenseite steht unter Haustiere, in welchen."
+                },
+                {
+                    "topic": "boende",
+                    "page": "bokningsregler",
+                    "q": "Sind Bettwäsche und Handtücher inbegriffen?",
+                    "a": "Nein, aber Sie können ein Set aus Bettwäsche und Handtuch für 160 SEK mieten. Decken und Kissen sind in der Hütte."
+                },
+                {
+                    "topic": "camping",
+                    "page": "bokningsregler",
+                    "q": "Wie viele Autos dürfen wir am Platz haben?",
+                    "a": "Ein Auto pro eingechecktem Platz oder Hütte, zwei pro Hütte in Världsarvsbyn und Örlogsbyn. Weitere Autos parken auf dem Gästeparkplatz außerhalb des Campingplatzes."
+                },
+                {
+                    "topic": "camping",
+                    "page": "platsstorlekar",
+                    "q": "Passt unser Wohnwagen?",
+                    "a": "Die Plätze sind unterschiedlich groß. Die orange Zone ist für kleinere Wohnwagen und Wohnmobile. Siehe Platzgrößen, oder kontaktieren Sie uns, dann finden wir den passenden Platz."
+                },
+                {
+                    "topic": "akt",
+                    "page": "bastuflotte",
+                    "q": "Dürfen wir eigene Getränke aufs Saunafloß mitbringen?",
+                    "a": "Ja, aber keine Glasflaschen im Zuber oder in der Sauna. Es gibt Plastikbecher."
+                },
+                {
+                    "topic": "akt",
+                    "page": "bastuflotte",
+                    "q": "Können wir das Saunafloß stornieren?",
+                    "a": "Kostenlose Stornierung bis 15 Tage vorher. Ab 14 Tagen bis zum Vortag erhalten Sie 50 % zurück (Stornierung bis 16:00). Danach wird nichts erstattet."
+                },
+                {
+                    "topic": "plats",
+                    "page": "",
+                    "q": "Welchen Platz haben meine Freunde gebucht?",
+                    "a": "Wegen der DSGVO dürfen wir nur Auskunft über Ihre eigene Buchung geben, nicht über die anderer. Fragen Sie Ihre Freunde vor dem Check-in, wenn Sie versuchen möchten, Plätze nahe beieinander zu bekommen."
+                },
+                {
+                    "topic": "plats",
+                    "page": "skargardstrafiken",
+                    "q": "Wie komme ich mit den Schärenbooten herum?",
+                    "a": "Es gibt mehrere Routen, daher hängt es davon ab, wohin Sie möchten. Am einfachsten steigen Sie am Steg von Dragsö ein und dort wieder aus, wenn Sie nur eine Runde durch die Schären fahren möchten. Ins Zentrum von Karlskrona steigen Sie am Fisketorget aus."
+                },
+                {
+                    "topic": "plats",
+                    "page": "hitta-hit",
+                    "q": "Fahren Busse nach Dragsö?",
+                    "a": "Nein. Die nächste Bushaltestelle liegt auf der Nachbarinsel Saltö, etwa 15 Gehminuten von Dragsö entfernt."
+                },
+                {
+                    "topic": "plats",
+                    "page": "omradeskarta",
+                    "q": "Wie komme ich nach Brändaholm?",
+                    "a": "Am einfachsten zu Fuß – Brändaholm liegt hier auf Dragsö. Verpassen Sie nicht einen der meistfotografierten Orte Schwedens!"
+                },
+                {
+                    "topic": "plats",
+                    "page": "restaurang-butik",
+                    "q": "Muss ich Brötchen vorbestellen?",
+                    "a": "Nein, im Sommer nehmen wir keine Vorbestellungen für Brötchen an – wer zuerst kommt, mahlt zuerst. Die Brötchen gibt es im Laden Havsviken."
+                },
+                {
+                    "topic": "akt",
+                    "page": "sportfiske",
+                    "q": "Wo darf ich angeln?",
+                    "a": "Im Meer ist das Angeln frei, aber nicht an den Badestellen auf Dragsö. Denken Sie daran: Sie dürfen nur einen Hecht pro Tag behalten, und er muss zwischen 40 und 75 cm lang sein. Andere Hechte müssen zurück ins Meer."
+                },
+                {
+                    "topic": "plats",
+                    "page": "omradeskarta",
+                    "q": "Darf mein Hund an den Badestrand?",
+                    "a": "Hunde sind an den Badestellen willkommen, müssen aber angeleint sein und dürfen dort nicht baden. Zum Baden gibt es den Hundestrand bei der kleinen Badestelle im Norden des Campingplatzes – siehe Karte."
+                },
+                {
+                    "topic": "camping",
+                    "page": "ordningsregler",
+                    "q": "Wann kann man auf das Gelände fahren?",
+                    "a": "Die Schranke an der Einfahrt ist von 06:00 bis 23:00 Uhr geöffnet. Nach 23:00 Uhr sind die Schranken geschlossen."
+                },
+                {
+                    "topic": "camping",
+                    "page": "hitta-hit",
+                    "q": "Gibt es Parkplätze, wenn wir mehr als ein Auto dabeihaben?",
+                    "a": "Ja. Biegen Sie kurz vor der Rezeption rechts ab, dort gibt es einen größeren Parkplatz, auf dem Sie bis zu 24 Stunden parken dürfen. Beachten Sie die Schilder – der Parkplatz wird von der Gemeinde Karlskrona betrieben."
+                },
+                {
+                    "topic": "camping",
+                    "page": "obokningsbara-platser",
+                    "q": "Kann man die roten Plätze buchen?",
+                    "a": "Nein, die roten Plätze sind nicht buchbar. Sie werden je nach Verfügbarkeit in der Reihenfolge der Warteliste vergeben. Wenn Sie einen roten Platz möchten, tragen Sie sich an der Rezeption in die Warteliste ein."
+                },
+                {
+                    "topic": "plats",
+                    "page": "internet-access-wifi",
+                    "q": "Gibt es Internet?",
+                    "a": "Ja, kostenloses WLAN auf fast dem ganzen Gelände: Verbinden Sie sich mit Cloud Dragso FREE. Wir können nicht versprechen, dass es auf Ihrem Platz funktioniert. Reicht es dort nicht, sind Sie im Speisesaal des zentralen Servicegebäudes willkommen."
+                },
+                {
+                    "topic": "camping",
+                    "page": "obokningsbara-platser",
+                    "q": "Kann ich mich für die roten Plätze anmelden, bevor ich auf dem Campingplatz bin?",
+                    "a": "Nein, Sie müssen auf Dragsö sein und sich an der Rezeption anmelden, um einen roten Platz zu bekommen."
+                },
+                {
+                    "topic": "camping",
+                    "page": "",
+                    "q": "Haben Sie Saisonplätze?",
+                    "a": "Derzeit nicht, aber es gibt eine Warteliste für Saisonplätze, in die Sie sich an der Rezeption eintragen können. Willkommen!"
+                },
+                {
+                    "topic": "akt",
+                    "page": "motorbat",
+                    "q": "Kann ich am selben Tag ein Boot mieten?",
+                    "a": "Nein, Mietboote müssen spätestens am Vortag gebucht werden."
+                },
+                {
+                    "topic": "boka",
+                    "page": "kontakt",
+                    "q": "Kann ich eine Nacht länger auf meinem Platz bleiben?",
+                    "a": "Das hängt davon ab, ob der Platz buchbar ist, denn dann kann er bereits gebucht sein. Wenden Sie sich an die Rezeption, dort hilft man Ihnen gern weiter."
+                },
+                {
+                    "topic": "plats",
+                    "page": "skargardstrafiken",
+                    "q": "Darf ich mein Fahrrad auf das Schärenboot mitnehmen?",
+                    "a": "Wie viele Fahrräder Platz haben, ist je nach Boot und Abfahrt unterschiedlich, und die Besatzung entscheidet immer, ob ein Fahrrad sicher mitgenommen werden kann. Wir können daher keinen Platz für Ihr Fahrrad garantieren."
+                },
+                {
+                    "topic": "boka",
+                    "page": "infor-ankomst",
+                    "q": "Brauche ich eine Camping-ID?",
+                    "a": "Ja, alle, die bei uns auf Dragsö einchecken, brauchen eine Camping-ID. Sie ist kostenlos und wird beim Check-in ausgestellt, Sie müssen aber einen gültigen Ausweis dabeihaben."
+                },
+                {
+                    "topic": "plats",
+                    "page": "skargardstrafiken",
+                    "q": "Was kostet das Boot in die Stadt?",
+                    "a": "Eine Fahrt zwischen Dragsö und dem Zentrum von Karlskrona kostet 32 SEK für Erwachsene (2026)."
+                },
+                {
+                    "topic": "boka",
+                    "page": "bokningsregler",
+                    "q": "Kann man mit Swish bezahlen?",
+                    "a": "Nein, an der Rezeption nehmen wir nur Karte oder Bargeld. Es gibt zwei Ausnahmen: Wenn Sie spät buchen und nach Schließung der Rezeption ankommen, können Sie nach Absprache mit der Rezeption mit Swish bezahlen, und einige Aktivitäten im Freien können in der Nebensaison, wenn die Rezeption nicht besetzt ist, mit Swish bezahlt werden."
+                }
+            ]
+        }
+    },
+    "oversattningar": {
+        "en": {
+            "pages.vanliga-fragor.title": {
+                "text": "Frequently asked questions",
+                "source": "Vanliga frågor",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.seoTitle": {
+                "text": "FAQ – Dragsö Camping & Cabins in Karlskrona",
+                "source": "Vanliga frågor – Dragsö Camping & Stugby i Karlskrona",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.summary": {
+                "text": "Answers to what guests ask most: where your pitch is, when the boat leaves, check-in and check-out, pets, cars and the sauna raft.",
+                "source": "Svar på det gäster oftast frågar: var platsen ligger, när båten går, in- och utcheckning, husdjur, bilar och bastuflotten.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.lead": {
+                "text": "What guests most often ask reception, in one place.",
+                "source": "Det gäster oftast frågar receptionen om, samlat på ett ställe.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.search.label": {
+                "text": "Search the questions",
+                "source": "Sök bland frågorna",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.search.note": {
+                "text": "e.g. dog, boat, cancel",
+                "source": "t.ex. hund, båt, avboka",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.search.text": {
+                "text": "No question matches your search.",
+                "source": "Ingen fråga matchar det du sökte på.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.search.sub": {
+                "text": "Show all questions",
+                "source": "Visa alla frågor",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.place.eyebrow": {
+                "text": "The most common question",
+                "source": "Vanligaste frågan",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.place.title": {
+                "text": "Where is my pitch?",
+                "source": "Var är min plats?",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.place.label": {
+                "text": "Pitch number",
+                "source": "Platsnummer",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.place.sub": {
+                "text": "Show on the map",
+                "source": "Visa på kartan",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.place.note": {
+                "text": "The number is in your booking confirmation.",
+                "source": "Numret står i din bokningsbekräftelse.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.boat.title": {
+                "text": "When does the archipelago boat leave?",
+                "source": "När går skärgårdsbåten?",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.topics.0.title": {
+                "text": "On site",
+                "source": "På plats",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.topics.1.title": {
+                "text": "Booking and payment",
+                "source": "Boka och betala",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.topics.2.title": {
+                "text": "Cabins and rooms",
+                "source": "Stugor och rum",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.topics.3.title": {
+                "text": "Camping",
+                "source": "Camping",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.topics.4.title": {
+                "text": "Activities",
+                "source": "Aktiviteter",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.label": {
+                "text": "All questions",
+                "source": "Alla frågor",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.note": {
+                "text": "From the page",
+                "source": "Från sidan",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.items.0.q": {
+                "text": "Where is my pitch?",
+                "source": "Var är min plats?",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.items.0.a": {
+                "text": "Enter your pitch number here and the pitch is shown on the map. The number is in your booking confirmation.",
+                "source": "Skriv platsnumret här, så visas platsen på kartan. Numret står i din bokningsbekräftelse.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T10:59:12+00:00"
+            },
+            "pages.vanliga-fragor.items.1.q": {
+                "text": "When does the archipelago boat go to town?",
+                "source": "När går skärgårdsbåten till stan?",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.items.1.a": {
+                "text": "In summer the Hop-on hop-off boat runs between Dragsö and Karlskrona centre several times a day.",
+                "source": "Under sommaren går Hop-on Hop-off mellan Dragsö och Karlskrona centrum flera gånger om dagen.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T10:59:12+00:00"
+            },
+            "pages.vanliga-fragor.items.2.q": {
+                "text": "What should I bring to check-in?",
+                "source": "Vad ska jag ha med till incheckningen?",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.items.2.a": {
+                "text": "If you have a pitch, have your Camping Key Europe, Camping ID or other ID ready when you check in.",
+                "source": "Har du campingplats, ha Camping Key Europe, Camping-ID eller legitimation redo när du checkar in.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.items.3.q": {
+                "text": "When does everything have to be paid?",
+                "source": "När ska allt vara betalt?",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.items.3.a": {
+                "text": "For advance bookings the full amount is due no later than 30 days before arrival.",
+                "source": "Vid förhandsbokning betalas hela beloppet senast 30 dagar före ankomst.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.items.4.q": {
+                "text": "When can we check in and out?",
+                "source": "När kan vi checka in och ut?",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.items.4.a": {
+                "text": "Check-in from 15:00. Check-out by 13:00 from pitches and by 12:00 from cabins and rooms, or by 10:00 if you have added final cleaning.",
+                "source": "Incheckning från 15:00. Utcheckning senast 13:00 från campingplatser och 12:00 från stugor och rum, eller 10:00 om du har lagt till slutstädning.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.items.5.q": {
+                "text": "Can we bring a dog to the cabin?",
+                "source": "Får vi ta med hund i stugan?",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.items.5.a": {
+                "text": "In some cabins. Each cabin page says which under Pets.",
+                "source": "I vissa stugor. Under Husdjur på varje stugsida står vilka.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.items.6.q": {
+                "text": "Are sheets and towels included?",
+                "source": "Ingår lakan och handdukar?",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.items.6.a": {
+                "text": "No, but you can rent a set of sheets and a towel for SEK 160. Duvets and pillows are in the cabin.",
+                "source": "Nej, men du kan hyra ett set med lakan och handduk för 160 kr. Täcken och kuddar finns i stugan.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.items.7.q": {
+                "text": "How many cars can we have at the pitch?",
+                "source": "Hur många bilar får vi ha vid platsen?",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.items.7.a": {
+                "text": "One car per checked-in pitch or cabin, two per cabin in Världsarvsbyn and Örlogsbyn. Extra cars park in the guest car park outside the campsite.",
+                "source": "En bil per incheckad plats eller stuga, två per stuga i Världsarvsbyn och Örlogsbyn. Extra bilar står på gästparkeringen utanför campingområdet.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.items.8.q": {
+                "text": "Will our caravan fit?",
+                "source": "Får husvagnen plats?",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.items.8.a": {
+                "text": "Pitches vary in size. The orange zone is for smaller caravans and motorhomes. See Pitch sizes, or contact us and we will find the right pitch.",
+                "source": "Platserna varierar i storlek. Orange zon är för mindre husvagnar och husbilar. Se Platsstorlekar, eller kontakta oss så hittar vi rätt plats.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.items.9.q": {
+                "text": "Can we bring our own drinks to the sauna raft?",
+                "source": "Får vi ta med egen dryck till bastuflotten?",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.items.9.a": {
+                "text": "Yes, but no glass bottles in the tub or the sauna. There are plastic glasses to use.",
+                "source": "Ja, men inga glasflaskor i badet eller bastun. Det finns plastglas att använda.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.items.10.q": {
+                "text": "Can we cancel the sauna raft?",
+                "source": "Kan vi avboka bastuflotten?",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.items.10.a": {
+                "text": "Free cancellation up to 15 days before. From 14 days up to the day before you get 50% back (cancel by 16:00). After that, nothing is refunded.",
+                "source": "Fri avbokning fram till 15 dagar innan. Från 14 dagar och fram till dagen före får ni tillbaka 50 % (avboka senast kl. 16:00). Senare än så återbetalas inget.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.items.11.q": {
+                "text": "Which pitch have my friends booked?",
+                "source": "Vilken plats har mina vänner bokat?",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T16:53:47+00:00"
+            },
+            "pages.vanliga-fragor.items.11.a": {
+                "text": "Because of GDPR we can only give out information about your own booking, not anyone else’s. Ask your friends before check-in if you want to try to get pitches close to each other.",
+                "source": "Vi får inte lämna ut uppgifter om någon annans bokning, bara om din egen (GDPR). Fråga dina vänner innan ni checkar in om ni vill försöka få platser nära varandra.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T16:53:47+00:00"
+            },
+            "pages.vanliga-fragor.items.12.q": {
+                "text": "How do I get around by archipelago boat?",
+                "source": "Hur tar jag mig runt med skärgårdstrafiken?",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T16:53:47+00:00"
+            },
+            "pages.vanliga-fragor.items.12.a": {
+                "text": "There are several different routes, so it depends on where you are going. The easiest is to board at the Dragsö jetty and get off there again if you just want a trip around the archipelago. If you are going to Karlskrona centre, get off at Fisketorget.",
+                "source": "Det finns flera olika turer, så svaret beror på vart du ska. Enklast är att kliva på vid Dragsös brygga och kliva av där igen om du bara vill åka runt i skärgården. Ska du in till Karlskrona centrum kliver du av vid Fisketorget.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T16:53:47+00:00"
+            },
+            "pages.vanliga-fragor.items.13.q": {
+                "text": "Are there buses to Dragsö?",
+                "source": "Går det bussar till Dragsö?",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T16:53:47+00:00"
+            },
+            "pages.vanliga-fragor.items.13.a": {
+                "text": "No. The nearest bus stop is on the neighbouring island of Saltö, about a 15-minute walk from Dragsö.",
+                "source": "Nej. Närmaste busshållplats ligger på grannön Saltö, ungefär 15 minuters promenad från Dragsö.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T16:53:47+00:00"
+            },
+            "pages.vanliga-fragor.items.14.q": {
+                "text": "How do I get to Brändaholm?",
+                "source": "Hur tar jag mig till Brändaholm?",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T16:53:47+00:00"
+            },
+            "pages.vanliga-fragor.items.14.a": {
+                "text": "The easiest way is to walk – Brändaholm is right here on Dragsö. Don’t miss one of the most photographed places in Sweden!",
+                "source": "Enklast är att gå, Brändaholm ligger här på Dragsö. Missa inte en av Sveriges mest fotograferade platser!",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T17:00:51+00:00"
+            },
+            "pages.vanliga-fragor.items.15.q": {
+                "text": "Do I need to pre-order bread rolls?",
+                "source": "Måste jag förboka frallor?",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T16:53:47+00:00"
+            },
+            "pages.vanliga-fragor.items.15.a": {
+                "text": "No, in summer we don’t take pre-orders for bread rolls – it’s first come, first served. The rolls are sold in the Havsviken shop.",
+                "source": "Nej, på sommaren förbokar vi inte frallor, så det är först till kvarn som gäller. Frallorna säljs i Havsvikens butik.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T16:53:47+00:00"
+            },
+            "pages.vanliga-fragor.items.16.q": {
+                "text": "Where am I allowed to fish?",
+                "source": "Var får jag fiska?",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T16:53:47+00:00"
+            },
+            "pages.vanliga-fragor.items.16.a": {
+                "text": "Fishing in the sea is free, but not at the bathing areas on Dragsö. Remember that you may only keep one pike per day, and it must be between 40 and 75 cm long. Any other pike must go back into the sea.",
+                "source": "I havet är fisket fritt, men inte vid badplatserna på Dragsö. Tänk på att du bara får behålla en gädda per dag och att den ska vara mellan 40 och 75 cm lång. Andra gäddor ska tillbaka i havet.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T17:00:51+00:00"
+            },
+            "pages.vanliga-fragor.items.17.q": {
+                "text": "Can I bring my dog to the beach?",
+                "source": "Får hunden vara på badstranden?",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T16:53:47+00:00"
+            },
+            "pages.vanliga-fragor.items.17.a": {
+                "text": "Dogs are welcome at the bathing areas but must be kept on a lead and may not swim there. If your dog wants a swim, use the dog beach near the small bathing area in the northern part of the campsite – see the map.",
+                "source": "Hundar är välkomna på badplatserna men ska vara kopplade och får inte bada där. Vill hunden bada finns hundbadplatsen nära den lilla badplatsen på norra delen av campingen, se kartan.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T16:53:47+00:00"
+            },
+            "pages.vanliga-fragor.items.18.q": {
+                "text": "When can I drive into the site?",
+                "source": "Mellan vilka tider kan man köra in på området?",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T16:53:47+00:00"
+            },
+            "pages.vanliga-fragor.items.18.a": {
+                "text": "The barrier at the entrance is open 06:00–23:00. After 23:00 the barriers are locked.",
+                "source": "Bommen vid entrén är öppen 06:00–23:00. Efter 23:00 är bommarna låsta.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T16:53:47+00:00"
+            },
+            "pages.vanliga-fragor.items.19.q": {
+                "text": "Is there parking if we bring more than one car?",
+                "source": "Finns det parkering om vi har med oss mer än en bil?",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T16:53:47+00:00"
+            },
+            "pages.vanliga-fragor.items.19.a": {
+                "text": "Yes. Turn right just before reception, where there is a larger car park with parking for up to 24 hours. Read the signs carefully – the car park is run by Karlskrona Municipality.",
+                "source": "Ja. Sväng höger precis före receptionen, där finns en större parkering där du får stå upp till 24 timmar. Läs skyltarna noga, parkeringen sköts av Karlskrona kommun.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T16:53:47+00:00"
+            },
+            "pages.vanliga-fragor.items.20.q": {
+                "text": "Can I book the red pitches?",
+                "source": "Kan man boka de röda platserna?",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T16:53:47+00:00"
+            },
+            "pages.vanliga-fragor.items.20.a": {
+                "text": "No, the red pitches can’t be booked. They are given out when available, in order of arrival on the waiting list. If you want a red pitch, come to reception and put your name on the list.",
+                "source": "Nej, de röda platserna går inte att boka. De delas ut i mån av plats och i turordning. Vill du ha en röd plats, kom till receptionen och skriv upp dig på kölistan.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T16:53:47+00:00"
+            },
+            "pages.vanliga-fragor.items.21.q": {
+                "text": "Is there internet?",
+                "source": "Finns det internet?",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T16:53:47+00:00"
+            },
+            "pages.vanliga-fragor.items.21.a": {
+                "text": "Yes, free wifi covers almost the whole site: connect to Cloud Dragso FREE. We can’t guarantee that it works at your particular pitch. If it doesn’t reach you, you are welcome to sit in the dining room in the central service building.",
+                "source": "Ja, gratis wifi på nästan hela området: anslut till Cloud Dragso FREE. Vi kan inte lova att det fungerar på just din plats. Räcker det inte där är du välkommen att sitta i matsalen i det centrala servicehuset.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-05T00:29:33+00:00"
+            },
+            "pages.vanliga-fragor.items.22.q": {
+                "text": "Can I join the queue for the red pitches before I arrive?",
+                "source": "Kan jag ställa mig i kö för de röda platserna innan jag är på campingen?",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T16:53:47+00:00"
+            },
+            "pages.vanliga-fragor.items.22.a": {
+                "text": "No, you need to be on Dragsö and sign up at reception to get a red pitch.",
+                "source": "Nej, du måste vara på Dragsö och anmäla dig i receptionen för att få en röd plats.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T16:53:47+00:00"
+            },
+            "pages.vanliga-fragor.items.23.q": {
+                "text": "Do you have seasonal pitches?",
+                "source": "Har ni säsongsplatser?",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T16:53:47+00:00"
+            },
+            "pages.vanliga-fragor.items.23.a": {
+                "text": "Not at the moment, but there is a waiting list for seasonal pitches that you can join at reception. Welcome!",
+                "source": "Inte just nu, men det finns en kölista för säsongsplatser som du kan skriva upp dig på i receptionen. Välkommen!",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T16:53:47+00:00"
+            },
+            "pages.vanliga-fragor.items.24.q": {
+                "text": "Can I rent a boat on the same day?",
+                "source": "Kan jag hyra en båt samma dag?",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T16:53:47+00:00"
+            },
+            "pages.vanliga-fragor.items.24.a": {
+                "text": "No, rental boats must be booked no later than the day before.",
+                "source": "Nej, hyrbåtar måste bokas senast dagen innan.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T16:53:47+00:00"
+            },
+            "pages.vanliga-fragor.items.25.q": {
+                "text": "Can I stay an extra night at my pitch?",
+                "source": "Kan jag stanna en natt till på min plats?",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T16:53:47+00:00"
+            },
+            "pages.vanliga-fragor.items.25.a": {
+                "text": "It depends on whether the pitch is bookable, because then it may already be booked. Contact reception and they will help you see what is possible.",
+                "source": "Det beror på om platsen går att boka, för då kan den redan vara bokad. Kontakta receptionen så hjälper de dig att se vilka möjligheter som finns.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T16:53:47+00:00"
+            },
+            "pages.vanliga-fragor.items.26.q": {
+                "text": "Can I take my bike on the archipelago boat?",
+                "source": "Får jag ta med cykel på skärgårdsbåten?",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T16:53:47+00:00"
+            },
+            "pages.vanliga-fragor.items.26.a": {
+                "text": "The number of bikes that fit varies between boats and departures, and the crew always decide whether a bike can be carried safely. So we can’t guarantee room for your bike.",
+                "source": "Hur många cyklar som får plats varierar mellan båtar och turer, och personalen ombord avgör alltid om cykeln kan följa med på ett säkert sätt. Vi kan därför inte lova att cykeln får plats.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T16:53:47+00:00"
+            },
+            "pages.vanliga-fragor.items.27.q": {
+                "text": "Do I need a Camping ID?",
+                "source": "Måste jag ha Camping-ID?",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T16:53:47+00:00"
+            },
+            "pages.vanliga-fragor.items.27.a": {
+                "text": "Yes, everyone who checks in with us on Dragsö needs a Camping ID. It is free and arranged when you check in, but you must bring valid photo ID.",
+                "source": "Ja, alla som checkar in hos oss på Dragsö behöver ett Camping-ID. Det kostar inget och ordnas när du checkar in, men du måste ha giltig legitimation med dig.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T16:53:47+00:00"
+            },
+            "pages.vanliga-fragor.items.28.q": {
+                "text": "How much is the boat into town?",
+                "source": "Vad kostar båten in till stan?",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T16:53:47+00:00"
+            },
+            "pages.vanliga-fragor.items.28.a": {
+                "text": "A trip between Dragsö and Karlskrona centre costs SEK 32 for adults (2026).",
+                "source": "En resa mellan Dragsö och Karlskrona centrum kostar 32 kr för vuxen (2026).",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T16:53:47+00:00"
+            },
+            "pages.vanliga-fragor.items.29.q": {
+                "text": "Can I pay with Swish?",
+                "source": "Kan man betala med Swish?",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T16:53:47+00:00"
+            },
+            "pages.vanliga-fragor.items.29.a": {
+                "text": "No, at reception we only take cards or cash. There are two exceptions: if you book late and arrive after reception has closed, you can pay with Swish by arrangement with reception, and some outdoor activities can be paid with Swish in the low season, when reception is not staffed.",
+                "source": "Nej, i receptionen tar vi bara kort eller kontanter. Det finns två undantag: har du bokat sent och kommer efter att receptionen har stängt kan du betala med Swish efter överenskommelse med receptionen, och vissa utomhusaktiviteter går att betala med Swish under lågsäsong, när receptionen inte är bemannad.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T17:03:28+00:00"
+            }
+        },
+        "de": {
+            "pages.vanliga-fragor.title": {
+                "text": "Häufige Fragen",
+                "source": "Vanliga frågor",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.seoTitle": {
+                "text": "Häufige Fragen – Dragsö Camping & Hütten in Karlskrona",
+                "source": "Vanliga frågor – Dragsö Camping & Stugby i Karlskrona",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.summary": {
+                "text": "Antworten auf die häufigsten Fragen: wo Ihr Platz ist, wann das Boot fährt, An- und Abreise, Haustiere, Autos und das Saunafloß.",
+                "source": "Svar på det gäster oftast frågar: var platsen ligger, när båten går, in- och utcheckning, husdjur, bilar och bastuflotten.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.lead": {
+                "text": "Was Gäste die Rezeption am häufigsten fragen, an einem Ort.",
+                "source": "Det gäster oftast frågar receptionen om, samlat på ett ställe.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.search.label": {
+                "text": "Fragen durchsuchen",
+                "source": "Sök bland frågorna",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.search.note": {
+                "text": "z. B. Hund, Boot, stornieren",
+                "source": "t.ex. hund, båt, avboka",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.search.text": {
+                "text": "Keine Frage passt zu Ihrer Suche.",
+                "source": "Ingen fråga matchar det du sökte på.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.search.sub": {
+                "text": "Alle Fragen anzeigen",
+                "source": "Visa alla frågor",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.place.eyebrow": {
+                "text": "Die häufigste Frage",
+                "source": "Vanligaste frågan",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.place.title": {
+                "text": "Wo ist mein Platz?",
+                "source": "Var är min plats?",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.place.label": {
+                "text": "Platznummer",
+                "source": "Platsnummer",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.place.sub": {
+                "text": "Auf der Karte zeigen",
+                "source": "Visa på kartan",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.place.note": {
+                "text": "Die Nummer steht in Ihrer Buchungsbestätigung.",
+                "source": "Numret står i din bokningsbekräftelse.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.boat.title": {
+                "text": "Wann fährt das Schärenboot?",
+                "source": "När går skärgårdsbåten?",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.topics.0.title": {
+                "text": "Vor Ort",
+                "source": "På plats",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.topics.1.title": {
+                "text": "Buchen und bezahlen",
+                "source": "Boka och betala",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.topics.2.title": {
+                "text": "Hütten und Zimmer",
+                "source": "Stugor och rum",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.topics.3.title": {
+                "text": "Camping",
+                "source": "Camping",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.topics.4.title": {
+                "text": "Aktivitäten",
+                "source": "Aktiviteter",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.label": {
+                "text": "Alle Fragen",
+                "source": "Alla frågor",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.note": {
+                "text": "Von der Seite",
+                "source": "Från sidan",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.items.0.q": {
+                "text": "Wo ist mein Platz?",
+                "source": "Var är min plats?",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.items.0.a": {
+                "text": "Geben Sie hier Ihre Platznummer ein, dann wird der Platz auf der Karte angezeigt. Die Nummer steht in Ihrer Buchungsbestätigung.",
+                "source": "Skriv platsnumret här, så visas platsen på kartan. Numret står i din bokningsbekräftelse.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T10:59:12+00:00"
+            },
+            "pages.vanliga-fragor.items.1.q": {
+                "text": "Wann fährt das Schärenboot in die Stadt?",
+                "source": "När går skärgårdsbåten till stan?",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.items.1.a": {
+                "text": "Im Sommer fährt das Hop-on-Hop-off-Boot mehrmals täglich zwischen Dragsö und dem Zentrum von Karlskrona.",
+                "source": "Under sommaren går Hop-on Hop-off mellan Dragsö och Karlskrona centrum flera gånger om dagen.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T10:59:12+00:00"
+            },
+            "pages.vanliga-fragor.items.2.q": {
+                "text": "Was brauche ich beim Check-in?",
+                "source": "Vad ska jag ha med till incheckningen?",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.items.2.a": {
+                "text": "Mit Stellplatz: Halten Sie beim Check-in Camping Key Europe, Camping-ID oder einen Ausweis bereit.",
+                "source": "Har du campingplats, ha Camping Key Europe, Camping-ID eller legitimation redo när du checkar in.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.items.3.q": {
+                "text": "Wann muss alles bezahlt sein?",
+                "source": "När ska allt vara betalt?",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.items.3.a": {
+                "text": "Bei Vorausbuchung ist der gesamte Betrag spätestens 30 Tage vor Ankunft fällig.",
+                "source": "Vid förhandsbokning betalas hela beloppet senast 30 dagar före ankomst.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.items.4.q": {
+                "text": "Wann können wir an- und abreisen?",
+                "source": "När kan vi checka in och ut?",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.items.4.a": {
+                "text": "Check-in ab 15:00. Check-out bis 13:00 von Stellplätzen und bis 12:00 von Hütten und Zimmern, oder bis 10:00, wenn Sie die Endreinigung dazugebucht haben.",
+                "source": "Incheckning från 15:00. Utcheckning senast 13:00 från campingplatser och 12:00 från stugor och rum, eller 10:00 om du har lagt till slutstädning.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.items.5.q": {
+                "text": "Dürfen wir einen Hund in die Hütte mitbringen?",
+                "source": "Får vi ta med hund i stugan?",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.items.5.a": {
+                "text": "In manchen Hütten. Auf jeder Hüttenseite steht unter Haustiere, in welchen.",
+                "source": "I vissa stugor. Under Husdjur på varje stugsida står vilka.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.items.6.q": {
+                "text": "Sind Bettwäsche und Handtücher inbegriffen?",
+                "source": "Ingår lakan och handdukar?",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.items.6.a": {
+                "text": "Nein, aber Sie können ein Set aus Bettwäsche und Handtuch für 160 SEK mieten. Decken und Kissen sind in der Hütte.",
+                "source": "Nej, men du kan hyra ett set med lakan och handduk för 160 kr. Täcken och kuddar finns i stugan.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.items.7.q": {
+                "text": "Wie viele Autos dürfen wir am Platz haben?",
+                "source": "Hur många bilar får vi ha vid platsen?",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.items.7.a": {
+                "text": "Ein Auto pro eingechecktem Platz oder Hütte, zwei pro Hütte in Världsarvsbyn und Örlogsbyn. Weitere Autos parken auf dem Gästeparkplatz außerhalb des Campingplatzes.",
+                "source": "En bil per incheckad plats eller stuga, två per stuga i Världsarvsbyn och Örlogsbyn. Extra bilar står på gästparkeringen utanför campingområdet.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.items.8.q": {
+                "text": "Passt unser Wohnwagen?",
+                "source": "Får husvagnen plats?",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.items.8.a": {
+                "text": "Die Plätze sind unterschiedlich groß. Die orange Zone ist für kleinere Wohnwagen und Wohnmobile. Siehe Platzgrößen, oder kontaktieren Sie uns, dann finden wir den passenden Platz.",
+                "source": "Platserna varierar i storlek. Orange zon är för mindre husvagnar och husbilar. Se Platsstorlekar, eller kontakta oss så hittar vi rätt plats.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.items.9.q": {
+                "text": "Dürfen wir eigene Getränke aufs Saunafloß mitbringen?",
+                "source": "Får vi ta med egen dryck till bastuflotten?",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.items.9.a": {
+                "text": "Ja, aber keine Glasflaschen im Zuber oder in der Sauna. Es gibt Plastikbecher.",
+                "source": "Ja, men inga glasflaskor i badet eller bastun. Det finns plastglas att använda.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.items.10.q": {
+                "text": "Können wir das Saunafloß stornieren?",
+                "source": "Kan vi avboka bastuflotten?",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.items.10.a": {
+                "text": "Kostenlose Stornierung bis 15 Tage vorher. Ab 14 Tagen bis zum Vortag erhalten Sie 50 % zurück (Stornierung bis 16:00). Danach wird nichts erstattet.",
+                "source": "Fri avbokning fram till 15 dagar innan. Från 14 dagar och fram till dagen före får ni tillbaka 50 % (avboka senast kl. 16:00). Senare än så återbetalas inget.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T23:43:01+00:00"
+            },
+            "pages.vanliga-fragor.items.11.q": {
+                "text": "Welchen Platz haben meine Freunde gebucht?",
+                "source": "Vilken plats har mina vänner bokat?",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T16:53:47+00:00"
+            },
+            "pages.vanliga-fragor.items.11.a": {
+                "text": "Wegen der DSGVO dürfen wir nur Auskunft über Ihre eigene Buchung geben, nicht über die anderer. Fragen Sie Ihre Freunde vor dem Check-in, wenn Sie versuchen möchten, Plätze nahe beieinander zu bekommen.",
+                "source": "Vi får inte lämna ut uppgifter om någon annans bokning, bara om din egen (GDPR). Fråga dina vänner innan ni checkar in om ni vill försöka få platser nära varandra.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T16:53:47+00:00"
+            },
+            "pages.vanliga-fragor.items.12.q": {
+                "text": "Wie komme ich mit den Schärenbooten herum?",
+                "source": "Hur tar jag mig runt med skärgårdstrafiken?",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T16:53:47+00:00"
+            },
+            "pages.vanliga-fragor.items.12.a": {
+                "text": "Es gibt mehrere Routen, daher hängt es davon ab, wohin Sie möchten. Am einfachsten steigen Sie am Steg von Dragsö ein und dort wieder aus, wenn Sie nur eine Runde durch die Schären fahren möchten. Ins Zentrum von Karlskrona steigen Sie am Fisketorget aus.",
+                "source": "Det finns flera olika turer, så svaret beror på vart du ska. Enklast är att kliva på vid Dragsös brygga och kliva av där igen om du bara vill åka runt i skärgården. Ska du in till Karlskrona centrum kliver du av vid Fisketorget.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T16:53:47+00:00"
+            },
+            "pages.vanliga-fragor.items.13.q": {
+                "text": "Fahren Busse nach Dragsö?",
+                "source": "Går det bussar till Dragsö?",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T16:53:47+00:00"
+            },
+            "pages.vanliga-fragor.items.13.a": {
+                "text": "Nein. Die nächste Bushaltestelle liegt auf der Nachbarinsel Saltö, etwa 15 Gehminuten von Dragsö entfernt.",
+                "source": "Nej. Närmaste busshållplats ligger på grannön Saltö, ungefär 15 minuters promenad från Dragsö.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T16:53:47+00:00"
+            },
+            "pages.vanliga-fragor.items.14.q": {
+                "text": "Wie komme ich nach Brändaholm?",
+                "source": "Hur tar jag mig till Brändaholm?",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T16:53:47+00:00"
+            },
+            "pages.vanliga-fragor.items.14.a": {
+                "text": "Am einfachsten zu Fuß – Brändaholm liegt hier auf Dragsö. Verpassen Sie nicht einen der meistfotografierten Orte Schwedens!",
+                "source": "Enklast är att gå, Brändaholm ligger här på Dragsö. Missa inte en av Sveriges mest fotograferade platser!",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T17:00:51+00:00"
+            },
+            "pages.vanliga-fragor.items.15.q": {
+                "text": "Muss ich Brötchen vorbestellen?",
+                "source": "Måste jag förboka frallor?",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T16:53:47+00:00"
+            },
+            "pages.vanliga-fragor.items.15.a": {
+                "text": "Nein, im Sommer nehmen wir keine Vorbestellungen für Brötchen an – wer zuerst kommt, mahlt zuerst. Die Brötchen gibt es im Laden Havsviken.",
+                "source": "Nej, på sommaren förbokar vi inte frallor, så det är först till kvarn som gäller. Frallorna säljs i Havsvikens butik.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T16:53:47+00:00"
+            },
+            "pages.vanliga-fragor.items.16.q": {
+                "text": "Wo darf ich angeln?",
+                "source": "Var får jag fiska?",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T16:53:47+00:00"
+            },
+            "pages.vanliga-fragor.items.16.a": {
+                "text": "Im Meer ist das Angeln frei, aber nicht an den Badestellen auf Dragsö. Denken Sie daran: Sie dürfen nur einen Hecht pro Tag behalten, und er muss zwischen 40 und 75 cm lang sein. Andere Hechte müssen zurück ins Meer.",
+                "source": "I havet är fisket fritt, men inte vid badplatserna på Dragsö. Tänk på att du bara får behålla en gädda per dag och att den ska vara mellan 40 och 75 cm lång. Andra gäddor ska tillbaka i havet.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T17:00:51+00:00"
+            },
+            "pages.vanliga-fragor.items.17.q": {
+                "text": "Darf mein Hund an den Badestrand?",
+                "source": "Får hunden vara på badstranden?",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T16:53:47+00:00"
+            },
+            "pages.vanliga-fragor.items.17.a": {
+                "text": "Hunde sind an den Badestellen willkommen, müssen aber angeleint sein und dürfen dort nicht baden. Zum Baden gibt es den Hundestrand bei der kleinen Badestelle im Norden des Campingplatzes – siehe Karte.",
+                "source": "Hundar är välkomna på badplatserna men ska vara kopplade och får inte bada där. Vill hunden bada finns hundbadplatsen nära den lilla badplatsen på norra delen av campingen, se kartan.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T16:53:47+00:00"
+            },
+            "pages.vanliga-fragor.items.18.q": {
+                "text": "Wann kann man auf das Gelände fahren?",
+                "source": "Mellan vilka tider kan man köra in på området?",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T16:53:47+00:00"
+            },
+            "pages.vanliga-fragor.items.18.a": {
+                "text": "Die Schranke an der Einfahrt ist von 06:00 bis 23:00 Uhr geöffnet. Nach 23:00 Uhr sind die Schranken geschlossen.",
+                "source": "Bommen vid entrén är öppen 06:00–23:00. Efter 23:00 är bommarna låsta.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T16:53:47+00:00"
+            },
+            "pages.vanliga-fragor.items.19.q": {
+                "text": "Gibt es Parkplätze, wenn wir mehr als ein Auto dabeihaben?",
+                "source": "Finns det parkering om vi har med oss mer än en bil?",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T16:53:47+00:00"
+            },
+            "pages.vanliga-fragor.items.19.a": {
+                "text": "Ja. Biegen Sie kurz vor der Rezeption rechts ab, dort gibt es einen größeren Parkplatz, auf dem Sie bis zu 24 Stunden parken dürfen. Beachten Sie die Schilder – der Parkplatz wird von der Gemeinde Karlskrona betrieben.",
+                "source": "Ja. Sväng höger precis före receptionen, där finns en större parkering där du får stå upp till 24 timmar. Läs skyltarna noga, parkeringen sköts av Karlskrona kommun.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T16:53:47+00:00"
+            },
+            "pages.vanliga-fragor.items.20.q": {
+                "text": "Kann man die roten Plätze buchen?",
+                "source": "Kan man boka de röda platserna?",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T16:53:47+00:00"
+            },
+            "pages.vanliga-fragor.items.20.a": {
+                "text": "Nein, die roten Plätze sind nicht buchbar. Sie werden je nach Verfügbarkeit in der Reihenfolge der Warteliste vergeben. Wenn Sie einen roten Platz möchten, tragen Sie sich an der Rezeption in die Warteliste ein.",
+                "source": "Nej, de röda platserna går inte att boka. De delas ut i mån av plats och i turordning. Vill du ha en röd plats, kom till receptionen och skriv upp dig på kölistan.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T16:53:47+00:00"
+            },
+            "pages.vanliga-fragor.items.21.q": {
+                "text": "Gibt es Internet?",
+                "source": "Finns det internet?",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T16:53:47+00:00"
+            },
+            "pages.vanliga-fragor.items.21.a": {
+                "text": "Ja, kostenloses WLAN auf fast dem ganzen Gelände: Verbinden Sie sich mit Cloud Dragso FREE. Wir können nicht versprechen, dass es auf Ihrem Platz funktioniert. Reicht es dort nicht, sind Sie im Speisesaal des zentralen Servicegebäudes willkommen.",
+                "source": "Ja, gratis wifi på nästan hela området: anslut till Cloud Dragso FREE. Vi kan inte lova att det fungerar på just din plats. Räcker det inte där är du välkommen att sitta i matsalen i det centrala servicehuset.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-05T00:29:33+00:00"
+            },
+            "pages.vanliga-fragor.items.22.q": {
+                "text": "Kann ich mich für die roten Plätze anmelden, bevor ich auf dem Campingplatz bin?",
+                "source": "Kan jag ställa mig i kö för de röda platserna innan jag är på campingen?",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T16:53:47+00:00"
+            },
+            "pages.vanliga-fragor.items.22.a": {
+                "text": "Nein, Sie müssen auf Dragsö sein und sich an der Rezeption anmelden, um einen roten Platz zu bekommen.",
+                "source": "Nej, du måste vara på Dragsö och anmäla dig i receptionen för att få en röd plats.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T16:53:47+00:00"
+            },
+            "pages.vanliga-fragor.items.23.q": {
+                "text": "Haben Sie Saisonplätze?",
+                "source": "Har ni säsongsplatser?",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T16:53:47+00:00"
+            },
+            "pages.vanliga-fragor.items.23.a": {
+                "text": "Derzeit nicht, aber es gibt eine Warteliste für Saisonplätze, in die Sie sich an der Rezeption eintragen können. Willkommen!",
+                "source": "Inte just nu, men det finns en kölista för säsongsplatser som du kan skriva upp dig på i receptionen. Välkommen!",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T16:53:47+00:00"
+            },
+            "pages.vanliga-fragor.items.24.q": {
+                "text": "Kann ich am selben Tag ein Boot mieten?",
+                "source": "Kan jag hyra en båt samma dag?",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T16:53:47+00:00"
+            },
+            "pages.vanliga-fragor.items.24.a": {
+                "text": "Nein, Mietboote müssen spätestens am Vortag gebucht werden.",
+                "source": "Nej, hyrbåtar måste bokas senast dagen innan.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T16:53:47+00:00"
+            },
+            "pages.vanliga-fragor.items.25.q": {
+                "text": "Kann ich eine Nacht länger auf meinem Platz bleiben?",
+                "source": "Kan jag stanna en natt till på min plats?",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T16:53:47+00:00"
+            },
+            "pages.vanliga-fragor.items.25.a": {
+                "text": "Das hängt davon ab, ob der Platz buchbar ist, denn dann kann er bereits gebucht sein. Wenden Sie sich an die Rezeption, dort hilft man Ihnen gern weiter.",
+                "source": "Det beror på om platsen går att boka, för då kan den redan vara bokad. Kontakta receptionen så hjälper de dig att se vilka möjligheter som finns.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T16:53:47+00:00"
+            },
+            "pages.vanliga-fragor.items.26.q": {
+                "text": "Darf ich mein Fahrrad auf das Schärenboot mitnehmen?",
+                "source": "Får jag ta med cykel på skärgårdsbåten?",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T16:53:47+00:00"
+            },
+            "pages.vanliga-fragor.items.26.a": {
+                "text": "Wie viele Fahrräder Platz haben, ist je nach Boot und Abfahrt unterschiedlich, und die Besatzung entscheidet immer, ob ein Fahrrad sicher mitgenommen werden kann. Wir können daher keinen Platz für Ihr Fahrrad garantieren.",
+                "source": "Hur många cyklar som får plats varierar mellan båtar och turer, och personalen ombord avgör alltid om cykeln kan följa med på ett säkert sätt. Vi kan därför inte lova att cykeln får plats.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T16:53:47+00:00"
+            },
+            "pages.vanliga-fragor.items.27.q": {
+                "text": "Brauche ich eine Camping-ID?",
+                "source": "Måste jag ha Camping-ID?",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T16:53:47+00:00"
+            },
+            "pages.vanliga-fragor.items.27.a": {
+                "text": "Ja, alle, die bei uns auf Dragsö einchecken, brauchen eine Camping-ID. Sie ist kostenlos und wird beim Check-in ausgestellt, Sie müssen aber einen gültigen Ausweis dabeihaben.",
+                "source": "Ja, alla som checkar in hos oss på Dragsö behöver ett Camping-ID. Det kostar inget och ordnas när du checkar in, men du måste ha giltig legitimation med dig.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T16:53:47+00:00"
+            },
+            "pages.vanliga-fragor.items.28.q": {
+                "text": "Was kostet das Boot in die Stadt?",
+                "source": "Vad kostar båten in till stan?",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T16:53:47+00:00"
+            },
+            "pages.vanliga-fragor.items.28.a": {
+                "text": "Eine Fahrt zwischen Dragsö und dem Zentrum von Karlskrona kostet 32 SEK für Erwachsene (2026).",
+                "source": "En resa mellan Dragsö och Karlskrona centrum kostar 32 kr för vuxen (2026).",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T16:53:47+00:00"
+            },
+            "pages.vanliga-fragor.items.29.q": {
+                "text": "Kann man mit Swish bezahlen?",
+                "source": "Kan man betala med Swish?",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T16:53:47+00:00"
+            },
+            "pages.vanliga-fragor.items.29.a": {
+                "text": "Nein, an der Rezeption nehmen wir nur Karte oder Bargeld. Es gibt zwei Ausnahmen: Wenn Sie spät buchen und nach Schließung der Rezeption ankommen, können Sie nach Absprache mit der Rezeption mit Swish bezahlen, und einige Aktivitäten im Freien können in der Nebensaison, wenn die Rezeption nicht besetzt ist, mit Swish bezahlt werden.",
+                "source": "Nej, i receptionen tar vi bara kort eller kontanter. Det finns två undantag: har du bokat sent och kommer efter att receptionen har stängt kan du betala med Swish efter överenskommelse med receptionen, och vissa utomhusaktiviteter går att betala med Swish under lågsäsong, när receptionen inte är bemannad.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T17:03:28+00:00"
+            }
+        }
+    }
+}

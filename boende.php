@@ -185,6 +185,7 @@ $zoner = (array)dr_get('pages.camping.zones.list');
         echo implode(' · ', array_map(fn($pg) => '<a href="' . h(dr_url((string)$pg)) . '">' . dr_crumb_name((string)$pg) . '</a>', $l)); ?></p>
     </div>
   </section>
+  <?php $fragorPath = "$p.faq"; require __DIR__ . '/includes/partials/fragor.php'; ?>
   <?php require __DIR__ . '/includes/partials/mer.php'; ?>
 </main>
 <?php require __DIR__ . '/includes/partials/footer.php'; ?>

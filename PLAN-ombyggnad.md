@@ -239,7 +239,7 @@ adresser) är obesvarade (QR-koderna fixas efteråt, Mattias 2026-12-05). Andrea
 sidorna sparas så att det går att ångra: innehållet ligger kvar i pages.<sida>, kopia i `tools/sparade-sidor/<sida>.json`, sidfilen blir
 `includes/samlad.php` via DR_SAMLAD. Gjort: Grupper och företag (2026-12-04), Inför ankomst samlad på På plats (2026-12-05), Uthyrning
 (2026-12-05), steg 1 = A (2026-12-05, `tools/farre-sidor-1.php`), steg 2 = B och wifi (`tools/farre-sidor-2.php`), steg 3 = Camping efter
-Claude Design (`tools/camping-in.php`). Kvar av förslaget: C (korta svar som frågeblock) och QR-koderna (qr-langa).
+Claude Design (`tools/camping-in.php`). C (frågeblock) gjort 2026-12-05 (`tools/fragor-block-in.php`). Kvar: QR-koderna (qr-langa).
 Andreas 2026-12-04: Priser camping står kvar som egen sida (många klick, han har sökmotoroptimerat den), utan länk från huvudsidan.
 Uthyrningen (2026-12-05): en sida enligt Claude Design-förslaget (kajak, kanot, SUP, trampbåt, vattencykel, cykel; motorbåt och
 bastuflotte med i listan men kvar som egna sidor). Väntar på Andreas svar på /flytt (uthyrning-*, havskajak, fiskepaket-extra).
@@ -505,4 +505,10 @@ pekas om. Efteråt: `tools/flyttlista.py --fran-json` (KEEP/QR/ERSATT), `tools/o
   per hundraserie, ?plats=/?langd= fyller i), för- och eftersäsong (förbokningsbara nummer, förtältsregeln), Mer om camping som fälls
   ut. Platsstorlekar och För- och eftersäsong → #platsstorlekar och #for-eftersasong. Kopior av alla sammanslagna sidor i
   tools/sparade-sidor/. Skarpt vid bytet: kör farre-sidor-1, farre-sidor-2 och camping-in.
+- 2026-12-05: Frågeblock (Färre sidor C, `tools/fragor-block-in.php`, lokalt och testsidan): 21 frågor flyttade från Vanliga frågors
+  egen lista till sin sida, frågeblock (avsnitt fq-<sida>) på Bokningsregler, Bastuflotte, Sportfiske, Motorbåt, Restaurang och
+  butik, Ordningsregler, Obokningsbara platser och Städning, och pages.<sida>.faq (`includes/partials/fragor.php`) på Camping,
+  På plats, Hitta hit och Bo hos oss. Nya: "Kan jag avboka?" och "När ska stugan vara städad?"; "Får husvagnen plats?" pekar på
+  sökningen på Camping. Vanliga frågor samlar allt (också Uthyrnings frågor); kvar i egen lista: 9 (platsen, båten, utan sida).
+  Kopia av sidan före i tools/sparade-sidor/vanliga-fragor.json. Skarpt vid bytet: kör skriptet.
 

@@ -172,6 +172,8 @@ $ankare = fn(string $id, string $path) => '<p class="eyebrow camp-ankare"><a hre
     </div>
   </section>
 
+  <?php $fragorPath = "$p.faq"; require __DIR__ . '/includes/partials/fragor.php'; ?>
+
   <?php $mer = (array)dr_get("$p.more"); if (!empty($mer['sections'])): ?>
   <section class="camp-mer" id="mer">
     <details<?= $edit ? ' open' : '' ?>>

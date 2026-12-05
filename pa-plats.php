@@ -271,6 +271,7 @@ $ikoner = [
       </section>
     </div>
   </div>
+  <?php $fragorPath = "$p.faq"; require __DIR__ . '/includes/partials/fragor.php'; ?>
 </main>
 <?php require __DIR__ . '/includes/partials/footer.php'; ?>
 <?php if ($nastaBat[0] || $nastaBat[1]): ?><script src="<?= h(dr_asset('/assets/js/batar.js')) ?>" defer></script><?php endif; ?>

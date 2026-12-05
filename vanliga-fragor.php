@@ -20,6 +20,8 @@ foreach ((array)dr_get('pages') as $namn => $sidan) {
   if ($namn === 'vanliga-fragor' || !is_array($sidan) || !in_array((string)$namn, dr_pages(), true)) continue;
   foreach ((array)($sidan['sections'] ?? []) as $si => $b) if (($b['type'] ?? '') === 'fragor')
     foreach ((array)($b['items'] ?? []) as $fi => $f) $fragor[] = ["pages.$namn.sections.$si.items.$fi", (string)$namn, (string)($f['topic'] ?? '')];
+  // De egna sidorna (Camping, På plats …) har frågorna i pages.<sida>.faq (includes/partials/fragor.php, 2026-12-05).
+  foreach ((array)($sidan['faq']['items'] ?? []) as $fi => $f) $fragor[] = ["pages.$namn.faq.items.$fi", (string)$namn, (string)($f['topic'] ?? '')];
 }
 $fragor = array_map(fn($x) => in_array($x[2], $amnesId, true) ? $x : [$x[0], $x[1], (string)end($amnesId)], $fragor);
 $bat = (array)dr_get('pages.pa-plats.boat');

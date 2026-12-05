@@ -55,6 +55,7 @@ $map = 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode('Drags√
       </div>
     </div>
   </div>
+  <?php $fragorPath = "$p.faq"; require __DIR__ . '/includes/partials/fragor.php'; ?>
 </main>
 <?php require __DIR__ . '/includes/partials/footer.php'; ?>
 </body>
