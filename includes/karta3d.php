@@ -19,7 +19,7 @@ function dr_karta3d_cfg(): array {
   if ($cfg !== null) return $cfg;
   $user = null;
   $csrf = null;
-  if (isset($_COOKIE[config()['session_name']]) && !headers_sent()) {
+  if (login_cookie_present() && !headers_sent()) {
     start_session();
     $user = current_user();
     if ($user) $csrf = csrf_token();

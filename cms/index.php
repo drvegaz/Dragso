@@ -46,7 +46,12 @@ $logo = $c['logo'] ? '<img src="../' . h($c['logo']) . '" alt="' . h($c['site_na
   .err{color:#B91C1C;font-size:14px;min-height:21px;margin:12px 0 0}
   .err.ok,.ok{color:#166534;font-size:14px;margin:12px 0 0}
   .help{display:block;margin-top:8px;font-size:14px;color:var(--accent)}
+  .minns{display:flex;align-items:center;gap:10px;font-weight:400;margin:-4px 0 18px;cursor:pointer}
+  .minns input{width:20px;height:20px;margin:0;accent-color:var(--accent);flex:none}
 </style>
+<?php if ($siteCss = login_css()): // Webbplatsens egen stil (cms/site/login.css, 1.28) ?>
+<style><?= $siteCss ?></style>
+<?php endif ?>
 </head>
 <body>
 <form id="login" data-view="login" hidden>
@@ -56,6 +61,9 @@ $logo = $c['logo'] ? '<img src="../' . h($c['logo']) . '" alt="' . h($c['site_na
   <input id="u" name="user" autocomplete="username" required>
   <label for="p">Lösenord</label>
   <input id="p" name="password" type="password" autocomplete="current-password" required>
+<?php if ((int)$c['remember_days'] > 0): ?>
+  <label class="minns"><input type="checkbox" name="remember" value="1"> Kom ihåg mig i <?= (int)$c['remember_days'] ?> dagar</label>
+<?php endif ?>
   <button>Logga in</button>
   <p class="err" role="alert"></p>
   <a class="help" href="#" data-go="forgot">Glömt lösenord?</a>
@@ -143,7 +151,7 @@ function samePasswords(f) {
 }
 
 handle('login', async (f) => {
-  const d = await post('login', { user: f.user.value, password: f.password.value });
+  const d = await post('login', { user: f.user.value, password: f.password.value, remember: !!(f.remember && f.remember.checked) });
   if (d.mustChange) { csrf = d.csrf; show('change'); return; }
   location.href = editUrl();
 });

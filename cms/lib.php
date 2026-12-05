@@ -37,6 +37,8 @@ const CONFIG_DEFAULTS = [
   'timezone' => 'Europe/Stockholm',
   'session_name' => 'cms',
   'session_idle_minutes' => 120,
+  // "Kom ihåg mig" i inloggningen (1.28): så många dagar loggas man in av sig själv. 0 = ingen ruta.
+  'remember_days' => 30,
   'users' => [],
   'mail_from' => '',
   'smtp' => null,
@@ -467,7 +469,96 @@ function start_session(): void {
   session_start();
   $idle = config()['session_idle_minutes'] * 60;
   if (isset($_SESSION['user']) && time() - ($_SESSION['seen'] ?? 0) > $idle) $_SESSION = [];
+  // Kom ihåg mig (1.28): utan inloggad session loggar en giltig kaka in användaren igen.
+  if (!isset($_SESSION['user']) && ($user = remember_use()) !== null) {
+    session_regenerate_id(true);
+    $_SESSION = ['user' => $user, 'must_change' => false];
+  }
   $_SESSION['seen'] = time();
+}
+
+// Har webbläsaren någon av CMS:ets kakor (sessionen eller Kom ihåg mig)? Sidor som bara vill veta om en redaktör
+// tittar läser sessionen bara då, så att besökare aldrig får någon kaka.
+function login_cookie_present(): bool {
+  return isset($_COOKIE[config()['session_name']]) || isset($_COOKIE[remember_cookie_name()]);
+}
+
+// ---- Kom ihåg mig (1.28) ----
+// Kakan <session_name>_minns = "<id>.<nyckel>" (slumpade). storage/minns.json har bara nyckelns hash:
+// {id: {user, hash, expires, created}}. Nyckeln slutar gälla vid utloggning, nytt lösenord, borttagen användare
+// och efter remember_days. Den byts inte vid varje användning (parallella anrop skulle annars logga ut varandra).
+
+const REMEMBER_STATE = STORAGE_DIR . '/minns.json';
+
+function remember_cookie_name(): string {
+  return config()['session_name'] . '_minns';
+}
+
+function remember_cookie(string $value, int $expires): void {
+  if ($expires < time()) unset($_COOKIE[remember_cookie_name()]); else $_COOKIE[remember_cookie_name()] = $value;
+  if (headers_sent()) return;
+  $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https';
+  // Lax (inte Strict som sessionen): en länk till CMS:et från e-posten ska också logga in. Skrivande anrop kräver
+  // ändå CSRF-token.
+  setcookie(remember_cookie_name(), $value, ['expires' => $expires, 'path' => '/', 'secure' => $https, 'httponly' => true, 'samesite' => 'Lax']);
+}
+
+// Läser och ändrar minns.json under lås. $fn får listan och returnerar den nya (eller null = oförändrad).
+function remember_update(callable $fn) {
+  if (!is_dir(STORAGE_DIR)) mkdir(STORAGE_DIR, 0775, true);
+  $fp = fopen(REMEMBER_STATE . '.lock', 'c');
+  flock($fp, LOCK_EX);
+  try {
+    $las = is_file(REMEMBER_STATE) ? (json_decode((string)file_get_contents(REMEMBER_STATE), true) ?: []) : [];
+    $all = array_filter($las, fn($t) => is_array($t) && ($t['expires'] ?? 0) > time());
+    $ut = null;
+    $ny = $fn($all, $ut) ?? (count($all) < count($las) ? $all : null);   // utgångna rensas när de hittas
+    if ($ny !== null) atomic_write(REMEMBER_STATE, json_encode((object)$ny, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+    return $ut ?? null;
+  } finally {
+    flock($fp, LOCK_UN);
+    fclose($fp);
+  }
+}
+
+// Efter inloggning med rutan ikryssad: ny nyckel och kaka. Högst 10 enheter per användare (de äldsta tas bort).
+function remember_issue(string $user): void {
+  $days = (int)config()['remember_days'];
+  if ($days <= 0) return;
+  $id = bin2hex(random_bytes(9));
+  $key = bin2hex(random_bytes(32));
+  $expires = time() + $days * 86400;
+  remember_update(function (array $all) use ($user, $id, $key, $expires) {
+    $mina = array_filter($all, fn($t) => $t['user'] === $user);
+    uasort($mina, fn($a, $b) => $a['created'] <=> $b['created']);
+    foreach (array_slice(array_keys($mina), 0, max(0, count($mina) - 9)) as $gammal) unset($all[$gammal]);
+    $all[$id] = ['user' => $user, 'hash' => hash('sha256', $key), 'expires' => $expires, 'created' => time()];
+    return $all;
+  });
+  remember_cookie("$id.$key", $expires);
+}
+
+// Användaren som kakan gäller, eller null. En ogiltig kaka tas bort.
+function remember_use(): ?string {
+  $v = $_COOKIE[remember_cookie_name()] ?? null;
+  if (!is_string($v) || $v === '') return null;
+  if (!preg_match('/^([a-f0-9]{18})\.([a-f0-9]{64})$/', $v, $m)) { remember_cookie('', 1); return null; }
+  $t = remember_update(function (array $all, &$ut) use ($m) { $ut = $all[$m[1]] ?? null; return null; });
+  $rec = $t ? user_record((string)$t['user']) : null;
+  if (!$t || !hash_equals((string)$t['hash'], hash('sha256', $m[2])) || !$rec || !empty($rec['must_change'])) {
+    remember_cookie('', 1);
+    return null;
+  }
+  return (string)$t['user'];
+}
+
+// Glöm nycklarna: $user = alla den användarens (nytt lösenord, borttagen), annars bara den här webbläsarens (utloggning).
+function remember_forget(?string $user = null): void {
+  $v = $_COOKIE[remember_cookie_name()] ?? '';
+  $id = is_string($v) ? explode('.', $v)[0] : '';
+  if (is_file(REMEMBER_STATE)) remember_update(fn(array $all) => array_filter($all,
+    fn($t, $k) => $user !== null ? $t['user'] !== $user : $k !== $id, ARRAY_FILTER_USE_BOTH));
+  if ($user === null || ($id !== '' && $user === (current_user() ?? pending_user()))) remember_cookie('', 1);
 }
 
 // Inloggad men måste byta lösenord innan något annat är tillåtet.
@@ -539,6 +630,7 @@ function set_password(string $user, string $password): void {
   if ($rec && password_verify($password, $rec['hash'])) throw new InvalidArgumentException('Välj ett annat lösenord än det nuvarande.');
   update_user_state($user, ['hash' => password_hash($password, PASSWORD_DEFAULT), 'must_change' => false,
     'reset_hash' => null, 'reset_expires' => null, 'reset_kind' => null, 'changed' => date('c')]);
+  remember_forget($user);   // Kom ihåg mig slutar gälla på alla enheter
 }
 
 // Ny engångslänk där användaren väljer lösenord. En tidigare länk slutar gälla.
@@ -605,6 +697,7 @@ function delete_user(string $user): void {
   try {
     $all = users_state();
     unset($all[$user]);
+    remember_forget($user);
     atomic_write(USERS_STATE, json_encode($all, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
   } finally {
     flock($fp, LOCK_UN);
@@ -794,6 +887,13 @@ function brand_css(): string {
   $c = config();
   $col = fn($v) => preg_match('/^#[0-9a-f]{3,8}$/i', $v) ? $v : '#2563EB';
   return ':root{--accent:' . $col($c['accent']) . ';--accent-dark:' . $col($c['accent_dark']) . '}';
+}
+
+// Webbplatsens egen stil för inloggningssidan (1.28): cms/site/login.css läses in i sidan om filen finns (mappen
+// cms/site nås inte från webben). Bilder och typsnitt i filen anges från webbplatsens rot, t.ex. url(/assets/…).
+function login_css(): string {
+  $f = SITE_DIR . '/login.css';
+  return is_file($f) ? str_ireplace('</style', '<\\/style', (string)file_get_contents($f)) : '';
 }
 
 function h(string $s): string {

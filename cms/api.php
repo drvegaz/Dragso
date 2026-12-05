@@ -27,6 +27,8 @@ try {
     login_attempts(false);
     session_regenerate_id(true);
     $_SESSION = ['user' => $user, 'seen' => time(), 'must_change' => (bool)$rec['must_change']];
+    // Kom ihåg mig (1.28): inte för den som först måste byta lösenord.
+    if (!empty($in['remember']) && !$rec['must_change']) remember_issue($user);
     json_out(['ok' => true, 'mustChange' => (bool)$rec['must_change'], 'csrf' => csrf_token()]);
   }
 
@@ -76,6 +78,7 @@ try {
   // Utloggning ska fungera även för den som ännu inte bytt sitt första lösenord.
   if ($action === 'logout') {
     if (pending_user() ?? current_user()) require_write();
+    remember_forget();
     $_SESSION = [];
     session_destroy();
     json_out(['ok' => true]);

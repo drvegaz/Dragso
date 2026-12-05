@@ -86,7 +86,7 @@ function cms_edit_user(): ?string {
   static $u = false;
   if ($u !== false) return $u;
   $u = null;
-  if (!isset($_GET['edit']) || !isset($_COOKIE[config()['session_name']]) || headers_sent()) return $u;
+  if (!isset($_GET['edit']) || !login_cookie_present() || headers_sent()) return $u;
   start_session();
   $u = current_user();
   session_write_close();
