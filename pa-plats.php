@@ -203,12 +203,19 @@ $ikoner = [
           <?= dr_text("$p.map.label", 'span', ' class="btn btn-vit"') ?>
         </span>
       </a>
-      <section class="oppet-idag" aria-labelledby="oppet-rubrik" data-cms-module="oppettider">
+      <?php // Läget just nu (dr_oppet_lage): grön = öppet, gul = stänger snart, röd = stängt eller öppnar senare.
+        // assets/js/oppet.js räknar om varje minut medan sidan är öppen (inte vid förhandsvisning med ?nu=).
+        $hS = dr_hours_sprak(); ?>
+      <section class="oppet-idag" aria-labelledby="oppet-rubrik" data-cms-module="oppettider"
+        data-dag="<?= h($nuTid->format('Y-m-d')) ?>"<?= isset($vald) ? ' data-forhand' : '' ?>
+        data-texter="<?= h(json_encode(['stangt' => $hS['nu_stangt'], 'snart' => $hS['snart'], 'oppnar' => $hS['oppnar'], 'snartMin' => DR_OPPET_SNART], JSON_UNESCAPED_UNICODE)) ?>">
         <?= dr_text("$p.hours.title", 'h2', ' id="oppet-rubrik"') ?>
         <?php foreach ($H['groups'] as $g => $grupp): if (!is_array($grupp)) continue;
-          $stangd = oppet_stangd($grupp); $tid = $stangd ? '' : oppet_idag($site, $sv, time(), (int)$g); ?>
-        <div class="<?= $stangd || $tid === '' ? 'stangd' : 'oppen' ?>"><span><span class="prick" aria-hidden="true"></span><?= dr_text("{$H['path']}.$g.title") ?></span>
-          <?= $stangd ? '<span class="stangt">' . dr_hours_stangt("{$H['path']}.$g") . '</span>' : '<b>' . h($tid) . '</b>' ?></div>
+          $stangd = oppet_stangd($grupp); $tid = $stangd ? '' : oppet_idag($site, $sv, $nuTid->getTimestamp(), (int)$g);
+          $L = $stangd ? ['lage' => 'stangd', 'text' => '', 'spann' => []] : ($tid === '' ? ['lage' => 'stangd', 'text' => $hS['nu_stangt'], 'spann' => []] : dr_oppet_lage($tid, $nuTid->getTimestamp()));
+          $spann = implode(',', array_map(fn($x) => "$x[0]-$x[1]", $L['spann'])); ?>
+        <div class="lage-<?= h($L['lage']) ?>"<?= $spann !== '' ? ' data-spann="' . h($spann) . '" data-tid="' . h($tid) . '"' : '' ?>><span><span class="prick" aria-hidden="true"></span><?= dr_text("{$H['path']}.$g.title") ?></span>
+          <?= $stangd ? '<span class="stangt">' . dr_hours_stangt("{$H['path']}.$g") . '</span>' : '<b>' . h($L['text']) . '</b>' ?></div>
         <?php endforeach; ?>
         <?php if ($finns('kontakt')): ?><a href="<?= h(dr_url('kontakt')) ?>"<?= dr_attr("$p.hours.label") ?>><?= dr_t("$p.hours.label") ?></a><?php endif; ?>
       </section>
@@ -278,5 +285,6 @@ $ikoner = [
 <?php if ($platsMatt): ?><script type="application/json" id="plats-storlekar"><?= json_encode(['matt' => $platsMatt, 's' => $ST['sakerhet'], 'o' => $ST['oregelbunden']], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?></script><?php endif; ?>
 <script src="<?= h(dr_asset('/assets/js/min-plats.js')) ?>" defer></script>
 <?php if ($hIdag || $hImorgon): ?><script src="<?= h(dr_asset('/assets/js/handelser.js')) ?>" defer></script><?php endif; ?>
+<script src="<?= h(dr_asset('/assets/js/oppet.js')) ?>" defer></script>
 </body>
 </html>

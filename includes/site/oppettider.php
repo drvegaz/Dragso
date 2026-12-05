@@ -9,12 +9,15 @@ require_once __DIR__ . '/../../cms/modules/oppettider/tider.php';
 function dr_hours_sprak(): array {
   $namn = [
     'sv' => ['avvikande' => 'Avvikande öppettider', 'andra' => 'Andra tider under året', 'resten' => 'Resten av året', 'stangt' => 'Stängt för tillfället',
+      'nu_stangt' => 'Stängt', 'snart' => 'Stänger om {min} min', 'oppnar' => 'Öppnar {tid}',
       'dagar' => ['söndag', 'måndag', 'tisdag', 'onsdag', 'torsdag', 'fredag', 'lördag'],
       'man' => ['januari', 'februari', 'mars', 'april', 'maj', 'juni', 'juli', 'augusti', 'september', 'oktober', 'november', 'december']],
     'en' => ['avvikande' => 'Changed opening hours', 'andra' => 'Other times of the year', 'resten' => 'Rest of the year', 'stangt' => 'Temporarily closed',
+      'nu_stangt' => 'Closed', 'snart' => 'Closes in {min} min', 'oppnar' => 'Opens {tid}',
       'dagar' => ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
       'man' => ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']],
     'de' => ['avvikande' => 'Geänderte Öffnungszeiten', 'andra' => 'Andere Zeiten im Jahr', 'resten' => 'Übriges Jahr', 'stangt' => 'Vorübergehend geschlossen',
+      'nu_stangt' => 'Geschlossen', 'snart' => 'Schließt in {min} Min.', 'oppnar' => 'Öffnet {tid}',
       'dagar' => ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'],
       'man' => ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember']],
   ];
@@ -114,4 +117,42 @@ function dr_hours_exc(): array {
 // avvikelsen för i dag, annars säsongens eller de ordinarie tidernas rad för veckodagen.
 function dr_hours_today(): string {
   return oppet_idag(dr_site(), dr_site_sv(), time());
+}
+
+// Läget just nu för en tidstext från öppettiderna ("08:00–16:30", "08–12, 13–16", "från 15:00", "Stängt"), för rutan
+// Öppet i dag på På plats (Mattias 2026-12-05: röd prick när det är stängt, "Stänger om 25 min" nära stängning).
+// 'spann' = [[från, till], …] i minuter efter midnatt (till efter midnatt räknas som nästa dygn, t.ex. 18–01).
+// 'lage': oppen, snart (högst DR_OPPET_SNART minuter kvar), fore (öppnar senare i dag), stangd (stängt i dag eller
+// redan stängt) eller info (en tid utan slut, t.ex. incheckning "från 15:00": visas som förut).
+const DR_OPPET_SNART = 60;
+function dr_oppet_spann(string $tid): array {
+  preg_match_all('/(\d{1,2})(?:[:.](\d{2}))?\s*[–—-]\s*(\d{1,2})(?:[:.](\d{2}))?/u', $tid, $m, PREG_SET_ORDER);
+  $ut = [];
+  foreach ($m as $x) {
+    $fran = (int)$x[1] * 60 + (int)($x[2] ?? 0);
+    $till = (int)$x[3] * 60 + (int)($x[4] ?? 0);
+    if ($fran > 1440 || $till > 1440) continue;
+    if ($till <= $fran) $till += 1440;
+    $ut[] = [$fran, $till];
+  }
+  usort($ut, fn($a, $b) => $a[0] <=> $b[0]);
+  return $ut;
+}
+function dr_oppet_lage(string $tid, int $now): array {
+  $T = dr_hours_sprak();
+  $spann = dr_oppet_spann($tid);
+  if (!$spann) {
+    $stangt = $tid !== '' && preg_match('/st[äa]ng|closed|geschlossen/iu', $tid);
+    return ['lage' => $stangt ? 'stangd' : 'info', 'text' => $tid, 'spann' => []];
+  }
+  $min = (int)date('G', $now) * 60 + (int)date('i', $now);
+  foreach ($spann as [$fran, $till]) {
+    if ($min < $fran) return ['lage' => 'fore', 'text' => str_replace('{tid}', sprintf('%02d:%02d', intdiv($fran, 60), $fran % 60), $T['oppnar']), 'spann' => $spann];
+    if ($min < $till) {
+      $kvar = $till - $min;
+      return $kvar <= DR_OPPET_SNART ? ['lage' => 'snart', 'text' => str_replace('{min}', (string)$kvar, $T['snart']), 'spann' => $spann]
+        : ['lage' => 'oppen', 'text' => $tid, 'spann' => $spann];
+    }
+  }
+  return ['lage' => 'stangd', 'text' => $T['nu_stangt'], 'spann' => $spann];
 }
