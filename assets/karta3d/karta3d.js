@@ -10,6 +10,7 @@
   window.__dragsoKarta3D = true;
   var CFG = window.DragsoKarta3D || {};
   var skript = document.currentScript;
+  var REDIGERA = /[?&]redigera/.test(location.search) || CFG.redigera === true;
   var BAS = CFG.bas || (skript ? skript.src.replace(/[^\/]*$/, '') : '/assets/karta3d/');
 
   // Minimal ersättning för designverktygets komponentbas, så att kartkoden kan delas mellan prototyp och sajt.
@@ -52,8 +53,8 @@
     });
     if (val !== this._senast) {
       this._senast = val;
-      const p = this.poi().find((q) => q.id === val);
-      if (p) this.flyg(p.x, p.z, 95); 
+      const s = this._sprites.find((q) => q.userData.p.id === val);
+      if (s) this.flyg(s.userData.x, s.userData.z, 95);
     }
   }
   flyg(x, z, dist) {
@@ -95,7 +96,7 @@
     ctl.target.set(112, 0, 88);
     ctl.enableDamping = true; ctl.dampingFactor = 0.08;
     ctl.minPolarAngle = 0.2; ctl.maxPolarAngle = 1.22;
-    ctl.minDistance = 35; ctl.maxDistance = 360;
+    ctl.minDistance = 16; ctl.maxDistance = 360;
     ctl.screenSpacePanning = false;
     ctl.enablePan = true; ctl.panSpeed = 1.1;
     ctl.mouseButtons = { LEFT: T.MOUSE.PAN, MIDDLE: T.MOUSE.DOLLY, RIGHT: T.MOUSE.ROTATE };
@@ -127,7 +128,7 @@
     const STRAND = [[184.5, 96.5, 12], [52, 99, 11], [149, 15, 6]];
     const strandV = (x, z) => { let w = 0; STRAND.forEach(([sx, sz, r]) => { const d = Math.hypot(x - sx, z - sz); w = Math.max(w, Math.min(1, Math.max(0, (r - d) / (r * 0.45)))); }); return w; };
     // platta ytor under fotbollsplanen och de större husen
-    const FLAT = [[159, 41, 7, 4.5, -0.15], [59.5, 108, 6.5, 4.5, 0.4], [121, 44, 5.5, 3.5, 0.69], [121.5, 128, 6, 3.5, 0.1], [80.5, 101.5, 5, 4.5, 0.2], [62, 120, 7.5, 5, 0], [178, 101.5, 3.6, 3.6, 0.5], [34, 143, 9, 4, 0], [68, 71, 5, 3, 0], [160, 122, 4.5, 3, 0], [52, 115, 3, 3, 0]];
+    const FLAT = [[159, 41, 7, 4.5, -0.15], [59.5, 108, 6.5, 4.5, 0.4], [121, 44, 5.5, 3.5, 0.69], [121.5, 128, 6, 3.5, 0.1], [80.5, 101.5, 5, 4.5, 0.2], [62, 120, 7.5, 5, 0], [178, 101.5, 3.6, 3.6, 0.5], [34, 143, 9, 4, 0], [68, 71, 5, 3, 0], [160, 122, 4.5, 3, 0], [52, 115, 3, 3, 0], [73.5, 120.5, 5.4, 4.4, 0.25], [54.8, 128.3, 7.5, 5, 0], [69.9, 122.6, 5.4, 4.4, -2.066], [192.4, 103.8, 3.6, 3.6, 0.5]];
     const hg = new Float32Array(GW * GH), sandW = new Float32Array(GW * GH);
     for (let j = 0; j < GH; j++) for (let i = 0; i < GW; i++) {
       const k = j * GW + i, x = x0 + i, z = z0 + j, w = strandV(x, z);
@@ -193,7 +194,7 @@
     // slumptal
     let seed = 7; const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
     const iFalt = (x, z, m) => FALT.some(([fx, fz, rx, rz, rot]) => { const a = -rot * Math.PI / 180, dx = x - fx, dz = z - fz; const u = dx * Math.cos(a) - dz * Math.sin(a), w = dx * Math.sin(a) + dz * Math.cos(a); return (u / (rx + m)) ** 2 + (w / (rz + m)) ** 2 < 1; });
-    const UPPTAGET = [[60.0, 109.0, 11.0, 6.0], [62.0, 120.0, 11.0, 6.0], [70.0, 118.0, 4.0, 3.0], [80.0, 102.0, 7.0, 4.0], [121.0, 43.0, 7.0, 4.0], [121.5, 127.5, 9.0, 4.0], [159.0, 41.5, 7.0, 3.0], [177.2, 17.0, 3.0, 5.0], [185.0, 47.0, 7.0, 6.0], [34.5, 142.0, 11.0, 5.0], [68.0, 71.0, 5.0, 3.0], [160.0, 122.5, 5.0, 3.0], [65.5, 78.0, 4.0, 4.0], [88.0, 122.0, 5.0, 4.0], [81.0, 111.0, 5.0, 6.0], [67.0, 107.0, 4.0, 7.0], [52.0, 115.0, 3.0, 3.0], [94.0, 150.0, 6.0, 12.0], [16.0, 157.0, 12.0, 6.0]];
+    const UPPTAGET = [[60.0, 109.0, 11.0, 6.0], [62.0, 120.0, 11.0, 6.0], [70.0, 118.0, 4.0, 3.0], [80.0, 102.0, 7.0, 4.0], [121.0, 43.0, 7.0, 4.0], [121.5, 127.5, 9.0, 4.0], [159.0, 41.5, 7.0, 3.0], [177.2, 17.0, 3.0, 5.0], [185.0, 47.0, 7.0, 6.0], [34.5, 142.0, 11.0, 5.0], [68.0, 71.0, 5.0, 3.0], [160.0, 122.5, 5.0, 3.0], [65.5, 78.0, 4.0, 4.0], [88.0, 122.0, 5.0, 4.0], [81.0, 111.0, 5.0, 6.0], [67.0, 107.0, 4.0, 7.0], [52.0, 115.0, 3.0, 3.0], [94.0, 150.0, 6.0, 12.0], [16.0, 157.0, 12.0, 6.0], [73.5, 120.5, 7.5, 6.0]];
     const upptaget = (x, z) => UPPTAGET.some(([rx, rz, w, h]) => Math.abs(x - rx) < w && Math.abs(z - rz) < h);
     // träd
     const tradP = [];
@@ -209,10 +210,11 @@
     const klot2 = new T.IcosahedronGeometry(1.4, 1); klot2.translate(0.9, 4.2, 0.4);
     const stam = new T.CylinderGeometry(0.25, 0.32, 1.4, 5); stam.translate(0, 0.7, 0);
     const granar = tradP.filter((t) => t[3] < 0.22), lovtrad = tradP.filter((t) => t[3] >= 0.22);
+    const instLista = [];
     const mkInst = (geo, mat, lista, farger) => {
       const im = new T.InstancedMesh(geo, mat, lista.length); const o = new T.Object3D(); const c = new T.Color();
       lista.forEach((t, i) => { o.position.set(t[0], H(t[0], t[1]) - 0.1, t[1]); o.scale.setScalar(t[2]); o.rotation.y = t[3] * 6.28; o.updateMatrix(); im.setMatrixAt(i, o.matrix); if (farger) { c.set(farger[i % farger.length]); im.setColorAt(i, c); } });
-      im.castShadow = true; im.receiveShadow = true; sc.add(im); return im;
+      im.castShadow = true; im.receiveShadow = true; sc.add(im); instLista.push({ im, lista }); return im;
     };
     mkInst(kon, new T.MeshStandardMaterial({ roughness: 0.9, flatShading: true }), granar, ['#2f6b34', '#3a7d3c', '#2a5f30', '#447f3c']);
     mkInst(klot, new T.MeshStandardMaterial({ roughness: 0.9, flatShading: true }), lovtrad, ['#4f8f3c', '#5f9f45', '#467f35', '#6aa94e', '#3f7a32']);
@@ -231,6 +233,13 @@
     const taltGeo = new T.ConeGeometry(1.1, 1.4, 4); taltGeo.translate(0, 0.7, 0);
     mkInst(taltGeo, new T.MeshStandardMaterial({ roughness: 0.8, flatShading: true }), talt, ['#ede4c8', '#d9cfae', '#f08a3c']);
     // byggnader
+    const REG = {}; this._reg = REG;
+    const N0 = () => sc.children.length;
+    const samla = (id, namn, cx, cz, poi, start, vatten) => {
+      const nya = sc.children.slice(start); const g = new T.Group(); g.position.set(cx, 0, cz);
+      nya.forEach((o) => { sc.remove(o); o.position.x -= cx; o.position.z -= cz; g.add(o); });
+      sc.add(g); REG[id] = { g, namn, poi, cx, cz, y0: vatten ? 0 : H(cx, cz), vatten: !!vatten }; return g;
+    };
     const mat = {}; const M = (c) => mat[c] || (mat[c] = new T.MeshStandardMaterial({ color: c, roughness: 0.75, flatShading: true }));
     const hus = (x, z, w, d, h, vagg, tak, rot) => {
       const gr = new T.Group();
@@ -249,24 +258,73 @@
     [[86, 120], [89.5, 120], [86, 123.5], [89.5, 123.5]].forEach(([x, z]) => hus(x, z, 2.6, 2.2, 1.7, '#40464d', '#6b737b', 0));
     [[77, 126], [83, 130], [84, 126]].forEach(([x, z]) => hus(x, z, 2.4, 2, 1.6, '#b8322a', '#3a3f45', 0));
     [[15, 156], [21, 154], [27, 158], [31, 160]].forEach(([x, z]) => hus(x, z, 2.4, 2, 1.6, '#b8322a', '#3a3f45', 0.2));
-    hus(59.5, 107.5, 9, 5, 3.2, '#a0452f', '#4a3b33', 0.4);          // restaurang
-    lada(61, 111, 10, 2.5, 0.4, '#c79a62', 0.4);                       // altan
-    hus(80.5, 99.5, 7, 4, 2.6, '#a0452f', '#3a3f45', 0.2);           // Centrala
-    hus(81, 103.5, 6, 3.5, 2.4, '#a0452f', '#3a3f45', 0.2);
-    hus(121, 44, 8, 4, 2.6, '#a0452f', '#3a3f45', ang);               // Västra
-    hus(121.5, 128, 9, 4.5, 2.8, '#a0452f', '#3a3f45', 0.1);          // Östra
+    let s0 = N0(); hus(59.5, 107.5, 9, 5, 3.2, '#a0452f', '#4a3b33', 0.4); lada(61, 111, 10, 2.5, 0.4, '#c79a62', 0.4); samla('restaurang', 'Restaurang Havsviken', 60, 109, ['restaurang'], s0);
+    s0 = N0(); hus(80.5, 99.5, 7, 4, 2.6, '#a0452f', '#3a3f45', 0.2); hus(81, 103.5, 6, 3.5, 2.4, '#a0452f', '#3a3f45', 0.2); samla('centrala', 'Servicehus Centrala', 80.7, 101.5, ['servicec'], s0);
+    s0 = N0(); hus(121, 44, 8, 4, 2.6, '#a0452f', '#3a3f45', ang); samla('vastra', 'Servicehus Västra', 121, 44, ['servicev'], s0);
+    s0 = N0(); hus(121.5, 128, 9, 4.5, 2.8, '#a0452f', '#3a3f45', 0.1); samla('ostra', 'Servicehus Östra', 121.5, 128, ['serviceo'], s0);
     hus(67, 77, 4, 4, 3.6, '#a0452f', '#3a3f45', 0);
     lada(62.2, 102, 3, 2.2, 1.6, '#f2f4f6', 0.3);                      // Beach lounge
-    hus(52, 115, 3, 2.4, 2, '#f6f2e7', '#035a92', 0);                 // reception
+    s0 = N0(); hus(52, 115, 3, 2.4, 2, '#f6f2e7', '#035a92', 0); samla('reception', 'Receptionen', 52, 115, ['reception'], s0);
     // minigolf
+    s0 = N0();
     const golf = new T.Mesh(new T.CylinderGeometry(1, 1, 0.3, 28), M('#5fae4f')); golf.scale.set(6.5, 1, 4); golf.position.set(62, H(62, 120) + 0.15, 120); golf.receiveShadow = true; sc.add(golf);
     lada(60.5, 119, 1, 1, 1.6, '#e6dccb'); lada(63, 121, 0.9, 0.9, 2.4, '#efe7d6'); lada(65, 118.5, 1.2, 0.8, 1, '#9a3b2e');
     const flagg = new T.Mesh(new T.BoxGeometry(1.1, 0.6, 0.05), M('#e8463a')); flagg.position.set(67.5, H(67, 121) + 2.6, 121); sc.add(flagg);
     lada(67, 121, 0.08, 0.08, 3, '#333333');
-    // lekplats
-    [[69, 117.5], [71.5, 117.5]].forEach(([x, z]) => { lada(x, z, 0.2, 0.2, 2.2, '#d9473a'); });
-    lada(70.25, 117.5, 2.8, 0.2, 0.2, '#d9473a').position.y += 2.1;
+    samla('minigolf', 'Äventyrsminigolf', 62, 120, ['minigolf'], s0);
+    s0 = N0();
+    // lekplatsen vid restaurangen: piratskepp med torn, rutschkanor och gungor (efter bilder från platsen)
+    const pl = new T.Group(); pl.position.set(73.5, H(73.5, 120.5), 120.5); pl.rotation.y = 0.25; pl.scale.setScalar(1.25); sc.add(pl);
+    const P_ = (geo, c, x, y, z, rx, ry, rz) => { const m = new T.Mesh(geo, M(c)); m.position.set(x, y, z); m.rotation.set(rx || 0, ry || 0, rz || 0); m.castShadow = true; m.receiveShadow = true; pl.add(m); return m; };
+    // gummimatta och staket
+    const matta = new T.Mesh(new T.BoxGeometry(8, 0.12, 6.2), M('#45484c')); matta.position.y = 0.06; matta.receiveShadow = true; pl.add(matta);
+    const tra2 = '#8b6b4a';
+    const staket = (x1, z1, x2, z2) => { const L = Math.hypot(x2 - x1, z2 - z1), a = -Math.atan2(z2 - z1, x2 - x1); [0.35, 0.7].forEach((y) => P_(new T.BoxGeometry(L, 0.1, 0.06), tra2, (x1 + x2) / 2, y, (z1 + z2) / 2, 0, a, 0)); for (let i = 0; i <= Math.round(L / 1.4); i++) { const f = i / Math.round(L / 1.4); P_(new T.BoxGeometry(0.12, 0.85, 0.12), tra2, x1 + (x2 - x1) * f, 0.42, z1 + (z2 - z1) * f); } };
+    staket(-4.3, -3.4, 4.3, -3.4); staket(4.3, -3.4, 4.3, 3.4); staket(-4.3, 3.4, -4.3, -3.4); staket(-4.3, 3.4, -0.8, 3.4); staket(0.8, 3.4, 4.3, 3.4);
+    // skrovet
+    const sk2 = new T.Shape(); sk2.moveTo(-2.4, 1.15); sk2.lineTo(2.5, 1.35); sk2.quadraticCurveTo(2.1, 0.1, 1.3, 0); sk2.lineTo(-1.5, 0); sk2.quadraticCurveTo(-2.2, 0.15, -2.4, 1.15);
+    const skG = new T.ExtrudeGeometry(sk2, { depth: 1.7, bevelEnabled: true, bevelSize: 0.08, bevelThickness: 0.08, bevelSegments: 1 }); skG.translate(0, 0, -0.85);
+    P_(skG, '#8a5a35', 0.2, 0.12, 0.6);
+    for (let i = 0; i < 3; i++) P_(new T.BoxGeometry(4.6 - i * 0.3, 0.05, 1.95), '#6e4527', 0.25, 0.45 + i * 0.32, 0.6);
+    const hal = new T.Mesh(new T.TorusGeometry(0.3, 0.05, 6, 14), M('#4a2f1a')); hal.position.set(0.3, 0.55, 1.58); pl.add(hal);
+    // stora tornet
+    const torn = (x, z, h, w) => {
+      [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => P_(new T.CylinderGeometry(0.07, 0.07, h, 6), '#2f8a6a', x + a * w / 2, h / 2, z + b * w / 2));
+      P_(new T.BoxGeometry(w, 0.1, w), '#6b4a33', x, h * 0.48, z);
+      P_(new T.BoxGeometry(w, h * 0.32, 0.06), '#7a2f2a', x, h * 0.66, z + w / 2);
+      P_(new T.BoxGeometry(0.06, h * 0.32, w), '#7a2f2a', x - w / 2, h * 0.66, z);
+      P_(new T.BoxGeometry(w + 0.1, 0.3, w + 0.1), '#b8673a', x, h - 0.05, z).material = M('#b8673a');
+      for (let i = 0; i < 4; i++) { P_(new T.BoxGeometry(0.22, 0.25, 0.08), '#b8673a', x - w / 2 + 0.15 + i * (w - 0.3) / 3, h + 0.22, z + w / 2); P_(new T.BoxGeometry(0.22, 0.25, 0.08), '#b8673a', x - w / 2 + 0.15 + i * (w - 0.3) / 3, h + 0.22, z - w / 2); }
+    };
+    torn(-0.3, 0.3, 3.0, 1.4);
+    torn(1.6, -0.6, 2.4, 1.1);
+    // mast med utkik och flagga
+    P_(new T.CylinderGeometry(0.07, 0.07, 3.0, 6), '#2f8a6a', -0.3, 4.4, 0.3);
+    P_(new T.CylinderGeometry(0.45, 0.35, 0.35, 12, 1, true), '#2b2f33', -0.3, 4.6, 0.3);
+    const flaggP = P_(new T.BoxGeometry(0.05, 0.35, 0.55), '#e9e2d0', -0.3, 5.7, 0.6);
+    // randig tunnel mellan tornen
+    for (let i = 0; i < 6; i++) { const r = P_(new T.CylinderGeometry(0.42, 0.42, 0.22, 14, 1, true), i % 2 ? '#ffffff' : '#c0392b', 0.65 + i * 0.12, 1.55 + i * 0.02, -0.15 - i * 0.07, 0, 0.55, Math.PI / 2); r.material = new T.MeshStandardMaterial({ color: i % 2 ? '#ffffff' : '#c0392b', side: T.DoubleSide, roughness: 0.6 }); }
+    // spiralrutschkanor
+    class Spiral extends T.Curve { constructor(r, h, v, rev) { super(); this.r = r; this.h = h; this.v = v; this.rev = rev; } getPoint(u, o) { o = o || new T.Vector3(); const a = u * this.v * (this.rev ? -1 : 1); return o.set(Math.cos(a) * this.r, this.h * (1 - u), Math.sin(a) * this.r); } }
+    const kana = (x, z, h, c, rev) => { const g = new T.TubeGeometry(new Spiral(0.75, h, Math.PI * 2.4, rev), 60, 0.32, 8, false); const m = new T.Mesh(g, new T.MeshStandardMaterial({ color: c, roughness: 0.45, side: T.DoubleSide })); m.position.set(x, 0.15, z); m.castShadow = true; pl.add(m); P_(new T.CylinderGeometry(0.06, 0.06, h, 6), '#9aa3a8', x, h / 2, z); };
+    kana(-1.9, -0.6, 1.6, '#d0302a', false);
+    kana(3.0, 0.9, 1.25, '#f08a1c', true);
+    // rak rutschkana
+    P_(new T.BoxGeometry(2.4, 0.08, 0.6), '#d0302a', 2.8, 0.75, -1.4, 0, 0.2, -0.45);
+    P_(new T.BoxGeometry(2.4, 0.18, 0.06), '#d0302a', 2.8, 0.82, -1.1, 0, 0.2, -0.45);
+    // galler på toppen
+    P_(new T.BoxGeometry(1.2, 0.6, 0.05), '#8f979c', -1.2, 1.75, -0.4);
+    // gungställning med två gungor och däckgunga
+    const gx = -2.6, gz = -2.3;
+    [-1.8, 1.8].forEach((s) => { P_(new T.CylinderGeometry(0.08, 0.08, 2.6, 6), '#a07a4f', gx + s, 1.2, gz - 0.5, 0.38, 0, 0); P_(new T.CylinderGeometry(0.08, 0.08, 2.6, 6), '#a07a4f', gx + s, 1.2, gz + 0.5, -0.38, 0, 0); });
+    P_(new T.CylinderGeometry(0.08, 0.08, 3.8, 6), '#a07a4f', gx, 2.4, gz, 0, 0, Math.PI / 2);
+    const piratGungor = [];
+    [[-1.0, 'sits'], [0.1, 'sits'], [1.2, 'dack']].forEach(([dx, typ]) => { const gr = new T.Group(); gr.position.set(gx + dx, 2.4, gz); pl.add(gr); const rep = new T.Mesh(new T.CylinderGeometry(0.02, 0.02, 1.8, 4), M('#555555')); rep.position.y = -0.9; gr.add(rep); const s = typ === 'dack' ? new T.Mesh(new T.TorusGeometry(0.32, 0.12, 6, 14), M('#1f2124')) : new T.Mesh(new T.BoxGeometry(0.5, 0.07, 0.3), M('#2b2f33')); s.position.y = -1.85; if (typ === 'dack') s.rotation.x = Math.PI / 2; s.castShadow = true; gr.add(s); piratGungor.push(gr); });
+    // bänkar utanför staketet
+    [[-1.5, 4.1], [2.2, 4.1]].forEach(([x, z]) => { P_(new T.BoxGeometry(1.6, 0.08, 0.4), tra2, x, 0.45, z); P_(new T.BoxGeometry(1.6, 0.35, 0.06), tra2, x, 0.7, z + 0.2); });
+    samla('lekplatsen', 'Lekplatsen', 73.5, 120.5, ['lekplatsen'], s0);
     // Östra stranden: lekplats, parasoller och solstolar
+    s0 = N0();
     const lekX = 178, lekZ = 101.5, lekY = Math.max(H(lekX, lekZ), 0.6);
     const lekSand = new T.Mesh(new T.CylinderGeometry(4.2, 4.4, 0.25, 24), M('#e9d6a4')); lekSand.position.set(lekX, lekY + 0.05, lekZ); lekSand.receiveShadow = true; sc.add(lekSand);
     const lek = new T.Group(); lek.position.set(lekX, lekY, lekZ); lek.rotation.y = 0.5; sc.add(lek);
@@ -278,9 +336,11 @@
     del(new T.BoxGeometry(1.6, 0.15, 1.5), '#f0b44c', -1.2, 2.05, 2.6);
     del(new T.BoxGeometry(0.9, 0.12, 3.2), '#e8463a', 0.15, 1.1, 2.6, 0, Math.PI / 2, -0.58).position.set(0.4, 1.05, 2.6);
     del(new T.SphereGeometry(0.9, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2), '#2f8a47', 2.3, 0, 1.8);
+    samla('lekostra', 'Lekplats vid Östra stranden', 178, 101.5, ['lekplats-ostra'], s0);
     const parasoll = (x, z, c) => { const y = Math.max(H(x, z), 0.6); const p = new T.Mesh(new T.CylinderGeometry(0.06, 0.06, 2.4, 5), M('#666666')); p.position.set(x, y + 1.2, z); sc.add(p); const s = new T.Mesh(new T.ConeGeometry(1.5, 0.6, 10), M(c)); s.position.set(x, y + 2.5, z); s.castShadow = true; sc.add(s); const st = new T.Mesh(new T.BoxGeometry(0.7, 0.18, 1.8), M('#ffffff')); st.position.set(x + 1.1, y + 0.2, z + 0.3); st.rotation.y = 0.4; st.castShadow = true; sc.add(st); };
     [[186, 93.5, '#2e6ea6'], [189.5, 97, '#f0b44c'], [187, 100.5, '#2e6ea6'], [52, 97.5, '#f0b44c'], [55, 101, '#2e6ea6']].forEach(([x, z, c]) => parasoll(x, z, c));
     // fotbollsplan
+    s0 = N0();
     const fp = new T.Group(); fp.position.set(159, H(159, 41) + 0.04, 41); fp.rotation.y = 0.15; sc.add(fp);
     const plan = new T.Mesh(new T.BoxGeometry(12, 0.12, 7.5), M('#5fae4f')); plan.receiveShadow = true; fp.add(plan);
     const vit = M('#ffffff');
@@ -292,25 +352,34 @@
     const kp = new T.Mesh(new T.CylinderGeometry(0.09, 0.09, 3.2, 6), M('#40464d')); kp.position.y = 1.6; kp.castShadow = true; korg.add(kp);
     const tavla = new T.Mesh(new T.BoxGeometry(0.08, 0.9, 1.3), vit); tavla.position.set(-0.15, 3, 0); tavla.castShadow = true; korg.add(tavla);
     const krg = new T.Mesh(new T.TorusGeometry(0.25, 0.04, 4, 12), M('#e8463a')); krg.rotation.x = Math.PI / 2; krg.position.set(-0.45, 2.7, 0); korg.add(krg);
+    samla('fotboll', 'Fotbollsplan', 159, 41, ['fotboll'], s0);
     // jacuzzi
+    s0 = N0();
     const jac = new T.Mesh(new T.CylinderGeometry(1.4, 1.4, 0.7, 20), M('#8a6a4a')); jac.position.set(114.5, H(114.5, 127) + 0.35, 127); jac.castShadow = true; sc.add(jac);
     const jacV = new T.Mesh(new T.CylinderGeometry(1.15, 1.15, 0.05, 20), new T.MeshStandardMaterial({ color: '#6cc0ff', roughness: 0.2 })); jacV.position.set(114.5, H(114.5, 127) + 0.72, 127); sc.add(jacV);
+    samla('jacuzzi', 'Jacuzzi', 114.5, 127, ['jacuzzi'], s0);
     // utsiktstorn
+    s0 = N0();
     const tx = 177, tz = 17, ty = H(tx, tz);
     [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => { const ben = new T.Mesh(new T.CylinderGeometry(0.12, 0.12, 9, 5), M('#3a3f45')); ben.position.set(tx + a * 0.9, ty + 4.5, tz + b * 0.9); ben.rotation.z = -a * 0.08; ben.rotation.x = b * 0.08; ben.castShadow = true; sc.add(ben); });
     lada(tx, tz, 2.4, 2.4, 0.8, '#5a6168').position.y = ty + 9.2;
+    samla('torn', 'Utsiktstornet', 177, 17, [], s0);
     // trollet
+    s0 = N0();
     const trY = H(185, 47);
     const sten = new T.Mesh(new T.DodecahedronGeometry(3, 0), M('#9aa3a8')); sten.scale.set(1.3, 0.7, 1); sten.position.set(185, trY + 1, 48); sten.castShadow = true; sc.add(sten);
     const kropp = new T.Mesh(new T.SphereGeometry(1.6, 10, 8), M('#6b8a5a')); kropp.scale.set(1, 1.3, 1); kropp.position.set(184, trY + 4, 47.5); kropp.castShadow = true; sc.add(kropp);
     const huvud = new T.Mesh(new T.SphereGeometry(1.2, 10, 8), M('#8c6a4f')); huvud.position.set(184, trY + 6.4, 47.5); huvud.castShadow = true; sc.add(huvud);
     const nasa = new T.Mesh(new T.SphereGeometry(0.45, 8, 6), M('#8c6a4f')); nasa.position.set(184, trY + 6.3, 48.7); sc.add(nasa);
+    samla('troll', 'Trollet (skattjakten)', 185, 47.5, ['skattjakt'], s0);
     // parkeringar
-    [[34, 143, 15, 5], [68, 71, 7, 3], [160, 122, 6, 2.5]].forEach(([x, z, w, d]) => { lada(x, z, w, 0.1, d, '#c3c9cd', 0); for (let i = 0; i < Math.floor(w / 2); i++) lada(x - w / 2 + 1 + i * 2, z, 1.4, 0.8, 0.8, ['#e8463a', '#2e6ea6', '#f4f4f4', '#40464d', '#f0b44c'][i % 5]); });
+    [[34, 143, 15, 5, 'pentre', 'Parkering vid entrén'], [68, 71, 7, 3, 'pvastra', 'Parkering Västra'], [160, 122, 6, 2.5, 'ptalt', 'Parkering tältplatser']].forEach(([x, z, w, d, pid, pn]) => { const s1 = N0(); lada(x, z, w, d, 0.1, '#c3c9cd', 0); for (let i = 0; i < Math.floor(w / 2); i++) lada(x - w / 2 + 1 + i * 2, z, 1.4, 0.8, 0.8, ['#e8463a', '#2e6ea6', '#f4f4f4', '#40464d', '#f0b44c'][i % 5]); samla(pid, pn, x, z, [pid], s1); });
     // tömning, laddplats
-    lada(125.5, 36.5, 2.4, 1.4, 1.6, '#7a8792'); lada(118.5, 129.5, 2.4, 1.4, 1.6, '#7a8792');
-    lada(69.6, 100, 0.6, 1.6, 0.6, '#2f8a47'); lada(70.6, 100, 0.6, 1.6, 0.6, '#2f8a47');
+    s0 = N0(); lada(125.5, 36.5, 2.4, 1.4, 1.6, '#7a8792'); samla('tomningv', 'Tömning Västra', 125.5, 36.5, ['tomningv'], s0);
+    s0 = N0(); lada(118.5, 129.5, 2.4, 1.4, 1.6, '#7a8792'); samla('tomningo', 'Tömning Östra', 118.5, 129.5, ['tomningo'], s0);
+    s0 = N0(); lada(69.6, 100, 0.6, 1.6, 0.6, '#2f8a47'); lada(70.6, 100, 0.6, 1.6, 0.6, '#2f8a47'); samla('ladda', 'Laddplats', 70.1, 100, ['ladda'], s0);
     // brygga och båtar
+    s0 = N0();
     const tra = M('#a37a48');
     const brygga = new T.Mesh(new T.BoxGeometry(2.6, 0.4, 20), tra); brygga.position.set(94, 1.1, 152); brygga.castShadow = true; brygga.receiveShadow = true; sc.add(brygga);
     for (let i = 0; i < 8; i++) { const f = new T.Mesh(new T.BoxGeometry(7, 0.25, 0.5), tra); f.position.set(94, 1.0, 145 + i * 2.2); sc.add(f); }
@@ -319,6 +388,7 @@
     const flaggaB = new T.Mesh(new T.BoxGeometry(0.05, 0.7, 1.1), M('#d8402f')); flaggaB.position.set(96.4, 4.7, 164.6); sc.add(flaggaB);
     const smaBat = [];
     [[90.6, 146.5], [97.4, 146.5], [90.6, 150.5], [97.4, 150.5], [90.6, 154.5], [97.4, 154.5], [90.6, 158.5]].forEach(([x, z]) => { const gr = new T.Group(); const sk = new T.Mesh(new T.BoxGeometry(1.5, 0.55, 3.4), M('#c9cfd4')); sk.position.y = 0.1; gr.add(sk); const in2 = new T.Mesh(new T.BoxGeometry(1.2, 0.2, 2.6), M('#7d868d')); in2.position.y = 0.3; gr.add(in2); const mot = new T.Mesh(new T.BoxGeometry(0.4, 0.6, 0.4), M('#2b2f33')); mot.position.set(0, 0.5, x < 94 ? -1.8 : 1.8); gr.add(mot); gr.traverse((o) => { o.castShadow = true; }); gr.position.set(x, 0.7, z); sc.add(gr); smaBat.push(gr); });
+    samla('bryggan', 'Bryggan', 94, 154, ['bryggan'], s0, true);
     const bat = new T.Group();
     const skrov = new T.Mesh(new T.BoxGeometry(11, 1.6, 3.4), M('#ffffff')); skrov.position.y = 0.8; bat.add(skrov);
     const rand = new T.Mesh(new T.BoxGeometry(11.1, 0.35, 3.5), M('#035a92')); rand.position.y = 1.4; bat.add(rand);
@@ -329,7 +399,7 @@
     const styr = new T.Mesh(new T.BoxGeometry(1.8, 1, 2), M('#f6f7f8')); styr.position.set(3.2, 3.65, 0); bat.add(styr);
     for (let i = 0; i < 10; i++) { const p = new T.Mesh(new T.SphereGeometry(0.22, 6, 4), M(['#e8463a', '#2e6ea6', '#f0b44c', '#ffffff', '#40464d'][i % 5])); p.position.set(-3.8 + i * 0.7, 3.45, (i % 2 ? 0.7 : -0.7)); bat.add(p); }
     bat.traverse((o) => { o.castShadow = true; });
-    bat.position.set(102.2, 0.2, 156.5); bat.rotation.y = Math.PI / 2; sc.add(bat);
+    bat.position.set(102.2, 0.2, 156.5); bat.rotation.y = Math.PI / 2; s0 = N0(); sc.add(bat); samla('baten', 'Skärgårdsbåten', 102.2, 156.5, ['skargardsbaten'], s0, true);
     // segelbåtar och måsar
     const segel = [];
     const mkSegel = () => { const gr = new T.Group(); const h = new T.Mesh(new T.BoxGeometry(3.2, 0.6, 1.2), M('#ffffff')); h.position.y = 0.3; gr.add(h); const s = new T.Shape(); s.moveTo(0, 0); s.lineTo(0, 4.2); s.lineTo(2.2, 0); s.lineTo(0, 0); const sg = new T.Mesh(new T.ShapeGeometry(s), new T.MeshStandardMaterial({ color: '#ffffff', side: T.DoubleSide, roughness: 0.8 })); sg.position.set(-0.3, 0.6, 0); gr.add(sg); gr.traverse((o) => { o.castShadow = true; }); sc.add(gr); return gr; };
@@ -351,9 +421,10 @@
     const tunna = new T.Mesh(new T.CylinderGeometry(0.9, 0.9, 0.9, 16), M('#5b3d22')); tunna.position.set(2, 0.7, 0); flotte.add(tunna);
     const skorsten = new T.Mesh(new T.CylinderGeometry(0.15, 0.15, 1.2, 6), M('#333333')); skorsten.position.set(-0.4, 3.1, 0.6); flotte.add(skorsten);
     flotte.traverse((o) => { o.castShadow = true; });
-    flotte.position.set(43, 0.8, 70.5); sc.add(flotte);
+    flotte.position.set(43, 0.8, 70.5); s0 = N0(); sc.add(flotte);
     const rok = [];
-    for (let i = 0; i < 4; i++) { const p = new T.Mesh(new T.SphereGeometry(0.5, 8, 6), new T.MeshStandardMaterial({ color: '#ffffff', transparent: true, opacity: 0.7 })); sc.add(p); rok.push(p); }
+    for (let i = 0; i < 4; i++) { const p = new T.Mesh(new T.SphereGeometry(0.5, 8, 6), new T.MeshStandardMaterial({ color: '#ffffff', transparent: true, opacity: 0.7 })); flotte.add(p); rok.push(p); }
+    samla('bastuflotte', 'Bastuflotten', 43, 70.5, ['bastuflotte'], s0, true);
     // symboler
     const IKON = {"info": "M3 12 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0|M12 11v6M12 7.5v.5", "mat": "M7 3v8M5 3v4a2 2 0 0 0 4 0V3M7 11v10M16 3c-2 1.5-2.5 4-2.5 7h3V21", "strand": "M4 12a8 8 0 0 1 16 0z|M12 12v9M3 21h18", "paddla": "M4 20 20 4|M3 16c2-1 4 1 5 3s-2 3-4 2-2-4-1-5zM21 8c-2 1-4-1-5-3s2-3 4-2 2 4 1 5z", "bastu": "M12 21c-4 0-6-3-6-6 0-4 4-6 4-10 3 2 4 4 4 6 1-1 2-2 2-3 2 2 2 4 2 7 0 3-2 6-6 6z", "golf": "M7 21V3l10 4-10 4|M4 21h10", "lek": "M4 21 9 4h6l5 17M9 4h6M12 4v10|M10 14h4", "skatt": "M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z|M13 10l4 4M17 10l-4 4", "klipp": "M3 17c3 0 3-2 6-2s3 2 6 2 3-2 6-2|M5 13l4-6 3 4 2-2 4 4", "jacuzzi": "M3 13h18v2a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z|M6.5 8 a1.5 1.5 0 1 0 3 0 a1.5 1.5 0 1 0 -3 0|M11.5 6 a1.5 1.5 0 1 0 3 0 a1.5 1.5 0 1 0 -3 0|M15 9 a1 1 0 1 0 2 0 a1 1 0 1 0 -2 0", "boll": "M3 12 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0|M12 7l4 3-1.5 5h-5L8 10z", "bat": "M3 15h18l-3 5H6z|M12 15V4l6 8h-6", "dusch": "M4 20V8a4 4 0 0 1 8 0|M9 11h6|M10 15v1M13 15v1M16 15v1M11.5 18v1M14.5 18v1", "tomning": "M12 3v10M8 9l4 4 4-4|M4 15v4h16v-4", "ladda": "M13 3 6 13h6l-1 8 7-10h-6z", "parkering": "M4 3h16v18h-16z|M10 17V8h3a2.5 2.5 0 0 1 0 5h-3", "samling": "M3 12 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0|M12 7v10M7 12h10", "stuga": "M3 11 12 4l9 7|M5 10v10h14V10|M10 20v-5h4v5"};
     const tex = (farg, d) => {
@@ -377,10 +448,35 @@
       s.scale.set(0.062 * 128 / 150, 0.062, 1);
       const pole = new T.Mesh(new T.CylinderGeometry(0.12, 0.12, by - Math.max(y, 0.8), 5), M(FARG[p.kat]));
       pole.position.set(p.x, (by + Math.max(y, 0.8)) / 2, p.z); sc.add(pole);
-      s.userData = { p, by, i, mal: 0.062, pole };
+      s.userData = { p, by, i, mal: 0.062, pole, x: p.x, z: p.z };
+      Object.keys(REG).forEach((gid) => { if (REG[gid].poi.indexOf(p.id) >= 0) { s.userData.grupp = gid; s.userData.ox = p.x - REG[gid].cx; s.userData.oz = p.z - REG[gid].cz; } });
       sc.add(s); sprites.push(s);
     });
     this._sprites = sprites;
+    // flyttläge: lägen sparas i webbläsaren och kan kopieras ut
+    this.flyttaPins = (gid) => {
+      const R = REG[gid]; if (!R) return;
+      sprites.forEach((s) => { const u = s.userData; if (u.grupp !== gid) return; const a = R.g.rotation.y, c = Math.cos(a), sn = Math.sin(a);
+        const x = R.g.position.x + u.ox * c + u.oz * sn, z = R.g.position.z - u.ox * sn + u.oz * c, y = Math.max(H(x, z), 0.8);
+        u.x = x; u.z = z; u.by = y + 5; s.position.x = x; s.position.z = z; u.pole.position.set(x, y + 2.5, z); });
+    };
+    this.placera = (gid, x, z, r) => { const R = REG[gid]; if (!R) return; R.g.position.set(x, R.vatten ? 0 : H(x, z) - R.y0, z); R.g.rotation.y = r; this.flyttaPins(gid); };
+    const NYCKEL = 'dragso-karta3d-lagen-v2';
+    this.lagen = () => { const o = {}; Object.keys(REG).forEach((gid) => { const R = REG[gid]; const B = R.bas || { x: R.cx, z: R.cz, r: 0 }; const dx = R.g.position.x - B.x, dz = R.g.position.z - B.z, r = R.g.rotation.y; if (Math.abs(dx) > 0.01 || Math.abs(dz) > 0.01 || Math.abs(r - B.r) > 0.001) o[gid] = { x: +R.g.position.x.toFixed(2), z: +R.g.position.z.toFixed(2), r: +r.toFixed(3) }; }); return o; };
+    this.spara = () => { try { window.localStorage.setItem(NYCKEL, JSON.stringify(this.lagen())); } catch (e) {} if (this.doljNara) this.doljNara(); this.setState({ andrad: Date.now() }); };
+    const ringen = new T.Mesh(new T.RingGeometry(1, 1.25, 40), new T.MeshBasicMaterial({ color: '#f0a64a', transparent: true, opacity: 0.9, depthTest: false })); ringen.rotation.x = -Math.PI / 2; ringen.visible = false; ringen.renderOrder = 5; sc.add(ringen);
+    const radie = {}; Object.keys(REG).forEach((gid) => { const b = new T.Box3().setFromObject(REG[gid].g); const sz = new T.Vector3(); b.getSize(sz); radie[gid] = Math.max(2, Math.hypot(sz.x, sz.z) / 2 + 0.6); });
+    this._ringen = ringen; this._radie = radie;
+    // göm träd, husvagnar och tält som hamnar under ett flyttat objekt
+    const oInst = new T.Object3D();
+    this.doljNara = () => {
+      const G = Object.keys(REG).filter((gid) => { const R = REG[gid]; return Math.abs(R.g.position.x - R.cx) > 0.05 || Math.abs(R.g.position.z - R.cz) > 0.05 || Math.abs(R.g.rotation.y) > 0.01; }).map((gid) => [REG[gid].g.position.x, REG[gid].g.position.z, radie[gid] * 0.9]);
+      instLista.forEach(({ im, lista }) => { lista.forEach((tr, i) => { const dolj = G.some(([x, z, r]) => Math.hypot(tr[0] - x, tr[1] - z) < r); oInst.position.set(tr[0], H(tr[0], tr[1]) - 0.1, tr[1]); oInst.scale.setScalar(dolj ? 0.0001 : tr[2]); oInst.rotation.set(0, tr[3] * 6.28, 0); oInst.updateMatrix(); im.setMatrixAt(i, oInst.matrix); }); im.instanceMatrix.needsUpdate = true; });
+    };
+    const BAS_LAGEN = { minigolf: { x: 54.77, z: 128.28, r: 0 }, lekplatsen: { x: 69.88, z: 122.59, r: 2.316 }, lekostra: { x: 192.41, z: 103.79, r: 0 }, baten: { x: 94.09, z: 169.12, r: -4.704 } };
+    Object.keys(REG).forEach((gid) => { const v = BAS_LAGEN[gid]; REG[gid].bas = v ? { x: v.x, z: v.z, r: v.r } : { x: REG[gid].cx, z: REG[gid].cz, r: 0 }; if (v) this.placera(gid, v.x, v.z, v.r); });
+    try { const sparat = JSON.parse(window.localStorage.getItem(NYCKEL) || '{}'); Object.keys(sparat).forEach((gid) => { const v = sparat[gid]; this.placera(gid, v.x, v.z, v.r || 0); }); } catch (e) {}
+    this.doljNara();
     // Karlskrona på andra sidan vattnet
     const stad = new T.Mesh(new T.PlaneGeometry(120, 90), new T.MeshStandardMaterial({ color: '#8fbf6c', roughness: 1 })); stad.rotation.x = -Math.PI / 2; stad.position.set(300, 0.9, 150); stad.receiveShadow = true; sc.add(stad);
     const husF = ['#c9614a', '#e3d3b4', '#f2efe8', '#b5473a', '#d9b98a', '#9fb3c4'];
@@ -390,8 +486,31 @@
     const ray = new T.Raycaster(), mus = new T.Vector2();
     let ned = null;
     const traff = (e) => { const b = cv.getBoundingClientRect(); mus.set(((e.clientX - b.left) / b.width) * 2 - 1, -((e.clientY - b.top) / b.height) * 2 + 1); ray.setFromCamera(mus, cam); const h = ray.intersectObjects(sprites.filter((s) => s.visible)); return h.length ? h[0].object : null; };
+    const grupper = () => Object.keys(REG).map((gid) => REG[gid].g);
+    const vilkenGrupp = (obj) => { while (obj) { const gid = Object.keys(REG).find((k) => REG[k].g === obj); if (gid) return gid; obj = obj.parent; } return null; };
+    const golv = new T.Plane(new T.Vector3(0, 1, 0), 0), pkt = new T.Vector3();
+    let drag = null;
+    cv.addEventListener('pointerdown', (e) => {
+      if (!this._flytt || e.button === 2) return;
+      const b = cv.getBoundingClientRect(); mus.set(((e.clientX - b.left) / b.width) * 2 - 1, -((e.clientY - b.top) / b.height) * 2 + 1); ray.setFromCamera(mus, cam);
+      const h = ray.intersectObjects(grupper(), true); if (!h.length) return;
+      const gid = vilkenGrupp(h[0].object); if (!gid) return;
+      e.stopImmediatePropagation(); e.preventDefault();
+      const R = REG[gid]; golv.constant = -h[0].point.y; ray.ray.intersectPlane(golv, pkt);
+      drag = { gid, x0: R.g.position.x, z0: R.g.position.z, r0: R.g.rotation.y, px: pkt.x, pz: pkt.z, cx: e.clientX, id: e.pointerId };
+      try { cv.setPointerCapture(e.pointerId); } catch (er) {}
+      if (this.state.flyttVal !== gid) this.setState({ flyttVal: gid, flyttNamn: R.namn });
+    }, { capture: true });
+    cv.addEventListener('pointermove', (e) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      e.stopImmediatePropagation();
+      if (e.shiftKey) { this.placera(drag.gid, REG[drag.gid].g.position.x, REG[drag.gid].g.position.z, drag.r0 + (e.clientX - drag.cx) * 0.012); return; }
+      const b = cv.getBoundingClientRect(); mus.set(((e.clientX - b.left) / b.width) * 2 - 1, -((e.clientY - b.top) / b.height) * 2 + 1); ray.setFromCamera(mus, cam);
+      if (ray.ray.intersectPlane(golv, pkt)) this.placera(drag.gid, drag.x0 + pkt.x - drag.px, drag.z0 + pkt.z - drag.pz, REG[drag.gid].g.rotation.y);
+    }, { capture: true });
+    cv.addEventListener('pointerup', (e) => { if (!drag || e.pointerId !== drag.id) return; e.stopImmediatePropagation(); drag = null; ned = null; this.spara(); }, { capture: true });
     cv.addEventListener('pointerdown', (e) => { ned = [e.clientX, e.clientY]; });
-    cv.addEventListener('pointerup', (e) => { if (!ned || Math.hypot(e.clientX - ned[0], e.clientY - ned[1]) > 6) return; const s = traff(e); if (s) this.setState({ val: s.userData.p.id }); });
+    cv.addEventListener('pointerup', (e) => { if (!ned || Math.hypot(e.clientX - ned[0], e.clientY - ned[1]) > 6) return; if (this._flytt) return; const s = traff(e); if (s) this.setState({ val: s.userData.p.id }); });
     cv.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') cv.style.cursor = traff(e) ? 'pointer' : (e.buttons ? 'grabbing' : 'grab'); });
     // storlek
     const wrap = cv.parentNode;
@@ -424,12 +543,15 @@
         flotte.position.y = 0.8 + Math.sin(t * 1.4 + 1) * 0.08;
         smaBat.forEach((b, i) => { b.position.y = 0.7 + Math.sin(t * 1.5 + i) * 0.08; });
         kajaker.forEach((k, i) => { k.position.y = 0.65 + Math.sin(t * 1.7 + i * 2) * 0.06; });
-        rok.forEach((p, i) => { const f = ((t * 0.35 + i / rok.length) % 1); p.position.set(42.6 + f * 1.5, 4.5 + f * 6, 71.1); p.scale.setScalar(0.6 + f * 1.6); p.material.opacity = 0.65 * (1 - f); });
+        rok.forEach((p, i) => { const f = ((t * 0.35 + i / rok.length) % 1); p.position.set(-0.4 + f * 1.5, 3.7 + f * 6, 0.6); p.scale.setScalar(0.6 + f * 1.6); p.material.opacity = 0.65 * (1 - f); });
         flagg.scale.x = 0.8 + Math.sin(t * 4) * 0.2;
         gungor.forEach((g2, i) => { g2.rotation.x = Math.sin(t * 1.6 + i * 1.7) * 0.25; });
+        piratGungor.forEach((g2, i) => { g2.rotation.x = Math.sin(t * 1.4 + i * 2.1) * (i === 2 ? 0.12 : 0.3); });
+        flaggP.scale.z = 0.85 + Math.sin(t * 4.5) * 0.15;
         segel.forEach((s) => { const a = t * s.v * 6.28 / 6 + s.f; const x = s.cx + Math.cos(a) * s.rx, z = s.cz + Math.sin(a) * s.rz; s.g.position.set(x, 0.35 + Math.sin(t * 1.3 + s.f) * 0.08, z); s.g.rotation.y = -a + Math.PI; s.g.rotation.z = Math.sin(t * 0.8 + s.f) * 0.04; });
         masar.forEach((q) => { const a = t * 0.25 + q.f; q.m.position.set(q.cx + Math.cos(a) * q.r, 24 + Math.sin(t * 0.7 + q.f) * 1.5, q.cz + Math.sin(a) * q.r); q.m.rotation.y = -a; q.m.scale.y = 1 + Math.sin(t * 6 + q.f) * 0.5; });
       } else rok.forEach((p) => { p.visible = false; });
+      if (this._flytt && this.state.flyttVal && REG[this.state.flyttVal]) { const g2 = REG[this.state.flyttVal].g, rr = radie[this.state.flyttVal]; ringen.visible = true; ringen.position.set(g2.position.x, Math.max(H(g2.position.x, g2.position.z), 0.6) + 0.25, g2.position.z); ringen.scale.setScalar(rr * (1 + Math.sin(t * 3) * 0.03)); } else ringen.visible = false;
       ctl.update();
       // håll kartan inom ön: flytta tillbaka mittpunkten och kameran lika mycket
       const mx = Math.min(GRANS.x2, Math.max(GRANS.x1, ctl.target.x)), mz = Math.min(GRANS.z2, Math.max(GRANS.z1, ctl.target.z));
@@ -442,6 +564,11 @@
     this._loop = loop;
     loop();
   }
+  flyttlage(on) { this._flytt = on; this.setState({ flytt: on, flyttVal: '', flyttNamn: '', val: '' }); }
+  vrid(grader) { const gid = this.state.flyttVal; if (!gid || !this._reg || !this._reg[gid]) return; const g = this._reg[gid].g; this.placera(gid, g.position.x, g.position.z, g.rotation.y + grader * Math.PI / 180); this.spara(); }
+  aterstall(gid) { const R = this._reg && this._reg[gid]; if (!R) return; const B = R.bas || { x: R.cx, z: R.cz, r: 0 }; this.placera(gid, B.x, B.z, B.r); this.spara(); }
+  aterstallAlla() { if (!this._reg) return; Object.keys(this._reg).forEach((gid) => { const R = this._reg[gid]; const B = R.bas || { x: R.cx, z: R.cz, r: 0 }; this.placera(gid, B.x, B.z, B.r); }); this.spara(); }
+  lagenText() { return this.lagen ? JSON.stringify(this.lagen(), null, 1) : '{}'; }
   pausa(p) { this._paus = p; if (!p && this._loop && this._vantar) { this._vantar = false; this._loop(); } }
   renderVals() {
     const { val, kat, fel } = this.state;
@@ -466,6 +593,18 @@
     const kort = valt ? { namn: valt.namn, text: valt.text, kat: KAT[valt.kat][0], farg: KAT[valt.kat][1], lank: valt.lank, harLank: !!valt.lank } : { namn: '', text: '', kat: '', farg: '', lank: '', harLank: false };
     return {
       pr, rs, val: valFn, chips, visKat, kort, harVal: !!valt, fel, ok: !fel,
+      flytt: !!this.state.flytt, inteFlytt: !this.state.flytt, harFlyttVal: !!this.state.flyttVal, harFlyttValInte: !this.state.flyttVal, flyttNamn: this.state.flyttNamn || '',
+      visaLagen: !!this.state.visaLagen, lagenTxt: this.state.visaLagen ? this.lagenText() : '',
+      flyttKnapp: this.state.flytt ? 'Klar' : 'Flytta objekt',
+      flyttPressed: this.state.flytt ? 'true' : 'false',
+      togglaFlytt: () => this.flyttlage(!this.state.flytt),
+      vridV: () => this.vrid(-15), vridH: () => this.vrid(15),
+      aterstallVal: () => this.aterstall(this.state.flyttVal),
+      aterstallAllt: () => this.aterstallAlla(),
+      visaLagenFn: () => this.setState({ visaLagen: !this.state.visaLagen, kopierat: false }),
+      kopiera: () => { const txt = this.lagenText(); try { navigator.clipboard.writeText(txt).then(() => this.setState({ kopierat: true }), () => this.setState({ kopieraFel: true })); } catch (e) { this.setState({ kopieraFel: true }); } },
+      kopieraFel: !!this.state.kopieraFel,
+      kopieratTxt: this.state.kopierat ? 'Kopierat' : 'Kopiera',
       duk: (el) => { if (el && !this._startad) { this._startad = true; this.starta(el); } },
       stang: () => this.setState({ val: '' }),
       zoomIn: () => this.zooma(0.75),
@@ -528,6 +667,11 @@
           '<button type="button" data-k3d="hem" aria-label="Visa hela ön">' + ikon('hem', 20) + '</button>' +
         '</div>' +
         '<div class="k3d-kort" role="region" aria-live="polite" hidden></div>' +
+        (REDIGERA ? '<button type="button" class="k3d-flytt-knapp" aria-pressed="false">Flytta objekt</button>' +
+          '<div class="k3d-flytt" hidden><p class="k3d-flytt-rubrik">FLYTTLÄGE</p><p class="k3d-flytt-namn">Dra i ett objekt för att flytta det. Håll ned Shift och dra för att vrida, eller välj objektet och använd pilarna.</p>' +
+          '<div class="k3d-flytt-rad"><button type="button" data-f="v" aria-label="Vrid åt vänster">↺</button><button type="button" data-f="h" aria-label="Vrid åt höger">↻</button><button type="button" data-f="ater">Återställ</button></div>' +
+          '<div class="k3d-flytt-rad k3d-flytt-fot"><button type="button" data-f="kopiera">Kopiera lägen</button><button type="button" data-f="alla">Återställ allt</button></div>' +
+          '<textarea class="k3d-flytt-text" readonly aria-label="Lägen att kopiera" hidden></textarea></div>' : '') +
       '</div>' +
     '</div>';
   document.body.appendChild(panel);
@@ -582,6 +726,7 @@
         komp.state = { val: tillstand.val, kat: tillstand.kat, fel: false };
         komp.onState = function (st) {
           tillstand.val = st.val; tillstand.kat = st.kat;
+          if (REDIGERA) { var fn = $('.k3d-flytt-namn'); if (fn) fn.innerHTML = st.flyttVal ? '<b>' + st.flyttNamn + '</b>' : 'Dra i ett objekt för att flytta det. Håll ned Shift och dra för att vrida, eller välj objektet och använd pilarna.'; var rad = panel.querySelector('.k3d-flytt-rad'); if (rad) rad.hidden = !st.flyttVal; }
           if (st.fel) { $('.k3d-fel').hidden = false; }
           rita();
         };
@@ -645,8 +790,17 @@
     if (e.shiftKey && document.activeElement === forsta) { e.preventDefault(); sista.focus(); }
     else if (!e.shiftKey && document.activeElement === sista) { e.preventDefault(); forsta.focus(); }
   });
+  if (REDIGERA) {
+    var fk = $('.k3d-flytt-knapp'), fp = $('.k3d-flytt'), ft = $('.k3d-flytt-text');
+    fk.addEventListener('click', function () { if (!komp) return; var on = !komp._flytt; komp.flyttlage(on); fk.setAttribute('aria-pressed', on ? 'true' : 'false'); fk.textContent = on ? 'Klar' : 'Flytta objekt'; fp.hidden = !on; panel.querySelector('.k3d-flytt-rad').hidden = true; });
+    fp.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b || !komp) return; var f = b.dataset.f;
+      if (f === 'v') komp.vrid(-15); else if (f === 'h') komp.vrid(15); else if (f === 'ater') komp.aterstall(komp.state.flyttVal); else if (f === 'alla') komp.aterstallAlla();
+      else if (f === 'kopiera') { var txt = komp.lagenText(); ft.value = txt; ft.hidden = false; ft.select(); try { navigator.clipboard.writeText(txt).then(function () { b.textContent = 'Kopierat'; }, function () { b.textContent = 'Markera och kopiera'; }); } catch (er) {} }
+    });
+  }
   window.addEventListener('popstate', function () { if (oppen && location.hash !== '#karta') stang(true); else if (!oppen && location.hash === '#karta') oppna(false); });
   if (location.hash === '#karta') oppna(false);
 
-  window.DragsoKarta3D = Object.assign(CFG, { oppna: oppna, stang: stang, open: oppna, close: stang });
+  window.DragsoKarta3D = Object.assign(CFG, { oppna: oppna, stang: stang, open: oppna, close: stang, _komp: function () { return komp; } });
 })();
