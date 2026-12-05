@@ -622,3 +622,10 @@ pekas om. Efteråt: `tools/flyttlista.py --fran-json` (KEEP/QR/ERSATT), `tools/o
 - 2026-12-05: Boende: stugkorten rullar i sidled i mobilen som Var vill du sova? på startsidan (Andreas). Lediga platser: den
   fasta raden Ring/Boka döljs i mobilen när en plats är vald (kortet har en egen Boka med datum och plats).
   3D-kartan: den förra versionen och dess lägen sparade i `design/karta3d-gammal/`; den nya ligger kvar på testsidan.
+- 2026-12-05: Andreas svar på /flytt inlagda (`tools/arkiv/andreas-svar-1205-in.php`, sv/en/de, testsidan): villkoren bara i rutan
+  på Bo hos oss (30 % inom 14 dagar, 90 kr billigare online), duscharna ingår, säsongsplatser bara i Vanliga frågor (cirka tio
+  års kö), extra person i fiskepaket 750 kr/helg och 1 500 kr/vecka, Uthyrning: tider, återlämning, 18 år, skador. Förboka-
+  knappen mejlar (ämnet ifyllt) med Ring under. /havskajak → /uthyrning#havskajak. QR-koden till /hyr: `tools/qr-hyr.py` →
+  `design/qr/`. Mattias svar i flytt-plan.php. Restaurang och butik (`tools/arkiv/restaurang-beach-in.php`): rubrikrad och
+  ingress, Beach Loungen (terrassens bild tills Andreas skickar en) och kiosken med bild, Beach Loungen översatt, galleriet bort;
+  Över dagen-kortet "Restaurang och Beach Lounge". Menyerna länkar till havsviken.se. /havskajak → /aktiviteter/uthyrning#havskajak.
