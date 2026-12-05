@@ -156,3 +156,31 @@ function dr_oppet_lage(string $tid, int $now): array {
   }
   return ['lage' => 'stangd', 'text' => $T['nu_stangt'], 'spann' => $spann];
 }
+
+// En grupp i modulen Öppettider efter nyckel (t.ex. 'incheckning'), i säsongen som gäller i dag eller de ordinarie
+// tiderna: sökvägen "hours.1" eller "hoursSeasons.0.groups.1", eller null om gruppen saknas.
+function dr_hours_grupp(string $key): ?string {
+  foreach ([dr_hours_now()['path'], 'hours'] as $path) {
+    foreach (dr_hours_grupper($path, $key) as $g => $group) if (!empty($group['rows'])) return "$path.$g";
+  }
+  return null;
+}
+
+// In- och utcheckning ur modulen Öppettider (grupperna incheckning och utcheckning): [sökväg => visa rubriken], där en grupp
+// med flera rader (eller en rad med annan text än rubriken) visar sin rubrik. Tom lista om grupperna saknas.
+function dr_hours_in_ut_grupper(): array {
+  $ut = [];
+  foreach (['incheckning', 'utcheckning'] as $key) {
+    if (($g = dr_hours_grupp($key)) === null) continue;
+    $rows = (array)dr_get("$g.rows");
+    $ut[$g] = count($rows) > 1 || trim((string)($rows[0][0] ?? '')) !== trim((string)dr_get("$g.title"));
+  }
+  return $ut;
+}
+
+// Samma som rader [[rubrik, värde], …] (Hitta hit, Inför ankomst). Saknas grupperna visas $reserv.
+function dr_hours_in_ut(string $reserv): string {
+  $html = '';
+  foreach (dr_hours_in_ut_grupper() as $g => $rubrik) $html .= ($rubrik ? dr_text("$g.title", 'h3', ' class="in-ut-grupp"') : '') . dr_rows("$g.rows");
+  return $html === '' ? dr_rows($reserv) : '<div class="in-ut" data-cms-module="oppettider">' . $html . '</div>';
+}

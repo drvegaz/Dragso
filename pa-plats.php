@@ -2,13 +2,15 @@
 // På plats (/pa-plats, ny i ombyggnaden, PLAN-ombyggnad.md fas 2; förslaget PaPlats/PaPlatsDator): sidan för gästen
 // som redan är på ön. Hälsning med dagens datum, hitta din plats (skickar till områdeskartan med ?plats=), kartan,
 // öppet i dag (alla grupper i modulen Öppettider), genvägar, båten till stan, uthyrning, in- och utcheckning, hjälp.
-// Innehållet i pages.pa-plats (tools/arkiv/ombyggnad-sidor-in.php). In- och utcheckningstiderna läses från Hitta hit
-// (pages.hitta-hit.arrival), så att de bara står på ett ställe. "Händer i dag" läser sommarprogrammet (modulen program, 2026-12-04).
+// Innehållet i pages.pa-plats (tools/arkiv/ombyggnad-sidor-in.php). In- och utcheckningstiderna läses från modulen
+// Öppettider (grupperna incheckning och utcheckning, dr_hours_in_ut_grupper()), så att de bara står på ett ställe. "Händer i dag" läser sommarprogrammet (modulen program, 2026-12-04).
 declare(strict_types=1);
 require __DIR__ . '/includes/site.php';
 $p = 'pages.pa-plats';
 $finns = fn(string $page) => in_array($page, dr_pages(), true);
 $S = dr_hours_sprak();
+$inUt = dr_hours_in_ut_grupper();
+$inRad = ($g = dr_hours_grupp('incheckning')) ? "$g.rows.0" : 'pages.hitta-hit.arrival.rows.0';   // incheckningstiden
 $timme = (int)date('G');
 $halsning = (['sv' => ['God morgon!', 'Hej!', 'God kväll!'], 'en' => ['Good morning!', 'Hello!', 'Good evening!'],
   'de' => ['Guten Morgen!', 'Hallo!', 'Guten Abend!']][cms_lang()] ?? ['Good morning!', 'Hello!', 'Good evening!'])[$timme < 10 ? 0 : ($timme < 18 ? 1 : 2)];
@@ -108,13 +110,13 @@ $ikoner = [
     <details id="ankomst"<?= isset($_GET['edit']) ? ' open' : '' ?>>
       <summary>
         <span class="eyebrow"<?= dr_attr("$ia.title") ?>><?= dr_t("$ia.title") ?></span>
-        <span class="ankomst-kort"><?= dr_text('pages.hitta-hit.arrival.rows.0.0', 'b') ?> <?= dr_text('pages.hitta-hit.arrival.rows.0.1') ?>
+        <span class="ankomst-kort" data-cms-module="oppettider"><?= dr_text("$inRad.0", 'b') ?> <?= dr_text("$inRad.1") ?>
           <span class="ankomst-sent"><?= dr_text("$ia.times.title") ?></span></span>
         <svg class="ankomst-pil" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
       </summary>
       <div class="ankomst-fallt">
         <div class="ankomst-tider">
-          <div><?= dr_text('pages.hitta-hit.arrival.rows.0.0', 'span', ' class="eyebrow"') ?><?= dr_text('pages.hitta-hit.arrival.rows.0.1', 'b') ?><?= dr_text("$ia.times.note") ?></div>
+          <div data-cms-module="oppettider"><?= dr_text("$inRad.0", 'span', ' class="eyebrow"') ?><?= dr_text("$inRad.1", 'b') ?><?= dr_text("$ia.times.note") ?></div>
           <?php if (($idag = dr_hours_today()) !== ''): ?>
           <div data-cms-module="oppettider"><?= dr_text("$ia.times.label", 'span', ' class="eyebrow"') ?><b><?= h($idag) ?></b></div>
           <?php endif; ?>
@@ -257,10 +259,14 @@ $ikoner = [
     <div class="paplats-rad paplats-rad-3">
       <section class="utcheckning" aria-labelledby="ut-rubrik">
         <?= dr_text("$p.checkout.title", 'h2', ' id="ut-rubrik"') ?>
-        <div class="tider">
-          <?php foreach ((array)dr_get('pages.hitta-hit.arrival.rows') as $r => $row): ?>
+        <div class="tider" data-cms-module="oppettider">
+          <?php if ($inUt): foreach ($inUt as $g => $rubrik): ?>
+          <?= $rubrik ? dr_text("$g.title", 'span', ' class="eyebrow tider-grupp"') : '' ?>
+          <?php foreach ((array)dr_get("$g.rows") as $r => $row): ?>
+          <div><?= dr_text("$g.rows.$r.1", 'b') ?><?= dr_text("$g.rows.$r.0") ?></div>
+          <?php endforeach; endforeach; else: foreach ((array)dr_get('pages.hitta-hit.arrival.rows') as $r => $row): ?>
           <div><?= dr_text("pages.hitta-hit.arrival.rows.$r.1", 'b') ?><?= dr_text("pages.hitta-hit.arrival.rows.$r.0") ?></div>
-          <?php endforeach; ?>
+          <?php endforeach; endif; ?>
         </div>
         <?php if (dr_get('pages.hitta-hit.arrival.list.3') !== null): ?><?= dr_text('pages.hitta-hit.arrival.list.3', 'p') ?><?php endif; ?>
       </section>

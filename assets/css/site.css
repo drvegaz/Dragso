@@ -166,7 +166,8 @@ p { margin: 0; }
 .hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .hero::after { content: ""; position: absolute; inset: 0; background: var(--hero-shade); }
 .hero .wrap { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 40px; align-items: end; padding-block: clamp(64px, 11vw, 140px) clamp(40px, 6vw, 72px); }
-.hero .eyebrow { color: rgba(255,255,255,0.85); }
+.hero .eyebrow { color: rgba(255,255,255,0.85); line-height: 1.45; }
+.hero .eyebrow .stars { display: block; }
 .hero h1 { margin-top: 14px; }
 .hero .hero-text p { font-size: 1.2rem; max-width: 46ch; margin-top: 18px; color: rgba(255,255,255,0.92); }
 .stars { letter-spacing: 0.15em; color: #ffd27a; }
@@ -2583,3 +2584,14 @@ html { scroll-behavior: smooth; }
    Smala rullningslister i kartans panel (listan) i stället för webbläsarens grå. */
 html.k3d-las .cms-bar, html.k3d-las .cms-pop, html.k3d-las .cms-toast { display: none; }
 .k3d-panel, .k3d-panel * { scrollbar-width: thin; scrollbar-color: rgba(1, 36, 61, .28) transparent; }
+
+/* In- och utcheckning ur modulen Öppettider (dr_hours_in_ut, Hitta hit och På plats): gruppens namn över raderna */
+.in-ut-grupp { margin: 22px 0 4px; font: 500 0.78rem/1.2 var(--f-data); letter-spacing: 0.12em; text-transform: uppercase; color: var(--hav); }
+.in-ut > .in-ut-grupp:first-child { margin-top: 0; }
+.in-ut .terms + .terms { border-top: 0; }
+.in-ut .terms + .in-ut-grupp { margin-top: 22px; }
+.tider .tider-grupp { margin: 16px 0 0; font-size: 0.74rem; }
+/* Hitta hit: Vidare härifrån efter Utflykter (två vita band) utan dubbel luft, och luft under rubriken */
+.band + .hitta-vidare { padding-top: 0; }
+.hitta-vidare h2 { margin: 0 0 20px; }
+.hitta-vidare + .sida-fragor { padding-top: 8px; }

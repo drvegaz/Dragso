@@ -40,7 +40,7 @@ $map = 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode('Drags√
         <?php endforeach; ?>
       </dl>
     </div>
-    <?php require __DIR__ . '/includes/partials/hours.php'; ?>
+    <?php $hoursVilka = 'receptionen'; require __DIR__ . '/includes/partials/hours.php'; /* in- och utcheckning st√•r i Inf√∂r ankomst */ ?>
   </div>
 
   <div class="band band-alt">
@@ -48,7 +48,7 @@ $map = 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode('Drags√
       <div class="prose">
         <?= dr_text("$p.arrival.eyebrow", 'p', ' class="eyebrow"') ?>
         <?= dr_text("$p.arrival.title", 'h2') ?>
-        <?= dr_rows("$p.arrival.rows") ?>
+        <?= dr_hours_in_ut("$p.arrival.rows") /* tiderna fr√•n modulen √ñppettider, inte fr√•n texten */ ?>
         <?= dr_list("$p.arrival.list") ?>
       </div>
       <?= dr_img("$p.arrival.image") ?>
@@ -68,7 +68,7 @@ $map = 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode('Drags√
       </div>
     </div>
   </div>
-  <section class="band" aria-labelledby="vidare-rubrik">
+  <section class="band hitta-vidare" aria-labelledby="vidare-rubrik">
     <div class="wrap">
       <h2 id="vidare-rubrik"><?= h($VH['rubrik']) ?></h2>
       <nav class="genvagar" aria-labelledby="vidare-rubrik">
