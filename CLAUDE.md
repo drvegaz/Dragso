@@ -75,7 +75,7 @@ därifrån. Ny sida: lägg till filen + `pages.<namn>` i site.json + raderna i b
 - Språk: cms-core-modulen `sprak` (`lang.php`), `.htaccess` gör `/en/…`. Engelska är översatt (754 texter, via
   AI-flödet) men bara lokalt – `data/site.en.*` och `cms/storage/` ligger inte i git. Första uppladdningen tar med
   dem (`deploy.ps1 -ForstaGangen`).
-- Lediga datum (2026-12-02, samma som På Hörnet): stugsidorna (`includes/cabin.php`) visar en kalender (`assets/js/lediga.js`) som hämtar `/api/lediga.php?stuga=<sida>&m=YYYY-MM`. Den läser bokningens `loadPoolCalendar` och sparar svaret en timme i `cms/storage/lediga/`. Sida → kategori i `includes/lediga.php` (ÖRLOGSBY, STUGSVIT, SS7, SS6, CS4, CS3, CS2, CS16, VHEM). Tolv månader, pris per natt, gult = sista lediga. Gästen kan välja nätter (klick på ankomst, klick på sista natten) och trycka Boka, som öppnar /boka med datumen och stugan (2026-12-04). Leverantören gav OK för På Hörnet 2026-12-01; bekräfta att det gäller Dragsö också innan skarpt.
+- Lediga datum (2026-12-02, samma som På Hörnet): stugsidorna (`includes/cabin.php`) visar en kalender (`assets/js/lediga.js`) som hämtar `/api/lediga.php?stuga=<sida>&m=YYYY-MM`. Den läser bokningens `loadPoolCalendar` och sparar svaret en timme i `cms/storage/lediga/`. Sida → kategori i `includes/lediga.php` (ÖRLOGSBY, STUGSVIT, SS7, SS6, CS4, CS3, CS2, CS16, VHEM). Tolv månader, pris per natt, gult = sista lediga. Gästen kan välja nätter (klick på ankomst, klick på sista natten) och trycka Boka, som öppnar /boka med datumen och stugan (2026-12-04). Leverantören gav OK för På Hörnet 2026-12-01; Andreas bekräftade att det gäller Dragsö också (/flytt, frågan paxess, 2026-12-02).
 - Boka (2026-12-02): `boka.php` bäddar in bokningen (iframe, som gamla /boka-online/ och På Hörnet), och alla Boka-knappar går dit via `dr_url('boka')` (ingen ny flik). `/boka-online` → `/boka` i .htaccess. Bokningen läser `?arrival, departure, adults, children, poolid, poolType` (provat 2026-12-04): `dr_boka_url()` / `dr_booking_src()` i site.php skickar vidare det gästen valt; Lediga platser (datum, gäster, kategori) och stugsidorna (stugan) använder det, med poolid visas bara den kategorin.
 - PROTOTYP Hitta boende (2026-12-02, för Andreas): `/boka-karta` (`boka-karta.php`, `assets/js/boka-karta.js`, `/api/sok.php` → `includes/sok.php`). Datum och gäster → alla kategorier med pris för vistelsen eller orsak (t.ex. Lör-Lör), och lediga platser som prickar på områdeskartan (`assets/img/omradeskarta.jpg`, kopierad från bokningens getMap; koordinater från getAvailablePools). Ca 32 anrop per ny sökning (parallellt, ~7 s), sparas 10 min i `cms/storage/sok/`. Inte i config/meny/sitemap. Boka öppnar dagens bokning (valet kan inte skickas med). Ta bort eller bestäm innan skarpt.
 - Färger (2026-12-02): Dragsöblå med blå sidfot (Andreas val) i :root i site.css, också mörkt läge. --falu är Boka-knappen (blå, namnet kvar), --rod felmeddelanden. Ljust läge skilde inte avsnitten åt (#f5f9fc mot vitt), så 2026-12-03 kom färgförslag för
@@ -103,8 +103,8 @@ därifrån. Ny sida: lägg till filen + `pages.<namn>` i site.json + raderna i b
 - `.htaccess`: www + HTTPS, 16 regler som skickar dagens 88 WordPress-adresser vidare (301), `/sitemap.xml` →
   `sitemap.php`, språk och sidor utan `.php`. `router.php` gör inte omdirigeringarna (bara Apache).
 - Formulär: modulen `formular`, `cms/site/formular-start.json` = "Skicka en förfrågan" och "Felanmälan" (med bild)
-  på kontakt.php, utan mottagare
-  (inskick sparas bara i CMS:et tills ägaren valt e-post). Bara på svenska – formulärens texter kan inte översättas än
+  på kontakt.php, med mottagarna info@dragso.se och andreas@dragso.se
+  (Andreas svar på /flytt 2026-12-02). Bara på svenska – formulärens texter kan inte översättas än
   (steg 5 i PLAN-sprak.md); den engelska kontaktsidan hänvisar till e-post.
 - Tyska är tillagd lokalt men dold och oöversatt (5 instruktionsdelar à ca 22 000 tecken).
 - `tools/deploy.ps1 [-Mal strato|onecom] [-Skarpt] [-ForstaGangen]` (WinSCP; sparade webbplatser "strato" (Remote /kunder/dragso = https://dragso.arcticweb.se) och
@@ -284,6 +284,11 @@ därifrån. Ny sida: lägg till filen + `pages.<namn>` i site.json + raderna i b
   - **dragsocamping.com** (egen engelsk WordPress, 54 sidor) ska bort (Andreas 2026-12-02). `dragsocamping.php` ger varje
     gammal adress en 301 till rätt sida under /en/, när domänen pekar på nya sajten (`.htaccess`, `router.php`). Testa med
     `python tools/dragsocamping.py` (lokalt med Host-rubrik, eller `--bas https://www.dragsocamping.com` efter bytet).
+- **Andreas svar står i `cms/storage/flytt/svar.json` på testsidan** (hämta med WinSCP, sessionen Strato). Mattias svar tillbaka står i fältet
+  `mattias` på frågan i `includes/flytt-plan.php`. Läs båda innan du säger vad som väntar på Andreas eller Mattias; listorna här
+  och i planen hänger inte alltid med.
+- **Bytet till skarpt: testsidans innehåll flyttas, skripten körs inte** (Mattias 2026-12-05). Rader här som säger "görs/kör … på
+  skarpa vid bytet" gäller inte längre. Stegen står i `PLAN-ombyggnad.md` under Fas 6.
 - Kvar innan publicering: ägarens OK på design och texter (särskilt integritetssidan och priserna), årets
   julerbjudande (2024 års kod JUL2024 togs inte med), WinSCP-inloggning och `$remote`, riktig config på servern
   (användare, SMTP), test av omdirigeringarna på Apache, dragsocamping.com (väntar på ägaren, troligen → /en/).

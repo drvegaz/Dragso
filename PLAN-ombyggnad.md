@@ -194,28 +194,72 @@ Automatiskt där det går (avsnitt → textblock), för hand: faktarad, prisruta
 Som i `CLAUDE.md` under "Kvar innan publicering". Dessutom: QR-koderna på området pekar på På plats, och länken i
 bokningsbekräftelsen (fråga paxess/Andreas om den kan ändras).
 
-## Väntar på Andreas
+### Bytet: testsidans innehåll flyttas, skripten körs inte (beslut Mattias 2026-12-05)
 
-Frågorna står på /flytt (2026-12-04, fråga 12–23, `includes/flytt-plan.php`), där Andreas svarar direkt; svaren i
-`cms/storage/flytt/svar.json` på testsidan. Där finns också gruppen "Ombyggnaden efter besökarnas resor" med det nya.
+Testsidan har redan allt innehåll med översättningar (sv/en/de) och Andreas egna ändringar. Därför **flyttas testsidans innehåll**
+till one.com i stället för att skripten körs om på gamla innehållet. Alla rader i den här planen och i CLAUDE.md som säger
+"kör … på skarpa vid bytet" gäller inte längre; skripten finns kvar som historik och om något behöver göras om.
 
+1. **Före:** be Andreas att inte ändra på testsidan under bytet. Kör `python tools/flyttlista.py` en sista gång mot gamla sajten.
+2. **Hämta från testsidan** (WinSCP, sessionen Strato, `/kunder/dragso`) till en mapp utanför git:
+   - `data/` (site*.json, site*.js, languages.*, sidor.json)
+   - `cms/storage/`: `i18n/`, `bilder.json`, `nytt.json`, `history/` (CMS:ets versioner) och `users.json` (Andreas konto; ta bort
+     testkonton som inte ska finnas på skarpa)
+   - `uploads/` (bilder Andreas laddat upp i CMS:et)
+   - **Inte:** `cms/storage/flytt/`, `sok/`, `lediga/` (cache), `statistik/` (testsidans besök), `formular/` (testinskick),
+     `thumbs/`, `login-attempts.json`, `formular-nyckel.txt`, låsfiler.
+3. **Ändra i kopian:** tyskan dold (`published: false` för de i `cms/storage/i18n/languages.json` och `data/languages.*`).
+4. **config.php för skarpa** (`cms/site/config.server.php`, utanför git): samma inställningar som testsidans config.php (sidorna,
+   modulerna program, tidtabeller, aktiviteter, platsstorlekar, grupper.php, block_lists, image_lists), men `site_url`
+   `https://www.dragso.se` (då försvinner noindex och testsidans funktioner av sig själva, `dr_is_live()`), riktig SMTP och
+   **utan `mail_redirect`**.
+5. **Kod till one.com:** `tools/deploy.ps1 -Mal onecom` (Remote `/customers/3/f/9/dragso.se/httpd.www`, sessionen
+   `dragso.se@ssh.dragso.se`). deploy.ps1 behöver ändras så att bytet laddar upp kopian från punkt 2–4 i stället för de lokala
+   filerna (`-ForstaGangen` tar i dag lokala data/site.json och cms/storage/i18n/). Förhandsvisa först, fråga Mattias.
+6. **Inte med till skarpa:** `assets/css/teman.css`, `assets/js/teman.js` (flytta den valda färgen till `:root` i site.css först),
+   `karta-labb.php`, `flytt.php`, `api/flytt.php`, `includes/flytt-*`, `flyttlista.html`. Lägg dem i deploy.ps1:s undantag för onecom.
+7. **Gamla WordPress:** flytta koden utom räckhåll från webben, behåll `/wp-content/uploads` som statiska filer (skript avstängda).
+   Backup finns i `C:\Web\Dragsö-backup\2026-12-04\`.
+8. **Efter:** `python tools/omdirigeringar.py --bas https://www.dragso.se` (202 gamla adresser), `python tools/dragsocamping.py
+   --bas https://www.dragsocamping.com` när domänen pekar om, logga in i CMS:et och publicera en gång, prova formulären (mejl
+   till info@ och andreas@), skicka in sitemap.xml i Search Console och adressbyte för dragsocamping.com.
+9. **Säkerhetskopia** av `data/`, `cms/storage/` och `uploads/` på one.com regelbundet (där finns Andreas ändringar efter bytet).
 
-- Listan med vanliga frågor (Mattias frågar 2026-12-04). Kända: var är min plats, när går skärgårdsbåten.
-- Öppettider för restaurangen och kiosken/butiken (`[tid]` i förslaget), högsäsongens tider.
-- Pris för orange zon och för ställplats (`[pris]`), pris för sportfiske. Ställplatskortet på startsidan visar inget pris.
-- Minigolf: gamla dragso.se säger 70/50 kr på Aktiviteter men 80/60 kr på Äventyrsminigolf. Nya sajten använder 70/50 kr
-  (start, Över dagen, Upplev); sidan /aventyrsminigolf säger fortfarande 80/60.
-- Cykel: sidan säger cyklar av märket Crescent, sammanfattningen (och Upplev) säger Monark. Vilket stämmer?
-- Påsklov: sidan gäller 2026 (2–6 april). Datum och program för 2027?
-- Föreningar: en mening om konferenspaket (12 personer, konferenslokal, middag) stod bland boendepriserna; den togs
-  bort i genomgången. Ska den stå någonstans?
-- Obokningsbara platser visar säsongsplatser 2026 (7 500/5 500 kr), För- och eftersäsong 2027 (8 000/6 000 kr).
-  Ta bort 2026 eller byta till 2027?
-- Sen ankomst i högsäsong: Bokningsregler säger 20:00, gamla Info inför ankomst 22:00. Inför ankomst använder 22:00,
-  Vanliga frågor tar inte upp det.
-- Sommarprogrammet: hur det läggs in (för "Händer i dag").
-- Om länken i bokningsbekräftelsen kan gå till På plats.
-- Ok på förslaget (artifacten ovan).
+## Kvar före bytet (läget 2026-12-05)
+
+Andreas svar: `cms/storage/flytt/svar.json` på testsidan. Mattias svar tillbaka: fältet `mattias` i `includes/flytt-plan.php`.
+Läs båda innan listan ändras. /flytt visar samma läge (38 av 45 steg klara, 26 av 40 frågor besvarade).
+
+**Väntar på Andreas (14 obesvarade frågor på /flytt):**
+- Helheten: `ok-forslaget` (går igenom de nya sidorna) och de flyttade sidornas texter (priser och datum 2027).
+- Priser och villkor: `zonpriser` (från–till per zon 2027), `boende-villkor` (samma villkor två gånger på Bo hos oss),
+  `avbokning-hur` (mejl eller formulär; Bokningsregler säger tills vidare "skriftligt till receptionen").
+- Camping: `sasongsplatser-svar` (hur svaret om säsongsplatser ska lyda).
+- Uthyrningen: `uthyrning-boka`, `uthyrning-tider`, `uthyrning-tillbaka`, `uthyrning-alder`, `uthyrning-skada`, `havskajak`,
+  `fiskepaket-extra`, `hyr-qr`.
+- `utflyktsmal` (stämmer listan).
+- Tyskan: ja till att granska och visa den (offerten). Dold vid bytet tills dess.
+- Utan fråga på /flytt: påskprogrammet 2027 ("förmodligen samma") och årets Facebook-evenemang, julerbjudandet.
+
+**Mattias:**
+- (`qr-langa` klar 2026-12-05: Andreas lista var de 23 korta adresserna. Alla provade, ett steg; HG och sb pekar direkt på
+  Skattjakt#Grim och Äventyrsminigolf#shuffleboard i .htaccess.)
+- SMTP för one.com och Andreas konto i CMS:et: Mattias fixar det själv (2026-12-05).
+- dragsocamping.com: Andreas pekar om domänen i one.com:s kontrollpanel när bytet är gjort (Mattias 2026-12-05).
+
+**Förberedelser (Claude, när Mattias säger till):**
+- Fas 6 steg 4–6: config.server.php, deploy.ps1 för one.com (kopian från testsidan, undantagen för testsidans filer).
+- Färgen: Dragsöblå är vald, flytta värdena till `:root` i site.css och ta bort `teman.css`/`teman.js`.
+- Kör `tools/flyttlista.py` igen (siffrorna på /flytt är från 2026-12-02: 196 av 201 bilder, 81 av 82 sidor).
+- Småsaker: Dragsöstugans Google-titel saknar sajtens namn; beskrivningen på Städning är för kort (49 tecken), Felanmälan och
+  engelska/tyska Skattjakt lite för långa (171–182).
+- Pusha cms-core (commit 9e8a90d ligger lokalt).
+
+**Vid och efter bytet:** Fas 6 steg 7–9 (WordPress utom räckhåll, omdirigeringar, dragsocamping.com, formulären, Search Console,
+säkerhetskopia).
+
+**Kan vänta till efter bytet:** 106 platsnummer utan läge på kartan (placeras i CMS:et), modul för uthyrningen, egna "Läs också"
+i CMS:et, Andreas lista med vanliga frågor (fråga 12 är avbockad men listan kan komma).
 
 ## Öppna frågor (Mattias)
 
@@ -232,7 +276,7 @@ Läget 2026-12-05 (sparat på Mattias begäran):
 - Obesvarat från tidigare: "Utcheckning från" eller "senast"; ändringar på stugkortens bilder.
 - 106 platser saknar läge på kartan (aldrig bokningsbara på nätet, inte heller vid midsommar 2027). Placeras för hand i CMS:et
   (Mer → Områdeskartan → Platsnummer → Saknas på kartan). Fråga Andreas när/om de går att boka.
-- Vid bytet till skarpt (utöver tidigare listor): config 'platsstorlekar' och 'grupper.php'; skripten zoner-in, platsstorlekar-in,
+- (Ersatt 2026-12-05: testsidans innehåll flyttas, se Fas 6.) Vid bytet till skarpt (utöver tidigare listor): config 'platsstorlekar' och 'grupper.php'; skripten zoner-in, platsstorlekar-in,
   grupper-in → grupper-texter-in, platser-in, andreas-svar-in, uthyrning-in, uthyrning-lankar-in, farre-sidor-1, farre-sidor-2,
   camping-in, fragor-block-in, sista-sidorna-in (i den ordningen).
 

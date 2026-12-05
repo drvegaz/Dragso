@@ -117,7 +117,7 @@ RewriteRule ^wp-content/uploads/.*platsstorlekar[^/]*\.pdf$ /assets/pdf/Platssto
 # Gamla adresser som bytt namn.
 RewriteRule ^(?:bastuflotte-bastu-och-badtunna-i-karlskrona)/?$ /bastuflotte [R=301,L]
 RewriteRule ^(?:fiskekajak-2|sprintkajak)/?$ /kajak [R=301,L]
-RewriteRule ^ReturnOfGrim/?$ /returnofgrim [R=301,L]
+RewriteRule ^ReturnOfGrim/?$ /skattjakt#a-a12f5eb2 [NE,R=301,L]
 RewriteRule ^(?:gallery/orlogsbyn)/?$ /orlogsbyn [R=301,L]
 RewriteRule ^(?:gallery/valkomstbrev|gallery_category/valkomstbrev|my-product/valkomst)/?$ /ankomst-pa-dragso [R=301,L]
 # WordPress egna adresser: gamla sitemaps (kan vara registrerade i Search Console) → nya, flödet → startsidan.
@@ -154,9 +154,9 @@ RewriteRule ^(?:ankomst)/?$ /pa-plats [NC,R=302,L]
 RewriteRule ^(?:so)/?$ /aktiviteter/sommarprogram [NC,R=302,L]
 # /hyr: kortadress till Uthyrning, för en QR-kod vid badstranden och i bokningsbekräftelsen (2026-12-05).
 RewriteRule ^(?:hyr)/?$ /aktiviteter/uthyrning [NC,R=302,L]
-RewriteRule ^(?:sb)/?$ /shuffleboard [NC,R=302,L]
+RewriteRule ^(?:sb)/?$ /aktiviteter/aventyrsminigolf#a-a8002f9f [NC,NE,R=302,L]
 RewriteRule ^(?:ba)/?$ /bastuflotte [NC,R=302,L]
-RewriteRule ^(?:HG)/?$ /returnofgrim [NC,R=302,L]
+RewriteRule ^(?:HG)/?$ /skattjakt#a-a12f5eb2 [NC,NE,R=302,L]
 RewriteRule ^(?:icj1)/?$ /baddsoffa [NC,R=302,L]
 RewriteRule ^(?:review)/?$ https://g.page/r/CQUEzT-Km2yUEBM/review [NC,R=302,L]
 RewriteRule ^(?:c)/?$ /bastuflotte?utm_source=Broschyr2025&utm_medium=Bastuflotte&utm_campaign=Broschyr_2025&utm_id=Broschyr_Bastuflotte [NC,R=302,L,NE]
