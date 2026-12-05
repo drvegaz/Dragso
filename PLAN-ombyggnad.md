@@ -203,8 +203,8 @@ till one.com i stället för att skripten körs om på gamla innehållet. Alla r
 1. **Före:** be Andreas att inte ändra på testsidan under bytet. Kör `python tools/flyttlista.py` en sista gång mot gamla sajten.
 2. **Hämta från testsidan** (WinSCP, sessionen Strato, `/kunder/dragso`) till en mapp utanför git:
    - `data/` (site*.json, site*.js, languages.*, sidor.json)
-   - `cms/storage/`: `i18n/`, `bilder.json`, `nytt.json`, `history/` (CMS:ets versioner) och `users.json` (Andreas konto; ta bort
-     testkonton som inte ska finnas på skarpa)
+   - `cms/storage/`: `i18n/`, `bilder.json`, `nytt.json`, `history/` (CMS:ets versioner) och `users.json` (följer med som den är:
+     kontona mattias och andreas, samma lösenord som på testsidan)
    - `uploads/` (bilder Andreas laddat upp i CMS:et)
    - **Inte:** `cms/storage/flytt/`, `sok/`, `lediga/` (cache), `statistik/` (testsidans besök), `formular/` (testinskick),
      `thumbs/`, `login-attempts.json`, `formular-nyckel.txt`, låsfiler.
@@ -244,7 +244,7 @@ Läs båda innan listan ändras. /flytt visar samma läge (38 av 45 steg klara, 
 **Mattias:**
 - (`qr-langa` klar 2026-12-05: Andreas lista var de 23 korta adresserna. Alla provade, ett steg; HG och sb pekar direkt på
   Skattjakt#Grim och Äventyrsminigolf#shuffleboard i .htaccess.)
-- SMTP för one.com och Andreas konto i CMS:et: Mattias fixar det själv (2026-12-05).
+- SMTP för one.com: Mattias fixar det själv (2026-12-05). Andreas konto (andreas) följer med i users.json från testsidan.
 - dragsocamping.com: Andreas pekar om domänen i one.com:s kontrollpanel när bytet är gjort (Mattias 2026-12-05).
 
 **Förberedelser (Claude, när Mattias säger till):**
