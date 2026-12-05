@@ -209,13 +209,26 @@ function dr_samlad(string $page): ?string {
 }
 // Andra sidor som samlats på en annan sida, med ankare (Andreas 2026-12-04: bara På plats, Inför ankomst tas bort).
 // Innehållet ligger kvar i pages.<sida> och visas där; den gamla adressen skickas vidare (includes/samlad.php).
-const DR_SAMLAD = ['infor-ankomst' => ['pa-plats', 'ankomst']];
+// Uthyrningen (2026-12-05): kajak, kanot, SUP, trampbåt, vattencykel och cykel är rader på /aktiviteter/uthyrning.
+const DR_SAMLAD = ['infor-ankomst' => ['pa-plats', 'ankomst'],
+  'kajak' => ['uthyrning', 'kajak'], 'kanot' => ['uthyrning', 'kanot'], 'sup' => ['uthyrning', 'sup'],
+  'trampbat' => ['uthyrning', 'trampbat'], 'vattencykel' => ['uthyrning', 'vattencykel'], 'cykel' => ['uthyrning', 'cykel'],
+  // Färre sidor steg 1 (Andreas 2026-12-05), dubbletter. Kopior i tools/sparade-sidor/, tools/farre-sidor-1.php flyttade det som
+  // saknades. Ankaret a-<id> är avsnittets id på målsidan; tomt = sidans topp.
+  'information' => ['pa-plats', ''], 'ankomst-pa-dragso' => ['pa-plats', ''], 'stadlista' => ['stadning', ''],
+  'kosystem-hogsasong' => ['obokningsbara-platser', 'a-a4623880'], 'avbokning' => ['bokningsregler', 'a-ab8605f0'],
+  // Steg 2 (2026-12-05, tools/farre-sidor-2.php) och wifi.
+  'biljardgolf' => ['aventyrsminigolf', 'a-a159280b'], 'shuffleboard' => ['aventyrsminigolf', 'a-a8002f9f'],
+  'returnofgrim' => ['skattjakt', 'a-a12f5eb2'], 'hallbarhet' => ['om-dragso', 'a-a28bbe71'], 'fototavling' => ['om-dragso', 'a-adaf7006'],
+  'forsaljare' => ['kontakt', 'mer-1'], 'internet-access-wifi' => ['pa-plats', 'wifi'],
+  // Steg 3 (2026-12-05, tools/camping-in.php): Camping efter Claude Design.
+  'platsstorlekar' => ['camping', 'platsstorlekar'], 'for-eftersasong' => ['camping', 'for-eftersasong']];
 
 // Adress till en sida på samma språk. Sidor som inte är byggda än får "#". Flyttade sidor får sin gamla adress.
 // Sidor som samlats på Grupper och företag får /grupper#<sida>.
 function dr_url(string $page): string {
   if (($samlad = dr_samlad($page)) && in_array($samlad, dr_pages(), true)) return dr_url($samlad) . '#' . $page;
-  if (isset(DR_SAMLAD[$page]) && in_array(DR_SAMLAD[$page][0], dr_pages(), true)) return dr_url(DR_SAMLAD[$page][0]) . '#' . DR_SAMLAD[$page][1];
+  if (isset(DR_SAMLAD[$page]) && in_array(DR_SAMLAD[$page][0], dr_pages(), true)) return dr_url(DR_SAMLAD[$page][0]) . (DR_SAMLAD[$page][1] !== '' ? '#' . DR_SAMLAD[$page][1] : '');
   return in_array($page, dr_pages(), true) ? cms_url(dr_sidor()[$page]['path'] ?? $page) : '#';
 }
 

@@ -1,4 +1,5 @@
 <?php
-// Sida från gamla dragso.se (tools/hamta-sidor.py). Innehållet: pages.trampbat i site.json.
+// Samlad på Uthyrning (2026-12-05): den gamla adressen skickas till /aktiviteter/uthyrning#trampbat (DR_SAMLAD i includes/site.php).
+// Innehållet ligger kvar i pages.trampbat i site.json; raden på Uthyrning har sina egna texter (pages.uthyrning.list.items.@trampbat).
 $sida = 'trampbat';
-require __DIR__ . '/includes/textsida.php';
+require __DIR__ . '/includes/samlad.php';

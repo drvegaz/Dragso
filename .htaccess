@@ -152,6 +152,8 @@ RewriteRule ^(?:TF)/?$ /felanmalan [NC,R=302,L]
 # /ankomst (välkomstbrevet) går till På plats (Andreas 2026-12-04: bara På plats, Inför ankomst borttagen).
 RewriteRule ^(?:ankomst)/?$ /pa-plats [NC,R=302,L]
 RewriteRule ^(?:so)/?$ /aktiviteter/sommarprogram [NC,R=302,L]
+# /hyr: kortadress till Uthyrning, för en QR-kod vid badstranden och i bokningsbekräftelsen (2026-12-05).
+RewriteRule ^(?:hyr)/?$ /aktiviteter/uthyrning [NC,R=302,L]
 RewriteRule ^(?:sb)/?$ /shuffleboard [NC,R=302,L]
 RewriteRule ^(?:ba)/?$ /bastuflotte [NC,R=302,L]
 RewriteRule ^(?:HG)/?$ /returnofgrim [NC,R=302,L]

@@ -1,0 +1,216 @@
+{
+    "sparad": "2026-12-05T00:29:33+00:00",
+    "om": "Sidan forsaljare innan den slogs ihop (tools/farre-sidor-2.php).",
+    "sidor": {
+        "sv": {
+            "title": "Försäljare",
+            "seoTitle": "Försäljare - Dragsö Camping & Stugby i Karlskrona skärgård",
+            "summary": "Försäljare Vill ni visa eller sälja en produkt till oss? Vi på Dragsö Bad och Camping AB har som policy att inte beställa eller ingå något avtal via",
+            "image": "assets/img/sidor/forsaljare/01.jpg",
+            "imageAlt": "Försäljare, bild 1",
+            "sections": [
+                {
+                    "id": "a2c5d5f7",
+                    "title": "Vill ni visa eller sälja en produkt till oss?",
+                    "body": "Vi på Dragsö Bad och Camping AB har som policy att inte beställa eller ingå något avtal via telefon.\nOm ni vill visa oss er produkt, så kan ni enbart skicka information via post eller e-post, så kontaktar vi er vid intresse.\nFöretag som säljer söktjänster på internet, omber vi att inte kontakta oss för vi arbetar enbart på Google.\nFöretag som arbetar med sökoptimering undanber vi också att kontakta oss eftersom vi arbetar med detta själva.\n\nAnsvarig inköpare samt webb\nAndreas Berg\nandreas.berg@dragso.se"
+                },
+                {
+                    "id": "ac534275",
+                    "title": "Annonsera hos oss",
+                    "body": "Det finns många sätt att synas på vår anläggning som företag. Allt från att vara synlig på hemsidan till att sätta upp affischer på anläggningen.\n\nKontakta Andreas Berg för mer information:\nandreas.berg@dragso.se"
+                }
+            ],
+            "gallery": [],
+            "links": [],
+            "template": "information",
+            "lead": ""
+        },
+        "en": {
+            "title": "Sales enquiries",
+            "seoTitle": "Sales enquiries – Dragsö Camping, Karlskrona",
+            "summary": "Want to show or sell a product to us? Dragsö Bad och Camping AB never orders or signs agreements by phone. Please send information by post or email.",
+            "image": "assets/img/sidor/forsaljare/01.jpg",
+            "imageAlt": "Sales enquiries, photo 1",
+            "sections": [
+                {
+                    "id": "a2c5d5f7",
+                    "title": "Would you like to show or sell a product to us?",
+                    "body": "At Dragsö Bad och Camping AB, our policy is not to order anything or enter into any agreement by phone.\nIf you would like to show us your product, please send information by post or email only, and we will contact you if we are interested.\nWe kindly ask companies selling online search services not to contact us, as we only work with Google.\nWe also ask companies offering search engine optimisation not to contact us, as we do this ourselves.\n\nBuyer and web manager\nAndreas Berg\nandreas.berg@dragso.se"
+                },
+                {
+                    "id": "ac534275",
+                    "title": "Advertise with us",
+                    "body": "There are many ways for your company to be seen at our site, from being visible on our website to putting up posters around the campsite.\n\nContact Andreas Berg for more information:\nandreas.berg@dragso.se"
+                }
+            ],
+            "gallery": [],
+            "links": [],
+            "template": "information",
+            "lead": ""
+        },
+        "de": {
+            "title": "Vertreter",
+            "seoTitle": "Vertreter und Werbung – Dragsö Camping in Karlskrona",
+            "summary": "Möchtet ihr uns ein Produkt zeigen oder verkaufen? Dragsö Bad och Camping AB bestellt grundsätzlich nichts und schließt keine Verträge am Telefon ab.",
+            "image": "assets/img/sidor/forsaljare/01.jpg",
+            "imageAlt": "Vertreter, Bild 1",
+            "sections": [
+                {
+                    "id": "a2c5d5f7",
+                    "title": "Möchtet ihr uns ein Produkt zeigen oder verkaufen?",
+                    "body": "Wir bei Dragsö Bad och Camping AB bestellen grundsätzlich nichts und schließen keine Verträge am Telefon ab.\nWenn ihr uns euer Produkt zeigen möchtet, schickt uns bitte Informationen per Post oder E-Mail. Bei Interesse melden wir uns.\nFirmen, die Suchdienste im Internet verkaufen, bitten wir, uns nicht zu kontaktieren, denn wir arbeiten ausschließlich mit Google.\nAuch Firmen, die Suchmaschinenoptimierung anbieten, bitten wir, von einer Kontaktaufnahme abzusehen, da wir das selbst machen.\n\nVerantwortlich für Einkauf und Website\nAndreas Berg\nandreas.berg@dragso.se"
+                },
+                {
+                    "id": "ac534275",
+                    "title": "Werben bei uns",
+                    "body": "Als Firma gibt es viele Möglichkeiten, auf unserer Anlage sichtbar zu werden – von einer Präsenz auf der Website bis zu Plakaten auf dem Gelände.\n\nFür mehr Informationen meldet euch bei Andreas Berg:\nandreas.berg@dragso.se"
+                }
+            ],
+            "gallery": [],
+            "links": [],
+            "template": "information",
+            "lead": ""
+        }
+    },
+    "oversattningar": {
+        "en": {
+            "pages.forsaljare.title": {
+                "text": "Sales enquiries",
+                "source": "Försäljare",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:58:28+01:00"
+            },
+            "pages.forsaljare.seoTitle": {
+                "text": "Sales enquiries – Dragsö Camping, Karlskrona",
+                "source": "Försäljare - Dragsö Camping & Stugby i Karlskrona skärgård",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:58:28+01:00"
+            },
+            "pages.forsaljare.summary": {
+                "text": "Want to show or sell a product to us? Dragsö Bad och Camping AB never orders or signs agreements by phone. Please send information by post or email.",
+                "source": "Försäljare Vill ni visa eller sälja en produkt till oss? Vi på Dragsö Bad och Camping AB har som policy att inte beställa eller ingå något avtal via",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:58:28+01:00"
+            },
+            "pages.forsaljare.sections.@a2c5d5f7.body": {
+                "text": "At Dragsö Bad och Camping AB, our policy is not to order anything or enter into any agreement by phone.\nIf you would like to show us your product, please send information by post or email only, and we will contact you if we are interested.\nWe kindly ask companies selling online search services not to contact us, as we only work with Google.\nWe also ask companies offering search engine optimisation not to contact us, as we do this ourselves.\n\nBuyer and web manager\nAndreas Berg\nandreas.berg@dragso.se",
+                "source": "Vi på Dragsö Bad och Camping AB har som policy att inte beställa eller ingå något avtal via telefon.\nOm ni vill visa oss er produkt, så kan ni enbart skicka information via post eller e-post, så kontaktar vi er vid intresse.\nFöretag som säljer söktjänster på internet, omber vi att inte kontakta oss för vi arbetar enbart på Google.\nFöretag som arbetar med sökoptimering undanber vi också att kontakta oss eftersom vi arbetar med detta själva.\n\nAnsvarig inköpare samt webb\nAndreas Berg\nandreas.berg@dragso.se",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T23:51:22+01:00"
+            },
+            "pages.forsaljare.sections.@ac534275.title": {
+                "text": "Advertise with us",
+                "source": "Annonsera hos oss",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:58:28+01:00"
+            },
+            "pages.forsaljare.sections.@ac534275.body": {
+                "text": "There are many ways for your company to be seen at our site, from being visible on our website to putting up posters around the campsite.\n\nContact Andreas Berg for more information:\nandreas.berg@dragso.se",
+                "source": "Det finns många sätt att synas på vår anläggning som företag. Allt från att vara synlig på hemsidan till att sätta upp affischer på anläggningen.\n\nKontakta Andreas Berg för mer information:\nandreas.berg@dragso.se",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T23:51:22+01:00"
+            },
+            "pages.forsaljare.imageAlt": {
+                "text": "Sales enquiries, photo 1",
+                "source": "Försäljare, bild 1",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T23:51:22+01:00"
+            },
+            "pages.forsaljare.sections.@a2c5d5f7.title": {
+                "text": "Would you like to show or sell a product to us?",
+                "source": "Vill ni visa eller sälja en produkt till oss?",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T23:51:22+01:00"
+            }
+        },
+        "de": {
+            "pages.forsaljare.title": {
+                "text": "Vertreter",
+                "source": "Försäljare",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:50:57+01:00"
+            },
+            "pages.forsaljare.seoTitle": {
+                "text": "Vertreter und Werbung – Dragsö Camping in Karlskrona",
+                "source": "Försäljare - Dragsö Camping & Stugby i Karlskrona skärgård",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:50:57+01:00"
+            },
+            "pages.forsaljare.summary": {
+                "text": "Möchtet ihr uns ein Produkt zeigen oder verkaufen? Dragsö Bad och Camping AB bestellt grundsätzlich nichts und schließt keine Verträge am Telefon ab.",
+                "source": "Försäljare Vill ni visa eller sälja en produkt till oss? Vi på Dragsö Bad och Camping AB har som policy att inte beställa eller ingå något avtal via",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:50:57+01:00"
+            },
+            "pages.forsaljare.sections.@a2c5d5f7.body": {
+                "text": "Wir bei Dragsö Bad och Camping AB bestellen grundsätzlich nichts und schließen keine Verträge am Telefon ab.\nWenn ihr uns euer Produkt zeigen möchtet, schickt uns bitte Informationen per Post oder E-Mail. Bei Interesse melden wir uns.\nFirmen, die Suchdienste im Internet verkaufen, bitten wir, uns nicht zu kontaktieren, denn wir arbeiten ausschließlich mit Google.\nAuch Firmen, die Suchmaschinenoptimierung anbieten, bitten wir, von einer Kontaktaufnahme abzusehen, da wir das selbst machen.\n\nVerantwortlich für Einkauf und Website\nAndreas Berg\nandreas.berg@dragso.se",
+                "source": "Vi på Dragsö Bad och Camping AB har som policy att inte beställa eller ingå något avtal via telefon.\nOm ni vill visa oss er produkt, så kan ni enbart skicka information via post eller e-post, så kontaktar vi er vid intresse.\nFöretag som säljer söktjänster på internet, omber vi att inte kontakta oss för vi arbetar enbart på Google.\nFöretag som arbetar med sökoptimering undanber vi också att kontakta oss eftersom vi arbetar med detta själva.\n\nAnsvarig inköpare samt webb\nAndreas Berg\nandreas.berg@dragso.se",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T23:51:22+01:00"
+            },
+            "pages.forsaljare.sections.@ac534275.title": {
+                "text": "Werben bei uns",
+                "source": "Annonsera hos oss",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:50:57+01:00"
+            },
+            "pages.forsaljare.sections.@ac534275.body": {
+                "text": "Als Firma gibt es viele Möglichkeiten, auf unserer Anlage sichtbar zu werden – von einer Präsenz auf der Website bis zu Plakaten auf dem Gelände.\n\nFür mehr Informationen meldet euch bei Andreas Berg:\nandreas.berg@dragso.se",
+                "source": "Det finns många sätt att synas på vår anläggning som företag. Allt från att vara synlig på hemsidan till att sätta upp affischer på anläggningen.\n\nKontakta Andreas Berg för mer information:\nandreas.berg@dragso.se",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T23:51:22+01:00"
+            },
+            "pages.forsaljare.imageAlt": {
+                "text": "Vertreter, Bild 1",
+                "source": "Försäljare, bild 1",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T23:51:22+01:00"
+            },
+            "pages.forsaljare.sections.@a2c5d5f7.title": {
+                "text": "Möchtet ihr uns ein Produkt zeigen oder verkaufen?",
+                "source": "Vill ni visa eller sälja en produkt till oss?",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T23:51:22+01:00"
+            }
+        }
+    },
+    "sidfot": {
+        "sv": {
+            "grupp": 5,
+            "rad": 3,
+            "post": {
+                "page": "forsaljare"
+            }
+        },
+        "en": {
+            "grupp": 5,
+            "rad": 3,
+            "post": {
+                "page": "forsaljare"
+            }
+        },
+        "de": {
+            "grupp": 5,
+            "rad": 3,
+            "post": {
+                "page": "forsaljare"
+            }
+        }
+    }
+}

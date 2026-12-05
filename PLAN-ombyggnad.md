@@ -235,7 +235,11 @@ Läget 2026-12-04 kväll (sessionen slutade här, Mattias bytte konto):
 
 Från 72 sidor till cirka 46, så att gästen hittar lättare och Andreas har färre sidor att hålla aktuella (×3 språk, egna
 Google-titlar). Frågorna till Andreas ligger på /flytt: farre-sidor (OK på förslaget) och qr-langa (skyltar/papper med långa
-adresser) är obesvarade. Gjort: Grupper och företag (2026-12-04), Inför ankomst samlad på På plats (2026-12-05, DR_SAMLAD).
+adresser) är obesvarade (QR-koderna fixas efteråt, Mattias 2026-12-05). Andreas sa ja 2026-12-05, med kravet att de gamla
+sidorna sparas så att det går att ångra: innehållet ligger kvar i pages.<sida>, kopia i `tools/sparade-sidor/<sida>.json`, sidfilen blir
+`includes/samlad.php` via DR_SAMLAD. Gjort: Grupper och företag (2026-12-04), Inför ankomst samlad på På plats (2026-12-05), Uthyrning
+(2026-12-05), steg 1 = A (2026-12-05, `tools/farre-sidor-1.php`), steg 2 = B och wifi (`tools/farre-sidor-2.php`), steg 3 = Camping efter
+Claude Design (`tools/camping-in.php`). Kvar av förslaget: C (korta svar som frågeblock) och QR-koderna (qr-langa).
 Andreas 2026-12-04: Priser camping står kvar som egen sida (många klick, han har sökmotoroptimerat den), utan länk från huvudsidan.
 Uthyrningen (2026-12-05): en sida enligt Claude Design-förslaget (kajak, kanot, SUP, trampbåt, vattencykel, cykel; motorbåt och
 bastuflotte med i listan men kvar som egna sidor). Väntar på Andreas svar på /flytt (uthyrning-*, havskajak, fiskepaket-extra).
@@ -275,6 +279,10 @@ pekas om. Efteråt: `tools/flyttlista.py --fran-json` (KEEP/QR/ERSATT), `tools/o
 (~80 → ~45 länkar; `gaddsafari` ligger fortfarande kvar i footer.groups, syns inte men ska bort).
 
 ## Idéer till senare
+
+- **Modul för uthyrningen** (Mattias 2026-12-05: bygg sen): Mer → Uthyrning i CMS:et, som modulen Aktiviteter. Andreas ska kunna
+  lägga till, ta bort och flytta saker att hyra (pages.uthyrning.list.items, id per rad) och välja kategori (paddla/bat/land),
+  bokningstyp (ja/maste/nej), sida och bild. Texter och priser ändras redan i redigeringsläget.
 
 - **Drömplatsen är upptagen** (Mattias 2026-12-04, bara en tanke; tas upp senare). Gästen hittar en viss plats på kartan
   (Lediga platser) men den är inte ledig de datumen. Bokningen ger lediga platser per datumintervall (getAvailablePools) och lediga
@@ -471,3 +479,30 @@ pekas om. Efteråt: `tools/flyttlista.py --fran-json` (KEEP/QR/ERSATT), `tools/o
   /ankomst → /pa-plats (302). Felanmälan: Östra 3 har Dusch och Familjedusch, "Munstycket är trasigt". Svar till Andreas om
   statistiken och engelskan i Google på /flytt. Lösenordet till one.com som Andreas skrev på /flytt är borttaget ur svar.json.
   Skarpt vid bytet: kör andreas-svar-in.php.
+- 2026-12-05: Uthyrning byggd efter Claude Design (Uthyrning + UthyrningMobil): egen sidfil `uthyrning.php`, innehållet i
+  pages.uthyrning (`tools/uthyrning-in.php`, sv/en/de, lokalt och testsidan), `assets/js/uthyrning.js` (filter, en rad öppen,
+  #kajak öppnar raden). Kajak, kanot, SUP, trampbåt, vattencykel och cykel är samlade där (DR_SAMLAD, 301 till #<id>, borta ur
+  sidfoten); motorbåt och bastuflotte står i listan och har kvar egna sidor. Rättat mot innehållet: ingen gäddsafari,
+  30 och 40–50 hk bara för gäster (inte Pro), bastuflotten 3 tim/4 tim/heldag, havskajak bara "från 350 kr". Det som väntar
+  på Andreas är inte med; "Förboka"-knapparna ringer receptionen tills han har svarat. Raderna går att ändra i
+  redigeringsläget men inte lägga till eller ta bort (en modul som Aktiviteter behövs för det). Skarpt vid bytet: kör skriptet.
+- 2026-12-05: Vägarna in till Uthyrning (Claude Design): Upplev (motorbåtskortet → #motorbat, rutan längst ner rättad om förbokning
+  och knappen "Se allt du kan hyra"), startsidans Över dagen och sidan Över dagen ("Alla priser för uthyrning"), På plats
+  (hyrrutan "Hyr kajak, SUP eller cykel"), Inför ankomst-rutan ("Motorbåt och havskajak: boka senast dagen innan"), sidfoten
+  ("Uthyrning och priser"). `tools/uthyrning-lankar-in.php` (sv/en/de, lokalt och testsidan). Kortadressen /hyr (302) för en
+  QR-kod vid badstranden och bokningsbekräftelsen; frågan hyr-qr till Andreas. Skarpt vid bytet: kör skriptet.
+- 2026-12-05: Färre sidor steg 1 (`tools/farre-sidor-1.php`, lokalt och testsidan): Information och Ankomst på Dragsö → På plats,
+  Städlista → Städning, Kösystem på högsäsong → Obokningsbara platser#a-a4623880 (avsnitten Kösystem och Kösystem högsäsong
+  flyttade), Avbokning → Bokningsregler#a-ab8605f0 (avsnittet flyttat). Kopior i tools/sparade-sidor/, borta ur sidfoten.
+  Sidfotsnyckeln för "Jul och nyår" (fel rad efter tidigare borttagningar) lagad. Internet och wifi väntar: genvägen Wifi på
+  På plats och frågan om internet leder dit, så texten behöver ett nytt hem först. Skarpt vid bytet: kör skriptet.
+- 2026-12-05: Färre sidor steg 2 (`tools/farre-sidor-2.php`, lokalt och testsidan): Biljardgolf och Shuffleboard → Äventyrsminigolf,
+  Return of Grim → Skattjakt, Hållbarhet och Fototävling → Om Dragsö, Försäljare → Kontakt (Bra att veta, #mer-1), Internet och wifi
+  → wifi-rutan på På plats (#wifi, pages.pa-plats.wifi; svaret på "Finns det internet?" har nätverksnamnet). Det dubbla avsnittet
+  ab9cfece på Obokningsbara platser borttaget. Avsnitt med ankare får scroll-margin (rubriken hamnar under menyn).
+- 2026-12-05: Färre sidor steg 3: Camping ombyggd efter Claude Design (`camping.php`, `assets/js/camping.js`, `tools/camping-in.php`,
+  sv/en/de): topp, fakta, På sidan, zoner med pris från–till, platsstorlekar (sök på platsnummer och ekipagets längd, hela tabellen
+  per hundraserie, ?plats=/?langd= fyller i), för- och eftersäsong (förbokningsbara nummer, förtältsregeln), Mer om camping som fälls
+  ut. Platsstorlekar och För- och eftersäsong → #platsstorlekar och #for-eftersasong. Kopior av alla sammanslagna sidor i
+  tools/sparade-sidor/. Skarpt vid bytet: kör farre-sidor-1, farre-sidor-2 och camping-in.
+

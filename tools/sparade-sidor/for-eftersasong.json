@@ -1,0 +1,524 @@
+{
+    "sparad": "2026-12-05T00:38:01+00:00",
+    "om": "Sidan for-eftersasong innan den slogs ihop med Camping (tools/camping-in.php).",
+    "sidor": {
+        "sv": {
+            "title": "För- och eftersäsong",
+            "seoTitle": "För- Eftersäsong - Dragsö Camping & Stugby i Karlskrona skärgård",
+            "summary": "Njut av naturen upplev lugnet och Karlskrona har härliga vår- och höstdagar! Vi har förmånliga för- och eftersäsongspriser för er som vill besöka oss",
+            "image": "assets/img/sidor/for-eftersasong/01.jpg",
+            "imageAlt": "För- och eftersäsong, bild 1",
+            "sections": [
+                {
+                    "id": "a2c79015",
+                    "title": "",
+                    "body": "Njut av naturen och upplev lugnet.\n\nKarlskrona har härliga vår- och höstdagar!\n\nVi har förmånliga för- och eftersäsongspriser för er som vill besöka oss under våren eller hösten."
+                },
+                {
+                    "id": "a1be0693-t",
+                    "type": "text",
+                    "title": "För- och eftersäsong",
+                    "body": "Vår och höst är underbara årstider, med allt naturen har att erbjuda och framför allt det fina fisket i Karlskrona skärgård. Dragsö Camping erbjuder för- och eftersäsongsplatser till konkurrenskraftiga priser.\n\nKiosk och restaurang har öppet större delen av både för- och eftersäsongen."
+                },
+                {
+                    "id": "a1be0693-p",
+                    "type": "pris",
+                    "title": "Priser 2027, grön och blå zon",
+                    "rows": [
+                        [
+                            "Försäsong 24/3–19/6 2027",
+                            "8 000 kr"
+                        ],
+                        [
+                            "Eftersäsong 21/8–11/10 2027",
+                            "6 000 kr"
+                        ],
+                        [
+                            "El (pris 2026)",
+                            "3,50 kr/kWh"
+                        ]
+                    ],
+                    "note": "Säsongspriserna är exklusive el."
+                },
+                {
+                    "id": "a1be0693-r",
+                    "type": "text",
+                    "title": "Förtältet",
+                    "body": "Sedan 2022 får försäsongsgäster inte använda golv, presenningar, plast eller mattor i förtältet, så att ytorna håller hela campingsäsongen. Kontakta oss för mer information."
+                },
+                {
+                    "id": "aaf757f0",
+                    "title": "Boka för- eller eftersäsong online",
+                    "body": "Platserna 101-153 och 301-341, 401-430 (undantag 409,419,429 & 440) och 501-544 (undantag 505 och 528) går att förhandsboka genom vår onlinebokning.\n\nBokning av övriga platser för för- eller eftersäsong\n\nkan endast göras via telefon 0455-153 54 eller e-post info@dragso.se"
+                }
+            ],
+            "gallery": [
+                {
+                    "image": "assets/img/sidor/for-eftersasong/02.jpg",
+                    "imageAlt": "För- och eftersäsong, bild 2"
+                }
+            ],
+            "links": [
+                {
+                    "label": "Boka Försäsong",
+                    "href": "boka"
+                }
+            ],
+            "template": "information",
+            "lead": ""
+        },
+        "en": {
+            "title": "Early and late season",
+            "seoTitle": "Early and late season – Dragsö Camping, Karlskrona, Sweden",
+            "summary": "Enjoy nature and the calm on lovely spring and autumn days in Karlskrona. We have great prices if you visit us in the early or late season.",
+            "image": "assets/img/sidor/for-eftersasong/01.jpg",
+            "imageAlt": "Early and late season, photo 1",
+            "sections": [
+                {
+                    "id": "a2c79015",
+                    "title": "",
+                    "body": "Enjoy nature and experience the calm.\n\nKarlskrona has lovely spring and autumn days!\n\nIf you would like to visit us in spring or autumn, you can enjoy our great early and late season prices."
+                },
+                {
+                    "id": "a1be0693-t",
+                    "type": "text",
+                    "title": "Early and late season",
+                    "body": "Spring and autumn are wonderful seasons, with everything nature has to offer and above all the great fishing in the Karlskrona archipelago. Dragsö Camping offers early and late season pitches at competitive prices.\n\nThe kiosk and restaurant are open for most of both the early and the late season."
+                },
+                {
+                    "id": "a1be0693-p",
+                    "type": "pris",
+                    "title": "Prices 2027, green and blue zone",
+                    "rows": [
+                        [
+                            "Early season 24/3–19/6 2027",
+                            "SEK 8,000"
+                        ],
+                        [
+                            "Late season 21/8–11/10 2027",
+                            "SEK 6,000"
+                        ],
+                        [
+                            "Electricity (2026 price)",
+                            "SEK 3.50/kWh"
+                        ]
+                    ],
+                    "note": "Season prices exclude electricity."
+                },
+                {
+                    "id": "a1be0693-r",
+                    "type": "text",
+                    "title": "The awning",
+                    "body": "Since 2022, early season guests may not use floors, tarpaulins, plastic or rugs in the awning, so that the ground stays intact all camping season. Contact us for more information."
+                },
+                {
+                    "id": "aaf757f0",
+                    "title": "Book early or late season online",
+                    "body": "Pitches 101-153 and 301-341, 401-430 (except 409, 419, 429 & 440) and 501-544 (except 505 and 528) can be booked in advance through our online booking.\n\nAll other pitches for the early or late season\n\ncan only be booked by phone on 0455-153 54 or by email at info@dragso.se"
+                }
+            ],
+            "gallery": [
+                {
+                    "image": "assets/img/sidor/for-eftersasong/02.jpg",
+                    "imageAlt": "Early and late season, photo 2"
+                }
+            ],
+            "links": [
+                {
+                    "label": "Book early season",
+                    "href": "boka"
+                }
+            ],
+            "template": "information",
+            "lead": ""
+        },
+        "de": {
+            "title": "Vor- und Nachsaison",
+            "seoTitle": "Vor- und Nachsaison – Dragsö Camping, Karlskrona, Schweden",
+            "summary": "Genieß die Natur und die Ruhe – Karlskrona hat herrliche Frühlings- und Herbsttage! Wir haben günstige Preise in der Vor- und Nachsaison.",
+            "image": "assets/img/sidor/for-eftersasong/01.jpg",
+            "imageAlt": "Vor- und Nachsaison, Bild 1",
+            "sections": [
+                {
+                    "id": "a2c79015",
+                    "title": "",
+                    "body": "Genieß die Natur und erleb die Ruhe.\n\nKarlskrona hat herrliche Frühlings- und Herbsttage!\n\nWenn du uns im Frühling oder Herbst besuchen möchtest, profitierst du von unseren günstigen Preisen in der Vor- und Nachsaison."
+                },
+                {
+                    "id": "a1be0693-t",
+                    "type": "text",
+                    "title": "Vor- und Nachsaison",
+                    "body": "Frühling und Herbst sind wunderbare Jahreszeiten, mit allem, was die Natur zu bieten hat, und vor allem dem guten Angeln im Schärengarten von Karlskrona. Dragsö Camping bietet Stellplätze für die Vor- und Nachsaison zu günstigen Preisen.\n\nKiosk und Restaurant haben den größten Teil der Vor- und Nachsaison geöffnet."
+                },
+                {
+                    "id": "a1be0693-p",
+                    "type": "pris",
+                    "title": "Preise 2027, grüne und blaue Zone",
+                    "rows": [
+                        [
+                            "Vorsaison 24.3.–19.6.2027",
+                            "8.000 SEK"
+                        ],
+                        [
+                            "Nachsaison 21.8.–11.10.2027",
+                            "6.000 SEK"
+                        ],
+                        [
+                            "Strom (Preis 2026)",
+                            "3,50 SEK/kWh"
+                        ]
+                    ],
+                    "note": "Die Saisonpreise verstehen sich ohne Strom."
+                },
+                {
+                    "id": "a1be0693-r",
+                    "type": "text",
+                    "title": "Das Vorzelt",
+                    "body": "Seit 2022 dürfen Gäste der Vorsaison im Vorzelt keine Böden, Planen, Kunststoff oder Teppiche verwenden, damit die Flächen die ganze Campingsaison über intakt bleiben. Kontaktieren Sie uns für weitere Informationen."
+                },
+                {
+                    "id": "aaf757f0",
+                    "title": "Vor- oder Nachsaison online buchen",
+                    "body": "Die Plätze 101-153 und 301-341, 401-430 (außer 409,419,429 & 440) und 501-544 (außer 505 und 528) kannst du über unsere Onlinebuchung vorab reservieren.\n\nAlle anderen Plätze für die Vor- oder Nachsaison\n\nkannst du nur telefonisch unter 0455-153 54 oder per E-Mail an info@dragso.se buchen"
+                }
+            ],
+            "gallery": [
+                {
+                    "image": "assets/img/sidor/for-eftersasong/02.jpg",
+                    "imageAlt": "Vor- und Nachsaison, Bild 2"
+                }
+            ],
+            "links": [
+                {
+                    "label": "Vorsaison buchen",
+                    "href": "boka"
+                }
+            ],
+            "template": "information",
+            "lead": ""
+        }
+    },
+    "oversattningar": {
+        "en": {
+            "pages.for-eftersasong.title": {
+                "text": "Early and late season",
+                "source": "För- och eftersäsong",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:58:28+01:00"
+            },
+            "pages.for-eftersasong.seoTitle": {
+                "text": "Early and late season – Dragsö Camping, Karlskrona, Sweden",
+                "source": "För- Eftersäsong - Dragsö Camping & Stugby i Karlskrona skärgård",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:58:28+01:00"
+            },
+            "pages.for-eftersasong.summary": {
+                "text": "Enjoy nature and the calm on lovely spring and autumn days in Karlskrona. We have great prices if you visit us in the early or late season.",
+                "source": "Njut av naturen upplev lugnet och Karlskrona har härliga vår- och höstdagar! Vi har förmånliga för- och eftersäsongspriser för er som vill besöka oss",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:58:28+01:00"
+            },
+            "pages.for-eftersasong.imageAlt": {
+                "text": "Early and late season, photo 1",
+                "source": "För- och eftersäsong, bild 1",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:58:28+01:00"
+            },
+            "pages.for-eftersasong.sections.@a2c79015.body": {
+                "text": "Enjoy nature and experience the calm.\n\nKarlskrona has lovely spring and autumn days!\n\nIf you would like to visit us in spring or autumn, you can enjoy our great early and late season prices.",
+                "source": "Njut av naturen och upplev lugnet.\n\nKarlskrona har härliga vår- och höstdagar!\n\nVi har förmånliga för- och eftersäsongspriser för er som vill besöka oss under våren eller hösten.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T13:55:52+00:00"
+            },
+            "pages.for-eftersasong.sections.@aaf757f0.title": {
+                "text": "Book early or late season online",
+                "source": "Boka för- eller eftersäsong online",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T23:51:22+01:00"
+            },
+            "pages.for-eftersasong.sections.@aaf757f0.body": {
+                "text": "Pitches 101-153 and 301-341, 401-430 (except 409, 419, 429 & 440) and 501-544 (except 505 and 528) can be booked in advance through our online booking.\n\nAll other pitches for the early or late season\n\ncan only be booked by phone on 0455-153 54 or by email at info@dragso.se",
+                "source": "Platserna 101-153 och 301-341, 401-430 (undantag 409,419,429 & 440) och 501-544 (undantag 505 och 528) går att förhandsboka genom vår onlinebokning.\n\nBokning av övriga platser för för- eller eftersäsong\n\nkan endast göras via telefon 0455-153 54 eller e-post info@dragso.se",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T23:51:22+01:00"
+            },
+            "pages.for-eftersasong.gallery.0.imageAlt": {
+                "text": "Early and late season, photo 2",
+                "source": "För- och eftersäsong, bild 2",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T23:51:22+01:00"
+            },
+            "pages.for-eftersasong.links.0.label": {
+                "text": "Book early season",
+                "source": "Boka Försäsong",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T23:51:22+01:00"
+            },
+            "pages.for-eftersasong.sections.@a1be0693-t.title": {
+                "text": "Early and late season",
+                "source": "För- och eftersäsong",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:29:55+00:00"
+            },
+            "pages.for-eftersasong.sections.@a1be0693-t.body": {
+                "text": "Spring and autumn are wonderful seasons, with everything nature has to offer and above all the great fishing in the Karlskrona archipelago. Dragsö Camping offers early and late season pitches at competitive prices.\n\nThe kiosk and restaurant are open for most of both the early and the late season.",
+                "source": "Vår och höst är underbara årstider, med allt naturen har att erbjuda och framför allt det fina fisket i Karlskrona skärgård. Dragsö Camping erbjuder för- och eftersäsongsplatser till konkurrenskraftiga priser.\n\nKiosk och restaurang har öppet större delen av både för- och eftersäsongen.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:29:55+00:00"
+            },
+            "pages.for-eftersasong.sections.@a1be0693-p.title": {
+                "text": "Prices 2027, green and blue zone",
+                "source": "Priser 2027, grön och blå zon",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:29:55+00:00"
+            },
+            "pages.for-eftersasong.sections.@a1be0693-p.rows.0.0": {
+                "text": "Early season 24/3–19/6 2027",
+                "source": "Försäsong 24/3–19/6 2027",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:29:55+00:00"
+            },
+            "pages.for-eftersasong.sections.@a1be0693-p.rows.0.1": {
+                "text": "SEK 8,000",
+                "source": "8 000 kr",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:29:55+00:00"
+            },
+            "pages.for-eftersasong.sections.@a1be0693-p.rows.1.0": {
+                "text": "Late season 21/8–11/10 2027",
+                "source": "Eftersäsong 21/8–11/10 2027",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:29:55+00:00"
+            },
+            "pages.for-eftersasong.sections.@a1be0693-p.rows.1.1": {
+                "text": "SEK 6,000",
+                "source": "6 000 kr",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:29:55+00:00"
+            },
+            "pages.for-eftersasong.sections.@a1be0693-p.rows.2.0": {
+                "text": "Electricity (2026 price)",
+                "source": "El (pris 2026)",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:29:55+00:00"
+            },
+            "pages.for-eftersasong.sections.@a1be0693-p.rows.2.1": {
+                "text": "SEK 3.50/kWh",
+                "source": "3,50 kr/kWh",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:29:55+00:00"
+            },
+            "pages.for-eftersasong.sections.@a1be0693-p.note": {
+                "text": "Season prices exclude electricity.",
+                "source": "Säsongspriserna är exklusive el.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:29:55+00:00"
+            },
+            "pages.for-eftersasong.sections.@a1be0693-r.title": {
+                "text": "The awning",
+                "source": "Förtältet",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:29:55+00:00"
+            },
+            "pages.for-eftersasong.sections.@a1be0693-r.body": {
+                "text": "Since 2022, early season guests may not use floors, tarpaulins, plastic or rugs in the awning, so that the ground stays intact all camping season. Contact us for more information.",
+                "source": "Sedan 2022 får försäsongsgäster inte använda golv, presenningar, plast eller mattor i förtältet, så att ytorna håller hela campingsäsongen. Kontakta oss för mer information.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:29:55+00:00"
+            }
+        },
+        "de": {
+            "pages.for-eftersasong.title": {
+                "text": "Vor- und Nachsaison",
+                "source": "För- och eftersäsong",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:50:57+01:00"
+            },
+            "pages.for-eftersasong.seoTitle": {
+                "text": "Vor- und Nachsaison – Dragsö Camping, Karlskrona, Schweden",
+                "source": "För- Eftersäsong - Dragsö Camping & Stugby i Karlskrona skärgård",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:50:57+01:00"
+            },
+            "pages.for-eftersasong.summary": {
+                "text": "Genieß die Natur und die Ruhe – Karlskrona hat herrliche Frühlings- und Herbsttage! Wir haben günstige Preise in der Vor- und Nachsaison.",
+                "source": "Njut av naturen upplev lugnet och Karlskrona har härliga vår- och höstdagar! Vi har förmånliga för- och eftersäsongspriser för er som vill besöka oss",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:50:57+01:00"
+            },
+            "pages.for-eftersasong.imageAlt": {
+                "text": "Vor- und Nachsaison, Bild 1",
+                "source": "För- och eftersäsong, bild 1",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:50:57+01:00"
+            },
+            "pages.for-eftersasong.sections.@a2c79015.body": {
+                "text": "Genieß die Natur und erleb die Ruhe.\n\nKarlskrona hat herrliche Frühlings- und Herbsttage!\n\nWenn du uns im Frühling oder Herbst besuchen möchtest, profitierst du von unseren günstigen Preisen in der Vor- und Nachsaison.",
+                "source": "Njut av naturen och upplev lugnet.\n\nKarlskrona har härliga vår- och höstdagar!\n\nVi har förmånliga för- och eftersäsongspriser för er som vill besöka oss under våren eller hösten.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T13:55:52+00:00"
+            },
+            "pages.for-eftersasong.sections.@aaf757f0.title": {
+                "text": "Vor- oder Nachsaison online buchen",
+                "source": "Boka för- eller eftersäsong online",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T23:51:22+01:00"
+            },
+            "pages.for-eftersasong.sections.@aaf757f0.body": {
+                "text": "Die Plätze 101-153 und 301-341, 401-430 (außer 409,419,429 & 440) und 501-544 (außer 505 und 528) kannst du über unsere Onlinebuchung vorab reservieren.\n\nAlle anderen Plätze für die Vor- oder Nachsaison\n\nkannst du nur telefonisch unter 0455-153 54 oder per E-Mail an info@dragso.se buchen",
+                "source": "Platserna 101-153 och 301-341, 401-430 (undantag 409,419,429 & 440) och 501-544 (undantag 505 och 528) går att förhandsboka genom vår onlinebokning.\n\nBokning av övriga platser för för- eller eftersäsong\n\nkan endast göras via telefon 0455-153 54 eller e-post info@dragso.se",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T23:51:22+01:00"
+            },
+            "pages.for-eftersasong.gallery.0.imageAlt": {
+                "text": "Vor- und Nachsaison, Bild 2",
+                "source": "För- och eftersäsong, bild 2",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T23:51:22+01:00"
+            },
+            "pages.for-eftersasong.links.0.label": {
+                "text": "Vorsaison buchen",
+                "source": "Boka Försäsong",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T23:51:22+01:00"
+            },
+            "pages.for-eftersasong.sections.@a1be0693-t.title": {
+                "text": "Vor- und Nachsaison",
+                "source": "För- och eftersäsong",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:29:55+00:00"
+            },
+            "pages.for-eftersasong.sections.@a1be0693-t.body": {
+                "text": "Frühling und Herbst sind wunderbare Jahreszeiten, mit allem, was die Natur zu bieten hat, und vor allem dem guten Angeln im Schärengarten von Karlskrona. Dragsö Camping bietet Stellplätze für die Vor- und Nachsaison zu günstigen Preisen.\n\nKiosk und Restaurant haben den größten Teil der Vor- und Nachsaison geöffnet.",
+                "source": "Vår och höst är underbara årstider, med allt naturen har att erbjuda och framför allt det fina fisket i Karlskrona skärgård. Dragsö Camping erbjuder för- och eftersäsongsplatser till konkurrenskraftiga priser.\n\nKiosk och restaurang har öppet större delen av både för- och eftersäsongen.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:29:55+00:00"
+            },
+            "pages.for-eftersasong.sections.@a1be0693-p.title": {
+                "text": "Preise 2027, grüne und blaue Zone",
+                "source": "Priser 2027, grön och blå zon",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:29:55+00:00"
+            },
+            "pages.for-eftersasong.sections.@a1be0693-p.rows.0.0": {
+                "text": "Vorsaison 24.3.–19.6.2027",
+                "source": "Försäsong 24/3–19/6 2027",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:29:55+00:00"
+            },
+            "pages.for-eftersasong.sections.@a1be0693-p.rows.0.1": {
+                "text": "8.000 SEK",
+                "source": "8 000 kr",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:29:55+00:00"
+            },
+            "pages.for-eftersasong.sections.@a1be0693-p.rows.1.0": {
+                "text": "Nachsaison 21.8.–11.10.2027",
+                "source": "Eftersäsong 21/8–11/10 2027",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:29:55+00:00"
+            },
+            "pages.for-eftersasong.sections.@a1be0693-p.rows.1.1": {
+                "text": "6.000 SEK",
+                "source": "6 000 kr",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:29:55+00:00"
+            },
+            "pages.for-eftersasong.sections.@a1be0693-p.rows.2.0": {
+                "text": "Strom (Preis 2026)",
+                "source": "El (pris 2026)",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:29:55+00:00"
+            },
+            "pages.for-eftersasong.sections.@a1be0693-p.rows.2.1": {
+                "text": "3,50 SEK/kWh",
+                "source": "3,50 kr/kWh",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:29:55+00:00"
+            },
+            "pages.for-eftersasong.sections.@a1be0693-p.note": {
+                "text": "Die Saisonpreise verstehen sich ohne Strom.",
+                "source": "Säsongspriserna är exklusive el.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:29:55+00:00"
+            },
+            "pages.for-eftersasong.sections.@a1be0693-r.title": {
+                "text": "Das Vorzelt",
+                "source": "Förtältet",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:29:55+00:00"
+            },
+            "pages.for-eftersasong.sections.@a1be0693-r.body": {
+                "text": "Seit 2022 dürfen Gäste der Vorsaison im Vorzelt keine Böden, Planen, Kunststoff oder Teppiche verwenden, damit die Flächen die ganze Campingsaison über intakt bleiben. Kontaktieren Sie uns für weitere Informationen.",
+                "source": "Sedan 2022 får försäsongsgäster inte använda golv, presenningar, plast eller mattor i förtältet, så att ytorna håller hela campingsäsongen. Kontakta oss för mer information.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:29:55+00:00"
+            }
+        }
+    },
+    "sidfot": {
+        "sv": {
+            "grupp": 0,
+            "rad": 15,
+            "post": {
+                "page": "for-eftersasong"
+            }
+        },
+        "en": {
+            "grupp": 0,
+            "rad": 15,
+            "post": {
+                "page": "for-eftersasong"
+            }
+        },
+        "de": {
+            "grupp": 0,
+            "rad": 15,
+            "post": {
+                "page": "for-eftersasong"
+            }
+        }
+    }
+}

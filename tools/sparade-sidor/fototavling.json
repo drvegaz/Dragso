@@ -1,0 +1,188 @@
+{
+    "sparad": "2026-12-05T00:29:33+00:00",
+    "om": "Sidan fototavling innan den slogs ihop (tools/farre-sidor-2.php).",
+    "sidor": {
+        "sv": {
+            "title": "Fototävling",
+            "seoTitle": "Fototävling - Dragsö Camping & Stugby i Karlskrona skärgård",
+            "summary": "Fototävling! Har du tagit ett eller flera foton från Dragsö i sommar? Vi drar nu igång en tävling med många vinnare! Skicka in det bästa fotot ni tagit",
+            "image": "assets/img/sidor/fototavling/01.jpg",
+            "imageAlt": "Fototävling, bild 1",
+            "sections": [
+                {
+                    "id": "adaf7006",
+                    "title": "",
+                    "body": "Fototävling!\n\nHar du tagit ett eller flera foton från Dragsö i sommar? Vi drar nu igång en tävling med många vinnare! Skicka in det bästa fotot ni tagit här på Dragsö så har ni en chans att vinna ett presentkort för två personer till vår äventyrsminigolf. Presentkortet är förstås giltigt över hela nästa säsong. Kriterier för fotot är att motivet skall vara på något du förknippar med Dragsö. Bilder som skickas in och som vi planerar att använda oss av i sociala medier eller annan marknadsföring ger dig ett presentkort för två som vinst. Övriga bilder kommer att raderas men alla kommer uppskattas av oss, så skicka in dina bilder i hög kvalitet och gärna på mer ovanliga motiv. Vi här på Dragsö ser fram emot att se era foton! Maila din bild till foto@dragso.se för att delta i tävlingen."
+                }
+            ],
+            "gallery": [
+                {
+                    "image": "assets/img/brygga.jpg",
+                    "imageAlt": "Fototävling, bild 2"
+                }
+            ],
+            "links": [],
+            "template": "information",
+            "lead": ""
+        },
+        "en": {
+            "title": "Photo competition",
+            "seoTitle": "Photo competition – Dragsö Camping, Karlskrona, Sweden",
+            "summary": "Taken any photos on Dragsö this summer? Send in your best one and you could win a gift card for two to our adventure mini golf.",
+            "image": "assets/img/sidor/fototavling/01.jpg",
+            "imageAlt": "Photo competition, photo 1",
+            "sections": [
+                {
+                    "id": "adaf7006",
+                    "title": "",
+                    "body": "Photo competition!\n\nHave you taken one or more photos on Dragsö this summer? We're starting a competition with lots of winners! Send in the best photo you've taken here on Dragsö and you could win a gift card for two to our adventure mini golf. Of course, the gift card is valid for the whole of next season. The photo should show something you associate with Dragsö. If we plan to use your photo on social media or in other marketing, you win a gift card for two. Other photos will be deleted, but we appreciate every one of them, so send your photos in high quality – and unusual subjects are very welcome. We here on Dragsö look forward to seeing your photos! Email your photo to foto@dragso.se to enter the competition."
+                }
+            ],
+            "gallery": [
+                {
+                    "image": "assets/img/brygga.jpg",
+                    "imageAlt": "Photo competition, photo 2"
+                }
+            ],
+            "links": [],
+            "template": "information",
+            "lead": ""
+        },
+        "de": {
+            "title": "Fotowettbewerb",
+            "seoTitle": "Fotowettbewerb – Dragsö Camping, Karlskrona, Schweden",
+            "summary": "Fotowettbewerb! Hast du diesen Sommer ein oder mehrere Fotos auf Dragsö gemacht? Wir starten einen Wettbewerb mit vielen Gewinnern! Schick dein bestes Foto",
+            "image": "assets/img/sidor/fototavling/01.jpg",
+            "imageAlt": "Fotowettbewerb, Bild 1",
+            "sections": [
+                {
+                    "id": "adaf7006",
+                    "title": "",
+                    "body": "Fotowettbewerb!\n\nHast du diesen Sommer ein oder mehrere Fotos auf Dragsö gemacht? Wir starten jetzt einen Wettbewerb mit vielen Gewinnern! Schick uns das beste Foto, das du hier auf Dragsö gemacht hast, und gewinne mit etwas Glück einen Gutschein für zwei Personen für unsere Abenteuer-Minigolfanlage. Der Gutschein gilt natürlich die ganze nächste Saison. Einzige Bedingung: Das Motiv soll etwas zeigen, das du mit Dragsö verbindest. Für jedes eingesandte Bild, das wir in sozialen Medien oder für andere Werbung nutzen möchten, bekommst du einen Gutschein für zwei Personen. Alle anderen Bilder werden gelöscht, aber wir freuen uns über jedes einzelne. Schick deine Bilder also gern in hoher Qualität und mit ungewöhnlichen Motiven. Wir hier auf Dragsö freuen uns auf eure Fotos! Schick dein Bild an foto@dragso.se, um am Wettbewerb teilzunehmen."
+                }
+            ],
+            "gallery": [
+                {
+                    "image": "assets/img/brygga.jpg",
+                    "imageAlt": "Fotowettbewerb, Bild 2"
+                }
+            ],
+            "links": [],
+            "template": "information",
+            "lead": ""
+        }
+    },
+    "oversattningar": {
+        "en": {
+            "pages.fototavling.title": {
+                "text": "Photo competition",
+                "source": "Fototävling",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:58:28+01:00"
+            },
+            "pages.fototavling.seoTitle": {
+                "text": "Photo competition – Dragsö Camping, Karlskrona, Sweden",
+                "source": "Fototävling - Dragsö Camping & Stugby i Karlskrona skärgård",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:58:28+01:00"
+            },
+            "pages.fototavling.summary": {
+                "text": "Taken any photos on Dragsö this summer? Send in your best one and you could win a gift card for two to our adventure mini golf.",
+                "source": "Fototävling! Har du tagit ett eller flera foton från Dragsö i sommar? Vi drar nu igång en tävling med många vinnare! Skicka in det bästa fotot ni tagit",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:58:28+01:00"
+            },
+            "pages.fototavling.imageAlt": {
+                "text": "Photo competition, photo 1",
+                "source": "Fototävling, bild 1",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:58:28+01:00"
+            },
+            "pages.fototavling.sections.@adaf7006.body": {
+                "text": "Photo competition!\n\nHave you taken one or more photos on Dragsö this summer? We're starting a competition with lots of winners! Send in the best photo you've taken here on Dragsö and you could win a gift card for two to our adventure mini golf. Of course, the gift card is valid for the whole of next season. The photo should show something you associate with Dragsö. If we plan to use your photo on social media or in other marketing, you win a gift card for two. Other photos will be deleted, but we appreciate every one of them, so send your photos in high quality – and unusual subjects are very welcome. We here on Dragsö look forward to seeing your photos! Email your photo to foto@dragso.se to enter the competition.",
+                "source": "Fototävling!\n\nHar du tagit ett eller flera foton från Dragsö i sommar? Vi drar nu igång en tävling med många vinnare! Skicka in det bästa fotot ni tagit här på Dragsö så har ni en chans att vinna ett presentkort för två personer till vår äventyrsminigolf. Presentkortet är förstås giltigt över hela nästa säsong. Kriterier för fotot är att motivet skall vara på något du förknippar med Dragsö. Bilder som skickas in och som vi planerar att använda oss av i sociala medier eller annan marknadsföring ger dig ett presentkort för två som vinst. Övriga bilder kommer att raderas men alla kommer uppskattas av oss, så skicka in dina bilder i hög kvalitet och gärna på mer ovanliga motiv. Vi här på Dragsö ser fram emot att se era foton! Maila din bild till foto@dragso.se för att delta i tävlingen.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:58:28+01:00"
+            },
+            "pages.fototavling.gallery.0.imageAlt": {
+                "text": "Photo competition, photo 2",
+                "source": "Fototävling, bild 2",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T23:51:22+01:00"
+            }
+        },
+        "de": {
+            "pages.fototavling.title": {
+                "text": "Fotowettbewerb",
+                "source": "Fototävling",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:50:57+01:00"
+            },
+            "pages.fototavling.seoTitle": {
+                "text": "Fotowettbewerb – Dragsö Camping, Karlskrona, Schweden",
+                "source": "Fototävling - Dragsö Camping & Stugby i Karlskrona skärgård",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:50:57+01:00"
+            },
+            "pages.fototavling.summary": {
+                "text": "Fotowettbewerb! Hast du diesen Sommer ein oder mehrere Fotos auf Dragsö gemacht? Wir starten einen Wettbewerb mit vielen Gewinnern! Schick dein bestes Foto",
+                "source": "Fototävling! Har du tagit ett eller flera foton från Dragsö i sommar? Vi drar nu igång en tävling med många vinnare! Skicka in det bästa fotot ni tagit",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:50:57+01:00"
+            },
+            "pages.fototavling.imageAlt": {
+                "text": "Fotowettbewerb, Bild 1",
+                "source": "Fototävling, bild 1",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:50:57+01:00"
+            },
+            "pages.fototavling.sections.@adaf7006.body": {
+                "text": "Fotowettbewerb!\n\nHast du diesen Sommer ein oder mehrere Fotos auf Dragsö gemacht? Wir starten jetzt einen Wettbewerb mit vielen Gewinnern! Schick uns das beste Foto, das du hier auf Dragsö gemacht hast, und gewinne mit etwas Glück einen Gutschein für zwei Personen für unsere Abenteuer-Minigolfanlage. Der Gutschein gilt natürlich die ganze nächste Saison. Einzige Bedingung: Das Motiv soll etwas zeigen, das du mit Dragsö verbindest. Für jedes eingesandte Bild, das wir in sozialen Medien oder für andere Werbung nutzen möchten, bekommst du einen Gutschein für zwei Personen. Alle anderen Bilder werden gelöscht, aber wir freuen uns über jedes einzelne. Schick deine Bilder also gern in hoher Qualität und mit ungewöhnlichen Motiven. Wir hier auf Dragsö freuen uns auf eure Fotos! Schick dein Bild an foto@dragso.se, um am Wettbewerb teilzunehmen.",
+                "source": "Fototävling!\n\nHar du tagit ett eller flera foton från Dragsö i sommar? Vi drar nu igång en tävling med många vinnare! Skicka in det bästa fotot ni tagit här på Dragsö så har ni en chans att vinna ett presentkort för två personer till vår äventyrsminigolf. Presentkortet är förstås giltigt över hela nästa säsong. Kriterier för fotot är att motivet skall vara på något du förknippar med Dragsö. Bilder som skickas in och som vi planerar att använda oss av i sociala medier eller annan marknadsföring ger dig ett presentkort för två som vinst. Övriga bilder kommer att raderas men alla kommer uppskattas av oss, så skicka in dina bilder i hög kvalitet och gärna på mer ovanliga motiv. Vi här på Dragsö ser fram emot att se era foton! Maila din bild till foto@dragso.se för att delta i tävlingen.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:50:57+01:00"
+            },
+            "pages.fototavling.gallery.0.imageAlt": {
+                "text": "Fotowettbewerb, Bild 2",
+                "source": "Fototävling, bild 2",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T23:51:22+01:00"
+            }
+        }
+    },
+    "sidfot": {
+        "sv": {
+            "grupp": 5,
+            "rad": 4,
+            "post": {
+                "page": "fototavling"
+            }
+        },
+        "en": {
+            "grupp": 5,
+            "rad": 4,
+            "post": {
+                "page": "fototavling"
+            }
+        },
+        "de": {
+            "grupp": 5,
+            "rad": 4,
+            "post": {
+                "page": "fototavling"
+            }
+        }
+    }
+}

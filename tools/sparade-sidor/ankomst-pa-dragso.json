@@ -1,0 +1,952 @@
+{
+    "sparad": "2026-12-05T00:18:32+00:00",
+    "om": "Sidan ankomst-pa-dragso innan den slogs ihop (tools/farre-sidor-1.php).",
+    "sidor": {
+        "sv": {
+            "title": "Ankomst på Dragsö",
+            "seoTitle": "Ankomst på Dragsö - Dragsö Camping & Stugby i Karlskrona skärgård",
+            "summary": "Välkommen till Dragsö Camping & Stugby! Här hittar ni bra information under er vistelse.",
+            "image": "assets/img/sidor/ankomst-pa-dragso/01.jpg",
+            "imageAlt": "Ankomst på Dragsö, bild 1",
+            "sections": [
+                {
+                    "id": "a85857fb",
+                    "title": "",
+                    "body": "Välkommen till Dragsö Camping & Stugby! Här hittar ni bra information under er vistelse."
+                },
+                {
+                    "id": "a26a2fa4",
+                    "type": "pris",
+                    "title": "Utcheckning",
+                    "rows": [
+                        [
+                            "Campingplats",
+                            "13:00"
+                        ],
+                        [
+                            "Stugor och rum",
+                            "12:00"
+                        ],
+                        [
+                            "Stugor med tillköpt slutstädning",
+                            "10:00"
+                        ]
+                    ],
+                    "note": "Har ni förhandsbokat en plats och vill stanna längre behöver ni byta plats till en obokningsbar plats."
+                },
+                {
+                    "id": "a8a6d91c",
+                    "title": "Mat och butik",
+                    "body": "• Restaurang Havsviken: [menyer och öppettider](restaurang-butik)\n• Food Truck: [menyer och öppettider](restaurang-butik)\n• Kiosk och butik: [öppettider](restaurang-butik)"
+                },
+                {
+                    "id": "a734f4d8",
+                    "title": "Aktiviteter",
+                    "body": "Bastuflotte, sommarprogram, uthyrning av kajak, kanot, SUP, båt och cykel, äventyrsminigolf och biljardgolf. Se länkarna nedan."
+                },
+                {
+                    "id": "a585a603",
+                    "title": "Båt till stan",
+                    "body": "Alla båtar går från och till Dragsö och centrum. Affärsverken kör på uppdrag av Blekingetrafiken."
+                }
+            ],
+            "gallery": [
+                {
+                    "image": "assets/img/sidor/ankomst-pa-dragso/03.jpg",
+                    "imageAlt": "Ankomst på Dragsö, bild 3"
+                },
+                {
+                    "image": "assets/img/sidor/ankomst-pa-dragso/04.jpg",
+                    "imageAlt": "Ankomst på Dragsö, bild 4"
+                },
+                {
+                    "image": "assets/img/sidor/ankomst-pa-dragso/05.jpg",
+                    "imageAlt": "Ankomst på Dragsö, bild 5"
+                },
+                {
+                    "image": "assets/img/sidor/ankomst-pa-dragso/10.jpg",
+                    "imageAlt": "Ankomst på Dragsö, bild 6"
+                },
+                {
+                    "image": "assets/img/sidor/ankomst-pa-dragso/11.jpg",
+                    "imageAlt": "Ankomst på Dragsö, bild 7"
+                }
+            ],
+            "links": [
+                {
+                    "label": "Obokningsbara platser",
+                    "href": "obokningsbara-platser"
+                },
+                {
+                    "label": "Restaurang Havsviken",
+                    "href": "https://www.havsviken.se/a-la-carte-lagsasong-2/"
+                },
+                {
+                    "label": "Food Truck",
+                    "href": "https://www.havsviken.se/beach-lounge/"
+                },
+                {
+                    "label": "Kiosk och butik",
+                    "href": "https://www.havsviken.se/kioskbutik/"
+                },
+                {
+                    "label": "Bastuflotte",
+                    "href": "bastuflotte"
+                },
+                {
+                    "label": "Sommarprogram 2026 (PDF)",
+                    "href": "assets/pdf/Sommarprogram2026.pdf"
+                },
+                {
+                    "label": "Uthyrning",
+                    "href": "uthyrning"
+                },
+                {
+                    "label": "Äventyrsminigolf",
+                    "href": "aventyrsminigolf"
+                },
+                {
+                    "label": "Biljardgolf",
+                    "href": "biljardgolf"
+                },
+                {
+                    "label": "Båttider till och från stan",
+                    "href": "skargardstrafiken"
+                },
+                {
+                    "label": "Utflyktsmål i närheten",
+                    "href": "utflyktsmal-i-narheten"
+                }
+            ],
+            "template": "information",
+            "lead": ""
+        },
+        "en": {
+            "title": "Arriving at Dragsö",
+            "seoTitle": "Arriving at Dragsö – Camping in Karlskrona, Sweden",
+            "summary": "Welcome to Dragsö Camping & Cabins! Here you'll find useful information for your stay.",
+            "image": "assets/img/sidor/ankomst-pa-dragso/01.jpg",
+            "imageAlt": "Arriving at Dragsö, photo 1",
+            "sections": [
+                {
+                    "id": "a85857fb",
+                    "title": "",
+                    "body": "Welcome to Dragsö Camping & Cabins! Here you'll find useful information for your stay."
+                },
+                {
+                    "id": "a26a2fa4",
+                    "type": "pris",
+                    "title": "Check-out",
+                    "rows": [
+                        [
+                            "Pitches",
+                            "13:00"
+                        ],
+                        [
+                            "Cabins and rooms",
+                            "12:00"
+                        ],
+                        [
+                            "Cabins with final cleaning added",
+                            "10:00"
+                        ]
+                    ],
+                    "note": "If you have pre-booked a pitch and want to stay longer, you'll need to move to a non-bookable pitch."
+                },
+                {
+                    "id": "a8a6d91c",
+                    "title": "Food and shop",
+                    "body": "• [Restaurang Havsviken](restaurang-butik): menus and opening hours\n• [Food Truck](restaurang-butik): menus and opening hours\n• [Kiosk and shop](restaurang-butik): opening hours"
+                },
+                {
+                    "id": "a734f4d8",
+                    "title": "Activities",
+                    "body": "Sauna raft, summer programme, kayak, canoe, SUP, boat and bike rental, adventure mini golf and billiard golf. See the links below."
+                },
+                {
+                    "id": "a585a603",
+                    "title": "Boat to town",
+                    "body": "All boats run between Dragsö and the city centre. Affärsverken operates them on behalf of Blekingetrafiken, the regional public transport company."
+                }
+            ],
+            "gallery": [
+                {
+                    "image": "assets/img/sidor/ankomst-pa-dragso/03.jpg",
+                    "imageAlt": "Arriving at Dragsö, photo 3"
+                },
+                {
+                    "image": "assets/img/sidor/ankomst-pa-dragso/04.jpg",
+                    "imageAlt": "Arriving at Dragsö, photo 4"
+                },
+                {
+                    "image": "assets/img/sidor/ankomst-pa-dragso/05.jpg",
+                    "imageAlt": "Arriving at Dragsö, photo 5"
+                },
+                {
+                    "image": "assets/img/sidor/ankomst-pa-dragso/10.jpg",
+                    "imageAlt": "Arriving at Dragsö, photo 6"
+                },
+                {
+                    "image": "assets/img/sidor/ankomst-pa-dragso/11.jpg",
+                    "imageAlt": "Arriving at Dragsö, photo 7"
+                }
+            ],
+            "links": [
+                {
+                    "label": "Non-bookable pitches",
+                    "href": "obokningsbara-platser"
+                },
+                {
+                    "label": "Restaurang Havsviken",
+                    "href": "https://www.havsviken.se/a-la-carte-lagsasong-2/"
+                },
+                {
+                    "label": "Food Truck",
+                    "href": "https://www.havsviken.se/beach-lounge/"
+                },
+                {
+                    "label": "Kiosk and shop",
+                    "href": "https://www.havsviken.se/kioskbutik/"
+                },
+                {
+                    "label": "Sauna raft",
+                    "href": "bastuflotte"
+                },
+                {
+                    "label": "Summer programme 2026 (PDF)",
+                    "href": "assets/pdf/Sommarprogram2026.pdf"
+                },
+                {
+                    "label": "Rentals",
+                    "href": "uthyrning"
+                },
+                {
+                    "label": "Adventure mini golf",
+                    "href": "aventyrsminigolf"
+                },
+                {
+                    "label": "Billiard golf",
+                    "href": "biljardgolf"
+                },
+                {
+                    "label": "Boat times to and from town",
+                    "href": "skargardstrafiken"
+                },
+                {
+                    "label": "Places to visit nearby",
+                    "href": "utflyktsmal-i-narheten"
+                }
+            ],
+            "template": "information",
+            "lead": ""
+        },
+        "de": {
+            "title": "Ankunft auf Dragsö",
+            "seoTitle": "Ankunft auf Dragsö – Camping in Karlskrona, Schweden",
+            "summary": "Willkommen bei Dragsö Camping & Stugby! Hier findest du nützliche Infos für deinen Aufenthalt.",
+            "image": "assets/img/sidor/ankomst-pa-dragso/01.jpg",
+            "imageAlt": "Ankunft auf Dragsö, Bild 1",
+            "sections": [
+                {
+                    "id": "a85857fb",
+                    "title": "",
+                    "body": "Willkommen bei Dragsö Camping & Stugby! Hier findest du nützliche Infos für deinen Aufenthalt."
+                },
+                {
+                    "id": "a26a2fa4",
+                    "type": "pris",
+                    "title": "Check-out",
+                    "rows": [
+                        [
+                            "Stellplatz",
+                            "13:00"
+                        ],
+                        [
+                            "Hütten und Zimmer",
+                            "12:00"
+                        ],
+                        [
+                            "Hütten mit gebuchter Endreinigung",
+                            "10:00"
+                        ]
+                    ],
+                    "note": "Hast du einen Platz vorab gebucht und möchtest länger bleiben, musst du auf einen nicht buchbaren Platz wechseln."
+                },
+                {
+                    "id": "a8a6d91c",
+                    "title": "Essen und Laden",
+                    "body": "• [Restaurant Havsviken](restaurang-butik): Speisekarten und Öffnungszeiten\n• [Food Truck](restaurang-butik): Speisekarten und Öffnungszeiten\n• [Kiosk und Laden](restaurang-butik): Öffnungszeiten"
+                },
+                {
+                    "id": "a734f4d8",
+                    "title": "Aktivitäten",
+                    "body": "Saunafloß, Sommerprogramm, Verleih von Kajak, Kanu, SUP, Boot und Fahrrad, Abenteuerminigolf und Billardgolf. Siehe die Links unten."
+                },
+                {
+                    "id": "a585a603",
+                    "title": "Mit dem Boot in die Stadt",
+                    "body": "Alle Boote fahren zwischen Dragsö und dem Zentrum. Affärsverken fährt im Auftrag von Blekingetrafiken."
+                }
+            ],
+            "gallery": [
+                {
+                    "image": "assets/img/sidor/ankomst-pa-dragso/03.jpg",
+                    "imageAlt": "Ankunft auf Dragsö, Bild 3"
+                },
+                {
+                    "image": "assets/img/sidor/ankomst-pa-dragso/04.jpg",
+                    "imageAlt": "Ankunft auf Dragsö, Bild 4"
+                },
+                {
+                    "image": "assets/img/sidor/ankomst-pa-dragso/05.jpg",
+                    "imageAlt": "Ankunft auf Dragsö, Bild 5"
+                },
+                {
+                    "image": "assets/img/sidor/ankomst-pa-dragso/10.jpg",
+                    "imageAlt": "Ankunft auf Dragsö, Bild 6"
+                },
+                {
+                    "image": "assets/img/sidor/ankomst-pa-dragso/11.jpg",
+                    "imageAlt": "Ankunft auf Dragsö, Bild 7"
+                }
+            ],
+            "links": [
+                {
+                    "label": "Nicht buchbare Plätze",
+                    "href": "obokningsbara-platser"
+                },
+                {
+                    "label": "Restaurant Havsviken",
+                    "href": "https://www.havsviken.se/a-la-carte-lagsasong-2/"
+                },
+                {
+                    "label": "Food Truck",
+                    "href": "https://www.havsviken.se/beach-lounge/"
+                },
+                {
+                    "label": "Kiosk und Laden",
+                    "href": "https://www.havsviken.se/kioskbutik/"
+                },
+                {
+                    "label": "Saunafloß",
+                    "href": "bastuflotte"
+                },
+                {
+                    "label": "Sommerprogramm 2026 (PDF)",
+                    "href": "assets/pdf/Sommarprogram2026.pdf"
+                },
+                {
+                    "label": "Verleih",
+                    "href": "uthyrning"
+                },
+                {
+                    "label": "Abenteuerminigolf",
+                    "href": "aventyrsminigolf"
+                },
+                {
+                    "label": "Billardgolf",
+                    "href": "biljardgolf"
+                },
+                {
+                    "label": "Bootsfahrplan in die Stadt",
+                    "href": "skargardstrafiken"
+                },
+                {
+                    "label": "Ausflugsziele in der Nähe",
+                    "href": "utflyktsmal-i-narheten"
+                }
+            ],
+            "template": "information",
+            "lead": ""
+        }
+    },
+    "oversattningar": {
+        "en": {
+            "pages.ankomst-pa-dragso.title": {
+                "text": "Arriving at Dragsö",
+                "source": "Ankomst på Dragsö",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:58:28+01:00"
+            },
+            "pages.ankomst-pa-dragso.seoTitle": {
+                "text": "Arriving at Dragsö – Camping in Karlskrona, Sweden",
+                "source": "Ankomst på Dragsö - Dragsö Camping & Stugby i Karlskrona skärgård",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:58:28+01:00"
+            },
+            "pages.ankomst-pa-dragso.summary": {
+                "text": "Welcome to Dragsö Camping & Cabins! Here you'll find useful information for your stay.",
+                "source": "Välkommen till Dragsö Camping & Stugby! Här hittar ni bra information under er vistelse.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:58:28+01:00"
+            },
+            "pages.ankomst-pa-dragso.imageAlt": {
+                "text": "Arriving at Dragsö, photo 1",
+                "source": "Ankomst på Dragsö, bild 1",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:58:28+01:00"
+            },
+            "pages.ankomst-pa-dragso.sections.@a85857fb.body": {
+                "text": "Welcome to Dragsö Camping & Cabins! Here you'll find useful information for your stay.",
+                "source": "Välkommen till Dragsö Camping & Stugby! Här hittar ni bra information under er vistelse.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:58:28+01:00"
+            },
+            "pages.ankomst-pa-dragso.sections.@a26a2fa4.title": {
+                "text": "Check-out",
+                "source": "Utcheckning",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:58:28+01:00"
+            },
+            "pages.ankomst-pa-dragso.sections.@a8a6d91c.title": {
+                "text": "Food and shop",
+                "source": "Mat och butik",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:58:28+01:00"
+            },
+            "pages.ankomst-pa-dragso.sections.@a8a6d91c.body": {
+                "text": "• [Restaurang Havsviken](restaurang-butik): menus and opening hours\n• [Food Truck](restaurang-butik): menus and opening hours\n• [Kiosk and shop](restaurang-butik): opening hours",
+                "source": "• [Restaurang Havsviken](restaurang-butik): menyer och öppettider\n• [Food Truck](restaurang-butik): menyer och öppettider\n• [Kiosk och butik](restaurang-butik): öppettider",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T17:44:11+00:00"
+            },
+            "pages.ankomst-pa-dragso.sections.@a734f4d8.title": {
+                "text": "Activities",
+                "source": "Aktiviteter",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:58:28+01:00"
+            },
+            "pages.ankomst-pa-dragso.sections.@a734f4d8.body": {
+                "text": "Sauna raft, summer programme, kayak, canoe, SUP, boat and bike rental, adventure mini golf and billiard golf. See the links below.",
+                "source": "Bastuflotte, sommarprogram, uthyrning av kajak, kanot, SUP, båt och cykel, äventyrsminigolf och biljardgolf. Se länkarna nedan.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:58:28+01:00"
+            },
+            "pages.ankomst-pa-dragso.sections.@a585a603.title": {
+                "text": "Boat to town",
+                "source": "Båt till stan",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:58:28+01:00"
+            },
+            "pages.ankomst-pa-dragso.sections.@a585a603.body": {
+                "text": "All boats run between Dragsö and the city centre. Affärsverken operates them on behalf of Blekingetrafiken, the regional public transport company.",
+                "source": "Alla båtar går från och till Dragsö och centrum. Affärsverken kör på uppdrag av Blekingetrafiken.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:58:28+01:00"
+            },
+            "pages.ankomst-pa-dragso.gallery.0.imageAlt": {
+                "text": "Arriving at Dragsö, photo 3",
+                "source": "Ankomst på Dragsö, bild 3",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:58:28+01:00"
+            },
+            "pages.ankomst-pa-dragso.gallery.6.imageAlt": {
+                "text": "Arriving at Dragsö, photo 8",
+                "source": "Ankomst på Dragsö, bild 8",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:58:28+01:00"
+            },
+            "pages.ankomst-pa-dragso.gallery.7.imageAlt": {
+                "text": "Arriving at Dragsö, photo 9",
+                "source": "Ankomst på Dragsö, bild 9",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:58:28+01:00"
+            },
+            "pages.ankomst-pa-dragso.gallery.8.imageAlt": {
+                "text": "Arriving at Dragsö, photo 10",
+                "source": "Ankomst på Dragsö, bild 10",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:58:28+01:00"
+            },
+            "pages.ankomst-pa-dragso.gallery.9.imageAlt": {
+                "text": "Arriving at Dragsö, photo 11",
+                "source": "Ankomst på Dragsö, bild 11",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:58:28+01:00"
+            },
+            "pages.ankomst-pa-dragso.gallery.10.imageAlt": {
+                "text": "Arriving at Dragsö, photo 12",
+                "source": "Ankomst på Dragsö, bild 12",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:58:28+01:00"
+            },
+            "pages.ankomst-pa-dragso.links.0.label": {
+                "text": "Non-bookable pitches",
+                "source": "Obokningsbara platser",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:58:28+01:00"
+            },
+            "pages.ankomst-pa-dragso.links.1.label": {
+                "text": "Restaurang Havsviken",
+                "source": "Restaurang Havsviken",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:58:28+01:00"
+            },
+            "pages.ankomst-pa-dragso.links.2.label": {
+                "text": "Food Truck",
+                "source": "Food Truck",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:58:28+01:00"
+            },
+            "pages.ankomst-pa-dragso.links.3.label": {
+                "text": "Kiosk and shop",
+                "source": "Kiosk och butik",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:58:28+01:00"
+            },
+            "pages.ankomst-pa-dragso.links.4.label": {
+                "text": "Sauna raft",
+                "source": "Bastuflotte",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:58:28+01:00"
+            },
+            "pages.ankomst-pa-dragso.links.5.label": {
+                "text": "Summer programme 2026 (PDF)",
+                "source": "Sommarprogram 2026 (PDF)",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:58:28+01:00"
+            },
+            "pages.ankomst-pa-dragso.links.6.label": {
+                "text": "Rentals",
+                "source": "Uthyrning",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:58:28+01:00"
+            },
+            "pages.ankomst-pa-dragso.links.7.label": {
+                "text": "Adventure mini golf",
+                "source": "Äventyrsminigolf",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:58:28+01:00"
+            },
+            "pages.ankomst-pa-dragso.links.8.label": {
+                "text": "Billiard golf",
+                "source": "Biljardgolf",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:58:28+01:00"
+            },
+            "pages.ankomst-pa-dragso.links.9.label": {
+                "text": "Boat times to and from town",
+                "source": "Båttider till och från stan",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:58:28+01:00"
+            },
+            "pages.ankomst-pa-dragso.links.10.label": {
+                "text": "Places to visit nearby",
+                "source": "Utflyktsmål i närheten",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:58:28+01:00"
+            },
+            "pages.ankomst-pa-dragso.gallery.1.imageAlt": {
+                "text": "Arriving at Dragsö, photo 4",
+                "source": "Ankomst på Dragsö, bild 4",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:58:28+01:00"
+            },
+            "pages.ankomst-pa-dragso.gallery.2.imageAlt": {
+                "text": "Arriving at Dragsö, photo 5",
+                "source": "Ankomst på Dragsö, bild 5",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:58:28+01:00"
+            },
+            "pages.ankomst-pa-dragso.gallery.3.imageAlt": {
+                "text": "Arriving at Dragsö, photo 6",
+                "source": "Ankomst på Dragsö, bild 6",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:58:28+01:00"
+            },
+            "pages.ankomst-pa-dragso.gallery.4.imageAlt": {
+                "text": "Arriving at Dragsö, photo 7",
+                "source": "Ankomst på Dragsö, bild 7",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:58:28+01:00"
+            },
+            "pages.ankomst-pa-dragso.sections.@a26a2fa4.rows.0.0": {
+                "text": "Pitches",
+                "source": "Campingplats",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:18:29+00:00"
+            },
+            "pages.ankomst-pa-dragso.sections.@a26a2fa4.rows.0.1": {
+                "text": "13:00",
+                "source": "13:00",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:18:29+00:00"
+            },
+            "pages.ankomst-pa-dragso.sections.@a26a2fa4.rows.1.0": {
+                "text": "Cabins and rooms",
+                "source": "Stugor och rum",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:18:29+00:00"
+            },
+            "pages.ankomst-pa-dragso.sections.@a26a2fa4.rows.1.1": {
+                "text": "12:00",
+                "source": "12:00",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:18:29+00:00"
+            },
+            "pages.ankomst-pa-dragso.sections.@a26a2fa4.rows.2.0": {
+                "text": "Cabins with final cleaning added",
+                "source": "Stugor med tillköpt slutstädning",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:18:29+00:00"
+            },
+            "pages.ankomst-pa-dragso.sections.@a26a2fa4.rows.2.1": {
+                "text": "10:00",
+                "source": "10:00",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:18:29+00:00"
+            },
+            "pages.ankomst-pa-dragso.sections.@a26a2fa4.note": {
+                "text": "If you have pre-booked a pitch and want to stay longer, you'll need to move to a non-bookable pitch.",
+                "source": "Har ni förhandsbokat en plats och vill stanna längre behöver ni byta plats till en obokningsbar plats.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:18:29+00:00"
+            }
+        },
+        "de": {
+            "pages.ankomst-pa-dragso.title": {
+                "text": "Ankunft auf Dragsö",
+                "source": "Ankomst på Dragsö",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:50:57+01:00"
+            },
+            "pages.ankomst-pa-dragso.seoTitle": {
+                "text": "Ankunft auf Dragsö – Camping in Karlskrona, Schweden",
+                "source": "Ankomst på Dragsö - Dragsö Camping & Stugby i Karlskrona skärgård",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:50:57+01:00"
+            },
+            "pages.ankomst-pa-dragso.summary": {
+                "text": "Willkommen bei Dragsö Camping & Stugby! Hier findest du nützliche Infos für deinen Aufenthalt.",
+                "source": "Välkommen till Dragsö Camping & Stugby! Här hittar ni bra information under er vistelse.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:50:57+01:00"
+            },
+            "pages.ankomst-pa-dragso.imageAlt": {
+                "text": "Ankunft auf Dragsö, Bild 1",
+                "source": "Ankomst på Dragsö, bild 1",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:50:57+01:00"
+            },
+            "pages.ankomst-pa-dragso.sections.@a85857fb.body": {
+                "text": "Willkommen bei Dragsö Camping & Stugby! Hier findest du nützliche Infos für deinen Aufenthalt.",
+                "source": "Välkommen till Dragsö Camping & Stugby! Här hittar ni bra information under er vistelse.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:50:57+01:00"
+            },
+            "pages.ankomst-pa-dragso.sections.@a26a2fa4.title": {
+                "text": "Check-out",
+                "source": "Utcheckning",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:50:57+01:00"
+            },
+            "pages.ankomst-pa-dragso.sections.@a8a6d91c.title": {
+                "text": "Essen und Laden",
+                "source": "Mat och butik",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:50:57+01:00"
+            },
+            "pages.ankomst-pa-dragso.sections.@a8a6d91c.body": {
+                "text": "• [Restaurant Havsviken](restaurang-butik): Speisekarten und Öffnungszeiten\n• [Food Truck](restaurang-butik): Speisekarten und Öffnungszeiten\n• [Kiosk und Laden](restaurang-butik): Öffnungszeiten",
+                "source": "• [Restaurang Havsviken](restaurang-butik): menyer och öppettider\n• [Food Truck](restaurang-butik): menyer och öppettider\n• [Kiosk och butik](restaurang-butik): öppettider",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T17:44:11+00:00"
+            },
+            "pages.ankomst-pa-dragso.sections.@a734f4d8.title": {
+                "text": "Aktivitäten",
+                "source": "Aktiviteter",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:50:57+01:00"
+            },
+            "pages.ankomst-pa-dragso.sections.@a734f4d8.body": {
+                "text": "Saunafloß, Sommerprogramm, Verleih von Kajak, Kanu, SUP, Boot und Fahrrad, Abenteuerminigolf und Billardgolf. Siehe die Links unten.",
+                "source": "Bastuflotte, sommarprogram, uthyrning av kajak, kanot, SUP, båt och cykel, äventyrsminigolf och biljardgolf. Se länkarna nedan.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:50:57+01:00"
+            },
+            "pages.ankomst-pa-dragso.sections.@a585a603.title": {
+                "text": "Mit dem Boot in die Stadt",
+                "source": "Båt till stan",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:50:57+01:00"
+            },
+            "pages.ankomst-pa-dragso.sections.@a585a603.body": {
+                "text": "Alle Boote fahren zwischen Dragsö und dem Zentrum. Affärsverken fährt im Auftrag von Blekingetrafiken.",
+                "source": "Alla båtar går från och till Dragsö och centrum. Affärsverken kör på uppdrag av Blekingetrafiken.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:50:57+01:00"
+            },
+            "pages.ankomst-pa-dragso.gallery.0.imageAlt": {
+                "text": "Ankunft auf Dragsö, Bild 3",
+                "source": "Ankomst på Dragsö, bild 3",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:50:57+01:00"
+            },
+            "pages.ankomst-pa-dragso.gallery.6.imageAlt": {
+                "text": "Ankunft auf Dragsö, Bild 8",
+                "source": "Ankomst på Dragsö, bild 8",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:50:57+01:00"
+            },
+            "pages.ankomst-pa-dragso.gallery.7.imageAlt": {
+                "text": "Ankunft auf Dragsö, Bild 9",
+                "source": "Ankomst på Dragsö, bild 9",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:50:57+01:00"
+            },
+            "pages.ankomst-pa-dragso.gallery.8.imageAlt": {
+                "text": "Ankunft auf Dragsö, Bild 10",
+                "source": "Ankomst på Dragsö, bild 10",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:50:57+01:00"
+            },
+            "pages.ankomst-pa-dragso.gallery.9.imageAlt": {
+                "text": "Ankunft auf Dragsö, Bild 11",
+                "source": "Ankomst på Dragsö, bild 11",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:50:57+01:00"
+            },
+            "pages.ankomst-pa-dragso.gallery.10.imageAlt": {
+                "text": "Ankunft auf Dragsö, Bild 12",
+                "source": "Ankomst på Dragsö, bild 12",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:50:57+01:00"
+            },
+            "pages.ankomst-pa-dragso.links.0.label": {
+                "text": "Nicht buchbare Plätze",
+                "source": "Obokningsbara platser",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:50:57+01:00"
+            },
+            "pages.ankomst-pa-dragso.links.1.label": {
+                "text": "Restaurant Havsviken",
+                "source": "Restaurang Havsviken",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:50:57+01:00"
+            },
+            "pages.ankomst-pa-dragso.links.2.label": {
+                "text": "Food Truck",
+                "source": "Food Truck",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:50:57+01:00"
+            },
+            "pages.ankomst-pa-dragso.links.3.label": {
+                "text": "Kiosk und Laden",
+                "source": "Kiosk och butik",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:50:57+01:00"
+            },
+            "pages.ankomst-pa-dragso.links.4.label": {
+                "text": "Saunafloß",
+                "source": "Bastuflotte",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:50:57+01:00"
+            },
+            "pages.ankomst-pa-dragso.links.5.label": {
+                "text": "Sommerprogramm 2026 (PDF)",
+                "source": "Sommarprogram 2026 (PDF)",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:50:57+01:00"
+            },
+            "pages.ankomst-pa-dragso.links.6.label": {
+                "text": "Verleih",
+                "source": "Uthyrning",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:50:57+01:00"
+            },
+            "pages.ankomst-pa-dragso.links.7.label": {
+                "text": "Abenteuerminigolf",
+                "source": "Äventyrsminigolf",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:50:57+01:00"
+            },
+            "pages.ankomst-pa-dragso.links.8.label": {
+                "text": "Billardgolf",
+                "source": "Biljardgolf",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:50:57+01:00"
+            },
+            "pages.ankomst-pa-dragso.links.9.label": {
+                "text": "Bootsfahrplan in die Stadt",
+                "source": "Båttider till och från stan",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:50:57+01:00"
+            },
+            "pages.ankomst-pa-dragso.links.10.label": {
+                "text": "Ausflugsziele in der Nähe",
+                "source": "Utflyktsmål i närheten",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:50:57+01:00"
+            },
+            "pages.ankomst-pa-dragso.gallery.1.imageAlt": {
+                "text": "Ankunft auf Dragsö, Bild 4",
+                "source": "Ankomst på Dragsö, bild 4",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:50:57+01:00"
+            },
+            "pages.ankomst-pa-dragso.gallery.2.imageAlt": {
+                "text": "Ankunft auf Dragsö, Bild 5",
+                "source": "Ankomst på Dragsö, bild 5",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:50:57+01:00"
+            },
+            "pages.ankomst-pa-dragso.gallery.3.imageAlt": {
+                "text": "Ankunft auf Dragsö, Bild 6",
+                "source": "Ankomst på Dragsö, bild 6",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:50:57+01:00"
+            },
+            "pages.ankomst-pa-dragso.gallery.4.imageAlt": {
+                "text": "Ankunft auf Dragsö, Bild 7",
+                "source": "Ankomst på Dragsö, bild 7",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:50:57+01:00"
+            },
+            "pages.ankomst-pa-dragso.sections.@a26a2fa4.rows.0.0": {
+                "text": "Stellplatz",
+                "source": "Campingplats",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:18:29+00:00"
+            },
+            "pages.ankomst-pa-dragso.sections.@a26a2fa4.rows.0.1": {
+                "text": "13:00",
+                "source": "13:00",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:18:29+00:00"
+            },
+            "pages.ankomst-pa-dragso.sections.@a26a2fa4.rows.1.0": {
+                "text": "Hütten und Zimmer",
+                "source": "Stugor och rum",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:18:29+00:00"
+            },
+            "pages.ankomst-pa-dragso.sections.@a26a2fa4.rows.1.1": {
+                "text": "12:00",
+                "source": "12:00",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:18:29+00:00"
+            },
+            "pages.ankomst-pa-dragso.sections.@a26a2fa4.rows.2.0": {
+                "text": "Hütten mit gebuchter Endreinigung",
+                "source": "Stugor med tillköpt slutstädning",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:18:29+00:00"
+            },
+            "pages.ankomst-pa-dragso.sections.@a26a2fa4.rows.2.1": {
+                "text": "10:00",
+                "source": "10:00",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:18:29+00:00"
+            },
+            "pages.ankomst-pa-dragso.sections.@a26a2fa4.note": {
+                "text": "Hast du einen Platz vorab gebucht und möchtest länger bleiben, musst du auf einen nicht buchbaren Platz wechseln.",
+                "source": "Har ni förhandsbokat en plats och vill stanna längre behöver ni byta plats till en obokningsbar plats.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:18:29+00:00"
+            }
+        }
+    },
+    "sidfot": {
+        "sv": {
+            "grupp": 3,
+            "rad": 1,
+            "post": {
+                "page": "ankomst-pa-dragso"
+            }
+        },
+        "en": {
+            "grupp": 3,
+            "rad": 1,
+            "post": {
+                "page": "ankomst-pa-dragso"
+            }
+        },
+        "de": {
+            "grupp": 3,
+            "rad": 1,
+            "post": {
+                "page": "ankomst-pa-dragso"
+            }
+        }
+    }
+}

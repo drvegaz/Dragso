@@ -1,0 +1,597 @@
+{
+    "sparad": "2026-12-05T00:29:33+00:00",
+    "om": "Sidan biljardgolf innan den slogs ihop (tools/farre-sidor-2.php).",
+    "sidor": {
+        "sv": {
+            "title": "Biljardgolf",
+            "seoTitle": "Biljardgolf på Dragsö Camping i Karlskrona. Biljardgolfen har 18 banor.",
+            "summary": "Välkomna till Dragsö Camping och prova på Biljardgolf som är en miniatyr av en golfbana i ståhöjd som man spelar med biljardkö.",
+            "image": "assets/img/sidor/biljardgolf/01.jpg",
+            "imageAlt": "Biljardgolf, bild 1",
+            "sections": [
+                {
+                    "id": "snabbfakta",
+                    "type": "snabbfakta",
+                    "title": "",
+                    "items": [
+                        {
+                            "value": "18",
+                            "text": "banor med olika svårighetsgrad"
+                        },
+                        {
+                            "value": "70 kr",
+                            "text": "vuxna och barn från 12 år"
+                        },
+                        {
+                            "value": "130 kr",
+                            "text": "kombo med minigolf, vuxen"
+                        }
+                    ]
+                },
+                {
+                    "id": "a159280b",
+                    "title": "",
+                    "body": "Utmana familj eller vänner på biljardgolf! 18 banor med olika svårighetsgrader! Banorna spelas med olika bollar som har varierade egenskaper.\n\nBiljardgolfen är öppen. Välkomna!\n\nBiljardgolf är en miniatyr av en golfbana i ståhöjd som man spelar med biljardkö.\n\nBanan har 18 hål med olika hinder från bana till bana."
+                },
+                {
+                    "id": "afcb2f62-p",
+                    "type": "pris",
+                    "title": "Pris",
+                    "rows": [
+                        [
+                            "Vuxna och barn från 12 år",
+                            "70 kr"
+                        ],
+                        [
+                            "Barn under 12 år",
+                            "50 kr"
+                        ],
+                        [
+                            "Kombo med äventyrsminigolf, barn / vuxen",
+                            "100 kr / 130 kr"
+                        ]
+                    ],
+                    "note": "Grupper över 20 personer får paketpris. Är ni 15 eller fler, ring gärna och boka på 0455-153 54."
+                }
+            ],
+            "gallery": [
+                {
+                    "image": "assets/img/sidor/biljardgolf/02.jpg",
+                    "imageAlt": "Biljardgolf, bild 2"
+                },
+                {
+                    "image": "assets/img/sidor/biljardgolf/03.jpg",
+                    "imageAlt": "Biljardgolf, bild 3"
+                },
+                {
+                    "image": "assets/img/sidor/biljardgolf/04.jpg",
+                    "imageAlt": "Biljardgolf, bild 4"
+                },
+                {
+                    "image": "assets/img/sidor/ankomst-pa-dragso/09.jpg",
+                    "imageAlt": "Biljardgolf, bild 5"
+                }
+            ],
+            "links": [
+                {
+                    "label": "Äventyrsminigolfbanan",
+                    "href": "aventyrsminigolf"
+                }
+            ],
+            "template": "upplevelse",
+            "eyebrow": "",
+            "lead": ""
+        },
+        "en": {
+            "title": "Billiard golf",
+            "seoTitle": "Billiard golf with 18 holes – Dragsö Camping, Karlskrona",
+            "summary": "Come to Dragsö Camping and try billiard golf: a miniature golf course at standing height that you play with a billiard cue.",
+            "image": "assets/img/sidor/biljardgolf/01.jpg",
+            "imageAlt": "Billiard golf, photo 1",
+            "sections": [
+                {
+                    "id": "snabbfakta",
+                    "type": "snabbfakta",
+                    "title": "",
+                    "items": [
+                        {
+                            "value": "18",
+                            "text": "holes of varying difficulty"
+                        },
+                        {
+                            "value": "SEK 70",
+                            "text": "adults and children from 12"
+                        },
+                        {
+                            "value": "SEK 130",
+                            "text": "combo with mini golf, adult"
+                        }
+                    ]
+                },
+                {
+                    "id": "a159280b",
+                    "title": "",
+                    "body": "Challenge your family or friends to billiard golf! 18 holes with different levels of difficulty! The holes are played with different balls that behave in different ways.\n\nThe billiard golf course is open. Welcome!\n\nBilliard golf is a miniature golf course at standing height that you play with a billiard cue.\n\nThe course has 18 holes with different obstacles from hole to hole."
+                },
+                {
+                    "id": "afcb2f62-p",
+                    "type": "pris",
+                    "title": "Price",
+                    "rows": [
+                        [
+                            "Adults and children from 12",
+                            "SEK 70"
+                        ],
+                        [
+                            "Children under 12",
+                            "SEK 50"
+                        ],
+                        [
+                            "Combo with adventure mini golf, child / adult",
+                            "SEK 100 / 130"
+                        ]
+                    ],
+                    "note": "Groups of more than 20 get a package price. If you are 15 or more, please call and book on +46 455 153 54."
+                }
+            ],
+            "gallery": [
+                {
+                    "image": "assets/img/sidor/biljardgolf/02.jpg",
+                    "imageAlt": "Billiard golf, photo 2"
+                },
+                {
+                    "image": "assets/img/sidor/biljardgolf/03.jpg",
+                    "imageAlt": "Billiard golf, photo 3"
+                },
+                {
+                    "image": "assets/img/sidor/biljardgolf/04.jpg",
+                    "imageAlt": "Billiard golf, photo 4"
+                },
+                {
+                    "image": "assets/img/sidor/ankomst-pa-dragso/09.jpg",
+                    "imageAlt": "Billiard golf, photo 5"
+                }
+            ],
+            "links": [
+                {
+                    "label": "The adventure minigolf course",
+                    "href": "aventyrsminigolf"
+                }
+            ],
+            "template": "upplevelse",
+            "eyebrow": "",
+            "lead": ""
+        },
+        "de": {
+            "title": "Billardgolf",
+            "seoTitle": "Billardgolf mit 18 Bahnen – Dragsö Camping, Karlskrona",
+            "summary": "Probier auf Dragsö Camping Billardgolf aus: ein Mini-Golfplatz in Stehhöhe, auf dem du mit dem Billardqueue spielst.",
+            "image": "assets/img/sidor/biljardgolf/01.jpg",
+            "imageAlt": "Billardgolf, Bild 1",
+            "sections": [
+                {
+                    "id": "snabbfakta",
+                    "type": "snabbfakta",
+                    "title": "",
+                    "items": [
+                        {
+                            "value": "18",
+                            "text": "Bahnen mit verschiedenen Schwierigkeitsgraden"
+                        },
+                        {
+                            "value": "70 SEK",
+                            "text": "Erwachsene und Kinder ab 12"
+                        },
+                        {
+                            "value": "130 SEK",
+                            "text": "Kombi mit Minigolf, Erwachsene"
+                        }
+                    ]
+                },
+                {
+                    "id": "a159280b",
+                    "title": "",
+                    "body": "Fordert Familie oder Freunde zum Billardgolf heraus! 18 Bahnen mit unterschiedlichen Schwierigkeitsgraden! Gespielt wird mit verschiedenen Kugeln, die sich unterschiedlich verhalten.\n\nDas Billardgolf ist geöffnet. Willkommen!\n\nBillardgolf ist eine Miniatur eines Golfplatzes in Stehhöhe, die man mit einem Billardqueue spielt.\n\nDie Anlage hat 18 Bahnen mit unterschiedlichen Hindernissen."
+                },
+                {
+                    "id": "afcb2f62-p",
+                    "type": "pris",
+                    "title": "Preis",
+                    "rows": [
+                        [
+                            "Erwachsene und Kinder ab 12 Jahren",
+                            "70 SEK"
+                        ],
+                        [
+                            "Kinder unter 12 Jahren",
+                            "50 SEK"
+                        ],
+                        [
+                            "Kombi mit Abenteuer-Minigolf, Kind / Erwachsener",
+                            "100 / 130 SEK"
+                        ]
+                    ],
+                    "note": "Gruppen ab 20 Personen erhalten einen Paketpreis. Sind Sie 15 oder mehr, rufen Sie gern an und buchen unter +46 455 153 54."
+                }
+            ],
+            "gallery": [
+                {
+                    "image": "assets/img/sidor/biljardgolf/02.jpg",
+                    "imageAlt": "Billardgolf, Bild 2"
+                },
+                {
+                    "image": "assets/img/sidor/biljardgolf/03.jpg",
+                    "imageAlt": "Billardgolf, Bild 3"
+                },
+                {
+                    "image": "assets/img/sidor/biljardgolf/04.jpg",
+                    "imageAlt": "Billardgolf, Bild 4"
+                },
+                {
+                    "image": "assets/img/sidor/ankomst-pa-dragso/09.jpg",
+                    "imageAlt": "Billardgolf, Bild 5"
+                }
+            ],
+            "links": [
+                {
+                    "label": "Die Abenteuerminigolfanlage",
+                    "href": "aventyrsminigolf"
+                }
+            ],
+            "template": "upplevelse",
+            "eyebrow": "",
+            "lead": ""
+        }
+    },
+    "oversattningar": {
+        "en": {
+            "pages.biljardgolf.title": {
+                "text": "Billiard golf",
+                "source": "Biljardgolf",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:58:28+01:00"
+            },
+            "pages.biljardgolf.seoTitle": {
+                "text": "Billiard golf with 18 holes – Dragsö Camping, Karlskrona",
+                "source": "Biljardgolf på Dragsö Camping i Karlskrona. Biljardgolfen har 18 banor.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:58:28+01:00"
+            },
+            "pages.biljardgolf.summary": {
+                "text": "Come to Dragsö Camping and try billiard golf: a miniature golf course at standing height that you play with a billiard cue.",
+                "source": "Välkomna till Dragsö Camping och prova på Biljardgolf som är en miniatyr av en golfbana i ståhöjd som man spelar med biljardkö.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:58:28+01:00"
+            },
+            "pages.biljardgolf.imageAlt": {
+                "text": "Billiard golf, photo 1",
+                "source": "Biljardgolf, bild 1",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:58:28+01:00"
+            },
+            "pages.biljardgolf.sections.@a159280b.body": {
+                "text": "Challenge your family or friends to billiard golf! 18 holes with different levels of difficulty! The holes are played with different balls that behave in different ways.\n\nThe billiard golf course is open. Welcome!\n\nBilliard golf is a miniature golf course at standing height that you play with a billiard cue.\n\nThe course has 18 holes with different obstacles from hole to hole.",
+                "source": "Utmana familj eller vänner på biljardgolf! 18 banor med olika svårighetsgrader! Banorna spelas med olika bollar som har varierade egenskaper.\n\nBiljardgolfen är öppen. Välkomna!\n\nBiljardgolf är en miniatyr av en golfbana i ståhöjd som man spelar med biljardkö.\n\nBanan har 18 hål med olika hinder från bana till bana.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T13:55:52+00:00"
+            },
+            "pages.biljardgolf.gallery.0.imageAlt": {
+                "text": "Billiard golf, photo 2",
+                "source": "Biljardgolf, bild 2",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:58:28+01:00"
+            },
+            "pages.biljardgolf.gallery.1.imageAlt": {
+                "text": "Billiard golf, photo 3",
+                "source": "Biljardgolf, bild 3",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:58:28+01:00"
+            },
+            "pages.biljardgolf.gallery.2.imageAlt": {
+                "text": "Billiard golf, photo 4",
+                "source": "Biljardgolf, bild 4",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:58:28+01:00"
+            },
+            "pages.biljardgolf.gallery.3.imageAlt": {
+                "text": "Billiard golf, photo 5",
+                "source": "Biljardgolf, bild 5",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T23:51:22+01:00"
+            },
+            "pages.biljardgolf.links.0.label": {
+                "text": "The adventure minigolf course",
+                "source": "Äventyrsminigolfbanan",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T00:05:45+01:00"
+            },
+            "pages.biljardgolf.sections.@afcb2f62-p.title": {
+                "text": "Price",
+                "source": "Pris",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:29:55+00:00"
+            },
+            "pages.biljardgolf.sections.@afcb2f62-p.rows.0.0": {
+                "text": "Adults and children from 12",
+                "source": "Vuxna och barn från 12 år",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:29:55+00:00"
+            },
+            "pages.biljardgolf.sections.@afcb2f62-p.rows.0.1": {
+                "text": "SEK 70",
+                "source": "70 kr",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:29:55+00:00"
+            },
+            "pages.biljardgolf.sections.@afcb2f62-p.rows.1.0": {
+                "text": "Children under 12",
+                "source": "Barn under 12 år",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:29:55+00:00"
+            },
+            "pages.biljardgolf.sections.@afcb2f62-p.rows.1.1": {
+                "text": "SEK 50",
+                "source": "50 kr",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:29:55+00:00"
+            },
+            "pages.biljardgolf.sections.@afcb2f62-p.rows.2.0": {
+                "text": "Combo with adventure mini golf, child / adult",
+                "source": "Kombo med äventyrsminigolf, barn / vuxen",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:29:55+00:00"
+            },
+            "pages.biljardgolf.sections.@afcb2f62-p.rows.2.1": {
+                "text": "SEK 100 / 130",
+                "source": "100 kr / 130 kr",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:29:55+00:00"
+            },
+            "pages.biljardgolf.sections.@afcb2f62-p.note": {
+                "text": "Groups of more than 20 get a package price. If you are 15 or more, please call and book on +46 455 153 54.",
+                "source": "Grupper över 20 personer får paketpris. Är ni 15 eller fler, ring gärna och boka på 0455-153 54.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:29:55+00:00"
+            },
+            "pages.biljardgolf.sections.@snabbfakta.items.0.text": {
+                "text": "holes of varying difficulty",
+                "source": "banor med olika svårighetsgrad",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:29:55+00:00"
+            },
+            "pages.biljardgolf.sections.@snabbfakta.items.1.value": {
+                "text": "SEK 70",
+                "source": "70 kr",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:29:55+00:00"
+            },
+            "pages.biljardgolf.sections.@snabbfakta.items.1.text": {
+                "text": "adults and children from 12",
+                "source": "vuxna och barn från 12 år",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:29:55+00:00"
+            },
+            "pages.biljardgolf.sections.@snabbfakta.items.2.value": {
+                "text": "SEK 130",
+                "source": "130 kr",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:29:55+00:00"
+            },
+            "pages.biljardgolf.sections.@snabbfakta.items.2.text": {
+                "text": "combo with mini golf, adult",
+                "source": "kombo med minigolf, vuxen",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:29:55+00:00"
+            }
+        },
+        "de": {
+            "pages.biljardgolf.title": {
+                "text": "Billardgolf",
+                "source": "Biljardgolf",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:50:57+01:00"
+            },
+            "pages.biljardgolf.seoTitle": {
+                "text": "Billardgolf mit 18 Bahnen – Dragsö Camping, Karlskrona",
+                "source": "Biljardgolf på Dragsö Camping i Karlskrona. Biljardgolfen har 18 banor.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:50:57+01:00"
+            },
+            "pages.biljardgolf.summary": {
+                "text": "Probier auf Dragsö Camping Billardgolf aus: ein Mini-Golfplatz in Stehhöhe, auf dem du mit dem Billardqueue spielst.",
+                "source": "Välkomna till Dragsö Camping och prova på Biljardgolf som är en miniatyr av en golfbana i ståhöjd som man spelar med biljardkö.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:50:57+01:00"
+            },
+            "pages.biljardgolf.imageAlt": {
+                "text": "Billardgolf, Bild 1",
+                "source": "Biljardgolf, bild 1",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:50:57+01:00"
+            },
+            "pages.biljardgolf.sections.@a159280b.body": {
+                "text": "Fordert Familie oder Freunde zum Billardgolf heraus! 18 Bahnen mit unterschiedlichen Schwierigkeitsgraden! Gespielt wird mit verschiedenen Kugeln, die sich unterschiedlich verhalten.\n\nDas Billardgolf ist geöffnet. Willkommen!\n\nBillardgolf ist eine Miniatur eines Golfplatzes in Stehhöhe, die man mit einem Billardqueue spielt.\n\nDie Anlage hat 18 Bahnen mit unterschiedlichen Hindernissen.",
+                "source": "Utmana familj eller vänner på biljardgolf! 18 banor med olika svårighetsgrader! Banorna spelas med olika bollar som har varierade egenskaper.\n\nBiljardgolfen är öppen. Välkomna!\n\nBiljardgolf är en miniatyr av en golfbana i ståhöjd som man spelar med biljardkö.\n\nBanan har 18 hål med olika hinder från bana till bana.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T13:55:52+00:00"
+            },
+            "pages.biljardgolf.gallery.0.imageAlt": {
+                "text": "Billardgolf, Bild 2",
+                "source": "Biljardgolf, bild 2",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:50:57+01:00"
+            },
+            "pages.biljardgolf.gallery.1.imageAlt": {
+                "text": "Billardgolf, Bild 3",
+                "source": "Biljardgolf, bild 3",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:50:57+01:00"
+            },
+            "pages.biljardgolf.gallery.2.imageAlt": {
+                "text": "Billardgolf, Bild 4",
+                "source": "Biljardgolf, bild 4",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:50:57+01:00"
+            },
+            "pages.biljardgolf.gallery.3.imageAlt": {
+                "text": "Billardgolf, Bild 5",
+                "source": "Biljardgolf, bild 5",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T23:51:22+01:00"
+            },
+            "pages.biljardgolf.links.0.label": {
+                "text": "Die Abenteuerminigolfanlage",
+                "source": "Äventyrsminigolfbanan",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T00:05:45+01:00"
+            },
+            "pages.biljardgolf.sections.@afcb2f62-p.title": {
+                "text": "Preis",
+                "source": "Pris",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:29:55+00:00"
+            },
+            "pages.biljardgolf.sections.@afcb2f62-p.rows.0.0": {
+                "text": "Erwachsene und Kinder ab 12 Jahren",
+                "source": "Vuxna och barn från 12 år",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:29:55+00:00"
+            },
+            "pages.biljardgolf.sections.@afcb2f62-p.rows.0.1": {
+                "text": "70 SEK",
+                "source": "70 kr",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:29:55+00:00"
+            },
+            "pages.biljardgolf.sections.@afcb2f62-p.rows.1.0": {
+                "text": "Kinder unter 12 Jahren",
+                "source": "Barn under 12 år",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:29:55+00:00"
+            },
+            "pages.biljardgolf.sections.@afcb2f62-p.rows.1.1": {
+                "text": "50 SEK",
+                "source": "50 kr",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:29:55+00:00"
+            },
+            "pages.biljardgolf.sections.@afcb2f62-p.rows.2.0": {
+                "text": "Kombi mit Abenteuer-Minigolf, Kind / Erwachsener",
+                "source": "Kombo med äventyrsminigolf, barn / vuxen",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:29:55+00:00"
+            },
+            "pages.biljardgolf.sections.@afcb2f62-p.rows.2.1": {
+                "text": "100 / 130 SEK",
+                "source": "100 kr / 130 kr",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:29:55+00:00"
+            },
+            "pages.biljardgolf.sections.@afcb2f62-p.note": {
+                "text": "Gruppen ab 20 Personen erhalten einen Paketpreis. Sind Sie 15 oder mehr, rufen Sie gern an und buchen unter +46 455 153 54.",
+                "source": "Grupper över 20 personer får paketpris. Är ni 15 eller fler, ring gärna och boka på 0455-153 54.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:29:55+00:00"
+            },
+            "pages.biljardgolf.sections.@snabbfakta.items.0.text": {
+                "text": "Bahnen mit verschiedenen Schwierigkeitsgraden",
+                "source": "banor med olika svårighetsgrad",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:29:55+00:00"
+            },
+            "pages.biljardgolf.sections.@snabbfakta.items.1.value": {
+                "text": "70 SEK",
+                "source": "70 kr",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:29:55+00:00"
+            },
+            "pages.biljardgolf.sections.@snabbfakta.items.1.text": {
+                "text": "Erwachsene und Kinder ab 12",
+                "source": "vuxna och barn från 12 år",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:29:55+00:00"
+            },
+            "pages.biljardgolf.sections.@snabbfakta.items.2.value": {
+                "text": "130 SEK",
+                "source": "130 kr",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:29:55+00:00"
+            },
+            "pages.biljardgolf.sections.@snabbfakta.items.2.text": {
+                "text": "Kombi mit Minigolf, Erwachsene",
+                "source": "kombo med minigolf, vuxen",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:29:55+00:00"
+            }
+        }
+    },
+    "sidfot": {
+        "sv": {
+            "grupp": 1,
+            "rad": 3,
+            "post": {
+                "page": "biljardgolf"
+            }
+        },
+        "en": {
+            "grupp": 1,
+            "rad": 3,
+            "post": {
+                "page": "biljardgolf"
+            }
+        },
+        "de": {
+            "grupp": 1,
+            "rad": 3,
+            "post": {
+                "page": "biljardgolf"
+            }
+        }
+    }
+}

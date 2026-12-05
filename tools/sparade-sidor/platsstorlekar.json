@@ -1,0 +1,202 @@
+{
+    "sparad": "2026-12-05T00:38:01+00:00",
+    "om": "Sidan platsstorlekar innan den slogs ihop med Camping (tools/camping-in.php).",
+    "sidor": {
+        "sv": {
+            "title": "Platsstorlekar",
+            "seoTitle": "Platsstorlekar - Dragsö Camping & Stugby i Karlskrona skärgård",
+            "summary": "Här finner ni storlekar på våra campingplatser Platsstorlekar Våra platser varierar i storlek. Det åligger er som kund att tillse att platsen är",
+            "image": "assets/img/camping-rad.jpg",
+            "imageAlt": "Platsstorlekar, bild 1",
+            "sections": [
+                {
+                    "id": "a9950455",
+                    "title": "Här finner ni storlekar på våra campingplatser",
+                    "body": "Platsstorlekar\n\nVåra platser varierar i storlek. Det åligger er som kund att tillse att platsen är tillräckligt stor för ert ekipage.\nFår ekipaget inte plats på bokad tomt enligt personalen erbjuds annan plats om möjlighet finns, eventuell mellanskillnad betalas av gästen.\nObservera att orange zon är för mindre ekipage."
+                }
+            ],
+            "gallery": [],
+            "links": [
+                {
+                    "label": "Platsstorlekar (PDF)",
+                    "href": "assets/pdf/Platsstorlekar.pdf"
+                }
+            ],
+            "template": "information",
+            "lead": ""
+        },
+        "en": {
+            "title": "Pitch sizes",
+            "seoTitle": "Pitch sizes – Dragsö Camping, Karlskrona, Sweden",
+            "summary": "Here you'll find the sizes of our pitches. They vary, and it's up to you to make sure the pitch is big enough for your caravan, motorhome or tent.",
+            "image": "assets/img/camping-rad.jpg",
+            "imageAlt": "Pitch sizes, photo 1",
+            "sections": [
+                {
+                    "id": "a9950455",
+                    "title": "Here you'll find the sizes of our pitches",
+                    "body": "Pitch sizes\n\nOur pitches vary in size. As a guest, it is your responsibility to make sure that the pitch is big enough for your unit.\nIf our staff find that your unit doesn't fit on the booked pitch, you will be offered another pitch if one is available. Any difference in price is paid by the guest.\nPlease note that the Orange zone is for smaller units."
+                }
+            ],
+            "gallery": [],
+            "links": [
+                {
+                    "label": "Pitch sizes (PDF)",
+                    "href": "assets/pdf/Platsstorlekar.pdf"
+                }
+            ],
+            "template": "information",
+            "lead": ""
+        },
+        "de": {
+            "title": "Stellplatzgrößen",
+            "seoTitle": "Stellplatzgrößen – Dragsö Camping, Karlskrona, Schweden",
+            "summary": "Hier findest du die Größen unserer Stellplätze. Unsere Plätze sind unterschiedlich groß. Als Gast bist du dafür verantwortlich, dass der Platz",
+            "image": "assets/img/camping-rad.jpg",
+            "imageAlt": "Stellplatzgrößen, Bild 1",
+            "sections": [
+                {
+                    "id": "a9950455",
+                    "title": "Hier findest du die Größen unserer Stellplätze",
+                    "body": "Stellplatzgrößen\n\nUnsere Plätze sind unterschiedlich groß. Als Gast bist du dafür verantwortlich, dass der Platz groß genug für dein Gespann ist.\nPasst dein Gespann laut unserem Personal nicht auf den gebuchten Platz, bieten wir dir wenn möglich einen anderen an. Einen eventuellen Preisunterschied zahlt der Gast.\nBitte beachte: Die Orange Zone ist für kleinere Gespanne."
+                }
+            ],
+            "gallery": [],
+            "links": [
+                {
+                    "label": "Stellplatzgrößen (PDF)",
+                    "href": "assets/pdf/Platsstorlekar.pdf"
+                }
+            ],
+            "template": "information",
+            "lead": ""
+        }
+    },
+    "oversattningar": {
+        "en": {
+            "pages.platsstorlekar.title": {
+                "text": "Pitch sizes",
+                "source": "Platsstorlekar",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:58:28+01:00"
+            },
+            "pages.platsstorlekar.seoTitle": {
+                "text": "Pitch sizes – Dragsö Camping, Karlskrona, Sweden",
+                "source": "Platsstorlekar - Dragsö Camping & Stugby i Karlskrona skärgård",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:58:28+01:00"
+            },
+            "pages.platsstorlekar.summary": {
+                "text": "Here you'll find the sizes of our pitches. They vary, and it's up to you to make sure the pitch is big enough for your caravan, motorhome or tent.",
+                "source": "Här finner ni storlekar på våra campingplatser Platsstorlekar Våra platser varierar i storlek. Det åligger er som kund att tillse att platsen är",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:58:28+01:00"
+            },
+            "pages.platsstorlekar.sections.@a9950455.body": {
+                "text": "Pitch sizes\n\nOur pitches vary in size. As a guest, it is your responsibility to make sure that the pitch is big enough for your unit.\nIf our staff find that your unit doesn't fit on the booked pitch, you will be offered another pitch if one is available. Any difference in price is paid by the guest.\nPlease note that the Orange zone is for smaller units.",
+                "source": "Platsstorlekar\n\nVåra platser varierar i storlek. Det åligger er som kund att tillse att platsen är tillräckligt stor för ert ekipage.\nFår ekipaget inte plats på bokad tomt enligt personalen erbjuds annan plats om möjlighet finns, eventuell mellanskillnad betalas av gästen.\nObservera att orange zon är för mindre ekipage.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T13:55:52+00:00"
+            },
+            "pages.platsstorlekar.links.0.label": {
+                "text": "Pitch sizes (PDF)",
+                "source": "Platsstorlekar (PDF)",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:58:28+01:00"
+            },
+            "pages.platsstorlekar.imageAlt": {
+                "text": "Pitch sizes, photo 1",
+                "source": "Platsstorlekar, bild 1",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T23:51:22+01:00"
+            },
+            "pages.platsstorlekar.sections.@a9950455.title": {
+                "text": "Here you'll find the sizes of our pitches",
+                "source": "Här finner ni storlekar på våra campingplatser",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T23:51:22+01:00"
+            }
+        },
+        "de": {
+            "pages.platsstorlekar.title": {
+                "text": "Stellplatzgrößen",
+                "source": "Platsstorlekar",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:50:57+01:00"
+            },
+            "pages.platsstorlekar.seoTitle": {
+                "text": "Stellplatzgrößen – Dragsö Camping, Karlskrona, Schweden",
+                "source": "Platsstorlekar - Dragsö Camping & Stugby i Karlskrona skärgård",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:50:57+01:00"
+            },
+            "pages.platsstorlekar.summary": {
+                "text": "Hier findest du die Größen unserer Stellplätze. Unsere Plätze sind unterschiedlich groß. Als Gast bist du dafür verantwortlich, dass der Platz",
+                "source": "Här finner ni storlekar på våra campingplatser Platsstorlekar Våra platser varierar i storlek. Det åligger er som kund att tillse att platsen är",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:50:57+01:00"
+            },
+            "pages.platsstorlekar.sections.@a9950455.body": {
+                "text": "Stellplatzgrößen\n\nUnsere Plätze sind unterschiedlich groß. Als Gast bist du dafür verantwortlich, dass der Platz groß genug für dein Gespann ist.\nPasst dein Gespann laut unserem Personal nicht auf den gebuchten Platz, bieten wir dir wenn möglich einen anderen an. Einen eventuellen Preisunterschied zahlt der Gast.\nBitte beachte: Die Orange Zone ist für kleinere Gespanne.",
+                "source": "Platsstorlekar\n\nVåra platser varierar i storlek. Det åligger er som kund att tillse att platsen är tillräckligt stor för ert ekipage.\nFår ekipaget inte plats på bokad tomt enligt personalen erbjuds annan plats om möjlighet finns, eventuell mellanskillnad betalas av gästen.\nObservera att orange zon är för mindre ekipage.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T13:55:52+00:00"
+            },
+            "pages.platsstorlekar.links.0.label": {
+                "text": "Stellplatzgrößen (PDF)",
+                "source": "Platsstorlekar (PDF)",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:50:57+01:00"
+            },
+            "pages.platsstorlekar.imageAlt": {
+                "text": "Stellplatzgrößen, Bild 1",
+                "source": "Platsstorlekar, bild 1",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T23:51:22+01:00"
+            },
+            "pages.platsstorlekar.sections.@a9950455.title": {
+                "text": "Hier findest du die Größen unserer Stellplätze",
+                "source": "Här finner ni storlekar på våra campingplatser",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T23:51:22+01:00"
+            }
+        }
+    },
+    "sidfot": {
+        "sv": {
+            "grupp": 0,
+            "rad": 12,
+            "post": {
+                "page": "platsstorlekar"
+            }
+        },
+        "en": {
+            "grupp": 0,
+            "rad": 12,
+            "post": {
+                "page": "platsstorlekar"
+            }
+        },
+        "de": {
+            "grupp": 0,
+            "rad": 12,
+            "post": {
+                "page": "platsstorlekar"
+            }
+        }
+    }
+}

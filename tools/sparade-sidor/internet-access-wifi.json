@@ -1,0 +1,216 @@
+{
+    "sparad": "2026-12-05T00:29:33+00:00",
+    "om": "Sidan internet-access-wifi innan den slogs ihop (tools/farre-sidor-2.php).",
+    "sidor": {
+        "sv": {
+            "title": "Internet och wifi",
+            "seoTitle": "Internet Access (Wifi) - Dragsö Camping & Stugby i Karlskrona skärgård",
+            "summary": "Internet Access Behöver du arbeta eller betala dina räkningar på semestern? På Dragsö ingår internet kostnadsfritt och nätverket är öppet. Logga in på",
+            "image": "assets/img/sidor/information/04.jpg",
+            "imageAlt": "Internet och wifi, bild 1",
+            "sections": [
+                {
+                    "id": "a3ebbe01",
+                    "title": "Internet Access",
+                    "body": "Behöver du arbeta eller betala dina räkningar på semestern?\n\nPå Dragsö ingår internet kostnadsfritt och nätverket är öppet.\nLogga in på SSID “Cloud Dragso FREE” för att få tillgång till internet."
+                },
+                {
+                    "id": "aad0f97a",
+                    "title": "Information",
+                    "body": "FREE nätverket är bara att logga in på och hastigheten är cirka 10/10 Mbit/s\n\nVi arbetar ständigt med att utöka internet på campingen just nu har hela 95% av anläggningen internet access.\n\n* Observera att internethastigheten kan variera beroende på vilken stuga/plats ni bor på. 10 Mbit kan variera, vänligen se hur stark WiFi-förbindelse du har för att säkerställa att du får hela 10 Mbit.\n\nDrömmen om sommaren upplevs hos oss!\n\nVisste du att Karlskrona är en av Sveriges mest solsäkra platser?"
+                }
+            ],
+            "gallery": [],
+            "links": [],
+            "template": "information",
+            "lead": ""
+        },
+        "en": {
+            "title": "Internet and wifi",
+            "seoTitle": "Internet access (wifi) – Dragsö Camping, Karlskrona",
+            "summary": "Need to work or pay your bills on holiday? Internet is free on Dragsö and the network is open. Just log in to “Cloud Dragso FREE”.",
+            "image": "assets/img/sidor/information/04.jpg",
+            "imageAlt": "Internet and wifi, photo 1",
+            "sections": [
+                {
+                    "id": "a3ebbe01",
+                    "title": "Internet access",
+                    "body": "Need to work or pay your bills while on holiday?\n\nInternet is free on Dragsö and the network is open.\nConnect to the network “Cloud Dragso FREE” to get online."
+                },
+                {
+                    "id": "aad0f97a",
+                    "title": "Information",
+                    "body": "Just log in to the FREE network. The speed is about 10/10 Mbit/s.\n\nWe are always working to extend the internet coverage at the campsite, and right now as much as 95% of the site has internet access.\n\n* Please note that the internet speed can vary depending on which cabin or pitch you are staying in. The 10 Mbit can vary, so check how strong your wifi signal is to make sure you get the full 10 Mbit.\n\nLive the summer dream with us!\n\nDid you know that Karlskrona is one of the sunniest places in Sweden?"
+                }
+            ],
+            "gallery": [],
+            "links": [],
+            "template": "information",
+            "lead": ""
+        },
+        "de": {
+            "title": "Internet und WLAN",
+            "seoTitle": "Kostenloses WLAN – Dragsö Camping in Karlskrona",
+            "summary": "Musst du im Urlaub arbeiten oder Rechnungen bezahlen? Auf Dragsö ist das Internet kostenlos und das Netz offen: einfach mit „Cloud Dragso FREE“ verbinden.",
+            "image": "assets/img/sidor/information/04.jpg",
+            "imageAlt": "Internet und WLAN, Bild 1",
+            "sections": [
+                {
+                    "id": "a3ebbe01",
+                    "title": "Internet",
+                    "body": "Musst du im Urlaub arbeiten oder Rechnungen bezahlen?\n\nAuf Dragsö ist das Internet kostenlos und das Netzwerk offen.\nVerbinde dich mit dem WLAN „Cloud Dragso FREE“, um ins Internet zu kommen."
+                },
+                {
+                    "id": "aad0f97a",
+                    "title": "Information",
+                    "body": "Im FREE-Netzwerk musst du dich nur verbinden, die Geschwindigkeit liegt bei etwa 10/10 Mbit/s.\n\nWir bauen das Internet auf dem Campingplatz ständig aus – zurzeit gibt es auf ganzen 95% der Anlage Internet.\n\n* Bitte beachte, dass die Geschwindigkeit je nach Hütte oder Platz schwanken kann. Die 10 Mbit können variieren, prüf bitte, wie stark deine WLAN-Verbindung ist, damit du die vollen 10 Mbit bekommst.\n\nBei uns wird der Sommertraum wahr!\n\nWusstest du, dass Karlskrona zu den sonnenreichsten Orten Schwedens gehört?"
+                }
+            ],
+            "gallery": [],
+            "links": [],
+            "template": "information",
+            "lead": ""
+        }
+    },
+    "oversattningar": {
+        "en": {
+            "pages.internet-access-wifi.title": {
+                "text": "Internet and wifi",
+                "source": "Internet och wifi",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:58:28+01:00"
+            },
+            "pages.internet-access-wifi.seoTitle": {
+                "text": "Internet access (wifi) – Dragsö Camping, Karlskrona",
+                "source": "Internet Access (Wifi) - Dragsö Camping & Stugby i Karlskrona skärgård",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:58:28+01:00"
+            },
+            "pages.internet-access-wifi.summary": {
+                "text": "Need to work or pay your bills on holiday? Internet is free on Dragsö and the network is open. Just log in to “Cloud Dragso FREE”.",
+                "source": "Internet Access Behöver du arbeta eller betala dina räkningar på semestern? På Dragsö ingår internet kostnadsfritt och nätverket är öppet. Logga in på",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:58:28+01:00"
+            },
+            "pages.internet-access-wifi.sections.@a3ebbe01.body": {
+                "text": "Need to work or pay your bills while on holiday?\n\nInternet is free on Dragsö and the network is open.\nConnect to the network “Cloud Dragso FREE” to get online.",
+                "source": "Behöver du arbeta eller betala dina räkningar på semestern?\n\nPå Dragsö ingår internet kostnadsfritt och nätverket är öppet.\nLogga in på SSID “Cloud Dragso FREE” för att få tillgång till internet.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T23:51:22+01:00"
+            },
+            "pages.internet-access-wifi.imageAlt": {
+                "text": "Internet and wifi, photo 1",
+                "source": "Internet och wifi, bild 1",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T23:51:22+01:00"
+            },
+            "pages.internet-access-wifi.sections.@a3ebbe01.title": {
+                "text": "Internet access",
+                "source": "Internet Access",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T23:51:22+01:00"
+            },
+            "pages.internet-access-wifi.sections.@aad0f97a.title": {
+                "text": "Information",
+                "source": "Information",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T23:51:22+01:00"
+            },
+            "pages.internet-access-wifi.sections.@aad0f97a.body": {
+                "text": "Just log in to the FREE network. The speed is about 10/10 Mbit/s.\n\nWe are always working to extend the internet coverage at the campsite, and right now as much as 95% of the site has internet access.\n\n* Please note that the internet speed can vary depending on which cabin or pitch you are staying in. The 10 Mbit can vary, so check how strong your wifi signal is to make sure you get the full 10 Mbit.\n\nLive the summer dream with us!\n\nDid you know that Karlskrona is one of the sunniest places in Sweden?",
+                "source": "FREE nätverket är bara att logga in på och hastigheten är cirka 10/10 Mbit/s\n\nVi arbetar ständigt med att utöka internet på campingen just nu har hela 95% av anläggningen internet access.\n\n* Observera att internethastigheten kan variera beroende på vilken stuga/plats ni bor på. 10 Mbit kan variera, vänligen se hur stark WiFi-förbindelse du har för att säkerställa att du får hela 10 Mbit.\n\nDrömmen om sommaren upplevs hos oss!\n\nVisste du att Karlskrona är en av Sveriges mest solsäkra platser?",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T23:51:22+01:00"
+            }
+        },
+        "de": {
+            "pages.internet-access-wifi.title": {
+                "text": "Internet und WLAN",
+                "source": "Internet och wifi",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:50:57+01:00"
+            },
+            "pages.internet-access-wifi.seoTitle": {
+                "text": "Kostenloses WLAN – Dragsö Camping in Karlskrona",
+                "source": "Internet Access (Wifi) - Dragsö Camping & Stugby i Karlskrona skärgård",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:50:57+01:00"
+            },
+            "pages.internet-access-wifi.summary": {
+                "text": "Musst du im Urlaub arbeiten oder Rechnungen bezahlen? Auf Dragsö ist das Internet kostenlos und das Netz offen: einfach mit „Cloud Dragso FREE“ verbinden.",
+                "source": "Internet Access Behöver du arbeta eller betala dina räkningar på semestern? På Dragsö ingår internet kostnadsfritt och nätverket är öppet. Logga in på",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:50:57+01:00"
+            },
+            "pages.internet-access-wifi.sections.@a3ebbe01.body": {
+                "text": "Musst du im Urlaub arbeiten oder Rechnungen bezahlen?\n\nAuf Dragsö ist das Internet kostenlos und das Netzwerk offen.\nVerbinde dich mit dem WLAN „Cloud Dragso FREE“, um ins Internet zu kommen.",
+                "source": "Behöver du arbeta eller betala dina räkningar på semestern?\n\nPå Dragsö ingår internet kostnadsfritt och nätverket är öppet.\nLogga in på SSID “Cloud Dragso FREE” för att få tillgång till internet.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T23:51:22+01:00"
+            },
+            "pages.internet-access-wifi.imageAlt": {
+                "text": "Internet und WLAN, Bild 1",
+                "source": "Internet och wifi, bild 1",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T23:51:22+01:00"
+            },
+            "pages.internet-access-wifi.sections.@a3ebbe01.title": {
+                "text": "Internet",
+                "source": "Internet Access",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T23:51:22+01:00"
+            },
+            "pages.internet-access-wifi.sections.@aad0f97a.title": {
+                "text": "Information",
+                "source": "Information",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T23:51:22+01:00"
+            },
+            "pages.internet-access-wifi.sections.@aad0f97a.body": {
+                "text": "Im FREE-Netzwerk musst du dich nur verbinden, die Geschwindigkeit liegt bei etwa 10/10 Mbit/s.\n\nWir bauen das Internet auf dem Campingplatz ständig aus – zurzeit gibt es auf ganzen 95% der Anlage Internet.\n\n* Bitte beachte, dass die Geschwindigkeit je nach Hütte oder Platz schwanken kann. Die 10 Mbit können variieren, prüf bitte, wie stark deine WLAN-Verbindung ist, damit du die vollen 10 Mbit bekommst.\n\nBei uns wird der Sommertraum wahr!\n\nWusstest du, dass Karlskrona zu den sonnenreichsten Orten Schwedens gehört?",
+                "source": "FREE nätverket är bara att logga in på och hastigheten är cirka 10/10 Mbit/s\n\nVi arbetar ständigt med att utöka internet på campingen just nu har hela 95% av anläggningen internet access.\n\n* Observera att internethastigheten kan variera beroende på vilken stuga/plats ni bor på. 10 Mbit kan variera, vänligen se hur stark WiFi-förbindelse du har för att säkerställa att du får hela 10 Mbit.\n\nDrömmen om sommaren upplevs hos oss!\n\nVisste du att Karlskrona är en av Sveriges mest solsäkra platser?",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T23:51:22+01:00"
+            }
+        }
+    },
+    "sidfot": {
+        "sv": {
+            "grupp": 2,
+            "rad": 3,
+            "post": {
+                "page": "internet-access-wifi"
+            }
+        },
+        "en": {
+            "grupp": 2,
+            "rad": 3,
+            "post": {
+                "page": "internet-access-wifi"
+            }
+        },
+        "de": {
+            "grupp": 2,
+            "rad": 3,
+            "post": {
+                "page": "internet-access-wifi"
+            }
+        }
+    }
+}

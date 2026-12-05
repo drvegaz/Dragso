@@ -113,6 +113,7 @@ $timme = (int)date('G');
         <?php else: ?>
         <a class="btn btn-boka" href="<?= h(dr_url('aktiviteter')) ?>"<?= dr_attr("$p.day.label") ?>><?= dr_t("$p.day.label") ?></a>
         <?php endif; ?>
+        <?php if ($finns('uthyrning') && dr_get("$p.day.rent")): ?><a class="dag-hyr" href="<?= h(dr_url('uthyrning')) ?>"<?= dr_attr("$p.day.rent") ?>><?= dr_t("$p.day.rent") ?> →</a><?php endif; ?>
       </div>
     </div>
   </section>

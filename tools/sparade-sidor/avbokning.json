@@ -1,0 +1,159 @@
+{
+    "sparad": "2026-12-05T00:18:32+00:00",
+    "om": "Sidan avbokning innan den slogs ihop (tools/farre-sidor-1.php).",
+    "sidor": {
+        "sv": {
+            "title": "Avbokning",
+            "seoTitle": "Avbokning - Dragsö Camping & Stugby i Karlskrona skärgård",
+            "summary": "Vid avbokning: Avbeställningsskydd kostar 250:- eller 200:- om man bokar via vår online-bokning och gäller vid sjukdom/olycksfall fram till dagen innan",
+            "image": "",
+            "imageAlt": "",
+            "sections": [
+                {
+                    "id": "ab8605f0",
+                    "title": "Avbokningsregler:",
+                    "body": "Vid avbokning:\nAvbeställningsskydd kostar 250:- eller 200:- om man bokar via vår online-bokning och gäller vid sjukdom/olycksfall fram till dagen innan ankomst. Återbetalning sker mot uppvisande av läkarintyg med avdrag för avbeställningsskydd och expeditionsavgift. Avbokning med avbeställningsskydd återbetalas med avdrag om avbokning sker senast 15 dagar innan ankomst utan krav på läkarintyg (avdrag vid online-bokning 490:- annars 580:-). Vid påbörjad vistelse sker ingen återbetalning.\nHar du inget avbeställningsskydd gäller ingen återbetalning."
+                }
+            ],
+            "gallery": [],
+            "links": [],
+            "template": "information",
+            "lead": ""
+        },
+        "en": {
+            "title": "Cancellation",
+            "seoTitle": "Cancellation policy – Dragsö Camping, Karlskrona",
+            "summary": "Cancellation cover costs SEK 250, or SEK 200 if you book online, and applies in case of illness or accident up to the day before arrival.",
+            "image": "",
+            "imageAlt": "",
+            "sections": [
+                {
+                    "id": "ab8605f0",
+                    "title": "Cancellation policy:",
+                    "body": "If you cancel:\nCancellation cover costs SEK 250, or SEK 200 if you book through our online booking, and applies in case of illness or accident up to the day before arrival. You will be refunded on presentation of a doctor's certificate, minus the cost of the cancellation cover and an administration fee. If you have cancellation cover and cancel no later than 15 days before arrival, you will be refunded minus a deduction, without needing a doctor's certificate (deduction SEK 490 for online bookings, otherwise SEK 580). Once your stay has started, no refunds are given.\nIf you don't have cancellation cover, no refund is given."
+                }
+            ],
+            "gallery": [],
+            "links": [],
+            "template": "information",
+            "lead": ""
+        },
+        "de": {
+            "title": "Stornierung",
+            "seoTitle": "Stornierung – Dragsö Camping in Karlskrona, Schweden",
+            "summary": "Stornierungsschutz kostet 250 SEK oder 200 SEK bei Online-Buchung und gilt bei Krankheit oder Unfall bis zum Tag vor der Anreise.",
+            "image": "",
+            "imageAlt": "",
+            "sections": [
+                {
+                    "id": "ab8605f0",
+                    "title": "Stornierungsbedingungen:",
+                    "body": "Bei Stornierung:\nDer Stornierungsschutz kostet 250 SEK oder 200 SEK, wenn du über unsere Online-Buchung buchst, und gilt bei Krankheit oder Unfall bis zum Tag vor der Anreise. Die Rückerstattung erfolgt gegen Vorlage eines ärztlichen Attests, abzüglich der Kosten für den Stornierungsschutz und einer Bearbeitungsgebühr. Mit Stornierungsschutz wird bei einer Stornierung spätestens 15 Tage vor der Anreise auch ohne ärztliches Attest erstattet, abzüglich eines Abzugs (bei Online-Buchung 490 SEK, sonst 580 SEK). Nach Beginn des Aufenthalts gibt es keine Rückerstattung.\nOhne Stornierungsschutz gibt es keine Rückerstattung."
+                }
+            ],
+            "gallery": [],
+            "links": [],
+            "template": "information",
+            "lead": ""
+        }
+    },
+    "oversattningar": {
+        "en": {
+            "pages.avbokning.title": {
+                "text": "Cancellation",
+                "source": "Avbokning",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:58:28+01:00"
+            },
+            "pages.avbokning.seoTitle": {
+                "text": "Cancellation policy – Dragsö Camping, Karlskrona",
+                "source": "Avbokning - Dragsö Camping & Stugby i Karlskrona skärgård",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:58:28+01:00"
+            },
+            "pages.avbokning.summary": {
+                "text": "Cancellation cover costs SEK 250, or SEK 200 if you book online, and applies in case of illness or accident up to the day before arrival.",
+                "source": "Vid avbokning: Avbeställningsskydd kostar 250:- eller 200:- om man bokar via vår online-bokning och gäller vid sjukdom/olycksfall fram till dagen innan",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:58:28+01:00"
+            },
+            "pages.avbokning.sections.@ab8605f0.title": {
+                "text": "Cancellation policy:",
+                "source": "Avbokningsregler:",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:58:28+01:00"
+            },
+            "pages.avbokning.sections.@ab8605f0.body": {
+                "text": "If you cancel:\nCancellation cover costs SEK 250, or SEK 200 if you book through our online booking, and applies in case of illness or accident up to the day before arrival. You will be refunded on presentation of a doctor's certificate, minus the cost of the cancellation cover and an administration fee. If you have cancellation cover and cancel no later than 15 days before arrival, you will be refunded minus a deduction, without needing a doctor's certificate (deduction SEK 490 for online bookings, otherwise SEK 580). Once your stay has started, no refunds are given.\nIf you don't have cancellation cover, no refund is given.",
+                "source": "Vid avbokning:\nAvbeställningsskydd kostar 250:- eller 200:- om man bokar via vår online-bokning och gäller vid sjukdom/olycksfall fram till dagen innan ankomst. Återbetalning sker mot uppvisande av läkarintyg med avdrag för avbeställningsskydd och expeditionsavgift. Avbokning med avbeställningsskydd återbetalas med avdrag om avbokning sker senast 15 dagar innan ankomst utan krav på läkarintyg (avdrag vid online-bokning 490:- annars 580:-). Vid påbörjad vistelse sker ingen återbetalning.\nHar du inget avbeställningsskydd gäller ingen återbetalning.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T23:51:22+01:00"
+            }
+        },
+        "de": {
+            "pages.avbokning.title": {
+                "text": "Stornierung",
+                "source": "Avbokning",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:50:57+01:00"
+            },
+            "pages.avbokning.seoTitle": {
+                "text": "Stornierung – Dragsö Camping in Karlskrona, Schweden",
+                "source": "Avbokning - Dragsö Camping & Stugby i Karlskrona skärgård",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:50:57+01:00"
+            },
+            "pages.avbokning.summary": {
+                "text": "Stornierungsschutz kostet 250 SEK oder 200 SEK bei Online-Buchung und gilt bei Krankheit oder Unfall bis zum Tag vor der Anreise.",
+                "source": "Vid avbokning: Avbeställningsskydd kostar 250:- eller 200:- om man bokar via vår online-bokning och gäller vid sjukdom/olycksfall fram till dagen innan",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:50:57+01:00"
+            },
+            "pages.avbokning.sections.@ab8605f0.title": {
+                "text": "Stornierungsbedingungen:",
+                "source": "Avbokningsregler:",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:50:57+01:00"
+            },
+            "pages.avbokning.sections.@ab8605f0.body": {
+                "text": "Bei Stornierung:\nDer Stornierungsschutz kostet 250 SEK oder 200 SEK, wenn du über unsere Online-Buchung buchst, und gilt bei Krankheit oder Unfall bis zum Tag vor der Anreise. Die Rückerstattung erfolgt gegen Vorlage eines ärztlichen Attests, abzüglich der Kosten für den Stornierungsschutz und einer Bearbeitungsgebühr. Mit Stornierungsschutz wird bei einer Stornierung spätestens 15 Tage vor der Anreise auch ohne ärztliches Attest erstattet, abzüglich eines Abzugs (bei Online-Buchung 490 SEK, sonst 580 SEK). Nach Beginn des Aufenthalts gibt es keine Rückerstattung.\nOhne Stornierungsschutz gibt es keine Rückerstattung.",
+                "source": "Vid avbokning:\nAvbeställningsskydd kostar 250:- eller 200:- om man bokar via vår online-bokning och gäller vid sjukdom/olycksfall fram till dagen innan ankomst. Återbetalning sker mot uppvisande av läkarintyg med avdrag för avbeställningsskydd och expeditionsavgift. Avbokning med avbeställningsskydd återbetalas med avdrag om avbokning sker senast 15 dagar innan ankomst utan krav på läkarintyg (avdrag vid online-bokning 490:- annars 580:-). Vid påbörjad vistelse sker ingen återbetalning.\nHar du inget avbeställningsskydd gäller ingen återbetalning.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T23:51:22+01:00"
+            }
+        }
+    },
+    "sidfot": {
+        "sv": {
+            "grupp": 3,
+            "rad": 3,
+            "post": {
+                "page": "avbokning"
+            }
+        },
+        "en": {
+            "grupp": 3,
+            "rad": 3,
+            "post": {
+                "page": "avbokning"
+            }
+        },
+        "de": {
+            "grupp": 3,
+            "rad": 3,
+            "post": {
+                "page": "avbokning"
+            }
+        }
+    }
+}

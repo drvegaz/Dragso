@@ -1,0 +1,419 @@
+{
+    "sparad": "2026-12-05T00:29:33+00:00",
+    "om": "Sidan shuffleboard innan den slogs ihop (tools/farre-sidor-2.php).",
+    "sidor": {
+        "sv": {
+            "title": "Shuffleboard",
+            "seoTitle": "Shuffleboard - Dragsö Camping & Stugby i Karlskrona skärgård",
+            "summary": "Välkomna till Havsvikens underbara terrass! Havsvikens restaurangs terrass erbjuder en härlig miljö precis vi Dragsös stora badplats. Här kan ni spela",
+            "image": "assets/img/shuffleboard.jpg",
+            "imageAlt": "Shuffleboard, bild 1",
+            "sections": [
+                {
+                    "id": "a8002f9f",
+                    "title": "",
+                    "body": "Välkomna till Havsvikens underbara terrass!\n\nHavsvikens restaurangs terrass erbjuder en härlig miljö precis vi Dragsös stora badplats.\nHär kan ni spela Shuffleboard, Dart och Beer Pong som aktiviteter.\nHär kan ni även köpa mat eller lättare tilltugg både från Restaurangen och Beach Loungen.\nHavsvikens Restaurang har fullständiga rättigheter även på Terrassen."
+                },
+                {
+                    "id": "aaa6ded3-p",
+                    "type": "pris",
+                    "title": "Priser",
+                    "rows": [
+                        [
+                            "Shuffleboard, 55 minuter (per bana)",
+                            "295 kr"
+                        ],
+                        [
+                            "Dart, 55 minuter",
+                            "100 kr"
+                        ],
+                        [
+                            "Beer pong, 55 minuter",
+                            "100 kr"
+                        ]
+                    ],
+                    "note": "Förbokas i hela timmar hos Restaurang Havsviken: 0733-777 670, info@havsviken.se."
+                }
+            ],
+            "gallery": [],
+            "links": [
+                {
+                    "label": "Alla uthyrningsobjekt",
+                    "href": "uthyrning"
+                }
+            ],
+            "template": "upplevelse",
+            "eyebrow": "",
+            "lead": ""
+        },
+        "en": {
+            "title": "Shuffleboard",
+            "seoTitle": "Shuffleboard, darts & beer pong – Dragsö Camping, Karlskrona",
+            "summary": "Welcome to Havsviken's wonderful terrace by Dragsö's big swimming beach, where you can play shuffleboard, darts and beer pong.",
+            "image": "assets/img/shuffleboard.jpg",
+            "imageAlt": "Shuffleboard, photo 1",
+            "sections": [
+                {
+                    "id": "a8002f9f",
+                    "title": "",
+                    "body": "Welcome to Havsviken's wonderful terrace!\n\nThe terrace at Restaurang Havsviken is a lovely spot right by Dragsö's big swimming beach.\nHere you can play shuffleboard, darts and beer pong.\nYou can also buy meals or light snacks from the restaurant and the Beach Lounge.\nRestaurang Havsviken is fully licensed, on the terrace too."
+                },
+                {
+                    "id": "aaa6ded3-p",
+                    "type": "pris",
+                    "title": "Prices",
+                    "rows": [
+                        [
+                            "Shuffleboard, 55 minutes (per court)",
+                            "SEK 295"
+                        ],
+                        [
+                            "Darts, 55 minutes",
+                            "SEK 100"
+                        ],
+                        [
+                            "Beer pong, 55 minutes",
+                            "SEK 100"
+                        ]
+                    ],
+                    "note": "Book whole hours in advance with Restaurang Havsviken: +46 733 777 670, info@havsviken.se."
+                }
+            ],
+            "gallery": [],
+            "links": [
+                {
+                    "label": "All rentals",
+                    "href": "uthyrning"
+                }
+            ],
+            "template": "upplevelse",
+            "eyebrow": "",
+            "lead": ""
+        },
+        "de": {
+            "title": "Shuffleboard",
+            "seoTitle": "Shuffleboard, Dart & Beer Pong – Dragsö Camping, Karlskrona",
+            "summary": "Willkommen auf der schönen Terrasse von Havsviken direkt am großen Badestrand von Dragsö. Hier kannst du Shuffleboard, Dart und Beer Pong spielen.",
+            "image": "assets/img/shuffleboard.jpg",
+            "imageAlt": "Shuffleboard, Bild 1",
+            "sections": [
+                {
+                    "id": "a8002f9f",
+                    "title": "",
+                    "body": "Willkommen auf der wunderbaren Terrasse von Havsviken!\n\nDie Terrasse des Restaurants Havsviken liegt herrlich direkt am großen Badeplatz von Dragsö.\nHier kannst du Shuffleboard, Dart und Beer Pong spielen.\nAußerdem bekommst du hier Essen oder kleine Snacks aus dem Restaurant und der Beach Lounge.\nDas Restaurant Havsviken hat eine volle Schanklizenz, auch auf der Terrasse."
+                },
+                {
+                    "id": "aaa6ded3-p",
+                    "type": "pris",
+                    "title": "Preise",
+                    "rows": [
+                        [
+                            "Shuffleboard, 55 Minuten (pro Bahn)",
+                            "295 SEK"
+                        ],
+                        [
+                            "Darts, 55 Minuten",
+                            "100 SEK"
+                        ],
+                        [
+                            "Beer Pong, 55 Minuten",
+                            "100 SEK"
+                        ]
+                    ],
+                    "note": "Vorab in ganzen Stunden beim Restaurant Havsviken buchen: +46 733 777 670, info@havsviken.se."
+                }
+            ],
+            "gallery": [],
+            "links": [
+                {
+                    "label": "Alle Mietangebote",
+                    "href": "uthyrning"
+                }
+            ],
+            "template": "upplevelse",
+            "eyebrow": "",
+            "lead": ""
+        }
+    },
+    "oversattningar": {
+        "en": {
+            "pages.shuffleboard.title": {
+                "text": "Shuffleboard",
+                "source": "Shuffleboard",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:58:28+01:00"
+            },
+            "pages.shuffleboard.seoTitle": {
+                "text": "Shuffleboard, darts & beer pong – Dragsö Camping, Karlskrona",
+                "source": "Shuffleboard - Dragsö Camping & Stugby i Karlskrona skärgård",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:58:28+01:00"
+            },
+            "pages.shuffleboard.summary": {
+                "text": "Welcome to Havsviken's wonderful terrace by Dragsö's big swimming beach, where you can play shuffleboard, darts and beer pong.",
+                "source": "Välkomna till Havsvikens underbara terrass! Havsvikens restaurangs terrass erbjuder en härlig miljö precis vi Dragsös stora badplats. Här kan ni spela",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:58:28+01:00"
+            },
+            "pages.shuffleboard.imageAlt": {
+                "text": "Shuffleboard, photo 1",
+                "source": "Shuffleboard, bild 1",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:58:28+01:00"
+            },
+            "pages.shuffleboard.sections.@a8002f9f.body": {
+                "text": "Welcome to Havsviken's wonderful terrace!\n\nThe terrace at Restaurang Havsviken is a lovely spot right by Dragsö's big swimming beach.\nHere you can play shuffleboard, darts and beer pong.\nYou can also buy meals or light snacks from the restaurant and the Beach Lounge.\nRestaurang Havsviken is fully licensed, on the terrace too.",
+                "source": "Välkomna till Havsvikens underbara terrass!\n\nHavsvikens restaurangs terrass erbjuder en härlig miljö precis vi Dragsös stora badplats.\nHär kan ni spela Shuffleboard, Dart och Beer Pong som aktiviteter.\nHär kan ni även köpa mat eller lättare tilltugg både från Restaurangen och Beach Loungen.\nHavsvikens Restaurang har fullständiga rättigheter även på Terrassen.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T23:51:22+01:00"
+            },
+            "pages.shuffleboard.sections.4.title": {
+                "text": "Beer pong",
+                "source": "Beer pong",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:58:28+01:00"
+            },
+            "pages.shuffleboard.sections.5.title": {
+                "text": "Darts",
+                "source": "Dart",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:58:28+01:00"
+            },
+            "pages.shuffleboard.sections.5.body": {
+                "text": "55 minutes SEK 100 – book in advance by the full hour.",
+                "source": "55 Minuter 100:- Förhandsbokas hela timmar.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:58:28+01:00"
+            },
+            "pages.shuffleboard.sections.6.body": {
+                "text": "55 minutes SEK 100 – book in advance by the full hour.\n\nQuestions or want to book?\n\nContact Restaurang Havsviken +46 (0) 733 777 670 info@havsviken.se",
+                "source": "55 Minuter 100:- Förhandsbokas hela timmar.\n\nVid frågor eller om ni vill boka.\n\nKontakta Havsvikens Restaurang +46 (0) 733 777 670 info@havsviken.se",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:58:28+01:00"
+            },
+            "pages.shuffleboard.links.0.label": {
+                "text": "All rentals",
+                "source": "Alla uthyrningsobjekt",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T00:05:45+01:00"
+            },
+            "pages.shuffleboard.sections.@aaa6ded3-p.title": {
+                "text": "Prices",
+                "source": "Priser",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:29:55+00:00"
+            },
+            "pages.shuffleboard.sections.@aaa6ded3-p.rows.0.0": {
+                "text": "Shuffleboard, 55 minutes (per court)",
+                "source": "Shuffleboard, 55 minuter (per bana)",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:29:55+00:00"
+            },
+            "pages.shuffleboard.sections.@aaa6ded3-p.rows.0.1": {
+                "text": "SEK 295",
+                "source": "295 kr",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:29:55+00:00"
+            },
+            "pages.shuffleboard.sections.@aaa6ded3-p.rows.1.0": {
+                "text": "Darts, 55 minutes",
+                "source": "Dart, 55 minuter",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:29:55+00:00"
+            },
+            "pages.shuffleboard.sections.@aaa6ded3-p.rows.1.1": {
+                "text": "SEK 100",
+                "source": "100 kr",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:29:55+00:00"
+            },
+            "pages.shuffleboard.sections.@aaa6ded3-p.rows.2.0": {
+                "text": "Beer pong, 55 minutes",
+                "source": "Beer pong, 55 minuter",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:29:55+00:00"
+            },
+            "pages.shuffleboard.sections.@aaa6ded3-p.rows.2.1": {
+                "text": "SEK 100",
+                "source": "100 kr",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:29:55+00:00"
+            },
+            "pages.shuffleboard.sections.@aaa6ded3-p.note": {
+                "text": "Book whole hours in advance with Restaurang Havsviken: +46 733 777 670, info@havsviken.se.",
+                "source": "Förbokas i hela timmar hos Restaurang Havsviken: 0733-777 670, info@havsviken.se.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:29:55+00:00"
+            }
+        },
+        "de": {
+            "pages.shuffleboard.title": {
+                "text": "Shuffleboard",
+                "source": "Shuffleboard",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:50:57+01:00"
+            },
+            "pages.shuffleboard.seoTitle": {
+                "text": "Shuffleboard, Dart & Beer Pong – Dragsö Camping, Karlskrona",
+                "source": "Shuffleboard - Dragsö Camping & Stugby i Karlskrona skärgård",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:50:57+01:00"
+            },
+            "pages.shuffleboard.summary": {
+                "text": "Willkommen auf der schönen Terrasse von Havsviken direkt am großen Badestrand von Dragsö. Hier kannst du Shuffleboard, Dart und Beer Pong spielen.",
+                "source": "Välkomna till Havsvikens underbara terrass! Havsvikens restaurangs terrass erbjuder en härlig miljö precis vi Dragsös stora badplats. Här kan ni spela",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:50:57+01:00"
+            },
+            "pages.shuffleboard.imageAlt": {
+                "text": "Shuffleboard, Bild 1",
+                "source": "Shuffleboard, bild 1",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:50:57+01:00"
+            },
+            "pages.shuffleboard.sections.@a8002f9f.body": {
+                "text": "Willkommen auf der wunderbaren Terrasse von Havsviken!\n\nDie Terrasse des Restaurants Havsviken liegt herrlich direkt am großen Badeplatz von Dragsö.\nHier kannst du Shuffleboard, Dart und Beer Pong spielen.\nAußerdem bekommst du hier Essen oder kleine Snacks aus dem Restaurant und der Beach Lounge.\nDas Restaurant Havsviken hat eine volle Schanklizenz, auch auf der Terrasse.",
+                "source": "Välkomna till Havsvikens underbara terrass!\n\nHavsvikens restaurangs terrass erbjuder en härlig miljö precis vi Dragsös stora badplats.\nHär kan ni spela Shuffleboard, Dart och Beer Pong som aktiviteter.\nHär kan ni även köpa mat eller lättare tilltugg både från Restaurangen och Beach Loungen.\nHavsvikens Restaurang har fullständiga rättigheter även på Terrassen.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T23:51:22+01:00"
+            },
+            "pages.shuffleboard.sections.4.title": {
+                "text": "Beer Pong",
+                "source": "Beer pong",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:50:57+01:00"
+            },
+            "pages.shuffleboard.sections.5.title": {
+                "text": "Dart",
+                "source": "Dart",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:50:57+01:00"
+            },
+            "pages.shuffleboard.sections.5.body": {
+                "text": "55 Minuten 100 SEK – nur volle Stunden vorab buchbar.",
+                "source": "55 Minuter 100:- Förhandsbokas hela timmar.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:50:57+01:00"
+            },
+            "pages.shuffleboard.sections.6.body": {
+                "text": "55 Minuten 100 SEK – nur volle Stunden vorab buchbar.\n\nBei Fragen oder wenn du buchen möchtest:\n\nMelde dich beim Restaurant Havsviken +46 (0) 733 777 670 info@havsviken.se",
+                "source": "55 Minuter 100:- Förhandsbokas hela timmar.\n\nVid frågor eller om ni vill boka.\n\nKontakta Havsvikens Restaurang +46 (0) 733 777 670 info@havsviken.se",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:50:57+01:00"
+            },
+            "pages.shuffleboard.links.0.label": {
+                "text": "Alle Mietangebote",
+                "source": "Alla uthyrningsobjekt",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-03T00:05:45+01:00"
+            },
+            "pages.shuffleboard.sections.@aaa6ded3-p.title": {
+                "text": "Preise",
+                "source": "Priser",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:29:55+00:00"
+            },
+            "pages.shuffleboard.sections.@aaa6ded3-p.rows.0.0": {
+                "text": "Shuffleboard, 55 Minuten (pro Bahn)",
+                "source": "Shuffleboard, 55 minuter (per bana)",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:29:55+00:00"
+            },
+            "pages.shuffleboard.sections.@aaa6ded3-p.rows.0.1": {
+                "text": "295 SEK",
+                "source": "295 kr",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:29:55+00:00"
+            },
+            "pages.shuffleboard.sections.@aaa6ded3-p.rows.1.0": {
+                "text": "Darts, 55 Minuten",
+                "source": "Dart, 55 minuter",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:29:55+00:00"
+            },
+            "pages.shuffleboard.sections.@aaa6ded3-p.rows.1.1": {
+                "text": "100 SEK",
+                "source": "100 kr",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:29:55+00:00"
+            },
+            "pages.shuffleboard.sections.@aaa6ded3-p.rows.2.0": {
+                "text": "Beer Pong, 55 Minuten",
+                "source": "Beer pong, 55 minuter",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:29:55+00:00"
+            },
+            "pages.shuffleboard.sections.@aaa6ded3-p.rows.2.1": {
+                "text": "100 SEK",
+                "source": "100 kr",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:29:55+00:00"
+            },
+            "pages.shuffleboard.sections.@aaa6ded3-p.note": {
+                "text": "Vorab in ganzen Stunden beim Restaurant Havsviken buchen: +46 733 777 670, info@havsviken.se.",
+                "source": "Förbokas i hela timmar hos Restaurang Havsviken: 0733-777 670, info@havsviken.se.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-04T00:29:55+00:00"
+            }
+        }
+    },
+    "sidfot": {
+        "sv": {
+            "grupp": 1,
+            "rad": 4,
+            "post": {
+                "page": "shuffleboard"
+            }
+        },
+        "en": {
+            "grupp": 1,
+            "rad": 4,
+            "post": {
+                "page": "shuffleboard"
+            }
+        },
+        "de": {
+            "grupp": 1,
+            "rad": 4,
+            "post": {
+                "page": "shuffleboard"
+            }
+        }
+    }
+}

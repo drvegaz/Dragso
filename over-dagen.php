@@ -62,7 +62,8 @@ $finns = fn(string $page) => $page !== '' && in_array($page, dr_pages(), true);
         </a>
         <?php endforeach; ?>
       </div>
-      <p class="start-fler"><?= dr_text("$p.do.note") ?> <?php if ($finns('aktiviteter')): ?><a href="<?= h(dr_url('aktiviteter')) ?>"<?= dr_attr("$p.do.label") ?>><?= dr_t("$p.do.label") ?></a><?php endif; ?></p>
+      <p class="start-fler"><?= dr_text("$p.do.note") ?> <?php if ($finns('aktiviteter')): ?><a href="<?= h(dr_url('aktiviteter')) ?>"<?= dr_attr("$p.do.label") ?>><?= dr_t("$p.do.label") ?></a><?php endif; ?>
+        <?php if ($finns('uthyrning') && dr_get("$p.do.rent")): ?> · <a href="<?= h(dr_url('uthyrning')) ?>"<?= dr_attr("$p.do.rent") ?>><?= dr_t("$p.do.rent") ?></a><?php endif; ?></p>
     </div>
   </section>
 

@@ -261,6 +261,14 @@ därifrån. Ny sida: lägg till filen + `pages.<namn>` i site.json + raderna i b
     (rutan Bil på platsen, ?bil=0 utan; Andreas), Hitta din plats, sparade platsen på På plats och sidan Platsstorlekar
     visar storleken. Före sökningen visar Lediga platser campingplatserna som räcker direkt (utan bokningen). Datumen väljs i
     ett fält med kalender (`assets/js/datumval.js`, alla sökformulär). Data ur PDF:en med `tools/platsstorlekar-in.php` (lokalt och testsidan; skarpt: config + skriptet vid bytet).
+  - **Färre sidor** (Andreas ja 2026-12-05, med kravet att det går att ångra): sammanslagna sidor står i `DR_SAMLAD` i
+    `includes/site.php` (sida → [målsida, ankare]); sidfilen blir `includes/samlad.php` (301), innehållet ligger kvar i pages.<sida>
+    och en kopia i `tools/sparade-sidor/<sida>.json`. Ångra = ta bort raden och återställ sidfilen. Skripten `tools/farre-sidor-1.php`,
+    `farre-sidor-2.php`, `camping-in.php`. Camping (`camping.php`, `assets/js/camping.js`) samlar Platsstorlekar och För- och eftersäsong.
+  - **Uthyrning** (2026-12-05, Claude Design): `uthyrning.php` (egen sidfil, EGNA_SIDOR), pages.uthyrning från
+    `tools/uthyrning-in.php`, `assets/js/uthyrning.js`. Kajak, kanot, SUP, trampbåt, vattencykel och cykel är rader där
+    (DR_SAMLAD → /aktiviteter/uthyrning#<id>); motorbåt och bastuflotte har kvar egna sidor. "Förboka" ringer receptionen
+    tills Andreas har bestämt (frågan uthyrning-boka på /flytt).
   - **Priser och Inför ankomst** (Andreas 2026-12-04/05): inga "från"-priser på stugorna och rummet (`dr_kortpris()` i site.php,
     stugsidan "Pris per natt: beror på datumen", ui.priceDates). Zonerna och tältplatserna visar från–till (`price` + `priceTo`,
     `dr_zon_pris()`, ui.priceRange) när båda finns, annars "se pris i bokningen". Inför ankomst är samlad på På plats (`DR_SAMLAD`

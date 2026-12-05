@@ -12,6 +12,9 @@ require __DIR__ . '/includes/site.php';
 $p = 'pages.aktiviteter';
 $finns = fn(string $page) => $page !== '' && in_array($page, dr_pages(), true);
 $amnen = (array)dr_get("$p.all.topics");
+// Korten för det som hyrs leder till raden på Uthyrning (Claude Design 2026-12-05). Kajak, kanot, SUP, trampbåt, vattencykel
+// och cykel gör det redan (DR_SAMLAD); motorbåten har kvar sin egen sida men kortet går till raden.
+$kortHref = fn(string $page) => $page === 'motorbat' && $finns('uthyrning') ? dr_url('uthyrning') . '#motorbat' : dr_url($page);
 $aktKnapp = fn() => isset($_GET['edit']) ? '<p class="upplev-cms" data-cms-module="aktiviteter" data-cms-module-text="Kort läggs till, tas bort och flyttas under Aktiviteter i CMS:et (menyn Mer). Där väljer du också vilken sida kortet leder till och under vilket filter det visas. Namn, pris, text och bild ändrar du direkt här på sidan."><span class="btn btn-ljus">+ Lägg till, ta bort eller flytta aktiviteter</span></p>' : '';
 $used = [];
 // Kortets bild: egen, annars sidans första som inte redan visats.
@@ -76,7 +79,7 @@ $bild = function (array $a, string $a_, string $sizes) use (&$used): string {
         <?php foreach ((array)dr_get("$p.all.items") as $i => $a): $a_ = "$p.all.items.$i"; $page = (string)($a['page'] ?? '');
           if (!$finns($page)) continue;
           $t = array_search($a['topic'] ?? '', array_column($amnen, 'id'), true); ?>
-        <a class="kort upplev-kort" href="<?= h(dr_url($page)) ?>" data-amne="<?= h((string)($a['topic'] ?? '')) ?>">
+        <a class="kort upplev-kort" href="<?= h($kortHref($page)) ?>" data-amne="<?= h((string)($a['topic'] ?? '')) ?>">
           <span class="upplev-bild"><?= $bild($a, $a_, '(max-width: 700px) 100vw, 300px') ?>
             <?php if ($t !== false): ?><span class="upplev-amne"><?= dr_t("$p.all.topics.$t.title") ?></span><?php endif; ?></span>
           <span class="rad"><?= dr_text("$a_.name", 'b') ?><?php if (($a['value'] ?? '') !== ''): ?><?= dr_text("$a_.value", 'span', ' class="pris"') ?><?php endif; ?></span>
@@ -115,7 +118,9 @@ $bild = function (array $a, string $a_, string $sizes) use (&$used): string {
         <?= dr_text("$p.book.text", 'p') ?>
       </div>
       <p class="knapprad">
-        <a class="btn btn-boka" href="<?= h(dr_tel((string)dr_get('contact.phone'))) ?>"><?= dr_t('ui.call') ?> <?= dr_t('contact.phone') ?></a>
+        <?php // Uthyrning är målet för allt som handlar om att hyra (Claude Design 2026-12-05). ?>
+        <?php if ($finns('uthyrning')): ?><a class="btn btn-boka" href="<?= h(dr_url('uthyrning')) ?>"<?= dr_attr("$p.book.rent") ?>><?= dr_t("$p.book.rent") ?></a><?php endif; ?>
+        <a class="btn btn-ljus" href="<?= h(dr_tel((string)dr_get('contact.phone'))) ?>"><?= dr_t('ui.call') ?> <?= dr_t('contact.phone') ?></a>
         <?php if ($finns('over-dagen')): ?><a class="btn btn-ljus" href="<?= h(dr_url('over-dagen')) ?>"<?= dr_attr("$p.book.sub") ?>><?= dr_t("$p.book.sub") ?></a><?php endif; ?>
       </p>
     </div></div>

@@ -1,0 +1,498 @@
+{
+    "sparad": "2026-12-05T00:18:32+00:00",
+    "om": "Sidan information innan den slogs ihop (tools/farre-sidor-1.php).",
+    "sidor": {
+        "sv": {
+            "title": "Information",
+            "seoTitle": "Information på Dragsö Camping & Stugby Wifi, områdeskarta, kösystem",
+            "summary": "Information om områdeskarta eller läs mer om vårt kösystem under sommaren om ni inte bokat plats! Har platsen ni vill boka internet? Läs mer här!",
+            "image": "assets/img/sidor/information/01.jpg",
+            "imageAlt": "Information, bild 1",
+            "sections": [
+                {
+                    "id": "a2a054f5",
+                    "title": "Områdeskarta",
+                    "body": "Se vår områdeskarta\n\nTänk på att vi enbart förhandsbokar platser i grön, blå eller orange zon.\nDe platser som ej går att förhandsbokar kallar vi obokningsbara platser, dessa kan endast erhållas vid byte och i mån av ledighet vid ankomst eller under er vistelse."
+                },
+                {
+                    "id": "ae3528ce",
+                    "title": "Kösystem",
+                    "body": "Vill ni besöka oss en längre tid fast det går inte att boka hela vistelsen på samma plats? Då har vi lösningen för er här! Dragsö Camping erbjuder nämligen både bokningsbara och obokningsbara platser. Våra rekommendationer om ni inte har bokat är att komma hit runt klockan 13:00 eftersom utcheckning pågår fram till dess. Vid eventuell väntetid är detta ett perfekt tillfälle att ta en fika!"
+                },
+                {
+                    "id": "ab55c585",
+                    "title": "Obokningsbara platser",
+                    "body": "Platserna i röd och lila zon, alltså en fjärdedel av våra campingtomter är obokningsbara. Obokningsbara platser är platser som man själv väljer hur länge man vill stanna på, och dessa går ej att förhandsboka.\nFörhandsbokar ni exempelvis tre nätter på en bokningsbar plats är ni då garanterade en specifik plats dessa nätter. Vill man sedan stanna längre än det som varit möjligt att boka är det viktigt att vid ankomst säga till att ni är intresserade av att stanna längre. Finns lediga obokningsbara platser vid ankomst finns då möjlighet att byta direkt. Om inte kommer vi skriva upp er på vår El-kölista som vi dagen efter i turordning delar ut de platser som blivit lediga på våra obokningsbara områden."
+                },
+                {
+                    "id": "a14b1a04",
+                    "title": "Kösystem högsäsong",
+                    "body": "Under högsäsong är campingen ofta fullbelagd men för att alla ska ha chansen att besöka oss även när man inte har bokat så har vi obokningsbar platser.\nVi har två olika kösystem som vi tillämpar. En för de som övernattat utan el och/eller som har en plats bokad för färre antal dagar än planerad längd på sin vistelse. Den andra kön är för gäster som står och väntar på att få komma in utanför campingen.\n\nObservera att man inte kan sätta upp sig på kölistan innan man är på campingen!\nViktigt är att man är kontaktbar på det telefonnummer man angett i kölistan. När det blir er tur och ingen svarar går platsen vidare automatiskt."
+                },
+                {
+                    "id": "a4d51ab9",
+                    "title": "Internet Access",
+                    "body": "Behöver du arbeta eller betala dina räkningar på semestern?\n\nPå Dragsö ingår internet kostnadsfritt och nätverket är öppet.\nLogga in på SSID “Cloud Dragso FREE” för att få tillgång till internet."
+                },
+                {
+                    "id": "aca9884a",
+                    "title": "Information",
+                    "body": "FREE nätverket är bara att logga in på och hastigheten är cirka 5/5 Mbit/s\n\nVi arbetar ständigt med att utöka internet på campingen just nu har hela 95% av anläggningen internet access.\n\n* Observera att internethastigheten kan variera beroende på vilken stuga/plats ni bor på. 5 Mbit kan variera, vänligen se hur stark WiFi-förbindelse du har för att säkerställa att du får hela 5 Mbit.\n\nDrömmen om sommaren upplevs hos oss!\n\nVisste du att Karlskrona är en av Sveriges mest solsäkra platser?"
+                }
+            ],
+            "gallery": [
+                {
+                    "image": "assets/img/sidor/information/02.jpg",
+                    "imageAlt": "Information, bild 2"
+                },
+                {
+                    "image": "assets/img/sidor/information/03.jpg",
+                    "imageAlt": "Information, bild 3"
+                },
+                {
+                    "image": "assets/img/sidor/information/04.jpg",
+                    "imageAlt": "Information, bild 4"
+                }
+            ],
+            "links": [
+                {
+                    "label": "Se vår områdeskarta (PDF)",
+                    "href": "assets/pdf/Omradeskarta_DragsoCamping.pdf"
+                }
+            ],
+            "template": "information",
+            "lead": ""
+        },
+        "en": {
+            "title": "Information",
+            "seoTitle": "Information: Wi-Fi, campsite map and queues – Dragsö Camping",
+            "summary": "See our campsite map, read how our summer queue system works if you haven't booked, and find out about internet on your pitch.",
+            "image": "assets/img/sidor/information/01.jpg",
+            "imageAlt": "Information, photo 1",
+            "sections": [
+                {
+                    "id": "a2a054f5",
+                    "title": "Campsite map",
+                    "body": "See our campsite map\n\nPlease note that we only take advance bookings for pitches in the Green, Blue or Orange zone.\nPitches that cannot be booked in advance are what we call non-bookable pitches. You can only get one by moving pitch, subject to availability, when you arrive or during your stay."
+                },
+                {
+                    "id": "ae3528ce",
+                    "title": "Queue system",
+                    "body": "Would you like to stay with us for a while, but can't book your whole stay on the same pitch? Then we have the solution for you! Dragsö Camping has both bookable and non-bookable pitches. If you haven't booked, we recommend arriving around 13:00, as check-out runs until then. If you have to wait, it's the perfect time for a fika (a Swedish coffee break)!"
+                },
+                {
+                    "id": "ab55c585",
+                    "title": "Non-bookable pitches",
+                    "body": "The pitches in the Red and Purple zones, a quarter of our pitches, are non-bookable. On a non-bookable pitch you decide for yourself how long you stay, but it cannot be booked in advance.\nIf you book, say, three nights on a bookable pitch in advance, you are guaranteed a specific pitch for those nights. If you then want to stay longer than you were able to book, it is important to tell us when you arrive. If there are free non-bookable pitches when you arrive, you can move straight away. If not, we will put you on our waiting list for pitches with electricity, and the next day we hand out the non-bookable pitches that have become free, in turn."
+                },
+                {
+                    "id": "a14b1a04",
+                    "title": "Queues in high season",
+                    "body": "In high season the campsite is often full, but so that everyone has a chance to visit us even without a booking, we have non-bookable pitches.\nWe use two different queues. One is for guests who have spent a night without electricity and/or have booked a pitch for fewer days than they plan to stay. The other is for guests waiting outside the campsite to get in.\n\nPlease note that you can't join the queue until you are at the campsite!\nMake sure you can be reached on the phone number you gave for the queue. If it's your turn and nobody answers, the pitch automatically goes to the next person."
+                },
+                {
+                    "id": "a4d51ab9",
+                    "title": "Internet access",
+                    "body": "Need to work or pay your bills while on holiday?\n\nInternet is free on Dragsö and the network is open.\nConnect to the network “Cloud Dragso FREE” to get online."
+                },
+                {
+                    "id": "aca9884a",
+                    "title": "Information",
+                    "body": "Just connect to the FREE network – the speed is about 5/5 Mbit/s\n\nWe are always working to extend the internet coverage at the campsite, and right now as much as 95% of the site has internet access.\n\n* Please note that the internet speed can vary depending on which cabin or pitch you are staying in. The 5 Mbit can vary, so check how strong your Wi-Fi signal is to make sure you get the full 5 Mbit.\n\nLive the summer dream with us!\n\nDid you know that Karlskrona is one of the sunniest places in Sweden?"
+                }
+            ],
+            "gallery": [
+                {
+                    "image": "assets/img/sidor/information/02.jpg",
+                    "imageAlt": "Information, photo 2"
+                },
+                {
+                    "image": "assets/img/sidor/information/03.jpg",
+                    "imageAlt": "Information, photo 3"
+                },
+                {
+                    "image": "assets/img/sidor/information/04.jpg",
+                    "imageAlt": "Information, photo 4"
+                }
+            ],
+            "links": [
+                {
+                    "label": "See our campsite map (PDF)",
+                    "href": "assets/pdf/Omradeskarta_DragsoCamping.pdf"
+                }
+            ],
+            "template": "information",
+            "lead": ""
+        },
+        "de": {
+            "title": "Information",
+            "seoTitle": "Infos zu Dragsö Camping: WLAN, Lageplan, Warteliste",
+            "summary": "Lageplan, WLAN und unsere Warteliste im Sommer, falls du keinen Platz gebucht hast. Hat dein Wunschplatz Internet? Hier liest du mehr!",
+            "image": "assets/img/sidor/information/01.jpg",
+            "imageAlt": "Information, Bild 1",
+            "sections": [
+                {
+                    "id": "a2a054f5",
+                    "title": "Lageplan",
+                    "body": "Unser Lageplan\n\nDenk daran: Vorab buchen kannst du nur Plätze in der Grünen, Blauen oder Orangen Zone.\nDie Plätze, die man nicht vorab buchen kann, nennen wir nicht buchbare Plätze. Du bekommst sie nur bei einem Platzwechsel und je nach Verfügbarkeit bei der Ankunft oder während deines Aufenthalts."
+                },
+                {
+                    "id": "ae3528ce",
+                    "title": "Warteliste",
+                    "body": "Du möchtest länger bleiben, kannst aber nicht den ganzen Aufenthalt auf demselben Platz buchen? Dann haben wir hier die Lösung für dich! Dragsö Camping hat nämlich sowohl buchbare als auch nicht buchbare Plätze. Wenn du nicht gebucht hast, empfehlen wir dir, gegen 13:00 Uhr zu kommen, denn bis dahin läuft der Check-out. Falls du warten musst, ist das die perfekte Gelegenheit für eine Fika (Kaffeepause)!"
+                },
+                {
+                    "id": "ab55c585",
+                    "title": "Nicht buchbare Plätze",
+                    "body": "Die Plätze in der Roten und Lila Zone, also ein Viertel unserer Stellplätze, sind nicht buchbar. Auf nicht buchbaren Plätzen bestimmst du selbst, wie lange du bleibst – dafür kann man sie nicht vorab reservieren.\nBuchst du zum Beispiel drei Nächte auf einem buchbaren Platz vorab, ist dir für diese Nächte ein bestimmter Platz sicher. Möchtest du danach länger bleiben, als du buchen konntest, sag uns bitte gleich bei der Ankunft Bescheid. Sind bei deiner Ankunft nicht buchbare Plätze frei, kannst du direkt wechseln. Wenn nicht, setzen wir dich auf unsere Warteliste für Plätze mit Strom. Am nächsten Tag vergeben wir die frei gewordenen nicht buchbaren Plätze der Reihe nach."
+                },
+                {
+                    "id": "a14b1a04",
+                    "title": "Warteliste in der Hochsaison",
+                    "body": "In der Hochsaison ist der Campingplatz oft voll. Damit trotzdem alle die Chance haben, uns auch ohne Buchung zu besuchen, haben wir nicht buchbare Plätze.\nWir haben zwei verschiedene Wartelisten. Eine ist für alle, die ohne Strom übernachtet haben und/oder einen Platz für weniger Tage gebucht haben, als sie bleiben möchten. Die andere ist für Gäste, die vor dem Campingplatz darauf warten, hereinzukommen.\n\nBitte beachte: Auf die Warteliste kommst du erst, wenn du auf dem Campingplatz bist!\nWichtig ist, dass du unter der Telefonnummer erreichbar bist, die du auf der Warteliste angegeben hast. Wenn du an der Reihe bist und niemand abnimmt, geht der Platz automatisch an den Nächsten."
+                },
+                {
+                    "id": "a4d51ab9",
+                    "title": "Internet",
+                    "body": "Musst du im Urlaub arbeiten oder Rechnungen bezahlen?\n\nAuf Dragsö ist das Internet kostenlos und das Netzwerk offen.\nVerbinde dich mit dem WLAN „Cloud Dragso FREE“, um ins Internet zu kommen."
+                },
+                {
+                    "id": "aca9884a",
+                    "title": "Information",
+                    "body": "Mit dem FREE-Netzwerk verbindest du dich einfach so, die Geschwindigkeit liegt bei etwa 5/5 Mbit/s\n\nWir bauen das Internet auf dem Campingplatz ständig aus – zurzeit gibt es auf ganzen 95% der Anlage Internet.\n\n* Bitte beachte, dass die Geschwindigkeit je nach Hütte/Platz unterschiedlich sein kann. Die 5 Mbit können schwanken – schau, wie stark dein WLAN-Empfang ist, um sicherzugehen, dass du die vollen 5 Mbit bekommst.\n\nBei uns wird der Sommertraum wahr!\n\nWusstest du, dass Karlskrona zu den sonnenreichsten Orten Schwedens gehört?"
+                }
+            ],
+            "gallery": [
+                {
+                    "image": "assets/img/sidor/information/02.jpg",
+                    "imageAlt": "Information, Bild 2"
+                },
+                {
+                    "image": "assets/img/sidor/information/03.jpg",
+                    "imageAlt": "Information, Bild 3"
+                },
+                {
+                    "image": "assets/img/sidor/information/04.jpg",
+                    "imageAlt": "Information, Bild 4"
+                }
+            ],
+            "links": [
+                {
+                    "label": "Unser Lageplan (PDF)",
+                    "href": "assets/pdf/Omradeskarta_DragsoCamping.pdf"
+                }
+            ],
+            "template": "information",
+            "lead": ""
+        }
+    },
+    "oversattningar": {
+        "en": {
+            "pages.information.title": {
+                "text": "Information",
+                "source": "Information",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:58:28+01:00"
+            },
+            "pages.information.seoTitle": {
+                "text": "Information: Wi-Fi, campsite map and queues – Dragsö Camping",
+                "source": "Information på Dragsö Camping & Stugby Wifi, områdeskarta, kösystem",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:58:28+01:00"
+            },
+            "pages.information.summary": {
+                "text": "See our campsite map, read how our summer queue system works if you haven't booked, and find out about internet on your pitch.",
+                "source": "Information om områdeskarta eller läs mer om vårt kösystem under sommaren om ni inte bokat plats! Har platsen ni vill boka internet? Läs mer här!",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:58:28+01:00"
+            },
+            "pages.information.imageAlt": {
+                "text": "Information, photo 1",
+                "source": "Information, bild 1",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:58:28+01:00"
+            },
+            "pages.information.sections.@a2a054f5.body": {
+                "text": "See our campsite map\n\nPlease note that we only take advance bookings for pitches in the Green, Blue or Orange zone.\nPitches that cannot be booked in advance are what we call non-bookable pitches. You can only get one by moving pitch, subject to availability, when you arrive or during your stay.",
+                "source": "Se vår områdeskarta\n\nTänk på att vi enbart förhandsbokar platser i grön, blå eller orange zon.\nDe platser som ej går att förhandsbokar kallar vi obokningsbara platser, dessa kan endast erhållas vid byte och i mån av ledighet vid ankomst eller under er vistelse.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T23:51:22+01:00"
+            },
+            "pages.information.sections.@ae3528ce.title": {
+                "text": "Queue system",
+                "source": "Kösystem",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:58:28+01:00"
+            },
+            "pages.information.sections.@ae3528ce.body": {
+                "text": "Would you like to stay with us for a while, but can't book your whole stay on the same pitch? Then we have the solution for you! Dragsö Camping has both bookable and non-bookable pitches. If you haven't booked, we recommend arriving around 13:00, as check-out runs until then. If you have to wait, it's the perfect time for a fika (a Swedish coffee break)!",
+                "source": "Vill ni besöka oss en längre tid fast det går inte att boka hela vistelsen på samma plats? Då har vi lösningen för er här! Dragsö Camping erbjuder nämligen både bokningsbara och obokningsbara platser. Våra rekommendationer om ni inte har bokat är att komma hit runt klockan 13:00 eftersom utcheckning pågår fram till dess. Vid eventuell väntetid är detta ett perfekt tillfälle att ta en fika!",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T23:51:22+01:00"
+            },
+            "pages.information.links.0.label": {
+                "text": "See our campsite map (PDF)",
+                "source": "Se vår områdeskarta (PDF)",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:58:28+01:00"
+            },
+            "pages.information.sections.@a2a054f5.title": {
+                "text": "Campsite map",
+                "source": "Områdeskarta",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T23:51:22+01:00"
+            },
+            "pages.information.sections.@ab55c585.title": {
+                "text": "Non-bookable pitches",
+                "source": "Obokningsbara platser",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T23:51:22+01:00"
+            },
+            "pages.information.sections.@ab55c585.body": {
+                "text": "The pitches in the Red and Purple zones, a quarter of our pitches, are non-bookable. On a non-bookable pitch you decide for yourself how long you stay, but it cannot be booked in advance.\nIf you book, say, three nights on a bookable pitch in advance, you are guaranteed a specific pitch for those nights. If you then want to stay longer than you were able to book, it is important to tell us when you arrive. If there are free non-bookable pitches when you arrive, you can move straight away. If not, we will put you on our waiting list for pitches with electricity, and the next day we hand out the non-bookable pitches that have become free, in turn.",
+                "source": "Platserna i röd och lila zon, alltså en fjärdedel av våra campingtomter är obokningsbara. Obokningsbara platser är platser som man själv väljer hur länge man vill stanna på, och dessa går ej att förhandsboka.\nFörhandsbokar ni exempelvis tre nätter på en bokningsbar plats är ni då garanterade en specifik plats dessa nätter. Vill man sedan stanna längre än det som varit möjligt att boka är det viktigt att vid ankomst säga till att ni är intresserade av att stanna längre. Finns lediga obokningsbara platser vid ankomst finns då möjlighet att byta direkt. Om inte kommer vi skriva upp er på vår El-kölista som vi dagen efter i turordning delar ut de platser som blivit lediga på våra obokningsbara områden.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T23:51:22+01:00"
+            },
+            "pages.information.sections.@a14b1a04.title": {
+                "text": "Queues in high season",
+                "source": "Kösystem högsäsong",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T23:51:22+01:00"
+            },
+            "pages.information.sections.@a14b1a04.body": {
+                "text": "In high season the campsite is often full, but so that everyone has a chance to visit us even without a booking, we have non-bookable pitches.\nWe use two different queues. One is for guests who have spent a night without electricity and/or have booked a pitch for fewer days than they plan to stay. The other is for guests waiting outside the campsite to get in.\n\nPlease note that you can't join the queue until you are at the campsite!\nMake sure you can be reached on the phone number you gave for the queue. If it's your turn and nobody answers, the pitch automatically goes to the next person.",
+                "source": "Under högsäsong är campingen ofta fullbelagd men för att alla ska ha chansen att besöka oss även när man inte har bokat så har vi obokningsbar platser.\nVi har två olika kösystem som vi tillämpar. En för de som övernattat utan el och/eller som har en plats bokad för färre antal dagar än planerad längd på sin vistelse. Den andra kön är för gäster som står och väntar på att få komma in utanför campingen.\n\nObservera att man inte kan sätta upp sig på kölistan innan man är på campingen!\nViktigt är att man är kontaktbar på det telefonnummer man angett i kölistan. När det blir er tur och ingen svarar går platsen vidare automatiskt.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T23:51:22+01:00"
+            },
+            "pages.information.sections.@a4d51ab9.title": {
+                "text": "Internet access",
+                "source": "Internet Access",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T23:51:22+01:00"
+            },
+            "pages.information.sections.@a4d51ab9.body": {
+                "text": "Need to work or pay your bills while on holiday?\n\nInternet is free on Dragsö and the network is open.\nConnect to the network “Cloud Dragso FREE” to get online.",
+                "source": "Behöver du arbeta eller betala dina räkningar på semestern?\n\nPå Dragsö ingår internet kostnadsfritt och nätverket är öppet.\nLogga in på SSID “Cloud Dragso FREE” för att få tillgång till internet.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T23:51:22+01:00"
+            },
+            "pages.information.sections.@aca9884a.title": {
+                "text": "Information",
+                "source": "Information",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T23:51:22+01:00"
+            },
+            "pages.information.sections.@aca9884a.body": {
+                "text": "Just connect to the FREE network – the speed is about 5/5 Mbit/s\n\nWe are always working to extend the internet coverage at the campsite, and right now as much as 95% of the site has internet access.\n\n* Please note that the internet speed can vary depending on which cabin or pitch you are staying in. The 5 Mbit can vary, so check how strong your Wi-Fi signal is to make sure you get the full 5 Mbit.\n\nLive the summer dream with us!\n\nDid you know that Karlskrona is one of the sunniest places in Sweden?",
+                "source": "FREE nätverket är bara att logga in på och hastigheten är cirka 5/5 Mbit/s\n\nVi arbetar ständigt med att utöka internet på campingen just nu har hela 95% av anläggningen internet access.\n\n* Observera att internethastigheten kan variera beroende på vilken stuga/plats ni bor på. 5 Mbit kan variera, vänligen se hur stark WiFi-förbindelse du har för att säkerställa att du får hela 5 Mbit.\n\nDrömmen om sommaren upplevs hos oss!\n\nVisste du att Karlskrona är en av Sveriges mest solsäkra platser?",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T23:51:22+01:00"
+            },
+            "pages.information.gallery.0.imageAlt": {
+                "text": "Information, photo 2",
+                "source": "Information, bild 2",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T23:51:22+01:00"
+            },
+            "pages.information.gallery.1.imageAlt": {
+                "text": "Information, photo 3",
+                "source": "Information, bild 3",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T23:51:22+01:00"
+            },
+            "pages.information.gallery.2.imageAlt": {
+                "text": "Information, photo 4",
+                "source": "Information, bild 4",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T23:51:22+01:00"
+            }
+        },
+        "de": {
+            "pages.information.title": {
+                "text": "Information",
+                "source": "Information",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:50:57+01:00"
+            },
+            "pages.information.seoTitle": {
+                "text": "Infos zu Dragsö Camping: WLAN, Lageplan, Warteliste",
+                "source": "Information på Dragsö Camping & Stugby Wifi, områdeskarta, kösystem",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:50:57+01:00"
+            },
+            "pages.information.summary": {
+                "text": "Lageplan, WLAN und unsere Warteliste im Sommer, falls du keinen Platz gebucht hast. Hat dein Wunschplatz Internet? Hier liest du mehr!",
+                "source": "Information om områdeskarta eller läs mer om vårt kösystem under sommaren om ni inte bokat plats! Har platsen ni vill boka internet? Läs mer här!",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:50:57+01:00"
+            },
+            "pages.information.imageAlt": {
+                "text": "Information, Bild 1",
+                "source": "Information, bild 1",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:50:57+01:00"
+            },
+            "pages.information.sections.@a2a054f5.body": {
+                "text": "Unser Lageplan\n\nDenk daran: Vorab buchen kannst du nur Plätze in der Grünen, Blauen oder Orangen Zone.\nDie Plätze, die man nicht vorab buchen kann, nennen wir nicht buchbare Plätze. Du bekommst sie nur bei einem Platzwechsel und je nach Verfügbarkeit bei der Ankunft oder während deines Aufenthalts.",
+                "source": "Se vår områdeskarta\n\nTänk på att vi enbart förhandsbokar platser i grön, blå eller orange zon.\nDe platser som ej går att förhandsbokar kallar vi obokningsbara platser, dessa kan endast erhållas vid byte och i mån av ledighet vid ankomst eller under er vistelse.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T23:51:22+01:00"
+            },
+            "pages.information.sections.@ae3528ce.title": {
+                "text": "Warteliste",
+                "source": "Kösystem",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:50:57+01:00"
+            },
+            "pages.information.sections.@ae3528ce.body": {
+                "text": "Du möchtest länger bleiben, kannst aber nicht den ganzen Aufenthalt auf demselben Platz buchen? Dann haben wir hier die Lösung für dich! Dragsö Camping hat nämlich sowohl buchbare als auch nicht buchbare Plätze. Wenn du nicht gebucht hast, empfehlen wir dir, gegen 13:00 Uhr zu kommen, denn bis dahin läuft der Check-out. Falls du warten musst, ist das die perfekte Gelegenheit für eine Fika (Kaffeepause)!",
+                "source": "Vill ni besöka oss en längre tid fast det går inte att boka hela vistelsen på samma plats? Då har vi lösningen för er här! Dragsö Camping erbjuder nämligen både bokningsbara och obokningsbara platser. Våra rekommendationer om ni inte har bokat är att komma hit runt klockan 13:00 eftersom utcheckning pågår fram till dess. Vid eventuell väntetid är detta ett perfekt tillfälle att ta en fika!",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T23:51:22+01:00"
+            },
+            "pages.information.links.0.label": {
+                "text": "Unser Lageplan (PDF)",
+                "source": "Se vår områdeskarta (PDF)",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T18:50:57+01:00"
+            },
+            "pages.information.sections.@a2a054f5.title": {
+                "text": "Lageplan",
+                "source": "Områdeskarta",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T23:51:22+01:00"
+            },
+            "pages.information.sections.@ab55c585.title": {
+                "text": "Nicht buchbare Plätze",
+                "source": "Obokningsbara platser",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T23:51:22+01:00"
+            },
+            "pages.information.sections.@ab55c585.body": {
+                "text": "Die Plätze in der Roten und Lila Zone, also ein Viertel unserer Stellplätze, sind nicht buchbar. Auf nicht buchbaren Plätzen bestimmst du selbst, wie lange du bleibst – dafür kann man sie nicht vorab reservieren.\nBuchst du zum Beispiel drei Nächte auf einem buchbaren Platz vorab, ist dir für diese Nächte ein bestimmter Platz sicher. Möchtest du danach länger bleiben, als du buchen konntest, sag uns bitte gleich bei der Ankunft Bescheid. Sind bei deiner Ankunft nicht buchbare Plätze frei, kannst du direkt wechseln. Wenn nicht, setzen wir dich auf unsere Warteliste für Plätze mit Strom. Am nächsten Tag vergeben wir die frei gewordenen nicht buchbaren Plätze der Reihe nach.",
+                "source": "Platserna i röd och lila zon, alltså en fjärdedel av våra campingtomter är obokningsbara. Obokningsbara platser är platser som man själv väljer hur länge man vill stanna på, och dessa går ej att förhandsboka.\nFörhandsbokar ni exempelvis tre nätter på en bokningsbar plats är ni då garanterade en specifik plats dessa nätter. Vill man sedan stanna längre än det som varit möjligt att boka är det viktigt att vid ankomst säga till att ni är intresserade av att stanna längre. Finns lediga obokningsbara platser vid ankomst finns då möjlighet att byta direkt. Om inte kommer vi skriva upp er på vår El-kölista som vi dagen efter i turordning delar ut de platser som blivit lediga på våra obokningsbara områden.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T23:51:22+01:00"
+            },
+            "pages.information.sections.@a14b1a04.title": {
+                "text": "Warteliste in der Hochsaison",
+                "source": "Kösystem högsäsong",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T23:51:22+01:00"
+            },
+            "pages.information.sections.@a14b1a04.body": {
+                "text": "In der Hochsaison ist der Campingplatz oft voll. Damit trotzdem alle die Chance haben, uns auch ohne Buchung zu besuchen, haben wir nicht buchbare Plätze.\nWir haben zwei verschiedene Wartelisten. Eine ist für alle, die ohne Strom übernachtet haben und/oder einen Platz für weniger Tage gebucht haben, als sie bleiben möchten. Die andere ist für Gäste, die vor dem Campingplatz darauf warten, hereinzukommen.\n\nBitte beachte: Auf die Warteliste kommst du erst, wenn du auf dem Campingplatz bist!\nWichtig ist, dass du unter der Telefonnummer erreichbar bist, die du auf der Warteliste angegeben hast. Wenn du an der Reihe bist und niemand abnimmt, geht der Platz automatisch an den Nächsten.",
+                "source": "Under högsäsong är campingen ofta fullbelagd men för att alla ska ha chansen att besöka oss även när man inte har bokat så har vi obokningsbar platser.\nVi har två olika kösystem som vi tillämpar. En för de som övernattat utan el och/eller som har en plats bokad för färre antal dagar än planerad längd på sin vistelse. Den andra kön är för gäster som står och väntar på att få komma in utanför campingen.\n\nObservera att man inte kan sätta upp sig på kölistan innan man är på campingen!\nViktigt är att man är kontaktbar på det telefonnummer man angett i kölistan. När det blir er tur och ingen svarar går platsen vidare automatiskt.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T23:51:22+01:00"
+            },
+            "pages.information.sections.@a4d51ab9.title": {
+                "text": "Internet",
+                "source": "Internet Access",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T23:51:22+01:00"
+            },
+            "pages.information.sections.@a4d51ab9.body": {
+                "text": "Musst du im Urlaub arbeiten oder Rechnungen bezahlen?\n\nAuf Dragsö ist das Internet kostenlos und das Netzwerk offen.\nVerbinde dich mit dem WLAN „Cloud Dragso FREE“, um ins Internet zu kommen.",
+                "source": "Behöver du arbeta eller betala dina räkningar på semestern?\n\nPå Dragsö ingår internet kostnadsfritt och nätverket är öppet.\nLogga in på SSID “Cloud Dragso FREE” för att få tillgång till internet.",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T23:51:22+01:00"
+            },
+            "pages.information.sections.@aca9884a.title": {
+                "text": "Information",
+                "source": "Information",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T23:51:22+01:00"
+            },
+            "pages.information.sections.@aca9884a.body": {
+                "text": "Mit dem FREE-Netzwerk verbindest du dich einfach so, die Geschwindigkeit liegt bei etwa 5/5 Mbit/s\n\nWir bauen das Internet auf dem Campingplatz ständig aus – zurzeit gibt es auf ganzen 95% der Anlage Internet.\n\n* Bitte beachte, dass die Geschwindigkeit je nach Hütte/Platz unterschiedlich sein kann. Die 5 Mbit können schwanken – schau, wie stark dein WLAN-Empfang ist, um sicherzugehen, dass du die vollen 5 Mbit bekommst.\n\nBei uns wird der Sommertraum wahr!\n\nWusstest du, dass Karlskrona zu den sonnenreichsten Orten Schwedens gehört?",
+                "source": "FREE nätverket är bara att logga in på och hastigheten är cirka 5/5 Mbit/s\n\nVi arbetar ständigt med att utöka internet på campingen just nu har hela 95% av anläggningen internet access.\n\n* Observera att internethastigheten kan variera beroende på vilken stuga/plats ni bor på. 5 Mbit kan variera, vänligen se hur stark WiFi-förbindelse du har för att säkerställa att du får hela 5 Mbit.\n\nDrömmen om sommaren upplevs hos oss!\n\nVisste du att Karlskrona är en av Sveriges mest solsäkra platser?",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T23:51:22+01:00"
+            },
+            "pages.information.gallery.0.imageAlt": {
+                "text": "Information, Bild 2",
+                "source": "Information, bild 2",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T23:51:22+01:00"
+            },
+            "pages.information.gallery.1.imageAlt": {
+                "text": "Information, Bild 3",
+                "source": "Information, bild 3",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T23:51:22+01:00"
+            },
+            "pages.information.gallery.2.imageAlt": {
+                "text": "Information, Bild 4",
+                "source": "Information, bild 4",
+                "status": "approved",
+                "by": "mattias (AI-utkast)",
+                "at": "2026-12-02T23:51:22+01:00"
+            }
+        }
+    },
+    "sidfot": {
+        "sv": {
+            "grupp": 2,
+            "rad": 4,
+            "post": {
+                "page": "information"
+            }
+        },
+        "en": {
+            "grupp": 2,
+            "rad": 4,
+            "post": {
+                "page": "information"
+            }
+        },
+        "de": {
+            "grupp": 2,
+            "rad": 4,
+            "post": {
+                "page": "information"
+            }
+        }
+    }
+}

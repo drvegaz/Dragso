@@ -393,7 +393,8 @@
                     }
                 ],
                 "label": "Planera en dag på Dragsö",
-                "page": "over-dagen"
+                "page": "over-dagen",
+                "rent": "Alla priser för uthyrning"
             },
             "onsite": {
                 "eyebrow": "Redan på ön?",
@@ -1014,10 +1015,6 @@
                         "href": "obokningsbara-platser"
                     },
                     {
-                        "label": "Platsstorlekar",
-                        "href": "platsstorlekar"
-                    },
-                    {
                         "label": "Kösystem på högsäsong",
                         "href": "kosystem-hogsasong"
                     },
@@ -1026,6 +1023,91 @@
                         "href": "priser-camping"
                     }
                 ]
+            },
+            "eyebrow": "Camping",
+            "heading": "Husvagnen vid havet, tre kilometer från stan.",
+            "intro": "Campingen går som ett U runt ön, på små fält, och de flesta platserna ligger nära havet. El ingår på alla husvagns- och husbilsplatser.",
+            "lediga": "Lediga platser",
+            "toc": {
+                "label": "På sidan",
+                "zones": "Zoner och priser",
+                "sizes": "Får ekipaget plats?",
+                "season": "För- och eftersäsong",
+                "more": "Mer om camping"
+            },
+            "zonesPart": {
+                "eyebrow": "Zoner och priser",
+                "title": "Välj zon efter läge. Zonen styr priset.",
+                "text": "Du väljer din egen plats på kartan när du bokar. Priset gäller per natt och varierar med säsongen.",
+                "priceLink": "Alla priser för camping",
+                "mapTitle": "Hitta på området",
+                "mapText": "Områdeskartan med alla zoner och platsnummer",
+                "mapImage": "assets/img/hero-on.jpg",
+                "mapImageAlt": "Dragsö från ovan med Karlskrona i bakgrunden",
+                "ledigaTitle": "Lediga platser",
+                "ledigaText": "Välj husvagn eller husbil och längd, se vad som är ledigt",
+                "redTag": "Går inte att förboka",
+                "helpTitle": "Svårt att välja? Ring oss.",
+                "helpText": "Vi hjälper dig hitta en plats som passar ekipaget och sällskapet."
+            },
+            "sizes": {
+                "eyebrow": "Platsstorlekar",
+                "title": "Får ditt ekipage plats?",
+                "text": "Platserna är olika stora, och det är du som gäst som ansvarar för att platsen räcker. Djupet ska räcka för husvagnen eller husbilen med drag, plus 2 m för bilen som står på tvären.",
+                "vagn": "Husvagn med drag 8 m",
+                "bil": "Bil 2 m",
+                "djup": "platsens djup minst 10 m",
+                "note": "Får ekipaget inte plats erbjuder vi en annan plats om det finns, och du betalar mellanskillnaden. Orange zon är för mindre ekipage.",
+                "pdf": "Ladda ner platsstorlekar (PDF)",
+                "searchTitle": "Sök på platsnummer"
+            },
+            "season": {
+                "eyebrow": "För- och eftersäsong",
+                "title": "Vår och höst på samma plats",
+                "text": "Ställ husvagnen på Dragsö hela våren eller hösten. Det är lugnare på ön, och fisket i skärgården är som bäst.",
+                "cards": [
+                    {
+                        "label": "Försäsong 2027",
+                        "dates": "24/3–19/6",
+                        "price": "8 000 kr"
+                    },
+                    {
+                        "label": "Eftersäsong 2027",
+                        "dates": "21/8–11/10",
+                        "price": "6 000 kr"
+                    }
+                ],
+                "note": "Gäller grön och blå zon. El tillkommer med 3,50 kr/kWh (pris 2026).",
+                "warnTitle": "Förtältet på försäsongen.",
+                "warnText": "Sedan 2022 får du inte ha golv, presenningar, plast eller mattor i förtältet under försäsongen.",
+                "image": "assets/img/sidor/for-eftersasong/01.jpg",
+                "imageAlt": "Husvagn med förtält bland gröna träd",
+                "bookTitle": "Så bokar du",
+                "bookText": "De här platserna kan du förboka online:",
+                "ranges": [
+                    {
+                        "range": "101–153",
+                        "except": ""
+                    },
+                    {
+                        "range": "301–341",
+                        "except": ""
+                    },
+                    {
+                        "range": "401–430",
+                        "except": "utom 409, 419, 429"
+                    },
+                    {
+                        "range": "501–544",
+                        "except": "utom 505, 528"
+                    }
+                ],
+                "other": "Övriga platser för för- och eftersäsong bokar du genom att kontakta receptionen.",
+                "cta": "Boka säsongsplats online"
+            },
+            "moreToggle": {
+                "open": "Läs mer om campingen",
+                "close": "Fäll ihop"
             }
         },
         "aktiviteter": {
@@ -1236,8 +1318,9 @@
             },
             "book": {
                 "title": "Hyr i receptionen eller boka i förväg",
-                "text": "Kajak, kanot, SUP, cykel och trampbåt kan förhandsbokas. Motorbåten bokas senast dagen innan. Friskvårdsbidraget fungerar via Epassi och liknande appar.",
-                "sub": "Planera en dag"
+                "text": "Hel dag på kajak, kanot, SUP, trampbåt och cykel kan förbokas. Några timmar hyr du i receptionen, i mån av plats. Motorbåt och havskajak bokas senast dagen innan. Friskvårdsbidraget fungerar via Epassi och Benefits.",
+                "sub": "Planera en dag",
+                "rent": "Se allt du kan hyra"
             },
             "all": {
                 "title": "Allt att göra på Dragsö",
@@ -1524,6 +1607,14 @@
                     {
                         "title": "När vi inte svarar",
                         "body": "Vi gör allt för att hjälpa dig så fort som möjligt. Svarar vi inte i telefon, prova igen lite senare eller lämna ett meddelande. Ha gärna fakturanumret till hands när du hör av dig.\n\nSista utlämning av golfklubbor sker en timme innan receptionen stänger."
+                    },
+                    {
+                        "title": "Vill ni visa eller sälja en produkt till oss?",
+                        "body": "Vi på Dragsö Bad och Camping AB har som policy att inte beställa eller ingå något avtal via telefon.\nOm ni vill visa oss er produkt, så kan ni enbart skicka information via post eller e-post, så kontaktar vi er vid intresse.\nFöretag som säljer söktjänster på internet, omber vi att inte kontakta oss för vi arbetar enbart på Google.\nFöretag som arbetar med sökoptimering undanber vi också att kontakta oss eftersom vi arbetar med detta själva.\n\nAnsvarig inköpare samt webb\nAndreas Berg\nandreas.berg@dragso.se"
+                    },
+                    {
+                        "title": "Annonsera hos oss",
+                        "body": "Det finns många sätt att synas på vår anläggning som företag. Allt från att vara synlig på hemsidan till att sätta upp affischer på anläggningen.\n\nKontakta Andreas Berg för mer information:\nandreas.berg@dragso.se"
                     }
                 ],
                 "links": [
@@ -1538,10 +1629,6 @@
                     {
                         "label": "Jobba hos oss",
                         "href": "jobba-hos-oss"
-                    },
-                    {
-                        "label": "Försäljare",
-                        "href": "forsaljare"
                     },
                     {
                         "label": "Konferens",
@@ -2958,6 +3045,60 @@
                         ]
                     ],
                     "note": "Grupper över 20 personer får paketpris. Är ni 15 eller fler, ring gärna och boka på 0455-153 54.\n\nPassa på att också prova biljardgolfen, kombinerad med minigolf."
+                },
+                {
+                    "id": "a159280b",
+                    "title": "Biljardgolf",
+                    "body": "Utmana familj eller vänner\npå Biljardgolf!\n18 banor med olika\nsvårighetsgrader!\nBanorna spelas med olika bollar\nsom har varierade egenskaper.\n\nBiljardgolfen är öppen. Välkomna!\n\nBiljardgolf är en miniatyr av en golfbana i ståhöjd som man spelar med biljardkö.\n\nBanan har 18 hål med olika hinder från bana till bana.",
+                    "image": "assets/img/sidor/biljardgolf/01.jpg",
+                    "imageAlt": "Biljardgolf, bild 1"
+                },
+                {
+                    "id": "afcb2f62-p",
+                    "type": "pris",
+                    "title": "Pris biljardgolf",
+                    "rows": [
+                        [
+                            "Vuxna och barn från 12 år",
+                            "70 kr"
+                        ],
+                        [
+                            "Barn under 12 år",
+                            "50 kr"
+                        ],
+                        [
+                            "Kombo med äventyrsminigolf, barn / vuxen",
+                            "100 kr / 130 kr"
+                        ]
+                    ],
+                    "note": "Grupper över 20 personer får paketpris. Är ni 15 eller fler, ring gärna och boka på 0455-153 54."
+                },
+                {
+                    "id": "a8002f9f",
+                    "title": "Shuffleboard, dart och beer pong",
+                    "body": "Välkomna till Havsvikens underbara terrass!\n\nHavsvikens restaurangs terrass erbjuder en härlig miljö precis vi Dragsös stora badplats.\nHär kan ni spela Shuffleboard, Dart och Beer Pong som aktiviteter.\nHär kan ni även köpa mat eller lättare tilltugg både från Restaurangen och Beach Loungen.\nHavsvikens Restaurang har fullständiga rättigheter även på Terrassen.",
+                    "image": "assets/img/shuffleboard.jpg",
+                    "imageAlt": "Shuffleboard, bild 1"
+                },
+                {
+                    "id": "aaa6ded3-p",
+                    "type": "pris",
+                    "title": "Priser shuffleboard, dart och beer pong",
+                    "rows": [
+                        [
+                            "Shuffleboard, 55 minuter (per bana)",
+                            "295 kr"
+                        ],
+                        [
+                            "Dart, 55 minuter",
+                            "100 kr"
+                        ],
+                        [
+                            "Beer pong, 55 minuter",
+                            "100 kr"
+                        ]
+                    ],
+                    "note": "Förbokas i hela timmar hos Restaurang Havsviken: 0733-777 670, info@havsviken.se."
                 }
             ],
             "gallery": [
@@ -3709,7 +3850,7 @@
                     },
                     {
                         "page": "uthyrning",
-                        "label": "Boka bastuflotte eller båt i förväg"
+                        "label": "Motorbåt och havskajak: boka senast dagen innan"
                     },
                     {
                         "page": "vanliga-fragor"
@@ -3773,6 +3914,11 @@
                     "id": "ae1c2c17",
                     "title": "Vid bokning",
                     "body": "Vid bokning utfärdas i regel en bokningsbekräftelse som sändes till gästen via e-post, alternativt post om e-post saknas.\nOm ni inte har mottagit bokningsbekräftelsen eller fakturan måste detta meddelas snarast.\nFör att bokningen skall gälla krävs att anmälningsavgift jämte bokningsavgift och eventuellt avbeställningsskydd inbetalats senast 14 dagar efter bokningen gjorts. Anmälningsavgiften är 30% av totalbeloppet dock lägst 500 kronor. Är det totala värdet av bokningen lägre, skall hela beloppet inbetalas.\nSenast 30 dagar innan ankomst skall slutlikvid erläggas för hela bokningen. Bokning närmre än 30 dagar innan ankomst skall betalas till fullo direkt vid bokningstillfället och avbeställningsskydd kan ej läggas till i efterhand. Bokningsavgift tillkommer med 80:- eller 40:- om man bokar via vår online-bokning.\n\nVid avbokning:\nAvbeställningsskyddet gäller per enhet och kostar 250:- eller 200:- om man bokar via vår online-bokning och gäller vid sjukdom/olycksfall fram till dagen innan ankomst senast klockan 13:00. Återbetalning sker mot uppvisande av läkarintyg med avdrag för avbeställningsskydd och expeditionsavgift. Avbokning med avbeställningsskydd återbetalas med avdrag om avbokning sker senast 15 dagar innan ankomst utan krav på läkarintyg (avdrag vid online-bokning 490:- annars 580:-). Vid påbörjad vistelse sker ingen återbetalning. Sker ingen avbeställning och det bokade objektet inte tas i anspråk av gästen har campingplatsen rätt att tillgodoräkna sig den totala inbetalningen för bokningen och objektet kan nyttjas av anläggningen till annan kund. Sent bokat, ej betalt objekt hålles för kunden såvitt annat inte avtalats, till klockan 18.00 tillträdesdagen.\nAvbokning sker skriftligt via formuläret https://www.dragso.se/avbokning/\nHar du inget avbeställningsskydd gäller ingen återbetalning."
+                },
+                {
+                    "id": "ab8605f0",
+                    "title": "Avbokningsregler:",
+                    "body": "Vid avbokning:\nAvbeställningsskydd kostar 250:- eller 200:- om man bokar via vår online-bokning och gäller vid sjukdom/olycksfall fram till dagen innan ankomst. Återbetalning sker mot uppvisande av läkarintyg med avdrag för avbeställningsskydd och expeditionsavgift. Avbokning med avbeställningsskydd återbetalas med avdrag om avbokning sker senast 15 dagar innan ankomst utan krav på läkarintyg (avdrag vid online-bokning 490:- annars 580:-). Vid påbörjad vistelse sker ingen återbetalning.\nHar du inget avbeställningsskydd gäller ingen återbetalning."
                 },
                 {
                     "id": "a275d8f9",
@@ -4278,8 +4424,415 @@
                 }
             ],
             "template": "upplevelse",
-            "eyebrow": "",
-            "lead": ""
+            "eyebrow": "Uthyrning",
+            "lead": "Kajak, havskajak, kanot, SUP, trampbåt, motorbåt, cykel och bastuflotte. Allt hyrs i receptionen, både för dig som bor här och för dig som kommer över dagen.",
+            "heading": "Hyr det du behöver för dagen.",
+            "cta": "Se alla priser",
+            "heroImage": "assets/img/sidor/uthyrning/kajaker-fjarden.jpg",
+            "heroAlt": "Kajaker på fjärden",
+            "badge": {
+                "price": "90 kr",
+                "name": "Kajak eller kanot",
+                "note": "per timme, heldag 300 kr"
+            },
+            "fakta": [
+                {
+                    "label": "Hyr i timmar",
+                    "title": "Kom till receptionen",
+                    "text": "I mån av plats, ingen förbokning"
+                },
+                {
+                    "label": "Hyr hel dag",
+                    "title": "Kan förbokas",
+                    "text": "Kajak, kanot, SUP, trampbåt och cykel"
+                },
+                {
+                    "label": "Motorbåt",
+                    "title": "Boka senast dagen innan",
+                    "text": "Gäller även havskajak"
+                },
+                {
+                    "label": "Friskvård",
+                    "title": "Betala med bidraget",
+                    "text": "Via Epassi och Benefits"
+                }
+            ],
+            "list": {
+                "title": "Allt du kan hyra",
+                "text": "Tryck på en rad för att läsa mer och se alla priser.",
+                "filters": {
+                    "alla": "Allt",
+                    "paddla": "Paddla",
+                    "bat": "Båtar och flotte",
+                    "land": "Cykel"
+                },
+                "cols": [
+                    "Utrustning",
+                    "Personer",
+                    "Kort tid",
+                    "Heldag",
+                    "Boka"
+                ],
+                "know": "Bra att veta",
+                "note": "Flytväst ingår i allt du hyr på vattnet.",
+                "items": [
+                    {
+                        "id": "kajak",
+                        "kat": "paddla",
+                        "page": "kajak",
+                        "bokaTyp": "ja",
+                        "name": "Kajak",
+                        "text": "Sit on top, singel eller duo",
+                        "pers": "1–2",
+                        "kort": "90 kr/tim",
+                        "heldag": "300 kr",
+                        "boka": "Heldag kan förbokas",
+                        "om": "Sit on top-kajaker som är lätta att kliva i och ur, även för nybörjare. Singel eller duo. Kajakerna ligger vid den stora badstranden vid entrén.",
+                        "punkter": [
+                            "Heldag kan förbokas. Timhyra: kom till receptionen när du vill paddla, i mån av plats.",
+                            "Flytväst och paddel ingår. Sjökort om du vill."
+                        ],
+                        "priser": [
+                            [
+                                "Singel, per timme",
+                                "90 kr"
+                            ],
+                            [
+                                "Singel, heldag",
+                                "300 kr"
+                            ],
+                            [
+                                "Duo, per timme",
+                                "130 kr"
+                            ],
+                            [
+                                "Duo, heldag",
+                                "400 kr"
+                            ]
+                        ],
+                        "knapp": "Förboka heldag"
+                    },
+                    {
+                        "id": "havskajak",
+                        "kat": "paddla",
+                        "page": "",
+                        "bokaTyp": "maste",
+                        "name": "Havskajak",
+                        "text": "Singel, för längre turer",
+                        "pers": "1",
+                        "kort": "–",
+                        "heldag": "från 350 kr",
+                        "boka": "Senast dagen innan",
+                        "om": "Havskajak för dig som vill paddla längre ut i skärgården.",
+                        "punkter": [
+                            "Bokas senast dagen innan.",
+                            "Flytväst och paddel ingår. Sjökort om du vill."
+                        ],
+                        "priser": [
+                            [
+                                "Heldag",
+                                "från 350 kr"
+                            ]
+                        ],
+                        "knapp": "Boka havskajak"
+                    },
+                    {
+                        "id": "kanot",
+                        "kat": "paddla",
+                        "page": "kanot",
+                        "bokaTyp": "ja",
+                        "name": "Kanot",
+                        "text": "Linder-kanot",
+                        "pers": "3 vuxna, eller 2 vuxna och 2 barn",
+                        "kort": "90 kr/tim",
+                        "heldag": "300 kr",
+                        "boka": "Heldag kan förbokas",
+                        "om": "Fem Linder-kanoter för en lugn tur längs stränderna. Kanoterna ligger vid den stora badstranden vid entrén.",
+                        "punkter": [
+                            "Heldag kan förbokas. Timhyra: kom till receptionen, i mån av plats.",
+                            "Flytvästar och paddlar ingår. Sjökort om du vill."
+                        ],
+                        "priser": [
+                            [
+                                "Per timme",
+                                "90 kr"
+                            ],
+                            [
+                                "Heldag",
+                                "300 kr"
+                            ]
+                        ],
+                        "knapp": "Förboka heldag"
+                    },
+                    {
+                        "id": "sup",
+                        "kat": "paddla",
+                        "page": "sup",
+                        "bokaTyp": "ja",
+                        "name": "SUP",
+                        "text": "Fast eller uppblåsbar bräda",
+                        "pers": "1",
+                        "kort": "125 kr/tim",
+                        "heldag": "350 kr",
+                        "boka": "Heldag kan förbokas",
+                        "om": "Stå upp och paddla från badstranden. Välj fast eller uppblåsbar bräda. Brädorna ligger vid den stora badstranden vid entrén.",
+                        "punkter": [
+                            "Heldag kan förbokas. Timhyra: kom till receptionen, i mån av plats.",
+                            "Flytväst och SUP-paddel ingår."
+                        ],
+                        "priser": [
+                            [
+                                "Per timme",
+                                "125 kr"
+                            ],
+                            [
+                                "Heldag",
+                                "350 kr"
+                            ]
+                        ],
+                        "knapp": "Förboka heldag"
+                    },
+                    {
+                        "id": "trampbat",
+                        "kat": "bat",
+                        "page": "trampbat",
+                        "bokaTyp": "ja",
+                        "name": "Trampbåt",
+                        "text": "För familjen, lugnt tempo",
+                        "pers": "högst 4",
+                        "kort": "350 kr/tim",
+                        "heldag": "800 kr",
+                        "boka": "Heldag kan förbokas",
+                        "om": "Trampbåt för upp till fyra personer. Tre båtar ligger vid den stora badplatsen vid entrén och två på stora bryggan i Borgmästarefjärden.",
+                        "punkter": [
+                            "Heldag kan förbokas. Kortare tid: kom till receptionen.",
+                            "Flytvästar och sjökort ingår."
+                        ],
+                        "priser": [
+                            [
+                                "1 timme",
+                                "350 kr"
+                            ],
+                            [
+                                "2 timmar",
+                                "550 kr"
+                            ],
+                            [
+                                "4 timmar",
+                                "680 kr"
+                            ],
+                            [
+                                "Heldag",
+                                "800 kr"
+                            ]
+                        ],
+                        "knapp": "Förboka heldag"
+                    },
+                    {
+                        "id": "vattencykel",
+                        "kat": "bat",
+                        "page": "vattencykel",
+                        "bokaTyp": "nej",
+                        "name": "Vattencykel",
+                        "text": "Singel eller duo",
+                        "pers": "1–2",
+                        "kort": "150 kr/tim",
+                        "heldag": "–",
+                        "boka": "Fråga i receptionen",
+                        "om": "Vattencykel för en eller två, nya sedan 2024. Finns vid den stora badplatsen vid entrén och på stora bryggan i Borgmästarefjärden.",
+                        "punkter": [
+                            "Hyrs per timme. Fråga i receptionen.",
+                            "Flytvästar ingår."
+                        ],
+                        "priser": [
+                            [
+                                "Singel, per timme",
+                                "150 kr"
+                            ],
+                            [
+                                "Duo, per timme",
+                                "250 kr"
+                            ]
+                        ],
+                        "knapp": "Ring receptionen"
+                    },
+                    {
+                        "id": "motorbat",
+                        "kat": "bat",
+                        "page": "motorbat",
+                        "bokaTyp": "maste",
+                        "name": "Motorbåt",
+                        "text": "Master 500, 30–50 hk",
+                        "pers": "3 rekommenderas",
+                        "kort": "–",
+                        "heldag": "1 390–2 230 kr",
+                        "boka": "Senast dagen innan",
+                        "om": "Egen båt i skärgården för dagen, också för sportfiske. Utlämning 08:15–10:00 och inlämning före 18:00 på sommaren.",
+                        "punkter": [
+                            "Bokas senast dagen innan.",
+                            "Master 500 på 30 och 40–50 hk hyrs bara ut till incheckade gäster.",
+                            "Bensinen ingår inte: du betalar för det du gör av med.",
+                            "Sjökort, flytvästar och ankare ingår.",
+                            "Båtarna är inte försäkrade. Du fyller i en kreditkortsfullmakt när båten lämnas ut."
+                        ],
+                        "priser": [
+                            [
+                                "Master 500 Pro, 50 hk",
+                                "2 230 kr"
+                            ],
+                            [
+                                "Master 500, 40–50 hk, bara gäster",
+                                "1 630 kr"
+                            ],
+                            [
+                                "Master 500, 30 hk, bara gäster",
+                                "1 390 kr"
+                            ]
+                        ],
+                        "knapp": "Boka motorbåt",
+                        "sidtext": "Mer om motorbåtarna"
+                    },
+                    {
+                        "id": "bastuflotte",
+                        "kat": "bat",
+                        "page": "bastuflotte",
+                        "bokaTyp": "ja",
+                        "name": "Bastuflotte",
+                        "text": "Bastu och badtunna på vattnet",
+                        "pers": "upp till 11",
+                        "kort": "2 800 kr / 3 tim",
+                        "heldag": "6 000 kr",
+                        "boka": "Förbokas",
+                        "om": "Vedeldad bastu och badtunna ute på vattnet, året runt. Hela flotten är er.",
+                        "punkter": [
+                            "För sällskap upp till 11 personer.",
+                            "Bokningsbar året runt. 1 maj–31 augusti bokar du på nätet."
+                        ],
+                        "priser": [
+                            [
+                                "3 timmar",
+                                "2 800 kr"
+                            ],
+                            [
+                                "4 timmar",
+                                "3 200 kr"
+                            ],
+                            [
+                                "Heldag 09:00–21:00",
+                                "6 000 kr"
+                            ]
+                        ],
+                        "knapp": "Boka bastuflotten",
+                        "sidtext": "Bilder och mer på egen sida"
+                    },
+                    {
+                        "id": "cykel",
+                        "kat": "land",
+                        "page": "cykel",
+                        "bokaTyp": "ja",
+                        "name": "Cykel",
+                        "text": "Monark med korg och pakethållare",
+                        "pers": "1",
+                        "kort": "100 kr / 4 tim",
+                        "heldag": "150 kr",
+                        "boka": "Heldag kan förbokas",
+                        "om": "Monark-cyklar med korg fram och pakethållare, för en tur runt ön eller in till Karlskrona. Det går en cykelväg hela vägen, cirka 3 km till centrum.",
+                        "punkter": [
+                            "Heldag kan förbokas. 4 timmar: kom till receptionen, i mån av plats."
+                        ],
+                        "priser": [
+                            [
+                                "4 timmar",
+                                "100 kr"
+                            ],
+                            [
+                                "Heldag",
+                                "150 kr"
+                            ]
+                        ],
+                        "knapp": "Förboka heldag"
+                    }
+                ]
+            },
+            "steps": {
+                "eyebrow": "Så går det till",
+                "title": "Tre steg från receptionen till vattnet",
+                "items": [
+                    {
+                        "name": "Boka eller kom förbi",
+                        "text": "Hel dag kan du förboka på telefon eller mejl. Vill du hyra några timmar kommer du till receptionen. Motorbåt och havskajak bokas senast dagen innan."
+                    },
+                    {
+                        "name": "Hämta i receptionen",
+                        "text": "Betala i receptionen. Kajaker, kanoter, SUP:ar och trampbåtar ligger vid stora badstranden vid entrén. Hyr du motorbåt fyller du i en kreditkortsfullmakt."
+                    },
+                    {
+                        "name": "Lämna tillbaka",
+                        "text": "Lämna allt där du hämtade det. Motorbåten lämnas före 18:00 på sommaren."
+                    }
+                ]
+            },
+            "boat": {
+                "eyebrow": "Motorbåt och fiske",
+                "title": "Egen båt i skärgården. Bra att veta innan du åker.",
+                "text": "Master 500 och Master 500 Pro, 30 till 50 hk, 1 390–2 230 kr för dagen. Bensin tillkommer. Utlämning 08:15–10:00 och inlämning före 18:00 på sommaren.",
+                "image": "assets/img/sidor/gaddsafari/02.jpg",
+                "imageAlt": "Två fiskare med en stor gädda",
+                "points": [
+                    {
+                        "title": "Båtarna är inte försäkrade.",
+                        "text": "Skada på båten betalar du själv, enligt offert från marinan. Du fyller i en kreditkortsfullmakt när båten lämnas ut."
+                    },
+                    {
+                        "title": "Tre personer per båt.",
+                        "text": "Med fler blir båten för tung för att plana, och det tar för lång tid att komma ut. Fiskepaketen är för tre personer; en extra person kostar extra och meddelas senast vid ankomst."
+                    },
+                    {
+                        "title": "Catch and release.",
+                        "text": "En gädda per person och båt får tas upp, mellan 40 och 75 cm. Rovfiske leder till att du avvisas från båten utan återbetalning."
+                    }
+                ],
+                "label": "Läs alla fiske- och båtregler"
+            },
+            "sauna": {
+                "meta": "Året runt · upp till 11 pers · från 3 timmar",
+                "title": "Hyr hela bastuflotten",
+                "text": "Vedeldad bastu och badtunna ute på vattnet, för sällskap och firanden. Från 2 800 kr.",
+                "label": "Läs mer om bastuflotten",
+                "image": "assets/img/sidor/bastuflotte/01.jpg",
+                "imageAlt": "Bastuflotten med badtunna"
+            },
+            "faq": {
+                "eyebrow": "Vanliga frågor",
+                "title": "Om att hyra",
+                "label": "Alla vanliga frågor",
+                "items": [
+                    {
+                        "q": "Kan jag hyra utan att bo på Dragsö?",
+                        "a": "Ja, nästan allt. Motorbåtarna Master 500 på 30 och 40–50 hk hyrs bara ut till incheckade gäster. Skärgårdsbåten från stan kostar 32 kr på sommaren."
+                    },
+                    {
+                        "q": "Kan jag boka i förväg?",
+                        "a": "Heldag på kajak, kanot, SUP, trampbåt och cykel kan förbokas. Vill du hyra några timmar kommer du till receptionen, i mån av plats. Motorbåt och havskajak bokas senast dagen innan."
+                    },
+                    {
+                        "q": "Ingår flytväst?",
+                        "a": "Ja, i allt du hyr på vattnet. Sjökort ingår om du vill."
+                    },
+                    {
+                        "q": "Kan jag betala med friskvårdsbidraget?",
+                        "a": "Ja, via Epassi och Benefits. Det gäller bland annat paddling, cykel och motorbåt."
+                    },
+                    {
+                        "q": "Vad händer om något går sönder?",
+                        "a": "Båtarna är inte försäkrade. Skada på båt eller motor betalar du själv, enligt offert från marinan. Därför fyller alla som hyr motorbåt i en kreditkortsfullmakt."
+                    }
+                ]
+            },
+            "contact": {
+                "title": "Vill du boka något i förväg?",
+                "text": "Ring eller mejla receptionen, så lägger vi undan det till dig."
+            }
         },
         "cykel": {
             "title": "Cykel",
@@ -4395,15 +4948,20 @@
             "imageAlt": "Obokningsbara platser, bild 1",
             "sections": [
                 {
-                    "id": "ab9cfece",
-                    "title": "",
-                    "body": "Priser camping"
-                },
-                {
                     "id": "ae8e2512-t",
                     "type": "text",
                     "title": "Information om obokningsbara platser",
                     "body": "För att alla ska få chansen att besöka oss, också utan förbokad plats, har vi obokningsbara platser. Du kan bara få en obokningsbar plats när du är på plats, och i mån av tillgång.\n\nPlatserna i röd zon är obokningsbara (med delvis undantag för midsommar). Där väljer du själv hur länge du vill stanna, och de går inte att förhandsboka.\n\nFörhandsbokar du till exempel tre nätter på en bokningsbar plats är du garanterad en viss plats de nätterna. Vill du sedan stanna längre än det gick att boka, säg det vid ankomst. Finns det lediga obokningsbara platser kan du byta direkt. Annars skriver vi upp dig på vår el-kölista, och dagen efter delar vi ut de platser som blivit lediga, i turordning."
+                },
+                {
+                    "id": "a4623880",
+                    "title": "Kösystem",
+                    "body": "Vill ni besöka oss en längre tid fast det går inte att boka hela vistelsen på samma plats? Då har vi lösningen för er här! Dragsö Camping erbjuder nämligen både bokningsbara och obokningsbara platser. Våra rekommendationer om ni inte har bokat är att komma hit runt klockan 13:00 eftersom utcheckning pågår fram till dess. Vid eventuell väntetid är detta ett perfekt tillfälle att ta en fika!"
+                },
+                {
+                    "id": "abafda18",
+                    "title": "Kösystem högsäsong",
+                    "body": "Under högsäsong är campingen ofta fullbelagd men för att alla ska ha chansen att besöka oss även när man inte har bokat så har vi obokningsbar platser.\nVi har två olika kösystem som vi tillämpar. En för de som övernattat utan el och/eller som har en plats bokad för färre antal dagar än planerad längd på sin vistelse. Den andra kön är för gäster som står och väntar på att få komma in utanför campingen.\n\nObservera att man inte kan sätta upp sig på kölistan innan man är på campingen!\nViktigt är att man är kontaktbar på det telefonnummer man angett i kölistan. När det blir er tur och ingen svarar går platsen vidare automatiskt.\n\nDrömmen om sommaren upplevs hos oss!\n\nVisste du att Karlskrona är en av Sveriges mest solsäkra platser?"
                 },
                 {
                     "id": "ae8e2512-p",
@@ -5274,6 +5832,13 @@
                     "body": "För barn 3–7 år. Gratis för alla incheckade gäster, annars 20 kr.\n\nUbbe och Smillas bilder har försvunnit! Kan ni hitta alla borttappade bilder som finns gömda runt om på ön och lösa mysteriet?\n\nKartan hjälper er på vägen, och vid varje ledtråd väntar också en utmaning.\n\nHittar ni alla de borttappade bilderna får ni ta del av skatten! Välkomna till receptionen.",
                     "image": "assets/img/sidor/skattjakt/ubbe-och-smillas-skattmysterium.jpg",
                     "imageAlt": "Karta över Dragsö med Ubbe och Smilla: skattmysteriet för barn 3–7 år"
+                },
+                {
+                    "id": "a12f5eb2",
+                    "title": "The return of Captain Grim",
+                    "body": "For hundreds of years, Captain Grim’s treasure has lain hidden on Dragsö.\nBut no one knew that the treasure concealed an ancient secret…\n\nIt is said that every year, when the autumn fog rolls in over Karlskrona\nand Halloweek arrives, the old curse awakens.\n\nJust as darkness falls, the deep blast of a ship’s horn echoes across the sea.\n\nOut of the mist, Captain Grim’s two black pirate ships sail forth, silent as shadows. Their sails flutter even though the wind is still, and Grim’s old pirate crew paces along the railings. At the bow of the largest ship stands Captain Grim himself.\n\nHis long black beard has turned silver-grey from the sea mist, his gold\nrings gleam in the moonlight, and the scar across his eye glows a faint green. No one knows if he is alive or a ghost, but his dark laughter can be heard across the entire island.\n\n“My treasure remains hidden…\nBut no one shall take it without first proving their courage!”\n\nDuring Halloweek, Captain Grim scatters new secret symbols across Dragsö. Mysterious letters, strange marks, and enigmatic clues appear where no one has seen them before.\n\nBut the night is also full of danger…\n\nGrim’s ghost pirates patrol the island with flickering lanterns, searching for anyone daring enough to challenge their captain. If you hear the rattling of their sabers or see a faint green light among the trees, you must be brave and press on. Captain Grim has promised that whoever manages to find all the secret signs before sunrise will get to open the magical treasure chest once more.\n\nBut anyone who gives up will have to wait until the next Halloweek for the chance to return. So gather your courage, keep your eyes open, and follow the clues through the fog. Perhaps you will be the treasure hunters who manage to break Captain Grim’s curse and find his legendary treasure.\n\nThe Halloweek adventure begins now… if you dare!",
+                    "image": "assets/img/sidor/returnofgrim/01.jpg",
+                    "imageAlt": "Return of Grim, bild 1"
                 }
             ],
             "gallery": [],
@@ -5328,6 +5893,45 @@
                     "id": "affc85d7",
                     "title": "Campingzoner",
                     "body": "Dragsö Camping erbjuder fem olika zoner: orange, grön, blå, lila och röd zon.\n\nVarför zoner? Jo, för att hjälpa våra gäster att välja plats utifrån storlek, pris,\nläge och avstånd till havet eller servicehus.\n\nSvårt att välja? Du är alltid välkommen att höra av dig till oss för tips på telefon 0455-15354 eller e-post info@dragso.se så hälper vi er med att ni får rätt plats.\n\nDen gröna zonen är uppdelad på två olika områden. Den ena ligger belägen på sydöstra delen av ön, nära receptionen. Den andra delen är belägen på nordöstra sidan av ön.\nDen blå zonen finns utspridd över hela ön och dessa platser ligger närmare till servicehus eller har större ytor. Lila zon finner ni huvudsakligen på västra delen av ön och dessa platser ligger antingen direkt intill vattnet eller med fin havsutsikt. Nytt för säsong 2026 är att det nu även finns en lila zon direkt vid vattnet på den populära östra sidan av ön. De lila platserna är även de bokningsbara på förhand!\n\nDen röda zonen har direktkontakt med havet och dessa platser går inte att förhandsboka utan kan endast erhållas vid ankomst till Dragsö.\nOrange zon omfattar mindre platser avsedda för mindre husvagnar eller husbilar.\n\nFör närvarande erbjuder vi förhandsbokning på samtliga platser utom röd zon.\n\nDen röda zonen som ej går att förhandsboka kallar vi obokningsbara platser. Obokningsbara platser kan endast erhållas vid byte och i mån av ledighet vid ankomst eller under er vistelse. Läs mer om våra obokningsbara platser här.\n\nSveriges soligaste stad!\n\nKarlskrona har blivit utnämnd till Sveriges soligaste stad ett flertal gånger!"
+                },
+                {
+                    "id": "a28bbe71",
+                    "title": "Hållbarhet och miljöpolicy",
+                    "body": "Dragsö Camping skall vara en campingplats och stugby där hållbarhet och långsiktighet är ledord.\nHållbarheten på Dragsö står på fyra ben. Social, miljömässig, ekonomisk och strukturell.",
+                    "image": "assets/img/sidor/friskvard/02.jpg",
+                    "imageAlt": "Hållbarhet, bild 1"
+                },
+                {
+                    "id": "ad48bb10",
+                    "title": "Social",
+                    "body": "Vi ska vara ett företag med stark förankring i Karlskrona, Blekinge och i södra Sverige. Vi jobbar aktivt med att främja lokala aktiviteter, lokala leverantörer, lokal kultur och övriga lokala företag.\nVi har kollegor i besöksnäringsbranschen och vi stöttar varandra. Vi är inte konkurrenter.\nDragsö följer minst gällande kollektivavtal och vi har som mål att endast anställa personal som bor i närområdet. Vi ger alltid åretrunt-personal tillsvidareanställning och säsongspersonal tydlig anställning genom kollektivavtal.\nVi arbetar systematiskt och aktivt med vår arbetsmiljö enligt arbetsmiljöverkets regler.\nPersonalen på Dragsö har personalförmåner på Campingen samt friskvårdsbidrag."
+                },
+                {
+                    "id": "a90615bb",
+                    "title": "Miljö",
+                    "body": "Vår vision är att ledningen av företaget, såväl personalen som gästerna har en positiv inställning till en aktiv miljövård. Vi ska ständigt förbättra verksamhetens miljö- och klimatarbete.\nVi skall alltid minst uppfylla alla krav som lagstiftningen ställer. Vi brinner för miljön och vill visa att en miljöinriktad camping inte innebär en märkbar minskning av komfort eller service.\nVi skall spara på resurserna såsom vatten och elanvändning men även på naturresurserna inom vår omgivning. Dragsö Camping använder endast kommunalt vatten och avlopp samt ”grön” el som levereras av den lookala energibolaget Affärsverken AB\nVi skall såvitt möjligt använda endast ofarliga kemikalier. Användningen av dessa skall begränsas till lägsta nödvändiga nivå.\nAvfallsmängderna skall begränsas till minsta möjliga mängd. Detta innebär en konsekvent användning av återanvändning, källsortering och återvinningsbara resurser.\nVi skall i första hand välja lokala leverantörer som arbetar i överensstämmelse med vår miljöpolicy. Vår personal skall utbildas enligt policyn. Vi följer VISITAS etiska regler i alla personalfrågor.\nOmrådets natur- och kulturvärden ska tas tillvara för att bidra till den lokala prägeln. Syftet ska vara att främja vårt samhälle och att bevara våra kulturvärden."
+                },
+                {
+                    "id": "a4a4049f",
+                    "title": "Ekonomi",
+                    "body": "Vi strävar efter att vara ett ekonomiskt hållbart företag som även klarar ekonomiska kristider. Omfattning och prissättning av våra tjänster, investeringar och inköpta tjänster ska utformas så att företaget livnär oss som driver och arbetar på anläggningen."
+                },
+                {
+                    "id": "a5540eb7",
+                    "title": "Strukturell",
+                    "body": "Dragsös omedelbara närhet till MarinB, broförbindelser samt möjlig framtida havshöjning gör verksamheten på Dragsö sårbar.\nMed anledning av Dragsö Campings utsatta läge ska vår verksamhet bedrivas på flera ställen i händelse av ofred eller miljöförändringar."
+                },
+                {
+                    "id": "ab7bd082",
+                    "title": "Övrigt",
+                    "body": "Vi har rutiner och egenkontrollplaner för att mäta och övervaka våra målsättningar. Vår miljöpolicy skall publiceras. Den skall ständigt utvecklas och organiseras. Dessutom skall vi förmedla våra miljömål till gästerna och hjälpa dem att förverkliga ansträngningarna att påverka miljön så litet som möjligt."
+                },
+                {
+                    "id": "adaf7006",
+                    "title": "Fototävling",
+                    "body": "Fototävling!\n\nHar du tagit ett eller flera foton från Dragsö i sommar? Vi drar nu igång en tävling med många vinnare! Skicka in det bästa fotot ni tagit här på Dragsö så har ni en chans att vinna ett presentkort för två personer till vår äventyrsminigolf. Presentkortet är förstås giltigt över hela nästa säsong. Kriterier för fotot är att motivet skall vara på något du förknippar med Dragsö. Bilder som skickas in och som vi planerar att använda oss av i sociala medier eller annan marknadsföring ger dig ett presentkort för två som vinst. Övriga bilder kommer att raderas men alla kommer uppskattas av oss, så skicka in dina bilder i hög kvalitet och gärna på mer ovanliga motiv. Vi här på Dragsö ser fram emot att se era foton! Maila din bild till foto@dragso.se för att delta i tävlingen.",
+                    "image": "assets/img/brygga.jpg",
+                    "imageAlt": "Fototävling, bild 1"
                 }
             ],
             "gallery": [
@@ -5919,8 +6523,8 @@
                 }
             },
             "rent": {
-                "title": "Hyr kajak, SUP eller båt",
-                "text": "Fråga i receptionen eller boka här",
+                "title": "Hyr kajak, SUP eller cykel",
+                "text": "Kom till receptionen. Hel dag kan förbokas. Se alla priser.",
                 "page": "uthyrning",
                 "image": "assets/img/kajaker.jpg",
                 "imageAlt": ""
@@ -5931,6 +6535,12 @@
             "help": {
                 "title": "Behöver du hjälp?",
                 "text": "Receptionen svarar under öppettiderna."
+            },
+            "wifi": {
+                "title": "Wifi",
+                "label": "Nätverk",
+                "network": "Cloud Dragso FREE",
+                "text": "Gratis och öppet, cirka 10/10 Mbit/s. Det täcker cirka 95 % av området, och hastigheten kan variera med platsen. Räcker det inte där du bor är du välkommen att sitta i matsalen i det centrala servicehuset."
             }
         },
         "over-dagen": {
@@ -6023,7 +6633,8 @@
                     }
                 ],
                 "note": "Mer att göra: biljardgolf 70 kr, SUP, trampbåt från 350 kr, vattencykel, cykel, sportfiske, shuffleboard och skattjakt.",
-                "label": "Alla aktiviteter"
+                "label": "Alla aktiviteter",
+                "rent": "Alla priser för uthyrning"
             },
             "day": {
                 "eyebrow": "Förslag på en dag",
@@ -6237,7 +6848,7 @@
                     "topic": "plats",
                     "page": "internet-access-wifi",
                     "q": "Finns det internet?",
-                    "a": "Ja, gratis wifi finns på nästan hela området. Vi kan inte lova att det fungerar på just din plats. Räcker det inte där är du välkommen att sitta i matsalen i det centrala servicehuset."
+                    "a": "Ja, gratis wifi på nästan hela området: anslut till Cloud Dragso FREE. Vi kan inte lova att det fungerar på just din plats. Räcker det inte där är du välkommen att sitta i matsalen i det centrala servicehuset."
                 },
                 {
                     "topic": "camping",
@@ -6387,17 +6998,11 @@
                         "page": "priser-camping"
                     },
                     {
-                        "page": "platsstorlekar"
-                    },
-                    {
                         "page": "stallplatser",
                         "label": "Ställplatser"
                     },
                     {
                         "page": "obokningsbara-platser"
-                    },
-                    {
-                        "page": "for-eftersasong"
                     },
                     {
                         "page": "lediga-platser",
@@ -6419,37 +7024,14 @@
                         "page": "aventyrsminigolf"
                     },
                     {
-                        "page": "biljardgolf"
-                    },
-                    {
-                        "page": "shuffleboard"
-                    },
-                    {
                         "page": "bastuflotte"
-                    },
-                    {
-                        "page": "kajak"
-                    },
-                    {
-                        "page": "kanot"
-                    },
-                    {
-                        "page": "sup"
-                    },
-                    {
-                        "page": "trampbat"
-                    },
-                    {
-                        "page": "vattencykel"
                     },
                     {
                         "page": "motorbat"
                     },
                     {
-                        "page": "cykel"
-                    },
-                    {
-                        "page": "uthyrning"
+                        "page": "uthyrning",
+                        "label": "Uthyrning och priser"
                     },
                     {
                         "page": "sportfiske"
@@ -6459,9 +7041,6 @@
                     },
                     {
                         "page": "skattjakt"
-                    },
-                    {
-                        "page": "returnofgrim"
                     },
                     {
                         "page": "sommarprogram"
@@ -6495,19 +7074,10 @@
                         "page": "restaurang-butik"
                     },
                     {
-                        "page": "internet-access-wifi"
-                    },
-                    {
-                        "page": "information"
-                    },
-                    {
                         "page": "ordningsregler"
                     },
                     {
                         "page": "stadning"
-                    },
-                    {
-                        "page": "stadlista"
                     },
                     {
                         "page": "felanmalan",
@@ -6515,9 +7085,6 @@
                     },
                     {
                         "page": "skargardstrafiken"
-                    },
-                    {
-                        "page": "kosystem-hogsasong"
                     },
                     {
                         "page": "vanliga-fragor",
@@ -6532,13 +7099,7 @@
                         "page": "hitta-hit"
                     },
                     {
-                        "page": "ankomst-pa-dragso"
-                    },
-                    {
                         "page": "bokningsregler"
-                    },
-                    {
-                        "page": "avbokning"
                     },
                     {
                         "page": "paket-erbjudanden"
@@ -6566,16 +7127,7 @@
                         "page": "om-dragso"
                     },
                     {
-                        "page": "hallbarhet"
-                    },
-                    {
                         "page": "jobba-hos-oss"
-                    },
-                    {
-                        "page": "forsaljare"
-                    },
-                    {
-                        "page": "fototavling"
                     },
                     {
                         "page": "kontakt"

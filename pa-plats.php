@@ -257,6 +257,14 @@ $ikoner = [
         </div>
         <?php if (dr_get('pages.hitta-hit.arrival.list.3') !== null): ?><?= dr_text('pages.hitta-hit.arrival.list.3', 'p') ?><?php endif; ?>
       </section>
+      <?php if (dr_get("$p.wifi.network")): // wifi (Mattias 2026-12-05: förut sidan Internet och wifi; genvägen Wifi hoppar hit) ?>
+      <section class="wifi-ruta" id="wifi" aria-labelledby="wifi-rubrik">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8.8a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16.1a5 5 0 0 1 7 0M12 20h.01"/></svg>
+        <?= dr_text("$p.wifi.title", 'h2', ' id="wifi-rubrik"') ?>
+        <p class="wifi-namn"><?= dr_text("$p.wifi.label", 'span') ?><?= dr_text("$p.wifi.network", 'b') ?></p>
+        <?= dr_text("$p.wifi.text", 'p') ?>
+      </section>
+      <?php endif; ?>
       <section class="hjalp-ruta">
         <p><?= dr_text("$p.help.title", 'b') ?><?= dr_text("$p.help.text") ?></p>
         <a class="btn btn-boka" href="<?= h(dr_tel((string)dr_get('contact.phone'))) ?>"><?= dr_t('ui.call') ?> <?= dr_t('contact.phone') ?></a>
