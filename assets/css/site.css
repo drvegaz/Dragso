@@ -2625,3 +2625,24 @@ html { scroll-behavior: smooth; }
 .sida-fragor h2 { margin: 0 0 16px; }
 .paplats .sida-fragor { padding-top: 0; }
 @media (max-width: 700px) { .sida-fragor { padding-block: 32px 40px; } }
+/* Upplev: högtiderna som en kompakt rad under de tre stora korten (Mattias 2026-12-05). Pågår en högtid får den etiketten Nu. */
+.upplev-aret { padding-block: 32px 40px; }
+.upplev-aret .eyebrow { margin: 0 0 10px; font-size: 0.8rem; }
+.aret-rad { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.aret-rad a { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); color: var(--ink); text-decoration: none; transition: border-color .2s; }
+.aret-rad a:hover { border-color: var(--hav); }
+.aret-rad a > span:first-child { flex: 1; min-width: 0; display: grid; }
+.aret-rad b { font: 600 1.1rem var(--f-display); }
+.aret-rad a > span:first-child > span { font: 0.82rem var(--f-data); color: var(--hav); }
+.aret-rad em { font-style: normal; font: 700 0.75rem var(--f-body); background: var(--falu); color: #fff; padding: 3px 9px; border-radius: 999px; }
+.aret-rad a.nu { border-color: var(--falu); background: var(--hav-soft); }
+.aret-pil { color: var(--hav); }
+.upplev-narheten { margin: 24px 0 0; color: var(--muted); }
+.upplev-narheten a { font-weight: 700; }
+@media (max-width: 900px) { .aret-rad { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) {
+  .upplev-aret { padding-bottom: 24px; }
+  .aret-rad { display: flex; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--kant)); padding: 0 var(--kant) 4px; }
+  .aret-rad::-webkit-scrollbar { display: none; }
+  .aret-rad a { flex: none; min-width: 190px; }
+}

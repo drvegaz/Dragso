@@ -536,6 +536,7 @@ function dr_hogtid_utanfor(string $page): ?string {
 // Gäller påsken i år till och med annandagen, sedan nästa års. Inte i redigeringsläget, där platshållarna står kvar.
 // ?pask=2027 visar ett annat år (inte skarpt).
 function dr_pask_text(string $s): string {
+  if (str_contains($s, '{midsommar}') && !isset($_GET['edit'])) $s = str_replace('{midsommar}', dr_midsommar_text(), $s);
   if (!str_contains($s, '{pask') || isset($_GET['edit'])) return $s;
   $y = (int)date('Y');
   if (!dr_is_live() && preg_match('/^20\d\d$/', (string)($_GET['pask'] ?? ''))) $y = (int)$_GET['pask'];
@@ -557,8 +558,24 @@ function dr_pask_text(string $s): string {
   }, $s);
 }
 
+// {midsommar} (2026-12-05): midsommarafton–midsommardagen med år, "25–26 juni 2027" (afton = fredagen 19–25 juni).
+// Efter midsommardagen visas nästa år. Används i listan "Under året" (startsidan och Upplev).
+function dr_midsommar_text(): string {
+  $afton = function (int $y): DateTimeImmutable {
+    $d = new DateTimeImmutable("$y-06-19");
+    return $d->modify('+' . ((5 - (int)$d->format('N') + 7) % 7) . ' days');
+  };
+  $y = (int)date('Y');
+  $a = $afton($y);
+  if (date('Y-m-d') > $a->modify('+1 day')->format('Y-m-d')) $a = $afton($y + 1);
+  $dag = $a->modify('+1 day');
+  $man = dr_hours_sprak()['man'];
+  $de = cms_lang() === 'de';
+  return $a->format('j') . ($de ? '.' : '') . '–' . $dag->format('j') . ($de ? '. ' : ' ') . $man[(int)$dag->format('n') - 1] . ' ' . $dag->format('Y');
+}
+
 // Sidor som inte ska synas i Google eller i sitemap (t.ex. felanmälan, som man når via QR-koder).
-const DR_HIDDEN_PAGES = ['felanmalan', 'karta-labb'];
+const DR_HIDDEN_PAGES = ['felanmalan', 'karta-labb', 'baddsoffa'];   // baddsoffa: bara via QR-koden icj1 i stugorna (2026-12-05)
 
 // Fakta om campingen till Google (schema.org, JSON-LD) på startsidan: namn, adress, telefon, läge, stjärnor och
 // receptionens öppettider. Allt utom läget och stjärnorna kommer från innehållet, så det följer med när Andreas

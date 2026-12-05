@@ -64,6 +64,26 @@ $bild = function (array $a, string $a_, string $sizes) use (&$used): string {
     <?= $aktKnapp() ?>
   </section>
 
+  <?php // Högtiderna direkt under de tre stora korten (Mattias 2026-12-05: utanför säsong ska man inte behöva skrolla förbi alla
+  // aktiviteter för att hitta dem). Samma lista som på startsidan (pages.start.year.items); Påsklov visar nästa påsk ({pask}),
+  // och den högtid som pågår (Mer → Högtider) får etiketten Nu. ?>
+  <section class="wrap upplev-aret" aria-labelledby="aret-rubrik">
+    <?= dr_text("$p.year.eyebrow", 'h2', ' class="eyebrow" id="aret-rubrik"') ?>
+    <div class="aret-rad">
+      <?php $hogNu = hogtider_nu(dr_hogtider_site(), date('Y-m-d'));
+        $pagar = fn(string $page, string $href) => (bool)array_filter($hogNu, fn($h) => ($page !== '' && ($h['sida'] ?? '') === $page) || ($href !== '' && ($h['url'] ?? '') === $href));
+        $nuOrd = ['sv' => 'Nu', 'en' => 'Now', 'de' => 'Jetzt'][cms_lang()] ?? 'Now';
+        foreach ((array)dr_get('pages.start.year.items') as $i => $y): $y_ = "pages.start.year.items.$i";
+        $page = (string)($y['page'] ?? ''); $href = (string)($y['href'] ?? '');
+        if ($page !== '' && !$finns($page)) continue;
+        $extern = $page === '' && $href !== ''; $nu = $pagar($page, $href); ?>
+      <a class="<?= $nu ? 'nu' : '' ?>" href="<?= h($page !== '' ? dr_url($page) : $href) ?>"<?= $extern ? ' target="_blank" rel="noopener"' : '' ?>>
+        <span><?= dr_text("$y_.name", 'b') ?><?= dr_text("$y_.tag", 'span') ?></span><?php if ($nu): ?><em><?= h($nuOrd) ?></em><?php endif; ?><span class="aret-pil" aria-hidden="true"><?= $extern ? '↗' : '→' ?></span>
+      </a>
+      <?php endforeach; ?>
+    </div>
+  </section>
+
   <section class="band" aria-labelledby="alla-rubrik">
     <div class="wrap">
       <div class="rubrik-rad">
@@ -88,28 +108,13 @@ $bild = function (array $a, string $a_, string $sizes) use (&$used): string {
         <?php endforeach; ?>
       </div>
       <?= dr_text("$p.all.note", 'p', ' class="upplev-tomt" hidden') ?>
+      <?php if ($finns('utflyktsmal-i-narheten') && dr_get("$p.nearby.label")): // Utflyktsmål (Mattias 2026-12-05: länkades bara från sidfoten) ?>
+      <p class="upplev-narheten"><?= dr_text("$p.nearby.text") ?> <a href="<?= h(dr_url('utflyktsmal-i-narheten')) ?>"<?= dr_attr("$p.nearby.label") ?>><?= dr_t("$p.nearby.label") ?> →</a></p>
+      <?php endif; ?>
       <?= $aktKnapp() ?>
     </div>
   </section>
 
-  <section class="band band-alt" aria-labelledby="aret-rubrik">
-    <div class="wrap">
-      <div class="section-head">
-        <?= dr_text("$p.year.eyebrow", 'p', ' class="eyebrow"') ?>
-        <?= dr_text("$p.year.title", 'h2', ' id="aret-rubrik"') ?>
-      </div>
-      <div class="aret-lista">
-        <?php foreach ((array)dr_get('pages.start.year.items') as $i => $y): $y_ = "pages.start.year.items.$i";
-          $page = (string)($y['page'] ?? ''); $href = (string)($y['href'] ?? '');
-          if ($page !== '' && !$finns($page)) continue;
-          $extern = $page === '' && $href !== ''; ?>
-        <a href="<?= h($page !== '' ? dr_url($page) : $href) ?>"<?= $extern ? ' target="_blank" rel="noopener"' : '' ?>>
-          <?= dr_text("$y_.tag", 'span', ' class="eyebrow"') ?><?= dr_text("$y_.name", 'b') ?>
-        </a>
-        <?php endforeach; ?>
-      </div>
-    </div>
-  </section>
 
   <section class="band" aria-labelledby="boka-rubrik">
     <div class="wrap"><div class="upplev-boka">

@@ -511,4 +511,9 @@ pekas om. Efteråt: `tools/flyttlista.py --fran-json` (KEEP/QR/ERSATT), `tools/o
   På plats, Hitta hit och Bo hos oss. Nya: "Kan jag avboka?" och "När ska stugan vara städad?"; "Får husvagnen plats?" pekar på
   sökningen på Camping. Vanliga frågor samlar allt (också Uthyrnings frågor); kvar i egen lista: 9 (platsen, båten, utan sida).
   Kopia av sidan före i tools/sparade-sidor/vanliga-fragor.json. Skarpt vid bytet: kör skriptet.
+- 2026-12-05: `tools/sista-sidorna-in.php` (lokalt och testsidan): Bäddsoffan bara via QR (icj1): borta ur sidfoten, dold för Google
+  (DR_HIDDEN_PAGES), två stora avsnitt Fälla ut / Fälla ihop. Utflyktsmål i närheten kvar (cirka 109 klick/år), länkad från Upplev
+  (pages.aktiviteter.nearby) och Över dagen; frågan utflyktsmal till Andreas. Midsommar visar nästa datum ({midsommar}, dr_midsommar_text). Upplev: högtiderna som kompakt rad direkt under de
+  tre stora korten (etiketten Nu när en högtid pågår, Mer → Högtider), Påsklov visar nästa påsk ({pask}, också på startsidan).
+  Skarpt vid bytet: kör skriptet.
 

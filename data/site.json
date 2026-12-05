@@ -418,12 +418,12 @@
                 "title": "Ön har säsonger. Var med på dem.",
                 "items": [
                     {
-                        "tag": "Mars–april",
+                        "tag": "{pask}",
                         "name": "Påsklov",
                         "page": "pasklov"
                     },
                     {
-                        "tag": "Juni",
+                        "tag": "{midsommar}",
                         "name": "Midsommar",
                         "page": "midsommar"
                     },
@@ -1531,6 +1531,10 @@
                     }
                 ],
                 "note": "Inga aktiviteter i den här gruppen än."
+            },
+            "nearby": {
+                "text": "Mer att göra i Karlskrona:",
+                "label": "Utflyktsmål i närheten"
             }
         },
         "hitta-hit": {
@@ -5479,24 +5483,28 @@
             "title": "Bäddsoffan",
             "seoTitle": "Baddsoffa - Dragsö Camping & Stugby i Karlskrona skärgård",
             "summary": "",
-            "image": "assets/img/sidor/baddsoffa/01.jpg",
+            "image": "",
             "imageAlt": "Bäddsoffan, bild 1",
             "sections": [
                 {
-                    "id": "a15fb300",
-                    "title": "",
-                    "body": ""
-                }
-            ],
-            "gallery": [
+                    "id": "ut",
+                    "title": "Fälla ut",
+                    "body": "",
+                    "image": "assets/img/sidor/baddsoffa/01.jpg",
+                    "imageAlt": "Anvisning i sex steg: dra handtagen utåt och uppåt tills det klickar, fäll upp skyddsräcket och lås det, lägg ryggkuddarna bakom madrassen"
+                },
                 {
+                    "id": "ihop",
+                    "title": "Fälla ihop",
+                    "body": "",
                     "image": "assets/img/sidor/baddsoffa/02.jpg",
-                    "imageAlt": "Bäddsoffan, bild 2"
+                    "imageAlt": "Anvisning i sex steg: ta bort ryggkuddarna, lås upp och fäll ner räcket, för benlåset uppåt tills det släpper, dra handtagen utåt och nedåt"
                 }
             ],
+            "gallery": [],
             "links": [],
             "template": "information",
-            "lead": ""
+            "lead": "Så fäller du ut bäddsoffan Sky till en våningssäng, och ihop den igen."
         },
         "konferens": {
             "title": "Konferens",
@@ -6825,7 +6833,8 @@
                 ],
                 "note": "Mer att göra: biljardgolf 70 kr, SUP, trampbåt från 350 kr, vattencykel, cykel, sportfiske, shuffleboard och skattjakt.",
                 "label": "Alla aktiviteter",
-                "rent": "Alla priser för uthyrning"
+                "rent": "Alla priser för uthyrning",
+                "nearby": "Utflyktsmål i närheten"
             },
             "day": {
                 "eyebrow": "Förslag på en dag",
@@ -7051,9 +7060,6 @@
                     },
                     {
                         "page": "rum"
-                    },
-                    {
-                        "page": "baddsoffa"
                     },
                     {
                         "page": "camping",
