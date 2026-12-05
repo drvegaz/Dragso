@@ -237,6 +237,8 @@ function dr_url(string $page): string {
 function dr_nav_avdelning(string $page): string {
   $page = dr_sidnamn($page);
   if ($page === '') return '';
+  // En sida som själv står i menyn är sin egen avdelning (Över dagen står i sidfotens grupp Upplev, men har egen menylänk).
+  if (in_array($page, array_column((array)dr_get('nav'), 'page'), true)) return $page;
   foreach ((array)dr_get('footer.groups') as $g) {
     $sidor = array_column((array)($g['items'] ?? []), 'page');
     if (in_array($page, $sidor, true)) return (string)($sidor[0] ?? '');
