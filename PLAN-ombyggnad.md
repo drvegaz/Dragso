@@ -205,6 +205,7 @@ till one.com i stället för att skripten körs om på gamla innehållet. Alla r
    - `data/` (site*.json, site*.js, languages.*, sidor.json)
    - `cms/storage/`: `i18n/`, `bilder.json`, `nytt.json`, `history/` (CMS:ets versioner) och `users.json` (följer med som den är:
      kontona mattias och andreas, samma lösenord som på testsidan)
+     och `karta3d.json` (lägena i 3D-kartan, om testet med 3D-kartan blir kvar)
    - `uploads/` (bilder Andreas laddat upp i CMS:et)
    - **Inte:** `cms/storage/flytt/`, `sok/`, `lediga/` (cache), `statistik/` (testsidans besök), `formular/` (testinskick),
      `thumbs/`, `login-attempts.json`, `formular-nyckel.txt`, låsfiler.
@@ -605,3 +606,9 @@ pekas om. Efteråt: `tools/flyttlista.py --fran-json` (KEEP/QR/ERSATT), `tools/o
 - 2026-12-05: `includes/site.php` uppdelad efter ansvar (697 → 194 rader): delarna i `includes/site/` (adresser, bilder, priser,
   oppettider, text, hogtider), som site.php laddar. Samma 53 funktioner och 9 konstanter; HTML:en för 36 sidor lokalt är
   identisk före och efter (utom formulärens tidsstämpel). Uppladdad till testsidan.
+- 2026-12-05: Områdeskartan i 3D (test, Claude Design, `assets/karta3d/`) på startsidan, fliken "Områdeskarta 3D". Byggs om
+  när Andreas 3D-fil kommer. Sajtens del står kvar vid bytet av modell: `includes/karta3d.php` ger skriptet
+  `window.DragsoKarta3D = {redigera, lagen, sparaUrl, csrf}` (redigera bara för inloggade i CMS:et, ingen kaka för besökare),
+  `api/karta3d.php` sparar lägena i `cms/storage/karta3d.json` (inloggning + CSRF, förra versionen i karta3d.forra.json).
+  Väntar på ett nytt skript från Claude Design som läser inställningarna och sparar till servern (prompten i chatten).
+  Lägena gäller den här modellen; en ny modell = placera om en gång. På plats: Öppet i dag visar läget med prick och text.

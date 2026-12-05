@@ -2,7 +2,8 @@
  * Dragsö områdeskarta i 3D, version 1
  * Fristående: inga externa anrop. three.js r147 (MIT) ligger i vendor/.
  * Användning: <script src="/assets/karta3d/karta3d.js" defer></script>
- * Inställningar (valfritt, före skriptet): window.DragsoKarta3D = { flik: true, bas: '/assets/karta3d/' };
+ * Inställningar (valfritt, före skriptet):
+ *   window.DragsoKarta3D = { flik: true, bas: '/assets/karta3d/', redigera: false, lagen: { <grupp>: { x, z, r } }, sparaUrl: '/api/karta3d.php', csrf: '<token>' };
  */
 (function () {
   'use strict';
@@ -10,7 +11,8 @@
   window.__dragsoKarta3D = true;
   var CFG = window.DragsoKarta3D || {};
   var skript = document.currentScript;
-  var REDIGERA = /[?&]redigera/.test(location.search) || CFG.redigera === true;
+  var REDIGERA = CFG.redigera === true;
+  var SPARA_URL = typeof CFG.sparaUrl === 'string' ? CFG.sparaUrl : '';
   var BAS = CFG.bas || (skript ? skript.src.replace(/[^\/]*$/, '') : '/assets/karta3d/');
 
   // Minimal ersättning för designverktygets komponentbas, så att kartkoden kan delas mellan prototyp och sajt.
@@ -462,8 +464,10 @@
     };
     this.placera = (gid, x, z, r) => { const R = REG[gid]; if (!R) return; R.g.position.set(x, R.vatten ? 0 : H(x, z) - R.y0, z); R.g.rotation.y = r; this.flyttaPins(gid); };
     const NYCKEL = 'dragso-karta3d-lagen-v2';
-    this.lagen = () => { const o = {}; Object.keys(REG).forEach((gid) => { const R = REG[gid]; const B = R.bas || { x: R.cx, z: R.cz, r: 0 }; const dx = R.g.position.x - B.x, dz = R.g.position.z - B.z, r = R.g.rotation.y; if (Math.abs(dx) > 0.01 || Math.abs(dz) > 0.01 || Math.abs(r - B.r) > 0.001) o[gid] = { x: +R.g.position.x.toFixed(2), z: +R.g.position.z.toFixed(2), r: +r.toFixed(3) }; }); return o; };
-    this.spara = () => { try { window.localStorage.setItem(NYCKEL, JSON.stringify(this.lagen())); } catch (e) {} if (this.doljNara) this.doljNara(); this.setState({ andrad: Date.now() }); };
+    this.lagen = () => { const o = {}; Object.keys(REG).forEach((gid) => { const R = REG[gid]; const dx = R.g.position.x - R.cx, dz = R.g.position.z - R.cz, r = R.g.rotation.y; if (Math.abs(dx) > 0.01 || Math.abs(dz) > 0.01 || Math.abs(r) > 0.001) o[gid] = { x: +R.g.position.x.toFixed(2), z: +R.g.position.z.toFixed(2), r: +r.toFixed(3) }; }); return o; };
+    this.spara = () => { if (this.doljNara) this.doljNara(); this.setState({ andrad: Date.now() }); };
+    this.arOsparat = () => Object.keys(REG).some((gid) => { const R = REG[gid], S = R.start || { x: R.cx, z: R.cz, r: 0 }; return Math.abs(R.g.position.x - S.x) > 0.01 || Math.abs(R.g.position.z - S.z) > 0.01 || Math.abs(R.g.rotation.y - S.r) > 0.001; });
+    this.markeraSparat = () => { Object.keys(REG).forEach((gid) => { const R = REG[gid]; R.start = { x: R.g.position.x, z: R.g.position.z, r: R.g.rotation.y }; }); this.setState({ andrad: Date.now() }); };
     const ringen = new T.Mesh(new T.RingGeometry(1, 1.25, 40), new T.MeshBasicMaterial({ color: '#f0a64a', transparent: true, opacity: 0.9, depthTest: false })); ringen.rotation.x = -Math.PI / 2; ringen.visible = false; ringen.renderOrder = 5; sc.add(ringen);
     const radie = {}; Object.keys(REG).forEach((gid) => { const b = new T.Box3().setFromObject(REG[gid].g); const sz = new T.Vector3(); b.getSize(sz); radie[gid] = Math.max(2, Math.hypot(sz.x, sz.z) / 2 + 0.6); });
     this._ringen = ringen; this._radie = radie;
@@ -474,8 +478,11 @@
       instLista.forEach(({ im, lista }) => { lista.forEach((tr, i) => { const dolj = G.some(([x, z, r]) => Math.hypot(tr[0] - x, tr[1] - z) < r); oInst.position.set(tr[0], H(tr[0], tr[1]) - 0.1, tr[1]); oInst.scale.setScalar(dolj ? 0.0001 : tr[2]); oInst.rotation.set(0, tr[3] * 6.28, 0); oInst.updateMatrix(); im.setMatrixAt(i, oInst.matrix); }); im.instanceMatrix.needsUpdate = true; });
     };
     const BAS_LAGEN = { minigolf: { x: 54.77, z: 128.28, r: 0 }, lekplatsen: { x: 69.88, z: 122.59, r: 2.316 }, lekostra: { x: 192.41, z: 103.79, r: 0 }, baten: { x: 94.09, z: 169.12, r: -4.704 } };
-    Object.keys(REG).forEach((gid) => { const v = BAS_LAGEN[gid]; REG[gid].bas = v ? { x: v.x, z: v.z, r: v.r } : { x: REG[gid].cx, z: REG[gid].cz, r: 0 }; if (v) this.placera(gid, v.x, v.z, v.r); });
-    try { const sparat = JSON.parse(window.localStorage.getItem(NYCKEL) || '{}'); Object.keys(sparat).forEach((gid) => { const v = sparat[gid]; this.placera(gid, v.x, v.z, v.r || 0); }); } catch (e) {}
+    // På sajten kommer lägena från sajtens inställningar (props.lagen). Saknas de helt används BAS_LAGEN.
+    const PA_SAJT = !!this.props.paSajt;
+    const L = this.props.lagen;
+    const START = (L && typeof L === 'object') ? L : BAS_LAGEN;
+    Object.keys(REG).forEach((gid) => { const R = REG[gid], v = START[gid]; const ok = v && isFinite(v.x) && isFinite(v.z); R.start = ok ? { x: +v.x, z: +v.z, r: +v.r || 0 } : { x: R.cx, z: R.cz, r: 0 }; if (ok) this.placera(gid, R.start.x, R.start.z, R.start.r); });
     this.doljNara();
     // Karlskrona på andra sidan vattnet
     const stad = new T.Mesh(new T.PlaneGeometry(120, 90), new T.MeshStandardMaterial({ color: '#8fbf6c', roughness: 1 })); stad.rotation.x = -Math.PI / 2; stad.position.set(300, 0.9, 150); stad.receiveShadow = true; sc.add(stad);
@@ -566,8 +573,8 @@
   }
   flyttlage(on) { this._flytt = on; this.setState({ flytt: on, flyttVal: '', flyttNamn: '', val: '' }); }
   vrid(grader) { const gid = this.state.flyttVal; if (!gid || !this._reg || !this._reg[gid]) return; const g = this._reg[gid].g; this.placera(gid, g.position.x, g.position.z, g.rotation.y + grader * Math.PI / 180); this.spara(); }
-  aterstall(gid) { const R = this._reg && this._reg[gid]; if (!R) return; const B = R.bas || { x: R.cx, z: R.cz, r: 0 }; this.placera(gid, B.x, B.z, B.r); this.spara(); }
-  aterstallAlla() { if (!this._reg) return; Object.keys(this._reg).forEach((gid) => { const R = this._reg[gid]; const B = R.bas || { x: R.cx, z: R.cz, r: 0 }; this.placera(gid, B.x, B.z, B.r); }); this.spara(); }
+  aterstall(gid) { const R = this._reg && this._reg[gid]; if (!R) return; const B = R.start || { x: R.cx, z: R.cz, r: 0 }; this.placera(gid, B.x, B.z, B.r); this.spara(); }
+  aterstallAlla() { if (!this._reg) return; Object.keys(this._reg).forEach((gid) => { const R = this._reg[gid]; const B = R.start || { x: R.cx, z: R.cz, r: 0 }; this.placera(gid, B.x, B.z, B.r); }); this.spara(); }
   lagenText() { return this.lagen ? JSON.stringify(this.lagen(), null, 1) : '{}'; }
   pausa(p) { this._paus = p; if (!p && this._loop && this._vantar) { this._vantar = false; this._loop(); } }
   renderVals() {
@@ -633,7 +640,7 @@
   /* ---- fliken ---- */
   var flik = null;
   if (CFG.flik !== false) {
-    flik = el('button', 'k3d-flik', ikon('karta', 20) + '<span>Områdeskarta</span>');
+    flik = el('button', 'k3d-flik', ikon('karta', 20) + '<span>Områdeskarta 3D</span>');
     flik.type = 'button';
     flik.setAttribute('aria-haspopup', 'dialog');
     flik.setAttribute('aria-controls', 'k3d-panel');
@@ -670,7 +677,8 @@
         (REDIGERA ? '<button type="button" class="k3d-flytt-knapp" aria-pressed="false">Flytta objekt</button>' +
           '<div class="k3d-flytt" hidden><p class="k3d-flytt-rubrik">FLYTTLÄGE</p><p class="k3d-flytt-namn">Dra i ett objekt för att flytta det. Håll ned Shift och dra för att vrida, eller välj objektet och använd pilarna.</p>' +
           '<div class="k3d-flytt-rad"><button type="button" data-f="v" aria-label="Vrid åt vänster">↺</button><button type="button" data-f="h" aria-label="Vrid åt höger">↻</button><button type="button" data-f="ater">Återställ</button></div>' +
-          '<div class="k3d-flytt-rad k3d-flytt-fot"><button type="button" data-f="kopiera">Kopiera lägen</button><button type="button" data-f="alla">Återställ allt</button></div>' +
+          '<div class="k3d-flytt-rad k3d-flytt-fot">' + (SPARA_URL ? '<button type="button" data-f="spara" class="k3d-flytt-spara">Spara</button>' : '') + '<button type="button" data-f="kopiera">Kopiera lägen</button><button type="button" data-f="alla">Återställ allt</button></div>' +
+          '<p class="k3d-flytt-status" role="status" aria-live="polite"></p>' +
           '<textarea class="k3d-flytt-text" readonly aria-label="Lägen att kopiera" hidden></textarea></div>' : '') +
       '</div>' +
     '</div>';
@@ -722,11 +730,11 @@
     laddning = (window.THREE && window.THREE.OrbitControls ? Promise.resolve() :
       laddaSkript(BAS + 'vendor/three.min.js').then(function () { return laddaSkript(BAS + 'vendor/OrbitControls.js'); }))
       .then(function () {
-        komp = new Component({ mobil: window.matchMedia('(max-width: 899px)').matches });
+        komp = new Component({ mobil: window.matchMedia('(max-width: 899px)').matches, paSajt: true, lagen: (CFG.lagen && typeof CFG.lagen === 'object') ? CFG.lagen : undefined });
         komp.state = { val: tillstand.val, kat: tillstand.kat, fel: false };
         komp.onState = function (st) {
           tillstand.val = st.val; tillstand.kat = st.kat;
-          if (REDIGERA) { var fn = $('.k3d-flytt-namn'); if (fn) fn.innerHTML = st.flyttVal ? '<b>' + st.flyttNamn + '</b>' : 'Dra i ett objekt för att flytta det. Håll ned Shift och dra för att vrida, eller välj objektet och använd pilarna.'; var rad = panel.querySelector('.k3d-flytt-rad'); if (rad) rad.hidden = !st.flyttVal; }
+          if (REDIGERA) { visaStatus(); var fn = $('.k3d-flytt-namn'); if (fn) fn.innerHTML = st.flyttVal ? '<b>' + st.flyttNamn + '</b>' : 'Dra i ett objekt för att flytta det. Håll ned Shift och dra för att vrida, eller välj objektet och använd pilarna.'; var rad = panel.querySelector('.k3d-flytt-rad'); if (rad) rad.hidden = !st.flyttVal; }
           if (st.fel) { $('.k3d-fel').hidden = false; }
           rita();
         };
@@ -738,6 +746,29 @@
     return laddning;
   }
 
+  var sparStatus = '', sparFel = false, sparar = false;
+  function osparat() { return !!(REDIGERA && komp && komp.arOsparat && komp.arOsparat()); }
+  function visaStatus() {
+    var s = $('.k3d-flytt-status'); if (!s) return;
+    var txt = sparar ? 'Sparar …' : (sparFel ? sparStatus : (osparat() ? 'Osparade ändringar' : sparStatus));
+    s.textContent = txt; s.classList.toggle('k3d-flytt-fel', !!sparFel && !sparar);
+    var b = panel.querySelector('.k3d-flytt-spara'); if (b) b.disabled = sparar;
+  }
+  function sparaLagen() {
+    if (!komp || !SPARA_URL || sparar) return;
+    sparar = true; sparFel = false; visaStatus();
+    var lagen = komp.lagen();
+    fetch(SPARA_URL, { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': CFG.csrf || '' }, body: JSON.stringify({ lagen: lagen }) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { r: r, d: d }; }); })
+      .then(function (x) {
+        sparar = false;
+        if (x.r.ok && x.d && x.d.ok) { komp.markeraSparat(); sparFel = false; sparStatus = 'Sparat'; }
+        else { sparFel = true; sparStatus = (x.d && x.d.error) ? String(x.d.error) : 'Kunde inte spara (fel ' + x.r.status + ').'; }
+        visaStatus();
+      })
+      .catch(function () { sparar = false; sparFel = true; sparStatus = 'Kunde inte nå servern. Lägena ligger kvar, försök igen.'; visaStatus(); });
+  }
+  window.addEventListener('beforeunload', function (e) { if (osparat()) { e.preventDefault(); e.returnValue = ''; } });
   function oppna(push) {
     if (oppen) return;
     oppen = true;
@@ -753,6 +784,7 @@
   }
   function stang(franHistorik) {
     if (!oppen) return;
+    if (osparat() && !window.confirm('Du har osparade ändringar i kartan. Vill du stänga ändå?')) { if (franHistorik) history.pushState({ k3d: true }, '', '#karta'); return; }
     oppen = false;
     panel.classList.remove('k3d-oppen');
     document.documentElement.classList.remove('k3d-las');
@@ -795,7 +827,9 @@
     fk.addEventListener('click', function () { if (!komp) return; var on = !komp._flytt; komp.flyttlage(on); fk.setAttribute('aria-pressed', on ? 'true' : 'false'); fk.textContent = on ? 'Klar' : 'Flytta objekt'; fp.hidden = !on; panel.querySelector('.k3d-flytt-rad').hidden = true; });
     fp.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b || !komp) return; var f = b.dataset.f;
+      if (f === 'v' || f === 'h' || f === 'ater' || f === 'alla') { sparStatus = ''; sparFel = false; }
       if (f === 'v') komp.vrid(-15); else if (f === 'h') komp.vrid(15); else if (f === 'ater') komp.aterstall(komp.state.flyttVal); else if (f === 'alla') komp.aterstallAlla();
+      else if (f === 'spara') sparaLagen();
       else if (f === 'kopiera') { var txt = komp.lagenText(); ft.value = txt; ft.hidden = false; ft.select(); try { navigator.clipboard.writeText(txt).then(function () { b.textContent = 'Kopierat'; }, function () { b.textContent = 'Markera och kopiera'; }); } catch (er) {} }
     });
   }

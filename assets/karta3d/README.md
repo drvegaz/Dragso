@@ -42,6 +42,37 @@ Sätt dem före skriptet om du behöver dem:
 - `flik: false` döljer fliken. Använd då en egen knapp med `data-oppna-karta`.
 - `bas` är mappen där filerna ligger. Behövs bara om skriptet läses in på ett ovanligt sätt.
 
+## Redigeringsläge och sparade lägen
+
+Sajten styr redigeringsläget och lägena. Sätt inställningarna före skriptet:
+
+```html
+<script>
+window.DragsoKarta3D = {
+  redigera: true,                 // bara för inloggade redaktörer
+  lagen: { "minigolf": { "x": 54.77, "z": 128.28, "r": 0 } },
+  sparaUrl: "/api/karta3d.php",
+  csrf: "<token>"                 // bara när redigera är true
+};
+</script>
+<script src="/assets/karta3d/karta3d.js" defer></script>
+```
+
+- **redigera**: knappen **Flytta objekt** visas bara när värdet är `true`. Adressen `?redigera` gör ingenting längre.
+- **lagen**: varje grupp som finns här placeras där. Grupper som saknas ligger kvar i modellens grundläge. Saknas `lagen` helt används de inbyggda reservlägena. Ingenting sparas i webbläsaren.
+- **sparaUrl** och **csrf**: när redaktören trycker på **Spara** skickas
+  `POST <sparaUrl>` med rubrikerna `Content-Type: application/json` och `X-CSRF-Token: <csrf>`.
+  Kroppen är `{ "lagen": { … } }` med alla grupper som avviker från modellens grundläge, i samma format som **Kopiera lägen**.
+  Servern svarar `{ "ok": true, "tid": "…" }`, eller `{ "error": "…" }` med status 400, 401 eller 403.
+  Kartan visar "Sparat", eller serverns felmeddelande. Vid fel ligger lägena kvar på skärmen så att man kan försöka igen.
+- Försöker man stänga kartan eller lämna sidan med osparade ändringar kommer en varning.
+- **Återställ** och **Återställ allt** flyttar tillbaka till senast sparade lägen, och ändrar bara på skärmen tills man sparar.
+- Utan `window.DragsoKarta3D`, till exempel i `demo.html`, fungerar kartan som vanligt utan redigeringsläge.
+
+Gruppernas namn: `restaurang`, `centrala`, `vastra`, `ostra`, `reception`, `minigolf`, `lekplatsen`, `lekostra`, `fotboll`, `jacuzzi`, `torn`, `troll`, `pentre`, `pvastra`, `ptalt`, `tomningv`, `tomningo`, `ladda`, `bryggan`, `baten`, `bastuflotte`. `x` och `z` är kartans koordinater och `r` är vridningen i radianer.
+
+Träd, husvagnar och tält som hamnar under ett flyttat objekt göms automatiskt.
+
 ## Bra att veta
 
 - **Prestanda:** three.js (cirka 600 kB) laddas först när någon öppnar kartan, inte när startsidan laddas. Ritningen pausas när kartan stängs.

@@ -2577,3 +2577,9 @@ html { scroll-behavior: smooth; }
 .relaterat-lista a:hover { border-color: var(--hav); transform: translateY(-2px); }
 .relaterat-lista .pil { color: var(--hav); }
 .relaterat-tillbaka { margin: 16px 0 0; }
+
+/* Områdeskartan i 3D (TEST, assets/karta3d/): sajtens tillägg, här så att de står kvar när skriptet byts.
+   CMS:ets rutor (redigeringsläget) ligger annars över kartan när den är öppen och täcker flyttläget.
+   Smala rullningslister i kartans panel (listan) i stället för webbläsarens grå. */
+html.k3d-las .cms-bar, html.k3d-las .cms-pop, html.k3d-las .cms-toast { display: none; }
+.k3d-panel, .k3d-panel * { scrollbar-width: thin; scrollbar-color: rgba(1, 36, 61, .28) transparent; }
