@@ -1,7 +1,7 @@
 <?php
 // Grupper och företag (/grupper, Andreas 2026-12-04: "en sida där man först får välja vad man är, och klickar man på
 // företag kommer bara företagsinformationen upp"). Ersätter sex sidor med få besök: Konferens, Event, Friskvård,
-// För föreningar, Seniorläger och Paket och erbjudanden (DR_GRUPPER i includes/site.php).
+// För föreningar, Seniorläger och Paket och erbjudanden (DR_GRUPPER i includes/site/adresser.php).
 // Först valet (pages.grupper.val: id, namn, text). Klick visar den delen (#foretag, #forening, …; assets/js/grupper.js).
 // Innehållet i varje del är de gamla sidornas (pages.<sida>: titel, bild, avsnitt, länkar), så översättningarna och
 // avsnitten följer med och ändras som förut; i redigeringsläget visas alla delar. De gamla adresserna skickas hit till

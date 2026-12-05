@@ -68,9 +68,13 @@ PHP-sidor som ritas på servern, en fil per sida, egna adresser per sida och spr
 - `data/site.json` = allt svenskt innehåll, också knapptexter (`ui`, med platshållare som `{pris}`, `{telefon}`). Sökvägarna
   används som `data-cms`. Översättningar i `cms/storage/i18n/{en,de}.json` (nycklar som `pages.x.sections.@<id>.body`;
   listor med id använder `@<id>`, så att översättningen följer med när något flyttas). Kopior i `tools/oversattning-*.json`.
-- `includes/site.php`: `dr_t()`, `dr_text()`, `dr_img()` (srcset; alt i `<bild>Alt`), `dr_price()`, `dr_url()`,
-  `dr_link_text()`, `dr_body_html()`, `dr_is_live()` (noindex tills site_url är https://www.dragso.se), `dr_jsonld()`,
-  menyn (`dr_nav_avdelning()`), brödsmulorna (`dr_crumbs()`), påskens datum (`{pask}`, `{pask±N}`, `{paskar}`).
+- `includes/site.php` (varje sida börjar med den): kärnan, `dr_get()`, `dr_t()`, `dr_text()`, `dr_is_live()` (noindex tills
+  site_url är https://www.dragso.se), `dr_head()`, `dr_jsonld()`, `DR_HIDDEN_PAGES`. Den laddar delarna i `includes/site/`:
+  - `adresser.php`: bokningens adress (`dr_boka_url()`), `dr_url()`, `DR_SAMLAD`, `DR_GRUPPER`, menyns avdelning
+    (`dr_nav_avdelning()`), brödsmulorna (`dr_crumbs()`), `dr_link_href()`.
+  - `bilder.php`: `dr_img()` (srcset; alt i `<bild>Alt`), `DR_IMG_WIDTHS`. `priser.php`: `dr_price()`, `dr_kortpris()`, spannen.
+  - `oppettider.php`: `dr_hours_*`. `hogtider.php`: högtiderna i menyn.
+  - `text.php`: `dr_body_html()`, `dr_link_text()`, `dr_text_href()`, påskens datum (`{pask}`, `{pask±N}`, `{paskar}`), `{midsommar}`.
 - Texter som inte ligger i CMS:et: `includes/karta-sprak.php` (kartsidorna), `includes/felanmalan-sprak.php`,
   `includes/relaterat.php` (Läs också), `includes/titlar.php` (Google-titlar; inlagda som `seoTitle`/`summary`).
 
@@ -96,7 +100,7 @@ PHP-sidor som ritas på servern, en fil per sida, egna adresser per sida och spr
   Nästa båt, sparat platsnummer), camping (samlar platsstorlekar och för-/eftersäsong), grupper (Konferens, Event,
   Friskvård, Föreningar, Seniorläger, Paket; `DR_GRUPPER`), uthyrning, vanliga-fragor (samlar frågeblocken från sidorna),
   boka, kontakt, hitta-hit, jul-nyar, omradeskarta, lediga-platser, felanmalan, integritet.
-- **Sammanslagna sidor:** `DR_SAMLAD` i site.php (sida → [målsida, ankare]). Sidfilen blir `includes/samlad.php` (301),
+- **Sammanslagna sidor:** `DR_SAMLAD` i `includes/site/adresser.php` (sida → [målsida, ankare]). Sidfilen blir `includes/samlad.php` (301),
   innehållet ligger kvar i pages.<sida> och en kopia i `tools/sparade-sidor/`. Ångra = ta bort raden och återställ sidfilen.
 
 ### Bokning och kartor

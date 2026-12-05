@@ -729,7 +729,7 @@ html { scroll-behavior: smooth; }
 .sida-aside .num a { font-size: 1.05rem; }
 @media (max-width: 920px) { .sida { grid-template-columns: 1fr; gap: 32px; } .sida .aside { position: static; } }
 
-/* Högtider i menyn (modulen hogtider, dr_hogtider_meny i includes/site.php). Ikonen väljs i CMS:et. */
+/* Högtider i menyn (modulen hogtider, dr_hogtider_meny i includes/site/hogtider.php). Ikonen väljs i CMS:et. */
 .mainnav .nav-ikon { margin-right: .3em; }
 .mainnav .nav-jul { color: var(--rod); font-weight: 700; }
 

@@ -65,7 +65,7 @@ TITLAR = {"information": "Information", "skargardstrafiken": "Skärgårdstrafike
           "forsaljare": "Försäljare", "avbokning": "Avbokning", "skattjakt": "Skattjakt", "platsstorlekar": "Platsstorlekar",
           "konferens": "Konferens", "event": "Event", "vattencykel": "Vattencykel"}
 # Sidor med egen sidfil i stället för mallen (innehållet importeras ändå till pages.<namn>).
-# Samlade på Grupper och företag (grupper.php, DR_GRUPPER i includes/site.php): sidfilen skickar till /grupper#<namn>.
+# Samlade på Grupper och företag (grupper.php, DR_GRUPPER i includes/site/adresser.php): sidfilen skickar till /grupper#<namn>.
 EGNA_SIDOR = {"omradeskarta", "infor-ankomst", "platsstorlekar", "for-eftersasong", "biljardgolf", "shuffleboard", "returnofgrim", "hallbarhet", "fototavling", "forsaljare", "internet-access-wifi", "information", "ankomst-pa-dragso", "kosystem-hogsasong", "stadlista", "avbokning", "uthyrning", "kajak", "kanot", "sup", "trampbat", "vattencykel", "cykel", "konferens", "event", "friskvard", "for-forening", "seniorlager", "paket-erbjudanden"}
 MANUELLT = {k: v for k, v in json.loads((Path(__file__).resolve().parent / "sidor-manuellt.json").read_text(encoding="utf-8")).items() if not k.startswith("_")}
 JUNK = re.compile(r"Warning:|Notice:|Deprecated:|Undefined (variable|index|array key)|/customers/\d|wp-content/plugins", re.I)

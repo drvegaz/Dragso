@@ -1,5 +1,5 @@
 <?php
-// En sida som samlats på en annan (DR_GRUPPER i includes/site.php, 2026-12-04): den gamla adressen skickas dit med 301,
+// En sida som samlats på en annan (DR_GRUPPER i includes/site/adresser.php, 2026-12-04): den gamla adressen skickas dit med 301,
 // till rätt del (/grupper#konferens). I redigeringsläget (?edit) öppnas samlingssidan i redigeringsläget, så att länken
 // från CMS:et (sidlistan, Språk) fortfarande fungerar.
 //   Sidfil: <?php $sida = 'konferens'; require __DIR__ . '/includes/samlad.php';

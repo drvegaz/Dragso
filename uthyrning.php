@@ -1,6 +1,6 @@
 <?php
 // Uthyrning (/aktiviteter/uthyrning, 2026-12-05): allt som går att hyra på en sida, efter Claude Design-förslaget
-// (Uthyrning + UthyrningMobil). Kajak, kanot, SUP, trampbåt, vattencykel och cykel är samlade här (DR_SAMLAD i site.php,
+// (Uthyrning + UthyrningMobil). Kajak, kanot, SUP, trampbåt, vattencykel och cykel är samlade här (DR_SAMLAD i includes/site/adresser.php,
 // de gamla adresserna går till /aktiviteter/uthyrning#<id>); motorbåten och bastuflotten finns i listan men har kvar sina
 // egna sidor. Innehållet: pages.uthyrning (tools/arkiv/uthyrning-in.php). Filter och rader som fälls ut: assets/js/uthyrning.js.
 // Egen sidfil: tools/hamta-sidor.py skriver inte över den (EGNA_SIDOR).

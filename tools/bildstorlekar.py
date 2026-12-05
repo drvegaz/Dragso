@@ -4,7 +4,7 @@
 
 För varje bild i assets/img (utom loggorna) skrivs assets/storlek/<samma sökväg>-<bredd>.webp i
 bredderna nedan, bara de som är mindre än originalet. 360-bilderna får bara de två minsta (rutan på stugsidan;
-visningen själv laddar originalet). dr_img() i includes/site.php hittar dem och skriver srcset, så
+visningen själv laddar originalet). dr_img() i includes/site/bilder.php hittar dem och skriver srcset, så
 väljer webbläsaren rätt storlek själv. Mappen ligger utanför assets/img, så att versionerna inte syns i bildbiblioteket.
 Bilder som laddas upp i CMS:et (uploads/) får inga versioner och visas som förut. Ladda upp assets/storlek med koden.
 """
@@ -14,7 +14,7 @@ from PIL import Image, ImageOps
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC, DST = ROOT / "assets/img", ROOT / "assets/storlek"
-WIDTHS = [480, 960, 1600]   # samma som DR_IMG_WIDTHS i includes/site.php
+WIDTHS = [480, 960, 1600]   # samma som DR_IMG_WIDTHS i includes/site/bilder.php
 SKIP = ("logo",)
 
 

@@ -602,3 +602,6 @@ pekas om. Efteråt: `tools/flyttlista.py --fran-json` (KEEP/QR/ERSATT), `tools/o
   7HZ6WSghh4ZHsHBLKB1ZBS), sajten påbörjad 2026-11-12 på cms-core. 2026-12-02: 51 sidor flyttade från gamla sajten,
   omdirigeringarna, engelska och tyska (AI), lediga datum på stugsidorna, Boka med förval, statistik, JSON-LD,
   bildstorlekar, felanmälan, QR-koder, /flytt, flyttlistan, dragsocamping.com, husbåten såld, offerten godkänd.
+- 2026-12-05: `includes/site.php` uppdelad efter ansvar (697 → 194 rader): delarna i `includes/site/` (adresser, bilder, priser,
+  oppettider, text, hogtider), som site.php laddar. Samma 53 funktioner och 9 konstanter; HTML:en för 36 sidor lokalt är
+  identisk före och efter (utom formulärens tidsstämpel). Uppladdad till testsidan.
