@@ -86,9 +86,38 @@
                 ],
                 [
                     "Lördag–söndag",
-                    "08:00–16:30"
+                    "Stängt"
                 ]
-            ]
+            ],
+            "key": "receptionen"
+        },
+        {
+            "title": "Incheckning",
+            "rows": [
+                [
+                    "Incheckning",
+                    "från 15:00"
+                ]
+            ],
+            "key": "incheckning"
+        },
+        {
+            "title": "Utcheckning",
+            "rows": [
+                [
+                    "Campingplats",
+                    "från 13:00"
+                ],
+                [
+                    "Stugor & Rum",
+                    "från 12:00"
+                ],
+                [
+                    "Stugor med köpt städning",
+                    "från 10:00"
+                ]
+            ],
+            "key": "utcheckning"
         }
     ],
     "hoursExceptions": [],
@@ -96,9 +125,9 @@
     "pages": {
         "start": {
             "title": "Dragsö Camping & Stugby i Karlskrona",
-            "summary": "Camping, stugor och rum på en egen ö i Karlskronas skärgård, 3 km från centrum. Sandstrand, klippbad och promenadavstånd till stan.",
+            "summary": "Camping, stugor och rum på en egen ö i Karlskronas skärgård, 3 km från centrum. Sandstrand, klippbad, äventyrsgolf och promenadavstånd till stan.",
             "hero": {
-                "eyebrow": "Camping & Stugby · Karlskrona",
+                "eyebrow": "Dragsö Camping & Stugby\nKarlskrona",
                 "title": "En egen ö mitt i Karlskronas skärgård",
                 "text": "Camping, stugor och rum med havet runt hela ön. Sandstrand, klippbad och 20 minuters promenad till Stortorget",
                 "image": "assets/img/hero-on.jpg",
@@ -282,6 +311,7 @@
                     }
                 ]
             },
+            "seoTitle": "Dragsö Camping & Stugby – camping och stugor i Karlskrona",
             "doors": {
                 "title": "Vad vill du göra?",
                 "items": [
@@ -472,7 +502,7 @@
         },
         "boende": {
             "title": "Stugor och rum",
-            "summary": "Stugor med och utan dusch och toalett, stugsviter och rum på Dragsö Camping i Karlskrona.",
+            "summary": "Hyr stuga på Dragsö i Karlskronas skärgård: från enkla campingstugor till stugsviter med kök, dusch och toalett. Öppet året runt, 3 km från centrum.",
             "lead": "Alla stugor har kök och ligger nära vattnet. De med dusch och toalett har sängkläder att hyra och kan städas av oss.",
             "groups": [
                 {
@@ -522,7 +552,7 @@
                                 "4+2 bäddar"
                             ],
                             "price": 1150,
-                            "image": "assets/img/stuga-vardagsrum.jpg",
+                            "image": "assets/img/stugor/fiskebyn/01.jpg",
                             "page": "fiskebyn"
                         }
                     ]
@@ -551,7 +581,7 @@
                                 "3 bäddar"
                             ],
                             "price": 700,
-                            "image": "",
+                            "image": "assets/img/stugor/skargardsbyn-3/03.jpg",
                             "page": "skargardsbyn-3"
                         },
                         {
@@ -573,8 +603,19 @@
                                 "2+2 bäddar"
                             ],
                             "price": 700,
-                            "image": "",
+                            "image": "assets/img/stugor/dragsostugan/02.jpg",
                             "page": "dragsostugan"
+                        },
+                        {
+                            "name": "Husbåten",
+                            "text": "Bo på vattnet vid en egen brygga i Killingaviken. Dusch, toalett och kök i servicehuset.",
+                            "list": [
+                                "10 m²",
+                                "2+1 bäddar"
+                            ],
+                            "price": 0,
+                            "image": "",
+                            "page": "husbaten"
                         }
                     ]
                 },
@@ -606,7 +647,7 @@
                     },
                     {
                         "title": "Priser och villkor",
-                        "body": "Sök på önskat datum i bokningen för att se priset. Alla priser är i svenska kronor, inklusive moms.\n\n• Under hög- och peaksäsong bokas stugorna lördag–lördag, utom Örlogsbyn, stugsviterna och rummen. Övriga datum minst två nätter.\n• Slutstädning kan köpas till för 590–990 kr beroende på stuga.\n• Lakan och handduk kan hyras för 160 kr per set.\n• Bokningsavgift 80 kr per bokning (40 kr när du bokar online).\n• Avbeställningsskydd 250 kr per enhet (200 kr när du bokar online).\n• Vid förhandsbokning betalas hela beloppet senast 30 dagar före ankomst.\n• Parkering för båttrailer bokas i förväg mot en tilläggsavgift.\n• Duscharna i servicehusen har kortsystem: 5 kr för 3 minuter varmvatten.\n• Internet ingår för vecko- och dygnsgäster där det finns signal."
+                        "body": "Sök på önskat datum i bokningen för att se priset.\nAlla priser är i svenska kronor, inklusive moms.\n\n• Under hög- och peaksäsong bokas stugorna lördag–lördag, utom Örlogsbyn, stugsviterna och rummen. Övriga datum minst två nätter.\n• Slutstädning kan köpas till för 590–990 kr beroende på stuga.\n• Lakan och handduk kan hyras för 160 kr per set.\n• Bokningsavgift 80 kr per bokning (40 kr när du bokar online).\n• Avbeställningsskydd 250 kr per enhet (200 kr när du bokar online).\n• Vid förhandsbokning betalas hela beloppet senast 30 dagar före ankomst.\n• Parkering för båttrailer bokas i förväg mot en tilläggsavgift.\n• Duscharna i servicehusen har kortsystem: 5 kr för 3 minuter varmvatten.\n• Internet ingår för vecko- och dygnsgäster där det finns signal."
                     }
                 ],
                 "links": [
@@ -620,6 +661,7 @@
                     }
                 ]
             },
+            "seoTitle": "Hyra stuga i Karlskrona – stugor och rum på Dragsö",
             "eyebrow": "Bo hos oss",
             "intro": "Stuga, tält eller husbil. Havet runt hörnet.",
             "image": "assets/img/orlogsbyn.jpg",
@@ -918,7 +960,7 @@
         },
         "camping": {
             "title": "Camping med havet runt hörnet",
-            "summary": "Camping på Dragsö i Karlskrona: 290 platser med el, de flesta nära havet. Fem zoner efter läge, storlek och pris.",
+            "summary": "290 platser med el på Dragsö i Karlskronas skärgård, de flesta nära havet. Husvagn, husbil eller tält, 3 km från centrum. Fyrstjärnig familjecamping.",
             "lead": "Campingen sträcker sig som ett U runt ön, uppdelad på små fält. Det största har bara 52 platser. Västra sidan är lummig och grön, den östra har utsikt över Karlskrona.",
             "text": "Alla platser för husvagn och husbil har el som ingår i priset. Runt ön finns tre badplatser: två sandstränder och ett klippbad med brygga.",
             "image": "assets/img/camping-rad.jpg",
@@ -1030,6 +1072,7 @@
                     }
                 ]
             },
+            "seoTitle": "Camping i Karlskrona på egen ö – Dragsö Camping",
             "eyebrow": "Camping",
             "heading": "Husvagnen vid havet, tre kilometer från stan.",
             "intro": "Campingen går som ett U runt ön, på små fält, och de flesta platserna ligger nära havet. El ingår på alla husvagns- och husbilsplatser.",
@@ -1133,7 +1176,7 @@
         },
         "aktiviteter": {
             "title": "Aktiviteter",
-            "summary": "Uthyrning av kajak, SUP, kanot, båt och cykel, bastuflotte med badtunna, äventyrsminigolf, biljardgolf och Kids Club på Dragsö i Karlskrona.",
+            "summary": "Hyr kajak, SUP, båt eller cykel, spela äventyrsminigolf, bada i bastuflotten eller häng på Kids Club. Saker att göra i Karlskrona – på Dragsö.",
             "lead": "Paddla ut i skärgården, värm dig i bastun på flotten eller spela minigolf genom världsarvet. Det mesta hyr och bokar du i receptionen.",
             "summer": {
                 "eyebrow": "Sommar",
@@ -1297,6 +1340,7 @@
                     }
                 ]
             },
+            "seoTitle": "Aktiviteter i Karlskrona för hela familjen – Dragsö",
             "eyebrow": "Upplev Dragsö",
             "intro": "Paddla, spela, basta. Fiska.",
             "text": "Allt du kan hyra och göra på ön, för gäster och för dig som kommer över dagen. Det mesta hyrs i receptionen.",
@@ -1332,16 +1376,6 @@
                         "imageAlt": ""
                     }
                 ]
-            },
-            "year": {
-                "eyebrow": "Under året",
-                "title": "Ön firar. Var med."
-            },
-            "book": {
-                "title": "Hyr i receptionen eller boka i förväg",
-                "text": "Hel dag på kajak, kanot, SUP, trampbåt och cykel kan förbokas. Några timmar hyr du i receptionen, i mån av plats. Motorbåt och havskajak bokas senast dagen innan. Friskvårdsbidraget fungerar via Epassi och Benefits.",
-                "sub": "Planera en dag",
-                "rent": "Se allt du kan hyra"
             },
             "all": {
                 "title": "Allt att göra på Dragsö",
@@ -1528,6 +1562,16 @@
                 ],
                 "note": "Inga aktiviteter i den här gruppen än."
             },
+            "year": {
+                "eyebrow": "Under året",
+                "title": "Ön firar. Var med."
+            },
+            "book": {
+                "title": "Hyr i receptionen eller boka i förväg",
+                "text": "Hel dag på kajak, kanot, SUP, trampbåt och cykel kan förbokas. Några timmar hyr du i receptionen, i mån av plats. Motorbåt och havskajak bokas senast dagen innan. Friskvårdsbidraget fungerar via Epassi och Benefits.",
+                "sub": "Planera en dag",
+                "rent": "Se allt du kan hyra"
+            },
             "nearby": {
                 "text": "Mer att göra i Karlskrona:",
                 "label": "Utflyktsmål i närheten"
@@ -1624,7 +1668,7 @@
         },
         "kontakt": {
             "title": "Kontakt",
-            "summary": "Kontakta Dragsö Camping & Stugby i Karlskrona: telefon, e-post, adress och receptionens öppettider.",
+            "summary": "Ring, mejla eller skicka en förfrågan till Dragsö Camping & Stugby i Karlskrona. Här finns adress, receptionens öppettider och felanmälan.",
             "lead": "Ring, mejla eller kom förbi receptionen. Svarar vi inte direkt, försök igen lite senare eller lämna ett meddelande.",
             "note": "Har du en bokning, ha bokningsnumret till hands när du hör av dig.",
             "restaurant": {
@@ -1679,14 +1723,16 @@
                         "href": "for-forening"
                     }
                 ]
-            }
+            },
+            "seoTitle": "Kontakta Dragsö Camping & Stugby i Karlskrona"
         },
         "stallplatser": {
             "title": "Ställplatser för husbil",
-            "summary": "Ställplatser för husbil på Dragsö i Karlskrona, i lummig miljö eller direkt vid vattnet, med servicehus och tömningsstation.",
+            "summary": "Ställplatser för husbil på Dragsö, 3 km från Karlskrona centrum. Lummigt eller direkt vid vattnet, med el, servicehus och tömning. Boka online.",
             "lead": "Ställ husbilen på ön mitt i Karlskronas skärgård, tre kilometer från stan. Välj en plats i lummig grönska eller direkt vid vattnet.",
             "image": "assets/img/stallplats.jpg",
             "imageAlt": "Husbil parkerad under ett träd vid vattnet",
+            "seoTitle": "Ställplats i Karlskrona för husbil – Dragsö Camping",
             "template": "boende",
             "eyebrow": "Husbil",
             "sections": [
@@ -1768,7 +1814,7 @@
             "title": "Jul och nyår på Dragsö",
             "summary": "Fira jul och nyår i en varm stuga på Dragsö i Karlskrona, med skattjakt för barnen, reflexbana, tipspromenad och bastuflotte.",
             "lead": "Vi har öppet över jul och nyår. Fira i en varm stuga på ön, med promenadavstånd till Karlskrona och aktiviteter för både barn och vuxna.",
-            "image": "assets/img/sjobod.jpg",
+            "image": "uploads/cms/20261204-2119975e9f61.webp",
             "imageAlt": "Sjöbodar vid en brygga en klar vinterdag",
             "activities": {
                 "title": "Aktiviteter under jul och nyår",
@@ -1789,8 +1835,8 @@
                         "text": "En tipspromenad runt ön under hela perioden."
                     },
                     {
-                        "name": "Reflexbana",
-                        "text": "Följ reflexerna och bilda det hemliga ordet. Kom när det mörknar och ta med ficklampa."
+                        "name": "Jakten på Kapten Grims skatt",
+                        "text": "Leta efter Grims hemliga tecken runt ön. För barn 5 år och över. Kan ni hitta dem alla? Lös mysteriet! Hitta skatten!"
                     }
                 ]
             },
@@ -2244,8 +2290,8 @@
             },
             "gallery": [
                 {
-                    "image": "assets/img/stugor/varldsarvsbyn/01.jpg",
-                    "imageAlt": "Världsarvsbyn, bild 1"
+                    "image": "assets/img/stugor/varldsarvsbyn/02.jpg",
+                    "imageAlt": "Världsarvsbyn, bild 2"
                 },
                 {
                     "image": "assets/img/stugor/varldsarvsbyn/02.jpg",
@@ -2718,8 +2764,8 @@
             },
             "gallery": [
                 {
-                    "image": "assets/img/stugor/strandstugan/01.jpg",
-                    "imageAlt": "Strandstugan, bild 1"
+                    "image": "assets/img/stugor/strandstugan/02.jpg",
+                    "imageAlt": "Strandstugan, bild 2"
                 },
                 {
                     "image": "assets/img/stugor/strandstugan/02.jpg",
@@ -2837,6 +2883,106 @@
                 "imageAlt": "Planlösning, Dragsöstugan"
             }
         },
+        "husbaten": {
+            "title": "Husbåten",
+            "price": 0,
+            "image": "",
+            "imageAlt": "",
+            "bookByPhone": true,
+            "summary": "Dragsös enda stuga på vattnet: en husbåt vid egen brygga i Killingaviken, 10 m² och 2+1 bäddar.",
+            "lead": "Dragsös enda stuga på vattnet ligger vid en egen brygga i Killingaviken. Grilla på den lilla uteplatsen och ät middag i kvällssolen.",
+            "living": {
+                "title": "Så bor ni",
+                "body": "Husbåten är 10 m² och har en våningssäng med utdragbar underdel, så att tre kan sova. Dusch, toalett och kök med spis, ugn, kyl, frys och diskmaskin finns i servicehuset, 120 meter bort, där det också finns en matsal."
+            },
+            "equipment": {
+                "title": "Utrustning",
+                "list": [
+                    "Gasolkök",
+                    "Porslin, bestick och kastruller",
+                    "Grill",
+                    "Täcken och kuddar",
+                    "Disk- och städutrustning"
+                ]
+            },
+            "terms": {
+                "title": "Bra att veta när du bokar",
+                "text": "Minst två nätter. Enstaka nätter under hög- och peaksäsong bara i undantagsfall.",
+                "rows": [
+                    [
+                        "Bokningsavgift",
+                        "80 kr"
+                    ],
+                    [
+                        "Avbeställningsskydd, per stuga",
+                        "250 kr"
+                    ],
+                    [
+                        "Slutstädning, om du inte städar själv",
+                        "590 kr"
+                    ],
+                    [
+                        "Lakan och handduk, per set",
+                        "160 kr"
+                    ]
+                ]
+            },
+            "facts": {
+                "rows": [
+                    [
+                        "Storlek",
+                        "10 m²"
+                    ],
+                    [
+                        "Bäddar",
+                        "2 + 1"
+                    ],
+                    [
+                        "Kök",
+                        "Gasolkök"
+                    ],
+                    [
+                        "Dusch & WC",
+                        "Servicehuset, 120 m"
+                    ],
+                    [
+                        "Husdjur",
+                        "Nej"
+                    ],
+                    [
+                        "Wifi",
+                        "Nej"
+                    ]
+                ],
+                "note": "Frågor? Ring receptionen på {telefon}."
+            },
+            "gallery": [
+                {
+                    "image": "assets/img/stugor/husbaten/01.jpg",
+                    "imageAlt": "Husbåten, bild 1"
+                },
+                {
+                    "image": "assets/img/stugor/husbaten/02.jpg",
+                    "imageAlt": "Husbåten, bild 2"
+                },
+                {
+                    "image": "assets/img/stugor/husbaten/03.jpg",
+                    "imageAlt": "Husbåten, bild 3"
+                },
+                {
+                    "image": "assets/img/stugor/husbaten/04.jpg",
+                    "imageAlt": "Husbåten, bild 4"
+                },
+                {
+                    "image": "assets/img/stugor/husbaten/05.jpg",
+                    "imageAlt": "Husbåten, bild 5"
+                },
+                {
+                    "image": "assets/img/stugor/husbaten/06.jpg",
+                    "imageAlt": "Husbåten, bild 6"
+                }
+            ]
+        },
         "rum": {
             "title": "Vandrarhemsrum",
             "price": 600,
@@ -2930,7 +3076,7 @@
         },
         "boka": {
             "title": "Boka",
-            "summary": "Boka stuga, rum eller campingplats på Dragsö Camping i Karlskrona: välj datum och se vad som är ledigt och vad det kostar.",
+            "summary": "Boka stuga, rum eller campingplats på Dragsö i Karlskrona. Välj datum och se direkt vad som är ledigt och vad det kostar. Upp till 90 kr rabatt online.",
             "lead": "Välj datum och antal gäster, så ser du vad som är ledigt och vad det kostar. Du bokar direkt hos oss.",
             "frame": {
                 "label": "Bokningen för Dragsö Camping"
@@ -2942,7 +3088,8 @@
             "help": {
                 "title": "Frågor om bokningen?",
                 "text": "Grupper och längre vistelser bokar du enklast via receptionen. Ring eller mejla, så hjälper vi dig."
-            }
+            },
+            "seoTitle": "Boka stuga eller campingplats – Dragsö Camping Karlskrona"
         },
         "integritet": {
             "title": "Integritet och cookies",
@@ -3067,7 +3214,7 @@
                 {
                     "id": "a69b5a7b",
                     "title": "",
-                    "body": "Välkomna och spela\nÄventyrsminigolf hos oss!\nMiniatyr av\nKarlskronas världsarv.\n18 banor i en härlig miljö!"
+                    "body": "Välkomna och spela äventyrsminigolf hos oss! Miniatyr av Karlskronas världsarv. 18 banor i en härlig miljö!"
                 },
                 {
                     "id": "a4ed8c9f",
@@ -3093,7 +3240,7 @@
                 {
                     "id": "a159280b",
                     "title": "Biljardgolf",
-                    "body": "Utmana familj eller vänner\npå Biljardgolf!\n18 banor med olika\nsvårighetsgrader!\nBanorna spelas med olika bollar\nsom har varierade egenskaper.\n\nBiljardgolfen är öppen. Välkomna!\n\nBiljardgolf är en miniatyr av en golfbana i ståhöjd som man spelar med biljardkö.\n\nBanan har 18 hål med olika hinder från bana till bana.",
+                    "body": "Utmana familj eller vänner på biljardgolf! 18 banor med olika svårighetsgrader! Banorna spelas med olika bollar som har varierade egenskaper.\n\nBiljardgolfen är öppen. Välkomna!\n\nBiljardgolf är en miniatyr av en golfbana i ståhöjd som man spelar med biljardkö.\n\nBanan har 18 hål med olika hinder från bana till bana.",
                     "image": "assets/img/sidor/biljardgolf/01.jpg",
                     "imageAlt": "Biljardgolf, bild 1"
                 },
@@ -3173,7 +3320,7 @@
             "title": "Bastuflotte",
             "seoTitle": "Hyr bastuflotte i Karlskrona – vedeldad bastu och badtunna",
             "summary": "Hyr Dragsös bastuflotte med vedeldad bastu och badtunna ute på vattnet, med familj, vänner eller företaget. Nära Karlskrona centrum.",
-            "image": "assets/img/sidor/bastuflotte/01.jpg",
+            "image": "assets/img/badtunna.jpg",
             "imageAlt": "Bastuflotte, bild 1",
             "sections": [
                 {
@@ -3287,7 +3434,7 @@
             ],
             "gallery": [
                 {
-                    "image": "assets/img/badtunna.jpg",
+                    "image": "assets/img/sidor/bastuflotte/01.jpg",
                     "imageAlt": "Bastuflotte, bild 2"
                 },
                 {
@@ -3331,7 +3478,7 @@
                 {
                     "id": "a7f69f76",
                     "title": "",
-                    "body": "Midsommar\nfira med oss\npå traditionellt vis\n\nUpplev ett traditionellt midsommarfirande hos oss!\n\nVårt midsommarfirande är mycket välbesökt och uppskattat av stora som små."
+                    "body": "Midsommar – fira med oss på traditionellt vis.\n\nUpplev ett traditionellt midsommarfirande hos oss!\n\nVårt midsommarfirande är mycket välbesökt och uppskattat av stora som små."
                 },
                 {
                     "id": "a1fb17a1",
@@ -3391,7 +3538,7 @@
             "title": "Motorbåt",
             "seoTitle": "Hyra båt i Karlskrona skärgård – motorbåt på Dragsö",
             "summary": "Hyr en aluminiumbåt med upp till 50 hk och upptäck Karlskronas skärgård på egen hand. Utgå från Dragsö, 3 km från Karlskrona centrum.",
-            "image": "assets/img/sidor/motorbat/01.jpg",
+            "image": "assets/img/sidor/motorbat/02.jpg",
             "imageAlt": "Motorbåt, bild 1",
             "sections": [
                 {
@@ -3471,7 +3618,7 @@
             ],
             "gallery": [
                 {
-                    "image": "assets/img/sidor/motorbat/02.jpg",
+                    "image": "assets/img/sidor/motorbat/01.jpg",
                     "imageAlt": "Motorbåt, bild 2"
                 },
                 {
@@ -3524,7 +3671,7 @@
             "title": "Påsklov",
             "seoTitle": "'Påsklov i Karlskrona med mängder av aktiviteter för er och barnen.",
             "summary": "Påsklov i Karlskrona kom med familjen och ta vara på påsklovet i vackra Karlskrona på Dragsö Camping. Vi erhåller massor av aktiviteter!",
-            "image": "assets/img/sidor/pasklov/01.jpg",
+            "image": "assets/img/sidor/pasklov/02.jpg",
             "imageAlt": "Påsklov, bild 1",
             "sections": [
                 {
@@ -3615,7 +3762,7 @@
             ],
             "gallery": [
                 {
-                    "image": "assets/img/sidor/pasklov/02.jpg",
+                    "image": "assets/img/sidor/pasklov/01.jpg",
                     "imageAlt": "Påsklov, bild 2"
                 }
             ],
@@ -3651,7 +3798,35 @@
                 {
                     "id": "a2765b04",
                     "title": "Restaurang Havsviken",
-                    "body": "På anläggningen finns Restaurang Havsviken.\nRestaurangen har en unik placering precis vid entrén av campingen med utsikt över Killingaviken som är Dragsös stora badstrand.\nHavsviken har endast råvaror med hög kvalitet för att kunna servera er en välsmakande måltid.\n\nVänligen se Havsvikens egna hemsida för mer information."
+                    "body": "God mat, havsutsikt och härliga sommarupplevelser!\n\nPå Havsvikens Restaurang på vackra Dragsö i Karlskrona möts fantastiska smaker, härlig atmosfär och en underbar havsutsikt. Här serverar vi allt från smakrika kött- och fiskrätter till läckra pizzor och saftiga hamburgare.\n\nPå vår stora solterrass, som sömlöst övergår i vår Beach Lounge, kan du njuta av god mat, svalkande drycker och en avslappnad atmosfär med havet som närmaste granne. En självklar mötesplats för familj och vänner – från soliga luncher till magiska solnedgångar.\n\nVarmt välkommen till Havsviken – en smakupplevelse vid havet!"
+                },
+                {
+                    "id": "tnphzzk0",
+                    "type": "knappar",
+                    "title": "",
+                    "links": [
+                        {
+                            "label": "Meny Restaurang Havsviken",
+                            "href": "https://www.havsviken.se/a-la-carte-lagsasong-2/"
+                        }
+                    ]
+                },
+                {
+                    "id": "bkvuftbr",
+                    "type": "text",
+                    "title": "Havsvikens Beach Lounge – semesterkänsla på hemmaplan!",
+                    "body": "Dröm dig bort till Medelhavet utan att lämna Karlskrona. På Havsvikens Beach Lounge väntar en avslappnad atmosfär, sköna loungeplatser, härlig sommarmusik och fantastisk utsikt över havet.\n\nNjut av smakrika burgare, fräscha sallader och goda snacks från vår foodtruck. Slå dig ner i solen, umgås med vänner och låt den härliga semesterkänslan ta över.\n\nHär möts internationell beach club-känsla och den svenska skärgårdens charm. Från lata sommardagar till magiska solnedgångar – en plats där du gärna stannar lite längre.\n\nSol, hav & härliga sommardagar – välkommen till Havsvikens Beach Lounge!"
+                },
+                {
+                    "id": "cymmmwzj",
+                    "type": "knappar",
+                    "title": "",
+                    "links": [
+                        {
+                            "label": "Meny Beach Lounge",
+                            "href": "https://www.havsviken.se/beach-lounge/"
+                        }
+                    ]
                 },
                 {
                     "id": "a9fc79e5",
@@ -3722,7 +3897,7 @@
                 {
                     "id": "a8a6d91c",
                     "title": "Mat och butik",
-                    "body": "• Restaurang Havsviken: menyer och öppettider\n• Food Truck: menyer och öppettider\n• Kiosk och butik: öppettider"
+                    "body": "• Restaurang Havsviken: [menyer och öppettider](restaurang-butik)\n• Food Truck: [menyer och öppettider](restaurang-butik)\n• Kiosk och butik: [öppettider](restaurang-butik)"
                 },
                 {
                     "id": "a734f4d8",
@@ -3736,10 +3911,6 @@
                 }
             ],
             "gallery": [
-                {
-                    "image": "assets/img/sidor/ankomst-pa-dragso/02.jpg",
-                    "imageAlt": "Ankomst på Dragsö, bild 2"
-                },
                 {
                     "image": "assets/img/sidor/ankomst-pa-dragso/03.jpg",
                     "imageAlt": "Ankomst på Dragsö, bild 3"
@@ -3814,7 +3985,7 @@
             "title": "Sommarprogram",
             "seoTitle": "Sommarprogram - Dragsö Camping & Stugby i Karlskrona skärgård",
             "summary": "Sommarprogram Under sommaren fyller vi upp vårt sommarprogram med mängder av aktiviteter för hela familjen! Det kan vara allt från musikquiz, karaoke,",
-            "image": "assets/img/sidor/sommarprogram/01.jpg",
+            "image": "assets/img/sidor/mer/sapbubblor.jpg",
             "imageAlt": "Sommarprogram, bild 1",
             "sections": [
                 {
@@ -3849,7 +4020,7 @@
                 {
                     "id": "a1a2c64f",
                     "title": "",
-                    "body": "Inför ankomst\n\nDet är snart dags för er vistelse hos oss, här kommer därför lite information inför er incheckning.\n\n• Parkera i incheckningsfickan på högersidan när ni anländer. Viktigt att inte köra fram till bommen då detta är enda inpassagen.\n• Incheckning är från kl. 15:00. Ibland har vi möjlighet att ta emot er tidigare men ring oss samma dag för att få besked.\n• Högsäsong: Anländer ni efter kl. 22:00 meddela receptionen i förväg. (Receptionen har öppet till 22:00)\n• Lågsäsong: Anländer ni efter kl. 16:30 meddela receptionen i förväg. (Receptionen har öppet till 16:30)\n• För att minska köbildning vid utcheckning, vänligen checka ut i receptionen innan ni flyttar ert fordon.\n• Vid incheckning av campingplats ha gärna ditt Camping Key Europe, Camping-ID eller legitimation redo."
+                    "body": "Inför ankomst\n\nDet är snart dags för er vistelse hos oss, här kommer därför lite information inför er incheckning.\n\n• Parkera i incheckningsfickan på högersidan när ni anländer. Viktigt att inte köra fram till bommen då detta är enda inpassagen.\n• Ibland har vi möjlighet att ta emot er före incheckningstiden, men ring oss samma dag för att få besked.\n• Anländer ni efter att receptionen har stängt, meddela oss i förväg.\n• För att minska köbildning vid utcheckning, vänligen checka ut i receptionen innan ni flyttar ert fordon.\n• Vid incheckning av campingplats ha gärna ditt Camping Key Europe, Camping-ID eller legitimation redo."
                 }
             ],
             "gallery": [
@@ -4023,7 +4194,7 @@
                 {
                     "id": "af4085bc",
                     "title": "Ordningsregler",
-                    "body": "På campingplatsen tillämpas SCR Svensk Campings ordningsregler. Lokalt finns dessutom vissa tilläggsbestämmelser vad gäller placering av enhet på tomt, bilparkering, elkablars dragning, avloppstankar med mera som grundar sig på myndigheters påbud. Informationen finns i broschyren som ges vid\nincheckningstillfället.\nAvsteg mot ordningsreglerna innebär att gästen kan avvisas från platsen."
+                    "body": "På campingplatsen tillämpas SCR Svensk Campings ordningsregler. Lokalt finns dessutom vissa tilläggsbestämmelser vad gäller placering av enhet på tomt, bilparkering, elkablars dragning, avloppstankar med mera som grundar sig på myndigheters påbud. Informationen finns i broschyren som ges vid incheckningstillfället.\nAvsteg mot ordningsreglerna innebär att gästen kan avvisas från platsen."
                 },
                 {
                     "id": "a67255f2",
@@ -4352,7 +4523,7 @@
                 {
                     "id": "a159280b",
                     "title": "",
-                    "body": "Utmana familj eller vänner\npå Biljardgolf!\n18 banor med olika\nsvårighetsgrader!\nBanorna spelas med olika bollar\nsom har varierade egenskaper.\n\nBiljardgolfen är öppen. Välkomna!\n\nBiljardgolf är en miniatyr av en golfbana i ståhöjd som man spelar med biljardkö.\n\nBanan har 18 hål med olika hinder från bana till bana."
+                    "body": "Utmana familj eller vänner på biljardgolf! 18 banor med olika svårighetsgrader! Banorna spelas med olika bollar som har varierade egenskaper.\n\nBiljardgolfen är öppen. Välkomna!\n\nBiljardgolf är en miniatyr av en golfbana i ståhöjd som man spelar med biljardkö.\n\nBanan har 18 hål med olika hinder från bana till bana."
                 },
                 {
                     "id": "afcb2f62-p",
@@ -4413,7 +4584,7 @@
                 {
                     "id": "a2c79015",
                     "title": "",
-                    "body": "Njut av naturen\nupplev lugnet och\n\nKarlskrona har härliga vår- och höstdagar!\n\nVi har förmånliga för- och eftersäsongspriser för er som vill besöka oss under våren eller hösten."
+                    "body": "Njut av naturen och upplev lugnet.\n\nKarlskrona har härliga vår- och höstdagar!\n\nVi har förmånliga för- och eftersäsongspriser för er som vill besöka oss under våren eller hösten."
                 },
                 {
                     "id": "a1be0693-t",
@@ -4477,8 +4648,8 @@
             "sections": [
                 {
                     "id": "ab854b09",
-                    "title": "",
-                    "body": "Hyr ett äventyr\nhos oss!\nCykla, paddla eller trampa!\nHyr en av Dragsös exklusiva motorbåtar\nunder er vistelse!\nMOTORBÅTHeldagSEK1390 / 2230Aluminiumbåt med upp till 50 hästkrafter.\n\n• Måste bokas en dag innan\n\nTRAMPBÅTPris frånSEK350Vid hyra inkluderas även lån av sjökort och flytvästar.\n\nVATTENCYKELPris frånSEK150Flytvästar samt sjökort ingår om så önskas.\n\nCYKEL4 timmar eller heldagSEK100 / 150Cykel från märken Monark med pakethållare och korg fram.\n\nKANOTPer timme / DagSEK90 / 300Flytvästar samt paddlar ingår. Samt sjökort om så önskas.\n\nKAJAK SINGELPer timme / DagSEK90 / 300Flytväst samt paddel ingår. Samt sjökort om så önskas.\n\nKAJAK DUOPer timme / DagSEK130 / 400Flytvästar samt paddlar ingår. Samt sjökort om så önskas.\n\nSUPPer timme / DagSEK125 / 350Flytväst samt SUP paddel ingår.\n\nHAVSKAJAK SINGELPris frånSEK350Flytvästar samt paddlar ingår. Samt sjökort om så önskas.\n\n• Måste bokas en dag innan"
+                    "title": "Hyr ett äventyr hos oss!",
+                    "body": "Cykla, paddla eller trampa! Eller hyr en av Dragsös motorbåtar under er vistelse.\n\nAtt hyra | Pris | Ingår\nMotorbåt | Heldag 1 390 / 2 230 kr | Aluminiumbåt med upp till 50 hästkrafter. Bokas senast dagen innan.\nTrampbåt | Från 350 kr | Lån av sjökort och flytvästar.\nVattencykel | Från 150 kr | Flytvästar, och sjökort om ni vill.\nCykel | 100 kr 4 timmar, 150 kr heldag | Monark med pakethållare och korg fram.\nKanot | 90 kr/timme, 300 kr/dag | Flytvästar och paddlar, och sjökort om ni vill.\nKajak singel | 90 kr/timme, 300 kr/dag | Flytväst och paddel, och sjökort om ni vill.\nKajak duo | 130 kr/timme, 400 kr/dag | Flytvästar och paddlar, och sjökort om ni vill.\nSUP | 125 kr/timme, 350 kr/dag | Flytväst och SUP-paddel.\nHavskajak singel | Från 350 kr | Flytväst och paddel, och sjökort om ni vill. Bokas senast dagen innan."
                 }
             ],
             "gallery": [
@@ -5254,7 +5425,7 @@
                 {
                     "id": "ac8cfd92",
                     "title": "",
-                    "body": "Här finns alltid\nnågot att göra\n\nApp eller karta med checkpoints. Ta med kartan på promenaden, cykelturen eller löprundan så aktiverar du både kropp och knopp och kanske upptäcker några nya platser. Vid varje checkpoint finns en kod som du kan registrera på ditt konto, med chans att vinna fina priser. Hittaut samordnas av Svenska Orienteringsförbundet och arrangeras av lokala orienteringsföreningar.\n\nARK56 är ett nätverk av leder i Biosfärområde Blekinge Arkipelag, utsett av UNESCO för sina unika natur- och kulturvärden. Lederna guidar till på cykel, till fots, i kajak eller med båt och möts vid 13 nav där du hittar service och kan byta färdsätt. Appen hjälper dig hitta allt från toaletter och grillplatser till gourmetrestauranger och spa."
+                    "body": "Här finns alltid något att göra.\n\nApp eller karta med checkpoints. Ta med kartan på promenaden, cykelturen eller löprundan så aktiverar du både kropp och knopp och kanske upptäcker några nya platser. Vid varje checkpoint finns en kod som du kan registrera på ditt konto, med chans att vinna fina priser. Hittaut samordnas av Svenska Orienteringsförbundet och arrangeras av lokala orienteringsföreningar.\n\nARK56 är ett nätverk av leder i Biosfärområde Blekinge Arkipelag, utsett av UNESCO för sina unika natur- och kulturvärden. Lederna guidar till på cykel, till fots, i kajak eller med båt och möts vid 13 nav där du hittar service och kan byta färdsätt. Appen hjälper dig hitta allt från toaletter och grillplatser till gourmetrestauranger och spa."
                 },
                 {
                     "id": "a8d1614e",
@@ -5470,7 +5641,7 @@
                 {
                     "id": "a12f5eb2",
                     "title": "The return of Captain Grim",
-                    "body": "For hundreds of years, Captain Grim’s treasure has lain hidden on Dragsö.\nBut no one knew that the treasure concealed an ancient secret…\n\nIt is said that every year, when the autumn fog rolls in over Karlskrona\nand Halloweek arrives, the old curse awakens.\n\nJust as darkness falls, the deep blast of a ship’s horn echoes across the sea.\n\nOut of the mist, Captain Grim’s two black pirate ships sail forth, silent as shadows. Their sails flutter even though the wind is still, and Grim’s old pirate crew paces along the railings. At the bow of the largest ship stands Captain Grim himself.\n\nHis long black beard has turned silver-grey from the sea mist, his gold\nrings gleam in the moonlight, and the scar across his eye glows a faint green. No one knows if he is alive or a ghost, but his dark laughter can be heard across the entire island.\n\n“My treasure remains hidden…\nBut no one shall take it without first proving their courage!”\n\nDuring Halloweek, Captain Grim scatters new secret symbols across Dragsö. Mysterious letters, strange marks, and enigmatic clues appear where no one has seen them before.\n\nBut the night is also full of danger…\n\nGrim’s ghost pirates patrol the island with flickering lanterns, searching for anyone daring enough to challenge their captain. If you hear the rattling of their sabers or see a faint green light among the trees, you must be brave and press on. Captain Grim has promised that whoever manages to find all the secret signs before sunrise will get to open the magical treasure chest once more.\n\nBut anyone who gives up will have to wait until the next Halloweek for the chance to return. So gather your courage, keep your eyes open, and follow the clues through the fog. Perhaps you will be the treasure hunters who manage to break Captain Grim’s curse and find his legendary treasure.\n\nThe Halloweek adventure begins now… if you dare!"
+                    "body": "For hundreds of years, Captain Grim’s treasure has lain hidden on Dragsö.\nBut no one knew that the treasure concealed an ancient secret…\n\nIt is said that every year, when the autumn fog rolls in over Karlskrona and Halloweek arrives, the old curse awakens.\n\nJust as darkness falls, the deep blast of a ship’s horn echoes across the sea.\n\nOut of the mist, Captain Grim’s two black pirate ships sail forth, silent as shadows. Their sails flutter even though the wind is still, and Grim’s old pirate crew paces along the railings. At the bow of the largest ship stands Captain Grim himself.\n\nHis long black beard has turned silver-grey from the sea mist, his gold rings gleam in the moonlight, and the scar across his eye glows a faint green. No one knows if he is alive or a ghost, but his dark laughter can be heard across the entire island.\n\n“My treasure remains hidden…\nBut no one shall take it without first proving their courage!”\n\nDuring Halloweek, Captain Grim scatters new secret symbols across Dragsö. Mysterious letters, strange marks, and enigmatic clues appear where no one has seen them before.\n\nBut the night is also full of danger…\n\nGrim’s ghost pirates patrol the island with flickering lanterns, searching for anyone daring enough to challenge their captain. If you hear the rattling of their sabers or see a faint green light among the trees, you must be brave and press on. Captain Grim has promised that whoever manages to find all the secret signs before sunrise will get to open the magical treasure chest once more.\n\nBut anyone who gives up will have to wait until the next Halloweek for the chance to return. So gather your courage, keep your eyes open, and follow the clues through the fog. Perhaps you will be the treasure hunters who manage to break Captain Grim’s curse and find his legendary treasure.\n\nThe Halloweek adventure begins now… if you dare!"
                 }
             ],
             "gallery": [],
@@ -5503,6 +5674,7 @@
             ],
             "gallery": [],
             "links": [],
+            "heroITexten": true,
             "template": "information",
             "lead": "Så fäller du ut bäddsoffan Sky till en våningssäng, och ihop den igen."
         },
@@ -5674,7 +5846,7 @@
             "title": "Företagsboende",
             "seoTitle": "Företagsboende nära Karlskrona centrum. Bo i en moderna stuga.",
             "summary": "Billigt och bekvämt företagsboende i moderna stugor nära Karlskrona centrum. Med dusch/toalett i stugan. Boende upp till fyra personer",
-            "image": "assets/img/stugor/orlogsbyn/09.jpg",
+            "image": "assets/img/stugor/varldsarvsbyn/02.jpg",
             "imageAlt": "Företagsboende, bild 1",
             "sections": [
                 {
@@ -5750,7 +5922,7 @@
                     "imageAlt": "Företagsboende, bild 2"
                 },
                 {
-                    "image": "assets/img/stugor/varldsarvsbyn/02.jpg",
+                    "image": "assets/img/stugor/orlogsbyn/09.jpg",
                     "imageAlt": "Företagsboende, bild 3"
                 },
                 {
@@ -5802,7 +5974,7 @@
                 },
                 {
                     "id": "a212a9f2",
-                    "title": "Här på Dragsö erbjuder vi populära",
+                    "title": "Bastuflotte med badtunna",
                     "body": "Bokningsbar året runt.\n\nHyr bastuflotten med badtunna för familjen, vännerna eller företaget och njut av vedeldad bastu och havsbris. Flotten ligger vid en brygga på Dragsö med parkering nära. Kombinera bastun med boende, konferens eller middag i restaurangen."
                 },
                 {
@@ -6097,7 +6269,7 @@
                     "id": "adaf7006",
                     "title": "Fototävling",
                     "body": "Fototävling!\n\nHar du tagit ett eller flera foton från Dragsö i sommar? Vi drar nu igång en tävling med många vinnare! Skicka in det bästa fotot ni tagit här på Dragsö så har ni en chans att vinna ett presentkort för två personer till vår äventyrsminigolf. Presentkortet är förstås giltigt över hela nästa säsong. Kriterier för fotot är att motivet skall vara på något du förknippar med Dragsö. Bilder som skickas in och som vi planerar att använda oss av i sociala medier eller annan marknadsföring ger dig ett presentkort för två som vinst. Övriga bilder kommer att raderas men alla kommer uppskattas av oss, så skicka in dina bilder i hög kvalitet och gärna på mer ovanliga motiv. Vi här på Dragsö ser fram emot att se era foton! Maila din bild till foto@dragso.se för att delta i tävlingen.",
-                    "image": "assets/img/brygga.jpg",
+                    "image": "assets/img/sidor/fototavling/01.jpg",
                     "imageAlt": "Fototävling, bild 1"
                 }
             ],
@@ -6571,7 +6743,7 @@
                 {
                     "id": "a9950455",
                     "title": "Här finner ni storlekar på våra campingplatser",
-                    "body": "Platsstorlekar\n\nVåra platser varierar i storlek. Det åligger er som kund att tillse\natt platsen är tillräckligt stor för ert ekipage.\nFår ekipaget inte plats på bokad tomt enligt personalen erbjuds annan plats om möjlighet finns, eventuell mellanskillnad betalas av gästen.\nObservera att orange zon är för mindre ekipage."
+                    "body": "Platsstorlekar\n\nVåra platser varierar i storlek. Det åligger er som kund att tillse att platsen är tillräckligt stor för ert ekipage.\nFår ekipaget inte plats på bokad tomt enligt personalen erbjuds annan plats om möjlighet finns, eventuell mellanskillnad betalas av gästen.\nObservera att orange zon är för mindre ekipage."
                 }
             ],
             "gallery": [],
@@ -6588,7 +6760,7 @@
             "title": "Fototävling",
             "seoTitle": "Fototävling - Dragsö Camping & Stugby i Karlskrona skärgård",
             "summary": "Fototävling! Har du tagit ett eller flera foton från Dragsö i sommar? Vi drar nu igång en tävling med många vinnare! Skicka in det bästa fotot ni tagit",
-            "image": "assets/img/brygga.jpg",
+            "image": "assets/img/sidor/fototavling/01.jpg",
             "imageAlt": "Fototävling, bild 1",
             "sections": [
                 {
@@ -6599,17 +6771,13 @@
             ],
             "gallery": [
                 {
-                    "image": "assets/img/sidor/fototavling/01.jpg",
+                    "image": "assets/img/brygga.jpg",
                     "imageAlt": "Fototävling, bild 2"
                 }
             ],
             "links": [],
             "template": "information",
             "lead": ""
-        },
-        "lediga-platser": {
-            "title": "Lediga platser och stugor",
-            "summary": "Se vilka campingplatser, stugor och rum på Dragsö som är lediga dina datum, var de ligger på kartan och vad vistelsen kostar."
         },
         "pa-plats": {
             "title": "På plats",
@@ -6794,19 +6962,19 @@
                     {
                         "page": "aventyrsminigolf",
                         "name": "Äventyrsminigolf",
-                        "value": "80 kr",
+                        "value": "från 60 kr",
                         "text": "18 hål, Karlskronas världsarv i miniatyr. Barn under 12 år 60 kr."
                     },
                     {
                         "page": "bastuflotte",
                         "name": "Bastuflotte",
-                        "value": "2 800 kr",
+                        "value": "från 2 800 kr",
                         "text": "Vedeldad bastu och badtunna på vattnet, 3 timmar för upp till 11 personer."
                     },
                     {
                         "page": "kajak",
                         "name": "Kajak och kanot",
-                        "value": "90 kr/tim",
+                        "value": "från 90 kr/tim",
                         "text": "Singel eller duo. Heldag 300 kr. Paddla i Borgmästarefjärden.",
                         "image": "assets/img/kajaker.jpg",
                         "imageAlt": "Kajaker på fjärden"
@@ -7236,8 +7404,8 @@
             },
             {
                 "id": "uthyrning",
-                "x": 20.8,
-                "y": 59,
+                "x": 27.79,
+                "y": 57.1,
                 "lager": [
                     "aktiviteter"
                 ],
@@ -7250,8 +7418,8 @@
             },
             {
                 "id": "stranden",
-                "x": 25,
-                "y": 63.8,
+                "x": 24.92,
+                "y": 62.94,
                 "lager": [
                     "aktiviteter"
                 ],
@@ -7264,8 +7432,8 @@
             },
             {
                 "id": "ostra-stranden",
-                "x": 80,
-                "y": 61.4,
+                "x": 80.3,
+                "y": 60.44,
                 "lager": [
                     "aktiviteter"
                 ],
@@ -7278,12 +7446,12 @@
             },
             {
                 "id": "klippbad",
-                "x": 77.5,
-                "y": 14.8,
+                "x": 56.58,
+                "y": 11.96,
                 "lager": [
                     "aktiviteter"
                 ],
-                "ikon": "🪨",
+                "ikon": "🏖️",
                 "anim": "bad",
                 "vatten": "upp",
                 "sida": null,
@@ -7292,8 +7460,8 @@
             },
             {
                 "id": "jacuzzi",
-                "x": 49.8,
-                "y": 77.9,
+                "x": 48.94,
+                "y": 76.82,
                 "lager": [
                     "aktiviteter"
                 ],
@@ -7306,8 +7474,8 @@
             },
             {
                 "id": "minigolf",
-                "x": 26.25,
-                "y": 74.1,
+                "x": 26.73,
+                "y": 74.97,
                 "lager": [
                     "aktiviteter"
                 ],
@@ -7334,8 +7502,8 @@
             },
             {
                 "id": "restaurang",
-                "x": 22.1,
-                "y": 72.9,
+                "x": 25.98,
+                "y": 69.77,
                 "lager": [
                     "aktiviteter",
                     "service"
@@ -7363,8 +7531,8 @@
             },
             {
                 "id": "skargardsbaten",
-                "x": 54.6,
-                "y": 92.1,
+                "x": 40.95,
+                "y": 97.04,
                 "lager": [
                     "aktiviteter",
                     "service"
@@ -7378,8 +7546,8 @@
             },
             {
                 "id": "bryggan",
-                "x": 41.7,
-                "y": 92.1,
+                "x": 41.41,
+                "y": 89.63,
                 "lager": [
                     "service"
                 ],
@@ -7462,8 +7630,8 @@
             },
             {
                 "id": "laddplats",
-                "x": 30.6,
-                "y": 63.8,
+                "x": 30.43,
+                "y": 64.17,
                 "lager": [
                     "service"
                 ],
@@ -7476,8 +7644,8 @@
             },
             {
                 "id": "parkering-entre",
-                "x": 16.6,
-                "y": 85.7,
+                "x": 17.29,
+                "y": 85.43,
                 "lager": [
                     "service"
                 ],
@@ -7504,8 +7672,8 @@
             },
             {
                 "id": "parkering-talt",
-                "x": 69.8,
-                "y": 72.3,
+                "x": 70.25,
+                "y": 72.19,
                 "lager": [
                     "service"
                 ],
@@ -7518,17 +7686,59 @@
             },
             {
                 "id": "aterssamling",
-                "x": 13.75,
-                "y": 88.4,
+                "x": 14.02,
+                "y": 87.71,
                 "lager": [
                     "service"
                 ],
-                "ikon": "🟩",
+                "ikon": "ℹ️",
                 "anim": null,
                 "vatten": null,
                 "sida": null,
                 "namn": "Återsamlingsplats",
                 "text": "Samlas här vid brand eller annat larm."
+            },
+            {
+                "id": "pmx7trknj",
+                "x": 26.58,
+                "y": 51.62,
+                "lager": [
+                    "aktiviteter"
+                ],
+                "ikon": "🛝",
+                "anim": null,
+                "vatten": null,
+                "sida": null,
+                "namn": "Lekplats",
+                "text": "Ny lekplats 2027!"
+            },
+            {
+                "id": "pmx7vbs76",
+                "x": 69.3,
+                "y": 26.06,
+                "lager": [
+                    "aktiviteter"
+                ],
+                "ikon": "⚽",
+                "anim": null,
+                "vatten": null,
+                "sida": null,
+                "namn": "Fotbollsplan",
+                "text": "Välkomna till Dragsös boll plan, här finns även en basketkorg."
+            },
+            {
+                "id": "pmx80sarh",
+                "x": 22.96,
+                "y": 73.69,
+                "lager": [
+                    "aktiviteter"
+                ],
+                "ikon": "ℹ️",
+                "anim": null,
+                "vatten": null,
+                "sida": null,
+                "namn": "Reception",
+                "text": "Välkomna in!"
             }
         ],
         "platser": [
@@ -9321,6 +9531,18 @@
                 "pool": "LITENT"
             },
             {
+                "nr": "709",
+                "x": 36.66,
+                "y": 29.79,
+                "pool": "HUSBIL"
+            },
+            {
+                "nr": "708",
+                "x": 38.37,
+                "y": 30.29,
+                "pool": "HUSBIL"
+            },
+            {
                 "nr": "16",
                 "x": 23.38,
                 "y": 24.6,
@@ -9417,18 +9639,6 @@
                 "pool": "ELBLÅ"
             },
             {
-                "nr": "708",
-                "x": 38.39,
-                "y": 30.25,
-                "pool": "HUSBIL"
-            },
-            {
-                "nr": "709",
-                "x": 36.73,
-                "y": 29.88,
-                "pool": "ELBLÅ"
-            },
-            {
                 "nr": "717",
                 "x": 40.74,
                 "y": 26.65,
@@ -9505,6 +9715,44 @@
             "fore": 14,
             "efter": 1,
             "aktiv": true
+        }
+    ],
+    "hoursSeasons": [
+        {
+            "id": "smx7rciyi1xey",
+            "title": "Högsäsong",
+            "from": "06-01",
+            "to": "08-31",
+            "groups": [
+                {
+                    "title": "Receptionen",
+                    "rows": [
+                        [
+                            "Måndag–fredag",
+                            "08:00–22:00"
+                        ],
+                        [
+                            "Lördag–söndag",
+                            "08:00–22:00"
+                        ]
+                    ],
+                    "key": "receptionen"
+                },
+                {
+                    "title": "In- och utcheckning",
+                    "rows": [
+                        [
+                            "Incheckning från",
+                            "15:00"
+                        ],
+                        [
+                            "Utcheckning senast",
+                            "12:00"
+                        ]
+                    ],
+                    "key": "in-och-utcheckning"
+                }
+            ]
         }
     ],
     "program": [
@@ -10995,6 +11243,7 @@
             "text": ""
         }
     ],
+    "sidor": [],
     "platsstorlekar": {
         "version": "2025-06-21",
         "platser": [

@@ -25,7 +25,7 @@ $timme = (int)date('G');
     <?= dr_img("$p.hero.image", ' class="hero-img" fetchpriority="high"', false) ?>
     <div class="wrap">
       <div class="hero-text">
-        <p class="eyebrow"><span class="stars" aria-hidden="true">★★★★</span> <?= dr_text("$p.hero.eyebrow") ?></p>
+        <p class="eyebrow"><span class="stars" aria-hidden="true">★★★★</span><?= dr_text("$p.hero.eyebrow", 'span', '', true) ?></p>
         <?= dr_text("$p.hero.title", 'h1') ?>
         <?= dr_text("$p.hero.text", 'p') ?>
       </div>
