@@ -4,7 +4,7 @@ require __DIR__ . '/includes/site.php';
 $p = 'pages.start';
 // Startsidan efter ombyggnaden (PLAN-ombyggnad.md, fas 2; förslaget design/forslag-besokare/Main.dc.html):
 // toppbild, fyra dörrar efter vad besökaren vill, fakta, boende, över dagen, redan på ön, under året, grupper.
-// Innehållet i pages.start (doors, stays, day, onsite, year, groups) lades in med tools/ombyggnad-sidor-in.php.
+// Innehållet i pages.start (doors, stays, day, onsite, year, groups) lades in med tools/arkiv/ombyggnad-sidor-in.php.
 // Länk till en sida som inte finns än: tom (dr_url ger '#'), och kortet visas inte.
 $finns = fn(string $page) => $page === '' || in_array($page, dr_pages(), true);
 $halsning = ['sv' => ['God morgon!', 'God dag!', 'God kväll!', 'Välkommen till Dragsö', 'Platsnummer, t.ex. 612'],

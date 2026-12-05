@@ -2,7 +2,7 @@
 // På plats (/pa-plats, ny i ombyggnaden, PLAN-ombyggnad.md fas 2; förslaget PaPlats/PaPlatsDator): sidan för gästen
 // som redan är på ön. Hälsning med dagens datum, hitta din plats (skickar till områdeskartan med ?plats=), kartan,
 // öppet i dag (alla grupper i modulen Öppettider), genvägar, båten till stan, uthyrning, in- och utcheckning, hjälp.
-// Innehållet i pages.pa-plats (tools/ombyggnad-sidor-in.php). In- och utcheckningstiderna läses från Hitta hit
+// Innehållet i pages.pa-plats (tools/arkiv/ombyggnad-sidor-in.php). In- och utcheckningstiderna läses från Hitta hit
 // (pages.hitta-hit.arrival), så att de bara står på ett ställe. "Händer i dag" läser sommarprogrammet (modulen program, 2026-12-04).
 declare(strict_types=1);
 require __DIR__ . '/includes/site.php';

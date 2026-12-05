@@ -2,7 +2,7 @@
 // Sommarprogrammet (2026-12-04): "Händer i dag" på På plats och schemat på sidan Sommarprogram. Andreas lägger in
 // händelserna i CMS:et (Mer → Sommarprogram, cms/site/modules/program, fälten beskrivs där); de ligger i innehållet
 // under "program", med namn, plats, info, pris och anmälan översatta som allt annat. assets/js/handelser.js håller
-// rutan på På plats aktuell medan sidan är öppen. Exemplen ur 2026 års program lades in med tools/program-in.php.
+// rutan på På plats aktuell medan sidan är öppen. Exemplen ur 2026 års program lades in med tools/arkiv/program-in.php.
 declare(strict_types=1);
 
 // Nu, eller tiden i ?nu=2026-07-17T15:40 (förhandsvisning, bara testsidan och lokalt).

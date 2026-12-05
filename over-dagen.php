@@ -1,7 +1,7 @@
 <?php
 // Över dagen (/over-dagen, ny i ombyggnaden, PLAN-ombyggnad.md fas 2; förslaget Dagbesok/DagbesokMobil): för den som
 // kommer till ön utan att bo här. Toppen med tre bilder, så tar du dig hit, aktiviteter med pris, förslag på en dag.
-// Innehållet i pages.over-dagen (tools/ombyggnad-sidor-in.php). Priserna är desamma som på Aktiviteter.
+// Innehållet i pages.over-dagen (tools/arkiv/ombyggnad-sidor-in.php). Priserna är desamma som på Aktiviteter.
 declare(strict_types=1);
 require __DIR__ . '/includes/site.php';
 $p = 'pages.over-dagen';

@@ -55,7 +55,7 @@ $utmarkelser = [
         </ul>
       </div>
     </div>
-    <?php // Alla sidor i grupper (footer.groups, tools/ombyggnad-in.php). Rader utan label visar sidans titel; sidor som
+    <?php // Alla sidor i grupper (footer.groups, tools/arkiv/ombyggnad-in.php). Rader utan label visar sidans titel; sidor som
           // inte finns hoppas över. I mobilen fälls grupperna ihop (site.js); utan skript är allt utfällt. ?>
     <nav class="foot-grupper" aria-label="<?= h($F['alla']) ?>">
       <?php foreach ((array)dr_get('footer.groups') as $g => $grupp): ?>

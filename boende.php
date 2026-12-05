@@ -1,7 +1,7 @@
 <?php
 // Bo hos oss (/boende), omgjord i ombyggnaden (PLAN-ombyggnad.md fas 2; förslaget BoHosOss/BoHosOssMobil):
 // toppbild med sökruta (datum och gäster → Lediga platser), tre vägar, stugor med filter, camping med zonerna,
-// ställplats för husbil, bra att veta. Innehållet i pages.boende (nya delar: tools/ombyggnad-sidor-in.php).
+// ställplats för husbil, bra att veta. Innehållet i pages.boende (nya delar: tools/arkiv/ombyggnad-sidor-in.php).
 // Stugkorten är pages.boende.groups (som förut). Filtret (personer, dusch och WC, husdjur) läser stugsidornas
 // faktarutor (pages.<stuga>.facts.rows: Bäddar, Dusch & WC, Husdjur), så att uppgifterna bara står på ett ställe.
 // Zonerna läses från Camping (pages.camping.zones), husbilstexten från Ställplatser. Skript: assets/js/boende.js.

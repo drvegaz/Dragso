@@ -5,7 +5,7 @@
 //   all.items  alla aktiviteter  { id, page, topic, name, value, text, image?, imageAlt? }   topic = ett id i all.topics
 // id gör att översättningarna följer kortet när det flyttas (nyckeln …items.@<id>.name). Texterna och bilden kan
 // fortfarande ändras direkt på sidan; här läggs kort till, tas bort, flyttas och får sida och ämne. Korten har alltid
-// image och imageAlt (tomma utan egen bild), annars går bilden inte att lägga till på sidan (tools/aktiviteter-bildfalt.php).
+// image och imageAlt (tomma utan egen bild), annars går bilden inte att lägga till på sidan (tools/arkiv/aktiviteter-bildfalt.php).
 // Kort vars sida inte finns visas inte (aktiviteter.php).
 
 const AKT_TOP_MAX = 6;

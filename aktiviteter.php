@@ -1,7 +1,7 @@
 <?php
 // Upplev (/aktiviteter), omgjord i ombyggnaden (PLAN-ombyggnad.md fas 2; förslaget Upplev/UpplevMobil): toppbild, tre
 // stora, alla aktiviteter med filter (på vattnet, på land, fiske, för barnen), under året och "hyr i receptionen".
-// Innehållet i pages.aktiviteter (nya delar: tools/ombyggnad-sidor-in.php). Varje aktivitet har en egen sida med priser
+// Innehållet i pages.aktiviteter (nya delar: tools/arkiv/ombyggnad-sidor-in.php). Varje aktivitet har en egen sida med priser
 // och villkor; korten leder dit. Bilden är kortets egen eller sidans första (dr_page_image_path).
 // De gamla avsnitten (summer, rent, sauna, golf, terrace, more) ligger kvar i innehållet men visas inte här längre;
 // samma uppgifter står på aktiviteternas egna sidor. Under året läser pages.start.year (samma lista som startsidan).

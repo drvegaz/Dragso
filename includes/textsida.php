@@ -6,7 +6,7 @@
 // sections (avsnitt = block, ritas av includes/partials/block.php), gallery [{ image, imageAlt }], links [{ label, href }],
 // template? (mallen). Avsnitten ändras i redigeringsläget (cms-core-modulen block); mallen bestämmer vilka sorter
 // som finns (config.php → templates).
-// Mallen (pages.<sida>.template, tools/mallar-in.php lade in den för de flyttade sidorna):
+// Mallen (pages.<sida>.template, tools/arkiv/mallar-in.php lade in den för de flyttade sidorna):
 //   upplevelse   rubriken på toppbilden (om den är liggande och stor nog), annars som vanligt
 //   boende       pris per natt och Boka under rubriken; lediga datum om sidan har en kategori i includes/lediga.php;
 //                fler boenden

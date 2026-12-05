@@ -56,9 +56,9 @@ omdirigeringarna (~200) och dragsocamping.com-omdirigeringen.
       då laddas grenen upp dit. Rättelser på nuvarande sajt görs i `main` och slås ihop in i grenen.
 - [x] Adresser (Mattias 2026-12-04): Bo hos oss och Upplev behåller `/boende` och `/aktiviteter`. Nya sidor:
       `/pa-plats`, `/over-dagen`, `/vanliga-fragor` (`pa-plats` och `vanliga-fragor` står redan i menyn/sidfoten och visas när sidan finns).
-- [x] Ny `nav` (sv/en/de) via `tools/ombyggnad-in.php`: Bo hos oss, Upplev, På plats, Hitta hit, Kontakt. Områdeskartan
+- [x] Ny `nav` (sv/en/de) via `tools/arkiv/ombyggnad-in.php`: Bo hos oss, Upplev, På plats, Hitta hit, Kontakt. Områdeskartan
       flyttar från menyn till På plats, startsidan och sidfoten. En sida som inte finns visas inte i menyn.
-- [x] Sidfotens grupper som data: `footer.groups` [{title, items: [{page, label?}]}] via `tools/ombyggnad-in.php`.
+- [x] Sidfotens grupper som data: `footer.groups` [{title, items: [{page, label?}]}] via `tools/arkiv/ombyggnad-in.php`.
       Utan label visas sidans titel. **Skriptet ska köras på testsidans innehåll** (data + cms/storage/i18n, med de) när
       grenen laddas upp, och på skarpa vid bytet. Andreas kan inte lägga till sidor i grupperna i CMS:et än (fas 3).
 
@@ -111,10 +111,10 @@ omdirigeringarna (~200) och dragsocamping.com-omdirigeringen.
       och som schema på sidan Sommarprogram. Utanför säsongen visas rutan inte.
 
 **Gjort på testsidan 2026-12-04** (grenen uppladdad, skripten körda på testsidans innehåll med de, config-raderna inlagda;
-kopia av innehållet före ändringen låg i scratchpad). **Vid bytet till skarpa, samma sak:** kör `php tools/ombyggnad-in.php` och `php tools/ombyggnad-sidor-in.php` på
+kopia av innehållet före ändringen låg i scratchpad). **Vid bytet till skarpa, samma sak:** kör `php tools/arkiv/ombyggnad-in.php` och `php tools/arkiv/ombyggnad-sidor-in.php` på
 testsidans innehåll (data/ + cms/storage/i18n/, **med de**), och lägg in `pa-plats`, `over-dagen`, `vanliga-fragor` i
 `pages`/`page_content` och `'infor-ankomst' => 1` i undantagen för `block_lists` i testsidans `cms/site/config.php`.
-Samma sak på skarpa vid bytet. Innehållet till de nya delarna står i `tools/ombyggnad-sidor.php` (sv/en/de).
+Samma sak på skarpa vid bytet. Innehållet till de nya delarna står i `tools/arkiv/ombyggnad-sidor.php` (sv/en/de).
 
 ## Fas 3 – Mallar och block (cms-core)
 
@@ -130,7 +130,7 @@ Samma sak på skarpa vid bytet. Innehållet till de nya delarna står i `tools/o
 - [x] Vanliga frågor hämtar frågeblocken från alla sidor (ämne = `topic`, annars sista ämnet), med länk till sidan.
 - [ ] **När Andreas svarat på fråga 12 på /flytt (id `fragelista`, svaren i `cms/storage/flytt/svar.json` på testsidan):**
       lägg in frågeavsnitt (sorten `fragor`) på de sidor frågorna hör till, med `topic` = ämnena på Vanliga frågor
-      (`pages.vanliga-fragor.topics`), via `tools/handgenomgang.php` (`fore`/`ersatt`, sv/en/de) och kör det lokalt och på
+      (`pages.vanliga-fragor.topics`), via `tools/arkiv/handgenomgang.php` (`fore`/`ersatt`, sv/en/de) och kör det lokalt och på
       testsidan. Vanliga frågor samlar dem automatiskt; ta då bort exempelfrågor som blir dubbletter (pages.vanliga-fragor.items).
       Läget 2026-12-04: inte besvarad än.
 - [ ] Välja ämne för en fråga i redigeringsläget (i dag ärver en ny fråga ämnet från raden ovanför; den första har inget).
@@ -149,7 +149,7 @@ Automatiskt där det går (avsnitt → textblock), för hand: faktarad, prisruta
 | Information | bokningsregler, avbokning, ordningsregler, städning, städlista, wifi, tillgänglighet, integritet, information, platsstorlekar, priser camping, för- och eftersäsong, ankomst på Dragsö, Skärgårdstrafiken, utflyktsmål, om Dragsö, hållbarhet, jobba hos oss, försäljare, fototävling, offert |
 | Egna sidor (ingen mall) | start, Bo hos oss, Upplev, camping, Över dagen, På plats, Inför ankomst, Vanliga frågor, områdeskartan, lediga platser, boka, kontakt, felanmälan, hitta hit |
 
-- [x] Skript som flyttar textsidorna till mallarna: `php tools/mallar-in.php <data> <i18n> [ut-data ut-i18n]` (2026-12-04,
+- [x] Skript som flyttar textsidorna till mallarna: `php tools/arkiv/mallar-in.php <data> <i18n> [ut-data ut-i18n]` (2026-12-04,
       kört lokalt och på testsidan med en/de). 49 sidor fick `template` och fälten `lead` (+ `eyebrow` på Upplevelse).
       Avsnitten var redan textblock med id; tre gjordes om (bastuflotte Vad ingår? och städning → bockar, ankomst
       Utcheckning → pris) och översättningarna flyttades till de nya nycklarna. Kör det på skarpa vid bytet.
@@ -159,8 +159,8 @@ Automatiskt där det går (avsnitt → textblock), för hand: faktarad, prisruta
       prisruta, galleri/360, lediga datum, fler stugor) med egna fält. Boende-mallen i textsida.php används av
       obokningsbara platser och nya sidor. Kvar om Andreas vill lägga till avsnitt på stugsidorna: en blocklista
       (`pages.<stuga>.sections` i block_lists) som cabin.php ritar sist.
-- [x] Genomgången för hand (2026-12-04): `php tools/handgenomgang-in.php <data> <i18n> [ut-data ut-i18n]` med innehållet i
-      `tools/handgenomgang.php` (sv/en/de, `ersatt` = byt avsnitt, `fore` = lägg in före). Kört lokalt och på testsidan.
+- [x] Genomgången för hand (2026-12-04): `php tools/arkiv/handgenomgang-in.php <data> <i18n> [ut-data ut-i18n]` med innehållet i
+      `tools/arkiv/handgenomgang.php` (sv/en/de, `ersatt` = byt avsnitt, `fore` = lägg in före). Kört lokalt och på testsidan.
       Pristabeller: bastuflotte (pris + mat), kajak, kanot, SUP, trampbåt, vattencykel, cykel, motorbåt (+ villkor som
       fällbar text), minigolf, biljardgolf, shuffleboard, påsklov (biljardgolf), konferens (paket + gruppstuga),
       företagsboende, föreningar, seniorläger, priser camping, för- och eftersäsong, obokningsbara platser (röd zon en
@@ -168,7 +168,7 @@ Automatiskt där det går (avsnitt → textblock), för hand: faktarad, prisruta
       bastuflotte, minigolf, biljardgolf, motorbåt, kanot, kajak, SUP, trampbåt; faktarad + knappar på Om Dragsö.
       Står kvar som text: bokningsregler/avbokning (villkor), Skärgårdstrafiken (tidtabeller), skattjakt och påsklovets
       övriga aktiviteter (ett pris var). Frågeavsnitt väntar på Andreas lista. Kör skriptet på skarpa vid bytet.
-- [x] Ställplatser: mallsida (Boende) med sex avsnitt och länkar (`php tools/stallplatser-in.php <data> <i18n> [ut…]`,
+- [x] Ställplatser: mallsida (Boende) med sex avsnitt och länkar (`php tools/arkiv/stallplatser-in.php <data> <i18n> [ut…]`,
       lokalt och testsidan; `stallplatser` tillagd i block_lists i båda config och testsidans). Kör på skarpa vid bytet.
 
 ## Fas 5 – Översättning och kontroll
@@ -289,8 +289,8 @@ Google-titlar). Frågorna till Andreas ligger på /flytt: farre-sidor (OK på f�
 adresser) är obesvarade (QR-koderna fixas efteråt, Mattias 2026-12-05). Andreas sa ja 2026-12-05, med kravet att de gamla
 sidorna sparas så att det går att ångra: innehållet ligger kvar i pages.<sida>, kopia i `tools/sparade-sidor/<sida>.json`, sidfilen blir
 `includes/samlad.php` via DR_SAMLAD. Gjort: Grupper och företag (2026-12-04), Inför ankomst samlad på På plats (2026-12-05), Uthyrning
-(2026-12-05), steg 1 = A (2026-12-05, `tools/farre-sidor-1.php`), steg 2 = B och wifi (`tools/farre-sidor-2.php`), steg 3 = Camping efter
-Claude Design (`tools/camping-in.php`). C (frågeblock) gjort 2026-12-05 (`tools/fragor-block-in.php`). Kvar: QR-koderna (qr-langa).
+(2026-12-05), steg 1 = A (2026-12-05, `tools/arkiv/farre-sidor-1.php`), steg 2 = B och wifi (`tools/arkiv/farre-sidor-2.php`), steg 3 = Camping efter
+Claude Design (`tools/arkiv/camping-in.php`). C (frågeblock) gjort 2026-12-05 (`tools/arkiv/fragor-block-in.php`). Kvar: QR-koderna (qr-langa).
 Andreas 2026-12-04: Priser camping står kvar som egen sida (många klick, han har sökmotoroptimerat den), utan länk från huvudsidan.
 Uthyrningen (2026-12-05): en sida enligt Claude Design-förslaget (kajak, kanot, SUP, trampbåt, vattencykel, cykel; motorbåt och
 bastuflotte med i listan men kvar som egna sidor). Väntar på Andreas svar på /flytt (uthyrning-*, havskajak, fiskepaket-extra).
@@ -354,14 +354,14 @@ pekas om. Efteråt: `tools/flyttlista.py --fran-json` (KEEP/QR/ERSATT), `tools/o
 - 2026-12-03: Förslaget gjort (Design-artifact, 22 ytor: sidor, mallar, mobil och dator). Beslut: bygga om allt.
   Högtiderna använder Upplevelse-mallen med ett datumblock. Vanliga frågor: både block på sidorna och en samlad sida.
   Inför ankomst steg 3 har platssök (samma som `/plats/612`). Plan skriven, förslaget kopierat till `design/forslag-besokare/`.
-- 2026-12-04: Fas 0 klar. Fas 1 påbörjad i grenen `ombyggnad`: ny meny och sidfot (`tools/ombyggnad-in.php` kört lokalt),
+- 2026-12-04: Fas 0 klar. Fas 1 påbörjad i grenen `ombyggnad`: ny meny och sidfot (`tools/arkiv/ombyggnad-in.php` kört lokalt),
   färgerna från förslaget i grunden, färgväljaren borttagen. Provat lokalt med Edge (Playwright `channel='msedge'`):
   dator, mobil, engelska, mörkt läge, inga fel i konsolen. Nästa: typografi och komponenter (fas 1, punkt 1–2).
 - 2026-12-04: Fas 1 klar (grenen `ombyggnad`): typografi, komponenterna för mallarna, mörkt läge, mobilens Ring/Boka-list,
   brödsmulorna rättade. Provat lokalt med Edge: fiskebyn, camping, bastuflotte, bokningsregler, kontakt, områdeskartan,
   boka, ställplatser (dator och mobil, ljust och mörkt). Nästa: fas 2 (startsidan först).
 - 2026-12-04: Fas 2 klar (grenen `ombyggnad`) utom "Händer i dag": startsidan, Bo hos oss, Upplev, Över dagen, På plats,
-  Inför ankomst, Vanliga frågor. Innehållet via `tools/ombyggnad-sidor-in.php` (lokalt sv/en). Provat lokalt med Edge:
+  Inför ankomst, Vanliga frågor. Innehållet via `tools/arkiv/ombyggnad-sidor-in.php` (lokalt sv/en). Provat lokalt med Edge:
   dator och mobil, ljust och mörkt, /en/, filtren och sökningen; inga fel i konsolen, inget som sticker ut i sidled.
   Nästa: ladda upp grenen till testsidan (se fas 2), sedan fas 3 (mallar och block i cms-core).
 - 2026-12-04: Grenen uppladdad till testsidan (dragso.arcticweb.se): koden med deploy.ps1, innehållet efter
@@ -372,7 +372,7 @@ pekas om. Efteråt: `tools/flyttlista.py --fran-json` (KEEP/QR/ERSATT), `tools/o
   modulen sidor; Dragsö ritar alla sorter (`partials/block.php`) och sidor skapade i CMS:et (`includes/mall.php`).
   Provat lokalt med tre provsidor (borttagna efteråt) och redigeringsläget i Edge. Uppladdat till testsidan
   (kod + config.php med mallarna och modulen sidor). Nästa: fas 4 (flytta sidorna till mallarna).
-- 2026-12-04: cms-core 1.27.0 pushad. Fas 4 påbörjad: 49 textsidor har mall (tools/mallar-in.php, lokalt och testsidan,
+- 2026-12-04: cms-core 1.27.0 pushad. Fas 4 påbörjad: 49 textsidor har mall (tools/arkiv/mallar-in.php, lokalt och testsidan,
   översättningarna flyttade för de tre omgjorda avsnitten), textsida.php är den gemensamma sidmallen. Alla 51 sidor
   svarar på sv/en/de på testsidan. Kvar: handgenomgången (priser, snabbfakta, frågor) och ev. block på stugsidorna.
 - 2026-12-04: Fas 4 klar utom ställplatser: genomgången för hand i tre omgångar (35 avsnitt på 21 sidor, sv/en/de),
@@ -382,7 +382,7 @@ pekas om. Efteråt: `tools/flyttlista.py --fran-json` (KEEP/QR/ERSATT), `tools/o
   tillgänglighet och bredder kontrollerade och rättade, 202 gamla adresser går rätt, integritetssidan stämmer.
   Uppladdat till testsidan. Nästa: fas 6 (lansering) när Andreas har svarat på frågorna och godkänt.
 - 2026-12-04: Frågorna till Andreas och det nya inlagt på /flytt (testsidan).
-- 2026-12-04: Nästa båt överst på På plats (`includes/batar.php`, `assets/js/batar.js`, data via `tools/batar-in.php`, kört
+- 2026-12-04: Nästa båt överst på På plats (`includes/batar.php`, `assets/js/batar.js`, data via `tools/arkiv/batar-in.php`, kört
   lokalt och på testsidan): båtfältets rader är nu "Från Dragsö till stan" / "Från stan till Dragsö" (alla korta turer KTK/KTD
   ur Skärgårdstrafikens tre tabeller 2026, * = bara mån–fre) och `extra` för Skärgårdsfesten. Förhandsvisa med
   `?nu=2027-07-05T14:17` (inte skarpt). Andreas ombedd bekräfta tiderna och skicka 2027 (/flytt). Kör batar-in.php på skarpa
@@ -392,29 +392,29 @@ pekas om. Efteråt: `tools/flyttlista.py --fran-json` (KEEP/QR/ERSATT), `tools/o
   `includes/handelser.php` (veckohändelser + datumhändelser). Väntar på Mattias: utseendet och hur programmet ska in i CMS:et.
 - 2026-12-04: Händer i dag klar (Mattias: överst, i CMS:et, behåll filtren, fråga inte Andreas om 2027). Modulen program
   (`cms/site/modules/program/`, site.json → program, typ vecka/datum), `includes/handelser.php`, schemat på Sommarprogram
-  (`includes/partials/program.php`), hjälptexten. 2026 års exempel (38 händelser, en/de) med `tools/program-in.php`, kört lokalt
+  (`includes/partials/program.php`), hjälptexten. 2026 års exempel (38 händelser, en/de) med `tools/arkiv/program-in.php`, kört lokalt
   och på testsidan; modulen påslagen i testsidans config.php. Vid bytet: kör program-in.php (eller flytta testsidans innehåll)
   och lägg 'program' i den skarpa config.php.
 - 2026-12-04: Sparat platsnummer på På plats (`assets/js/min-plats.js`, localStorage dr-plats, skickas aldrig till servern):
   efter första sökningen visas "Din plats 612 · Visa på kartan · Byt plats" i stället för den stora sökrutan, och toppen blir
   lägre. Okänt nummer glöms (hitta-plats.js). Integritetssidan ändrad (Mattias 2026-12-04): "Statistiken sparar inget i din webbläsare" och ett stycke om
-  platsnumret, sv/en/de (`tools/integritet-plats-in.php`, lokalt och testsidan). Ingår i Andreas OK på integritetssidan.
+  platsnumret, sv/en/de (`tools/arkiv/integritet-plats-in.php`, lokalt och testsidan). Ingår i Andreas OK på integritetssidan.
 - 2026-12-04: Skärgårdstrafiken: tiderna från Dragsö i fetstil (Andreas), automatiskt i `dr_body_html()` för tabellrader som
   börjar med "Dragsö" och har klockslag. Uppladdat till testsidan.
-- 2026-12-04: På plats: genvägen Upplev (/aktiviteter) sist bland genvägarna, sv/en/de (`tools/paplats-upplev-in.php`, lokalt och
+- 2026-12-04: På plats: genvägen Upplev (/aktiviteter) sist bland genvägarna, sv/en/de (`tools/arkiv/paplats-upplev-in.php`, lokalt och
   testsidan; kör på skarpa vid bytet om testsidans innehåll inte flyttas över). Mobil: den sjunde rutan tar hela bredden.
 - 2026-12-04: Vanliga frågor: rutorna "Var är min plats?" och båttiderna borta mellan sökningen och frågorna; platssökningen och
-  tiderna ligger i stället i svaren på de två frågorna (nya svarstexter sv/en/de, `tools/fragor-svar-in.php`, lokalt och testsidan).
-- 2026-12-04: Upplev först bland genvägarna på På plats (Mattias), `tools/paplats-upplev-forst.php` efter paplats-upplev-in.php
+  tiderna ligger i stället i svaren på de två frågorna (nya svarstexter sv/en/de, `tools/arkiv/fragor-svar-in.php`, lokalt och testsidan).
+- 2026-12-04: Upplev först bland genvägarna på På plats (Mattias), `tools/arkiv/paplats-upplev-forst.php` efter paplats-upplev-in.php
   (flyttar översättningsnycklarna med; lokalt och testsidan). Mobil: Upplev över hela bredden.
 - 2026-12-04: Påsklov räknar fram datumen (Mattias, fråga 17): platshållarna {pask}, {pask±N}, {paskar} (`dr_pask_text()`), inlagda på
-  sidan med `tools/pasklov-datum-in.php` (sv/en/de på testsidan). Fråga 17 omskriven (bara programmet och tiderna kvar);
+  sidan med `tools/arkiv/pasklov-datum-in.php` (sv/en/de på testsidan). Fråga 17 omskriven (bara programmet och tiderna kvar);
   frågorna Sommarprogrammet och Nästa båt borttagna från /flytt (Mattias). Övriga frågor fick nya nummer (22 → 21 osv.).
 - 2026-12-04: Tidtabellerna i CMS:et (Mattias): modulen `tidtabeller` (Mer → Tidtabeller, `cms/site/modules/tidtabeller/`, site.json →
   tidtabeller: perioden, turer med dagar alla/mf/helg, hållplatser med tider, priser, text). Redigeras som ett kalkylblad (klistra in
   från Excel); (KTK)/(KTD) i rutorna styr Nästa båt (`includes/tidtabeller.php`, `includes/batar.php`), som nu räknas fram ur tabellerna
   för dagen. Skärgårdstrafiken visar dem (`includes/partials/tidtabeller.php`) i stället för de fyra textavsnitten. Flyttat med
-  `tools/tidtabeller-in.php` (sv/en/de, lokalt och testsidan; ersätter batar-in.php). Vid bytet: lägg 'tidtabeller' i den skarpa
+  `tools/arkiv/tidtabeller-in.php` (sv/en/de, lokalt och testsidan; ersätter batar-in.php). Vid bytet: lägg 'tidtabeller' i den skarpa
   config.php och kör tidtabeller-in.php (om testsidans innehåll inte flyttas över).
 - 2026-12-04: Lediga platser (Mattias): "i kväll"-länkarna (dörren på start, Boende, Över dagen) går till `/lediga-platser?ikvall`
   och söker i natt direkt. Knapparna Dagen före / Nästa dag, tydlig ruta när inget är ledigt och lapp på kartan,
@@ -426,12 +426,12 @@ pekas om. Efteråt: `tools/flyttlista.py --fran-json` (KEEP/QR/ERSATT), `tools/o
 - 2026-12-04: Upplev (Andreas): Gäddsafari borta helt (kortet, sidan, sidfoten, Över dagens lista, Bastuflottens text; gamla adresser →
   Sportfiske), "Ubbes och Smillas skattmysterium" som eget kort till Skattjakt, Skattjaktens kort bara om Kapten Grim. Andreas kunde
   inte lägga till/ta bort kort: modulen `aktiviteter` (Mer → Aktiviteter) med knapp på sidan i redigeringsläget; korten har id så att
-  översättningarna följer med. `tools/aktiviteter-in.php` (sv/en/de, lokalt och testsidan), modulen påslagen i testsidans config.php.
+  översättningarna följer med. `tools/arkiv/aktiviteter-in.php` (sv/en/de, lokalt och testsidan), modulen påslagen i testsidans config.php.
   Vid bytet: 'aktiviteter' i den skarpa config.php, gaddsafari-raderna bort där, kör aktiviteter-in.php.
 - 2026-12-04: Gäddsafarin bort också från Konferens (texten, sammanfattningen och prisraden "Med övernattning och gäddsafari"),
-  Event, För förening och Friskvård (Mattias), sv/en/de med `tools/gaddsafari-bort.php` (lokalt och testsidan; kör på skarpa vid bytet).
+  Event, För förening och Friskvård (Mattias), sv/en/de med `tools/arkiv/gaddsafari-bort.php` (lokalt och testsidan; kör på skarpa vid bytet).
   Gäddfisket med egen båt (Sportfiske, fiskepaketen, Friskvårds fisketext) är kvar.
-- 2026-12-04: Bild på nya aktivitetskort (Andreas kunde inte): korten får tomma image/imageAlt (`tools/aktiviteter-bildfalt.php`, lokalt och
+- 2026-12-04: Bild på nya aktivitetskort (Andreas kunde inte): korten får tomma image/imageAlt (`tools/arkiv/aktiviteter-bildfalt.php`, lokalt och
   testsidan; modulen för nya kort), och ett kort utan bild visar i redigeringsläget "+ Klicka för att lägga till bild". Kör skriptet på skarpa vid bytet.
 - 2026-12-04: Bokningen förväljs (Mattias hittade adressformatet): boka.dragso.se läser ?arrival, departure, adults, children, poolid,
   poolType och söker direkt (provat). Boka på Lediga platser skickar datum, gäster och kategori via /boka (`dr_boka_url()`, iframe-adressen
@@ -454,7 +454,7 @@ pekas om. Efteråt: `tools/flyttlista.py --fran-json` (KEEP/QR/ERSATT), `tools/o
 - 2026-12-04: Lediga platser: lägre kort (Mattias). Pris över Boka i en högerkolumn, "Välj bland N på kartan" under namnet; hela kortet
   är klickbart (knappens ::after täcker kortet, Boka ligger ovanpå). Ca 95 px i stället för 140.
 - 2026-12-04: Vanliga frågor: Andreas FAQ (21 frågor). 19 nya sist i pages.vanliga-fragor.items med ämne och sida, lätt språkgranskade,
-  sv/en/de (`tools/fragor-andreas-in.php`, lokalt och testsidan; görs på skarpa vid bytet). In-/utcheckning och lakan fanns redan med
+  sv/en/de (`tools/arkiv/fragor-andreas-in.php`, lokalt och testsidan; görs på skarpa vid bytet). In-/utcheckning och lakan fanns redan med
   samma svar. Nu 30 frågor. Rättat efter Mattias: gäddan 40–75 cm och en per dag (inte 30–50), Brändaholm "en av Sveriges mest
   fotograferade platser", Swish-svaret nämner också sen ankomst (som Bokningsregler, länk dit); skriptet uppdaterar svar och
   sida om frågorna redan finns. Exempelfrågorna står kvar.
@@ -467,17 +467,17 @@ pekas om. Efteråt: `tools/flyttlista.py --fran-json` (KEEP/QR/ERSATT), `tools/o
   liten bild i mobilen (datorn som förut). Filterchipsen på Bo hos oss, Vanliga frågor och Upplev bryter rad i mobilen i stället för
   att scrolla i sidled.
 - 2026-12-04: Öppettiderna på en/de (testsidan): Andreas delade In- och utcheckning i Incheckning och Utcheckning; översättningarna var
-  kvar från den gamla gruppen (14:00) eller saknades. `tools/oppettider-sprak-in.php` översätter texter i hours vars översättning
+  kvar från den gamla gruppen (14:00) eller saknades. `tools/arkiv/oppettider-sprak-in.php` översätter texter i hours vars översättning
   saknas eller är gjord från en annan svensk text, och bygger om hours i site.en/de.json. Kört på testsidan.
 - 2026-12-04: På plats med sparad plats: samma vita kort som sökrutan (Din plats och Byt plats överst, numret och Visa på kartan under),
   som i mobilen sticker ut nedanför det blå.
 - 2026-12-04: Bo hos oss, campingdelen (Andreas): röd zon först i zonlistan (också på Camping), raden Tältplatser (från 230 kr) sist
   i listan och tältrutan på bilden borta, rutan "Får ditt ekipage plats?" med länk till Platsstorlekar.pdf, knappen under zonerna
-  heter "Priser för camping" och Priser camping har fått länken till PDF:en. `tools/zoner-in.php` (sv/en/de, flyttar zonernas
+  heter "Priser för camping" och Priser camping har fått länken till PDF:en. `tools/arkiv/zoner-in.php` (sv/en/de, flyttar zonernas
   översättningsnycklar), kört lokalt och på testsidan. Görs på skarpa vid bytet. Väntar: sökning på ekipagets längd (förslag till Mattias).
 - 2026-12-04: Platsstorlekar (Andreas: alla som bokar ska först se om ekipaget får plats): modulen `platsstorlekar` (Mer → Platsstorlekar,
   `cms/site/modules/platsstorlekar/`, site.json → platsstorlekar {version, platser [{nr, djup, bredd, sakerhet, oregelbunden}]},
-  inklistring från Excel). 358 platser ur PDF:en (`tools/platsstorlekar.txt` → `tools/platsstorlekar-in.php`). Lediga platser: fältet
+  inklistring från Excel). 358 platser ur PDF:en (`tools/arkiv/platsstorlekar.txt` → `tools/arkiv/platsstorlekar-in.php`). Lediga platser: fältet
   Ekipagets längd (?langd=9) döljer platser med mindre djup och tältkategorierna, rutan för en prick visar storleken; Hitta din plats
   visar storleken; sidan Platsstorlekar har tabellen med sökruta. `includes/platsstorlekar.php` (texterna sv/en/de). Bo hos oss-rutan
   länkar till sidan. Lokalt och testsidan (också 'platsstorlekar' i testsidans config). Skarpt: config + kör skriptet vid bytet.
@@ -485,12 +485,12 @@ pekas om. Efteråt: `tools/flyttlista.py --fran-json` (KEEP/QR/ERSATT), `tools/o
   Friskvård) / Förening eller lag / Seniorer / Vänner och sällskap (`DR_GRUPPER` i site.php, `assets/js/grupper.js`, #foretag).
   Innehållet ligger kvar i pages.<sida> och ritas där; de sex sidfilerna skickar till /grupper#<sida> (`includes/samlad.php`, 301;
   ?edit → grupper?edit), `dr_url()` leder dit, sitemap utan dem. Sidfotens grupp Grupper: Grupper och företag + Företagsboende.
-  Texter `tools/grupper-in.php` (sv/en/de), config 'grupper.php' (båda filerna och testsidans). Lokalt och testsidan; skarpt vid bytet.
+  Texter `tools/arkiv/grupper-in.php` (sv/en/de), config 'grupper.php' (båda filerna och testsidans). Lokalt och testsidan; skarpt vid bytet.
   Första steget i "Färre sidor" (B, konferens-raden).
 - 2026-12-04: Grupper och företag, utseende och texter (Mattias: den lilla bilden bredvid rubriken var inte bra). Varje del som skissen
   MallUpplevelse: rubrik, ingress (pages.<sida>.lead) och faktapiller (pages.<sida>.fakta) till vänster, stor bild till höger, och en
   rad med upp till fyra bilder ur galleriet (utan toppbilden och loggor); alla bilder i bildvisaren. Avsnitt som är exakta kopior i
-  samma del visas en gång (Aktiviteter på Konferens och Event). `tools/grupper-texter-in.php` (sv/en/de): nya inledningar för
+  samma del visas en gång (Aktiviteter på Konferens och Event). `tools/arkiv/grupper-texter-in.php` (sv/en/de): nya inledningar för
   Konferens, Event, Friskvård, Föreningar, Seniorläger och Paket, Konferens får lokalen som bild, seniorlägrets schema dag för dag.
   Lokalt och testsidan; skarpt vid bytet (efter grupper-in.php).
 - 2026-12-04 kväll: Friskvårdens delar om fiske, paddling, minigolf och cykel omskrivna (sv/en/de, i grupper-texter-in.php; cykelns
@@ -502,7 +502,7 @@ pekas om. Efteråt: `tools/flyttlista.py --fran-json` (KEEP/QR/ERSATT), `tools/o
   campingplatserna på kartan direkt, och de som räcker när längden väljs, utan anrop till bokningen (T.platser ur områdeskartan,
   zonfärg per kategori i DR_ZONFARG). Datum + Visa lediga ger sedan de lediga som förut.
 - 2026-12-04 kväll: Platser som saknades på kartan. Kartans platsnummer kom från bokningens lediga platser vid en sökning (maj
-  2027), så bokade platser saknades. `tools/platser-in.php` lade till 22–24 platser med läge ur bokningen (`tools/platser-bokningen.json`:
+  2027), så bokade platser saknades. `tools/arkiv/platser-in.php` lade till 22–24 platser med läge ur bokningen (`tools/arkiv/platser-bokningen.json`:
   sparade sökningar + getAvailablePools för två datum, 14 anrop); lokalt och testsidan (322 platser). 106 platser i storlekstabellen
   finns aldrig i bokningen på nätet (röd zon, säsongsplatser m.fl.) och måste placeras för hand i CMS:et (Mer → Områdeskarta, + Ny).
   Skarpt: kör skriptet vid bytet.
@@ -522,7 +522,7 @@ pekas om. Efteråt: `tools/flyttlista.py --fran-json` (KEEP/QR/ERSATT), `tools/o
   hoppar inte på datorn), bilrutan är en strömbrytare, raden om hur djup platsen måste vara står i listan med länk till
   Platsstorlekar. Mobilen: knapparna på en rad som sveps i sidled, längd/bil på en rad (+74 px i stället för +174), efter
   sökningen fälls formuläret ihop till datumfältet och "Husvagn · 8 m + bil · 2 vuxna [Ändra]". Blinkande prickar provades och togs bort (störande). Byte husvagn↔husbil: en kopia fälls ihop vid den gamla knappen medan lådan fälls ut vid den nya.
-- 2026-12-05: Andreas svar på /flytt genomförda (`tools/andreas-svar-in.php`, lokalt och testsidan): minigolf 80/60 kr, Monark,
+- 2026-12-05: Andreas svar på /flytt genomförda (`tools/arkiv/andreas-svar-in.php`, lokalt och testsidan): minigolf 80/60 kr, Monark,
   för- och eftersäsongsplatser 2027 på Obokningsbara platser, sen ankomst 22:00 + hör av er efter stängning, sidfoten utan Inför
   ankomst och Gäddsafari. Inga "från"-priser på stugorna (dr_kortpris, stugsidan "beror på datumen"); zonerna och tältplatserna
   visar från–till (price + priceTo, dr_zon_pris) när båda finns, annars "se pris i bokningen" (frågan zonpriser till Andreas).
@@ -531,7 +531,7 @@ pekas om. Efteråt: `tools/flyttlista.py --fran-json` (KEEP/QR/ERSATT), `tools/o
   statistiken och engelskan i Google på /flytt. Lösenordet till one.com som Andreas skrev på /flytt är borttaget ur svar.json.
   Skarpt vid bytet: kör andreas-svar-in.php.
 - 2026-12-05: Uthyrning byggd efter Claude Design (Uthyrning + UthyrningMobil): egen sidfil `uthyrning.php`, innehållet i
-  pages.uthyrning (`tools/uthyrning-in.php`, sv/en/de, lokalt och testsidan), `assets/js/uthyrning.js` (filter, en rad öppen,
+  pages.uthyrning (`tools/arkiv/uthyrning-in.php`, sv/en/de, lokalt och testsidan), `assets/js/uthyrning.js` (filter, en rad öppen,
   #kajak öppnar raden). Kajak, kanot, SUP, trampbåt, vattencykel och cykel är samlade där (DR_SAMLAD, 301 till #<id>, borta ur
   sidfoten); motorbåt och bastuflotte står i listan och har kvar egna sidor. Rättat mot innehållet: ingen gäddsafari,
   30 och 40–50 hk bara för gäster (inte Pro), bastuflotten 3 tim/4 tim/heldag, havskajak bara "från 350 kr". Det som väntar
@@ -540,29 +540,29 @@ pekas om. Efteråt: `tools/flyttlista.py --fran-json` (KEEP/QR/ERSATT), `tools/o
 - 2026-12-05: Vägarna in till Uthyrning (Claude Design): Upplev (motorbåtskortet → #motorbat, rutan längst ner rättad om förbokning
   och knappen "Se allt du kan hyra"), startsidans Över dagen och sidan Över dagen ("Alla priser för uthyrning"), På plats
   (hyrrutan "Hyr kajak, SUP eller cykel"), Inför ankomst-rutan ("Motorbåt och havskajak: boka senast dagen innan"), sidfoten
-  ("Uthyrning och priser"). `tools/uthyrning-lankar-in.php` (sv/en/de, lokalt och testsidan). Kortadressen /hyr (302) för en
+  ("Uthyrning och priser"). `tools/arkiv/uthyrning-lankar-in.php` (sv/en/de, lokalt och testsidan). Kortadressen /hyr (302) för en
   QR-kod vid badstranden och bokningsbekräftelsen; frågan hyr-qr till Andreas. Skarpt vid bytet: kör skriptet.
-- 2026-12-05: Färre sidor steg 1 (`tools/farre-sidor-1.php`, lokalt och testsidan): Information och Ankomst på Dragsö → På plats,
+- 2026-12-05: Färre sidor steg 1 (`tools/arkiv/farre-sidor-1.php`, lokalt och testsidan): Information och Ankomst på Dragsö → På plats,
   Städlista → Städning, Kösystem på högsäsong → Obokningsbara platser#a-a4623880 (avsnitten Kösystem och Kösystem högsäsong
   flyttade), Avbokning → Bokningsregler#a-ab8605f0 (avsnittet flyttat). Kopior i tools/sparade-sidor/, borta ur sidfoten.
   Sidfotsnyckeln för "Jul och nyår" (fel rad efter tidigare borttagningar) lagad. Internet och wifi väntar: genvägen Wifi på
   På plats och frågan om internet leder dit, så texten behöver ett nytt hem först. Skarpt vid bytet: kör skriptet.
-- 2026-12-05: Färre sidor steg 2 (`tools/farre-sidor-2.php`, lokalt och testsidan): Biljardgolf och Shuffleboard → Äventyrsminigolf,
+- 2026-12-05: Färre sidor steg 2 (`tools/arkiv/farre-sidor-2.php`, lokalt och testsidan): Biljardgolf och Shuffleboard → Äventyrsminigolf,
   Return of Grim → Skattjakt, Hållbarhet och Fototävling → Om Dragsö, Försäljare → Kontakt (Bra att veta, #mer-1), Internet och wifi
   → wifi-rutan på På plats (#wifi, pages.pa-plats.wifi; svaret på "Finns det internet?" har nätverksnamnet). Det dubbla avsnittet
   ab9cfece på Obokningsbara platser borttaget. Avsnitt med ankare får scroll-margin (rubriken hamnar under menyn).
-- 2026-12-05: Färre sidor steg 3: Camping ombyggd efter Claude Design (`camping.php`, `assets/js/camping.js`, `tools/camping-in.php`,
+- 2026-12-05: Färre sidor steg 3: Camping ombyggd efter Claude Design (`camping.php`, `assets/js/camping.js`, `tools/arkiv/camping-in.php`,
   sv/en/de): topp, fakta, På sidan, zoner med pris från–till, platsstorlekar (sök på platsnummer och ekipagets längd, hela tabellen
   per hundraserie, ?plats=/?langd= fyller i), för- och eftersäsong (förbokningsbara nummer, förtältsregeln), Mer om camping som fälls
   ut. Platsstorlekar och För- och eftersäsong → #platsstorlekar och #for-eftersasong. Kopior av alla sammanslagna sidor i
   tools/sparade-sidor/. Skarpt vid bytet: kör farre-sidor-1, farre-sidor-2 och camping-in.
-- 2026-12-05: Frågeblock (Färre sidor C, `tools/fragor-block-in.php`, lokalt och testsidan): 21 frågor flyttade från Vanliga frågors
+- 2026-12-05: Frågeblock (Färre sidor C, `tools/arkiv/fragor-block-in.php`, lokalt och testsidan): 21 frågor flyttade från Vanliga frågors
   egen lista till sin sida, frågeblock (avsnitt fq-<sida>) på Bokningsregler, Bastuflotte, Sportfiske, Motorbåt, Restaurang och
   butik, Ordningsregler, Obokningsbara platser och Städning, och pages.<sida>.faq (`includes/partials/fragor.php`) på Camping,
   På plats, Hitta hit och Bo hos oss. Nya: "Kan jag avboka?" och "När ska stugan vara städad?"; "Får husvagnen plats?" pekar på
   sökningen på Camping. Vanliga frågor samlar allt (också Uthyrnings frågor); kvar i egen lista: 9 (platsen, båten, utan sida).
   Kopia av sidan före i tools/sparade-sidor/vanliga-fragor.json. Skarpt vid bytet: kör skriptet.
-- 2026-12-05: `tools/sista-sidorna-in.php` (lokalt och testsidan): Bäddsoffan bara via QR (icj1): borta ur sidfoten, dold för Google
+- 2026-12-05: `tools/arkiv/sista-sidorna-in.php` (lokalt och testsidan): Bäddsoffan bara via QR (icj1): borta ur sidfoten, dold för Google
   (DR_HIDDEN_PAGES), två stora avsnitt Fälla ut / Fälla ihop. Utflyktsmål i närheten kvar (cirka 109 klick/år), länkad från Upplev
   (pages.aktiviteter.nearby) och Över dagen; frågan utflyktsmal till Andreas. Midsommar visar nästa datum ({midsommar}, dr_midsommar_text). Upplev: högtiderna som kompakt rad direkt under de
   tre stora korten (etiketten Nu när en högtid pågår, Mer → Högtider), Påsklov visar nästa påsk ({pask}, också på startsidan).
@@ -575,7 +575,7 @@ pekas om. Efteråt: `tools/flyttlista.py --fran-json` (KEEP/QR/ERSATT), `tools/o
   ("Fullt i kväll?", karta-sprak.php); "Läs alla fiske- och båtregler" på Uthyrning → bokningsregler#a-a3e19ba8; kommat i
   https://www,pahornet.se rättat i testsidans data (sv/en/de) och lokalt. Skarpt: rättelsen följer med om testsidans innehåll flyttas,
   annars samma sed på data/site*.
-- 2026-12-05: Länkar och navigering, prio 2 (lokalt och testsidan). `tools/lankar-prio2-in.php` (sv/en/de, godkända översättningar):
+- 2026-12-05: Länkar och navigering, prio 2 (lokalt och testsidan). `tools/arkiv/lankar-prio2-in.php` (sv/en/de, godkända översättningar):
   Över dagen i menyn efter Upplev (menyns nycklar nav.N byggda om, den gamla överblivna nav.5 borta), startsidans dörr "En dag på ön",
   Bo hos oss: Mer om-länkarna till Bokningsregler/Avbokning borta (står i Bra att veta), Priser camping: PDF-länken → camping#platsstorlekar
   + För- och eftersäsong. **Läs också** längst ned på sidorna: `includes/relaterat.php` (DR_RELATERAT: sida → länkar, texter sv/en/de,
@@ -587,8 +587,18 @@ pekas om. Efteråt: `tools/flyttlista.py --fran-json` (KEEP/QR/ERSATT), `tools/o
   `dr_crumb_parent()` i site.php (sidor i menyn ingen förälder; förälder i sidor.php om den står i samma sidfotsgrupp, annars gruppens
   första sida; DR_CRUMB_FORALDER: Bokningsregler → Bo hos oss). Används av textsida.php, jul-nyar.php och omradeskarta.php.
   `dr_sidnamn()` gör adress i två led → sidans namn (också för dr_nav_avdelning, så menyns markering fungerar på t.ex. Minigolf).
-  Grupper: Företagsboende direkt under rubriken Företag. `tools/lankar-prio34-in.php` (sv/en/de): sidfoten Skärgårdsbyn 4/3 bäddar
+  Grupper: Företagsboende direkt under rubriken Företag. `tools/arkiv/lankar-prio34-in.php` (sv/en/de): sidfoten Skärgårdsbyn 4/3 bäddar
   var för sig, Före resan + Inför ankomst och Avbokning; Påsklov inline-länkar (Facebook-evenemanget, Havsvikens menyer), Om Dragsö
   → obokningsbara platser, Bokningsregler utan gamla avbokningsformuläret, Tillgänglighet → Skärgårdstrafiken, Midsommar
   (Lövmarknaden, stavfel), Skärgårdstrafiken (seoTitle), Havsviken https, Kapten Grims återkomst på svenska, Vanliga frågor
   "Läs mer på sidan". Frågor till Andreas: boende-villkor, avbokning-hur. Skarpt vid bytet: kör skriptet.
+- 2026-12-05: Städning av kodbasen. `site.css`: 31 klasser som ingen sida använder borta (105 regler, ca 9 kB), och en
+  klammer för mycket efter `@media (min-width: 961px)` som gjorde att webbläsarna hoppade över `.sida-avsnitt-bild` (ramen runt
+  bilderna i avsnitten på Skattjakt, Minigolf, Om Dragsö är tillbaka). Jämfört med skärmbilder av 25 sidor (dator, mobil).
+  Engångsskripten (`*-in.php` m.fl., 43 filer) flyttade till `tools/arkiv/` (README där); kodkommentarerna pekar dit.
+  CLAUDE.md omskriven till hur sajten fungerar i dag; den gamla versionen med historiken finns i git (commit 85595c1).
+  `NASTA-SESSION.md` (överlämningen 2026-12-02) borttagen, ersatt av planen och CLAUDE.md.
+- Historik före ombyggnaden (från gamla CLAUDE.md): förstudie och analys 2026-11-11, designförslag (artifact
+  7HZ6WSghh4ZHsHBLKB1ZBS), sajten påbörjad 2026-11-12 på cms-core. 2026-12-02: 51 sidor flyttade från gamla sajten,
+  omdirigeringarna, engelska och tyska (AI), lediga datum på stugsidorna, Boka med förval, statistik, JSON-LD,
+  bildstorlekar, felanmälan, QR-koder, /flytt, flyttlistan, dragsocamping.com, husbåten såld, offerten godkänd.

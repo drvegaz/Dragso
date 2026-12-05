@@ -2,8 +2,8 @@
 // Vanliga frågor (/vanliga-fragor, ny i ombyggnaden, PLAN-ombyggnad.md fas 2; förslaget Fragor/FragorMobil).
 // Sök, ämnen och frågorna (details, fungerar utan skript). Frågan vars sida är omradeskarta får platssökningen i svaret och
 // frågan vars sida är skargardstrafiken båttiderna från På plats (2026-12-04; förut två stora rutor mellan sökningen och frågorna).
-// Innehållet i pages.vanliga-fragor (tools/ombyggnad-sidor-in.php); Andreas frågor (19 st) lades till sist 2026-12-04
-// (tools/fragor-andreas-in.php). Två av hans fanns redan (in- och utcheckning, lakan och handduk).
+// Innehållet i pages.vanliga-fragor (tools/arkiv/ombyggnad-sidor-in.php); Andreas frågor (19 st) lades till sist 2026-12-04
+// (tools/arkiv/fragor-andreas-in.php). Två av hans fanns redan (in- och utcheckning, lakan och handduk).
 // Frågeblocken (avsnitt "Vanliga frågor") på alla sidor samlas också här, under sitt ämne, med länk till sidan. Skript: assets/js/fragor.js (sök och ämnen).
 declare(strict_types=1);
 require __DIR__ . '/includes/site.php';

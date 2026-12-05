@@ -213,7 +213,7 @@ return [
         ['type' => 'text', 'title' => 'Rubrik', 'body' => 'Skriv texten här.'],
       ]],
   ],
-  // Modulen sidor: nya sidor väljer en grupp i sidfoten (footer.groups, samma som tools/ombyggnad-in.php la in).
+  // Modulen sidor: nya sidor väljer en grupp i sidfoten (footer.groups, samma som tools/arkiv/ombyggnad-in.php la in).
   'sidor_grupper' => 'footer.groups',
   'sidor_upptagna' => ['plats', 'flytt', 'aktiviteter', 'information', 'boka-online', 'boka-karta'],
   'block_lists' => array_values(array_map(fn($s) => "pages.$s.sections",

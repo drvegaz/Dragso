@@ -2,7 +2,7 @@
 // Camping (2026-12-05, Claude Design Camping + CampingMobil): topp, fakta, "På sidan", zoner och priser, platsstorlekar
 // (sök på platsnummer och ekipagets längd, hela tabellen hopfälld, assets/js/camping.js), för- och eftersäsong och "Mer om
 // camping" som fälls ut. Samlar sidorna Platsstorlekar och För- och eftersäsong (Färre sidor steg 3; DR_SAMLAD i site.php,
-// kopior i tools/sparade-sidor/). Texterna: pages.camping (tools/camping-in.php), måtten: modulen platsstorlekar.
+// kopior i tools/sparade-sidor/). Texterna: pages.camping (tools/arkiv/camping-in.php), måtten: modulen platsstorlekar.
 declare(strict_types=1);
 require __DIR__ . '/includes/site.php';
 require_once __DIR__ . '/includes/platsstorlekar.php';

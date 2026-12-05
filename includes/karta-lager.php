@@ -1,6 +1,6 @@
 <?php
 // OBS (2026-12-03): punkterna ligger nu i innehållet (site.json → karta) och ändras i CMS:et (modulen karta). Härifrån
-// används flikarna och texterna, och punkterna bara om "karta" saknas (includes/karta-data.php, tools/karta-in.php).
+// används flikarna och texterna, och punkterna bara om "karta" saknas (includes/karta-data.php, tools/arkiv/karta-in.php).
 // Lagren på områdeskartan (omradeskarta.php, assets/js/karta-lager.js): punkter för aktiviteter, bad och service.
 // x, y = läget på kartbilden (assets/img/omradeskarta.jpg) i procent. lager = vilka flikar punkten syns i. anim =
 // animationen i den inzoomade rutan (includes/partials/karta-anim.php: bastu, bubblor, bad, golf, troll; null = ingen);
