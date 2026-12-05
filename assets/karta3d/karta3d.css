@@ -93,6 +93,7 @@ html.k3d-las .k3d-flik { visibility: hidden; }
   font-size: 14px; color: #3f4448; pointer-events: none;
 }
 .k3d-tips-mobil { display: none; }
+.k3d-osm { position: absolute; right: 76px; bottom: 8px; z-index: 3; margin: 0; padding: 2px 7px; border-radius: 4px; background: rgba(255,255,255,.8); color: #39434c; font-size: 11px; line-height: 1.4; pointer-events: none; }
 .k3d-laddar, .k3d-fel {
   position: absolute; inset: 0; z-index: 3; display: flex; align-items: center; justify-content: center;
   padding: 24px; text-align: center; font-size: 17px; color: var(--k3d-morkbla); background: #cdeefc;

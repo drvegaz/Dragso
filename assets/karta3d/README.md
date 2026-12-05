@@ -1,12 +1,12 @@
 # Områdeskarta i 3D för dragso.se
 
-En flik på högerkanten av startsidan. När man trycker på den åker kartan in från höger och tar hela skärmen. Kartan är en 3D-modell av Dragsö med symboler för aktiviteter, bad och service.
+En flik på högerkanten av startsidan. När man trycker på den åker kartan in från höger och tar hela skärmen. Kartan är en 3D-modell av campingdelen av Dragsö med symboler för aktiviteter, bad och service. Terrängen, strandlinjen, vägarna, stigarna, parkerna och husen kommer från verkliga kartdata (höjdmodell och OpenStreetMap). Villaområdet i söder är nedtonat.
 
 ## Filer
 
 | Fil | Vad den gör |
 | --- | --- |
-| `karta3d.js` | Allt: fliken, panelen, listan, korten och 3D-scenen. Laddar själv `karta3d.css`. |
+| `karta3d.js` | Allt: fliken, panelen, listan, korten och 3D-scenen, inklusive kartdata (höjder, vägar, parker och hus, cirka 110 kB inbakat). Laddar själv `karta3d.css`. |
 | `karta3d.css` | Utseendet. Allt har prefixet `.k3d-` så att det inte krockar med sajtens CSS. |
 | `vendor/three.min.js` | three.js r147 (MIT-licens, se `vendor/three-LICENSE.txt`). Laddas först när kartan öppnas. |
 | `vendor/OrbitControls.js` | Styrningen (flytta, vrida, zooma). Laddas samtidigt som three.js. |
@@ -50,7 +50,7 @@ Sajten styr redigeringsläget och lägena. Sätt inställningarna före skriptet
 <script>
 window.DragsoKarta3D = {
   redigera: true,                 // bara för inloggade redaktörer
-  lagen: { "minigolf": { "x": 54.77, "z": 128.28, "r": 0 } },
+  lagen: { "minigolf": { "x": 74.2, "z": 121.6, "r": -0.644 } },
   sparaUrl: "/api/karta3d.php",
   csrf: "<token>"                 // bara när redigera är true
 };
@@ -59,7 +59,7 @@ window.DragsoKarta3D = {
 ```
 
 - **redigera**: knappen **Flytta objekt** visas bara när värdet är `true`. Adressen `?redigera` gör ingenting längre.
-- **lagen**: varje grupp som finns här placeras där. Grupper som saknas ligger kvar i modellens grundläge. Saknas `lagen` helt används de inbyggda reservlägena. Ingenting sparas i webbläsaren.
+- **lagen**: varje grupp som finns här placeras där. Grupper som saknas ligger kvar i modellens grundläge, som är deras riktiga platser enligt kartdatan. `{}` eller ingen `lagen` alls ger alltså grundlägena. Ingenting sparas i webbläsaren.
 - **sparaUrl** och **csrf**: när redaktören trycker på **Spara** skickas
   `POST <sparaUrl>` med rubrikerna `Content-Type: application/json` och `X-CSRF-Token: <csrf>`.
   Kroppen är `{ "lagen": { … } }` med alla grupper som avviker från modellens grundläge, i samma format som **Kopiera lägen**.
@@ -72,6 +72,12 @@ window.DragsoKarta3D = {
 Gruppernas namn: `restaurang`, `centrala`, `vastra`, `ostra`, `reception`, `minigolf`, `lekplatsen`, `lekostra`, `fotboll`, `jacuzzi`, `torn`, `troll`, `pentre`, `pvastra`, `ptalt`, `tomningv`, `tomningo`, `ladda`, `bryggan`, `baten`, `bastuflotte`. `x` och `z` är kartans koordinater och `r` är vridningen i radianer.
 
 Träd, husvagnar och tält som hamnar under ett flyttat objekt göms automatiskt.
+
+## Kartdata
+
+- Höjder, strandlinje, vägar, stigar, parker och hus är inbakade i `karta3d.js`. Inget hämtas utifrån.
+- Texten "Kartdata © OpenStreetMap contributors" står i kartans nedre hörn. Den krävs av OpenStreetMaps licens (ODbL) och ska inte tas bort.
+- Lägen som sparades med den förra modellen gäller inte längre. Töm `cms/storage/karta3d.json` till `{"lagen": {}}` och finjustera sedan i flyttläget.
 
 ## Bra att veta
 
