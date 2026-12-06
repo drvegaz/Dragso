@@ -27,7 +27,9 @@ $langs = cms_languages();
     <?php // Menyknappen är en ikon (☰, ✕ när menyn är öppen) som i skissen; ordet Meny läses av skärmläsare (2026-12-04). ?>
     <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mainnav"><svg class="ikon-meny" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="ikon-stang" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="sr"><?= dr_t('ui.menu') ?></span></button>
     <nav class="mainnav" id="mainnav" aria-label="<?= dr_t('ui.nav') ?>">
-      <?php $avdelning = dr_nav_avdelning((string)$current); ?>
+      <?php $avdelning = dr_nav_avdelning((string)$current);
+      // Står sidan själv i menyn som högtid (t.ex. Jul & nyår under Upplev) markeras bara den, inte avdelningen (2026-12-06).
+      if (array_filter(dr_hogtider_meny(), fn($ht) => $ht['sida'] !== '' && $ht['sida'] === $current)) $avdelning = ''; ?>
       <?php foreach ((array)dr_get('nav') as $i => $item): if (!in_array($item['page'], dr_pages(), true)) continue; // sidan finns inte än ?>
       <a href="<?= h(dr_url($item['page'])) ?>"<?= $item['page'] === $current ? ' aria-current="page"' : ($item['page'] === $avdelning ? ' aria-current="true"' : '') ?><?= dr_attr("nav.$i.label") ?>><?= dr_t("nav.$i.label") ?></a>
       <?php endforeach; ?>
