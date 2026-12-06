@@ -108,7 +108,9 @@ $ankare = fn(string $id, string $path) => '<p class="eyebrow camp-ankare"><a hre
   </section>
 
   <?php if ($storlekar): ?>
-  <section class="camp-storlek" id="platsstorlekar" aria-labelledby="storlek-rubrik" data-cms-module="platsstorlekar">
+  <?php // Rubriker, text, måttbild och länktext ändras på sidan (Mattias 2026-12-06). Platserna (listan) och versionen kommer från
+  // modulen Platsstorlekar (Mer → Platsstorlekar) och är märkta med data-cms-module. Länken går alltid till assets/pdf/Platsstorlekar.pdf. ?>
+  <section class="camp-storlek" id="platsstorlekar" aria-labelledby="storlek-rubrik">
     <div class="wrap">
       <div class="camp-storlek-text">
         <?= $ankare('platsstorlekar', "$p.sizes.eyebrow") ?>
@@ -119,7 +121,7 @@ $ankare = fn(string $id, string $path) => '<p class="eyebrow camp-ankare"><a hre
           <p><span>0</span><?= dr_text("$p.sizes.djup", 'span') ?><span>10 m</span></p>
         </div>
         <?= dr_text("$p.sizes.note", 'p', ' class="camp-not"') ?>
-        <p class="camp-pdf"><a href="<?= h(dr_asset('/assets/pdf/Platsstorlekar.pdf')) ?>"<?= dr_attr("$p.sizes.pdf") ?>><?= dr_t("$p.sizes.pdf") ?></a><?php if ($psVersion !== ''): ?><span><?= h(str_replace('{v}', $psVersion, $S['version'])) ?></span><?php endif; ?></p>
+        <p class="camp-pdf"><a href="<?= h(dr_asset('/assets/pdf/Platsstorlekar.pdf')) ?>"<?= dr_attr("$p.sizes.pdf") ?>><?= dr_t("$p.sizes.pdf") ?></a><?php if ($psVersion !== ''): ?><span data-cms-module="platsstorlekar"><?= h(str_replace('{v}', $psVersion, $S['version'])) ?></span><?php endif; ?></p>
       </div>
       <div class="camp-sok" data-storlekar="<?= h(json_encode($jsData, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)) ?>">
         <?= dr_text("$p.sizes.searchTitle", 'h3') ?>
@@ -129,7 +131,7 @@ $ankare = fn(string $id, string $path) => '<p class="eyebrow camp-ankare"><a hre
         </div>
         <div class="camp-svar" aria-live="polite"><p class="camp-tom"><?= h($S['skrivNr']) ?></p></div>
         <button type="button" class="camp-visa-alla" aria-expanded="false" aria-controls="camp-alla"><?= h(str_replace('{n}', (string)count($storlekar), $S['visaAlla'])) ?></button>
-        <div class="camp-alla" id="camp-alla" hidden>
+        <div class="camp-alla" id="camp-alla" data-cms-module="platsstorlekar" hidden>
           <div class="camp-serier" role="group" aria-label="<?= h($S['serieAria']) ?>"></div>
           <p class="camp-lista-not"></p>
           <div class="camp-lista"></div>

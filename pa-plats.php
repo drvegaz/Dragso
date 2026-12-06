@@ -118,7 +118,7 @@ $ikoner = [
         <div class="ankomst-tider">
           <?php if ($inRad): ?><div data-cms-module="oppettider"><?= dr_text("$inRad.0", 'span', ' class="eyebrow"') ?><?= dr_text("$inRad.1", 'b') ?><?= dr_text("$ia.times.note") ?></div><?php endif; ?>
           <?php if (($idag = dr_hours_today()) !== ''): ?>
-          <div data-cms-module="oppettider"><?= dr_text("$ia.times.label", 'span', ' class="eyebrow"') ?><b><?= h($idag) ?></b></div>
+          <div><?= dr_text("$ia.times.label", 'span', ' class="eyebrow"') ?><b data-cms-module="oppettider"><?= h($idag) ?></b></div>
           <?php endif; ?>
           <div class="sent"><p><?= dr_text("$ia.times.title", 'b') ?><?= dr_text("$ia.times.text") ?></p></div>
         </div>
@@ -208,7 +208,7 @@ $ikoner = [
       <?php // Läget just nu (dr_oppet_lage): grön = öppet, gul = stänger snart, röd = stängt eller öppnar senare.
         // assets/js/oppet.js räknar om varje minut medan sidan är öppen (inte vid förhandsvisning med ?nu=).
         $hS = dr_hours_sprak(); ?>
-      <section class="oppet-idag" aria-labelledby="oppet-rubrik" data-cms-module="oppettider"
+      <section class="oppet-idag" aria-labelledby="oppet-rubrik"
         data-dag="<?= h($nuTid->format('Y-m-d')) ?>"<?= isset($vald) ? ' data-forhand' : '' ?>
         data-texter="<?= h(json_encode(['stangt' => $hS['nu_stangt'], 'snart' => $hS['snart'], 'oppnar' => $hS['oppnar'], 'snartMin' => DR_OPPET_SNART], JSON_UNESCAPED_UNICODE)) ?>">
         <?= dr_text("$p.hours.title", 'h2', ' id="oppet-rubrik"') ?>
@@ -216,7 +216,7 @@ $ikoner = [
           $stangd = oppet_stangd($grupp); $tid = $stangd ? '' : oppet_idag($site, $sv, $nuTid->getTimestamp(), (int)$g);
           $L = $stangd ? ['lage' => 'stangd', 'text' => '', 'spann' => []] : ($tid === '' ? ['lage' => 'stangd', 'text' => $hS['nu_stangt'], 'spann' => []] : dr_oppet_lage($tid, $nuTid->getTimestamp()));
           $spann = implode(',', array_map(fn($x) => "$x[0]-$x[1]", $L['spann'])); ?>
-        <div class="lage-<?= h($L['lage']) ?>"<?= $spann !== '' ? ' data-spann="' . h($spann) . '" data-tid="' . h($tid) . '"' : '' ?>><span><span class="prick" aria-hidden="true"></span><?= dr_text("{$H['path']}.$g.title") ?></span>
+        <div class="lage-<?= h($L['lage']) ?>" data-cms-module="oppettider"<?= $spann !== '' ? ' data-spann="' . h($spann) . '" data-tid="' . h($tid) . '"' : '' ?>><span><span class="prick" aria-hidden="true"></span><?= dr_text("{$H['path']}.$g.title") ?></span>
           <?= $stangd ? '<span class="stangt">' . dr_hours_stangt("{$H['path']}.$g") . '</span>' : '<b>' . h($L['text']) . '</b>' ?></div>
         <?php endforeach; ?>
         <?php if ($finns('kontakt')): ?><a href="<?= h(dr_url('kontakt')) ?>"<?= dr_attr("$p.hours.label") ?>><?= dr_t("$p.hours.label") ?></a><?php endif; ?>
