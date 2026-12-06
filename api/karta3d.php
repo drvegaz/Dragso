@@ -1,6 +1,6 @@
 <?php
 // Områdeskartan i 3D (TEST 2026-12-05, se includes/karta3d.php): spara utkast, publicera och tidigare versioner.
-//   POST JSON {"lagen": {grupp: {x, z, r}}, "tillagg": {…}, "status": "utkast" | "publicerad"} med rubriken X-CSRF-Token
+//   POST JSON {"lagen": {grupp: {x, z, r, y?}}, "tillagg": {…}, "status": "utkast" | "publicerad"} med rubriken X-CSRF-Token
 //     → {"ok": true, "tid": "…"}. Utkast rör inte det publicerade; publicera ersätter det och tar bort utkastet.
 //   GET ?historik=1 → {"versioner": [{id, tid, status, av}]} (nyast först), GET ?version=<id> → {"lagen", "tillagg"}.
 // Allt kräver inloggning i CMS:et. Varje sparning hamnar också i historiken (de senaste 50).
@@ -48,6 +48,12 @@ foreach ($lagen as $id => $v) {
     $t = $v[$k] ?? ($k === 'r' ? 0 : null);
     if (!is_int($t) && !is_float($t) || !is_finite((float)$t) || abs((float)$t) > 100000) json_out(['error' => "Ogiltigt värde för $id.$k"], 400);
     $tal[$k] = round((float)$t, 3);
+  }
+  // Höjden (kartan version 14): byggnaderna på grundkartan kan höjas och sänkas. Saknas eller 0 = på marken.
+  if (isset($v['y'])) {
+    $t = $v['y'];
+    if (!is_int($t) && !is_float($t) || !is_finite((float)$t) || abs((float)$t) > 1000) json_out(['error' => "Ogiltigt värde för $id.y"], 400);
+    if (round((float)$t, 3) != 0) $tal['y'] = round((float)$t, 3);
   }
   $lUt[$id] = $tal;
 }

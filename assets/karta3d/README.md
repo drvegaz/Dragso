@@ -72,7 +72,7 @@ window.DragsoKarta3D = {
 - Försöker man stänga kartan eller lämna sidan med osparade ändringar kommer en varning.
 - Utan `window.DragsoKarta3D`, till exempel i `demo.html`, fungerar kartan som vanligt utan redigeringsläge.
 
-Gruppernas namn: `minigolf`, `lekplatsen`, `lekostra`, `fotboll`, `jacuzzi`, `torn`, `troll`, `bastuflotte`, `uthyrning`, `lekplats2`, `pentre`, `pvastra`, `ptalt`
+Gruppernas namn: `minigolf`, `lekplatsen`, `lekostra`, `fotboll`, `jacuzzi`, `torn`, `troll`, `bastuflotte`, `baten`, `uthyrning`, `lekplats2`, `pentre`, `pvastra`, `ptalt`
 
 Träd, husvagnar och tält som hamnar under ett flyttat objekt göms automatiskt.
 
@@ -93,6 +93,8 @@ När en inloggad redaktör trycker på **Redigera kartan** fälls rubriken ihop 
 
 I **Markerat** finns också **Storlek** (− och +, eller tangenterna − och +, från 25 till 400 %) för stugor och föremål, och ett fält **Namn** där man kan döpa om det markerade, till exempel till "Servicehuset Södra". Namnet syns i verktyget. För symbolerna på kartan är det fortfarande symbolens namn under **Text och länk på kortet** som besökarna ser.
 
+Även kartans fasta byggnader (minigolf, lekplatserna, fotbollsplanen med flera) kan höjas och sänkas i steg med **Höjd** i Markerat, eller Page Up och Page Down. Höjden sparas i `lagen` som `y` (till exempel `{ "x": 159, "z": 41, "r": 0, "y": 0.5 }`). Symbolerna följer marken och påverkas inte.
+
 En av prototypens byggnader kan tas bort **för gott**: markera den och tryck på **Ta bort för gott …**. Man måste kryssa i att man förstår innan knappen går att trycka på. Byggnaden försvinner från kartan och från **Att placera**, och symbolerna som hör till den blir kvar där de stod, så att de kan flyttas till den nya byggnaden. **Återställ borttagna byggnader** under **Mer** tar tillbaka dem.
 
 **Att placera** visas överst efter **Töm kartan**: alla fasta platser och byggnader med sina ikoner, var och en kan placeras en gång. **Lägg tillbaka allt** återställer dem.
@@ -103,7 +105,7 @@ Längst ner: **Ångra**, **Gör om**, **Ovanifrån** och **Visa original**. Meny
 
 ### Egna modeller
 
-Grundkartan har inga av prototypens servicebyggnader längre (receptionen, restaurangen, servicehusen, tömningsplatserna, laddplatsen, bryggan och skärgårdsbåten). Deras symboler står kvar där de stod. Byggnaderna för bad och aktiviteter är utbytta mot de egna modellerna på samma plats och med samma symbol: minigolf, lekplatsen (lekplats med torn), lekplatsen vid Östra stranden (lekplats i trä), jacuzzin (bubbelpool), trollet, fotbollsplanen, utsiktstornet och bastuflotten. Kajakuthyrningen och lekplatsen vid Sandstranden har fått nya byggnader (kajakställ och lekplats i trä). Gruppnamnen för dem i `lagen` är `uthyrning` och `lekplats2`.
+Grundkartan har inga av prototypens servicebyggnader längre (receptionen, restaurangen, servicehusen, tömningsplatserna, laddplatsen och bryggan). Deras symboler står kvar där de stod. Byggnaderna för bad och aktiviteter är utbytta mot de egna modellerna på samma plats och med samma symbol: minigolf, lekplatsen (lekplats med torn), lekplatsen vid Östra stranden (lekplats i trä), jacuzzin (bubbelpool), trollet, fotbollsplanen, utsiktstornet, bastuflotten och skärgårdsbåten. Kajakuthyrningen och lekplatsen vid Sandstranden har fått nya byggnader (kajakställ och lekplats i trä). Gruppnamnen för dem i `lagen` är `uthyrning` och `lekplats2`.
 
 Alla objekt i **Bygg** är ritade direkt i koden, i samma stil som Andreas modell: stugorna (tre storlekar plus stuga fyrbädd, stuga vid infarten, stor stuga vid infarten och stuga Rovfåglarna), receptionen, kiosken, servicehusen, Bodils hus, lekplatserna, minigolfen, dansbanan, bubbelpoolen, trollen, tälten, fordonen, kanoten, parasollet och flaggstången. Flera av dem rör sig: bastun, grillkåtan och grillplatsen ryker, gungorna och ringarna gungar, väderkvarnen på minigolfen snurrar, flaggan vajar, bubbelpoolen bubblar, trollen andas och roddbåten och kanoten guppar när de ligger i vattnet. Med inställningen "minska rörelse" i operativsystemet står allt still. Inga separata modellfiler behövs. Föremål som sparats med de tidigare modellfilerna (`"t": "m:<id>"`) ritas automatiskt med motsvarande egen modell. Mappen `assets/karta3d/objekt/` används inte längre och kan tas bort.
 
@@ -118,6 +120,7 @@ Alla objekt i **Bygg** är ritade direkt i koden, i samma stil som Andreas model
 | Pilar (Shift = större steg) | Flytta markerat |
 | R / Shift+R | Vrid markerat, eller objektet som ska placeras |
 | + / − | Större / mindre |
+| Page Up / Page Down | Höj / sänk markerat |
 | Enter / Esc | Avsluta område eller linje / avbryt |
 | V, B, G, O, L | Byt verktyg (Välj, Bygg, Rad, Område, Linjer) |
 | T | Växla vy ovanifrån |
