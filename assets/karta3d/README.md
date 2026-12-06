@@ -1,6 +1,6 @@
 # Områdeskarta i 3D för dragso.se
 
-En flik på högerkanten av startsidan. När man trycker på den åker kartan in från höger och tar hela skärmen. Kartan är en 3D-modell av Dragsö, byggd efter områdeskartan, med symboler för aktiviteter, bad och service.
+En flik på högerkanten av startsidan. När man trycker på den åker kartan in från höger och tar hela skärmen. Kartan är en 3D-modell av Dragsö, byggd efter områdeskartan (strandlinjen följer områdeskartan 2026v1), med symboler för aktiviteter, bad och service.
 
 ## Filer
 
@@ -10,6 +10,7 @@ En flik på högerkanten av startsidan. När man trycker på den åker kartan in
 | `karta3d.css` | Utseendet. Allt har prefixet `.k3d-` så att det inte krockar med sajtens CSS. |
 | `vendor/three.min.js` | three.js r147 (MIT-licens, se `vendor/three-LICENSE.txt`). Laddas först när kartan öppnas. |
 | `vendor/OrbitControls.js` | Styrningen (flytta, vrida, zooma). Laddas samtidigt som three.js. |
+| `karta3d-underlag.jpg` | Områdeskartan (2026v1) som underlag i redigeringsläget, cirka 0,7 MB. Hämtas bara när en redaktör slår på den. |
 | `demo.html` | Testsida. Öppna via en lokal webbserver, inte som fil. |
 
 Inga externa anrop. Allt ligger på sajtens egen server, i linje med integritetssidan.
@@ -42,7 +43,7 @@ Sätt dem före skriptet om du behöver dem:
 - `flik: false` döljer fliken. Använd då en egen knapp med `data-oppna-karta`.
 - `bas` är mappen där filerna ligger. Behövs bara om skriptet läses in på ett ovanligt sätt.
 
-## Redigeringsläge och sparade lägen
+## Redigeringsläge, utkast och publicering
 
 Sajten styr redigeringsläget och lägena. Sätt inställningarna före skriptet:
 
@@ -50,7 +51,9 @@ Sajten styr redigeringsläget och lägena. Sätt inställningarna före skriptet
 <script>
 window.DragsoKarta3D = {
   redigera: true,                 // bara för inloggade redaktörer
-  lagen: { "minigolf": { "x": 54.77, "z": 128.28, "r": 0 } },
+  lagen:   { "minigolf": { "x": 54.77, "z": 128.28, "r": 0 } },   // publicerat
+  tillagg: { … },                 // publicerat, se formatet nedan
+  utkast:  { "lagen": { … }, "tillagg": { … }, "tid": "…" },        // bara för redaktörer, om ett opublicerat utkast finns
   sparaUrl: "/api/karta3d.php",
   csrf: "<token>"                 // bara när redigera är true
 };
@@ -58,20 +61,94 @@ window.DragsoKarta3D = {
 <script src="/assets/karta3d/karta3d.js" defer></script>
 ```
 
-- **redigera**: knappen **Flytta objekt** visas bara när värdet är `true`. Adressen `?redigera` gör ingenting längre.
-- **lagen**: varje grupp som finns här placeras där. Grupper som saknas ligger kvar i modellens grundläge. Saknas `lagen` helt används de inbyggda reservlägena. Ingenting sparas i webbläsaren.
-- **sparaUrl** och **csrf**: när redaktören trycker på **Spara** skickas
-  `POST <sparaUrl>` med rubrikerna `Content-Type: application/json` och `X-CSRF-Token: <csrf>`.
-  Kroppen är `{ "lagen": { … } }` med alla grupper som avviker från modellens grundläge, i samma format som **Kopiera lägen**.
-  Servern svarar `{ "ok": true, "tid": "…" }`, eller `{ "error": "…" }` med status 400, 401 eller 403.
-  Kartan visar "Sparat", eller serverns felmeddelande. Vid fel ligger lägena kvar på skärmen så att man kan försöka igen.
+- **redigera**: knappen **Redigera kartan** visas bara när värdet är `true`, och bara på dator (redigering är dold på mobil).
+- **lagen** och **tillagg**: det publicerade läget som besökarna ser.
+- **utkast**: skrivs bara ut för inloggade redaktörer. Finns det startar kartan från utkastet och listen visar "Du redigerar ett opublicerat utkast".
+- **Spara utkast** skickar `POST <sparaUrl>` med `{ "lagen": {…}, "tillagg": {…}, "status": "utkast" }`. Besökarna ser ingen skillnad.
+- **Publicera** skickar samma sak med `"status": "publicerad"`. Då blir det läget som besökarna ser, och utkastet tas bort.
+- Rubriker: `Content-Type: application/json` och `X-CSRF-Token: <csrf>`. Servern svarar `{ "ok": true, "tid": "…" }`, eller `{ "error": "…" }` med status 400, 401 eller 403. Vid fel ligger ändringarna kvar på skärmen.
+- **Tidigare versioner** (i menyn **Mer**) hämtar `GET <sparaUrl>?historik=1` → `{ "versioner": [{ "id": "…", "tid": "…", "status": "publicerad", "av": "Namn" }] }`, och en vald version med `GET <sparaUrl>?version=<id>` → `{ "lagen": {…}, "tillagg": {…} }`. Versionen läggs in som osparade ändringar som man sedan kan spara eller publicera.
+- **Kraschskydd**: medan en redaktör redigerar sparas osparade ändringar löpande i webbläsarens `localStorage` (nyckel `dragso-karta3d-osparat`). Öppnas kartan igen visas en rad med **Återställ** eller **Släng**. Besökare påverkas inte, och nyckeln töms när man sparar.
 - Försöker man stänga kartan eller lämna sidan med osparade ändringar kommer en varning.
-- **Återställ** och **Återställ allt** flyttar tillbaka till senast sparade lägen, och ändrar bara på skärmen tills man sparar.
 - Utan `window.DragsoKarta3D`, till exempel i `demo.html`, fungerar kartan som vanligt utan redigeringsläge.
 
-Gruppernas namn: `restaurang`, `centrala`, `vastra`, `ostra`, `reception`, `minigolf`, `lekplatsen`, `lekostra`, `fotboll`, `jacuzzi`, `torn`, `troll`, `pentre`, `pvastra`, `ptalt`, `tomningv`, `tomningo`, `ladda`, `bryggan`, `baten`, `bastuflotte`. `x` och `z` är kartans koordinater och `r` är vridningen i radianer.
+Gruppernas namn: `restaurang`, `centrala`, `vastra`, `ostra`, `reception`, `minigolf`, `lekplatsen`, `lekostra`, `fotboll`, `jacuzzi`, `torn`, `troll`, `pentre`
 
 Träd, husvagnar och tält som hamnar under ett flyttat objekt göms automatiskt.
+
+## Redigeringsverktygen
+
+När en inloggad redaktör trycker på **Redigera kartan** fälls rubriken ihop till en smal list med status, **Spara utkast**, **Publicera** och **Klar**. Verktygen ligger i vänsterpanelen, som scrollar oberoende av kartan. Ett tips nere på kartan berättar vad nästa klick gör.
+
+| Verktyg | Tangent | Så gör man |
+| --- | --- | --- |
+| **Välj** | V | Klicka på en byggnad, ett föremål, ett område, en linje eller en symbol. Dra för att flytta. Shift+klick lägger till i markeringen, Shift+dra på tom mark markerar allt i en ruta. Shift+dra på ett markerat objekt vrider det. |
+| **Bygg** | B | Bibliotek med bilder: stugor i tre storlekar och tre färger, servicehus, bastu, grillkåta, sopstation, flaggstång, bänk, cykelställ, badbrygga, husbil, bil, husvagn, husvagn med förtält, roddbåt med mera. Objektet följer muspekaren, Shift+musrörelse vrider innan man placerar. Varje klick placerar ett objekt för hand, och efter placering är objektet markerat. |
+| **Rad** | G | Ett tillägg till Bygg, inte en ersättning: välj objekt och avstånd, klicka start och slut, så placeras en jämn rad (till exempel stugrader eller husvagnsplatser). Förhandsvisning visar antalet. |
+| **Område** | O | Parkering, strand, gräsyta, grusplan, husvagnsplatser, tältplatser. Klicka ut hörnen, avsluta med Enter, dubbelklick eller klick på första hörnet. Markerat område får hörnhandtag: dra ett hörn, klicka på en kant för att lägga till ett hörn, Shift- eller Alt-klicka ett hörn för att ta bort det. |
+| **Linjer** | L | Brygga (med bredd och stolpar), grusväg, stig, asfaltväg, staket och häck. Hörnen redigeras som för områden. |
+| **Träd** | – | Plantera gran eller lövträd, eller ta bort träd. Välj täthet och penselstorlek, klicka eller dra för att måla. Mellanslag + dra panorerar. |
+
+**Markerat** visar det som är valt: vridning, höjd i steg, storlek och färg för stugor, typ för områden och linjer, nummerskylt (till exempel stugnummer), **Duplicera** och **Ta bort**. För byggnader och symboler kan man under **Symbol** byta namn, beskrivning och kategori, och lägga till nya symboler som sedan syns i listan på sajten.
+
+**Att placera** visas överst efter **Töm kartan**: alla fasta platser och byggnader med sina ikoner, var och en kan placeras en gång. **Lägg tillbaka allt** återställer dem.
+
+**Underlag**: den ritade områdeskartan som genomskinligt lager med reglage för transparens. **Justera läge** flyttar, skalar och vrider underlaget så att det passar marken. Justeringen sparas.
+
+Längst ner: **Ångra**, **Gör om**, **Ovanifrån** och **Visa original**. Menyn **Mer** har **Spara bild**, **Kopiera data**, **Tidigare versioner**, **Visa/Dölj nummer**, **Återställ alla symboler**, **Återställ byggnadernas lägen**, **Kortkommandon** och **Töm kartan**.
+
+### Kortkommandon
+
+| Tangent | Gör |
+| --- | --- |
+| Ctrl+Z / Ctrl+Y | Ångra / gör om |
+| Ctrl+C / Ctrl+V / Ctrl+D | Kopiera / klistra in vid muspekaren / duplicera |
+| Ctrl+A | Markera alla tillagda objekt |
+| Delete, Backspace | Ta bort markerat |
+| Pilar (Shift = större steg) | Flytta markerat |
+| R / Shift+R | Vrid markerat, eller objektet som ska placeras |
+| Enter / Esc | Avsluta område eller linje / avbryt |
+| V, B, G, O, L | Byt verktyg (Välj, Bygg, Rad, Område, Linjer) |
+| T | Växla vy ovanifrån |
+| Backspace under ritning | Ta bort senaste hörnet |
+| Mellanslag + dra | Flytta kartan i trädläget |
+| ? | Visa alla kortkommandon |
+
+### Formatet på `tillagg`
+
+```json
+{
+  "v": 2,
+  "stugor":  [{ "s": "m", "f": "rod", "x": 100.2, "z": 112.0, "r": 0, "y": 0, "nr": "17" }],
+  "foremal": [{ "t": "servicehus", "x": 134.0, "z": 100.0, "r": -0.52, "y": 0 }],
+  "omr":     [{ "t": "parkering", "p": [[110, 120], [120, 120], [120, 127], [110, 127]] }],
+  "linjer":  [{ "t": "brygga", "p": [[92, 140], [92, 152]], "b": 1.8 }, { "t": "staket", "p": [[80, 100], [90, 100]] }],
+  "trad":    { "add": [[75.1, 115.3, "g", 1.1]], "del": [[90, 100, 3]] },
+  "ikoner":  { "jacuzzi": [114.0, 130.5] },
+  "lager":   ["bastuflotte", "g:torn"],
+  "bas":     { "rensa": true },
+  "poi":     { "andra": { "jacuzzi": { "namn": "Badtunna", "text": "…", "kat": "bad" } },
+               "nya":   [{ "id": "n1", "namn": "Klippbadet norr", "kat": "bad", "x": 60, "z": 95 }] },
+  "nrVisa":  true,
+  "underlag": { "dx": 1, "dz": 0, "s": 1.01, "r": 0 }
+}
+```
+
+`lager` är platserna i **Att placera** (symbolens id, eller `g:` och gruppens namn). `bas.rensa` döljer grundkartans träd, stugrader och småsaker. `poi.andra` ändrar befintliga symboler, `poi.nya` är nya symboler. Äldre `tillagg` med `"v": 1` läses som vanligt.
+
+Nya och omdöpta symboler syns i listan på sajten. I Claude Design-prototypen är listan statisk.
+
+### Ändring på servern
+
+Prompt till Claude Code:
+
+> Områdeskartan i 3D (`assets/karta3d/`) skickar `POST /api/karta3d.php` med `{ "lagen": {…}, "tillagg": {…}, "status": "utkast" | "publicerad" }` och rubriken `X-CSRF-Token`. Uppdatera endpointen och lagringen i `cms/storage/karta3d.json`:
+> 1. Kräv inloggad redaktör och giltig CSRF-token, annars 401/403. Validera att `lagen` och `tillagg` är objekt och att kroppen är under 1 MB, annars 400.
+> 2. `status: "utkast"`: spara som `utkast` (med `tid` och redaktörens namn) utan att röra det publicerade. `status: "publicerad"` (eller saknas): spara som publicerat och ta bort utkastet.
+> 3. Spara varje POST även i en historik (behåll de senaste 50) med `id`, `tid`, `status`, `av`, `lagen`, `tillagg`.
+> 4. `GET ?historik=1` (bara redaktör) svarar `{ "versioner": [{ "id", "tid", "status", "av" }] }`, nyast först. `GET ?version=<id>` svarar `{ "lagen", "tillagg" }`.
+> 5. Svara `{ "ok": true, "tid": "…" }` eller `{ "error": "…" }`.
+> 6. Sidan som skriver ut `window.DragsoKarta3D` ska skriva ut publicerade `lagen` och `tillagg` för alla. För inloggade redaktörer också `redigera: true`, `csrf`, `sparaUrl` och, om ett utkast finns, `utkast: { lagen, tillagg, tid }`.
 
 ## Bra att veta
 
@@ -85,6 +162,6 @@ Träd, husvagnar och tält som hamnar under ett flyttat objekt göms automatiskt
 
 ## Prompt till Claude Code
 
-Klistra in det här i Claude Code i sajtens repo, med mappen `karta3d` uppackad bredvid:
+Klistra in det här i Claude Code i sajtens repo, med mappen `karta3d` uppackad bredvid. (Har sajten redan kartan inlagd räcker det med att byta ut filerna och köra prompten under **Ändring på servern** ovan.)
 
 > Lägg in områdeskartan i 3D på startsidan. Kopiera mappen `karta3d` till `assets/karta3d/` (inklusive `vendor/`). Lägg till `<script src="/assets/karta3d/karta3d.js" defer></script>` före `</body>` i mallen för startsidan, och bara där. Ändra inget i filerna i `karta3d/`. Kontrollera att länkarna i korten (sök efter `"url"` i `karta3d.js`) pekar på sidor som finns på sajten, och säg till om någon saknas. Om sajten har en Content Security Policy, kontrollera att den tillåter skript från den egna domänen. Testa sedan på startsidan: fliken ska synas på högerkanten, kartan ska öppnas helskärm, och Esc eller krysset ska stänga den.

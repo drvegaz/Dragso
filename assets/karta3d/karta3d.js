@@ -39,14 +39,14 @@
       if (el) { this._startad = true; this.starta(el); }
     }, 60);
   }
-  componentDidUpdate() { this.synka(); }
-  poi() { return [{"id": "reception", "namn": "Receptionen", "kat": "service", "ikon": "info", "x": 52.7, "z": 119.5, "text": "Incheckning och frågor. Måndag–fredag 08:00–16:30, stängt helger.", "lank": "Kontakt och öppettider"}, {"id": "restaurang", "namn": "Restaurang Havsviken och butik", "kat": "service", "ikon": "mat", "x": 59.6, "z": 113.1, "text": "Mat med utsikt över vattnet, och butiken. Nära lekplatsen och minigolfen.", "lank": "Restaurang och butik"}, {"id": "sandstranden", "namn": "Sandstranden", "kat": "aktivitet", "ikon": "strand", "x": 57.2, "z": 102.0, "text": "Campingens sandstrand med badbrygga, mitt emellan stugorna, restaurangen och uthyrningen.", "lank": ""}, {"id": "uthyrning", "namn": "Kajak, SUP och trampbåt", "kat": "aktivitet", "ikon": "paddla", "x": 63.8, "z": 92.6, "text": "Hyrs vid stranden. Hel dag kan förbokas, några timmar hyr du i receptionen.", "lank": "Uthyrning och priser"}, {"id": "bastuflotte", "namn": "Bastuflotten", "kat": "aktivitet", "ikon": "bastu", "x": 43.0, "z": 69.4, "text": "Vedeldad bastu och badtunna ute på vattnet, för upp till 11 personer.", "lank": "Bastuflotte"}, {"id": "minigolf", "namn": "Äventyrsminigolf", "kat": "aktivitet", "ikon": "golf", "x": 61.4, "z": 121.5, "text": "18 hål med Karlskronas världsarv i miniatyr.", "lank": "Äventyrsminigolf"}, {"id": "lekplatsen", "namn": "Lekplatsen", "kat": "aktivitet", "ikon": "lek", "x": 70.6, "z": 120.4, "text": "Mitt på campingen, nära restaurangen och minigolfen.", "lank": ""}, {"id": "lekplats2", "namn": "Lekplats", "kat": "aktivitet", "ikon": "lek", "x": 61.0, "z": 83.7, "text": "[Kort text om lekplatsen.]", "lank": ""}, {"id": "skattjakt", "namn": "Skattjakten", "kat": "aktivitet", "ikon": "skatt", "x": 181.8, "z": 48.8, "text": "Spåret går genom skogen till trollet. Kapten Grims skatt från 5 år.", "lank": "Skattjakt"}, {"id": "klippbad", "namn": "Klippbadet", "kat": "aktivitet", "ikon": "klipp", "x": 129.9, "z": 19.4, "text": "Släta klippor på norra sidan, med kvällssol och utsikt över skärgården.", "lank": ""}, {"id": "ostrastranden", "namn": "Östra stranden", "kat": "aktivitet", "ikon": "strand", "x": 184.4, "z": 98.0, "text": "Lugnare strand längst bort på Östra, nära tältplatserna.", "lank": ""}, {"id": "lekplats-ostra", "namn": "Lekplats vid Östra stranden", "kat": "aktivitet", "ikon": "lek", "x": 178.0, "z": 101.5, "text": "Vid sandstranden på Östra. [Kort text om lekplatsen.]", "lank": ""}, {"id": "jacuzzi", "namn": "Jacuzzi", "kat": "aktivitet", "ikon": "jacuzzi", "x": 112.4, "z": 124.5, "text": "Utomhus vid Östra servicehuset.", "lank": ""}, {"id": "fotboll", "namn": "Fotbollsplan", "kat": "aktivitet", "ikon": "boll", "x": 159.1, "z": 42.2, "text": "Med basketkorg.", "lank": ""}, {"id": "bryggan", "namn": "Bryggan", "kat": "service", "ikon": "bat", "x": 95.1, "z": 145.3, "text": "Båtplatser på södra sidan.", "lank": ""}, {"id": "skargardsbaten", "namn": "Skärgårdsbåten", "kat": "service", "ikon": "bat", "x": 103.5, "z": 155.6, "text": "Hop-on Hop-off till stan på sommaren, 32 kr.", "lank": "Skärgårdstrafiken"}, {"id": "servicev", "namn": "Servicehus Västra", "kat": "service", "ikon": "dusch", "x": 118.7, "z": 43.1, "text": "Toaletter, duschar, tvättmaskin, torktumlare och kök.", "lank": ""}, {"id": "servicec", "namn": "Servicehus Centrala", "kat": "service", "ikon": "dusch", "x": 82.0, "z": 100.5, "text": "Toaletter, duschar och kök.", "lank": ""}, {"id": "serviceo", "namn": "Servicehus Östra", "kat": "service", "ikon": "dusch", "x": 124.9, "z": 124.3, "text": "Toaletter, duschar, bastu, tvättstuga, diskrum och kök.", "lank": ""}, {"id": "tomningv", "namn": "Tömning husbil, Västra", "kat": "service", "ikon": "tomning", "x": 125.1, "z": 37.6, "text": "Grå- och svartvatten.", "lank": ""}, {"id": "tomningo", "namn": "Tömning husbil, Östra", "kat": "service", "ikon": "tomning", "x": 118.2, "z": 128.2, "text": "Grå- och svartvatten.", "lank": ""}, {"id": "ladda", "namn": "Laddplats elbil", "kat": "service", "ikon": "ladda", "x": 69.9, "z": 104.0, "text": "Vid Centrala, nära Beach Lounge.", "lank": ""}, {"id": "pentre", "namn": "Parkering vid entrén", "kat": "service", "ikon": "parkering", "x": 39.7, "z": 138.5, "text": "För ankomst och besökare.", "lank": ""}, {"id": "pvastra", "namn": "Parkering Västra", "kat": "service", "ikon": "parkering", "x": 69.8, "z": 70.2, "text": "Nära platserna på västra sidan.", "lank": ""}, {"id": "ptalt", "namn": "Parkering tältplatser", "kat": "service", "ikon": "parkering", "x": 161.3, "z": 117.0, "text": "För tältplatserna T1–T6 på Östra.", "lank": ""}, {"id": "samling", "namn": "Återsamlingsplats", "kat": "service", "ikon": "samling", "x": 32.2, "z": 142.2, "text": "Hit går alla vid brand eller annat larm.", "lank": ""}]; }
+  componentDidUpdate() { this.synka(); if (this._red && this._red.upd) this._red.upd(); }
+  poi() { const b = [{"id": "reception", "namn": "Receptionen", "kat": "service", "ikon": "info", "x": 52.7, "z": 119.5, "text": "Incheckning och frågor. Måndag–fredag 08:00–16:30, stängt helger.", "lank": "Kontakt och öppettider"}, {"id": "restaurang", "namn": "Restaurang Havsviken och butik", "kat": "service", "ikon": "mat", "x": 59.6, "z": 113.1, "text": "Mat med utsikt över vattnet, och butiken. Nära lekplatsen och minigolfen.", "lank": "Restaurang och butik"}, {"id": "sandstranden", "namn": "Sandstranden", "kat": "aktivitet", "ikon": "strand", "x": 57.2, "z": 102.0, "text": "Campingens sandstrand med badbrygga, mitt emellan stugorna, restaurangen och uthyrningen.", "lank": ""}, {"id": "uthyrning", "namn": "Kajak, SUP och trampbåt", "kat": "aktivitet", "ikon": "paddla", "x": 63.8, "z": 92.6, "text": "Hyrs vid stranden. Hel dag kan förbokas, några timmar hyr du i receptionen.", "lank": "Uthyrning och priser"}, {"id": "bastuflotte", "namn": "Bastuflotten", "kat": "aktivitet", "ikon": "bastu", "x": 43.0, "z": 69.4, "text": "Vedeldad bastu och badtunna ute på vattnet, för upp till 11 personer.", "lank": "Bastuflotte"}, {"id": "minigolf", "namn": "Äventyrsminigolf", "kat": "aktivitet", "ikon": "golf", "x": 61.4, "z": 121.5, "text": "18 hål med Karlskronas världsarv i miniatyr.", "lank": "Äventyrsminigolf"}, {"id": "lekplatsen", "namn": "Lekplatsen", "kat": "aktivitet", "ikon": "lek", "x": 70.6, "z": 120.4, "text": "Mitt på campingen, nära restaurangen och minigolfen.", "lank": ""}, {"id": "lekplats2", "namn": "Lekplats", "kat": "aktivitet", "ikon": "lek", "x": 61.0, "z": 83.7, "text": "[Kort text om lekplatsen.]", "lank": ""}, {"id": "skattjakt", "namn": "Skattjakten", "kat": "aktivitet", "ikon": "skatt", "x": 181.8, "z": 48.8, "text": "Spåret går genom skogen till trollet. Kapten Grims skatt från 5 år.", "lank": "Skattjakt"}, {"id": "klippbad", "namn": "Klippbadet", "kat": "aktivitet", "ikon": "klipp", "x": 129.9, "z": 19.4, "text": "Släta klippor på norra sidan, med kvällssol och utsikt över skärgården.", "lank": ""}, {"id": "ostrastranden", "namn": "Östra stranden", "kat": "aktivitet", "ikon": "strand", "x": 184.4, "z": 98.0, "text": "Lugnare strand längst bort på Östra, nära tältplatserna.", "lank": ""}, {"id": "lekplats-ostra", "namn": "Lekplats vid Östra stranden", "kat": "aktivitet", "ikon": "lek", "x": 178.0, "z": 101.5, "text": "Vid sandstranden på Östra. [Kort text om lekplatsen.]", "lank": ""}, {"id": "jacuzzi", "namn": "Jacuzzi", "kat": "aktivitet", "ikon": "jacuzzi", "x": 112.4, "z": 124.5, "text": "Utomhus vid Östra servicehuset.", "lank": ""}, {"id": "fotboll", "namn": "Fotbollsplan", "kat": "aktivitet", "ikon": "boll", "x": 159.1, "z": 42.2, "text": "Med basketkorg.", "lank": ""}, {"id": "bryggan", "namn": "Bryggan", "kat": "service", "ikon": "bat", "x": 95.1, "z": 145.3, "text": "Båtplatser på södra sidan.", "lank": ""}, {"id": "skargardsbaten", "namn": "Skärgårdsbåten", "kat": "service", "ikon": "bat", "x": 103.5, "z": 155.6, "text": "Hop-on Hop-off till stan på sommaren, 32 kr.", "lank": "Skärgårdstrafiken"}, {"id": "servicev", "namn": "Servicehus Västra", "kat": "service", "ikon": "dusch", "x": 118.7, "z": 43.1, "text": "Toaletter, duschar, tvättmaskin, torktumlare och kök.", "lank": ""}, {"id": "servicec", "namn": "Servicehus Centrala", "kat": "service", "ikon": "dusch", "x": 82.0, "z": 100.5, "text": "Toaletter, duschar och kök.", "lank": ""}, {"id": "serviceo", "namn": "Servicehus Östra", "kat": "service", "ikon": "dusch", "x": 124.9, "z": 124.3, "text": "Toaletter, duschar, bastu, tvättstuga, diskrum och kök.", "lank": ""}, {"id": "tomningv", "namn": "Tömning husbil, Västra", "kat": "service", "ikon": "tomning", "x": 125.1, "z": 37.6, "text": "Grå- och svartvatten.", "lank": ""}, {"id": "tomningo", "namn": "Tömning husbil, Östra", "kat": "service", "ikon": "tomning", "x": 118.2, "z": 128.2, "text": "Grå- och svartvatten.", "lank": ""}, {"id": "ladda", "namn": "Laddplats elbil", "kat": "service", "ikon": "ladda", "x": 69.9, "z": 104.0, "text": "Vid Centrala, nära Beach Lounge.", "lank": ""}, {"id": "pentre", "namn": "Parkering vid entrén", "kat": "service", "ikon": "parkering", "x": 39.7, "z": 138.5, "text": "För ankomst och besökare.", "lank": ""}, {"id": "pvastra", "namn": "Parkering Västra", "kat": "service", "ikon": "parkering", "x": 69.8, "z": 70.2, "text": "Nära platserna på västra sidan.", "lank": ""}, {"id": "ptalt", "namn": "Parkering tältplatser", "kat": "service", "ikon": "parkering", "x": 161.3, "z": 117.0, "text": "För tältplatserna T1–T6 på Östra.", "lank": ""}, {"id": "samling", "namn": "Återsamlingsplats", "kat": "service", "ikon": "samling", "x": 32.2, "z": 142.2, "text": "Hit går alla vid brand eller annat larm.", "lank": ""}]; return this.poiAlla ? this.poiAlla(b) : b; }
   synka() {
     if (!this._sprites) return;
     const { val, kat } = this.state;
     this._sprites.forEach((s) => {
       const p = s.userData.p;
-      s.visible = kat === 'alla' || p.kat === kat;
+      s.visible = (kat === 'alla' || p.kat === kat) && !s.userData.dold;
       s.userData.pole.visible = s.visible;
       const v = p.id === val;
       s.userData.mal = v ? 0.09 : 0.062;
@@ -103,7 +103,7 @@
     ctl.enablePan = true; ctl.panSpeed = 1.1;
     ctl.mouseButtons = { LEFT: T.MOUSE.PAN, MIDDLE: T.MOUSE.DOLLY, RIGHT: T.MOUSE.ROTATE };
     ctl.touches = { ONE: T.TOUCH.PAN, TWO: T.TOUCH.DOLLY_ROTATE };
-    this._cam = cam; this._ctl = ctl;
+    this._cam = cam; this._ctl = ctl; this._sc = sc;
     // ljus
     sc.add(new T.HemisphereLight('#ffffff', '#6f9c4f', 0.7));
     const sol = new T.DirectionalLight('#fff3dc', 0.95);
@@ -121,7 +121,10 @@
     // höjdfält: klippkust runt om, men mjuka sandstränder där STRAND säger
     const x0 = -40, z0 = -10, nx = 290, nz = 200, GW = nx + 1, GH = nz + 1;
     const inne = new Uint8Array(GW * GH);
-    for (let j = 0; j < GH; j++) for (let i = 0; i < GW; i++) inne[j * GW + i] = pa(x0 + i, z0 + j) ? 1 : 0;
+    // land efter områdeskartan (rutnät tolkat ur bilden); utanför bilden gäller de ritade konturerna
+    const LAND = {"w": 291, "h": 201, "d": "////JP///yT///8k////JP///yT///8k////JP///yT///8k////JP8oAOb/Ff8oAOb/Ff8oAOb/Ff8oAOb/Ff8oAOb/Ff8oAOb/Ff8oAOb/Ff8oAOb/Ff8oAOb/Ff8oAOb/Ff8oAOb/Ff8oAOb/Ff8oAOb/Ff8oAJIBBABQ/xX/KACRAQYAT/8V/ygAkAEHAE//Ff8oAJABBwBP/xX/KACQAQgADAEEAAkBBQAw/xX/KACOAQ8AAgEJAAkBBQAw/xX/KABuAQQAHAEbAAcBBwAv/xX/KABrAQoACQEGAAMBMQAu/xX/KABoAQ4AAQFCAC3/Ff8oAGgBUQAt/xX/KABnAVIALf8V/ygAZgFTAC3/Ff8oAGQBVQAt/xX/KABkAVcAAQEEACb/Ff8oAGEBYAAl/xX/KABCAQcAFAFkACX/Ff8oAEEBCQARAWcAJP8V/ygAQAEKAA4BagAk/xX/KAA/AQwADQFrACP/Ff8oAD4BDQANAWwAIv8V/ygAPAEQAAwBbAAi/xX/KAA4ARQABAEDAAIBcAAh/xX/KAA1ARkAAgF2ACD/Ff8oADQBGwABAXkAHf8V/ygAMwGXABz/Ff8oACkBBAABAZ4AGv8V/ygAJwGmABn/Ff8oACcBrQAS/xX/KAAnAbAAD/8V/ygAJwGxAA7/Ff8oACcBsgAN/xX/KAAoAbIADP8V/ygAKAGzAAv/Ff8oACcBtQAK/xX/KAAnAbYACf8V/ygAIwG9AAb/Ff8oACMBvwAE/xX/KAAjAb8ABP8V/ygAIwHAAAP/Ff8oACQBwAAC/xX/KAAlAb8AAv8V/ygAJwG9AAL/Ff8oACwBuAAC/xX/KAAuAbMABf8V/ygAMAGuAAj/Ff8oADABrQAJ/xX/KAAwAasAC/8V/ygAMAGqAAz/Ff8oADABqgAM/xX/KAAwAakADf8V/ygAMAGoAA7/Ff8oAC8BqAAP/xX/KAAvAaUAEv8V/ygAKgGoABT/Ff8oACoBpgAW/xX/KAAqAaYAFv8V/ygAKgGkABj/Ff8oACoBpAAY/xX/KAAqAQMABAGdABj/Ff8oADIBmwAZ/xX/KAA0AZgAGv8V/ygANQGVABz/Ff8oADYBkQAf/xX/KAA3AZAAH/8V/ygAOQGOAB//Ff8oADoBjQAf/xX/KAA6AYwAIP8V/ygAOgGMACD/Ff8oADkBiwAi/xX/KAA5AYsAIv8V/ygAOQGKACP/Ff8oADkBiAAl/xX/KAA5AYcAJv8V/ygAOQGGACf/Ff8oADkBhAAp/xX/KAA6AYEAK/8V/ygAOwF/ACz/Ff8oADsBfwAs/xX/KAA7AX8ALP8V/ygAOwF/ACz/Ff8oADsBgAAr/xX/KAA6AYEAK/8V/ygAOgGBABYBBAAR/xX/KAA5AYIAFAEJAA7/Ff8oADgBhAASAQsADf8V/ygAOAGEAA8BDgAN/xX/KAA4AYQACgETAA3/Ff8oADcBhgAEARgADf8V/ygANQGlAAz/Ff8oADQBpgAM/xX/KAAzAacADP8V/ygAMgGnAA3/Ff8oAC0BqwAO/xX/KAApAa4AD/8V/ygBAwAlAawAEv8V/ygBBAAkAasAE/8V/ygBBQAhAawAFP8V/ygBBgAgAasAFf8V/ygBCQAbAakAGf8V/ygBEwAGAQMAAgGtABv/Ff8oAckAHf8V/ygByAAe/xX/KAHHAB//Ff8oAcYAIP8V/ygBxQAh/xX/KAHDACP/Ff8oAcIAJP8V/ygBwAAm/xX/KAG/ACf/Ff8oAb0AKf8V/ygBvAAq/xX/KAG5AC3/Ff8oAbcAL/8V/ygBtQAx/xX/KAG0ADL/Ff8oAbIANP8V/ygBsAA2/xX/KAGuADj/Ff8oAawAOv8V/ygBqgA8/xX/KAGoAD7/Ff8oAacAP/8V/ygBpABC/xX/KAGgAEb/Ff8oAZ0ASf8V/ygBawACAQoAAQEgAE7/Ff8oAWgAHQEGAFv/Ff8oAVoAKwEGAFv/Ff8oAUcABQEGAAIBBACO/xX/KAE6AKz/Ff8oATUAsf8V/ygBMgC0/xX/KAExALX/Ff8oATAAtv8V/ygBLwC3/xX/KAErAHoBBAAFAQoAAQEDACr/Ff8oASoAeAEaACr/Ff8oASkAeQEaAAMBBAAj/xX/KAEpAHgBIgAj/xX/KAEoAHgBIwAj/xX/KAEoAHIBKgAi/xX/KAEoAHIBKwAh/xX/KAEoAHIBKwAh/xX/KAEnAHMBLAAg/xX/KAEoAG0BMwAe/xX/KAEpAGsBNQAd/xX/KAEpAGoBOAAb/xX/KAEpAGoBOAAb/xX/KAEpAGoBOAAb/xX///8k////JP///yT///8k////JP///yT///8k////JP///yT///8k////JP///yT///8k////JP///yT///8k////JP///yT///8k////JP///yT///8k////JP///yT///8k////JP///yT///8k////JA=="}, lu = atob(LAND.d), lg = new Uint8Array(LAND.w * LAND.h);
+    { let k = 0; for (let i = 0; i < lu.length; i += 2) { const v = lu.charCodeAt(i), n = lu.charCodeAt(i + 1); lg.fill(v, k, k + n); k += n; } }
+    for (let j = 0; j < GH; j++) for (let i = 0; i < GW; i++) { const v = (j < LAND.h && i < LAND.w) ? lg[j * LAND.w + i] : 255; inne[j * GW + i] = v === 255 ? (pa(x0 + i, z0 + j) ? 1 : 0) : v; }
     const avst = (mal) => { const d = new Float32Array(GW * GH); for (let k = 0; k < d.length; k++) d[k] = inne[k] === mal ? 0 : 1e9;
       for (let j = 0; j < GH; j++) for (let i = 0; i < GW; i++) { const k = j * GW + i; if (i > 0) d[k] = Math.min(d[k], d[k - 1] + 1); if (j > 0) d[k] = Math.min(d[k], d[k - GW] + 1); if (i > 0 && j > 0) d[k] = Math.min(d[k], d[k - GW - 1] + 1.414); if (i < GW - 1 && j > 0) d[k] = Math.min(d[k], d[k - GW + 1] + 1.414); }
       for (let j = GH - 1; j >= 0; j--) for (let i = GW - 1; i >= 0; i--) { const k = j * GW + i; if (i < GW - 1) d[k] = Math.min(d[k], d[k + 1] + 1); if (j < GH - 1) d[k] = Math.min(d[k], d[k + GW] + 1); if (i < GW - 1 && j < GH - 1) d[k] = Math.min(d[k], d[k + GW + 1] + 1.414); if (i > 0 && j < GH - 1) d[k] = Math.min(d[k], d[k + GW - 1] + 1.414); }
@@ -252,6 +255,7 @@
       gr.position.set(x, Math.max(H(x, z), 0.6), z); gr.rotation.y = rot || 0; sc.add(gr); return gr;
     };
     const lada = (x, z, w, d, h, c, rot) => { const b = new T.Mesh(new T.BoxGeometry(w, h, d), M(c)); b.position.set(x, Math.max(H(x, z), 0.6) + h / 2, z); b.rotation.y = rot || 0; b.castShadow = true; b.receiveShadow = true; sc.add(b); return b; };
+    const basStart = N0();
     // stugraden 17–39 längs vägen
     const ang = -Math.atan2(47 - 81.5, 115 - 73.5);
     for (let i = 0; i < 20; i++) { const t = i / 19; const x = 75.5 + t * 41.5, z = 83.5 - t * 34.5; hus(x + 1.6, z + 1.8, 2.6, 2.2, 1.7, '#3d4248', '#b8322a', ang); }
@@ -260,12 +264,13 @@
     [[86, 120], [89.5, 120], [86, 123.5], [89.5, 123.5]].forEach(([x, z]) => hus(x, z, 2.6, 2.2, 1.7, '#40464d', '#6b737b', 0));
     [[77, 126], [83, 130], [84, 126]].forEach(([x, z]) => hus(x, z, 2.4, 2, 1.6, '#b8322a', '#3a3f45', 0));
     [[15, 156], [21, 154], [27, 158], [31, 160]].forEach(([x, z]) => hus(x, z, 2.4, 2, 1.6, '#b8322a', '#3a3f45', 0.2));
+    const basHus = new T.Group(); sc.children.slice(basStart).forEach((o) => basHus.add(o)); sc.add(basHus);
     let s0 = N0(); hus(59.5, 107.5, 9, 5, 3.2, '#a0452f', '#4a3b33', 0.4); lada(61, 111, 10, 2.5, 0.4, '#c79a62', 0.4); samla('restaurang', 'Restaurang Havsviken', 60, 109, ['restaurang'], s0);
     s0 = N0(); hus(80.5, 99.5, 7, 4, 2.6, '#a0452f', '#3a3f45', 0.2); hus(81, 103.5, 6, 3.5, 2.4, '#a0452f', '#3a3f45', 0.2); samla('centrala', 'Servicehus Centrala', 80.7, 101.5, ['servicec'], s0);
     s0 = N0(); hus(121, 44, 8, 4, 2.6, '#a0452f', '#3a3f45', ang); samla('vastra', 'Servicehus Västra', 121, 44, ['servicev'], s0);
     s0 = N0(); hus(121.5, 128, 9, 4.5, 2.8, '#a0452f', '#3a3f45', 0.1); samla('ostra', 'Servicehus Östra', 121.5, 128, ['serviceo'], s0);
-    hus(67, 77, 4, 4, 3.6, '#a0452f', '#3a3f45', 0);
-    lada(62.2, 102, 3, 2.2, 1.6, '#f2f4f6', 0.3);                      // Beach lounge
+    basHus.add(hus(67, 77, 4, 4, 3.6, '#a0452f', '#3a3f45', 0));
+    basHus.add(lada(62.2, 102, 3, 2.2, 1.6, '#f2f4f6', 0.3));          // Beach lounge
     s0 = N0(); hus(52, 115, 3, 2.4, 2, '#f6f2e7', '#035a92', 0); samla('reception', 'Receptionen', 52, 115, ['reception'], s0);
     // minigolf
     s0 = N0();
@@ -340,7 +345,7 @@
     del(new T.SphereGeometry(0.9, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2), '#2f8a47', 2.3, 0, 1.8);
     samla('lekostra', 'Lekplats vid Östra stranden', 178, 101.5, ['lekplats-ostra'], s0);
     const parasoll = (x, z, c) => { const y = Math.max(H(x, z), 0.6); const p = new T.Mesh(new T.CylinderGeometry(0.06, 0.06, 2.4, 5), M('#666666')); p.position.set(x, y + 1.2, z); sc.add(p); const s = new T.Mesh(new T.ConeGeometry(1.5, 0.6, 10), M(c)); s.position.set(x, y + 2.5, z); s.castShadow = true; sc.add(s); const st = new T.Mesh(new T.BoxGeometry(0.7, 0.18, 1.8), M('#ffffff')); st.position.set(x + 1.1, y + 0.2, z + 0.3); st.rotation.y = 0.4; st.castShadow = true; sc.add(st); };
-    [[186, 93.5, '#2e6ea6'], [189.5, 97, '#f0b44c'], [187, 100.5, '#2e6ea6'], [52, 97.5, '#f0b44c'], [55, 101, '#2e6ea6']].forEach(([x, z, c]) => parasoll(x, z, c));
+    { const ps0 = N0(); [[186, 93.5, '#2e6ea6'], [189.5, 97, '#f0b44c'], [187, 100.5, '#2e6ea6'], [52, 97.5, '#f0b44c'], [55, 101, '#2e6ea6']].forEach(([x, z, c]) => parasoll(x, z, c)); sc.children.slice(ps0).forEach((o) => basHus.add(o)); }
     // fotbollsplan
     s0 = N0();
     const fp = new T.Group(); fp.position.set(159, H(159, 41) + 0.04, 41); fp.rotation.y = 0.15; sc.add(fp);
@@ -415,6 +420,7 @@
     // kajaker och badbojar
     const kajaker = [];
     [[44, 95, '#e8463a'], [45.5, 96.5, '#f0b44c'], [47, 98, '#2e6ea6'], [45, 99, '#f08a3c'], [48.5, 95.5, '#e8463a']].forEach(([x, z, c]) => { const k = new T.Mesh(new T.CapsuleGeometry(0.35, 2.6, 4, 8), M(c)); k.rotation.z = Math.PI / 2; k.rotation.y = 0.9; k.position.set(x, 0.65, z); sc.add(k); kajaker.push(k); });
+    kajaker.forEach((k) => basHus.add(k));
     // bastuflotte
     const flotte = new T.Group();
     const dack = new T.Mesh(new T.BoxGeometry(7, 0.5, 4), tra); flotte.add(dack);
@@ -474,8 +480,8 @@
     // göm träd, husvagnar och tält som hamnar under ett flyttat objekt
     const oInst = new T.Object3D();
     this.doljNara = () => {
-      const G = Object.keys(REG).filter((gid) => { const R = REG[gid]; return Math.abs(R.g.position.x - R.cx) > 0.05 || Math.abs(R.g.position.z - R.cz) > 0.05 || Math.abs(R.g.rotation.y) > 0.01; }).map((gid) => [REG[gid].g.position.x, REG[gid].g.position.z, radie[gid] * 0.9]);
-      instLista.forEach(({ im, lista }) => { lista.forEach((tr, i) => { const dolj = G.some(([x, z, r]) => Math.hypot(tr[0] - x, tr[1] - z) < r); oInst.position.set(tr[0], H(tr[0], tr[1]) - 0.1, tr[1]); oInst.scale.setScalar(dolj ? 0.0001 : tr[2]); oInst.rotation.set(0, tr[3] * 6.28, 0); oInst.updateMatrix(); im.setMatrixAt(i, oInst.matrix); }); im.instanceMatrix.needsUpdate = true; });
+      const G = Object.keys(REG).filter((gid) => { const R = REG[gid]; return R.g.visible && (Math.abs(R.g.position.x - R.cx) > 0.05 || Math.abs(R.g.position.z - R.cz) > 0.05 || Math.abs(R.g.rotation.y) > 0.01); }).map((gid) => [REG[gid].g.position.x, REG[gid].g.position.z, radie[gid] * 0.9]);
+      instLista.forEach(({ im, lista }) => { lista.forEach((tr, i) => { const dolj = G.some(([x, z, r]) => Math.hypot(tr[0] - x, tr[1] - z) < r) || (this._dolj && this._dolj(tr[0], tr[1])); oInst.position.set(tr[0], H(tr[0], tr[1]) - 0.1, tr[1]); oInst.scale.setScalar(dolj ? 0.0001 : tr[2]); oInst.rotation.set(0, tr[3] * 6.28, 0); oInst.updateMatrix(); im.setMatrixAt(i, oInst.matrix); }); im.instanceMatrix.needsUpdate = true; });
     };
     const BAS_LAGEN = { minigolf: { x: 54.77, z: 128.28, r: 0 }, lekplatsen: { x: 69.88, z: 122.59, r: 2.316 }, lekostra: { x: 192.41, z: 103.79, r: 0 }, baten: { x: 94.09, z: 169.12, r: -4.704 } };
     // På sajten kommer lägena från sajtens inställningar (props.lagen). Saknas de helt används BAS_LAGEN.
@@ -489,16 +495,862 @@
     const husF = ['#c9614a', '#e3d3b4', '#f2efe8', '#b5473a', '#d9b98a', '#9fb3c4'];
     for (let i = 0; i < 70; i++) { const w = 3 + rnd() * 4, h = 2 + rnd() * 6, d = 3 + rnd() * 4; const b = new T.Mesh(new T.BoxGeometry(w, h, d), M(husF[i % husF.length])); b.position.set(250 + rnd() * 50, 0.9 + h / 2, 115 + rnd() * 60); b.castShadow = true; sc.add(b); }
     const mast = new T.Mesh(new T.CylinderGeometry(0.3, 0.6, 26, 6), M('#d0d4d8')); mast.position.set(268, 13.9, 128); sc.add(mast);
+    // ===== Redigeringsverktyg: stugor, föremål, områden, linjer, träd och symboler =====
+    // Allt som läggs till sparas som ett "tillägg" (JSON) och ritas ovanpå modellen.
+    const RED = {}; this._red = RED;
+    const tom = () => ({ v: 2, stugor: [], foremal: [], omr: [], linjer: [], trad: { add: [], del: [] }, ikoner: {}, lager: [], bas: {}, poi: { andra: {}, nya: [] }, nrVisa: false, underlag: { dx: 0, dz: 0, s: 1, r: 0 } });
+    const rensa = (d) => {
+      const t = tom(); if (!d || typeof d !== 'object') return t;
+      Object.keys(t).forEach((k) => { if (d[k] !== undefined) t[k] = d[k]; });
+      if (!t.trad || typeof t.trad !== 'object') t.trad = { add: [], del: [] }; t.trad.add = t.trad.add || []; t.trad.del = t.trad.del || [];
+      t.ikoner = t.ikoner || {}; if (!Array.isArray(t.lager)) t.lager = []; if (!t.bas || typeof t.bas !== 'object') t.bas = {};
+      if (!t.poi || typeof t.poi !== 'object') t.poi = { andra: {}, nya: [] }; t.poi.andra = t.poi.andra || {}; t.poi.nya = Array.isArray(t.poi.nya) ? t.poi.nya : [];
+      if (!t.underlag || typeof t.underlag !== 'object') t.underlag = { dx: 0, dz: 0, s: 1, r: 0 };
+      ['stugor', 'foremal', 'omr', 'linjer'].forEach((k) => { if (!Array.isArray(t[k])) t[k] = []; });
+      return t;
+    };
+    const TNYCKEL = 'dragso-karta3d-tillagg-v1';
+    let TL = tom();
+    if (this.props.tillagg && typeof this.props.tillagg === 'object') TL = rensa(this.props.tillagg);
+    else if (!this.props.paSajt) { try { TL = rensa(JSON.parse(window.localStorage.getItem(TNYCKEL) || 'null')); } catch (e) {} }
+    this._tlSparad = JSON.stringify(TL);
+    this.tillagg = () => JSON.parse(JSON.stringify(TL));
+    const arO = this.arOsparat, msp = this.markeraSparat;
+    this.arOsparat = () => arO() || JSON.stringify(TL) !== this._tlSparad;
+    this.markeraSparat = () => { this._tlSparad = JSON.stringify(TL); msp(); try { window.localStorage.removeItem(LNYCKEL); } catch (e) {} };
+    const LNYCKEL = 'dragso-karta3d-osparat';
+    const TG = new T.Group(); sc.add(TG);
+    const PRE = new T.Group(); sc.add(PRE);
+    const hex = (c) => new T.Color(c);
+    const MM = {}; const MT = (c) => MM[c] || (MM[c] = new T.MeshStandardMaterial({ color: c, roughness: 0.8, flatShading: true }));
+    const groundY = (x, z) => Math.max(H(x, z), 0.45);
+    const inPoly = (x, z, p) => inP(x, z, p);
+    const polyArea = (p) => { let a = 0; for (let i = 0, j = p.length - 1; i < p.length; j = i++) a += (p[j][0] + p[i][0]) * (p[j][1] - p[i][1]); return Math.abs(a / 2); };
+    const langstaVinkel = (p, sluten) => { let best = 0, ang = 0; const n = sluten ? p.length : p.length - 1; for (let i = 0; i < n; i++) { const a = p[i], b = p[(i + 1) % p.length]; const L = Math.hypot(b[0] - a[0], b[1] - a[1]); if (L > best) { best = L; ang = Math.atan2(b[1] - a[1], b[0] - a[0]); } } return ang; };
+    let rseed = 1; const rr = () => { rseed = (rseed * 16807) % 2147483647; return (rseed - 1) / 2147483646; };
+    const fro = (p) => { let s = 0; p.forEach(([x, z]) => { s += x * 7.13 + z * 3.71; }); rseed = Math.abs(Math.floor(s * 1000)) % 2147483646 + 1; };
+    // ---- byggare ----
+    const STUGA = { s: [2.2, 1.8, 1.45, 'Liten stuga'], m: [3.0, 2.2, 1.65, 'Mellanstor stuga'], l: [4.2, 2.8, 1.95, 'Stor stuga'] };
+    const SFARG = { rod: ['#b8322a', '#3a3f45', '#f4efe2'], mork: ['#3d4248', '#6b737b', '#e8e2d2'], vit: ['#f4efe2', '#4a5058', '#2e6ea6'] };
+    const byggStuga = (u) => {
+      const [w, d, h] = STUGA[u.s] || STUGA.m, [vagg, tak, list] = SFARG[u.f] || SFARG.rod, g = new T.Group();
+      const add = (geo, c, x, y, z) => { const m = new T.Mesh(geo, MT(c)); m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; g.add(m); return m; };
+      add(new T.BoxGeometry(w + 0.2, 0.9, d + 0.2), '#8f969b', 0, -0.35, 0);
+      add(new T.BoxGeometry(w, h, d), vagg, 0, h / 2 + 0.1, 0);
+      const s = new T.Shape(); s.moveTo(-d / 2 - 0.25, 0); s.lineTo(d / 2 + 0.25, 0); s.lineTo(0, h * 0.55); s.lineTo(-d / 2 - 0.25, 0);
+      const tg = new T.ExtrudeGeometry(s, { depth: w + 0.4, bevelEnabled: false }); tg.translate(0, 0, -(w + 0.4) / 2); tg.rotateY(Math.PI / 2);
+      add(tg, tak, 0, h + 0.1, 0);
+      add(new T.BoxGeometry(0.5, 0.95, 0.06), '#2b2f33', -w * 0.2, 0.58, d / 2 + 0.02);
+      add(new T.BoxGeometry(0.6, 0.45, 0.06), '#bfe3f5', w * 0.22, h * 0.6, d / 2 + 0.02);
+      add(new T.BoxGeometry(0.68, 0.53, 0.04), list, w * 0.22, h * 0.6, d / 2 + 0.005);
+      add(new T.BoxGeometry(w * 0.8, 0.12, 0.9), '#a37a48', 0, 0.12, d / 2 + 0.45);
+      return g;
+    };
+    const FOREMAL = {
+      servicehus: 'Servicehus', servicehusS: 'Litet servicehus', bastu: 'Bastu', grillkata: 'Grillkåta', cykel: 'Cykelställ', badbrygga: 'Badbrygga', husbil: 'Husbil', husvagn: 'Husvagn', husvagnF: 'Husvagn med förtält', bil: 'Bil', bank: 'Bänk', bord: 'Picknickbord', grill: 'Grillplats', flagga: 'Flaggstång', bat: 'Roddbåt', sopor: 'Sopstation', skylt: 'Skylt', gunga: 'Gunga', parasoll: 'Parasoll'
+    };
+    const byggForemal = (u) => {
+      const g = new T.Group(); const add = (geo, c, x, y, z, ry) => { const m = new T.Mesh(geo, MT(c)); m.position.set(x, y, z); if (ry) m.rotation.y = ry; m.castShadow = true; m.receiveShadow = true; g.add(m); return m; };
+      const tra = '#a37a48', mork = '#6b4b2e';
+      if (u.t === 'servicehus' || u.t === 'servicehusS') {
+        const stor = u.t === 'servicehus', w = stor ? 6.8 : 3.8, d = stor ? 3.4 : 2.8, h = stor ? 2.5 : 2.2, nd = stor ? 4 : 2;
+        add(new T.BoxGeometry(w + 0.3, 0.9, d + 0.3), '#8f969b', 0, -0.35, 0);
+        add(new T.BoxGeometry(w, h, d), '#a0452f', 0, h / 2 + 0.1, 0);
+        const sh = new T.Shape(); sh.moveTo(-d / 2 - 0.35, 0); sh.lineTo(d / 2 + 0.35, 0); sh.lineTo(0, h * 0.5); sh.lineTo(-d / 2 - 0.35, 0);
+        const tg = new T.ExtrudeGeometry(sh, { depth: w + 0.5, bevelEnabled: false }); tg.translate(0, 0, -(w + 0.5) / 2); tg.rotateY(Math.PI / 2);
+        add(tg, '#3a3f45', 0, h + 0.1, 0);
+        for (let i = 0; i < nd; i++) { const x = -w / 2 + w * (i + 0.5) / nd; add(new T.BoxGeometry(0.6, 1.2, 0.06), '#f4efe2', x, 0.7, d / 2 + 0.02); add(new T.BoxGeometry(0.5, 1.1, 0.07), '#2b2f33', x, 0.68, d / 2 + 0.03); }
+        [-1, 1].forEach((sd) => { add(new T.BoxGeometry(0.06, 0.5, 0.9), '#bfe3f5', sd * (w / 2 + 0.01), h * 0.62, 0); });
+        add(new T.BoxGeometry(0.9, 0.45, 0.06), '#035a92', 0, h - 0.2, d / 2 + 0.05); add(new T.BoxGeometry(0.6, 0.12, 0.07), '#ffffff', 0, h - 0.2, d / 2 + 0.06);
+        add(new T.BoxGeometry(w * 0.9, 0.12, 1.0), '#9aa3a8', 0, 0.12, d / 2 + 0.5);
+      }
+      else if (u.t === 'bil' || u.t === 'husbil' || u.t === 'husvagn' || u.t === 'husvagnF') {
+        const v = u.v || 0, hjul = (x, z, r) => { const w = new T.Mesh(new T.CylinderGeometry(r, r, 0.18, 10), MT('#1f2124')); w.rotation.x = Math.PI / 2; w.position.set(x, r, z); g.add(w); };
+        if (u.t === 'bil') {
+          const c = ['#e8463a', '#2e6ea6', '#f4f4f4', '#40464d', '#f0b44c', '#7a8792'][v % 6];
+          add(new T.BoxGeometry(1.9, 0.42, 0.85), c, 0, 0.38, 0); add(new T.BoxGeometry(1.05, 0.36, 0.78), c, -0.1, 0.76, 0); add(new T.BoxGeometry(1.07, 0.24, 0.8), '#2c4f6b', -0.1, 0.78, 0);
+          [[-0.62, -0.42], [0.62, -0.42], [-0.62, 0.42], [0.62, 0.42]].forEach(([x, z]) => hjul(x, z, 0.2));
+        } else if (u.t === 'husbil') {
+          const rand = ['#2e6ea6', '#c0392b', '#5a6168', '#2f8a47'][v % 4];
+          add(new T.BoxGeometry(3.0, 1.15, 1.15), '#f6f6f2', -0.2, 0.95, 0); add(new T.BoxGeometry(0.75, 0.75, 1.1), '#f6f6f2', 1.55, 0.72, 0); add(new T.BoxGeometry(0.06, 0.4, 0.95), '#2c4f6b', 1.93, 0.85, 0);
+          add(new T.BoxGeometry(1.0, 0.45, 1.15), '#f6f6f2', 1.2, 1.55, 0); add(new T.BoxGeometry(3.02, 0.12, 1.17), rand, -0.2, 0.7, 0);
+          add(new T.BoxGeometry(0.7, 0.32, 0.04), '#2c4f6b', -0.6, 1.15, 0.58); add(new T.BoxGeometry(0.5, 0.32, 0.04), '#2c4f6b', 0.5, 1.15, 0.58); add(new T.BoxGeometry(0.4, 0.8, 0.04), '#d5dadd', 0.0, 0.85, 0.58);
+          [[-1.1, -0.5], [1.3, -0.5], [-1.1, 0.5], [1.3, 0.5]].forEach(([x, z]) => hjul(x, z, 0.26));
+        } else {
+          const kropp = ['#ffffff', '#f3f0e6', '#e8f1f8'][v % 3];
+          add(new T.BoxGeometry(2.4, 1.2, 1.15), kropp, 0, 0.88, 0); add(new T.BoxGeometry(2.42, 0.1, 1.17), '#8a8f94', 0, 0.55, 0);
+          add(new T.BoxGeometry(0.8, 0.35, 0.04), '#2c4f6b', -0.45, 1.08, 0.58); add(new T.BoxGeometry(0.35, 0.8, 0.04), '#d5dadd', 0.65, 0.82, 0.58); add(new T.BoxGeometry(0.06, 0.3, 0.8), '#2c4f6b', -1.21, 1.05, 0);
+          const dr = new T.Mesh(new T.CylinderGeometry(0.04, 0.04, 0.9, 5), MT('#40464d')); dr.rotation.z = Math.PI / 2; dr.position.set(1.62, 0.35, 0); g.add(dr);
+          hjul(0, -0.58, 0.24); hjul(0, 0.58, 0.24);
+          if (u.t === 'husvagnF') { const tc = ['#8a8f94', '#b9bcc0', '#6d7378', '#c7c2b4', '#2e6ea6'][v % 5]; add(new T.BoxGeometry(2.0, 1.15, 1.25), tc, 0.05, 0.6, 1.2); add(new T.BoxGeometry(2.04, 0.08, 1.29), '#ffffff', 0.05, 1.18, 1.2); add(new T.BoxGeometry(0.5, 0.75, 0.04), '#3f4448', 0.2, 0.42, 1.84); }
+        }
+      }
+      else if (u.t === 'bastu') { add(new T.BoxGeometry(2.6, 0.5, 2.2), '#8f969b', 0, -0.15, 0); add(new T.BoxGeometry(2.4, 1.7, 2.0), '#b07a43', 0, 0.95, 0); const sh = new T.Shape(); sh.moveTo(-1.15, 0); sh.lineTo(1.15, 0); sh.lineTo(0, 0.7); sh.lineTo(-1.15, 0); const tg = new T.ExtrudeGeometry(sh, { depth: 2.7, bevelEnabled: false }); tg.translate(0, 0, -1.35); tg.rotateY(Math.PI / 2); add(tg, '#3a3f45', 0, 1.8, 0); add(new T.CylinderGeometry(0.12, 0.12, 0.9, 6), '#333333', 0.7, 2.4, -0.4); add(new T.BoxGeometry(0.5, 1.1, 0.06), '#5b3d22', -0.5, 0.65, 1.02); add(new T.BoxGeometry(2.4, 0.1, 0.9), tra, 0, 0.15, 1.45); }
+      else if (u.t === 'grillkata') { const n = 6; add(new T.CylinderGeometry(1.7, 1.7, 1.1, n), '#8b6b4a', 0, 0.55, 0); add(new T.ConeGeometry(2.0, 2.0, n), '#3a3f45', 0, 2.1, 0); add(new T.CylinderGeometry(0.12, 0.12, 0.8, 6), '#333333', 0, 3.2, 0); add(new T.BoxGeometry(0.6, 0.9, 0.08), '#2b2f33', 0, 0.45, 1.5); }
+      else if (u.t === 'cykel') { add(new T.BoxGeometry(2.4, 0.06, 0.06), '#7d868d', 0, 0.45, 0); [-1.1, 1.1].forEach((x) => add(new T.BoxGeometry(0.06, 0.45, 0.06), '#7d868d', x, 0.22, 0)); [-0.7, 0, 0.7].forEach((x, i) => { const c = ['#e8463a', '#2e6ea6', '#2f8a47'][i]; [-0.35, 0.35].forEach((z) => { const w = new T.Mesh(new T.TorusGeometry(0.22, 0.03, 4, 12), MT('#1f2124')); w.position.set(x, 0.24, z); g.add(w); }); add(new T.BoxGeometry(0.05, 0.05, 0.7), c, x, 0.4, 0); add(new T.BoxGeometry(0.05, 0.3, 0.05), c, x, 0.5, 0.3); }); }
+      else if (u.t === 'badbrygga') { add(new T.BoxGeometry(3.0, 0.25, 3.0), '#b48a55', 0, 0.12, 0); for (let i = 0; i < 6; i++) add(new T.BoxGeometry(0.05, 0.02, 3.02), '#7a5634', -1.25 + i * 0.5, 0.26, 0); [-0.25, 0.25].forEach((x) => add(new T.BoxGeometry(0.05, 0.9, 0.05), '#d0d4d8', x, 0.5, 1.45)); [[-1.4, -1.4], [1.4, -1.4], [-1.4, 1.4], [1.4, 1.4]].forEach(([x, z]) => add(new T.CylinderGeometry(0.18, 0.18, 0.3, 8), '#f0b44c', x, -0.05, z)); }
+      else if (u.t === 'bank') { add(new T.BoxGeometry(1.6, 0.08, 0.45), tra, 0, 0.45, 0); add(new T.BoxGeometry(1.6, 0.4, 0.06), tra, 0, 0.72, -0.22); [-0.65, 0.65].forEach((x) => add(new T.BoxGeometry(0.08, 0.45, 0.4), mork, x, 0.22, 0)); }
+      else if (u.t === 'bord') { add(new T.BoxGeometry(1.6, 0.08, 0.7), tra, 0, 0.75, 0); [-0.6, 0.6].forEach((z) => add(new T.BoxGeometry(1.6, 0.07, 0.3), tra, 0, 0.42, z)); [-0.6, 0.6].forEach((x) => add(new T.BoxGeometry(0.08, 0.75, 1.5), mork, x, 0.37, 0)); }
+      else if (u.t === 'grill') { for (let i = 0; i < 9; i++) { const a = i * 0.698; add(new T.DodecahedronGeometry(0.22, 0), '#9aa3a8', Math.cos(a) * 0.65, 0.12, Math.sin(a) * 0.65); } add(new T.CylinderGeometry(0.45, 0.4, 0.1, 10), '#2b2f33', 0, 0.12, 0); [-0.9, 0.9].forEach((x) => add(new T.BoxGeometry(0.3, 0.35, 1.2), tra, x * 1.4, 0.18, 0)); }
+      else if (u.t === 'flagga') { add(new T.CylinderGeometry(0.05, 0.07, 5, 6), '#f4f4f4', 0, 2.5, 0); add(new T.BoxGeometry(0.04, 0.7, 1.1), '#0a5fa8', 0, 4.55, 0.6); add(new T.BoxGeometry(0.05, 0.14, 1.1), '#f6c400', 0, 4.55, 0.6); add(new T.BoxGeometry(0.05, 0.7, 0.14), '#f6c400', 0, 4.55, 0.42); }
+      else if (u.t === 'bat') { const sk = new T.Shape(); sk.moveTo(-1.2, 0); sk.quadraticCurveTo(-1.2, 0.55, 0, 0.55); sk.quadraticCurveTo(1.2, 0.55, 1.6, 0); sk.quadraticCurveTo(1.2, -0.55, 0, -0.55); sk.quadraticCurveTo(-1.2, -0.55, -1.2, 0); const eg = new T.ExtrudeGeometry(sk, { depth: 0.4, bevelEnabled: false }); eg.rotateX(Math.PI / 2); add(eg, '#f4f4f4', 0, 0.45, 0); add(new T.BoxGeometry(2.4, 0.06, 0.9), '#c0392b', 0.1, 0.47, 0); add(new T.BoxGeometry(0.2, 0.06, 0.9), tra, 0.2, 0.5, 0); }
+      else if (u.t === 'sopor') { add(new T.BoxGeometry(2.6, 0.08, 1.1), '#7d868d', 0, 1.25, 0); [-0.85, 0, 0.85].forEach((x, i) => add(new T.BoxGeometry(0.7, 0.9, 0.7), ['#2f8a47', '#5a6168', '#2e6ea6'][i], x, 0.45, 0)); [-1.25, 1.25].forEach((x) => add(new T.BoxGeometry(0.06, 1.25, 0.06), '#5a6168', x, 0.62, -0.45)); }
+      else if (u.t === 'skylt') { add(new T.CylinderGeometry(0.05, 0.05, 1.6, 6), '#5a6168', 0, 0.8, 0); add(new T.BoxGeometry(1.1, 0.6, 0.06), '#035a92', 0, 1.5, 0); add(new T.BoxGeometry(0.9, 0.08, 0.07), '#ffffff', 0, 1.55, 0); }
+      else if (u.t === 'gunga') { [-1.1, 1.1].forEach((x) => { add(new T.CylinderGeometry(0.07, 0.07, 2.4, 6), '#d9473a', x, 1.1, -0.45).rotation.x = 0.38; add(new T.CylinderGeometry(0.07, 0.07, 2.4, 6), '#d9473a', x, 1.1, 0.45).rotation.x = -0.38; }); add(new T.CylinderGeometry(0.06, 0.06, 2.4, 6), '#d9473a', 0, 2.2, 0).rotation.z = Math.PI / 2; [-0.45, 0.45].forEach((x) => { add(new T.CylinderGeometry(0.02, 0.02, 1.6, 4), '#444444', x, 1.4, 0); add(new T.BoxGeometry(0.5, 0.06, 0.25), '#f0b44c', x, 0.6, 0); }); }
+      else if (u.t === 'parasoll') { add(new T.CylinderGeometry(0.05, 0.05, 2.2, 5), '#666666', 0, 1.1, 0); add(new T.ConeGeometry(1.3, 0.5, 10), '#f0b44c', 0, 2.3, 0); add(new T.BoxGeometry(0.6, 0.15, 1.6), '#ffffff', 1.1, 0.2, 0.2, 0.4); }
+      return g;
+    };
+    // draperad yta efter marken (polygon) och band (linje)
+    const drapera = (p, yoff, farg) => {
+      const v2 = p.map(([x, z]) => new T.Vector2(x, z)); let tri;
+      try { tri = T.ShapeUtils.triangulateShape(v2, []); } catch (e) { return null; }
+      const pos = [];
+      const del = (a, b, c, n) => { const L = Math.max(Math.hypot(a[0] - b[0], a[1] - b[1]), Math.hypot(b[0] - c[0], b[1] - c[1]), Math.hypot(c[0] - a[0], c[1] - a[1])); if (L > 1.4 && n < 7) { const ab = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], bc = [(b[0] + c[0]) / 2, (b[1] + c[1]) / 2], ca = [(c[0] + a[0]) / 2, (c[1] + a[1]) / 2]; del(a, ab, ca, n + 1); del(ab, b, bc, n + 1); del(ca, bc, c, n + 1); del(ab, bc, ca, n + 1); return; } [a, c, b].forEach((q) => pos.push(q[0], groundY(q[0], q[1]) + yoff, q[1])); };
+      tri.forEach(([i, j, k]) => del(p[i], p[j], p[k], 0));
+      const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.computeVertexNormals();
+      const nrm = g.attributes.normal; let flip = 0; for (let i = 1; i < nrm.count * 3; i += 3) if (nrm.array[i] < 0) flip++;
+      if (flip > nrm.count / 2) { for (let i = 0; i < pos.length; i += 9) { for (let k = 0; k < 3; k++) { const t = pos[i + 3 + k]; pos[i + 3 + k] = pos[i + 6 + k]; pos[i + 6 + k] = t; } } g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.computeVertexNormals(); }
+      const m = new T.Mesh(g, new T.MeshStandardMaterial({ color: farg, roughness: 1, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 })); m.receiveShadow = true; return m;
+    };
+    const band = (p, w, yoff, farg) => {
+      const P = [];
+      for (let i = 1; i < p.length; i++) { const a = p[i - 1], b = p[i]; const L = Math.hypot(b[0] - a[0], b[1] - a[1]); const n = Math.max(1, Math.ceil(L / 0.6)); for (let k = (i === 1 ? 0 : 1); k <= n; k++) P.push([a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n]); }
+      if (P.length < 2) return null;
+      const vert = [], idx = [];
+      for (let i = 0; i < P.length; i++) { const a = P[Math.max(0, i - 1)], b = P[Math.min(P.length - 1, i + 1)]; let dx = b[0] - a[0], dz = b[1] - a[1]; const l = Math.hypot(dx, dz) || 1; dx /= l; dz /= l; const x = P[i][0], z = P[i][1]; vert.push(x - dz * w, groundY(x - dz * w, z + dx * w) + yoff, z + dx * w, x + dz * w, groundY(x + dz * w, z - dx * w) + yoff, z - dx * w); }
+      for (let i = 0; i < P.length - 1; i++) { const a = i * 2; idx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); }
+      const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(vert, 3)); g.setIndex(idx); g.computeVertexNormals();
+      const m = new T.Mesh(g, new T.MeshStandardMaterial({ color: farg, roughness: 1, side: T.DoubleSide, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 })); m.receiveShadow = true; return m;
+    };
+    const byggBrygga = (p, b) => {
+      const g = new T.Group(); const tra = MT('#b48a55'), mork = MT('#7a5634');
+      for (let i = 1; i < p.length; i++) {
+        const a = p[i - 1], c = p[i], L = Math.hypot(c[0] - a[0], c[1] - a[1]); if (L < 0.05) continue;
+        const ang = Math.atan2(c[1] - a[1], c[0] - a[0]), mx = (a[0] + c[0]) / 2, mz = (a[1] + c[1]) / 2;
+        const y = Math.max(1.0, H(mx, mz) + 0.3);
+        const d = new T.Mesh(new T.BoxGeometry(L + b * 0.5, 0.25, b), tra); d.position.set(mx, y, mz); d.rotation.y = -ang; d.castShadow = true; d.receiveShadow = true; g.add(d);
+        const n = Math.max(1, Math.floor(L / 0.6));
+        for (let k = 0; k <= n; k++) { const t = k / n, x = a[0] + (c[0] - a[0]) * t, z = a[1] + (c[1] - a[1]) * t; const s = new T.Mesh(new T.BoxGeometry(0.06, 0.02, b * 1.02), mork); s.position.set(x, y + 0.13, z); s.rotation.y = -ang; g.add(s); }
+        const np = Math.max(1, Math.floor(L / 2.2));
+        for (let k = 0; k <= np; k++) { const t = k / np, x = a[0] + (c[0] - a[0]) * t, z = a[1] + (c[1] - a[1]) * t; [-1, 1].forEach((sd) => { const ox = -Math.sin(ang) * sd * b / 2, oz = Math.cos(ang) * sd * b / 2, gy = Math.min(H(x + ox, z + oz), 0); const st = new T.Mesh(new T.CylinderGeometry(0.1, 0.1, y - gy + 0.2, 6), mork); st.position.set(x + ox, (y + gy) / 2, z + oz); st.castShadow = true; g.add(st); }); }
+      }
+      return g;
+    };
+    const OMR = { parkering: ['Parkering', '#8f969b'], strand: ['Strand', '#ecdcae'], gras: ['Gräsyta', '#a9d77e'], grus: ['Grusplan', '#d9cfb5'], skog: ['Skog', null], husvagnar: ['Husvagnsplatser', '#b9d88f'], talt: ['Tältplatser', '#b9d88f'] };
+    const OMRVAL = Object.keys(OMR).filter((k) => k !== 'skog');
+    const LIN = { brygga: 'Brygga', grus: 'Grusväg', stig: 'Stig', asfalt: 'Asfaltväg', staket: 'Staket', hack: 'Häck' };
+    const byggStaket = (p, hack) => {
+      const g = new T.Group();
+      for (let i = 1; i < p.length; i++) {
+        const a = p[i - 1], c = p[i], L = Math.hypot(c[0] - a[0], c[1] - a[1]); if (L < 0.05) continue;
+        const ang = Math.atan2(c[1] - a[1], c[0] - a[0]), n = Math.max(1, Math.ceil(L / (hack ? 0.8 : 1.3)));
+        for (let k = 0; k <= n; k++) { if (k === 0 && i > 1) continue; const t = k / n, x = a[0] + (c[0] - a[0]) * t, z = a[1] + (c[1] - a[1]) * t, y = groundY(x, z);
+          if (hack) { const m = new T.Mesh(new T.BoxGeometry(1.0, 1.0, 0.75), MT(k % 2 ? '#3f7a32' : '#467f35')); m.position.set(x, y + 0.5, z); m.rotation.y = -ang; m.castShadow = true; g.add(m); }
+          else { const m = new T.Mesh(new T.BoxGeometry(0.1, 0.9, 0.1), MT('#8b6b4a')); m.position.set(x, y + 0.45, z); m.castShadow = true; g.add(m); } }
+        if (!hack) [0.35, 0.72].forEach((h) => { const mx = (a[0] + c[0]) / 2, mz = (a[1] + c[1]) / 2; const m = new T.Mesh(new T.BoxGeometry(L, 0.08, 0.05), MT('#a37a48')); m.position.set(mx, groundY(mx, mz) + h, mz); m.rotation.y = -ang; m.castShadow = true; g.add(m); });
+      }
+      return g;
+    };
+    const doljYta = (o) => o.t !== 'skog';
+    // fyll ett område med punkter i rader längs områdets längsta sida
+    const raster = (p, dx, dz, kant) => {
+      const ang = langstaVinkel(p, true), c = Math.cos(ang), s = Math.sin(ang), ut = [];
+      const loc = p.map(([x, z]) => [x * c + z * s, -x * s + z * c]);
+      const ux = loc.map((q) => q[0]), uz = loc.map((q) => q[1]);
+      for (let a = Math.min(...ux) + dx / 2; a < Math.max(...ux); a += dx) for (let b = Math.min(...uz) + dz / 2; b < Math.max(...uz); b += dz) {
+        const x = a * c - b * s, z = a * s + b * c;
+        if (!inPoly(x, z, p)) continue;
+        let ok = true; for (let k = 0; k < 8 && ok; k++) { const v = k * 0.785; if (!inPoly(x + Math.cos(v) * kant, z + Math.sin(v) * kant, p)) ok = false; }
+        if (ok) ut.push([x, z, ang]);
+      }
+      return ut;
+    };
+    const tradGeo = { kon, klot, klot2, stam };
+    let OBJ = {};
+    const SKYLTTEX = {};
+    const nrSkylt = (g, u, h) => {
+      if (!TL.nrVisa || !u.n) return;
+      const txt = String(u.n).slice(0, 6);
+      if (!SKYLTTEX[txt]) { const c = document.createElement('canvas'); c.width = 128; c.height = 64; const x = c.getContext('2d'); x.fillStyle = '#ffffff'; x.strokeStyle = '#01243d'; x.lineWidth = 5; const rr2 = 14; x.beginPath(); x.moveTo(rr2 + 3, 3); x.arcTo(125, 3, 125, 61, rr2); x.arcTo(125, 61, 3, 61, rr2); x.arcTo(3, 61, 3, 3, rr2); x.arcTo(3, 3, 125, 3, rr2); x.closePath(); x.fill(); x.stroke(); x.fillStyle = '#01243d'; x.font = 'bold 38px Figtree, system-ui, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(txt, 64, 34); const t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; SKYLTTEX[txt] = t; }
+      const s = new T.Sprite(new T.SpriteMaterial({ map: SKYLTTEX[txt], depthTest: false, transparent: true })); s.scale.set(1.8, 0.9, 1); s.position.set(0, h, 0); s.renderOrder = 3; g.add(s);
+    };
+    let tradExtra = [];
+    const rita = () => {
+      TG.children.slice().forEach((o) => { TG.remove(o); o.traverse((q) => { if (q.geometry && !Object.values(tradGeo).includes(q.geometry)) q.geometry.dispose(); }); });
+      OBJ = {};
+      if (RED.original) { this.doljNara(); return; }
+      tradExtra = TL.trad.add.slice();
+      TL.omr.forEach((o, i) => {
+        if (!o.p || o.p.length < 3) return;
+        const def = OMR[o.t] || OMR.gras; const grp = new T.Group(); grp.userData.tref = { typ: 'omr', i };
+        if (def[1]) { const m = drapera(o.p, o.t === 'parkering' ? 0.1 : 0.07, def[1]); if (m) grp.add(m); }
+        fro(o.p);
+        if (o.t === 'skog') { const n = Math.min(900, Math.round(polyArea(o.p) / 9 * TAT[(o.d || 3) - 1][0])); for (let k = 0, f = 0; k < n * 6 && f < n; k++) { const ux = o.p.map((q) => q[0]), uz = o.p.map((q) => q[1]); const x = Math.min(...ux) + rr() * (Math.max(...ux) - Math.min(...ux)), z = Math.min(...uz) + rr() * (Math.max(...uz) - Math.min(...uz)); if (!inPoly(x, z, o.p) || H(x, z) < 0.5) continue; tradExtra.push([x, z, rr() < 0.3 ? 'g' : 'l', 0.8 + rr() * 0.6]); f++; } }
+        if (o.t === 'parkering') { raster(o.p, 1.5, 3.2, 0.6).forEach(([x, z, a], k) => { const y = groundY(x, z) + 0.12; const l = new T.Mesh(new T.BoxGeometry(0.06, 0.02, 2.2), MT('#ffffff')); l.position.set(x + Math.cos(a) * 0.75, y, z + Math.sin(a) * 0.75); l.rotation.y = -a; grp.add(l); if (rr() < 0.55) { const car = new T.Group(); const kc = ['#e8463a', '#2e6ea6', '#f4f4f4', '#40464d', '#f0b44c', '#7a8792'][Math.floor(rr() * 6)]; const kb = new T.Mesh(new T.BoxGeometry(0.85, 0.45, 1.9), MT(kc)); kb.position.y = 0.32; car.add(kb); const tk = new T.Mesh(new T.BoxGeometry(0.75, 0.35, 1.0), MT(kc)); tk.position.set(0, 0.7, -0.1); car.add(tk); const fo = new T.Mesh(new T.BoxGeometry(0.77, 0.25, 1.02), MT('#2c4f6b')); fo.position.set(0, 0.7, -0.1); car.add(fo); car.position.set(x, y - 0.02, z); car.rotation.y = -a; car.traverse((q) => { q.castShadow = true; }); grp.add(car); } }); }
+        if (o.t === 'strand') { const n = Math.min(8, Math.max(1, Math.round(polyArea(o.p) / 45))); for (let k = 0, f = 0; k < 60 && f < n; k++) { const ux = o.p.map((q) => q[0]), uz = o.p.map((q) => q[1]); const x = Math.min(...ux) + rr() * (Math.max(...ux) - Math.min(...ux)), z = Math.min(...uz) + rr() * (Math.max(...uz) - Math.min(...uz)); if (!inPoly(x, z, o.p) || H(x, z) < 0.5) continue; const ps = byggForemal({ t: 'parasoll' }); ps.position.set(x, groundY(x, z), z); ps.rotation.y = rr() * 6.28; ps.children[1].material = MT(['#f0b44c', '#2e6ea6', '#e8463a'][f % 3]); grp.add(ps); f++; } }
+        if (o.t === 'husvagnar') { raster(o.p, 3.4, 3.0, 1.0).forEach(([x, z, a]) => { if (rr() < 0.2) return; const vg = new T.Group(); const kb = new T.Mesh(new T.BoxGeometry(2.4, 1.25, 1.15), MT(['#ffffff', '#f3f0e6', '#e8f1f8'][Math.floor(rr() * 3)])); kb.position.y = 0.68; vg.add(kb); const ft = new T.Mesh(new T.BoxGeometry(2.0, 1.0, 1.1), MT(['#8a8f94', '#b9bcc0', '#6d7378', '#c7c2b4'][Math.floor(rr() * 4)])); ft.position.set(0.1, 0.5, 1.1); vg.add(ft); vg.position.set(x, groundY(x, z), z); vg.rotation.y = -a + (rr() < 0.5 ? 0 : Math.PI); vg.traverse((q) => { q.castShadow = true; }); grp.add(vg); }); }
+        if (o.t === 'talt') { raster(o.p, 2.6, 2.6, 0.8).forEach(([x, z, a]) => { if (rr() < 0.25) return; const tt = new T.Mesh(new T.ConeGeometry(1.0, 1.3, 4), MT(['#ede4c8', '#d9cfae', '#f08a3c', '#2e8a5a'][Math.floor(rr() * 4)])); tt.position.set(x, groundY(x, z) + 0.65, z); tt.rotation.y = rr() * 6.28; tt.castShadow = true; grp.add(tt); }); }
+        TG.add(grp); OBJ['omr:' + i] = grp;
+      });
+      TL.linjer.forEach((l, i) => {
+        if (!l.p || l.p.length < 2) return;
+        let m;
+        if (l.t === 'brygga') m = byggBrygga(l.p, l.b || 1.8);
+        else if (l.t === 'staket' || l.t === 'hack') m = byggStaket(l.p, l.t === 'hack');
+        else m = band(l.p, l.t === 'stig' ? 0.35 : (l.b || 1.6) / 2, 0.11, l.t === 'stig' ? '#c9b48a' : l.t === 'asfalt' ? '#9aa1a6' : '#e6dcc2');
+        if (!m) return; const grp = new T.Group(); grp.add(m); grp.userData.tref = { typ: 'linjer', i }; TG.add(grp); OBJ['linjer:' + i] = grp;
+      });
+      TL.stugor.forEach((u, i) => { const g = byggStuga(u); g.position.set(u.x, groundY(u.x, u.z) + (u.y || 0), u.z); g.rotation.y = u.r || 0; g.userData.tref = { typ: 'stugor', i }; TG.add(g); OBJ['stugor:' + i] = g; nrSkylt(g, u, (STUGA[u.s] || STUGA.m)[2] + 1.6); });
+      TL.foremal.forEach((u, i) => { const g = byggForemal(u); const vat = H(u.x, u.z) < 0.4; g.position.set(u.x, ((u.t === 'bat' || u.t === 'badbrygga') && vat ? 0.25 : groundY(u.x, u.z)) + (u.y || 0), u.z); g.rotation.y = u.r || 0; g.userData.tref = { typ: 'foremal', i }; TG.add(g); OBJ['foremal:' + i] = g; nrSkylt(g, u, 2.6); });
+      // träd som lagts till
+      const G = tradExtra.filter((t) => t[2] === 'g'), L = tradExtra.filter((t) => t[2] !== 'g');
+      const inst = (geo, lista, farger, fast) => { if (!lista.length) return; const im = new T.InstancedMesh(geo, fast ? MT(fast) : new T.MeshStandardMaterial({ roughness: 0.9, flatShading: true }), lista.length); const o = new T.Object3D(), c = new T.Color(); lista.forEach((t, k) => { o.position.set(t[0], groundY(t[0], t[1]) - 0.1, t[1]); o.scale.setScalar(t[3] || 1); o.rotation.y = (t[0] * 3.7 + t[1] * 1.3) % 6.28; o.updateMatrix(); im.setMatrixAt(k, o.matrix); if (farger) { c.set(farger[k % farger.length]); im.setColorAt(k, c); } }); im.castShadow = true; im.receiveShadow = true; TG.add(im); };
+      inst(kon, G, ['#2f6b34', '#3a7d3c', '#2a5f30', '#447f3c']); inst(klot, L, ['#4f8f3c', '#5f9f45', '#467f35', '#6aa94e', '#3f7a32']); inst(klot2, L, ['#5f9f45', '#4f8f3c', '#72b055']); inst(stam, tradExtra, null, '#6b4b2e');
+      this.doljNara();
+    };
+    const STORA = { servicehus: 5.5, servicehusS: 3.6, bastu: 2.8, grillkata: 2.8, husbil: 2.2, husvagn: 2, husvagnF: 2.4 };
+    // döljer modellens träd, husvagnar och tält under områden, raderade träd och nya stugor
+    this._dolj = (x, z) => {
+      if (RED.original) return false;
+      if (TL.bas && TL.bas.rensa) return true;
+      if (TL.trad.del.some(([dx, dz, r]) => Math.hypot(x - dx, z - dz) < r)) return true;
+      if (TL.omr.some((o) => doljYta(o) && o.p && o.p.length > 2 && inPoly(x, z, o.p))) return true;
+      if (TL.stugor.some((u) => Math.hypot(x - u.x, z - u.z) < (STUGA[u.s] || STUGA.m)[0] * 0.7 + 1)) return true;
+      if (TL.foremal.some((u) => STORA[u.t] && Math.hypot(x - u.x, z - u.z) < STORA[u.t])) return true;
+      if (TL.linjer.some((l) => l.t !== 'brygga' && l.t !== 'staket' && l.t !== 'hack' && l.p && l.p.some((q, k) => k > 0 && dSeg(x, z, l.p[k - 1], q) < (l.t === 'stig' ? 1.2 : 2)))) return true;
+      return false;
+    };
+    // ---- symboler: ändringar och nya symboler ----
+    const KATF = { aktivitet: '#0277c4', service: '#01243d' };
+    const ikonBas = {}; sprites.forEach((s) => { ikonBas[s.userData.p.id] = { x: s.userData.x, z: s.userData.z, grupp: s.userData.grupp, p: Object.assign({}, s.userData.p) }; });
+    const flyttaIkon = (s, x, z) => { const u = s.userData; const y = Math.max(H(x, z), 0.8); u.x = x; u.z = z; u.by = y + 5; s.position.x = x; s.position.z = z; u.pole.position.set(x, y + 2.5, z); };
+    const nySprite = (p) => {
+      const y = Math.max(H(p.x, p.z), 0.8), by = y + 5;
+      const s = new T.Sprite(new T.SpriteMaterial({ map: tex(KATF[p.kat] || KATF.aktivitet, IKON[p.ikon] || IKON.info), transparent: true, depthTest: false, sizeAttenuation: false }));
+      s.center.set(0.5, 0.02); s.position.set(p.x, by, p.z); s.scale.set(0.062 * 128 / 150, 0.062, 1);
+      const pole = new T.Mesh(new T.CylinderGeometry(0.12, 0.12, 5, 5), M(KATF[p.kat] || KATF.aktivitet)); pole.position.set(p.x, y + 2.5, p.z); sc.add(pole);
+      s.userData = { p, by, i: sprites.length, mal: 0.062, pole, x: p.x, z: p.z, ny: true }; sc.add(s); sprites.push(s); return s;
+    };
+    const tvatt = (s, p) => { s.material.map = tex(KATF[p.kat] || KATF.aktivitet, IKON[p.ikon] || IKON.info); s.material.needsUpdate = true; s.userData.pole.material = M(KATF[p.kat] || KATF.aktivitet); };
+    const applPoi = () => {
+      // ta bort nya symboler som inte längre finns
+      for (let i = sprites.length - 1; i >= 0; i--) { const s = sprites[i]; if (s.userData.ny && !TL.poi.nya.some((q) => q.id === s.userData.p.id)) { sc.remove(s); sc.remove(s.userData.pole); sprites.splice(i, 1); } }
+      TL.poi.nya.forEach((q) => { let s = sprites.find((sp) => sp.userData.p.id === q.id); if (!s) s = nySprite(Object.assign({}, q)); const kat0 = s.userData.p.kat, ik0 = s.userData.p.ikon; Object.assign(s.userData.p, q); if (kat0 !== q.kat || ik0 !== q.ikon) tvatt(s, s.userData.p); flyttaIkon(s, q.x, q.z); });
+      sprites.forEach((s) => { const id = s.userData.p.id, b = ikonBas[id]; if (!b) return; const o = TL.poi.andra[id] || {}; const kat0 = s.userData.p.kat; Object.assign(s.userData.p, b.p, o); if (s.userData.p.kat !== kat0) tvatt(s, s.userData.p); });
+      sprites.forEach((s, i) => { s.userData.i = i; });
+    };
+    this.poiAlla = (bas) => { const ut = bas.map((q) => Object.assign({}, q, TL.poi.andra[q.id] || {})); TL.poi.nya.forEach((q) => ut.push(Object.assign({}, q))); return ut; };
+    this.poiVersion = () => JSON.stringify(TL.poi) + TL.lager.join(',');
+    const applIkoner = () => { sprites.forEach((s) => { const id = s.userData.p.id, o = TL.ikoner[id], b = ikonBas[id]; if (!b) return; if (o) { s.userData.grupp = undefined; flyttaIkon(s, o[0], o[1]); } else if (b.grupp) { s.userData.grupp = b.grupp; this.flyttaPins(b.grupp); } else flyttaIkon(s, b.x, b.z); }); };
+    // ---- förrådet: platserna (symboler och fasta byggnader) som inte ligger ute på kartan ----
+    const ITEMS = this.poi().filter((q) => ikonBas[q.id]).map((q) => { const gid = Object.keys(REG).find((g) => REG[g].poi.indexOf(q.id) >= 0); return { id: q.id, gid }; })
+      .concat(Object.keys(REG).filter((g) => !REG[g].poi.length).map((g) => ({ id: 'g:' + g, gid: g, fast: { namn: REG[g].namn, kat: 'ovrigt' } })));
+    const itemFor = (id) => { const it = ITEMS.find((i) => i.id === id); if (!it) return null; if (it.fast) return Object.assign({}, it, it.fast); const s = sprites.find((q) => q.userData.p.id === id); const p = s ? s.userData.p : {}; return Object.assign({}, it, { namn: p.namn, kat: p.kat, ikon: p.ikon }); };
+    const applLager = () => {
+      const ut = new Set(TL.lager);
+      ITEMS.forEach((it) => { const dold = ut.has(it.id); if (it.gid && REG[it.gid]) REG[it.gid].g.visible = !dold; sprites.forEach((sp) => { if (sp.userData.p.id === it.id || (it.gid && sp.userData.grupp === it.gid && !TL.ikoner[sp.userData.p.id])) sp.userData.dold = dold; }); });
+      basHus.visible = RED.original || !(TL.bas && TL.bas.rensa);
+      this.synka();
+    };
+    this.arDold = (id) => TL.lager.indexOf(id) >= 0;
+    // ---- ångra / gör om: täcker både tilläggen och modellens byggnader ----
+    const bak = [], fram = [];
+    const gruppLagen = () => { const o = {}; Object.keys(REG).forEach((g) => { const p = REG[g].g; o[g] = [p.position.x, p.position.z, p.rotation.y]; }); return o; };
+    const snap = () => JSON.stringify({ t: TL, g: gruppLagen() });
+    const aterSnap = (sn) => { const d = JSON.parse(sn); TL = rensa(d.t); Object.keys(d.g || {}).forEach((g) => { if (REG[g]) this.placera(g, d.g[g][0], d.g[g][1], d.g[g][2]); }); };
+    const fore = () => { bak.push(snap()); if (bak.length > 100) bak.shift(); fram.length = 0; };
+    RED.fore = fore;
+    const andra = (fn) => { fore(); fn(); efter(); };
+    const efter = () => { applPoi(); applIkoner(); applLager(); if (!this.props.paSajt) { try { window.localStorage.setItem(TNYCKEL, JSON.stringify(TL)); } catch (e) {} } rita(); this.spara(); uppdatera(); lokalSpara(); };
+    RED.angra = () => { if (!bak.length) return; fram.push(snap()); aterSnap(bak.pop()); sel = []; efter(); };
+    RED.gorom = () => { if (!fram.length) return; bak.push(snap()); aterSnap(fram.pop()); sel = []; efter(); };
+    // ---- osparat arbete sparas i webbläsaren (bara på sajten, bara för redaktörer) ----
+    const startLage = JSON.stringify({ l: this.props.lagen || {}, t: this.props.tillagg || {} }).length + ':' + JSON.stringify(this.props.tillagg || {}).slice(0, 200);
+    let lokalTimer = 0;
+    const lokalSpara = () => { if (!this.props.paSajt || !this.props.redigera) return; clearTimeout(lokalTimer); lokalTimer = setTimeout(() => { try { if (this.arOsparat()) window.localStorage.setItem(LNYCKEL, JSON.stringify({ tid: Date.now(), bas: startLage, lagen: this.lagen(), tillagg: TL })); } catch (e) {} }, 400); };
+    let lokalErbjud = null;
+    if (this.props.paSajt && this.props.redigera) { try { const d = JSON.parse(window.localStorage.getItem(LNYCKEL) || 'null'); if (d && d.bas === startLage && d.tillagg) lokalErbjud = d; } catch (e) {} }
+    const laddaIn = (lagen, tillagg) => { fore(); TL = rensa(tillagg || {}); Object.keys(REG).forEach((g) => { const v = lagen && lagen[g], R = REG[g]; if (v && isFinite(v.x)) this.placera(g, +v.x, +v.z, +v.r || 0); else this.placera(g, R.cx, R.cz, 0); }); sel = []; efter(); };
+    RED.laddaIn = laddaIn;
+    // ---- läge och val ----
+    let verktyg = 'valj', sel = [], punkter = [], omrTyp = 'parkering', linTyp = 'brygga', linBredd = 1.8, stFarg = 'rod', bygg = 'stuga_m', fmVar = Math.floor(Math.random() * 12), tradTyp = 'g', pensel = 3, tathet = 3;
+    let lagerVal = '', visaTom = false, tomScen = true, visaMer = false, visaHjalp = false, visaVersioner = null, ovanifran = null, radTyp = 'stuga_m', radAvst = 0, nySymKat = 'aktivitet', nySymIkon = 'info';
+    const TAT = [[0.3, 3.4], [0.6, 2.5], [1, 1.7], [1.6, 1.25], [2.4, 0.95]], TATN = ['Mycket gles', 'Gles', 'Normal', 'Tät', 'Mycket tät'];
+    this._verktyg = 'valj';
+    // byggbiblioteket
+    const BYGG = [
+      ['Stugor', [['stuga_s', 'Liten stuga'], ['stuga_m', 'Mellanstuga'], ['stuga_l', 'Stor stuga']]],
+      ['Byggnader', [['servicehus', 'Servicehus'], ['servicehusS', 'Litet servicehus'], ['bastu', 'Bastu'], ['grillkata', 'Grillkåta'], ['sopor', 'Sopstation']]],
+      ['Fordon och boende', [['husvagn', 'Husvagn'], ['husvagnF', 'Husvagn med förtält'], ['husbil', 'Husbil'], ['bil', 'Bil'], ['bat', 'Roddbåt']]],
+      ['Möbler och lek', [['bank', 'Bänk'], ['bord', 'Picknickbord'], ['grill', 'Grillplats'], ['gunga', 'Gunga'], ['parasoll', 'Parasoll'], ['cykel', 'Cykelställ']]],
+      ['Vatten och övrigt', [['badbrygga', 'Badbrygga'], ['flagga', 'Flaggstång'], ['skylt', 'Skylt'], ['symbol', 'Ny symbol']]]
+    ];
+    const BNAMN = {}; BYGG.forEach(([, l]) => l.forEach(([k, n]) => { BNAMN[k] = n; }));
+    const RADTYPER = [['stuga_s', 'Liten stuga'], ['stuga_m', 'Mellanstuga'], ['stuga_l', 'Stor stuga'], ['husvagn', 'Husvagn'], ['husvagnF', 'Husvagn med förtält'], ['husbil', 'Husbil'], ['bil', 'Bil']];
+    const breddFor = (k) => k.indexOf('stuga_') === 0 ? STUGA[k.slice(6)][0] : ({ husvagn: 1.3, husvagnF: 1.5, husbil: 1.3, bil: 1.0 }[k] || 2);
+    const avstFor = (k) => radAvst || +(breddFor(k) + (k.indexOf('stuga_') === 0 ? 1.4 : 2.2)).toFixed(1);
+    const byggObj = (k, v) => k.indexOf('stuga_') === 0 ? byggStuga({ s: k.slice(6), f: stFarg }) : byggForemal({ t: k, v: v || 0 });
+    const nyttObj = (k, x, z, r) => k.indexOf('stuga_') === 0 ? { typ: 'stugor', u: { s: k.slice(6), f: stFarg, x: +x.toFixed(2), z: +z.toFixed(2), r: +r.toFixed(3), y: 0 } } : { typ: 'foremal', u: { t: k, x: +x.toFixed(2), z: +z.toFixed(2), r: +r.toFixed(3), y: 0, v: Math.floor(Math.random() * 12) } };
+    // tumnaglar till biblioteket, renderade en gång
+    const TUM = {};
+    const tumme = (k) => {
+      const nyc = k + (k.indexOf('stuga_') === 0 ? stFarg : ''); if (TUM[nyc]) return TUM[nyc];
+      if (k === 'symbol') return '';
+      try {
+        const S = 112, rt = new T.WebGLRenderTarget(S, S); rt.texture.encoding = T.sRGBEncoding;
+        const ts = new T.Scene(); ts.background = new T.Color('#eef5fb'); ts.add(new T.HemisphereLight('#ffffff', '#8fae7a', 0.9)); const dl = new T.DirectionalLight('#fff3dc', 0.8); dl.position.set(3, 6, 4); ts.add(dl);
+        const o = byggObj(k, 1); ts.add(o); const bb = new T.Box3().setFromObject(o), c = new T.Vector3(), sz = new T.Vector3(); bb.getCenter(c); bb.getSize(sz);
+        const rad = Math.max(sz.x, sz.y, sz.z) * 0.62 + 0.2, kc = new T.PerspectiveCamera(30, 1, 0.1, 200); kc.position.copy(c).add(new T.Vector3(1, 0.85, 1.25).normalize().multiplyScalar(rad / Math.tan(15 * Math.PI / 180))); kc.lookAt(c);
+        const fore2 = r.getRenderTarget(); r.setRenderTarget(rt); r.render(ts, kc); const px = new Uint8Array(S * S * 4); r.readRenderTargetPixels(rt, 0, 0, S, S, px); r.setRenderTarget(fore2);
+        const cn = document.createElement('canvas'); cn.width = S; cn.height = S; const x = cn.getContext('2d'), id = x.createImageData(S, S);
+        for (let y = 0; y < S; y++) id.data.set(px.subarray((S - 1 - y) * S * 4, (S - y) * S * 4), y * S * 4);
+        x.putImageData(id, 0, 0); TUM[nyc] = cn.toDataURL('image/png'); rt.dispose(); o.traverse((q) => { if (q.geometry) q.geometry.dispose(); });
+      } catch (e) { TUM[nyc] = ''; }
+      return TUM[nyc];
+    };
+    // ---- markering ----
+    const nyck = (f) => f.typ + ':' + (f.i !== undefined ? f.i : f.gid !== undefined ? f.gid : f.id);
+    const arVald = (f) => sel.some((q) => nyck(q) === nyck(f));
+    const finns = (f) => (f.typ === 'grupp' ? !!REG[f.gid] && REG[f.gid].g.visible : f.typ === 'ikon' ? sprites.some((s) => s.userData.p.id === f.id && s.visible) : !!(TL[f.typ] && TL[f.typ][f.i]));
+    const valj = (lista) => { sel = lista.filter(finns); const g = sel.length === 1 && sel[0].typ === 'grupp' ? sel[0].gid : ''; if (this.state.flyttVal !== g) this.setState({ flyttVal: g, flyttNamn: g ? REG[g].namn : '' }); ritaHandtag(); uppdatera(); };
+    const ikonSprite = (id) => sprites.find((s) => s.userData.p.id === id);
+    const mittPa = (f) => {
+      if (f.typ === 'grupp') { const R = REG[f.gid]; return [R.g.position.x, R.g.position.z, radie[f.gid] || 3]; }
+      if (f.typ === 'ikon') { const s = ikonSprite(f.id); return s ? [s.userData.x, s.userData.z, 1.4] : null; }
+      const u = TL[f.typ][f.i]; if (!u) return null;
+      if (u.p) { const n = u.p.length, cx = u.p.reduce((s, q) => s + q[0], 0) / n, cz = u.p.reduce((s, q) => s + q[1], 0) / n; return [cx, cz, Math.max(2, ...u.p.map((q) => Math.hypot(q[0] - cx, q[1] - cz))) * 0.6]; }
+      return [u.x, u.z, u.s ? (STUGA[u.s] || STUGA.m)[0] * 0.8 + 0.6 : (STORA[u.t] || 1.4)];
+    };
+    const namnPa = (f) => {
+      if (f.typ === 'grupp') return REG[f.gid].namn;
+      if (f.typ === 'ikon') { const s = ikonSprite(f.id); return s ? s.userData.p.namn : ''; }
+      const u = TL[f.typ][f.i]; if (!u) return '';
+      if (f.typ === 'stugor') return STUGA[u.s][3]; if (f.typ === 'foremal') return FOREMAL[u.t] || u.t; if (f.typ === 'omr') return OMR[u.t][0]; return LIN[u.t];
+    };
+    const rotPa = (f) => f.typ === 'grupp' ? REG[f.gid].g.rotation.y : ((TL[f.typ][f.i] || {}).r || 0);
+    const kanVrida = (f) => f.typ === 'grupp' || ((f.typ === 'stugor' || f.typ === 'foremal') && TL[f.typ][f.i]);
+    // ---- träffar under pekaren ----
+    const satt = (e) => { const b = cv.getBoundingClientRect(); mus.set(((e.clientX - b.left) / b.width) * 2 - 1, -((e.clientY - b.top) / b.height) * 2 + 1); ray.setFromCamera(mus, cam); };
+    const markPunkt = (e) => { satt(e); const h = ray.intersectObjects([mark, hav], false); return h.length ? h[0].point : null; };
+    const HND = new T.Group(); sc.add(HND);
+    const plock = (e) => {
+      satt(e);
+      const hh = ray.intersectObjects(HND.children, false); if (hh.length) return { ref: { typ: 'hand', h: hh[0].object.userData }, pt: hh[0].point };
+      const si = ray.intersectObjects(sprites.filter((s) => s.visible)); if (si.length) { const s = si[0].object, gid = s.userData.grupp; return { ref: gid && REG[gid] ? { typ: 'grupp', gid } : { typ: 'ikon', id: s.userData.p.id }, pt: si[0].point }; }
+      const kand = TG.children.concat(Object.keys(REG).filter((g) => REG[g].g.visible).map((g) => REG[g].g));
+      const h = ray.intersectObjects(kand, true);
+      for (const q of h) { let o = q.object; while (o) { if (o.userData && o.userData.tref) return { ref: o.userData.tref, pt: q.point }; const gid = Object.keys(REG).find((k) => REG[k].g === o); if (gid) return { ref: { typ: 'grupp', gid }, pt: q.point }; o = o.parent; } }
+      return null;
+    };
+    // handtag för hörn på markerat område eller linje
+    const ritaHandtag = () => {
+      HND.children.slice().forEach((o) => { HND.remove(o); o.geometry.dispose(); });
+      if (sel.length !== 1 || (sel[0].typ !== 'omr' && sel[0].typ !== 'linjer')) return;
+      const u = TL[sel[0].typ][sel[0].i]; if (!u || !u.p) return; const sluten = sel[0].typ === 'omr';
+      u.p.forEach(([x, z], i) => { const m = new T.Mesh(new T.SphereGeometry(0.55, 12, 8), new T.MeshBasicMaterial({ color: '#ffffff', depthTest: false })); const k = new T.Mesh(new T.SphereGeometry(0.4, 12, 8), new T.MeshBasicMaterial({ color: '#035a92', depthTest: false })); m.add(k); m.position.set(x, groundY(x, z) + 0.5, z); m.renderOrder = 22; k.renderOrder = 23; m.userData = { hork: i }; HND.add(m); });
+      const n = sluten ? u.p.length : u.p.length - 1;
+      for (let i = 0; i < n; i++) { const a = u.p[i], b = u.p[(i + 1) % u.p.length], x = (a[0] + b[0]) / 2, z = (a[1] + b[1]) / 2; const m = new T.Mesh(new T.SphereGeometry(0.3, 10, 6), new T.MeshBasicMaterial({ color: '#f0a64a', depthTest: false })); m.position.set(x, groundY(x, z) + 0.5, z); m.renderOrder = 22; m.userData = { mitt: i + 1 }; HND.add(m); }
+    };
+    // förhandsvisning av punkter vid ritning
+    const ritaPre = () => {
+      PRE.children.slice().forEach((o) => { PRE.remove(o); if (o.geometry) o.geometry.dispose(); });
+      if (!punkter.length) return;
+      if (verktyg === 'rad') {
+        if (!RED.musPunkt) return; const a = punkter[0], b = RED.musPunkt, L = Math.hypot(b[0] - a[0], b[1] - a[1]), st = avstFor(radTyp), n = Math.floor(L / st) + 1, ang = Math.atan2(b[1] - a[1], b[0] - a[0]);
+        for (let k = 0; k < Math.min(n, 60); k++) { const x = a[0] + Math.cos(ang) * st * k, z = a[1] + Math.sin(ang) * st * k, o = byggObj(radTyp, k); o.traverse((q) => { if (q.isMesh) { q.material = q.material.clone(); q.material.transparent = true; q.material.opacity = 0.65; q.material.depthWrite = false; q.castShadow = false; } }); o.position.set(x, groundY(x, z), z); o.rotation.y = -ang + (RED.radVand ? Math.PI : 0); PRE.add(o); }
+        const l = new T.Line(new T.BufferGeometry().setFromPoints([new T.Vector3(a[0], groundY(a[0], a[1]) + 0.3, a[1]), new T.Vector3(b[0], groundY(b[0], b[1]) + 0.3, b[1])]), new T.LineBasicMaterial({ color: '#f0a64a', depthTest: false })); l.renderOrder = 20; PRE.add(l);
+        RED.radAntal = n; return;
+      }
+      const sluten = verktyg === 'omrade';
+      const pts = punkter.map(([x, z]) => new T.Vector3(x, groundY(x, z) + 0.35, z)); if (RED.musPunkt) pts.push(new T.Vector3(RED.musPunkt[0], groundY(RED.musPunkt[0], RED.musPunkt[1]) + 0.35, RED.musPunkt[1])); if (sluten && pts.length > 2) pts.push(pts[0].clone());
+      if (pts.length > 1) { const l = new T.Line(new T.BufferGeometry().setFromPoints(pts), new T.LineBasicMaterial({ color: '#f0a64a', depthTest: false })); l.renderOrder = 20; PRE.add(l); }
+      punkter.forEach(([x, z], i) => { const m = new T.Mesh(new T.SphereGeometry(i === 0 ? 0.45 : 0.32, 10, 8), new T.MeshBasicMaterial({ color: i === 0 ? '#e8463a' : '#f0a64a', depthTest: false })); m.position.set(x, groundY(x, z) + 0.35, z); m.renderOrder = 21; PRE.add(m); });
+    };
+    const avsluta = () => {
+      if (verktyg === 'omrade' && punkter.length >= 3) { const p = punkter.map(([x, z]) => [+x.toFixed(2), +z.toFixed(2)]); andra(() => { TL.omr.push({ t: omrTyp, p }); }); punkter = []; setVerktyg('valj'); valj([{ typ: 'omr', i: TL.omr.length - 1 }]); return; }
+      else if (verktyg === 'linje' && punkter.length >= 2) { const p = punkter.map(([x, z]) => [+x.toFixed(2), +z.toFixed(2)]); andra(() => { TL.linjer.push({ t: linTyp, p, b: linTyp === 'brygga' ? linBredd : (linTyp === 'stig' ? 0.7 : 1.6) }); }); punkter = []; setVerktyg('valj'); valj([{ typ: 'linjer', i: TL.linjer.length - 1 }]); return; }
+      punkter = []; ritaPre(); uppdatera();
+    };
+    const placeraRad = (b) => {
+      const a = punkter[0], L = Math.hypot(b[0] - a[0], b[1] - a[1]), st = avstFor(radTyp), n = Math.min(60, Math.floor(L / st) + 1), ang = Math.atan2(b[1] - a[1], b[0] - a[0]), nya = [];
+      andra(() => { for (let k = 0; k < n; k++) { const x = a[0] + Math.cos(ang) * st * k, z = a[1] + Math.sin(ang) * st * k, o = nyttObj(radTyp, x, z, -ang + (RED.radVand ? Math.PI : 0)); TL[o.typ].push(o.u); nya.push({ typ: o.typ, i: TL[o.typ].length - 1 }); } });
+      punkter = []; ritaPre(); valj(nya);
+    };
+    // markeringsringar och hovring
+    const ringMat = new T.MeshBasicMaterial({ color: '#f0a64a', transparent: true, opacity: 0.95, depthTest: false });
+    const RINGAR = [];
+    const hovRing = new T.Mesh(new T.RingGeometry(1, 1.08, 40), new T.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.85, depthTest: false })); hovRing.rotation.x = -Math.PI / 2; hovRing.renderOrder = 6; hovRing.visible = false; sc.add(hovRing);
+    let hover = null;
+    RED.tick = (t) => {
+      if (musNy) { musNy = false; spokUppdatera(); if (verktyg === 'valj' && !rdrag && musPos) { const h = plock(musPos); hover = h && h.ref.typ !== 'hand' ? h.ref : null; cv.style.cursor = h ? (h.ref.typ === 'hand' ? 'move' : 'pointer') : ''; this._spok = !!h; } else if (verktyg === 'valj') hover = null; }
+      const vis = this._flytt ? sel : [];
+      while (RINGAR.length < vis.length) { const m = new T.Mesh(new T.RingGeometry(1, 1.18, 40), ringMat); m.rotation.x = -Math.PI / 2; m.renderOrder = 6; sc.add(m); RINGAR.push(m); }
+      RINGAR.forEach((m, i) => { const c = i < vis.length && mittPa(vis[i]); if (c) { m.visible = true; m.position.set(c[0], groundY(c[0], c[1]) + 0.3, c[1]); m.scale.setScalar(c[2] * (1 + Math.sin(t * 3) * 0.04)); } else m.visible = false; });
+      const hc = this._flytt && hover && !arVald(hover) && mittPa(hover); if (hc) { hovRing.visible = true; hovRing.position.set(hc[0], groundY(hc[0], hc[1]) + 0.25, hc[1]); hovRing.scale.setScalar(hc[2]); } else hovRing.visible = false;
+      HND.visible = !!this._flytt;
+      if (this._flytt || !panel.isConnected) placeraPanel();
+    };
+    // ---- spöke: objektet följer muspekaren innan det placeras ----
+    let spok = null, spokNyckel = '', spokR = 0, musPos = null, musNy = false;
+    const penselRing = new T.Mesh(new T.RingGeometry(0.94, 1, 48), new T.MeshBasicMaterial({ color: '#f0a64a', transparent: true, opacity: 0.9, depthTest: false })); penselRing.rotation.x = -Math.PI / 2; penselRing.renderOrder = 7; penselRing.visible = false; sc.add(penselRing);
+    const spokBort = () => { if (spok) { sc.remove(spok); spok.traverse((q) => { if (q.material && q.material.dispose) q.material.dispose(); }); spok = null; spokNyckel = ''; } };
+    const spokGom = () => { if (spok) spok.visible = false; penselRing.visible = false; this._spok = false; if (cv.style.cursor === 'none' || cv.style.cursor === 'crosshair') cv.style.cursor = ''; };
+    const spokUppdatera = () => {
+      if (!this._flytt || rdrag || !musPos) { spokGom(); return; }
+      const placerar = verktyg === 'bygg' || (verktyg === 'lager' && lagerVal);
+      if (!placerar && verktyg !== 'trad' && !(punkter.length && (verktyg === 'omrade' || verktyg === 'linje' || verktyg === 'rad')) && verktyg !== 'rad') { spokGom(); return; }
+      const p = markPunkt(musPos); if (!p) { spokGom(); return; }
+      if (placerar) {
+        const it = verktyg === 'lager' ? itemFor(lagerVal) : null;
+        const nyc = verktyg === 'lager' ? 'L' + lagerVal : bygg === 'symbol' ? 'S' + nySymKat : 'B' + bygg + stFarg + fmVar;
+        if (nyc !== spokNyckel) { spokBort();
+          if (it && it.gid && REG[it.gid]) { spok = REG[it.gid].g.clone(true); spok.visible = true; }
+          else if (it || bygg === 'symbol') { const c = it ? (KATF[it.kat] || '#5a6168') : KATF[nySymKat]; spok = new T.Group(); const pin = new T.Mesh(new T.ConeGeometry(0.6, 2.2, 10), MT(c)); pin.rotation.x = Math.PI; pin.position.y = 1.1; spok.add(pin); const kul = new T.Mesh(new T.SphereGeometry(0.9, 14, 10), MT(c)); kul.position.y = 2.6; spok.add(kul); }
+          else spok = byggObj(bygg, fmVar);
+          spok.traverse((q) => { if (q.isMesh) { q.material = q.material.clone(); q.material.transparent = true; q.material.opacity = 0.7; q.material.depthWrite = false; q.material.depthTest = false; q.renderOrder = 15; q.castShadow = false; } }); spokNyckel = nyc; sc.add(spok); }
+        const vat = H(p.x, p.z) < 0.4;
+        if (it && it.gid && REG[it.gid]) { const R = REG[it.gid]; spok.position.set(p.x, R.vatten ? 0 : H(p.x, p.z) - R.y0, p.z); } else spok.position.set(p.x, (bygg === 'bat' || bygg === 'badbrygga') && vat ? 0.25 : groundY(p.x, p.z), p.z);
+        spok.rotation.y = spokR; spok.visible = true; penselRing.visible = false; this._spok = true; cv.style.cursor = 'none';
+      } else if (verktyg === 'trad') {
+        if (spok) spok.visible = false; penselRing.visible = true; penselRing.position.set(p.x, groundY(p.x, p.z) + 0.3, p.z); penselRing.scale.setScalar(Math.max(0.6, pensel)); penselRing.material.color.set(tradTyp === 'x' ? '#e8463a' : '#f0a64a'); this._spok = true; cv.style.cursor = mellanslag ? 'grab' : 'crosshair';
+      } else { if (spok) spok.visible = false; penselRing.visible = false; RED.musPunkt = [p.x, p.z]; ritaPre(); if (verktyg === 'rad') tipsTxt(); this._spok = true; cv.style.cursor = 'crosshair'; }
+    };
+    let sistaX = null, mellanslag = false;
+    cv.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'touch') return;
+      if (e.shiftKey && !e.buttons && spok && spok.visible && (verktyg === 'bygg' || verktyg === 'lager')) { if (sistaX !== null) { spokR += (e.clientX - sistaX) * 0.015; spok.rotation.y = spokR; } sistaX = e.clientX; return; }
+      sistaX = e.clientX; musPos = { clientX: e.clientX, clientY: e.clientY }; musNy = true;
+    });
+    cv.addEventListener('pointerleave', () => { musPos = null; RED.musPunkt = null; spokGom(); hover = null; if (punkter.length) ritaPre(); });
+    // ---- flytta markerat ----
+    const startLagen = () => sel.map((f) => { if (f.typ === 'grupp') { const p = REG[f.gid].g; return [p.position.x, p.position.z, p.rotation.y]; } if (f.typ === 'ikon') { const s = ikonSprite(f.id); return [s.userData.x, s.userData.z]; } return JSON.parse(JSON.stringify(TL[f.typ][f.i])); });
+    const flyttaSel = (st, dx, dz) => {
+      sel.forEach((f, i) => {
+        const s0 = st[i];
+        if (f.typ === 'grupp') this.placera(f.gid, s0[0] + dx, s0[1] + dz, s0[2]);
+        else if (f.typ === 'ikon') { const s = ikonSprite(f.id); if (!s) return; s.userData.grupp = undefined; const x = +(s0[0] + dx).toFixed(2), z = +(s0[1] + dz).toFixed(2); flyttaIkon(s, x, z); const ny = TL.poi.nya.find((q) => q.id === f.id); if (ny) { ny.x = x; ny.z = z; } else TL.ikoner[f.id] = [x, z]; }
+        else { const u = TL[f.typ][f.i], o = OBJ[nyck(f)]; if (!u) return; if (u.p) { u.p = s0.p.map(([x, z]) => [+(x + dx).toFixed(2), +(z + dz).toFixed(2)]); if (o) o.position.set(dx, 0, dz); } else { u.x = +(s0.x + dx).toFixed(2); u.z = +(s0.z + dz).toFixed(2); if (o) { o.position.x = u.x; o.position.z = u.z; o.position.y = ((u.t === 'bat' || u.t === 'badbrygga') && H(u.x, u.z) < 0.4 ? 0.25 : groundY(u.x, u.z)) + (u.y || 0); } } }
+      });
+    };
+    const vridSel = (da) => {
+      if (!sel.length) return; const cs = sel.map(mittPa).filter(Boolean); if (!cs.length) return;
+      const cx = cs.reduce((s, c) => s + c[0], 0) / cs.length, cz = cs.reduce((s, c) => s + c[1], 0) / cs.length, en = sel.length === 1, co = Math.cos(-da), si = Math.sin(-da);
+      const rot = (x, z) => en ? [x, z] : [cx + (x - cx) * co - (z - cz) * si, cz + (x - cx) * si + (z - cz) * co];
+      sel.forEach((f) => {
+        if (f.typ === 'grupp') { const g = REG[f.gid].g, [x, z] = rot(g.position.x, g.position.z); this.placera(f.gid, x, z, g.rotation.y + da); }
+        else if (f.typ === 'ikon') { if (en) return; const s = ikonSprite(f.id); const [x, z] = rot(s.userData.x, s.userData.z); s.userData.grupp = undefined; flyttaIkon(s, x, z); const ny = TL.poi.nya.find((q) => q.id === f.id); if (ny) { ny.x = +x.toFixed(2); ny.z = +z.toFixed(2); } else TL.ikoner[f.id] = [+x.toFixed(2), +z.toFixed(2)]; }
+        else { const u = TL[f.typ][f.i]; if (!u) return; if (u.p) { if (!en) u.p = u.p.map(([x, z]) => rot(x, z).map((v) => +v.toFixed(2))); else { const c = mittPa(f), c2 = Math.cos(-da), s2 = Math.sin(-da); u.p = u.p.map(([x, z]) => [+(c[0] + (x - c[0]) * c2 - (z - c[1]) * s2).toFixed(2), +(c[1] + (x - c[0]) * s2 + (z - c[1]) * c2).toFixed(2)]); } } else { const [x, z] = rot(u.x, u.z); u.x = +x.toFixed(2); u.z = +z.toFixed(2); u.r = +((u.r || 0) + da).toFixed(3); } }
+      });
+    };
+    // ---- pekare ----
+    let rdrag = null, rner = null, ruta2 = null;
+    const rutaEl = document.createElement('div'); rutaEl.style.cssText = 'position:absolute; z-index:6; border:1.5px dashed #035a92; background:rgba(2,119,196,.08); pointer-events:none; display:none';
+    cv.addEventListener('pointerdown', (e) => {
+      if (!this._flytt || e.button === 2) return;
+      rner = [e.clientX, e.clientY];
+      if (verktyg === 'valj') {
+        const h = plock(e);
+        if (h && h.ref.typ === 'hand') {
+          e.stopImmediatePropagation(); e.preventDefault(); const f = sel[0], u = TL[f.typ][f.i]; fore();
+          if (h.ref.h.mitt !== undefined) { u.p.splice(h.ref.h.mitt, 0, [h.pt.x, h.pt.z]); rdrag = { hork: h.ref.h.mitt, id: e.pointerId, gjord: true }; rita(); ritaHandtag(); }
+          else if (e.altKey || e.shiftKey) { const min = f.typ === 'omr' ? 3 : 2; if (u.p.length > min) { u.p.splice(h.ref.h.hork, 1); efter(); ritaHandtag(); } else bak.pop(); return; }
+          else rdrag = { hork: h.ref.h.hork, id: e.pointerId, gjord: false };
+          try { cv.setPointerCapture(e.pointerId); } catch (er) {} return;
+        }
+        if (h) {
+          e.stopImmediatePropagation(); e.preventDefault();
+          if (e.shiftKey) { if (!sel.length) valj([h.ref]); const ensam = sel.length === 1 && arVald(h.ref); rdrag = { shiftRef: h.ref, ensam, cx: e.clientX, r0: ensam && kanVrida(h.ref) ? rotPa(h.ref) : 0, id: e.pointerId, gjord: false }; try { cv.setPointerCapture(e.pointerId); } catch (er) {} return; }
+          if (!arVald(h.ref)) valj([h.ref]);
+          const plan = new T.Plane(new T.Vector3(0, 1, 0), -h.pt.y), p0 = new T.Vector3(); ray.ray.intersectPlane(plan, p0);
+          rdrag = { flytt: true, plan, p0: p0.clone(), st: startLagen(), id: e.pointerId, gjord: false };
+          try { cv.setPointerCapture(e.pointerId); } catch (er) {} return;
+        }
+        if (e.shiftKey) { e.stopImmediatePropagation(); e.preventDefault(); const b = rwrap.getBoundingClientRect(); ruta2 = { x0: e.clientX, y0: e.clientY, id: e.pointerId, b }; if (rutaEl.parentNode !== rwrap) rwrap.appendChild(rutaEl); try { cv.setPointerCapture(e.pointerId); } catch (er) {} return; }
+        if (sel.length) valj([]);
+      } else if (verktyg === 'trad' && !mellanslag) {
+        e.stopImmediatePropagation(); e.preventDefault(); rdrag = { mala: true, id: e.pointerId, gjord: false }; try { cv.setPointerCapture(e.pointerId); } catch (er) {}
+        fore(); malaVid(e); rita();
+      }
+    }, { capture: true });
+    const malaVid = (e) => { const p = markPunkt(e); if (!p) return; if (tradTyp === 'x') { TL.trad.add = TL.trad.add.filter((t) => Math.hypot(t[0] - p.x, t[1] - p.z) >= pensel); TL.trad.del.push([+p.x.toFixed(2), +p.z.toFixed(2), pensel]); } else { const [tf, tav] = TAT[tathet - 1], n = Math.max(1, Math.round(pensel * pensel / 6 * tf)); for (let k = 0, f = 0; k < n * 4 && f < n; k++) { const a = Math.random() * 6.28, d = k === 0 ? 0 : Math.sqrt(Math.random()) * pensel, x = p.x + Math.cos(a) * d, z = p.z + Math.sin(a) * d; if (H(x, z) < 0.5 || TL.trad.add.some((t) => Math.hypot(t[0] - x, t[1] - z) < tav)) continue; f++; TL.trad.add.push([+x.toFixed(2), +z.toFixed(2), tradTyp, +(0.8 + Math.random() * 0.6).toFixed(2)]); } } };
+    cv.addEventListener('pointermove', (e) => {
+      if (ruta2 && e.pointerId === ruta2.id) { e.stopImmediatePropagation(); const b = ruta2.b, x1 = Math.min(ruta2.x0, e.clientX), y1 = Math.min(ruta2.y0, e.clientY); rutaEl.style.display = 'block'; rutaEl.style.left = (x1 - b.left) + 'px'; rutaEl.style.top = (y1 - b.top) + 'px'; rutaEl.style.width = Math.abs(e.clientX - ruta2.x0) + 'px'; rutaEl.style.height = Math.abs(e.clientY - ruta2.y0) + 'px'; ruta2.x1 = e.clientX; ruta2.y1 = e.clientY; return; }
+      if (!rdrag || e.pointerId !== rdrag.id) return;
+      e.stopImmediatePropagation();
+      if (rdrag.mala) { malaVid(e); rdrag.gjord = true; if (!rdrag.t || performance.now() - rdrag.t > 120) { rdrag.t = performance.now(); rita(); } return; }
+      if (rdrag.hork !== undefined) { const p = markPunkt(e); if (!p) return; const f = sel[0], u = TL[f.typ][f.i]; u.p[rdrag.hork] = [+p.x.toFixed(2), +p.z.toFixed(2)]; rdrag.gjord = true; const m = HND.children.find((q) => q.userData.hork === rdrag.hork); if (m) m.position.set(p.x, groundY(p.x, p.z) + 0.5, p.z); if (!rdrag.t || performance.now() - rdrag.t > 70) { rdrag.t = performance.now(); rita(); } return; }
+      if (rdrag.shiftRef) {
+        if (!rdrag.ensam || !kanVrida(rdrag.shiftRef) || Math.abs(e.clientX - rdrag.cx) < 3) return; if (!rdrag.gjord) { fore(); rdrag.gjord = true; }
+        const f = rdrag.shiftRef, a = rdrag.r0 + (e.clientX - rdrag.cx) * 0.012; if (f.typ === 'grupp') { const g = REG[f.gid].g; this.placera(f.gid, g.position.x, g.position.z, a); } else { const u = TL[f.typ][f.i]; u.r = +a.toFixed(3); const o = OBJ[nyck(f)]; if (o) o.rotation.y = u.r; } return;
+      }
+      if (rdrag.flytt) {
+        if (!rdrag.gjord) { fore(); rdrag.gjord = true; }
+        satt(e); const p = new T.Vector3(); if (!ray.ray.intersectPlane(rdrag.plan, p)) return;
+        flyttaSel(rdrag.st, p.x - rdrag.p0.x, p.z - rdrag.p0.z);
+      }
+    }, { capture: true });
+    cv.addEventListener('pointerup', (e) => {
+      const klick = rner && Math.hypot(e.clientX - rner[0], e.clientY - rner[1]) < 6; rner = null;
+      if (ruta2 && e.pointerId === ruta2.id) {
+        e.stopImmediatePropagation(); rutaEl.style.display = 'none'; const r2 = ruta2; ruta2 = null; if (r2.x1 === undefined) return;
+        const b = cv.getBoundingClientRect(), x1 = Math.min(r2.x0, r2.x1), x2 = Math.max(r2.x0, r2.x1), y1 = Math.min(r2.y0, r2.y1), y2 = Math.max(r2.y0, r2.y1);
+        const inne2 = (x, z) => { const v = new T.Vector3(x, groundY(x, z), z).project(cam), sx = b.left + (v.x + 1) / 2 * b.width, sy = b.top + (1 - v.y) / 2 * b.height; return sx >= x1 && sx <= x2 && sy >= y1 && sy <= y2; };
+        const ny = sel.slice();
+        ['stugor', 'foremal', 'omr', 'linjer'].forEach((typ) => TL[typ].forEach((u, i) => { const f = { typ, i }, c = mittPa(f); if (c && inne2(c[0], c[1]) && !arVald(f)) ny.push(f); }));
+        Object.keys(REG).forEach((gid) => { const f = { typ: 'grupp', gid }; if (REG[gid].g.visible && inne2(REG[gid].g.position.x, REG[gid].g.position.z) && !ny.some((q) => nyck(q) === nyck(f))) ny.push(f); });
+        sprites.forEach((s) => { if (!s.visible || s.userData.grupp) return; const f = { typ: 'ikon', id: s.userData.p.id }; if (inne2(s.userData.x, s.userData.z) && !ny.some((q) => nyck(q) === nyck(f))) ny.push(f); });
+        valj(ny); return;
+      }
+      if (rdrag && e.pointerId === rdrag.id) { e.stopImmediatePropagation(); const g = rdrag.gjord, sr = rdrag.shiftRef, ens = rdrag.ensam; rdrag = null; if (g) efter(); else if (sr && !ens) valj(arVald(sr) ? sel.filter((q) => nyck(q) !== nyck(sr)) : sel.concat([sr])); ritaHandtag(); return; }
+      if (!this._flytt || !klick || e.button === 2) return;
+      const p = (e.shiftKey && musPos && (verktyg === 'bygg' || verktyg === 'lager')) ? markPunkt(musPos) : markPunkt(e); if (!p) return;
+      if (verktyg === 'bygg') {
+        if (bygg === 'symbol') { const id = 'n' + Date.now().toString(36); andra(() => { TL.poi.nya.push({ id, namn: 'Ny plats', kat: nySymKat, ikon: nySymIkon, x: +p.x.toFixed(2), z: +p.z.toFixed(2), text: '', lank: '', url: '' }); }); setVerktyg('valj'); valj([{ typ: 'ikon', id }]); return; }
+        const o = nyttObj(bygg, p.x, p.z, spokR); if (o.u.v !== undefined) o.u.v = fmVar; andra(() => { TL[o.typ].push(o.u); }); fmVar = Math.floor(Math.random() * 12); spokNyckel = ''; sel = [{ typ: o.typ, i: TL[o.typ].length - 1 }]; ritaHandtag(); uppdatera();
+      }
+      else if (verktyg === 'omrade' || verktyg === 'linje') { const l = punkter[punkter.length - 1]; if (!l || Math.hypot(l[0] - p.x, l[1] - p.z) > 0.4) { if (verktyg === 'omrade' && punkter.length > 2 && Math.hypot(punkter[0][0] - p.x, punkter[0][1] - p.z) < 1.2) { avsluta(); return; } punkter.push([p.x, p.z]); ritaPre(); uppdatera(); } }
+      else if (verktyg === 'rad') { if (!punkter.length) { punkter = [[p.x, p.z]]; RED.musPunkt = [p.x, p.z]; ritaPre(); uppdatera(); } else placeraRad([p.x, p.z]); }
+      else if (verktyg === 'trad' && !mellanslag) { /* hanteras av pointerdown */ }
+      else if (verktyg === 'lager' && lagerVal) placeraLager(lagerVal, p.x, p.z, spokR);
+    });
+    cv.addEventListener('dblclick', (e) => { if (!this._flytt || (verktyg !== 'omrade' && verktyg !== 'linje')) return; e.preventDefault(); avsluta(); });
+    // ---- förrådet ----
+    const tillForrad = (id) => { const it = itemFor(id); if (!it || TL.lager.indexOf(id) >= 0) return; andra(() => { TL.lager.push(id); delete TL.ikoner[id]; }); };
+    RED.gruppTillForrad = (gid) => { const it = ITEMS.find((i) => i.gid === gid); if (it) { tillForrad(it.id); valj([]); } };
+    const placeraLager = (id, x, z, rot) => {
+      const it = itemFor(id); if (!it) return;
+      andra(() => { TL.lager = TL.lager.filter((q) => q !== id); if (it.gid && REG[it.gid]) { delete TL.ikoner[id]; REG[it.gid].g.visible = true; this.placera(it.gid, x, z, rot); } else TL.ikoner[id] = [+x.toFixed(2), +z.toFixed(2)]; });
+      lagerVal = TL.lager[0] || ''; spokBort(); setVerktyg('valj');
+      valj([it.gid && REG[it.gid] ? { typ: 'grupp', gid: it.gid } : { typ: 'ikon', id }]);
+    };
+    // ---- åtgärder på markerat ----
+    const naraVagVinkel = (x, z) => { let best = 1e9, ang = null; VAGAR.forEach((v) => v.forEach((p, i) => { if (!i) return; const d = dSeg(x, z, v[i - 1], p); if (d < best) { best = d; ang = Math.atan2(p[1] - v[i - 1][1], p[0] - v[i - 1][0]); } })); TL.linjer.forEach((l) => { if (l.t === 'brygga' || l.t === 'staket' || l.t === 'hack') return; l.p.forEach((p, i) => { if (!i) return; const d = dSeg(x, z, l.p[i - 1], p); if (d < best) { best = d; ang = Math.atan2(p[1] - l.p[i - 1][1], p[0] - l.p[i - 1][0]); } }); }); return best < 25 ? ang : null; };
+    const narmast = (r0, ang) => { const b = -ang, alt = [b, b + Math.PI / 2, b + Math.PI, b - Math.PI / 2]; return alt.reduce((x, c) => Math.abs(Math.atan2(Math.sin(c - r0), Math.cos(c - r0))) < Math.abs(Math.atan2(Math.sin(x - r0), Math.cos(x - r0))) ? c : x); };
+    const taBort = () => {
+      if (!sel.length) return;
+      andra(() => {
+        ['stugor', 'foremal', 'omr', 'linjer'].forEach((typ) => { sel.filter((f) => f.typ === typ).map((f) => f.i).sort((a, b) => b - a).forEach((i) => TL[typ].splice(i, 1)); });
+        sel.forEach((f) => {
+          if (f.typ === 'grupp') { const it = ITEMS.find((q) => q.gid === f.gid); if (it && TL.lager.indexOf(it.id) < 0) TL.lager.push(it.id); }
+          if (f.typ === 'ikon') { if (TL.poi.nya.some((q) => q.id === f.id)) TL.poi.nya = TL.poi.nya.filter((q) => q.id !== f.id); else if (itemFor(f.id) && TL.lager.indexOf(f.id) < 0) { TL.lager.push(f.id); delete TL.ikoner[f.id]; } }
+        });
+      });
+      valj([]);
+    };
+    const duplicera = () => {
+      const tl = sel.filter((f) => TL[f.typ] && TL[f.typ][f.i]); if (!tl.length) return; const nya = [];
+      andra(() => { tl.forEach((f) => { const c = JSON.parse(JSON.stringify(TL[f.typ][f.i])); if (c.p) c.p = c.p.map(([x, z]) => [+(x + 3).toFixed(2), +(z + 3).toFixed(2)]); else if (tl.length > 1) { c.x += 3; c.z += 3; } else { const w = c.s ? (STUGA[c.s] || STUGA.m)[0] + 1 : (STORA[c.t] ? STORA[c.t] * 1.4 : 2.2), rr3 = c.r || 0; c.x = +(c.x + Math.cos(rr3) * w).toFixed(2); c.z = +(c.z - Math.sin(rr3) * w).toFixed(2); } TL[f.typ].push(c); nya.push({ typ: f.typ, i: TL[f.typ].length - 1 }); }); });
+      valj(nya);
+    };
+    let urklipp = null;
+    const kopiera = () => { const tl = sel.filter((f) => TL[f.typ] && TL[f.typ][f.i]); if (!tl.length) return; const cs = tl.map(mittPa), cx = cs.reduce((s, c) => s + c[0], 0) / cs.length, cz = cs.reduce((s, c) => s + c[1], 0) / cs.length; urklipp = tl.map((f) => ({ typ: f.typ, u: JSON.parse(JSON.stringify(TL[f.typ][f.i])) })).map((q) => { if (q.u.p) q.u.p = q.u.p.map(([x, z]) => [x - cx, z - cz]); else { q.u.x -= cx; q.u.z -= cz; } return q; }); visaTips('Kopierat: ' + urklipp.length + ' sak' + (urklipp.length > 1 ? 'er' : '') + '. Klistra in med Ctrl+V.'); };
+    const klistra = () => { if (!urklipp) return; const p = (musPos && markPunkt(musPos)) || (() => { const c = sel.length && mittPa(sel[0]); return c ? { x: c[0] + 3, z: c[1] + 3 } : { x: ctl.target.x, z: ctl.target.z }; })(); const nya = []; andra(() => { urklipp.forEach((q) => { const u = JSON.parse(JSON.stringify(q.u)); if (u.p) u.p = u.p.map(([x, z]) => [+(x + p.x).toFixed(2), +(z + p.z).toFixed(2)]); else { u.x = +(u.x + p.x).toFixed(2); u.z = +(u.z + p.z).toFixed(2); } TL[q.typ].push(u); nya.push({ typ: q.typ, i: TL[q.typ].length - 1 }); }); }); valj(nya); };
+    let puffT = 0;
+    const puffa = (dx, dz) => { if (!sel.length) return; if (performance.now() - puffT > 900) fore(); puffT = performance.now(); flyttaSel(startLagen(), dx, dz); rita(); this.spara(); uppdatera(); lokalSpara(); };
+    const atgard = (a) => {
+      if (a === 'bort') return taBort(); if (a === 'dup') return duplicera();
+      if (!sel.length) return;
+      if (a === 'v' || a === 'h') { andra(() => vridSel(a === 'v' ? Math.PI / 12 : -Math.PI / 12)); return; }
+      if (a === 'forrad') return taBort();
+      if (a === 'ater') { andra(() => { sel.filter((f) => f.typ === 'grupp').forEach((f) => { const R = REG[f.gid]; this.placera(f.gid, R.cx, R.cz, 0); }); sel.filter((f) => f.typ === 'ikon').forEach((f) => { delete TL.ikoner[f.id]; }); }); return; }
+      if (a === 'vag') { andra(() => sel.forEach((f) => { const c = mittPa(f); if (!c) return; const ang = naraVagVinkel(c[0], c[1]); if (ang === null) return; if (f.typ === 'grupp') { const g = REG[f.gid].g; this.placera(f.gid, g.position.x, g.position.z, narmast(g.rotation.y, ang)); } else { const u = TL[f.typ][f.i]; if (u && !u.p) u.r = +narmast(u.r || 0, ang).toFixed(3); } })); return; }
+      const f = sel[0], u = TL[f.typ] && TL[f.typ][f.i];
+      if (u && u.p && a === 'typ') { andra(() => { const lista = f.typ === 'omr' ? OMRVAL : Object.keys(LIN); u.t = lista[(lista.indexOf(u.t) + 1) % lista.length]; }); return; }
+      andra(() => sel.forEach((q) => { const w = TL[q.typ] && TL[q.typ][q.i]; if (!w || w.p) return;
+        if (a === 'upp') w.y = +((w.y || 0) + 0.25).toFixed(2); else if (a === 'rner') w.y = +((w.y || 0) - 0.25).toFixed(2); else if (a === 'noll') w.y = 0;
+        else if (a === 'storlek' && w.s) { const l = ['s', 'm', 'l']; w.s = l[(l.indexOf(w.s) + 1) % 3]; }
+        else if (a === 'farg' && w.s) { const l = ['rod', 'mork', 'vit']; w.f = l[(l.indexOf(w.f) + 1) % 3]; } }));
+    };
+    window.addEventListener('keydown', (e) => {
+      if (!this._flytt) return; const tg = e.target && e.target.tagName; if (tg === 'INPUT' || tg === 'TEXTAREA' || tg === 'SELECT') return;
+      const k = e.key.toLowerCase(), ctrl = e.ctrlKey || e.metaKey;
+      if (k === ' ') { mellanslag = true; if (verktyg === 'trad') e.preventDefault(); return; }
+      if (ctrl && k === 'z' && !e.shiftKey) { e.preventDefault(); RED.angra(); return; }
+      if (ctrl && (k === 'y' || (k === 'z' && e.shiftKey))) { e.preventDefault(); RED.gorom(); return; }
+      if (ctrl && k === 'c') { e.preventDefault(); kopiera(); return; }
+      if (ctrl && k === 'v') { e.preventDefault(); klistra(); return; }
+      if (ctrl && k === 'd') { e.preventDefault(); duplicera(); return; }
+      if (ctrl && k === 'a') { e.preventDefault(); const ny = []; ['stugor', 'foremal', 'omr', 'linjer'].forEach((typ) => TL[typ].forEach((u, i) => ny.push({ typ, i }))); valj(ny); return; }
+      if (k === 'enter' && punkter.length) { e.preventDefault(); avsluta(); return; }
+      if (k === 'escape' && (punkter.length || sel.length || visaHjalp)) { e.preventDefault(); e.stopPropagation(); punkter = []; visaHjalp = false; ritaPre(); valj([]); return; }
+      if ((k === 'backspace' || k === 'delete') && punkter.length) { e.preventDefault(); punkter.pop(); ritaPre(); uppdatera(); return; }
+      if ((k === 'delete' || k === 'backspace') && sel.length) { e.preventDefault(); taBort(); return; }
+      if (k.indexOf('arrow') === 0 && sel.length) { e.preventDefault(); const st = e.shiftKey ? 2 : 0.3; const a = Math.atan2(cam.position.x - ctl.target.x, cam.position.z - ctl.target.z); const f = { arrowup: [0, -1], arrowdown: [0, 1], arrowleft: [-1, 0], arrowright: [1, 0] }[k]; const c = Math.cos(a), s = Math.sin(a); puffa((f[0] * c + f[1] * s) * st, (-f[0] * s + f[1] * c) * st); return; }
+      if (k === 'r' && sel.length) { e.preventDefault(); atgard(e.shiftKey ? 'v' : 'h'); return; }
+      if (k === 'r' && (verktyg === 'bygg' || verktyg === 'lager')) { e.preventDefault(); spokR += (e.shiftKey ? 1 : -1) * Math.PI / 12; spokUppdatera(); return; }
+      if (k === 't') { e.preventDefault(); vaxlaOvan(); return; }
+      if (k === '?' || (k === '/' && e.shiftKey)) { e.preventDefault(); visaHjalp = !visaHjalp; ritaHjalp(); return; }
+      const gen = { v: 'valj', b: 'bygg', o: 'omrade', l: 'linje', g: 'rad' }[k]; if (gen && !ctrl) { setVerktyg(gen); return; }
+    }, true);
+    window.addEventListener('keyup', (e) => { if (e.key === ' ') mellanslag = false; });
+    // ---- vy ovanifrån ----
+    const vaxlaOvan = () => {
+      if (!ovanifran) { ovanifran = { p: cam.position.clone(), t: ctl.target.clone() }; ctl.minPolarAngle = 0; const t2 = ctl.target.clone(), d = cam.position.distanceTo(ctl.target); this._tween = { t: 0, fT: ctl.target.clone(), tT: t2, fP: cam.position.clone(), tP: new T.Vector3(t2.x, t2.y + d, t2.z + 0.01) }; }
+      else { const o = ovanifran; ovanifran = null; this._tween = { t: 0, fT: ctl.target.clone(), tT: o.t, fP: cam.position.clone(), tP: o.p }; setTimeout(() => { if (!ovanifran) ctl.minPolarAngle = 0.2; }, 950); }
+      uppdatera();
+    };
+    // ---- bild ----
+    RED.bild = () => {
+      const w = rwrap.clientWidth, h = rwrap.clientHeight, pr = r.getPixelRatio();
+      r.setPixelRatio(Math.min(4, pr * 2)); r.setSize(w, h, false); const dolj = [hovRing, PRE, HND, penselRing].concat(RINGAR); const vis = dolj.map((o) => o.visible); dolj.forEach((o) => { o.visible = false; }); const ovv = ovMesh && ovMesh.visible; if (ovMesh) ovMesh.visible = false; r.render(sc, cam);
+      let url = ''; try { url = r.domElement.toDataURL('image/png'); } catch (e) {}
+      dolj.forEach((o, i) => { o.visible = vis[i]; }); if (ovMesh) ovMesh.visible = ovv; r.setPixelRatio(pr); r.setSize(w, h, false);
+      if (url) { const a = document.createElement('a'); a.href = url; a.download = 'dragso-karta.png'; document.body.appendChild(a); a.click(); a.remove(); }
+    };
+    // ---- underlag: områdeskartan som genomskinligt lager över marken ----
+    const UNDERLAG = this.props.underlagUrl || '';
+    let ovVisa = false, ovTransp = 40, ovOvanpa = false, ovMesh = null, ovJustera = false;
+    const ovMat = new T.MeshBasicMaterial({ transparent: true, opacity: 0.6, depthWrite: false, side: T.DoubleSide, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 });
+    const W0 = 229.6, H0 = 162.1, ONX = 160, ONZ = 113;
+    const ovForm = () => {
+      if (!ovMesh) return; const U = TL.underlag, ps = ovMesh.geometry.attributes.position, c = Math.cos(U.r || 0), s = Math.sin(U.r || 0), sk = U.s || 1;
+      for (let j = 0, k = 0; j <= ONZ; j++) for (let i = 0; i <= ONX; i++, k++) { const lx = (i / ONX - 0.5) * W0 * sk, lz = (j / ONZ - 0.5) * H0 * sk, x = W0 / 2 + (U.dx || 0) + lx * c - lz * s, z = H0 / 2 + (U.dz || 0) + lx * s + lz * c; ps.setXYZ(k, x, Math.max(H(x, z), 0.4) + 0.18, z); }
+      ps.needsUpdate = true; ovMesh.geometry.computeBoundingSphere();
+    };
+    const ovUppdatera = () => {
+      if (ovVisa && !ovMesh && UNDERLAG) {
+        const g = new T.PlaneGeometry(W0, H0, ONX, ONZ); g.rotateX(-Math.PI / 2);
+        ovMesh = new T.Mesh(g, ovMat); ovMesh.renderOrder = -1; ovMesh.frustumCulled = false; sc.add(ovMesh); ovForm();
+        new T.TextureLoader().load(UNDERLAG, (tx) => { tx.encoding = T.sRGBEncoding; tx.anisotropy = 8; ovMat.map = tx; ovMat.needsUpdate = true; });
+      }
+      if (ovMesh) { ovMesh.visible = ovVisa && !!this._flytt; ovMat.opacity = Math.max(0.05, 1 - ovTransp / 100); ovMat.depthTest = !ovOvanpa; ovMat.needsUpdate = true; }
+    };
+    // ---- versioner (sajten) ----
+    const SPARA_URL = this.props.sparaUrl || '';
+    const hamtaVersioner = () => { visaVersioner = 'laddar'; uppdatera(); fetch(SPARA_URL + (SPARA_URL.indexOf('?') < 0 ? '?' : '&') + 'historik=1', { credentials: 'same-origin' }).then((x) => x.json()).then((d) => { visaVersioner = (d && Array.isArray(d.versioner)) ? d.versioner : []; uppdatera(); }).catch(() => { visaVersioner = 'fel'; uppdatera(); }); };
+    const oppnaVersion = (id) => { fetch(SPARA_URL + (SPARA_URL.indexOf('?') < 0 ? '?' : '&') + 'version=' + encodeURIComponent(id), { credentials: 'same-origin' }).then((x) => x.json()).then((d) => { if (d && (d.lagen || d.tillagg)) { laddaIn(d.lagen || {}, d.tillagg || {}); visaVersioner = null; visaTips('Versionen är inläst. Spara eller publicera för att använda den.'); } }).catch(() => visaTips('Kunde inte hämta versionen.')); };
+    // ---- panel ----
+    const rwrap = cv.parentNode;
+    const panel = document.createElement('div'); panel.className = 'k3d-red';
+    const mob = !!this.props.mobil;
+    const STIL_FLYT = 'position:absolute; z-index:8; background:#ffffff; border-radius:12px; box-shadow:0 10px 30px rgba(1,36,61,.22); font:15px/1.35 Figtree, system-ui, sans-serif; color:#01243d; overflow:auto; overscroll-behavior:contain; display:none; ' + (mob ? 'left:12px; right:12px; bottom:12px; max-height:46%; padding:10px 12px;' : 'left:16px; top:56px; width:300px; max-height:calc(100% - 80px); padding:12px 14px;');
+    const STIL_DOCK = 'position:static; background:transparent; font:15px/1.35 Figtree, system-ui, sans-serif; color:#01243d; display:none; padding:0;';
+    panel.style.cssText = STIL_FLYT;
+    const dockMal = () => { const d = document.querySelector('[data-red-dock]'); return d && d.offsetParent !== null ? d : null; };
+    let dockad = null;
+    const placeraPanel = () => { const d = this._flytt ? dockMal() : null; const mal = d || rwrap; if (panel.parentNode !== mal) mal.appendChild(panel); if (dockad !== !!d) { dockad = !!d; const disp = panel.style.display; panel.style.cssText = d ? STIL_DOCK : STIL_FLYT; panel.style.display = disp; } };
+    let drarReglage = false, vantarUpd = false;
+    panel.addEventListener('pointerdown', (e) => { e.stopPropagation(); if (e.target.type === 'range') { drarReglage = true; try { e.target.setPointerCapture(e.pointerId); } catch (er) {} } });
+    const slapp = () => { if (!drarReglage) return; drarReglage = false; if (vantarUpd) { vantarUpd = false; uppdatera(); } };
+    window.addEventListener('pointerup', slapp); window.addEventListener('pointercancel', slapp);
+    if (!document.getElementById('k3d-reglage-stil')) { const st = document.createElement('style'); st.id = 'k3d-reglage-stil'; st.textContent = '.k3d-reglage{-webkit-appearance:none;appearance:none;background:transparent}.k3d-reglage::-webkit-slider-runnable-track{height:8px;border-radius:999px;background:#c9dded}.k3d-reglage::-moz-range-track{height:8px;border-radius:999px;background:#c9dded}.k3d-reglage::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-8px;border-radius:50%;background:#035a92;border:3px solid #fff;box-shadow:0 1px 4px rgba(1,36,61,.35)}.k3d-reglage::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#035a92;border:3px solid #fff;box-shadow:0 1px 4px rgba(1,36,61,.35)}.k3d-red button:focus-visible{outline:3px solid #f0a64a;outline-offset:1px}.k3d-red input[type=text],.k3d-red textarea{font:inherit;font-size:14px;width:100%;box-sizing:border-box;border:1px solid #c9dded;border-radius:8px;padding:7px 9px;color:#01243d;background:#fff}.k3d-red label.k3d-falt{display:block;font-size:12px;font-weight:700;color:#5d6268;margin:8px 0 3px}'; document.head.appendChild(st); }
+    panel.addEventListener('wheel', (e) => e.stopPropagation());
+    rwrap.appendChild(panel);
+    // tips uppe på kartan, beroende på verktyg
+    const tipsEl = document.createElement('p'); tipsEl.style.cssText = 'position:absolute; left:16px; top:14px; z-index:6; margin:0; max-width:calc(100% - 120px); background:#ffffff; border-radius:999px; padding:6px 14px; font:14px/1.4 Figtree, system-ui, sans-serif; color:#01243d; box-shadow:0 2px 8px rgba(1,36,61,.15); pointer-events:none; display:none';
+    rwrap.appendChild(tipsEl);
+    let tillfTips = '', tillfT = 0;
+    const visaTips = (t) => { tillfTips = t; clearTimeout(tillfT); tillfT = setTimeout(() => { tillfTips = ''; tipsTxt(); }, 3500); tipsTxt(); };
+    const tipsTxt = () => {
+      if (!this._flytt) { tipsEl.style.display = 'none'; (rwrap.querySelectorAll ? rwrap.querySelectorAll(':scope > p') : []).forEach((q) => { if (q !== tipsEl) q.style.visibility = ''; }); return; }
+      let t = tillfTips;
+      if (!t) t = verktyg === 'valj' ? (sel.length ? 'Dra för att flytta. Shift och dra vrider. Piltangenter flyttar lite. Delete tar bort.' : 'Klicka för att markera. Shift-klick lägger till, Shift och dra på tom yta markerar flera.')
+        : verktyg === 'bygg' ? (bygg === 'symbol' ? 'Klicka där den nya symbolen ska stå.' : 'Klicka för att placera. Shift och rör musen vrider, eller tryck R.')
+        : verktyg === 'rad' ? (punkter.length ? 'Klicka där raden ska sluta' + (RED.radAntal ? ' (' + RED.radAntal + ' st)' : '') + '. Esc avbryter.' : 'Klicka där raden ska börja.')
+        : verktyg === 'omrade' ? (punkter.length ? 'Klicka nästa hörn. Avsluta på första punkten, med dubbelklick eller Enter.' : 'Klicka ut områdets första hörn.')
+        : verktyg === 'linje' ? (punkter.length ? 'Klicka nästa punkt. Dubbelklick eller Enter avslutar.' : 'Klicka där linjen ska börja.')
+        : verktyg === 'trad' ? 'Klicka eller dra för att ' + (tradTyp === 'x' ? 'ta bort träd' : 'plantera') + '. Håll mellanslag för att flytta kartan.'
+        : verktyg === 'lager' ? 'Klicka där platsen ska ligga. Shift och rör musen vrider.' : '';
+      tipsEl.textContent = t; tipsEl.style.display = t ? 'block' : 'none';
+      (rwrap.querySelectorAll ? rwrap.querySelectorAll(':scope > p') : []).forEach((q) => { if (q !== tipsEl) q.style.visibility = this._flytt ? 'hidden' : ''; });
+    };
+    // hjälp med kortkommandon
+    const hjalpEl = document.createElement('div'); hjalpEl.style.cssText = 'position:absolute; inset:0; z-index:12; display:none; align-items:center; justify-content:center; background:rgba(1,36,61,.35)';
+    rwrap.appendChild(hjalpEl);
+    hjalpEl.addEventListener('pointerdown', (e) => { e.stopPropagation(); if (e.target === hjalpEl || e.target.dataset.stang !== undefined) { visaHjalp = false; ritaHjalp(); } });
+    const ritaHjalp = () => {
+      if (!visaHjalp) { hjalpEl.style.display = 'none'; return; }
+      const rader = [['V, B, G, O, L', 'Välj, Bygg, Rad, Område, Linjer'], ['Klick', 'Markera'], ['Shift + klick', 'Lägg till eller ta bort ur markeringen'], ['Shift + dra på tom yta', 'Markera flera med en ruta'], ['Dra', 'Flytta det markerade'], ['Shift + dra', 'Vrid'], ['R / Shift + R', 'Vrid 15°'], ['Piltangenter', 'Flytta lite (Shift: mer)'], ['Delete', 'Ta bort'], ['Ctrl + C / V', 'Kopiera och klistra in'], ['Ctrl + D', 'Duplicera'], ['Ctrl + A', 'Markera allt du lagt till'], ['Ctrl + Z / Y', 'Ångra och gör om'], ['T', 'Vy ovanifrån'], ['Enter / Esc', 'Avsluta / avbryt ritning'], ['Mellanslag', 'Flytta kartan i trädläget'], ['?', 'Visa den här rutan']];
+      hjalpEl.innerHTML = '<div style="background:#fff; border-radius:14px; padding:18px 22px; max-width:440px; width:calc(100% - 40px); max-height:80%; overflow:auto; font:14px/1.4 Figtree, system-ui, sans-serif; color:#01243d; box-shadow:0 20px 50px rgba(1,36,61,.3)"><div style="display:flex; align-items:center; margin-bottom:8px"><p style="margin:0; flex:1; font-weight:700; font-size:17px">Kortkommandon</p><button type="button" data-stang style="border:0; background:#eef5fb; border-radius:8px; min-height:34px; padding:0 12px; font:inherit; font-weight:700; cursor:pointer">Stäng</button></div>' + rader.map(([a, b]) => '<div style="display:flex; gap:12px; padding:5px 0; border-top:1px solid #eef2f6"><span style="flex:0 0 150px; font-family:\'IBM Plex Mono\', monospace; font-size:12.5px; color:#035a92">' + a + '</span><span>' + b + '</span></div>').join('') + '</div>';
+      hjalpEl.style.display = 'flex';
+    };
+    const F = "font-family:Figtree, system-ui, sans-serif;";
+    const SVG = { valj: 'M6 3l12 8.5-5.5 1.2L9.5 18z', bygg: 'M3 11l9-7 9 7M5.5 9.5V20h13V9.5M10 20v-5h4v5', rad: 'M3 7h4v4H3zM10 7h4v4h-4zM17 7h4v4h-4zM3 16h18', omrade: 'M4 8l7-4 9 5-3 10-11-2z', linje: 'M3 20c5-1 4-8 9-9s4-7 9-8', trad: 'M12 3l6 8h-3.5l4 6h-13l4-6H6zM12 17v4', ikon: 'M12 21s-7-6.3-7-11a7 7 0 0114 0c0 4.7-7 11-7 11zM12 7.5a2.5 2.5 0 100 5 2.5 2.5 0 000-5z',
+      angra: 'M9 14L4 9l5-5M4 9h11a5 5 0 010 10h-3', gorom: 'M15 14l5-5-5-5M20 9H9a5 5 0 000 10h3', ogon: 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 100 6 3 3 0 000-6z', bild: 'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4', tom: 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13', vridv: 'M4 12a8 8 0 103-6.2M4 4v5h5', vridh: 'M20 12a8 8 0 11-3-6.2M20 4v5h-5', dup: 'M8 8h12v12H8zM4 16V4h12', upp: 'M12 19V5M6 11l6-6 6 6', ner: 'M12 5v14M6 13l6 6 6-6', vag: 'M9 3L6 21M15 3l3 18M12 5v3M12 11v3M12 17v3', plus: 'M12 5v14M5 12h14', ovan: 'M12 3v4M12 17v4M3 12h4M17 12h4M12 8a4 4 0 100 8 4 4 0 000-8z', mer: 'M5 12h.01M12 12h.01M19 12h.01', kopia: 'M9 9h11v11H9zM5 15H4V4h11v1', klocka: 'M12 7v5l3 2M12 3a9 9 0 100 18 9 9 0 000-18z', fraga: 'M9 9a3 3 0 115 2c-1 .8-2 1.3-2 3M12 17h.01', forrad: 'M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10' };
+    const ik = (n, s) => '<svg width="' + (s || 18) + '" height="' + (s || 18) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + SVG[n] + '"></path></svg>';
+    const verktygKnapp = (k, t, aktiv, kort) => '<button type="button" data-v="' + k + '" aria-pressed="' + aktiv + '" title="' + t + ' (' + kort + ')" style="' + F + 'display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; min-height:56px; padding:6px 2px; border-radius:10px; cursor:pointer; font-size:12px; font-weight:700; line-height:1.1; ' + (aktiv ? 'background:#01243d; color:#fff; border:1px solid #01243d; box-shadow:0 3px 8px rgba(1,36,61,.25);' : 'background:#fff; color:#01243d; border:1px solid #d5e5f1;') + '">' + ik(k, 20) + '<span>' + t + '</span></button>';
+    const knapp = (txt, attr, aktiv) => '<button type="button" ' + attr + ' aria-pressed="' + (aktiv ? 'true' : 'false') + '" style="' + F + 'min-height:34px; padding:0 12px; border-radius:999px; cursor:pointer; font-size:13.5px; font-weight:600; ' + (aktiv ? 'background:#035a92; color:#fff; border:1px solid #035a92;' : 'background:#fff; color:#035a92; border:1px solid #c9dded;') + '">' + txt + '</button>';
+    const atg = (txt, attr, typ, ikon, av) => { const st = typ === 'fara' ? 'background:#fff; color:#a12a1f; border:1px solid #f0c3bc;' : typ === 'prim' ? 'background:#0277c4; color:#fff; border:1px solid #0277c4;' : typ === 'farafylld' ? 'background:#a12a1f; color:#fff; border:1px solid #a12a1f;' : typ === 'pa' ? 'background:#01243d; color:#fff; border:1px solid #01243d;' : typ === 'meny' ? 'background:transparent; color:#01243d; border:0; justify-content:flex-start; width:100%;' : typ === 'menyfara' ? 'background:transparent; color:#a12a1f; border:0; justify-content:flex-start; width:100%;' : 'background:#eef5fb; color:#01243d; border:1px solid #eef5fb;'; return '<button type="button" ' + attr + (av ? ' disabled' : '') + ' style="' + F + 'display:inline-flex; align-items:center; justify-content:center; gap:7px; min-height:36px; padding:0 12px; border-radius:8px; cursor:' + (av ? 'default' : 'pointer') + '; font-size:13.5px; font-weight:600; ' + st + (av ? 'opacity:.45;' : '') + '">' + (ikon ? ik(ikon, 16) : '') + (txt ? '<span>' + txt + '</span>' : '') + '</button>'; };
+    const rad = (inner) => '<div style="display:flex; flex-wrap:wrap; gap:6px; margin:6px 0">' + inner + '</div>';
+    const rub = (t) => '<p style="margin:14px 0 4px; font:500 11.5px/1.2 \'IBM Plex Mono\', ui-monospace, monospace; letter-spacing:.12em; color:#b35a12">' + t + '</p>';
+    const underrub = (t) => '<p style="' + F + 'margin:8px 0 3px; font-size:12px; font-weight:700; color:#5d6268">' + t + '</p>';
+    const tips = (t) => '<p style="' + F + 'margin:6px 0 2px; font-size:12.5px; line-height:1.4; color:#5d6268">' + t + '</p>';
+    const ruta = (inner, stil) => '<div style="margin-top:6px; padding:10px 12px; border-radius:10px; ' + (stil || 'background:#f6f9fc;') + '">' + inner + '</div>';
+    const VARM = 'background:#fff8ef; border:1px solid #f3d9b5;';
+    const reglage = (namn, attr, min, max, steg, varde, extra) => '<label style="' + F + 'display:flex; align-items:center; gap:10px; font-size:13.5px; font-weight:600; margin:8px 0 2px">' + namn + '<input type="range" class="k3d-reglage" min="' + min + '" max="' + max + '" step="' + steg + '" value="' + varde + '" ' + attr + ' style="flex:1; min-width:0; height:32px; margin:0; accent-color:#035a92; cursor:pointer; touch-action:none">' + (extra || '') + '</label>';
+    const svgIkon = (d, s) => '<svg width="' + (s || 15) + '" height="' + (s || 15) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d.split('|').map((q) => '<path d="' + q + '"></path>').join('') + '</svg>';
+    const ikonRund = (i, c, aktiv) => { const d = (i.ikon && IKON[i.ikon]) ? IKON[i.ikon] : SVG.forrad; return '<span style="flex:none; width:26px; height:26px; border-radius:50%; display:flex; align-items:center; justify-content:center; ' + (aktiv ? 'background:#fff; color:' + c + ';' : 'background:' + c + '; color:#fff;') + '">' + svgIkon(d) + '</span>'; };
+    const esc = (t) => String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+    const bibKort = (k, n, aktiv) => { const src = tumme(k); return '<button type="button" data-bg="' + k + '" aria-pressed="' + aktiv + '" title="' + n + '" style="' + F + 'display:flex; flex-direction:column; align-items:center; gap:3px; padding:4px 2px 6px; border-radius:10px; cursor:pointer; font-size:11.5px; font-weight:600; line-height:1.15; text-align:center; ' + (aktiv ? 'background:#e1f0fb; border:2px solid #035a92; color:#01243d;' : 'background:#fff; border:1px solid #d5e5f1; color:#01243d;') + '">' + (src ? '<img src="' + src + '" alt="" width="56" height="56" style="display:block; border-radius:6px">' : '<span style="width:56px; height:56px; border-radius:6px; background:#eef5fb; display:flex; align-items:center; justify-content:center; color:#035a92">' + ik('ikon', 26) + '</span>') + '<span>' + n + '</span></button>'; };
+    const uppdatera = () => {
+      tipsTxt();
+      if (drarReglage) { vantarUpd = true; return; }
+      if (!this._flytt) { panel.style.display = 'none'; return; }
+      placeraPanel(); panel.style.display = 'block';
+      let h = '';
+      if (lokalErbjud) h += ruta('<p style="' + F + 'margin:0 0 4px; font-weight:700">Osparat arbete hittades</p>' + tips('Från ' + new Date(lokalErbjud.tid).toLocaleString('sv-SE') + '. Vill du fortsätta där du var?') + rad(atg('Återställ', 'data-a="lokalja"', 'prim') + atg('Släng', 'data-a="lokalnej"')), VARM);
+      if (TL.lager.length) {
+        const ut = TL.lager.map(itemFor).filter(Boolean), gr = [['aktivitet', 'Aktiviteter och bad', '#0277c4'], ['service', 'Service', '#01243d'], ['ovrigt', 'Övrigt', '#5a6168']];
+        let inner = tips('Välj en plats och klicka på kartan där den ska ligga.');
+        gr.forEach(([k, t, c]) => { const l = ut.filter((i) => i.kat === k); if (!l.length) return; inner += underrub(t) + l.map((i) => { const a = verktyg === 'lager' && lagerVal === i.id; return '<button type="button" data-lg="' + i.id + '" aria-pressed="' + a + '" style="' + F + 'display:flex; align-items:center; gap:8px; width:100%; text-align:left; border:0; border-radius:8px; padding:6px 8px; margin:1px 0; cursor:pointer; font-size:14px; ' + (a ? 'background:#01243d; color:#fff; font-weight:700;' : 'background:transparent; color:#01243d; font-weight:500;') + '">' + ikonRund(i, c, a) + '<span style="flex:1">' + esc(i.namn) + '</span>' + ik('plus', 14) + '</button>'; }).join(''); });
+        inner += rad(atg('Lägg tillbaka allt på sin ursprungliga plats', 'data-a="lageralla"'));
+        h += rub('ATT PLACERA · ' + ut.length + ' KVAR') + ruta(inner, VARM);
+      }
+      const V = [['valj', 'Välj', 'V'], ['bygg', 'Bygg', 'B'], ['rad', 'Rad', 'G'], ['omrade', 'Område', 'O'], ['linje', 'Linjer', 'L'], ['trad', 'Träd', '']];
+      h += rub('VERKTYG') + '<div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:6px">' + V.map(([k, t, kk]) => verktygKnapp(k, t, verktyg === k, kk || '–')).join('') + '</div>';
+      let o = '';
+      if (verktyg === 'bygg') {
+        o = (bygg.indexOf('stuga_') === 0 ? underrub('Färg på stugan') + rad([['rod', 'Röd'], ['mork', 'Mörk'], ['vit', 'Vit']].map(([k, t]) => knapp(t, 'data-sf="' + k + '"', stFarg === k)).join('')) : '');
+        if (bygg === 'symbol') o += underrub('Kategori') + rad([['aktivitet', 'Aktiviteter och bad'], ['service', 'Service']].map(([k, t]) => knapp(t, 'data-nk="' + k + '"', nySymKat === k)).join('')) + underrub('Ikon') + '<div style="display:grid; grid-template-columns:repeat(6, 1fr); gap:4px">' + Object.keys(IKON).map((k) => '<button type="button" data-ni="' + k + '" aria-pressed="' + (nySymIkon === k) + '" title="' + k + '" style="aspect-ratio:1; border-radius:50%; cursor:pointer; display:flex; align-items:center; justify-content:center; ' + (nySymIkon === k ? 'background:' + KATF[nySymKat] + '; color:#fff; border:2px solid ' + KATF[nySymKat] + ';' : 'background:#fff; color:' + KATF[nySymKat] + '; border:1px solid #c9dded;') + '">' + svgIkon(IKON[k], 16) + '</button>').join('') + '</div>';
+        o += BYGG.map(([t, l]) => underrub(t) + '<div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:6px">' + l.map(([k, n]) => bibKort(k, n, bygg === k)).join('') + '</div>').join('');
+      }
+      if (verktyg === 'rad') o = underrub('Vad') + rad(RADTYPER.map(([k, n]) => knapp(n, 'data-rt="' + k + '"', radTyp === k)).join('')) + (radTyp.indexOf('stuga_') === 0 ? underrub('Färg') + rad([['rod', 'Röd'], ['mork', 'Mörk'], ['vit', 'Vit']].map(([k, t]) => knapp(t, 'data-sf="' + k + '"', stFarg === k)).join('')) : '') + reglage('Avstånd', 'data-ra', 1, 10, 0.1, avstFor(radTyp), '<span data-ran style="min-width:34px; font-size:12.5px; font-weight:500; color:#5d6268">' + avstFor(radTyp) + '</span>') + rad(atg('Vänd', 'data-a="radvand"', RED.radVand ? 'pa' : '', 'vridh') + (radAvst ? atg('Standardavstånd', 'data-a="radstd"') : '')) + tips('Klicka där raden börjar och där den slutar. Varje sak blir en egen som du kan flytta efteråt. Du kan fortfarande placera för hand med Bygg.') + (punkter.length ? rad(atg('Avbryt', 'data-a="avbryt"')) : '');
+      if (verktyg === 'omrade') o = rad(OMRVAL.map((k) => knapp(OMR[k][0], 'data-ot="' + k + '"', omrTyp === k)).join('')) + tips('Skog ritar du med verktyget Träd.') + (punkter.length ? rad(atg('Klar (' + punkter.length + ' punkter)', 'data-a="klar"', 'prim') + atg('Avbryt', 'data-a="avbryt"')) : '');
+      if (verktyg === 'linje') o = rad(Object.keys(LIN).map((k) => knapp(LIN[k], 'data-lt="' + k + '"', linTyp === k)).join('')) + (linTyp === 'brygga' ? reglage('Bredd', 'data-lb', 1, 5, 0.2, linBredd) : '') + (punkter.length ? rad(atg('Klar (' + punkter.length + ' punkter)', 'data-a="klar"', 'prim') + atg('Avbryt', 'data-a="avbryt"')) : '');
+      if (verktyg === 'trad') o = rad([['g', 'Gran'], ['l', 'Lövträd'], ['x', 'Ta bort']].map(([k, t]) => knapp(t, 'data-tt="' + k + '"', tradTyp === k)).join('')) + reglage('Pensel', 'data-tp', 1, 12, 0.5, pensel) + (tradTyp !== 'x' ? reglage('Täthet', 'data-td', 1, 5, 1, tathet, '<span data-tdn style="min-width:76px; font-size:12.5px; font-weight:500; color:#5d6268">' + TATN[tathet - 1] + '</span>') : '');
+      if (o) h += ruta(o);
+      // markerat
+      const valda = sel.filter(finns);
+      if (valda.length) {
+        let m = '';
+        if (valda.length > 1) {
+          m += '<p style="' + F + 'margin:0 0 4px; font-weight:700">' + valda.length + ' markerade</p>' + rad(atg('', 'data-a="v" aria-label="Vrid åt vänster" title="Vrid åt vänster (Shift+R)"', '', 'vridv') + atg('', 'data-a="h" aria-label="Vrid åt höger" title="Vrid åt höger (R)"', '', 'vridh') + atg('Mot väg', 'data-a="vag"', '', 'vag')) + rad(atg('Duplicera', 'data-a="dup"', '', 'dup') + atg('Ta bort', 'data-a="bort"', 'fara', 'tom'));
+        } else {
+          const f = valda[0];
+          if (f.typ === 'grupp' || f.typ === 'ikon') {
+            const s = f.typ === 'ikon' ? ikonSprite(f.id) : sprites.find((q) => q.userData.grupp === f.gid), p = s ? s.userData.p : null, ny = f.typ === 'ikon' && TL.poi.nya.some((q) => q.id === f.id);
+            m += '<p style="' + F + 'margin:0 0 6px; font-weight:700; display:flex; align-items:center; gap:8px">' + (p ? ikonRund(p, KATF[p.kat] || '#5a6168', false) : '') + esc(namnPa(f)) + '</p>';
+            m += rad((f.typ === 'grupp' ? atg('', 'data-a="v" aria-label="Vrid åt vänster" title="Vrid åt vänster"', '', 'vridv') + atg('', 'data-a="h" aria-label="Vrid åt höger" title="Vrid åt höger"', '', 'vridh') + atg('Mot väg', 'data-a="vag"', '', 'vag') : '') + (!ny ? atg('Ursprunglig plats', 'data-a="ater"') : ''));
+            m += rad(atg(ny ? 'Ta bort' : 'Ta bort från kartan', 'data-a="bort"', 'fara', ny ? 'tom' : 'forrad'));
+            if (p) m += '<details style="margin-top:6px"' + (RED.oppenSym ? ' open' : '') + ' data-symdet><summary style="' + F + 'cursor:pointer; font-size:13.5px; font-weight:700; color:#035a92">Text och länk på kortet</summary>' +
+              '<label class="k3d-falt">Namn</label><input type="text" data-pf="namn" value="' + esc(p.namn) + '">' +
+              '<label class="k3d-falt">Text</label><textarea rows="3" data-pf="text">' + esc(p.text) + '</textarea>' +
+              '<label class="k3d-falt">Länktext</label><input type="text" data-pf="lank" value="' + esc(p.lank) + '">' +
+              '<label class="k3d-falt">Länkadress</label><input type="text" data-pf="url" value="' + esc(p.url) + '" placeholder="/sidan">' +
+              underrub('Kategori') + rad([['aktivitet', 'Aktiviteter och bad'], ['service', 'Service']].map(([k, t]) => knapp(t, 'data-pk="' + k + '"', p.kat === k)).join('')) + '</details>';
+          } else {
+            const u = TL[f.typ][f.i];
+            m += '<p style="' + F + 'margin:0 0 4px; font-weight:700">' + esc(namnPa(f)) + '</p>';
+            if (u.p) m += tips('Dra i de blå hörnen för att ändra formen. Klicka på en orange punkt för att lägga till ett hörn, Shift-klicka på ett hörn för att ta bort det.') + rad(atg('Byt typ', 'data-a="typ"') + atg('Duplicera', 'data-a="dup"', '', 'dup') + atg('Ta bort', 'data-a="bort"', 'fara', 'tom'));
+            else {
+              m += rad(atg('', 'data-a="v" aria-label="Vrid åt vänster" title="Vrid åt vänster (Shift+R)"', '', 'vridv') + atg('', 'data-a="h" aria-label="Vrid åt höger" title="Vrid åt höger (R)"', '', 'vridh') + atg('Mot väg', 'data-a="vag"', '', 'vag'));
+              const stg = Math.round((u.y || 0) / 0.25);
+              m += '<div style="display:flex; align-items:center; gap:6px; margin:6px 0">' + '<span style="' + F + 'font-size:13.5px; font-weight:600; min-width:96px">Höjd: ' + (stg > 0 ? '+' : '') + stg + ' steg</span>' + atg('', 'data-a="rner" aria-label="Sänk" title="Sänk"', '', 'ner') + atg('', 'data-a="upp" aria-label="Höj" title="Höj"', '', 'upp') + (stg ? atg('Marken', 'data-a="noll"') : '') + '</div>';
+              if (u.s) m += underrub('Storlek') + rad([['s', 'Liten'], ['m', 'Mellan'], ['l', 'Stor']].map(([k, t]) => knapp(t, 'data-us="' + k + '"', u.s === k)).join('')) + underrub('Färg') + rad([['rod', 'Röd'], ['mork', 'Mörk'], ['vit', 'Vit']].map(([k, t]) => knapp(t, 'data-uf="' + k + '"', u.f === k)).join(''));
+              m += '<label class="k3d-falt">Nummer' + (TL.nrVisa ? '' : ' (visas när nummer är påslaget under Mer)') + '</label><input type="text" data-un value="' + esc(u.n || '') + '" placeholder="t.ex. 17">';
+              m += rad(atg('Duplicera', 'data-a="dup"', '', 'dup') + atg('Ta bort', 'data-a="bort"', 'fara', 'tom'));
+            }
+          }
+        }
+        h += rub('MARKERAT') + ruta(m, VARM);
+      } else if (verktyg === 'valj') h += ruta(tips('Klicka på en byggnad, en symbol eller något du har lagt till. Shift-klick markerar flera, och Shift och dra på tom yta markerar med en ruta.'));
+      // underlag
+      if (UNDERLAG) {
+        let u2 = rad(atg(ovVisa ? 'Dölj områdeskartan' : 'Visa områdeskartan', 'data-a="ov"', ovVisa ? 'pa' : '', 'bild'));
+        if (ovVisa) {
+          u2 += reglage('Transparens', 'data-ovt', 0, 95, 5, ovTransp, '<span data-ovtn style="min-width:38px; font-size:12.5px; font-weight:500; color:#5d6268">' + ovTransp + ' %</span>') + '<label style="' + F + 'display:flex; gap:8px; align-items:center; font-size:13.5px; margin:6px 0 0"><input type="checkbox" data-ovo ' + (ovOvanpa ? 'checked' : '') + ' style="accent-color:#035a92"> Visa ovanpå träd och hus</label>' + rad(atg('Justera läge', 'data-a="ovjust"', ovJustera ? 'pa' : ''));
+          if (ovJustera) { const b = (t, a, tt) => atg(t, 'data-oj="' + a + '" title="' + tt + '"'); u2 += '<div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:4px; margin-top:4px">' + b('←', 'v', 'Flytta åt vänster') + b('→', 'h', 'Flytta åt höger') + b('↑', 'u', 'Flytta uppåt') + b('↓', 'n', 'Flytta nedåt') + b('−', 'mindre', 'Mindre') + b('+', 'storre', 'Större') + b('↺', 'rv', 'Vrid') + b('↻', 'rh', 'Vrid') + '</div>' + rad(atg('Nollställ', 'data-oj="noll"')) + tips('Flyttar och vrider bara bilden, inte kartan. Läget sparas.'); }
+        } else u2 += tips('Lägg områdeskartan som ett genomskinligt lager, som hjälp när du placerar. Syns bara för dig.');
+        h += rub('UNDERLAG') + ruta(u2);
+      }
+      // sidfot och Mer-meny
+      h += '<div style="margin-top:14px; padding-top:10px; border-top:1px solid #dbe6ee; display:grid; grid-template-columns:1fr 1fr; gap:6px">' + atg('Ångra', 'data-a="angra" title="Ctrl+Z"', '', 'angra', !bak.length) + atg('Gör om', 'data-a="gorom" title="Ctrl+Y"', '', 'gorom', !fram.length) + atg('Ovanifrån', 'data-a="ovan" title="T"', ovanifran ? 'pa' : '', 'ovan') + atg(RED.original ? 'Visa ändringar' : 'Visa original', 'data-a="orig"', RED.original ? 'pa' : '', 'ogon') + '</div>';
+      h += '<div style="margin-top:6px">' + atg('Mer', 'data-a="mer" aria-expanded="' + visaMer + '"', visaMer ? 'pa' : '', 'mer') + '</div>';
+      if (visaMer) {
+        let mm = atg('Spara bild', 'data-a="bild"', 'meny', 'bild') + atg('Kopiera data', 'data-a="kopdata"', 'meny', 'kopia') + (SPARA_URL ? atg('Tidigare versioner', 'data-a="versioner"', 'meny', 'klocka') : '') + atg(TL.nrVisa ? 'Dölj nummer på stugor' : 'Visa nummer på stugor', 'data-a="nr"', 'meny', 'ikon') + atg('Återställ alla symboler', 'data-a="ikonreset"', 'meny', 'ikon') + atg('Återställ byggnadernas lägen', 'data-a="grupper"', 'meny', 'vridv') + atg('Kortkommandon', 'data-a="hjalp"', 'meny', 'fraga') + '<div style="height:1px; background:#f0c3bc; margin:4px 0"></div>' + atg('Töm kartan …', 'data-a="tom"', 'menyfara', 'tom');
+        h += ruta(mm, 'background:#fff; border:1px solid #d5e5f1; padding:4px;');
+        if (visaVersioner) { let vv = ''; if (visaVersioner === 'laddar') vv = tips('Hämtar …'); else if (visaVersioner === 'fel') vv = tips('Kunde inte hämta versionerna. Servern behöver stöd för det, se README.'); else if (!visaVersioner.length) vv = tips('Inga tidigare versioner.'); else vv = visaVersioner.slice(0, 30).map((v) => '<div style="display:flex; align-items:center; gap:8px; padding:4px 0; border-top:1px solid #eef2f6"><span style="flex:1; font-size:13px">' + esc(v.tid) + (v.status === 'utkast' ? ' · utkast' : '') + (v.av ? ' · ' + esc(v.av) : '') + '</span>' + atg('Öppna', 'data-ver="' + esc(v.id) + '"') + '</div>').join(''); h += ruta('<p style="' + F + 'margin:0 0 4px; font-weight:700">Tidigare versioner</p>' + vv); }
+      }
+      if (visaTom) h += ruta('<p style="' + F + 'margin:0 0 6px; font-weight:700">Töm kartan?</p><p style="' + F + 'margin:0 0 8px; font-size:13px; color:#4a5560">Allt du lagt till tas bort, och alla platser och byggnader som finns i dag läggs i <b>Att placera</b> överst i panelen. Där kan du placera ut dem igen, var och en en gång. Du kan ångra.</p>' +
+        '<label style="' + F + 'display:flex; gap:8px; align-items:flex-start; font-size:13.5px; margin:0 0 8px"><input type="checkbox" data-ts ' + (tomScen ? 'checked' : '') + ' style="margin-top:3px; accent-color:#a12a1f"> Ta också bort träd, stugor, husvagnar och tält som hör till grundkartan</label>' +
+        rad(atg('Töm kartan', 'data-a="tomja"', 'farafylld', 'tom') + atg('Avbryt', 'data-a="tomnej"')) + rad(atg('Återställ kartan som den var från början', 'data-a="original"')), 'background:#fdf1ef; border:1px solid #f0c3bc;');
+      const fokus = document.activeElement && panel.contains(document.activeElement) ? (document.activeElement.dataset.pf || (document.activeElement.dataset.un !== undefined ? 'un' : '')) : '';
+      panel.innerHTML = h;
+      if (fokus) { const el = panel.querySelector(fokus === 'un' ? '[data-un]' : '[data-pf="' + fokus + '"]'); if (el) { el.focus(); const n = el.value.length; try { el.setSelectionRange(n, n); } catch (er) {} } }
+    };
+    // redigera symbolens text utan att rita om panelen för varje tangent
+    panel.addEventListener('toggle', (e) => { if (e.target.dataset && e.target.dataset.symdet !== undefined) RED.oppenSym = e.target.open; }, true);
+    let textFore = false;
+    panel.addEventListener('focusin', (e) => { if (e.target.dataset.pf || e.target.dataset.un !== undefined) textFore = false; });
+    panel.addEventListener('input', (e) => {
+      const d = e.target.dataset;
+      if (d.pf || d.un !== undefined) {
+        if (!textFore) { fore(); textFore = true; }
+        const f = sel[0]; if (!f) return;
+        if (d.un !== undefined) { const u = TL[f.typ] && TL[f.typ][f.i]; if (u) { u.n = e.target.value; if (TL.nrVisa) rita(); } }
+        else { const s = f.typ === 'ikon' ? ikonSprite(f.id) : sprites.find((q) => q.userData.grupp === f.gid); if (!s) return; const id = s.userData.p.id, ny = TL.poi.nya.find((q) => q.id === id); if (ny) ny[d.pf] = e.target.value; else { TL.poi.andra[id] = TL.poi.andra[id] || {}; TL.poi.andra[id][d.pf] = e.target.value; } applPoi(); this.setState({ andrad: Date.now() }); }
+        lokalSpara(); return;
+      }
+      if (d.ts !== undefined) tomScen = e.target.checked;
+      if (d.ovt !== undefined) { ovTransp = +e.target.value; const sp = panel.querySelector('[data-ovtn]'); if (sp) sp.textContent = ovTransp + ' %'; ovUppdatera(); }
+      if (d.ovo !== undefined) { ovOvanpa = e.target.checked; ovUppdatera(); }
+      if (d.lb !== undefined) linBredd = +e.target.value;
+      if (d.tp !== undefined) pensel = +e.target.value;
+      if (d.td !== undefined) { tathet = +e.target.value; const sp = panel.querySelector('[data-tdn]'); if (sp) sp.textContent = TATN[tathet - 1]; }
+      if (d.ra !== undefined) { radAvst = +e.target.value; const sp = panel.querySelector('[data-ran]'); if (sp) sp.textContent = radAvst; ritaPre(); tipsTxt(); }
+    });
+    panel.addEventListener('focusout', (e) => { if (e.target.dataset.pf || e.target.dataset.un !== undefined) { textFore = false; this.spara(); setTimeout(() => { if (!panel.contains(document.activeElement) || !(document.activeElement.dataset.pf || document.activeElement.dataset.un !== undefined)) uppdatera(); }, 350); } });
+    panel.addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+      if (d.v) { setVerktyg(d.v); return; }
+      if (d.bg) { bygg = d.bg; spokBort(); if (verktyg !== 'bygg') setVerktyg('bygg'); else uppdatera(); return; }
+      if (d.sf) { stFarg = d.sf; spokBort(); uppdatera(); ritaPre(); return; }
+      if (d.rt) { radTyp = d.rt; radAvst = 0; ritaPre(); uppdatera(); return; }
+      if (d.nk) { nySymKat = d.nk; spokBort(); uppdatera(); return; }
+      if (d.ni) { nySymIkon = d.ni; uppdatera(); return; }
+      if (d.ot) { omrTyp = d.ot; uppdatera(); return; }
+      if (d.lt) { linTyp = d.lt; uppdatera(); return; }
+      if (d.tt) { tradTyp = d.tt; uppdatera(); return; }
+      if (d.us || d.uf) { andra(() => sel.forEach((f) => { const u = TL[f.typ] && TL[f.typ][f.i]; if (u && u.s) { if (d.us) u.s = d.us; if (d.uf) u.f = d.uf; } })); return; }
+      if (d.pk) { const f = sel[0], s = f && (f.typ === 'ikon' ? ikonSprite(f.id) : sprites.find((q) => q.userData.grupp === f.gid)); if (!s) return; const id = s.userData.p.id; andra(() => { const ny = TL.poi.nya.find((q) => q.id === id); if (ny) ny.kat = d.pk; else { TL.poi.andra[id] = TL.poi.andra[id] || {}; TL.poi.andra[id].kat = d.pk; } }); return; }
+      if (d.lg) { lagerVal = d.lg; spokBort(); if (verktyg !== 'lager') setVerktyg('lager'); else uppdatera(); return; }
+      if (d.ver) { oppnaVersion(d.ver); return; }
+      if (d.oj) { andra(() => { const U = TL.underlag, st = 1; if (d.oj === 'v') U.dx = +((U.dx || 0) - st).toFixed(2); else if (d.oj === 'h') U.dx = +((U.dx || 0) + st).toFixed(2); else if (d.oj === 'u') U.dz = +((U.dz || 0) - st).toFixed(2); else if (d.oj === 'n') U.dz = +((U.dz || 0) + st).toFixed(2); else if (d.oj === 'mindre') U.s = +((U.s || 1) * 0.99).toFixed(4); else if (d.oj === 'storre') U.s = +((U.s || 1) * 1.01).toFixed(4); else if (d.oj === 'rv') U.r = +((U.r || 0) + 0.005).toFixed(4); else if (d.oj === 'rh') U.r = +((U.r || 0) - 0.005).toFixed(4); else if (d.oj === 'noll') TL.underlag = { dx: 0, dz: 0, s: 1, r: 0 }; }); ovForm(); return; }
+      const a = d.a; if (!a) return;
+      if (a === 'klar') avsluta(); else if (a === 'avbryt') { punkter = []; ritaPre(); uppdatera(); }
+      else if (a === 'angra') RED.angra(); else if (a === 'gorom') RED.gorom();
+      else if (a === 'ovan') vaxlaOvan();
+      else if (a === 'orig') { RED.original = !RED.original; TG.visible = !RED.original; applLager(); rita(); uppdatera(); }
+      else if (a === 'mer') { visaMer = !visaMer; if (!visaMer) visaVersioner = null; uppdatera(); }
+      else if (a === 'bild') RED.bild();
+      else if (a === 'kopdata') { const txt = JSON.stringify({ lagen: this.lagen(), tillagg: TL }, null, 1); try { navigator.clipboard.writeText(txt).then(() => visaTips('Kartans data är kopierad.'), () => visaTips('Kunde inte kopiera.')); } catch (er) { visaTips('Kunde inte kopiera.'); } }
+      else if (a === 'versioner') hamtaVersioner();
+      else if (a === 'nr') andra(() => { TL.nrVisa = !TL.nrVisa; });
+      else if (a === 'hjalp') { visaHjalp = true; ritaHjalp(); }
+      else if (a === 'grupper') andra(() => { Object.keys(REG).forEach((g) => { const R = REG[g], S = R.start || { x: R.cx, z: R.cz, r: 0 }; this.placera(g, S.x, S.z, S.r); }); });
+      else if (a === 'ov') { ovVisa = !ovVisa; ovUppdatera(); uppdatera(); }
+      else if (a === 'ovjust') { ovJustera = !ovJustera; uppdatera(); }
+      else if (a === 'radvand') { RED.radVand = !RED.radVand; ritaPre(); uppdatera(); }
+      else if (a === 'radstd') { radAvst = 0; ritaPre(); uppdatera(); }
+      else if (a === 'ikonreset') andra(() => { TL.ikoner = {}; });
+      else if (a === 'lageralla') { andra(() => { TL.lager.slice().forEach((id) => { const it = itemFor(id); if (it && it.gid && REG[it.gid]) { const R = REG[it.gid]; this.placera(it.gid, R.cx, R.cz, 0); } delete TL.ikoner[id]; }); TL.lager = []; }); setVerktyg('valj'); }
+      else if (a === 'lokalja') { const dd = lokalErbjud; lokalErbjud = null; laddaIn(dd.lagen || {}, dd.tillagg || {}); }
+      else if (a === 'lokalnej') { lokalErbjud = null; try { window.localStorage.removeItem(LNYCKEL); } catch (er) {} uppdatera(); }
+      else if (a === 'tom') { visaTom = !visaTom; uppdatera(); }
+      else if (a === 'tomnej') { visaTom = false; uppdatera(); }
+      else if (a === 'tomja') { visaTom = false; visaMer = false; andra(() => { const poi = TL.poi, ul = TL.underlag; Object.assign(TL, tom()); TL.poi = poi; TL.underlag = ul; TL.lager = ITEMS.map((i) => i.id); TL.bas = tomScen ? { rensa: true } : {}; }); valj([]); lagerVal = TL.lager[0]; setVerktyg('lager'); }
+      else if (a === 'original') { visaTom = false; visaMer = false; andra(() => { Object.assign(TL, tom()); Object.keys(REG).forEach((g) => this.placera(g, REG[g].cx, REG[g].cz, 0)); }); valj([]); setVerktyg('valj'); }
+      else atgard(a);
+    });
+    const setVerktyg = (v) => { verktyg = v; this._verktyg = v; if (v === 'lager' && !lagerVal) lagerVal = TL.lager[0] || ''; punkter = []; RED.musPunkt = null; RED.radAntal = 0; spokBort(); spokGom(); hover = null; ritaPre(); if (v !== 'valj') { sel = []; ritaHandtag(); if (this.state.flyttVal) this.setState({ flyttVal: '', flyttNamn: '' }); } musNy = true; uppdatera(); };
+    RED.visa = (on) => {
+      if (!on) { punkter = []; ritaPre(); sel = []; ritaHandtag(); spokBort(); spokGom(); hover = null; visaHjalp = false; ritaHjalp(); if (ovanifran) vaxlaOvan(); }
+      ovUppdatera(); uppdatera();
+    };
+    RED.upd = () => {};
+    RED.rita = rita;
+    applPoi(); applIkoner(); applLager(); rita(); uppdatera();
+    // ===== slut på redigeringsverktyget =====
     // klick och hovring
     const ray = new T.Raycaster(), mus = new T.Vector2();
     let ned = null;
     const traff = (e) => { const b = cv.getBoundingClientRect(); mus.set(((e.clientX - b.left) / b.width) * 2 - 1, -((e.clientY - b.top) / b.height) * 2 + 1); ray.setFromCamera(mus, cam); const h = ray.intersectObjects(sprites.filter((s) => s.visible)); return h.length ? h[0].object : null; };
-    const grupper = () => Object.keys(REG).map((gid) => REG[gid].g);
+    const grupper = () => Object.keys(REG).filter((gid) => REG[gid].g.visible).map((gid) => REG[gid].g);
     const vilkenGrupp = (obj) => { while (obj) { const gid = Object.keys(REG).find((k) => REG[k].g === obj); if (gid) return gid; obj = obj.parent; } return null; };
     const golv = new T.Plane(new T.Vector3(0, 1, 0), 0), pkt = new T.Vector3();
     let drag = null;
     cv.addEventListener('pointerdown', (e) => {
-      if (!this._flytt || e.button === 2) return;
+      if (!this._flytt || e.button === 2 || this._red) return;
       const b = cv.getBoundingClientRect(); mus.set(((e.clientX - b.left) / b.width) * 2 - 1, -((e.clientY - b.top) / b.height) * 2 + 1); ray.setFromCamera(mus, cam);
       const h = ray.intersectObjects(grupper(), true); if (!h.length) return;
       const gid = vilkenGrupp(h[0].object); if (!gid) return;
@@ -518,7 +1370,7 @@
     cv.addEventListener('pointerup', (e) => { if (!drag || e.pointerId !== drag.id) return; e.stopImmediatePropagation(); drag = null; ned = null; this.spara(); }, { capture: true });
     cv.addEventListener('pointerdown', (e) => { ned = [e.clientX, e.clientY]; });
     cv.addEventListener('pointerup', (e) => { if (!ned || Math.hypot(e.clientX - ned[0], e.clientY - ned[1]) > 6) return; if (this._flytt) return; const s = traff(e); if (s) this.setState({ val: s.userData.p.id }); });
-    cv.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') cv.style.cursor = traff(e) ? 'pointer' : (e.buttons ? 'grabbing' : 'grab'); });
+    cv.addEventListener('pointermove', (e) => { if (this._spok) return; if (e.pointerType === 'mouse') cv.style.cursor = traff(e) ? 'pointer' : (e.buttons ? 'grabbing' : 'grab'); });
     // storlek
     const wrap = cv.parentNode;
     const storlek = () => { const w = wrap.clientWidth, h = wrap.clientHeight; if (!w || !h) return; r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
@@ -559,6 +1411,7 @@
         masar.forEach((q) => { const a = t * 0.25 + q.f; q.m.position.set(q.cx + Math.cos(a) * q.r, 24 + Math.sin(t * 0.7 + q.f) * 1.5, q.cz + Math.sin(a) * q.r); q.m.rotation.y = -a; q.m.scale.y = 1 + Math.sin(t * 6 + q.f) * 0.5; });
       } else rok.forEach((p) => { p.visible = false; });
       if (this._flytt && this.state.flyttVal && REG[this.state.flyttVal]) { const g2 = REG[this.state.flyttVal].g, rr = radie[this.state.flyttVal]; ringen.visible = true; ringen.position.set(g2.position.x, Math.max(H(g2.position.x, g2.position.z), 0.6) + 0.25, g2.position.z); ringen.scale.setScalar(rr * (1 + Math.sin(t * 3) * 0.03)); } else ringen.visible = false;
+      if (this._red) this._red.tick(t);
       ctl.update();
       // håll kartan inom ön: flytta tillbaka mittpunkten och kameran lika mycket
       const mx = Math.min(GRANS.x2, Math.max(GRANS.x1, ctl.target.x)), mz = Math.min(GRANS.z2, Math.max(GRANS.z1, ctl.target.z));
@@ -571,7 +1424,7 @@
     this._loop = loop;
     loop();
   }
-  flyttlage(on) { this._flytt = on; this.setState({ flytt: on, flyttVal: '', flyttNamn: '', val: '' }); }
+  flyttlage(on) { this._flytt = on; if (this._red) this._red.visa(on); this.setState({ flytt: on, flyttVal: '', flyttNamn: '', val: '' }); }
   vrid(grader) { const gid = this.state.flyttVal; if (!gid || !this._reg || !this._reg[gid]) return; const g = this._reg[gid].g; this.placera(gid, g.position.x, g.position.z, g.rotation.y + grader * Math.PI / 180); this.spara(); }
   aterstall(gid) { const R = this._reg && this._reg[gid]; if (!R) return; const B = R.start || { x: R.cx, z: R.cz, r: 0 }; this.placera(gid, B.x, B.z, B.r); this.spara(); }
   aterstallAlla() { if (!this._reg) return; Object.keys(this._reg).forEach((gid) => { const R = this._reg[gid]; const B = R.start || { x: R.cx, z: R.cz, r: 0 }; this.placera(gid, B.x, B.z, B.r); }); this.spara(); }
@@ -586,7 +1439,7 @@
     P.forEach((p) => {
       const v = val === p.id;
       pr[p.id] = v ? 'true' : 'false';
-      rs[p.id] = v ? 'background:#e1f0fb; font-weight:700' : 'background:transparent';
+      rs[p.id] = (v ? 'background:#e1f0fb; font-weight:700' : 'background:transparent') + (this.arDold && this.arDold(p.id) ? '; display:none' : '');
       valFn[p.id] = () => this.setState({ val: v ? '' : p.id });
     });
     const valt = P.find((p) => p.id === val);
@@ -602,11 +1455,12 @@
       pr, rs, val: valFn, chips, visKat, kort, harVal: !!valt, fel, ok: !fel,
       flytt: !!this.state.flytt, inteFlytt: !this.state.flytt, harFlyttVal: !!this.state.flyttVal, harFlyttValInte: !this.state.flyttVal, flyttNamn: this.state.flyttNamn || '',
       visaLagen: !!this.state.visaLagen, lagenTxt: this.state.visaLagen ? this.lagenText() : '',
-      flyttKnapp: this.state.flytt ? 'Klar' : 'Flytta objekt',
+      flyttKnapp: this.state.flytt ? 'Klar' : 'Redigera kartan',
       flyttPressed: this.state.flytt ? 'true' : 'false',
       togglaFlytt: () => this.flyttlage(!this.state.flytt),
       vridV: () => this.vrid(-15), vridH: () => this.vrid(15),
       aterstallVal: () => this.aterstall(this.state.flyttVal),
+      forradVal: () => { if (this._red && this.state.flyttVal) this._red.gruppTillForrad(this.state.flyttVal); },
       aterstallAllt: () => this.aterstallAlla(),
       visaLagenFn: () => this.setState({ visaLagen: !this.state.visaLagen, kopierat: false }),
       kopiera: () => { const txt = this.lagenText(); try { navigator.clipboard.writeText(txt).then(() => this.setState({ kopierat: true }), () => this.setState({ kopieraFel: true })); } catch (e) { this.setState({ kopieraFel: true }); } },
@@ -660,9 +1514,13 @@
       '<div class="k3d-chips" role="group" aria-label="Visa"></div>' +
       '<button type="button" class="k3d-lista-knapp" aria-expanded="false" aria-controls="k3d-lista">Lista</button>' +
       '<button type="button" class="k3d-stang" aria-label="Stäng kartan">' + ikon('stang', 22) + '</button>' +
+      (REDIGERA ? '<div class="k3d-redbar"><p class="k3d-redbar-rubrik">REDIGERAR KARTAN</p><p class="k3d-flytt-status" role="status" aria-live="polite"></p><span class="k3d-redbar-luft"></span>' +
+        (SPARA_URL ? '<button type="button" data-f="utkast" class="k3d-redbar-utkast" title="Sparas men syns bara för redaktörer">Spara utkast</button><button type="button" data-f="spara" class="k3d-flytt-spara" title="Sparas och syns för alla besökare">Publicera</button>' : '') + '<button type="button" data-f="klar" class="k3d-redbar-klar">Klar</button></div>' : '') +
     '</div>' +
     '<div class="k3d-kropp">' +
-      '<aside class="k3d-lista" id="k3d-lista" aria-label="Alla platser"></aside>' +
+      '<aside class="k3d-lista" id="k3d-lista" aria-label="Alla platser">' +
+        (REDIGERA ? '<div class="k3d-red-dock" data-red-dock></div>' : '') +
+      '</aside>' +
       '<div class="k3d-karta">' +
         '<canvas class="k3d-duk" role="img" aria-label="3D-karta över Dragsö. Använd listan för att välja en plats."></canvas>' +
         '<p class="k3d-tips"><span class="k3d-tips-dator">Dra för att flytta. Högerklicka och dra för att vrida. Scrolla för att zooma.</span><span class="k3d-tips-mobil">Dra för att flytta. Två fingrar vrider och zoomar.</span></p>' +
@@ -674,12 +1532,8 @@
           '<button type="button" data-k3d="hem" aria-label="Visa hela ön">' + ikon('hem', 20) + '</button>' +
         '</div>' +
         '<div class="k3d-kort" role="region" aria-live="polite" hidden></div>' +
-        (REDIGERA ? '<button type="button" class="k3d-flytt-knapp" aria-pressed="false">Flytta objekt</button>' +
-          '<div class="k3d-flytt" hidden><p class="k3d-flytt-rubrik">FLYTTLÄGE</p><p class="k3d-flytt-namn">Dra i ett objekt för att flytta det. Håll ned Shift och dra för att vrida, eller välj objektet och använd pilarna.</p>' +
-          '<div class="k3d-flytt-rad"><button type="button" data-f="v" aria-label="Vrid åt vänster">↺</button><button type="button" data-f="h" aria-label="Vrid åt höger">↻</button><button type="button" data-f="ater">Återställ</button></div>' +
-          '<div class="k3d-flytt-rad k3d-flytt-fot">' + (SPARA_URL ? '<button type="button" data-f="spara" class="k3d-flytt-spara">Spara</button>' : '') + '<button type="button" data-f="kopiera">Kopiera lägen</button><button type="button" data-f="alla">Återställ allt</button></div>' +
-          '<p class="k3d-flytt-status" role="status" aria-live="polite"></p>' +
-          '<textarea class="k3d-flytt-text" readonly aria-label="Lägen att kopiera" hidden></textarea></div>' : '') +
+        (REDIGERA ? '<button type="button" class="k3d-flytt-knapp" aria-pressed="false">Redigera kartan</button>' +
+          '' : '') +
       '</div>' +
     '</div>';
   document.body.appendChild(panel);
@@ -691,54 +1545,69 @@
   [['alla', 'Allt'], ['aktivitet', 'Aktiviteter och bad'], ['service', 'Service']].forEach(function (c) {
     var b = el('button', 'k3d-chip', c[1]); b.type = 'button'; b.dataset.kat = c[0]; chipsEl.appendChild(b);
   });
-  ['aktivitet', 'service'].forEach(function (k) {
-    var g = el('div', 'k3d-grupp'); g.dataset.kat = k;
-    g.appendChild(el('p', 'k3d-grupp-rubrik', KAT[k].toUpperCase()));
-    POI.filter(function (p) { return p.kat === k; }).forEach(function (p) {
-      var b = el('button', 'k3d-rad', '<span class="k3d-prick" style="background:' + FARG[k] + '">' + ikon(p.ikon, 16) + '</span><span>' + p.namn + '</span>');
-      b.type = 'button'; b.dataset.id = p.id; g.appendChild(b);
+  function aktuella() {
+    if (!komp || !komp.poi) return POI;
+    return komp.poi().map(function (q) { var b = POI.find(function (x) { return x.id === q.id; }) || {}; return Object.assign({}, b, q, { url: q.url ? q.url : (b.url || ''), lank: q.lank || b.lank || 'Läs mer', text: q.text != null ? q.text : (b.text || '') }); });
+  }
+  var listVer = '';
+  function byggLista() {
+    var ver = komp && komp.poiVersion ? komp.poiVersion() : '0'; if (ver === listVer) return; listVer = ver;
+    listaEl.querySelectorAll('.k3d-grupp').forEach(function (g) { g.remove(); });
+    var lista = aktuella();
+    ['aktivitet', 'service'].forEach(function (k) {
+      var g = el('div', 'k3d-grupp'); g.dataset.kat = k;
+      g.appendChild(el('p', 'k3d-grupp-rubrik', KAT[k].toUpperCase()));
+      lista.filter(function (p) { return p.kat === k; }).forEach(function (p) {
+        var b = el('button', 'k3d-rad', '<span class="k3d-prick" style="background:' + FARG[k] + '">' + ikon(p.ikon, 16) + '</span><span>' + String(p.namn).replace(/</g, '&lt;') + '</span>');
+        b.type = 'button'; b.dataset.id = p.id; g.appendChild(b);
+      });
+      listaEl.appendChild(g);
     });
-    listaEl.appendChild(g);
-  });
+  }
+  byggLista();
 
   var komp = null, tillstand = { val: '', kat: 'alla' }, oppen = false, senastFokus = null, laddning = null;
 
   function rita() {
     chipsEl.querySelectorAll('.k3d-chip').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.kat === tillstand.kat ? 'true' : 'false'); });
+    byggLista();
     listaEl.querySelectorAll('.k3d-grupp').forEach(function (g) { g.hidden = !(tillstand.kat === 'alla' || g.dataset.kat === tillstand.kat); });
-    listaEl.querySelectorAll('.k3d-rad').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.id === tillstand.val ? 'true' : 'false'); });
-    var p = POI.find(function (q) { return q.id === tillstand.val; });
+    listaEl.querySelectorAll('.k3d-rad').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.id === tillstand.val ? 'true' : 'false'); b.hidden = !!(komp && komp.arDold && komp.arDold(b.dataset.id)); });
+    var p = aktuella().find(function (q) { return q.id === tillstand.val; });
     if (!p) { kortEl.hidden = true; kortEl.innerHTML = ''; return; }
     kortEl.innerHTML =
       '<div class="k3d-kort-topp"><div><p class="k3d-kort-kat" style="color:' + (p.kat === 'aktivitet' ? '#0270b8' : '#035a92') + '">' + KAT[p.kat].toUpperCase() + '</p><h3>' + p.namn + '</h3></div>' +
       '<button type="button" class="k3d-kort-stang" aria-label="Stäng">' + ikon('stang', 18) + '</button></div>' +
-      '<p class="k3d-kort-text">' + p.text + '</p>' +
+      '<p class="k3d-kort-text">' + String(p.text || '').replace(/</g, '&lt;') + '</p>' +
       (p.url ? '<a class="k3d-kort-lank" href="' + p.url + '">' + p.lank + '</a>' : '');
     kortEl.hidden = false;
   }
   function satt(s) {
     if (s.kat && s.kat !== tillstand.kat) {
-      var p = POI.find(function (q) { return q.id === tillstand.val; });
+      var p = aktuella().find(function (q) { return q.id === tillstand.val; });
       if (p && s.kat !== 'alla' && p.kat !== s.kat) s.val = '';
     }
     Object.assign(tillstand, s);
     if (komp) komp.setState(Object.assign({}, tillstand)); else rita();
   }
 
+  var UTKAST = REDIGERA && CFG.utkast && typeof CFG.utkast === 'object' && (CFG.utkast.lagen || CFG.utkast.tillagg) ? CFG.utkast : null;
+  var START = UTKAST ? { lagen: UTKAST.lagen || {}, tillagg: UTKAST.tillagg || {} } : { lagen: (CFG.lagen && typeof CFG.lagen === 'object') ? CFG.lagen : undefined, tillagg: (CFG.tillagg && typeof CFG.tillagg === 'object') ? CFG.tillagg : undefined };
   function starta() {
     if (laddning) return laddning;
     laddning = (window.THREE && window.THREE.OrbitControls ? Promise.resolve() :
       laddaSkript(BAS + 'vendor/three.min.js').then(function () { return laddaSkript(BAS + 'vendor/OrbitControls.js'); }))
       .then(function () {
-        komp = new Component({ mobil: window.matchMedia('(max-width: 899px)').matches, paSajt: true, lagen: (CFG.lagen && typeof CFG.lagen === 'object') ? CFG.lagen : undefined });
+        komp = new Component({ mobil: window.matchMedia('(max-width: 899px)').matches, paSajt: true, underlagUrl: CFG.underlag === false ? '' : BAS + (typeof CFG.underlag === 'string' ? CFG.underlag : 'karta3d-underlag.jpg'), lagen: START.lagen, tillagg: START.tillagg, redigera: REDIGERA, sparaUrl: REDIGERA ? SPARA_URL : '' });
         komp.state = { val: tillstand.val, kat: tillstand.kat, fel: false };
         komp.onState = function (st) {
           tillstand.val = st.val; tillstand.kat = st.kat;
-          if (REDIGERA) { visaStatus(); var fn = $('.k3d-flytt-namn'); if (fn) fn.innerHTML = st.flyttVal ? '<b>' + st.flyttNamn + '</b>' : 'Dra i ett objekt för att flytta det. Håll ned Shift och dra för att vrida, eller välj objektet och använd pilarna.'; var rad = panel.querySelector('.k3d-flytt-rad'); if (rad) rad.hidden = !st.flyttVal; }
+          if (REDIGERA) { visaStatus(); var fn = null; if (fn) fn.innerHTML = st.flyttVal ? '<b>' + st.flyttNamn + '</b>' : 'Byggnaderna som redan finns i kartan flyttar du genom att dra i dem. Shift och dra vrider.'; var rad = panel.querySelector('.k3d-flytt-rad'); if (rad) rad.hidden = !st.flyttVal; }
           if (st.fel) { $('.k3d-fel').hidden = false; }
           rita();
         };
         komp.starta(duk);
+        rita();
         $('.k3d-laddar').hidden = true;
         if (komp.state.fel) $('.k3d-fel').hidden = false;
       })
@@ -746,23 +1615,23 @@
     return laddning;
   }
 
-  var sparStatus = '', sparFel = false, sparar = false;
+  var sparStatus = '', sparFel = false, sparar = false, harUtkast = !!UTKAST;
   function osparat() { return !!(REDIGERA && komp && komp.arOsparat && komp.arOsparat()); }
   function visaStatus() {
     var s = $('.k3d-flytt-status'); if (!s) return;
-    var txt = sparar ? 'Sparar …' : (sparFel ? sparStatus : (osparat() ? 'Osparade ändringar' : sparStatus));
+    var txt = sparar ? 'Sparar …' : (sparFel ? sparStatus : (osparat() ? 'Osparade ändringar' : (sparStatus || (harUtkast ? 'Du redigerar ett opublicerat utkast' : ''))));
     s.textContent = txt; s.classList.toggle('k3d-flytt-fel', !!sparFel && !sparar);
-    var b = panel.querySelector('.k3d-flytt-spara'); if (b) b.disabled = sparar;
+    var b = panel.querySelector('.k3d-flytt-spara'); if (b) b.disabled = sparar || (!osparat() && !harUtkast); var bu = panel.querySelector('.k3d-redbar-utkast'); if (bu) bu.disabled = sparar || !osparat();
   }
-  function sparaLagen() {
+  function sparaLagen(status) {
     if (!komp || !SPARA_URL || sparar) return;
     sparar = true; sparFel = false; visaStatus();
-    var lagen = komp.lagen();
-    fetch(SPARA_URL, { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': CFG.csrf || '' }, body: JSON.stringify({ lagen: lagen }) })
+    var lagen = komp.lagen(), tillagg = komp.tillagg ? komp.tillagg() : undefined;
+    fetch(SPARA_URL, { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': CFG.csrf || '' }, body: JSON.stringify({ lagen: lagen, tillagg: tillagg, status: status || 'publicerad' }) })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { r: r, d: d }; }); })
       .then(function (x) {
         sparar = false;
-        if (x.r.ok && x.d && x.d.ok) { komp.markeraSparat(); sparFel = false; sparStatus = 'Sparat'; }
+        if (x.r.ok && x.d && x.d.ok) { komp.markeraSparat(); sparFel = false; sparStatus = status === 'utkast' ? 'Utkast sparat (syns inte för besökare)' : 'Publicerat'; harUtkast = status === 'utkast'; }
         else { sparFel = true; sparStatus = (x.d && x.d.error) ? String(x.d.error) : 'Kunde inte spara (fel ' + x.r.status + ').'; }
         visaStatus();
       })
@@ -823,14 +1692,12 @@
     else if (!e.shiftKey && document.activeElement === sista) { e.preventDefault(); forsta.focus(); }
   });
   if (REDIGERA) {
-    var fk = $('.k3d-flytt-knapp'), fp = $('.k3d-flytt'), ft = $('.k3d-flytt-text');
-    fk.addEventListener('click', function () { if (!komp) return; var on = !komp._flytt; komp.flyttlage(on); fk.setAttribute('aria-pressed', on ? 'true' : 'false'); fk.textContent = on ? 'Klar' : 'Flytta objekt'; fp.hidden = !on; panel.querySelector('.k3d-flytt-rad').hidden = true; });
-    fp.addEventListener('click', function (e) {
+    var fk = $('.k3d-flytt-knapp');
+    var vaxla = function (on) { if (!komp) return; panel.classList.toggle('k3d-redigerar', on); if (on) { panel.classList.remove('k3d-visa-lista'); } komp.flyttlage(on); fk.setAttribute('aria-pressed', on ? 'true' : 'false'); visaStatus(); (on ? panel.querySelector('.k3d-redbar-klar') : fk).focus(); };
+    fk.addEventListener('click', function () { vaxla(!komp._flytt); });
+    panel.querySelector('.k3d-redbar').addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b || !komp) return; var f = b.dataset.f;
-      if (f === 'v' || f === 'h' || f === 'ater' || f === 'alla') { sparStatus = ''; sparFel = false; }
-      if (f === 'v') komp.vrid(-15); else if (f === 'h') komp.vrid(15); else if (f === 'ater') komp.aterstall(komp.state.flyttVal); else if (f === 'alla') komp.aterstallAlla();
-      else if (f === 'spara') sparaLagen();
-      else if (f === 'kopiera') { var txt = komp.lagenText(); ft.value = txt; ft.hidden = false; ft.select(); try { navigator.clipboard.writeText(txt).then(function () { b.textContent = 'Kopierat'; }, function () { b.textContent = 'Markera och kopiera'; }); } catch (er) {} }
+      if (f === 'spara') sparaLagen('publicerad'); else if (f === 'utkast') sparaLagen('utkast'); else if (f === 'klar') vaxla(false);
     });
   }
   window.addEventListener('popstate', function () { if (oppen && location.hash !== '#karta') stang(true); else if (!oppen && location.hash === '#karta') oppna(false); });

@@ -205,7 +205,7 @@ till one.com i stället för att skripten körs om på gamla innehållet. Alla r
    - `data/` (site*.json, site*.js, languages.*, sidor.json)
    - `cms/storage/`: `i18n/`, `bilder.json`, `nytt.json`, `history/` (CMS:ets versioner) och `users.json` (följer med som den är:
      kontona mattias och andreas, samma lösenord som på testsidan)
-     och `karta3d.json` (lägena i 3D-kartan, om testet med 3D-kartan blir kvar)
+     och `karta3d.json` + `karta3d-historik.json` (3D-kartan, om testet blir kvar)
    - `uploads/` (bilder Andreas laddat upp i CMS:et)
    - **Inte:** `cms/storage/flytt/`, `sok/`, `lediga/` (cache), `statistik/` (testsidans besök), `formular/` (testinskick),
      `thumbs/`, `login-attempts.json`, `formular-nyckel.txt`, låsfiler.
@@ -269,7 +269,7 @@ Läget 2026-12-05 kväll (sparat på Mattias begäran):
   rader, Hitta hit (in-/utcheckning från Öppettider, mindre luft), stugkorten i sidled i mobilen, fasta Boka-raden dold med vald
   plats, Andreas svar på /flytt inlagda, Restaurang och butik med Beach Loungen, QR-koden /hyr (`design/qr/`, skicka till
   Andreas; skanna innan tryck), 3D-kartan version 4 med fliken på Upplev.
-- 3D-kartan: flyttläget och Spara som inloggad är inte provade med version 4. Prototypens fem lägen ligger på testsidan.
+- 3D-kartan: version 5 provad lokalt (besökare, utkast, publicera, historik). Prototypens fem lägen ligger på testsidan.
 - Att bygga sen: modulen för uthyrningen (Idéer till senare). QR-koderna efter sammanslagningarna.
 - Obesvarat från tidigare: ändringar på stugkortens bilder. ("Utcheckning från": Andreas ändrar själv i Öppettider.)
 - 106 platser saknar läge på kartan (aldrig bokningsbara på nätet, inte heller vid midsommar 2027). Placeras för hand i CMS:et
@@ -629,3 +629,7 @@ pekas om. Efteråt: `tools/flyttlista.py --fran-json` (KEEP/QR/ERSATT), `tools/o
 - 2026-12-05: 3D-kartan version 4 från Claude Design (prototypen med färre träd) i `assets/karta3d/`. Fliken ligger nu på Upplev
   (aktiviteter.php), inte på startsidan. Testsidans lägen från kartdataversionen sparade i `design/karta3d-underlag/lagen-kartdata.json`;
   prototypens fem lägen (`design/karta3d-gammal/karta3d.json`) tillbaka i `cms/storage/karta3d.json`.
+- 2026-12-06: 3D-kartan version 5 (strandlinjen efter områdeskartan 2026v1, redigeringsverktyg: bygg, rad, område, linjer, träd,
+  symboler, underlag). api/karta3d.php: utkast och publicera, historik (50, `cms/storage/karta3d-historik.json`), GET ?historik
+  och ?version; tillagg tvättas (< > bort, kat aktivitet/service, url bara / eller https), eftersom kortet skriver namnet som
+  HTML. Vid bytet: flytta också karta3d-historik.json om den finns.

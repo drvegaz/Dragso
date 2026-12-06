@@ -72,7 +72,7 @@ html.k3d-las .k3d-flik { visibility: hidden; }
 
 .k3d-kropp { flex: 1; min-height: 0; display: flex; }
 .k3d-lista {
-  flex: 0 0 320px; overflow-y: auto; background: #fff; border-right: 1px solid var(--k3d-linje);
+  flex: 0 0 320px; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; min-height: 0; background: #fff; border-right: 1px solid var(--k3d-linje);
   padding: 8px 16px 24px;
 }
 .k3d-grupp-rubrik { margin: 16px 0 6px; font: 500 12px/1.2 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: .1em; color: var(--k3d-dampad); }
@@ -126,13 +126,12 @@ html.k3d-las .k3d-flik { visibility: hidden; }
 
 /* Flyttläge (bara med ?redigera i adressen) */
 .k3d-flytt-knapp { position: absolute; left: 16px; bottom: 16px; z-index: 7; min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: #01243d; color: #fff; font: 700 15px/1 'Figtree', system-ui, sans-serif; cursor: pointer; box-shadow: 0 3px 10px rgba(1, 36, 61, .25); }
-.k3d-flytt { position: absolute; left: 16px; bottom: 72px; z-index: 7; width: min(340px, calc(100% - 32px)); background: #fff; border-radius: 12px; padding: 14px 16px; box-shadow: 0 10px 30px rgba(1, 36, 61, .22); font-size: 15px; }
+.k3d-flytt { display: none; margin: 0 0 4px; padding: 12px 14px; border-radius: 10px; background: #f3f8fc; font-size: 14px; }
 .k3d-flytt[hidden], .k3d-flytt-rad[hidden], .k3d-flytt-text[hidden] { display: none; }
 .k3d-flytt-rubrik { margin: 0 0 8px; font: 500 12px/1.2 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: .1em; color: #b35a12 !important; }
 .k3d-flytt-namn { margin: 0 0 10px; color: #3f4448; }
 .k3d-flytt-rad { display: flex; gap: 8px; flex-wrap: wrap; }
 .k3d-flytt-rad button { min-height: 44px; min-width: 44px; padding: 0 12px; border: 0; border-radius: 8px; background: #e1f0fb; color: var(--k3d-morkbla); font: 700 16px/1 'Figtree', system-ui, sans-serif; cursor: pointer; }
-.k3d-flytt-fot { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--k3d-linje); }
 .k3d-flytt-fot button { font-size: 14px; background: #f3f8fc; }
 .k3d-flytt-fot .k3d-flytt-spara { background: var(--k3d-boka); color: #fff; }
 .k3d-flytt-fot .k3d-flytt-spara:hover { background: var(--k3d-morkbla); }
@@ -168,9 +167,42 @@ html.k3d-las .k3d-flik { visibility: hidden; }
   .k3d-verktyg { right: 12px; bottom: auto; top: 50px; }
   .k3d-kort { left: 12px; right: 12px; top: auto; bottom: 12px; width: auto; max-width: none; border-radius: 14px; }
   .k3d-flytt-knapp { bottom: auto; top: 50px; left: 12px; }
-  .k3d-flytt { bottom: auto; top: 104px; left: 12px; }
+  .k3d-panel.k3d-redigerar .k3d-lista { transform: translateY(0); max-height: 48%; }
+  .k3d-redbar { gap: 6px; }
+  .k3d-redbar button { min-height: 38px; padding: 0 10px; font-size: 13px; }
+  .k3d-redbar-rubrik { flex-basis: 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .k3d-panel, .k3d-lista, .k3d-flik { transition: none; }
 }
+
+/* Redigeringsläge: huvudet blir en smal list och verktygen tar listans plats */
+.k3d-topp { transition: padding .25s ease; }
+.k3d-redbar { display: none; }
+.k3d-panel.k3d-redigerar .k3d-titel, .k3d-panel.k3d-redigerar .k3d-chips, .k3d-panel.k3d-redigerar .k3d-lista-knapp, .k3d-panel.k3d-redigerar .k3d-stang { display: none; }
+.k3d-panel.k3d-redigerar .k3d-topp { padding-top: 8px; padding-bottom: 8px; }
+.k3d-panel.k3d-redigerar .k3d-redbar { display: flex; flex: 1; align-items: center; gap: 8px; flex-wrap: wrap; animation: k3d-ned .25s ease; }
+@keyframes k3d-ned { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+.k3d-redbar-rubrik { margin: 0; font: 500 12px/1.2 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: .1em; color: #b35a12 !important; }
+.k3d-redbar .k3d-flytt-status { margin: 0; font-size: 14px; }
+.k3d-redbar-luft { flex: 1; }
+.k3d-redbar button { min-height: 40px; padding: 0 14px; border: 0; border-radius: 8px; background: #f3f8fc; color: var(--k3d-morkbla); font: 700 14px/1 'Figtree', system-ui, sans-serif; cursor: pointer; }
+.k3d-redbar .k3d-flytt-spara { background: var(--k3d-boka); color: #fff; }
+.k3d-redbar .k3d-flytt-spara:hover { background: var(--k3d-morkbla); }
+.k3d-redbar .k3d-flytt-spara:disabled { opacity: .5; cursor: default; }
+.k3d-redbar .k3d-redbar-klar { background: #01243d; color: #fff; }
+.k3d-panel.k3d-redigerar .k3d-grupp { display: none; }
+.k3d-panel.k3d-redigerar .k3d-flytt { display: block; }
+.k3d-panel.k3d-redigerar .k3d-flytt-knapp { display: none; }
+.k3d-panel.k3d-redigerar .k3d-kort { display: none; }
+.k3d-red-dock { display: none; }
+.k3d-panel.k3d-redigerar .k3d-red-dock { display: block; }
+.k3d-flytt .k3d-flytt-namn { margin: 0 0 6px; }
+.k3d-flytt .k3d-flytt-rad button { min-height: 38px; font-size: 15px; }
+.k3d-flytt .k3d-flytt-rad .k3d-flytt-forrad { background: #fbe3e0; color: #a12a1f; font-size: 14px; }
+.k3d-rad[hidden] { display: none; }
+
+.k3d-redbar .k3d-redbar-utkast { background: #eef5fb; color: var(--k3d-morkbla); }
+.k3d-redbar .k3d-redbar-utkast:disabled { opacity: .5; cursor: default; }
+@media (max-width: 899px) { .k3d-flytt-knapp { display: none !important; } }
