@@ -675,3 +675,5 @@ pekas om. Efteråt: `tools/flyttlista.py --fran-json` (KEEP/QR/ERSATT), `tools/o
   (belopp i alla skrivsätt, telefonnummer), samma rad på flera sidor som en grupp, "annat sammanhang", text som inte syns
   (sidkartan från sprak) dold. Ersätt → utkastet, Ångra; siffror i en/de när svenskan publiceras (after_save). Dragsö:
   `search_skip` (sammanslagna och borttagna sidor), `search_note`, `search_edit` i modulen aktiviteter.
+- 2026-12-06: 3D-kartan version 16: Beach lounge vid stranden (grupp `beachlounge`), tält- och husvagnsytor delas in i platser
+  (`omr[].v` = typ av platser), parkeringarna är ytor (`tillagg.pk`). Servern oförändrad. Mobilfliken lagd på igen.

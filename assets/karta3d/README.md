@@ -72,7 +72,7 @@ window.DragsoKarta3D = {
 - Försöker man stänga kartan eller lämna sidan med osparade ändringar kommer en varning.
 - Utan `window.DragsoKarta3D`, till exempel i `demo.html`, fungerar kartan som vanligt utan redigeringsläge.
 
-Gruppernas namn: `minigolf`, `lekplatsen`, `lekostra`, `fotboll`, `jacuzzi`, `torn`, `troll`, `bastuflotte`, `baten`, `uthyrning`, `lekplats2`, `pentre`, `pvastra`, `ptalt`
+Gruppernas namn: `minigolf`, `lekplatsen`, `lekostra`, `fotboll`, `jacuzzi`, `torn`, `troll`, `bastuflotte`, `baten`, `uthyrning`, `lekplats2`, `beachlounge`
 
 Träd, husvagnar och tält som hamnar under ett flyttat objekt göms automatiskt.
 
@@ -99,13 +99,15 @@ En av prototypens byggnader kan tas bort **för gott**: markera den och tryck p�
 
 **Att placera** visas överst efter **Töm kartan**: alla fasta platser och byggnader med sina ikoner, var och en kan placeras en gång. **Lägg tillbaka allt** återställer dem.
 
+**Ytor med innehåll**: Tältplatser och husvagnsplatser delas automatiskt in i platser, med gräsrutor för tält och grusplattor med elstolpe för husvagnar. Under **Typ av platser** i Markerat väljer man vad som står på dem. För tältplatser finns blandade tält, familjetält eller bara platser, och för husvagnsplatser blandat, husvagnar, husbilar eller bara platser. Gräsytor får gräs och några blommor, och häcken är rundad. Parkeringarna är vanliga ytor med rutor och bilar, så de kan ändras med hörnen, flyttas och tas bort. De tre parkeringar som fanns som byggnader läggs in som ytor första gången (`tillagg.pk`).
+
 **Underlag**: den ritade områdeskartan som genomskinligt lager med reglage för transparens. **Justera läge** flyttar, skalar och vrider underlaget så att det passar marken. Justeringen sparas.
 
 Längst ner: **Ångra**, **Gör om**, **Ovanifrån** och **Visa original**. Menyn **Mer** har **Spara bild**, **Kopiera data**, **Tidigare versioner**, **Visa/Dölj nummer**, **Återställ alla symboler**, **Återställ byggnadernas lägen**, **Kortkommandon** och **Töm kartan**.
 
 ### Egna modeller
 
-Grundkartan har inga av prototypens servicebyggnader längre (receptionen, restaurangen, servicehusen, tömningsplatserna, laddplatsen och bryggan). Deras symboler står kvar där de stod. Byggnaderna för bad och aktiviteter är utbytta mot de egna modellerna på samma plats och med samma symbol: minigolf, lekplatsen (lekplats med torn), lekplatsen vid Östra stranden (lekplats i trä), jacuzzin (bubbelpool), trollet, fotbollsplanen, utsiktstornet, bastuflotten och skärgårdsbåten. Kajakuthyrningen och lekplatsen vid Sandstranden har fått nya byggnader (kajakställ och lekplats i trä). Gruppnamnen för dem i `lagen` är `uthyrning` och `lekplats2`.
+Grundkartan har inga av prototypens servicebyggnader längre (receptionen, restaurangen, servicehusen, tömningsplatserna, laddplatsen och bryggan). Deras symboler står kvar där de stod. Byggnaderna för bad och aktiviteter är utbytta mot de egna modellerna på samma plats och med samma symbol: minigolf, lekplatsen (lekplats med torn), lekplatsen vid Östra stranden (lekplats i trä), jacuzzin (bubbelpool), trollet, fotbollsplanen, utsiktstornet, bastuflotten och skärgårdsbåten. Kajakuthyrningen och lekplatsen vid Sandstranden har fått nya byggnader (kajakställ och lekplats i trä), och vid stranden finns Beach lounge: sandyta med repstaket, silvrig husvagn där de säljer öl och glass, kylboxar, solsegel, picknickbord och lastpallssoffor med kuddar. Gruppnamnen i `lagen` är `uthyrning`, `lekplats2` och `beachlounge`.
 
 Alla objekt i **Bygg** är ritade direkt i koden, i samma stil som Andreas modell: stugorna (tre storlekar plus stuga fyrbädd, stuga vid infarten, stor stuga vid infarten och stuga Rovfåglarna), receptionen, kiosken, servicehusen, Bodils hus, lekplatserna, minigolfen, dansbanan, bubbelpoolen, trollen, tälten, fordonen, kanoten, parasollet och flaggstången. Flera av dem rör sig: bastun, grillkåtan och grillplatsen ryker, gungorna och ringarna gungar, väderkvarnen på minigolfen snurrar, flaggan vajar, bubbelpoolen bubblar, trollen andas och roddbåten och kanoten guppar när de ligger i vattnet. Med inställningen "minska rörelse" i operativsystemet står allt still. Inga separata modellfiler behövs. Föremål som sparats med de tidigare modellfilerna (`"t": "m:<id>"`) ritas automatiskt med motsvarande egen modell. Mappen `assets/karta3d/objekt/` används inte längre och kan tas bort.
 
@@ -150,7 +152,7 @@ Alla objekt i **Bygg** är ritade direkt i koden, i samma stil som Andreas model
 }
 ```
 
-`lager` är platserna i **Att placera** (symbolens id, eller `g:` och gruppens namn). `bas.rensa` döljer grundkartans träd, stugrader och småsaker. Stugor och föremål kan ha `k` (storlek, 1 = 100 %) och `namn`. `gnamn` är egna namn på prototypens byggnader och `borttagna` är byggnader som tagits bort för gott. `poi.andra` ändrar befintliga symboler, `poi.nya` är nya symboler. Äldre `tillagg` med `"v": 1` läses som vanligt.
+`lager` är platserna i **Att placera** (symbolens id, eller `g:` och gruppens namn). `bas.rensa` döljer grundkartans träd, stugrader och småsaker. Stugor och föremål kan ha `k` (storlek, 1 = 100 %) och `namn`. `omr[].v` är typ av platser för tält- och husvagnsytor. `gnamn` är egna namn på prototypens byggnader och `borttagna` är byggnader som tagits bort för gott. `poi.andra` ändrar befintliga symboler, `poi.nya` är nya symboler. Äldre `tillagg` med `"v": 1` läses som vanligt.
 
 Nya och omdöpta symboler syns i listan på sajten. I Claude Design-prototypen är listan statisk.
 
