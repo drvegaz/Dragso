@@ -682,3 +682,6 @@ pekas om. Efteråt: `tools/flyttlista.py --fran-json` (KEEP/QR/ERSATT), `tools/o
   språk i `cms/storage/sidsok/`, sidkartan från CMS:et, synonymer och snabbsvar i `includes/sok-sprak.php`). Sökorden i
   CMS:et under Mer → Sökord (`cms/site/modules/sokord`). Integritet: stycket om sökrutan (`tools/arkiv/sokord-integritet-in.php`).
   Klasserna heter `sidsok-*` (Lediga platser använder redan `sok-*`). Vid bytet: `cms/storage/sidsok/` följer inte med (byggs om).
+- 2026-12-06: Områdeskartan utan de vita rutorna Trampbåtar och Havskajak (vattnet ifyllt, `tools/arkiv/karta-utan-rutor.py`,
+  originalet i git). Kartbilden får ?v= (filens tid) i `dr_karta()`, så att en ny bild syns direkt. Byter Andreas kartbild i
+  CMS:et (modulen karta) gäller samma sak för hans bild.

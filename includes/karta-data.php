@@ -31,6 +31,7 @@ function dr_karta(): array {
       'anim' => $pt['anim'] ?? null, 'vatten' => $pt['vatten'] ?? null, 'namn' => $pt['namn'], 'text' => $pt['text'],
       'href' => !empty($pt['sida']) ? dr_url($pt['sida']) : null];
   }
-  return $k = ['bild' => '/' . ltrim($bild, '/'), 'w' => $size[0], 'h' => $size[1], 'punkter' => $ut, 'platser' => $platser,
+  // ?v= (filens ändringstid): en ny kartbild syns direkt, utan att webbläsaren visar den gamla ur sin cache.
+  return $k = ['bild' => '/' . ltrim($bild, '/') . '?v=' . (int)@filemtime(__DIR__ . '/../' . ltrim($bild, '/')), 'w' => $size[0], 'h' => $size[1], 'punkter' => $ut, 'platser' => $platser,
     'flikar' => $L['flikar'], 'texter' => $L['texter'][$lang] ?? $L['texter']['en']];
 }
