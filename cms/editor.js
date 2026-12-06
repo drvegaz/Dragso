@@ -1795,7 +1795,11 @@
   // Andra sidor på samma webbplats öppnas i redigeringsläget, så att man kan fortsätta ändra där.
   function followLink(a) {
     const url = new URL(a.getAttribute('href'), location.href);
-    if (url.origin === location.origin && !/[?&]edit\b/.test(url.search) && /(\/|\.php|\.html?)$/.test(url.pathname))
+    // Sidor: adresser som slutar på /, .php eller .html, eller utan filändelse (/boende, 1.29.1). Filer (.pdf, .jpg) och
+    // CMS:ets egna sidor (/cms/) öppnas som de är.
+    const last = url.pathname.split('/').pop();
+    if (url.origin === location.origin && !/[?&]edit\b/.test(url.search) && !/\/cms\//.test(url.pathname)
+      && (/(\/|\.php|\.html?)$/.test(url.pathname) || !last.includes('.')))
       url.search += (url.search ? '&' : '?') + 'edit';
     if (a.target === '_blank') open(url.href, '_blank', 'noopener');
     else location.href = url.href;

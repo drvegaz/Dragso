@@ -1,5 +1,12 @@
 [
   {
+    "version": "1.29.1",
+    "date": "6 december 2026",
+    "items": [
+      "<strong>Alt+klick på en länk i menyn</strong> öppnar sidan i redigeringsläget, så att du kan fortsätta ändra där."
+    ]
+  },
+  {
     "version": "1.29",
     "date": "6 december 2026",
     "items": [
