@@ -2624,3 +2624,83 @@ html.k3d-las .cms-bar, html.k3d-las .cms-pop, html.k3d-las .cms-toast { display:
 .band + .hitta-vidare { padding-top: 0; }
 .hitta-vidare h2 { margin: 0 0 20px; }
 .hitta-vidare + .sida-fragor { padding-top: 8px; }
+
+/* ---------- Sök på sajten (includes/sidsok.php, assets/js/sok.js, sok.php; Mattias 2026-12-06) ---------- */
+/* Sökknappen i sidhuvudet: rund och vit som Boka, före språken och Boka (i mobilen före kartknappen och Boka). */
+.sidsok-knapp { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 50%; background: var(--head-boka-bg); color: var(--head-boka-ink); }
+.sidsok-knapp:hover { background: #e6f4fd; }
+@media (max-width: 920px) { .sidsok-knapp { width: 40px; height: 40px; } }
+.sidsok-oppen, .sidsok-oppen body { overflow: hidden; }
+.sidsok-lager { position: fixed; inset: 0; z-index: 9600; background: rgba(1, 36, 61, .62); opacity: 0; transition: opacity .15s; }
+.sidsok-lager.synlig { opacity: 1; }
+.sidsok-ruta { position: absolute; top: 88px; left: 50%; transform: translateX(-50%); width: min(940px, calc(100% - 32px)); max-height: calc(100dvh - 120px);
+  display: flex; flex-direction: column; background: var(--paper); color: var(--ink); border-radius: var(--r-lg); box-shadow: 0 20px 50px rgba(5, 12, 25, .35); overflow: hidden; }
+.sidsok-topp { display: flex; align-items: center; gap: 14px; padding: 16px 20px; border-bottom: 1px solid var(--line); }
+.sidsok-lupp { color: var(--hav); display: grid; }
+.sidsok-falt { flex: 1 1 0; width: auto; min-width: 0; border: 0; background: transparent; color: var(--ink); font: 400 1.35rem var(--f-body); padding: 6px 0; }
+.sidsok-falt:focus { outline: none; }
+.sidsok-falt::-webkit-search-cancel-button { display: none; }
+.sidsok-stang { order: 3; flex: none; height: 36px; padding: 0 12px; border: 1px solid var(--line); background: var(--paper); color: var(--muted); border-radius: var(--r); cursor: pointer;
+  font: 500 12.5px var(--f-data); letter-spacing: .08em; display: inline-flex; align-items: center; }
+.sidsok-stang svg { display: none; }
+.sidsok-innehall { padding: 18px 20px 20px; overflow: auto; display: flex; flex-direction: column; gap: 12px; }
+.sidsok-innehall > .eyebrow, .sidsok-forslag .eyebrow { margin: 6px 0 0; font-size: 0.78rem; }
+.sidsok-innehall .chips { margin: 0; }
+.sidsok-tips { margin: 0; color: var(--muted); font-size: 0.95rem; }
+.sidsok-snabb { display: flex; align-items: center; gap: 16px; padding: 14px 18px; background: var(--block); border-radius: var(--r-lg); color: var(--ink); text-decoration: none; }
+.sidsok-snabb > span:nth-child(2) { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.sidsok-snabb .eyebrow { margin: 0; font-size: 0.78rem; }
+.sidsok-snabb b { font: 600 1.3rem/1.2 var(--f-display); }
+.sidsok-snabb > span:nth-child(2) > span:last-child { font-size: 0.95rem; color: var(--muted); }
+.sidsok-snabb-ikon { width: 44px; height: 44px; flex: none; border-radius: 50%; background: var(--falu); color: var(--on-falu); display: grid; place-items: center; }
+.sidsok-ga { font-weight: 600; color: var(--hav); white-space: nowrap; }
+.sidsok-svar { border: 1px solid var(--line); border-radius: var(--r); padding: 12px 16px; display: flex; flex-direction: column; gap: 4px; }
+.sidsok-svar b { font: 600 1.1rem/1.3 var(--f-display); }
+.sidsok-svar a { font-size: 0.95rem; font-weight: 600; }
+.sidsok-sidor { display: flex; flex-direction: column; }
+.sidsok-sida { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 14px; align-items: center; padding: 8px; margin: 0 -8px; border-radius: var(--r); color: var(--ink); text-decoration: none; }
+.sidsok-sida:hover, .sidsok-sida:focus-visible { background: var(--surface); }
+.sidsok-sida img, .sidsok-bild-tom { width: 72px; height: 54px; object-fit: cover; border-radius: var(--r); background: var(--hav-soft); display: block; }
+.sidsok-sida > span { display: flex; flex-direction: column; min-width: 0; }
+.sidsok-sida b { font: 600 1.15rem/1.25 var(--f-display); color: var(--hav); }
+.sidsok-var { font: 500 12px var(--f-data); letter-spacing: .05em; color: var(--muted); }
+.sidsok-text { font-size: 0.95rem; color: var(--muted); }
+.sidsok-sida .sidsok-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sidsok-text mark, .sidsok-lista mark { background: #fde9a8; color: inherit; border-radius: 2px; padding: 0 1px; }
+.sidsok-ingen { padding: 16px 18px; background: var(--surface); border-radius: var(--r-lg); }
+.sidsok-ingen b { font: 600 1.2rem var(--f-display); }
+.sidsok-ingen p { margin: 4px 0 0; color: var(--muted); }
+.sidsok-fot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; border-top: 1px solid var(--line); padding-top: 14px; }
+.sidsok-fot > a { font-weight: 600; }
+.sidsok-fot span { margin-left: auto; font-size: 0.95rem; color: var(--muted); }
+@media (max-width: 700px) {
+  /* Mobilen: hela skärmen, fältet i ett blått fält överst med pilen tillbaka. */
+  .sidsok-ruta { inset: 0; top: 0; left: 0; transform: none; width: 100%; max-height: none; height: 100dvh; border-radius: 0; }
+  .sidsok-topp { background: var(--head-bg); border: 0; padding: 10px 12px; gap: 8px; }
+  .sidsok-lupp { display: none; }
+  .sidsok-falt { background: var(--paper); border-radius: var(--r); padding: 10px 14px; font-size: 1.1rem; }
+  .sidsok-stang { order: -1; width: 44px; height: 44px; padding: 0; justify-content: center; border: 0; background: transparent; color: #fff; }
+  .sidsok-stang svg { display: block; }
+  .sidsok-stang span { display: none; }
+  .sidsok-innehall { padding: 16px; }
+  .sidsok-fot span { margin-left: 0; }
+  .sidsok-snabb { flex-wrap: wrap; }
+  .sidsok-snabb > span:nth-child(2) { flex: 1 1 calc(100% - 60px); }
+  .sidsok-ga { margin-left: 60px; }
+}
+@media (prefers-reduced-motion: reduce) { .sidsok-lager { transition: none; } }
+/* Sidan /sok */
+.sidsok-form { display: flex; gap: 8px; }
+.sidsok-form input { flex: 1; min-width: 0; height: 50px; border: 1px solid var(--line); border-radius: var(--r); padding: 0 16px; font: 400 1.15rem var(--f-body); background: var(--surface); color: var(--ink); }
+.sidsok-form input:focus { outline: 2px solid var(--hav); outline-offset: 1px; }
+.sidsok-filter .chip[aria-current] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.sidsok-filter .num { margin-left: 6px; opacity: .75; }
+.sidsok-lista { list-style: none; margin: 0; padding: 0; }
+.sidsok-lista li { padding: 14px 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; }
+.sidsok-lista li:last-child { border-bottom: 1px solid var(--line); }
+.sidsok-lista li.med-bild { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 18px; align-items: center; }
+.sidsok-lista li > span { display: flex; flex-direction: column; }
+.sidsok-lista img { width: 120px; height: 84px; object-fit: cover; border-radius: var(--r); }
+.sidsok-titel { font: 600 1.3rem/1.3 var(--f-display); }
+.sidsok-lista .sidsok-text { color: var(--ink); font-size: 1rem; }
+@media (max-width: 620px) { .sidsok-lista li.med-bild { grid-template-columns: 84px minmax(0, 1fr); gap: 12px; } .sidsok-lista img { width: 84px; height: 64px; } }

@@ -5,7 +5,8 @@
     "items": [
       "<strong>Sök på alla sidor.</strong> Tryck <span class=\"ui\">Sök</span> i listen längst ned (eller Ctrl+K) och skriv ett ord, ett pris eller ett telefonnummer. Klicka på en träff, så öppnas sidan med texten markerad, och <span class=\"ui\">‹ ›</span> tar dig till nästa träff.",
       "<strong>Sök och ersätt.</strong> <span class=\"ui\">Visa alla och ersätt</span> visar alla träffar sida för sida. Skriv den nya texten, kryssa ur det som inte ska ändras och tryck <span class=\"ui\">Ersätt</span>. Det sparas som utkast och syns när du publicerar, och kan ångras.",
-      "Smart sökning hittar <em>250 kr</em> också när det står <em>250:-</em>, och behåller skrivsättet när du ersätter. Ändrar du ett pris ändras siffran på engelska och tyska också."
+      "Smart sökning hittar <em>250 kr</em> också när det står <em>250:-</em>, och behåller skrivsättet när du ersätter. Ändrar du ett pris ändras siffran på engelska och tyska också.",
+      "<strong>Sök på sajten för besökarna</strong>, på svenska, engelska och tyska. Under <span class=\"ui\">Mer → Sökord</span> ser du vad besökarna söker efter, och vilka sökningar som inte gav några träffar."
     ]
   },
   {

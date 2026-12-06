@@ -19,7 +19,7 @@ return [
   // på servern). mail_from bör vara samma adress som user, annars kan one.com stoppa eller skräpmärka mejlen.
   'smtp' => ['host' => 'send.one.com', 'port' => 587, 'user' => '', 'pass' => ''],
 
-  'modules' => ['banners', 'oppettider', 'sprak', 'formular', 'anvandare', 'statistik', 'karta', 'program', 'tidtabeller', 'platsstorlekar', 'aktiviteter', 'hogtider', 'block', 'sidor', 'sok'],
+  'modules' => ['banners', 'oppettider', 'sprak', 'formular', 'anvandare', 'statistik', 'karta', 'program', 'tidtabeller', 'platsstorlekar', 'aktiviteter', 'hogtider', 'block', 'sidor', 'sok', 'sokord'],
   // Sidfilerna (sidväljaren i redigeringsläget och grupperna i översättningen).
   'pages' => [
     'index.php' => 'Startsida',
@@ -41,6 +41,7 @@ return [
     'jul-nyar.php' => 'Jul och nyår',
     'boka.php' => 'Boka',
     'felanmalan.php' => 'Felanmälan',
+    'sok.php' => 'Sök',   // sökresultaten (includes/sidsok.php, Mattias 2026-12-06)
     'omradeskarta.php' => 'Hitta på området',
     'lediga-platser.php' => 'Lediga platser',
     'vanliga-fragor.php' => 'Vanliga frågor',

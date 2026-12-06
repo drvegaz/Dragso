@@ -677,3 +677,8 @@ pekas om. Efteråt: `tools/flyttlista.py --fran-json` (KEEP/QR/ERSATT), `tools/o
   `search_skip` (sammanslagna och borttagna sidor), `search_note`, `search_edit` i modulen aktiviteter.
 - 2026-12-06: 3D-kartan version 16: Beach lounge vid stranden (grupp `beachlounge`), tält- och husvagnsytor delas in i platser
   (`omr[].v` = typ av platser), parkeringarna är ytor (`tillagg.pk`). Servern oförändrad. Mobilfliken lagd på igen.
+- 2026-12-06: Sök på sajten (skissen https://claude.ai/artifact/77DWqSp3jbaA2cvctTed8s): sökknappen i sidhuvudet på alla sidor
+  och språk (`assets/js/sok.js`, rutan; utan JS länk till `/sok`), `api/sidsok.php`, `sok.php`, `includes/sidsok.php` (index per
+  språk i `cms/storage/sidsok/`, sidkartan från CMS:et, synonymer och snabbsvar i `includes/sok-sprak.php`). Sökorden i
+  CMS:et under Mer → Sökord (`cms/site/modules/sokord`). Integritet: stycket om sökrutan (`tools/arkiv/sokord-integritet-in.php`).
+  Klasserna heter `sidsok-*` (Lediga platser använder redan `sok-*`). Vid bytet: `cms/storage/sidsok/` följer inte med (byggs om).

@@ -109,7 +109,7 @@ function dr_asset(string $path): string {
 }
 
 // Sidor som inte ska synas i Google eller i sitemap (t.ex. felanmälan, som man når via QR-koder).
-const DR_HIDDEN_PAGES = ['felanmalan', 'karta-labb', 'baddsoffa'];   // baddsoffa: bara via QR-koden icj1 i stugorna (2026-12-05)
+const DR_HIDDEN_PAGES = ['felanmalan', 'karta-labb', 'baddsoffa', 'sok'];   // sok: sökresultaten (Mattias 2026-12-06)   // baddsoffa: bara via QR-koden icj1 i stugorna (2026-12-05)
 
 // Fakta om campingen till Google (schema.org, JSON-LD) på startsidan: namn, adress, telefon, läge, stjärnor och
 // receptionens öppettider. Allt utom läget och stjärnorna kommer från innehållet, så det följer med när Andreas

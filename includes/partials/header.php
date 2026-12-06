@@ -45,6 +45,12 @@ $langs = cms_languages();
       <?php endif; ?>
     </nav>
     <div class="head-tools">
+      <?php if (in_array('sok', dr_pages(), true) && $current !== 'sok'): // Sök (assets/js/sok.js öppnar rutan; utan JavaScript går länken till /sok)
+        $sokT = (require __DIR__ . '/../sok-sprak.php'); $sokT = $sokT[cms_lang()] ?? $sokT['en'];
+        $sokC = ['api' => '/api/sidsok.php', 'sida' => dr_url('sok'), 'lang' => cms_lang(), 'telefon' => (string)dr_get('contact.phone'), 'tel' => dr_tel((string)dr_get('contact.phone')),
+          'texter' => array_intersect_key($sokT, array_flip(['rubrik', 'falt', 'stang', 'manga', 'platsTips', 'svar', 'sidor', 'visar', 'ingenText', 'alla', 'hittade', 'forslag']))]; ?>
+      <a class="sidsok-knapp" href="<?= h(dr_url('sok')) ?>" aria-label="<?= h($sokT['knapp']) ?>" data-sok="<?= h(json_encode($sokC, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)) ?>"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></a>
+      <?php endif; ?>
       <?php if (count($langs) > 1): ?>
       <nav class="langs" aria-label="<?= dr_t('ui.language') ?>">
         <?php foreach ($langs as $l): ?>
