@@ -14,6 +14,7 @@
   var REDIGERA = CFG.redigera === true;
   var SPARA_URL = typeof CFG.sparaUrl === 'string' ? CFG.sparaUrl : '';
   var BAS = CFG.bas || (skript ? skript.src.replace(/[^\/]*$/, '') : '/assets/karta3d/');
+  var VER = skript ? (skript.src.match(/\?[^#]*/) || [''])[0] : '';   // samma versionsnummer på stilmallen som på skriptet
 
   // Minimal ersättning för designverktygets komponentbas, så att kartkoden kan delas mellan prototyp och sajt.
   class DCLogic {
@@ -1487,7 +1488,7 @@
   function ikon(k, s) { return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + IKON[k] + '</svg>'; }
   function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
   function laddaSkript(src) { return new Promise(function (ok, fel) { var s = document.createElement('script'); s.src = src; s.async = false; s.onload = ok; s.onerror = function () { fel(new Error('Kunde inte ladda ' + src)); }; document.head.appendChild(s); }); }
-  function laddaCss() { if (document.querySelector('link[data-k3d]')) return; var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = BAS + 'karta3d.css'; l.setAttribute('data-k3d', ''); document.head.appendChild(l); }
+  function laddaCss() { if (document.querySelector('link[data-k3d]')) return; var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = BAS + 'karta3d.css' + VER; l.setAttribute('data-k3d', ''); document.head.appendChild(l); }
 
   laddaCss();
 
@@ -1500,6 +1501,75 @@
     flik.setAttribute('aria-controls', 'k3d-panel');
     document.body.appendChild(flik);
   }
+
+  /* ---- mobil: fliken följer med sidan upp och blir en kartikon i menyn (Mattias 2026-12-06) ----
+     Fliken börjar mitt på första skärmen och rullar med sidan. När den når sidhuvudet glider den under ZON px rullning in
+     på kartknappens plats i sidhuvudet (före Boka); sedan visas knappen och fliken göms. Rullar man ner går det baklänges. */
+  var menyKnapp = null;
+  if (flik) (function () {
+    var huvud = document.querySelector('.site-head');
+    var verktyg = huvud && huvud.querySelector('.head-tools');
+    if (!verktyg) return;
+    menyKnapp = el('button', 'k3d-menyknapp', ikon('karta', 20));
+    menyKnapp.type = 'button';
+    menyKnapp.setAttribute('aria-label', 'Områdeskarta 3D');
+    menyKnapp.setAttribute('aria-haspopup', 'dialog');
+    menyKnapp.setAttribute('aria-controls', 'k3d-panel');
+    verktyg.insertBefore(menyKnapp, verktyg.querySelector('.btn-boka'));
+
+    var mobil = window.matchMedia('(max-width: 899px)');
+    var text = flik.querySelector('span');
+    var ZON = 90, MAL = 40, GAP = 12;
+    var start = 0, flikB = 0, flikH = 0, bredd = 0, klar = false, vantar = false;
+    function lerp(a, b, t) { return a + (b - a) * t; }
+    function aterstall() {
+      flik.removeAttribute('style'); text.removeAttribute('style');
+      flik.classList.remove('k3d-flyttar', 'k3d-i-menyn');
+      menyKnapp.classList.remove('k3d-synlig'); menyKnapp.removeAttribute('style');
+    }
+    function matt() {
+      aterstall();
+      flikB = flik.offsetWidth; flikH = flik.offsetHeight;
+      start = Math.round(window.innerHeight / 2 - flikH / 2);
+      bredd = document.documentElement.clientWidth;
+    }
+    function placera() {
+      vantar = false;
+      if (!klar || !mobil.matches) return;
+      var hb = huvud.getBoundingClientRect().bottom;
+      var top = start - window.scrollY;
+      var p = Math.min(1, Math.max(0, (hb - top) / ZON));
+      var e = p * p * (3 - 2 * p);
+      menyKnapp.style.width = (MAL * e) + 'px';
+      menyKnapp.style.marginRight = (GAP * e - GAP) + 'px';
+      menyKnapp.classList.toggle('k3d-synlig', p >= 1);
+      flik.classList.toggle('k3d-i-menyn', p >= 1);
+      flik.classList.toggle('k3d-flyttar', p > 0);
+      if (p <= 0) {
+        flik.style.cssText = 'top:' + top + 'px;transform:none';
+        text.removeAttribute('style');
+        return;
+      }
+      var r = menyKnapp.getBoundingClientRect();
+      var rv = lerp(10, MAL / 2, e), rh = lerp(0, MAL / 2, e);
+      flik.style.cssText = 'top:' + lerp(hb, r.top, e) + 'px;left:' + lerp(bredd - flikB, r.left, e) + 'px;right:auto;transform:none;' +
+        'width:' + lerp(flikB, MAL, e) + 'px;min-width:0;height:' + lerp(flikH, MAL, e) + 'px;' +
+        'border-radius:' + rv + 'px ' + rh + 'px ' + rh + 'px ' + rv + 'px;box-shadow:0 4px 16px rgba(1,36,61,' + (0.22 * (1 - e)) + ')';
+      text.style.cssText = e < 0.5 ? 'opacity:' + (1 - 2 * e) : 'display:none';
+    }
+    function begar() { if (!vantar) { vantar = true; requestAnimationFrame(placera); } }
+    function borja() { klar = true; if (mobil.matches) { matt(); placera(); } }
+    window.addEventListener('scroll', begar, { passive: true });
+    // Bara när bredden ändras: adressfältet som fälls ihop ändrar höjden, och då ska fliken inte hoppa.
+    window.addEventListener('resize', function () { if (klar && mobil.matches && document.documentElement.clientWidth !== bredd) { matt(); placera(); } });
+    var bytt = function () { if (!klar) return; if (mobil.matches) { matt(); placera(); } else aterstall(); };
+    if (mobil.addEventListener) mobil.addEventListener('change', bytt); else mobil.addListener(bytt);
+    menyKnapp.addEventListener('click', function () { oppna(); });
+    // Måtten först när stilmallen (laddas av skriptet) och typsnitten finns.
+    var lank = document.querySelector('link[data-k3d]');
+    if (lank && !lank.sheet) lank.addEventListener('load', borja); else borja();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (klar && mobil.matches) { matt(); placera(); } });
+  })();
 
   /* ---- panelen ---- */
   var panel = el('div', 'k3d-panel');
@@ -1646,6 +1716,7 @@
     document.documentElement.classList.add('k3d-las');
     requestAnimationFrame(function () { requestAnimationFrame(function () { panel.classList.add('k3d-oppen'); }); });
     if (flik) flik.setAttribute('aria-expanded', 'true');
+    if (menyKnapp) menyKnapp.setAttribute('aria-expanded', 'true');
     if (push !== false && location.hash !== '#karta') history.pushState({ k3d: true }, '', '#karta');
     setTimeout(function () { $('.k3d-stang').focus(); }, 60);
     starta().then(function () { if (komp) komp.pausa(false); });
@@ -1658,6 +1729,7 @@
     panel.classList.remove('k3d-oppen');
     document.documentElement.classList.remove('k3d-las');
     if (flik) flik.setAttribute('aria-expanded', 'false');
+    if (menyKnapp) menyKnapp.setAttribute('aria-expanded', 'false');
     if (komp) komp.pausa(true);
     var klar = function () { if (!oppen) panel.hidden = true; };
     var lugn = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

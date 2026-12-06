@@ -14,6 +14,7 @@
   box-sizing: border-box;
 }
 .k3d-flik *, .k3d-panel * { box-sizing: border-box; }
+.k3d-menyknapp { display: none; }
 
 /* Fliken på högerkanten */
 .k3d-flik {
@@ -144,6 +145,20 @@ html.k3d-las .k3d-flik { visibility: hidden; }
 /* Mobil: listan blir ett blad som fälls upp, kortet ligger i nederkant */
 @media (max-width: 899px) {
   .k3d-flik { padding: 14px 8px; font-size: 15px; }
+  .k3d-flik:hover { padding-right: 8px; }
+  /* Fliken på väg in i sidhuvudet (karta3d.js sätter läge och storlek) och kartknappen där den landar */
+  .k3d-flik.k3d-flyttar { padding: 0; gap: 0; justify-content: center; overflow: hidden; white-space: nowrap; transition: none; }
+  .k3d-flik.k3d-i-menyn { visibility: hidden; }
+  .k3d-menyknapp {
+    display: flex; align-items: center; justify-content: center; flex: none;
+    width: 0; height: 40px; margin-right: -12px; padding: 0; overflow: hidden;
+    border: 0; border-radius: 50%; background: #0277c4; color: #fff; cursor: pointer;
+    box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .35); visibility: hidden;
+  }
+  .k3d-menyknapp.k3d-synlig { visibility: visible; }
+  .k3d-menyknapp:hover { background: #035a92; }
+  .k3d-menyknapp svg { flex: none; }
+  body:has(#mainnav.open) .k3d-flik { visibility: hidden; }
   .k3d-topp { gap: 10px; padding: 10px 14px; }
   .k3d-titel { order: 1; flex: 1 1 0; }
   .k3d-lista-knapp {
