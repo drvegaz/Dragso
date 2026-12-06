@@ -651,3 +651,11 @@ pekas om. Efteråt: `tools/flyttlista.py --fran-json` (KEEP/QR/ERSATT), `tools/o
 - 2026-12-06: 3D-kartan version 13: prototypens servicebyggnader borta (symbolerna kvar), bad- och aktivitetsbyggnaderna
   utbytta mot de egna modellerna, rörliga objekt (rök, gungor, flagga …). Nya grupper i lagen: bastuflotte, uthyrning, lekplats2,
   pvastra, ptalt (api/karta3d.php tar alla namn). Mobilfliken lagd på igen.
+- 2026-12-06: Upplev: mindre luft under Under året och före Hyr i receptionen (`.upplev-alla-band`, `.upplev-boka-band`).
+  Camping → Platsstorlekar och På plats → Öppet i dag: rubriker, text, måttbild och länktext går att ändra på sidan;
+  data-cms-module bara på det modulen äger (listan över platser, versionen, öppettidernas grupper, dagens tid).
+- 2026-12-06: Kartrutan (karta-cta.php, smala raden på Boka och textsidorna): streckikoner i stället för emojier, kartikonen i
+  rund blå bricka, tunn ram, Hitta som knapp, Lediga platser under texten.
+- 2026-12-06: cms-core 1.29.1: Alt+klick på en länk till en sida utan filändelse (/boende) öppnar den i redigeringsläget (?edit).
+- 2026-12-06: Påskägg på högtidssidorna (`assets/js/hogtidsfest.js`, laddas av footer.php): skriv "snö"/"pang" på Jul & nyår,
+  "pip" på Påsklov, "sommar" på Midsommar, eller tryck fem gånger på rubriken. Canvas, inget externt, inte i redigeringsläget.

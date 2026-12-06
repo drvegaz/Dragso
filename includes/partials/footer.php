@@ -81,3 +81,9 @@ $utmarkelser = [
 </footer>
 <?php require __DIR__ . '/mobilbar.php'; ?>
 <script src="<?= h(dr_asset('/assets/js/site.js')) ?>" defer></script>
+<?php // Påskägg på högtidssidorna (snö, fyrverkerier, kycklingar, blommor; assets/js/hogtidsfest.js). Inte i redigeringsläget,
+// där man skriver text.
+$fest = ['jul-nyar' => 'jul', 'pasklov' => 'pask', 'midsommar' => 'midsommar'][(string)($sida ?? $current ?? '')] ?? null;
+if ($fest && !isset($_GET['edit'])): ?>
+<script src="<?= h(dr_asset('/assets/js/hogtidsfest.js')) ?>" data-fest="<?= h($fest) ?>" defer></script>
+<?php endif; ?>
