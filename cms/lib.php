@@ -65,6 +65,10 @@ const CONFIG_DEFAULTS = [
   // Modulen block (1.29): avsnitt bredvid varandra. Ett avsnitt med "bredvid": true står i en spalt till höger om
   // avsnittet före; webbplatsen ritar spalterna själv. Av som standard.
   'block_side' => false,
+  // Modulen sok (1.31): sökvägar som inte söks (innehåll som ligger kvar i site.json men inte visas), och en text under
+  // träffarna om sådant som inte ändras i CMS:et (t.ex. bokningssystemet eller PDF:er).
+  'search_skip' => [],
+  'search_note' => '',
   // Hämta förhandsbilder för YouTube-länkar vid publicering (sparas i uploads/cms/youtube/).
   'youtube_thumbs' => false,
   // Webbplatser med flera sidfiler (t.ex. PHP-sidor): ['index.php' => 'Startsida', 'om.php' => 'Om oss'].

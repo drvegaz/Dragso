@@ -243,7 +243,9 @@ Läs båda innan listan ändras. /flytt visar samma läge (2026-12-05 kväll: 34
 **Mattias:**
 - (`qr-langa` klar 2026-12-05: Andreas lista var de 23 korta adresserna. Alla provade, ett steg; HG och sb pekar direkt på
   Skattjakt#Grim och Äventyrsminigolf#shuffleboard i .htaccess.)
-- SMTP för one.com: Mattias fixar det själv (2026-12-05). Andreas konto (andreas) följer med i users.json från testsidan.
+- SMTP för one.com: `send.one.com`, port 587 med STARTTLS (465 med SSL/TLS går också), inlagt i config.exempel.php
+  2026-12-06. Kvar: vilken brevlåda som skickar (user och mail_from, samma adress) och dess lösenord, som Mattias själv lägger
+  in i config.php på servern. Andreas konto (andreas) följer med i users.json från testsidan.
 - dragsocamping.com: Andreas pekar om domänen i one.com:s kontrollpanel när bytet är gjort (Mattias 2026-12-05).
 
 **Förberedelser (Claude, när Mattias säger till):**
@@ -659,3 +661,17 @@ pekas om. Efteråt: `tools/flyttlista.py --fran-json` (KEEP/QR/ERSATT), `tools/o
 - 2026-12-06: cms-core 1.29.1: Alt+klick på en länk till en sida utan filändelse (/boende) öppnar den i redigeringsläget (?edit).
 - 2026-12-06: Påskägg på högtidssidorna (`assets/js/hogtidsfest.js`, laddas av footer.php): skriv "snö"/"pang" på Jul & nyår,
   "pip" på Påsklov, "sommar" på Midsommar, eller tryck fem gånger på rubriken. Canvas, inget externt, inte i redigeringsläget.
+- 2026-12-06: Menyn: på en högtidssida som står i menyn (Jul & nyår) markeras bara den, inte avdelningen Upplev.
+- 2026-12-06: Avbokningsformuläret tillbaka (fanns på gamla /avbokning, SureForms; föll bort när Avbokning slogs ihop med
+  Bokningsregler). cms-core 1.30: per formulär `mail_details` (false = mejlet säger bara att något kommit in) och `keep_days`,
+  fälttyperna `file` (PDF eller foto) och `consent` (kryssruta), "Klar – radera", rensning vid inskick, filer `no-store`.
+  Formuläret `avbokning` i formular-start.json (60 dagar, mejlar inte uppgifterna, samtycke krävs). Innehållet på testsidan
+  med `tools/arkiv/avbokning-in.php`: avsnittet Avboka din bokning efter Avbokningsregler, två texter, Integritet → När du
+  avbokar (översättningarna för avsnitt 3–4 flyttade ett steg). Vid bytet: formulären följer med koden (ingen formular.json).
+- 2026-12-06: 3D-kartan version 14: kartans fasta byggnader kan höjas och sänkas (Höjd, Page Up/Down), sparas som `y` i
+  `lagen`; api/karta3d.php sparar y (saknas eller 0 = marken). Skärgårdsbåten är en egen modell (grupp `baten`). Mobilfliken lagd på igen.
+- 2026-12-06: cms-core 1.31: Sök och ersätt (modulen `sok`, skissen https://claude.ai/artifact/X7YFcDZdcHcjmUR95yErdr). Knappen Sök
+  och Ctrl+K i redigeringsläget, sidan Mer → Sök och ersätt, navigatorn Träff i av n (?focus= + sessionStorage). Smart sökning
+  (belopp i alla skrivsätt, telefonnummer), samma rad på flera sidor som en grupp, "annat sammanhang", text som inte syns
+  (sidkartan från sprak) dold. Ersätt → utkastet, Ångra; siffror i en/de när svenskan publiceras (after_save). Dragsö:
+  `search_skip` (sammanslagna och borttagna sidor), `search_note`, `search_edit` i modulen aktiviteter.

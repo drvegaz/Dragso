@@ -1,5 +1,23 @@
 [
   {
+    "version": "1.31",
+    "date": "6 december 2026",
+    "items": [
+      "<strong>Sök på alla sidor.</strong> Tryck <span class=\"ui\">Sök</span> i listen längst ned (eller Ctrl+K) och skriv ett ord, ett pris eller ett telefonnummer. Klicka på en träff, så öppnas sidan med texten markerad, och <span class=\"ui\">‹ ›</span> tar dig till nästa träff.",
+      "<strong>Sök och ersätt.</strong> <span class=\"ui\">Visa alla och ersätt</span> visar alla träffar sida för sida. Skriv den nya texten, kryssa ur det som inte ska ändras och tryck <span class=\"ui\">Ersätt</span>. Det sparas som utkast och syns när du publicerar, och kan ångras.",
+      "Smart sökning hittar <em>250 kr</em> också när det står <em>250:-</em>, och behåller skrivsättet när du ersätter. Ändrar du ett pris ändras siffran på engelska och tyska också."
+    ]
+  },
+  {
+    "version": "1.30",
+    "date": "6 december 2026",
+    "items": [
+      "<strong>Avbokningsformuläret är tillbaka</strong> på Bokningsregler, under Avbokningsregler: namn, fakturanummer, kontonummer för återbetalningen och läkarintyg (PDF eller foto).",
+      "<strong>Känsliga uppgifter mejlas inte.</strong> Ni får ett mejl om att en avbokning har kommit in, och läser den under <span class=\"ui\">Mer → Formulär → Inkommet</span>. Tryck <span class=\"ui\">Klar – radera</span> när återbetalningen är gjord. Avbokningar raderas annars automatiskt efter 60 dagar.",
+      "Under <span class=\"ui\">Ändra formulär</span> finns två nya val för varje formulär: om uppgifterna ska skickas i mejlet och hur många dagar inskicken sparas. Nya fälttyper: <em>Bild eller PDF</em> och <em>Kryssruta</em>."
+    ]
+  },
+  {
     "version": "1.29.1",
     "date": "6 december 2026",
     "items": [

@@ -160,6 +160,8 @@ function block_templates(): array {
 
 return [
   'lists' => array_fill_keys(config()['block_lists'] ?? [], 'validate_blocks'),
+  // Avsnittens texter ändras direkt på sidan, så Sök och ersätt (modulen sok) får ersätta i dem.
+  'search_edit' => true,
   'session' => fn() => ['blockLists' => array_values(config()['block_lists'] ?? []),
     'blockTypes' => array_values(config()['block_types'] ?? array_keys(BLOCK_TYPES)), 'templates' => (object)block_templates(), 'blockSide' => !empty(config()['block_side'])],
 ];

@@ -1893,6 +1893,7 @@
       <button type="button" class="cms-count" title="Visa ändringarna som inte är publicerade"></button>
       <button class="cms-btn" data-x="undo" title="Ångra (Ctrl+Z)">Ångra</button>
       <button class="cms-btn" data-x="history">Historik</button>
+      ${session.search ? '<button class="cms-btn" data-x="search" title="Sök på alla sidor (Ctrl+K)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="vertical-align:-2px;margin-right:4px"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>Sök</button>' : ''}
       <button class="cms-btn" data-x="seo" title="Så syns sidan på Google – ändra titel och beskrivning">Google</button>
       <button class="cms-btn" data-x="save" title="Spara utan att publicera (Ctrl+S). Besökarna ser inget förrän du publicerar.">Spara</button>
       <button class="cms-btn cms-pri" data-x="publish">Publicera</button>
@@ -1942,6 +1943,8 @@
     bar.querySelector('[data-x=undo]').onclick = undoLast;
     bar.querySelector('.cms-count').onclick = (e) => { if (pending().length) showChanges(e.currentTarget); };
     bar.querySelector('[data-x=history]').onclick = (e) => showHistory(e.currentTarget);
+    const sb = bar.querySelector('[data-x=search]');
+    if (sb) sb.onclick = (e) => startSearch(e.currentTarget);
     bar.querySelector('[data-x=news]').onclick = showNews;
     updateNews();
     const seo = bar.querySelector('[data-x=seo]');
@@ -2198,6 +2201,15 @@
       .cms-blk-bar button:hover:not(:disabled) { border-color: #2563EB; color: #1D4ED8; }
       .cms-blk-bar button:disabled { opacity: .4; cursor: default; }
       .cms-blk-bar [data-blk=del] { color: #B91C1C; }
+      .cms-sok-list { display: grid; gap: 4px; max-height: 50vh; overflow: auto; }
+      .cms-sok-list:empty { display: none; }
+      .cms-sok-hit { display: grid; gap: 2px; text-align: left; padding: 8px 10px; border: 1px solid #E5E7EB; border-radius: 8px; background: #fff; cursor: pointer; color: #111827; }
+      .cms-sok-hit:hover, .cms-sok-hit:focus-visible { border-color: #2563EB; background: #EFF6FF; }
+      .cms-sok-txt { color: #374151; font-size: 13px; overflow-wrap: anywhere; }
+      .cms-sok-hit mark, .cms-sok-txt mark { background: #FDE68A; color: #111827; padding: 0 2px; border-radius: 3px; }
+      .cms-sok-nav { position: fixed; top: 16px; right: 16px; z-index: 2147483001; width: 320px; background: #fff; border: 1px solid #D1D5DB; border-radius: 10px; box-shadow: 0 12px 32px rgba(0,0,0,.2); padding: 12px; display: grid; gap: 8px; font: 14px/1.4 system-ui, -apple-system, 'Segoe UI', sans-serif; color: #1F2937; }
+      .cms-sok-nav .cms-btn:disabled { opacity: .4; cursor: default; }
+      .cms-sok-nav .cms-row { align-items: center; }
       .cms-blk-side { position: absolute; top: 50%; right: -14px; transform: translate(50%, -50%); z-index: 19; width: 32px; height: 32px; padding: 0; border-radius: 50%; border: 1px dashed #93C5FD; background: #fff; color: #1D4ED8; font: 600 20px/1 system-ui, sans-serif; cursor: pointer; opacity: 0; transition: opacity .15s; }
       body.cms-on [data-cms-block]:hover > .cms-blk-side, .cms-blk-side:focus-visible { opacity: 1; }
       @media (hover: none) { .cms-blk-side { opacity: 1; } }
@@ -2360,6 +2372,78 @@
     find();
   }
 
+  // ---- Sök (modulen sok, 1.31) ----
+  // Knappen Sök och Ctrl+K: ett fält med de första träffarna medan man skriver. En träff öppnar sidan med fältet
+  // markerat (?focus=), och träfflistan följer med i sessionStorage ('cms-sok'), så att searchNav() kan visa
+  // "Träff 2 av 14" med ‹ › på nästa sida. "Visa alla och ersätt" öppnar sidan Sök och ersätt.
+  function hitHref(h) { return new URL(h.url, CMS).href + '&focus=' + encodeURIComponent(h.path); }
+  async function goToHit(list, i, q) {
+    sessionStorage.setItem('cms-sok', JSON.stringify({ q, list, back: CMS + 'page.php?m=sok&q=' + encodeURIComponent(q) }));
+    if (dirty()) { try { await saveServer(true); } catch (e) { toast('Kunde inte spara: ' + e.message, true); return; } }
+    location.href = hitHref(list[i]);
+  }
+  function startSearch(anchor) {
+    if (editing) finishInline(true);
+    const box = openPop(anchor, `<label class="cms-l" for="cms-sok-q">Sök på alla sidor</label>
+      <input class="cms-in" id="cms-sok-q" type="text" autocomplete="off" maxlength="200" placeholder="Ett ord, ett pris, ett telefonnummer …">
+      <div class="cms-sok-list" role="list"></div>
+      <div class="cms-row"><span class="cms-sok-sum cms-hint"></span><span class="cms-grow"></span><a class="cms-btn" data-x="all" href="${escapeHtml(CMS + 'page.php?m=sok')}">Visa alla och ersätt</a></div>`, 460);
+    const inp = box.querySelector('input'), out = box.querySelector('.cms-sok-list'), sum = box.querySelector('.cms-sok-sum'), all = box.querySelector('[data-x=all]');
+    let timer = 0, seq = 0, list = [];
+    const run = async () => {
+      const q = inp.value.trim(), my = ++seq;
+      all.href = CMS + 'page.php?m=sok' + (q ? '&q=' + encodeURIComponent(q) : '');
+      if (!q) { out.innerHTML = ''; sum.textContent = ''; return; }
+      try {
+        const d = await api('sok&q=' + encodeURIComponent(q) + '&limit=30');
+        if (my !== seq) return;
+        d.hits = d.hits.filter(h => h.visible);
+        list = d.hits.filter(h => !h.module).map(h => ({ path: h.path, url: h.url, page: h.page, title: h.pageTitle }));
+        sum.textContent = d.hits.length ? `${d.total - (d.hidden || 0)} träffar` : 'Inga träffar';
+        d.hits = d.hits.slice(0, 8);
+        out.innerHTML = d.hits.map((h, i) => `<button type="button" class="cms-sok-hit" data-i="${i}" data-mod="${h.module ? escapeHtml(h.url) : ''}">
+          <b>${escapeHtml(h.pageTitle)}</b> <span class="cms-hint">${escapeHtml(h.where)}</span>
+          <span class="cms-sok-txt">${escapeHtml(h.pre)}<mark>${escapeHtml(h.match)}</mark>${escapeHtml(h.post)}</span></button>`).join('');
+      } catch (e) { out.innerHTML = `<p class="cms-err">${escapeHtml(e.message)}</p>`; }
+    };
+    inp.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(run, 200); });
+    inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); const b = out.querySelector('.cms-sok-hit'); if (b) b.click(); } });
+    out.addEventListener('click', (e) => {
+      const b = e.target.closest('.cms-sok-hit');
+      if (!b) return;
+      if (b.dataset.mod) { location.href = new URL(b.dataset.mod, CMS).href; return; }
+      const h = list[+b.dataset.i - [...out.querySelectorAll('.cms-sok-hit')].slice(0, +b.dataset.i).filter(x => x.dataset.mod).length];
+      if (h) goToHit(list, list.indexOf(h), inp.value.trim());
+    });
+    const prev = JSON.parse(sessionStorage.getItem('cms-sok') || 'null');
+    if (prev && prev.q) { inp.value = prev.q; run(); }
+    inp.focus();
+    inp.select();
+  }
+  // Träff i av n, när sidan öppnades från en sökning.
+  function searchNav() {
+    const path = new URLSearchParams(location.search).get('focus');
+    let s = null;
+    try { s = JSON.parse(sessionStorage.getItem('cms-sok') || 'null'); } catch (e) { s = null; }
+    if (!path || !s || !Array.isArray(s.list)) return;
+    const i = s.list.findIndex(x => x.path === path);
+    if (i < 0) return;
+    const nav = document.createElement('div');
+    nav.className = 'cms-sok-nav';
+    nav.setAttribute('role', 'dialog');
+    nav.setAttribute('aria-label', 'Sökträffar');
+    nav.innerHTML = `<div class="cms-row"><b class="cms-grow">${escapeHtml(s.q)}</b><span>Träff ${i + 1} av ${s.list.length}</span>
+        <button type="button" class="cms-btn" data-x="close" aria-label="Stäng">×</button></div>
+      <div class="cms-row"><button type="button" class="cms-btn" data-x="prev" aria-label="Föregående träff"${i ? '' : ' disabled'}>‹</button>
+        <button type="button" class="cms-btn" data-x="next" aria-label="Nästa träff"${i < s.list.length - 1 ? '' : ' disabled'}>›</button>
+        <span class="cms-grow"></span><a class="cms-btn" href="${escapeHtml(s.back || CMS + 'page.php?m=sok')}">Alla träffar</a></div>
+      ${i < s.list.length - 1 && s.list[i + 1].page !== s.list[i].page ? `<p class="cms-hint" style="margin:0">Nästa träff ligger på ${escapeHtml(s.list[i + 1].title)}.</p>` : ''}`;
+    document.body.appendChild(nav);
+    nav.querySelector('[data-x=close]').onclick = () => { sessionStorage.removeItem('cms-sok'); nav.remove(); };
+    nav.querySelector('[data-x=prev]').onclick = () => goToHit(s.list, i - 1, s.q);
+    nav.querySelector('[data-x=next]').onclick = () => goToHit(s.list, i + 1, s.q);
+  }
+
   // ---- Start ----
   async function init() {
     let s;
@@ -2379,6 +2463,7 @@
     if (lostDraft.length) toast(lostDraft.length + ' av de sparade ändringarna kunde inte tas med, eftersom det publicerade har ändrats sedan dess: '
       + lostDraft.map(c => describe(c.path).label).join(', ') + '.', true);
     focusFromUrl();
+    searchNav();
     galleryButtons();
     blockControls();
     showFlash();
@@ -2390,6 +2475,7 @@
       if (e.key === 'Escape' && pop) { pop.onCancel ? pop.onCancel() : closePop(); return; }
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !e.target.closest('input, textarea, select')) { e.preventDefault(); undoLast(); }
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); if (dirty()) saveClick(); }
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k' && session.search) { e.preventDefault(); const b = bar.querySelector('[data-x=search]'); if (b) startSearch(b); }
     });
     addEventListener('beforeunload', (e) => { if (dirty()) { e.preventDefault(); e.returnValue = ''; } });
     // Om elementet som redigeras försvinner (t.ex. en meny som stängs) sparas texten ändå.

@@ -14,9 +14,12 @@ return [
     // 'namn' => ['hash' => '$2y$12$…', 'email' => 'namn@example.se', 'must_change' => true],
   ],
   'mail_from' => 'noreply@dragso.se',
-  'smtp' => ['host' => '', 'port' => 587, 'user' => '', 'pass' => ''],
+  // E-post på skarpa sajten via one.com (Mattias 2026-12-06): send.one.com, port 587 med STARTTLS (rekommenderas; 465 med
+  // SSL/TLS fungerar också). user = hela e-postadressen till en brevlåda hos one.com, pass = dess lösenord (bara i config.php
+  // på servern). mail_from bör vara samma adress som user, annars kan one.com stoppa eller skräpmärka mejlen.
+  'smtp' => ['host' => 'send.one.com', 'port' => 587, 'user' => '', 'pass' => ''],
 
-  'modules' => ['banners', 'oppettider', 'sprak', 'formular', 'anvandare', 'statistik', 'karta', 'program', 'tidtabeller', 'platsstorlekar', 'aktiviteter', 'hogtider', 'block', 'sidor'],
+  'modules' => ['banners', 'oppettider', 'sprak', 'formular', 'anvandare', 'statistik', 'karta', 'program', 'tidtabeller', 'platsstorlekar', 'aktiviteter', 'hogtider', 'block', 'sidor', 'sok'],
   // Sidfilerna (sidväljaren i redigeringsläget och grupperna i översättningen).
   'pages' => [
     'index.php' => 'Startsida',
@@ -218,6 +221,14 @@ return [
   'sidor_upptagna' => ['plats', 'flytt', 'aktiviteter', 'information', 'boka-online', 'boka-karta'],
   'block_lists' => array_values(array_map(fn($s) => "pages.$s.sections",
     array_keys(array_diff_key(require dirname(__DIR__, 2) . '/includes/sidor.php', ['omradeskarta' => 1, 'infor-ankomst' => 1]) + ['stallplatser' => 1]))),
+
+  // Sök och ersätt (cms-core 1.31, Mattias 2026-12-06). search_skip: sammanslagna sidor (DR_SAMLAD i includes/site/adresser.php)
+  // vars innehåll ligger kvar men inte visas. Inte infor-ankomst (På plats visar texterna) och platsstorlekar (rubriken på
+  // Lediga platser). Lägg till en sida här när den slås ihop med en annan.
+  'search_skip' => array_map(fn($s) => "pages.$s", ['kajak', 'kanot', 'sup', 'trampbat', 'vattencykel', 'cykel', 'information', 'ankomst-pa-dragso', 'stadlista', 'kosystem-hogsasong', 'avbokning', 'biljardgolf', 'shuffleboard', 'returnofgrim', 'hallbarhet', 'fototavling', 'forsaljare', 'internet-access-wifi', 'for-eftersasong',
+    // Borttagna sidor (husbåten är såld, gäddsafarin finns inte längre).
+    'husbaten', 'gaddsafari']),
+  'search_note' => 'Sökningen gäller texterna i CMS:et. Priser och villkor i bokningssystemet (boka.dragso.se), PDF:erna och text i bilder ändras inte här.',
 
   // Fetstil i texterna (**text**, knappen Fetstil) och avsnitt bredvid varandra (cms-core 1.29, Andreas 2026-12-06).
   'text_bold' => true,

@@ -52,6 +52,8 @@ return [
   'title' => 'Aktiviteter',
   'page' => __DIR__ . '/page.php',
   'lists' => ['pages.aktiviteter.top.items' => 'validate_akt_top', 'pages.aktiviteter.all.items' => 'validate_akt_all'],
+  // Kortens texter ändras direkt på sidan, så Sök och ersätt (cms-core 1.31) får ersätta i dem.
+  'search_edit' => true,
   // base = kontrollsumma av listorna när sidan öppnades, så att två personer inte skriver över varandra.
   'api' => function (string $action): void {
     $las = function (array $site): array {
