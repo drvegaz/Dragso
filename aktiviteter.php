@@ -85,7 +85,7 @@ $bild = function (array $a, string $a_, string $sizes) use (&$used): string {
     </div>
   </section>
 
-  <section class="band" aria-labelledby="alla-rubrik">
+  <section class="band upplev-alla-band" aria-labelledby="alla-rubrik">
     <div class="wrap">
       <div class="rubrik-rad">
         <?= dr_text("$p.all.title", 'h2', ' id="alla-rubrik"') ?>
@@ -117,7 +117,7 @@ $bild = function (array $a, string $a_, string $sizes) use (&$used): string {
   </section>
 
 
-  <section class="band" aria-labelledby="boka-rubrik">
+  <section class="band upplev-boka-band" aria-labelledby="boka-rubrik">
     <div class="wrap"><div class="upplev-boka">
       <div>
         <?= dr_text("$p.book.title", 'h2', ' id="boka-rubrik"') ?>

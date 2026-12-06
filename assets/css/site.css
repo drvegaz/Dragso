@@ -1117,14 +1117,21 @@ html { scroll-behavior: smooth; }
 .karta-cta-form { display: flex; gap: 6px; }
 .karta-cta-form input { width: 150px; padding: 11px 12px; border-radius: var(--r); border: 1.5px solid var(--line); font: 600 1rem var(--f-body); text-transform: uppercase; background: var(--surface); color: var(--ink); }
 .karta-cta-form button { padding: 11px 16px; border-radius: var(--r); border: 1.5px solid var(--data); background: var(--surface); color: var(--data); font: 700 1rem var(--f-body); cursor: pointer; }
-.karta-cta.kompakt { grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px 16px; padding: 12px 16px; margin-bottom: 16px; }
-.karta-cta-ikon { font-size: 28px; }
+/* Den smala raden (Mattias 2026-12-06: följde inte designen): tunn ram som de andra rutorna, kartikonen i en rund bricka
+   som kartknappen i sidhuvudet, Hitta som riktig knapp och Lediga platser under texten. */
+.karta-cta.kompakt { grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px 16px; padding: 14px 18px; margin-bottom: 16px; border: 1px solid var(--line); }
+.karta-cta-ikon { grid-row: span 2; align-self: center; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--falu); color: var(--on-falu); }
+.karta-cta.kompakt .karta-cta-lank { font-size: 1.05rem; }
+.karta-cta.kompakt .karta-cta-form { grid-row: span 2; align-self: center; }
+.karta-cta.kompakt .karta-cta-form button { background: var(--falu); border-color: var(--falu); color: var(--on-falu); }
+.karta-cta.kompakt .karta-cta-form button:hover { filter: brightness(1.08); }
 .karta-cta-lank { color: var(--ink); text-decoration: none; }
 .karta-cta-lank b { color: var(--data); white-space: nowrap; }
 @media (max-width: 760px) {
   .karta-cta { grid-template-columns: 1fr; gap: 16px; }
   .karta-cta.kompakt { grid-template-columns: auto 1fr; }
-  .karta-cta.kompakt .karta-cta-form { grid-column: 1 / -1; }
+  .karta-cta.kompakt .karta-cta-form { grid-column: 1 / -1; grid-row: auto; order: 3; margin-top: 8px; }
+  .karta-cta.kompakt .karta-cta-lediga { order: 2; }
   .karta-cta-form { flex: 1; } .karta-cta-form label { flex: 1; } .karta-cta-form input { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { .karta-cta-pin { animation: none; } }
@@ -1191,7 +1198,8 @@ html { scroll-behavior: smooth; }
   .hitta-topp { order: 1; } .hitta-karta { order: 2; grid-column: auto; grid-row: auto; } .hitta-lista { order: 3; overflow: visible; } .hitta-yta .karta-vidare { order: 4; }
 }
 .karta-cta-lediga { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--hav); }
-.karta-cta.kompakt .karta-cta-lediga { grid-column: 1 / -1; font-size: 0.95rem; }
+.karta-cta.kompakt .karta-cta-lediga { grid-column: 2; font-size: 0.95rem; justify-self: start; }
+.karta-cta-lediga svg { flex: none; }
 .karta-cta-text .karta-cta-lediga { margin-top: 14px; }
 .cabin .karta-vidare { margin: 8px 0 28px; }
 .hitta-topp { display: grid; gap: 10px; }
@@ -1800,6 +1808,8 @@ body:has(.sok-kort:not([hidden])) .mobilbar { display: none; }
 .upplev-kort .rad .pris { font: 400 0.88rem var(--f-data); color: var(--hav); }
 .upplev-kort .upplev-text { color: var(--muted); font-size: 0.95rem; line-height: 1.4; }
 .upplev-tomt { margin: 8px 0 0; color: var(--muted); }
+.upplev-alla-band { padding-bottom: clamp(32px, 4vw, 56px); }   /* rutan nedanför har egen ram (Mattias 2026-12-06: för mycket luft) */
+.upplev-boka-band { padding-top: 0; }
 .upplev-boka { display: flex; flex-wrap: wrap; gap: 20px 48px; align-items: center; justify-content: space-between; border: 1px solid var(--line); border-radius: var(--r-lg); padding: clamp(22px, 4vw, 40px); }
 .upplev-boka > div { flex: 1 1 420px; display: grid; gap: 8px; }
 .upplev-boka h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); }
@@ -2558,7 +2568,9 @@ body:has(.sok-kort:not([hidden])) .mobilbar { display: none; }
 .paplats .sida-fragor { padding-top: 0; }
 @media (max-width: 700px) { .sida-fragor { padding-block: 32px 40px; } }
 /* Upplev: högtiderna som en kompakt rad under de tre stora korten (Mattias 2026-12-05). Pågår en högtid får den etiketten Nu. */
-.upplev-aret { padding-block: 32px 40px; }
+.upplev-aret { padding-block: 32px 24px; }
+/* Allt att göra direkt under Under året utan bandets stora luft överst (Mattias 2026-12-06: för mycket luft). */
+.upplev-aret + .band { padding-top: clamp(20px, 2.5vw, 28px); }
 .upplev-aret .eyebrow { margin: 0 0 10px; font-size: 0.8rem; }
 .aret-rad { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
 .aret-rad a { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); color: var(--ink); text-decoration: none; transition: border-color .2s; }
@@ -2573,7 +2585,7 @@ body:has(.sok-kort:not([hidden])) .mobilbar { display: none; }
 .upplev-narheten a { font-weight: 700; }
 @media (max-width: 900px) { .aret-rad { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 700px) {
-  .upplev-aret { padding-bottom: 24px; }
+  .upplev-aret { padding-bottom: 20px; }
   .aret-rad { display: flex; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--kant)); padding: 0 var(--kant) 4px; }
   .aret-rad::-webkit-scrollbar { display: none; }
   .aret-rad a { flex: none; min-width: 190px; }
