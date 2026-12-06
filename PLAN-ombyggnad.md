@@ -646,3 +646,5 @@ pekas om. Efteråt: `tools/flyttlista.py --fran-json` (KEEP/QR/ERSATT), `tools/o
 - 2026-12-06: 3D-kartan version 9: 14 objekt från modellen (index.json med namn och storlek, objektfilerna hämtas först när de
   används eller när en redaktör öppnar Bygg). Mobilfliken lagd på igen (patch från b5fac9c).
 - 2026-12-06: Alla 24 objekt från Andreas modell i `assets/karta3d/objekt/` (bl.a. servicehusen, stugorna, tälten, trollet).
+- 2026-12-06: 3D-kartan version 11: alla objekt ritade i koden (stugorna, receptionen, kiosken, servicehusen m.m. direkt
+  under Bygg), `assets/karta3d/objekt/` borttagen lokalt och på testsidan. Grundkarta finns inte längre i README. Mobilfliken lagd på igen.
