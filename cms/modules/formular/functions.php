@@ -4,8 +4,13 @@
 //
 //   cms/storage/formular.json             formulären: fält, texter, val, mottagare (redigeras i CMS:et)
 //   cms/site/formular-start.json          webbplatsens startformulär, används tills någon har sparat
-//   cms/storage/formular/<formulär>/      inskicken (<id>.json) och deras bilder (<id>-<n>.jpg)
+//   cms/storage/formular/<formulär>/      inskicken (<id>.json) och deras filer (<id>-<n>.jpg eller .pdf)
 //   cms/storage/formular-nyckel.txt       hemlig nyckel för tidsstämpeln i formulären
+//
+// Känsliga uppgifter (1.30, t.ex. avbokning med kontonummer och läkarintyg): per formulär
+//   keep_days     hur många dagar inskicken sparas (0 = config form_keep_days). Rensas när någon skickar in eller öppnar Inkommet.
+//   mail_details  false = mejlet säger bara att något har kommit in (ämnesraden och en länk), utan fält och bilagor.
+// Fälttyperna 'file' (bild eller PDF) och 'consent' (kryssruta, t.ex. godkännande av hur uppgifterna används).
 declare(strict_types=1);
 
 const FORMS_FILE = STORAGE_DIR . '/formular.json';
@@ -15,8 +20,15 @@ const FORMS_MAX = 20;
 const FORM_FIELDS_MAX = 30;
 const FORM_OPTIONS_MAX = 40;
 const FORM_RECIPIENTS_MAX = 5;
-const FORM_TYPES = ['text', 'textarea', 'email', 'tel', 'select', 'image'];
+const FORM_TYPES = ['text', 'textarea', 'email', 'tel', 'select', 'image', 'file', 'consent'];
 const FORM_TEXT_MAX = ['text' => 200, 'textarea' => 3000, 'email' => 200, 'tel' => 30, 'select' => 200];
+// Fält som tar emot en fil i stället för text.
+const FORM_UPLOAD_TYPES = ['image', 'file'];
+// PDF i fält av typen 'file' (1.30). Bilder i samma fält krymps som foton.
+const FORM_PDF_MAX = 10 * 1024 * 1024;
+// Det som sparas för en ikryssad kryssruta (consent).
+const FORM_CONSENT_YES = 'Ja';
+const FORM_KEEP_MAX = 3650;
 // Gäller bara när webbläsaren inte har krympt fotot (form.js gör det före uppladdningen).
 const FORM_IMAGE_MAX = 20 * 1024 * 1024;
 // Större bilder (i pixlar) än så här får servern inte minne att packa upp.
@@ -33,7 +45,7 @@ const FORM_SUBMITS_MAX = 5;
 // page = sidfilen formuläret visas på (en nyckel i config 'pages', '' = ingen sida). intro = text ovanför
 // formuläret när det läggs sist på sidan.
 const FORM_DEFAULTS = ['id' => '', 'title' => '', 'active' => true, 'page' => '', 'intro' => '', 'recipients' => [], 'subject' => '',
-  'button' => 'Skicka', 'success' => 'Tack! Vi har tagit emot ditt meddelande.', 'fields' => []];
+  'button' => 'Skicka', 'success' => 'Tack! Vi har tagit emot ditt meddelande.', 'keep_days' => 0, 'mail_details' => true, 'fields' => []];
 const FORM_FIELD_DEFAULTS = ['id' => '', 'type' => 'text', 'label' => '', 'help' => '', 'placeholder' => '',
   'required' => false, 'options' => [], 'dynamic' => false];
 
@@ -94,6 +106,9 @@ function validate_forms($list): void {
     form_text($f['subject'], 150, "ämnesraden ($where)");
     form_text($f['button'], 60, "knapptexten ($where)");
     form_text($f['success'], 500, "tackmeddelandet ($where)", true, true);
+    if (!is_int($f['keep_days']) || $f['keep_days'] < 0 || $f['keep_days'] > FORM_KEEP_MAX)
+      throw new InvalidArgumentException("Antal dagar som inskicken sparas ska vara 0–" . FORM_KEEP_MAX . " ($where)");
+    if (!is_bool($f['mail_details'])) throw new InvalidArgumentException("Ogiltigt val för mejlet i $where");
     if (!is_array($f['fields']) || !array_is_list($f['fields']) || !$f['fields'] || count($f['fields']) > FORM_FIELDS_MAX)
       throw new InvalidArgumentException("$where ska ha 1–" . FORM_FIELDS_MAX . ' fält');
     $fids = [];
@@ -219,7 +234,7 @@ function form_options(array $field, array $dynamic): array {
 // Returnerar ['ok' => bool, 'errors' => [...], 'values' => [fält-id => värde]] – värdena för att fylla i formuläret igen.
 function form_submit(array $form, array $post, array $files, array $dynamic = []): array {
   $values = [];
-  foreach ($form['fields'] as $x) if ($x['type'] !== 'image') $values[$x['id']] = is_string($post[$x['id']] ?? null) ? $post[$x['id']] : '';
+  foreach ($form['fields'] as $x) if (!in_array($x['type'], FORM_UPLOAD_TYPES, true)) $values[$x['id']] = is_string($post[$x['id']] ?? null) ? $post[$x['id']] : '';
   $fail = fn(array $errors) => ['ok' => false, 'errors' => $errors, 'values' => $values];
 
   if (!$form['active']) return $fail(['Formuläret tar inte emot några inskick just nu.']);
@@ -234,15 +249,27 @@ function form_submit(array $form, array $post, array $files, array $dynamic = []
     $label = $x['label'];
     // Rubriken inom citattecken i felmeddelandena, eftersom den ofta är en fråga ("Vad gäller det?").
     $q = rtrim($label, ' :');
-    if ($x['type'] === 'image') {
+    if (in_array($x['type'], FORM_UPLOAD_TYPES, true)) {
       $file = $files[$x['id']] ?? null;
       if (!is_array($file) || ($file['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_NO_FILE || ($file['name'] ?? '') === '') {
-        if ($x['required']) $errors[] = "Bifoga en bild i \"$q\".";
+        if ($x['required']) $errors[] = $x['type'] === 'file' ? "Bifoga en fil i \"$q\"." : "Bifoga en bild i \"$q\".";
         continue;
       }
-      $img = form_image($file, $err);
+      // 'file' (1.30): en PDF sparas som den är, en bild krymps som i 'image'.
+      $pdf = $x['type'] === 'file' ? form_pdf($file, $err) : null;
+      if ($pdf !== null) { $images[] = ['label' => $label, 'data' => $pdf, 'ext' => 'pdf']; continue; }
       if ($err) { $errors[] = "\"$q\": $err"; continue; }
-      $images[] = ['label' => $label, 'data' => $img];
+      $img = form_image($file, $err);
+      if ($err) { $errors[] = "\"$q\": " . ($x['type'] === 'file' ? 'Filen är varken en PDF eller en bild som går att läsa (JPG, PNG eller WEBP).' : $err); continue; }
+      $images[] = ['label' => $label, 'data' => $img, 'ext' => 'jpg'];
+      continue;
+    }
+    // Kryssruta (1.30): ikryssad = "Ja". Måste den kryssas i stoppas inskicket annars.
+    if ($x['type'] === 'consent') {
+      $on = ($values[$x['id']] ?? '') !== '';
+      $values[$x['id']] = $on ? FORM_CONSENT_YES : '';
+      if (!$on && $x['required']) { $errors[] = "Kryssa i \"$q\"."; continue; }
+      $rows[] = [$x, $on ? FORM_CONSENT_YES : ''];
       continue;
     }
     if (!mb_check_encoding($values[$x['id']], 'UTF-8')) {
@@ -288,10 +315,12 @@ function form_submit(array $form, array $post, array $files, array $dynamic = []
     'values' => array_map(fn($r) => ['id' => $r[0]['id'], 'label' => $r[0]['label'], 'type' => $r[0]['type'], 'value' => $r[1]], $rows),
     'files' => [], 'mailed' => false];
   foreach ($images as $n => $img) {
-    $file = "$id-" . ($n + 1) . '.jpg';
+    $file = "$id-" . ($n + 1) . '.' . ($img['ext'] ?? 'jpg');
     file_put_contents("$dir/$file", $img['data']);
     $entry['files'][] = ['label' => $img['label'], 'file' => $file];
   }
+  // Gamla inskick i det här formuläret tas bort nu, inte bara när någon öppnar Inkommet (1.30).
+  form_prune($form['id']);
   // Skräp: sparas men mejlas inte. Besökaren (roboten) får samma svar som vanligt.
   if ($spam = form_spam_reason($rows)) {
     $entry['status'] = 'skräp';
@@ -313,7 +342,7 @@ function form_mail_saved(array $entry): bool {
   $images = [];
   foreach ($entry['files'] as $f) {
     $path = FORMS_ENTRY_DIR . '/' . $entry['form'] . '/' . $f['file'];
-    if (is_file($path)) $images[] = ['label' => $f['label'], 'data' => (string)file_get_contents($path)];
+    if (is_file($path)) $images[] = ['label' => $f['label'], 'data' => (string)file_get_contents($path), 'ext' => pathinfo($f['file'], PATHINFO_EXTENSION)];
   }
   return form_mail($form, $entry, $images);
 }
@@ -329,15 +358,27 @@ function form_mail(array $form, array $entry, array $images): bool {
   $subject = preg_replace_callback('/\{([a-z][a-z0-9_]*)\}/', fn($m) => preg_replace('/\s+/u', ' ', $by[$m[1]] ?? ''), $form['subject']);
   $subject = mb_substr(trim(preg_replace('/\(\s*\)|\s{2,}/u', ' ', $subject)), 0, 200);
   $lines = ["Nytt inskick från formuläret \"{$form['title']}\" på webbplatsen.", ''];
-  foreach ($entry['values'] as $v) {
-    $val = $v['value'] === '' ? '(ej ifyllt)' : $v['value'];
-    $lines[] = $v['type'] === 'textarea' ? "{$v['label']}:\n$val\n" : "{$v['label']}: $val";
-  }
-  if ($images) $lines[] = "\nBifogade bilder: " . count($images);
   $url = rtrim(config()['site_url'], '/');
-  if ($url !== '') $lines[] = "\nAlla inskick finns också i CMS:et: $url/cms/page.php?m=formular";
+  if (!$form['mail_details']) {
+    // Känsliga uppgifter (1.30): bara att något har kommit in. Fälten och filerna finns i CMS:et, bakom inloggning.
+    $lines[] = 'Uppgifterna skickas inte med e-post. Logga in i CMS:et och läs dem under Formulär → Inkommet'
+      . ($url !== '' ? ":\n$url/cms/page.php?m=formular" : '.');
+    $keep = form_keep_days($form);
+    $lines[] = "\nInskicket tas bort automatiskt efter $keep dagar. Ta bort det med \"Klar – radera\" när ärendet är klart.";
+    $images = [];
+    $replyTo = '';
+  } else {
+    foreach ($entry['values'] as $v) {
+      $val = $v['value'] === '' ? '(ej ifyllt)' : $v['value'];
+      $lines[] = $v['type'] === 'textarea' ? "{$v['label']}:\n$val\n" : "{$v['label']}: $val";
+    }
+    if ($images) $lines[] = "\nBifogade filer: " . count($images);
+    if ($url !== '') $lines[] = "\nAlla inskick finns också i CMS:et: $url/cms/page.php?m=formular";
+  }
   if ($replyTo !== '') $lines[] = 'Svara på det här mejlet för att svara avsändaren.';
-  $att = array_map(fn($img, $n) => ['name' => $form['id'] . '-bild-' . ($n + 1) . '.jpg', 'mime' => 'image/jpeg', 'data' => $img['data']], $images, array_keys($images));
+  $att = array_map(fn($img, $n) => ($img['ext'] ?? 'jpg') === 'pdf'
+    ? ['name' => $form['id'] . '-fil-' . ($n + 1) . '.pdf', 'mime' => 'application/pdf', 'data' => $img['data']]
+    : ['name' => $form['id'] . '-bild-' . ($n + 1) . '.jpg', 'mime' => 'image/jpeg', 'data' => $img['data']], $images, array_keys($images));
   $ok = false;
   foreach ($form['recipients'] as $to) {
     $sent = send_mail($to, $subject, implode("\n", $lines), ['reply_to' => $replyTo, 'attachments' => $att]);
@@ -345,6 +386,20 @@ function form_mail(array $form, array $entry, array $images): bool {
     $ok = $ok || $sent;
   }
   return $ok;
+}
+
+// En uppladdad PDF (1.30): innehållet om filen är en PDF, annars null. $err sätts bara när filen inte gick att ta emot
+// eller är en för stor PDF; är den ingen PDF är $err null (då prövas den som bild).
+function form_pdf(array $file, ?string &$err): ?string {
+  $err = null;
+  $code = $file['error'] ?? UPLOAD_ERR_NO_FILE;
+  $tmp = (string)($file['tmp_name'] ?? '');
+  if ($code === UPLOAD_ERR_INI_SIZE || $code === UPLOAD_ERR_FORM_SIZE) { $err = 'Filen är för stor (max ' . (FORM_PDF_MAX >> 20) . ' MB).'; return null; }
+  if ($code !== UPLOAD_ERR_OK || !is_uploaded_file($tmp)) { $err = 'Filen kunde inte laddas upp. Försök igen.'; return null; }
+  $head = (string)@file_get_contents($tmp, false, null, 0, 5);
+  if ($head !== '%PDF-' || (new finfo(FILEINFO_MIME_TYPE))->file($tmp) !== 'application/pdf') return null;
+  if (filesize($tmp) > FORM_PDF_MAX) { $err = 'PDF:en är för stor (max ' . (FORM_PDF_MAX >> 20) . ' MB).'; return null; }
+  return (string)file_get_contents($tmp);
 }
 
 // Kontrollerar en uppladdad bild, vänder den rätt, skalar ned den och returnerar den som JPEG.
@@ -408,24 +463,38 @@ function form_entry_read(string $form, string $id): array {
 
 function form_entry_delete(string $form, string $id): void {
   $e = form_entry_read($form, $id);
-  foreach ($e['files'] ?? [] as $x) if (preg_match('/^[\w-]+\.jpg$/', $x['file'])) @unlink(FORMS_ENTRY_DIR . "/$form/{$x['file']}");
+  foreach ($e['files'] ?? [] as $x) if (preg_match('/^[\w-]+\.(jpg|pdf)$/', $x['file'])) @unlink(FORMS_ENTRY_DIR . "/$form/{$x['file']}");
   @unlink(form_entry_file($form, $id));
+}
+
+// Hur många dagar formulärets inskick sparas: formulärets keep_days (1.30), annars config form_keep_days.
+function form_keep_days(?array $form): int {
+  $own = (int)($form['keep_days'] ?? 0);
+  return $own > 0 ? $own : max(1, (int)config()['form_keep_days']);
+}
+
+// Tar bort ett formulärs inskick som är äldre än formulärets sparatid. Formulär som tagits bort: config form_keep_days.
+function form_prune(string $form): void {
+  if (!preg_match(FORM_ID_PATTERN, $form)) return;
+  $limit = date('Ymd', time() - form_keep_days(form_get($form)) * 86400);
+  foreach (glob(FORMS_ENTRY_DIR . "/$form/*.json") ?: [] as $f) {
+    $id = basename($f, '.json');
+    if (preg_match(FORM_ENTRY_PATTERN, $id) && substr($id, 0, 8) < $limit) form_entry_delete($form, $id);
+  }
 }
 
 // Alla inskick, nyast först, grupperade per formulär. Gamla inskick rensas bort först.
 function form_entries(): array {
-  $keep = max(1, (int)config()['form_keep_days']);
-  $limit = date('Ymd', time() - $keep * 86400);
   $out = [];
   foreach (glob(FORMS_ENTRY_DIR . '/*', GLOB_ONLYDIR) ?: [] as $dir) {
     $form = basename($dir);
     if (!preg_match(FORM_ID_PATTERN, $form)) continue;
+    form_prune($form);
     $files = glob("$dir/*.json") ?: [];
     rsort($files);
     foreach ($files as $f) {
       $id = basename($f, '.json');
       if (!preg_match(FORM_ENTRY_PATTERN, $id)) continue;
-      if (substr($id, 0, 8) < $limit) { form_entry_delete($form, $id); continue; }
       $e = json_decode((string)file_get_contents($f), true);
       if (is_array($e)) $out[$form][] = $e;
     }

@@ -61,6 +61,9 @@
     else if (x.type === 'select') input = `<select${name}${req}${desc}><option value="">${esc(x.placeholder || 'Välj …')}</option>`
       + x.options.map(o => `<option value="${esc(o)}">${esc(o)}</option>`).join('') + '</select>';
     else if (x.type === 'image') input = `<input type="file"${name}${req}${desc} accept="image/jpeg,image/png,image/webp">`;
+    else if (x.type === 'file') input = `<input type="file"${name}${req}${desc} accept="application/pdf,image/jpeg,image/png,image/webp">`;
+    // Kryssruta (1.30): rutan i etiketten, före texten.
+    else if (x.type === 'consent') return `<div class="field field-consent"><label for="${fid}"><input type="checkbox"${name} value="ja"${req}${desc}> ${esc(x.label)}${x.required ? '' : ' <span class="optional">(frivilligt)</span>'}</label>${help}</div>`;
     else input = `<input type="${x.type === 'email' || x.type === 'tel' ? x.type : 'text'}"${name}${req}${desc}${ph}`
       + (x.type === 'email' || x.type === 'tel' ? ` autocomplete="${x.type}"` : '') + ` maxlength="${MAX[x.type]}">`;
     return `<div class="field field-${x.type}"><label for="${fid}">${esc(x.label)}${x.required ? '' : ' <span class="optional">(frivilligt)</span>'}</label>${input}${help}</div>`;

@@ -1,171 +1,295 @@
 [
- {
-  "id": "bokningsforfragan",
-  "title": "Skicka en förfrågan",
-  "active": true,
-  "page": "kontakt.php",
-  "intro": "Har du frågor om boende, grupper, bastuflotten eller något annat? Skriv till oss, så svarar vi så snart vi kan. Det här är en förfrågan, inte en bokning.",
-  "recipients": ["info@dragso.se", "andreas@dragso.se"],
-  "subject": "Förfrågan via webbplatsen: {typ}",
-  "button": "Skicka förfrågan",
-  "success": "Tack! Vi har fått din förfrågan och svarar så snart vi kan.",
-  "fields": [
-   {
-    "id": "namn",
-    "type": "text",
-    "label": "Namn",
-    "required": true
-   },
-   {
-    "id": "epost",
-    "type": "email",
-    "label": "E-post",
-    "required": true
-   },
-   {
-    "id": "telefon",
-    "type": "tel",
-    "label": "Telefon"
-   },
-   {
-    "id": "typ",
-    "type": "select",
-    "label": "Vad gäller det?",
-    "required": true,
-    "options": [
-     "Stuga",
-     "Campingplats eller ställplats",
-     "Bastuflotten",
-     "Grupp, förening eller företag",
-     "Annat"
+  {
+    "id": "bokningsforfragan",
+    "title": "Skicka en förfrågan",
+    "active": true,
+    "page": "kontakt.php",
+    "intro": "Har du frågor om boende, grupper, bastuflotten eller något annat? Skriv till oss, så svarar vi så snart vi kan. Det här är en förfrågan, inte en bokning.",
+    "recipients": [
+      "info@dragso.se",
+      "andreas@dragso.se"
+    ],
+    "subject": "Förfrågan via webbplatsen: {typ}",
+    "button": "Skicka förfrågan",
+    "success": "Tack! Vi har fått din förfrågan och svarar så snart vi kan.",
+    "fields": [
+      {
+        "id": "namn",
+        "type": "text",
+        "label": "Namn",
+        "required": true
+      },
+      {
+        "id": "epost",
+        "type": "email",
+        "label": "E-post",
+        "required": true
+      },
+      {
+        "id": "telefon",
+        "type": "tel",
+        "label": "Telefon"
+      },
+      {
+        "id": "typ",
+        "type": "select",
+        "label": "Vad gäller det?",
+        "required": true,
+        "options": [
+          "Stuga",
+          "Campingplats eller ställplats",
+          "Bastuflotten",
+          "Grupp, förening eller företag",
+          "Annat"
+        ]
+      },
+      {
+        "id": "datum",
+        "type": "text",
+        "label": "Datum",
+        "placeholder": "Till exempel 4–7 juli",
+        "help": "När vill du komma, och hur länge?"
+      },
+      {
+        "id": "antal",
+        "type": "text",
+        "label": "Antal personer"
+      },
+      {
+        "id": "meddelande",
+        "type": "textarea",
+        "label": "Meddelande",
+        "required": true
+      }
     ]
-   },
-   {
-    "id": "datum",
-    "type": "text",
-    "label": "Datum",
-    "placeholder": "Till exempel 4–7 juli",
-    "help": "När vill du komma, och hur länge?"
-   },
-   {
-    "id": "antal",
-    "type": "text",
-    "label": "Antal personer"
-   },
-   {
-    "id": "meddelande",
-    "type": "textarea",
-    "label": "Meddelande",
-    "required": true
-   }
-  ]
- },
- {
-  "id": "felanmalan",
-  "title": "Felanmälan",
-  "active": true,
-  "page": "felanmalan.php",
-  "intro": "Är något trasigt, slut eller inte städat? Berätta, så åtgärdar vi det så snart vi kan. Vid akuta fel, till exempel vattenläcka eller strömavbrott, ring receptionen direkt.",
-  "recipients": ["info@dragso.se", "andreas@dragso.se"],
-  "subject": "Felanmälan: {plats} – {vad}",
-  "button": "Skicka felanmälan",
-  "success": "Tack! Receptionen har fått din felanmälan och tittar på det så snart vi kan.",
-  "fields": [
-   {
-    "id": "plats",
-    "type": "select",
-    "label": "Var är det?",
-    "required": true,
-    "options": [
-     "Östra servicehuset nr 1 (gamla)",
-     "Östra servicehuset nr 2",
-     "Östra servicehuset nr 3",
-     "Östra servicehuset nr 4",
-     "Centrala servicehuset FC1",
-     "Centrala servicehuset FC2",
-     "Västra servicehuset nr 1",
-     "Västra servicehuset nr 2",
-     "Västra servicehuset nr 3",
-     "Västra servicehuset nr 4",
-     "Stuga",
-     "Campingplats",
-     "Annan plats"
+  },
+  {
+    "id": "felanmalan",
+    "title": "Felanmälan",
+    "active": true,
+    "page": "felanmalan.php",
+    "intro": "Är något trasigt, slut eller inte städat? Berätta, så åtgärdar vi det så snart vi kan. Vid akuta fel, till exempel vattenläcka eller strömavbrott, ring receptionen direkt.",
+    "recipients": [
+      "info@dragso.se",
+      "andreas@dragso.se"
+    ],
+    "subject": "Felanmälan: {plats} – {vad}",
+    "button": "Skicka felanmälan",
+    "success": "Tack! Receptionen har fått din felanmälan och tittar på det så snart vi kan.",
+    "fields": [
+      {
+        "id": "plats",
+        "type": "select",
+        "label": "Var är det?",
+        "required": true,
+        "options": [
+          "Östra servicehuset nr 1 (gamla)",
+          "Östra servicehuset nr 2",
+          "Östra servicehuset nr 3",
+          "Östra servicehuset nr 4",
+          "Centrala servicehuset FC1",
+          "Centrala servicehuset FC2",
+          "Västra servicehuset nr 1",
+          "Västra servicehuset nr 2",
+          "Västra servicehuset nr 3",
+          "Västra servicehuset nr 4",
+          "Stuga",
+          "Campingplats",
+          "Annan plats"
+        ]
+      },
+      {
+        "id": "vad",
+        "type": "select",
+        "label": "Vad gäller det?",
+        "required": true,
+        "options": [
+          "Toalett",
+          "Urinoar",
+          "Dusch",
+          "Handfat",
+          "Bastu",
+          "Tvättmaskin",
+          "Torktumlare",
+          "Kök",
+          "Diskrum",
+          "Diskmaskin",
+          "Ugn",
+          "Latrin",
+          "Kortläsare",
+          "El",
+          "Vatten eller avlopp",
+          "Värme eller kyla",
+          "Wifi",
+          "Annat"
+        ]
+      },
+      {
+        "id": "problem",
+        "type": "select",
+        "label": "Vad har hänt?",
+        "required": true,
+        "options": [
+          "Toalettpapper slut",
+          "Hushållspapper slut",
+          "Behöver städas",
+          "Inget varmvatten",
+          "Inget vatten",
+          "Munstycket är trasigt",
+          "Kortläsarens lampa är svart",
+          "Luckan går inte att öppna",
+          "Fungerar inte",
+          "Något är trasigt",
+          "Annat"
+        ]
+      },
+      {
+        "id": "nummer",
+        "type": "text",
+        "label": "Nummer",
+        "help": "Numret på duschen, toaletten, maskinen, stugan eller platsen, om det finns ett.",
+        "placeholder": "Till exempel dusch 3 eller stuga 34"
+      },
+      {
+        "id": "beskrivning",
+        "type": "textarea",
+        "label": "Beskriv gärna mer"
+      },
+      {
+        "id": "bild",
+        "type": "image",
+        "label": "Bild",
+        "help": "Ta gärna en bild av felet."
+      },
+      {
+        "id": "namn",
+        "type": "text",
+        "label": "Namn"
+      },
+      {
+        "id": "telefon",
+        "type": "tel",
+        "label": "Telefon",
+        "help": "Om vi behöver nå dig."
+      }
     ]
-   },
-   {
-    "id": "vad",
-    "type": "select",
-    "label": "Vad gäller det?",
-    "required": true,
-    "options": [
-     "Toalett",
-     "Urinoar",
-     "Dusch",
-     "Handfat",
-     "Bastu",
-     "Tvättmaskin",
-     "Torktumlare",
-     "Kök",
-     "Diskrum",
-     "Diskmaskin",
-     "Ugn",
-     "Latrin",
-     "Kortläsare",
-     "El",
-     "Vatten eller avlopp",
-     "Värme eller kyla",
-     "Wifi",
-     "Annat"
+  },
+  {
+    "id": "avbokning",
+    "title": "Avbokning och återbetalning",
+    "active": true,
+    "page": "bokningsregler.php",
+    "intro": "",
+    "recipients": [
+      "info@dragso.se",
+      "andreas@dragso.se"
+    ],
+    "subject": "Avbokning: {fornamn} {efternamn}, faktura {faktura}",
+    "button": "Skicka avbokningen",
+    "success": "Tack! Receptionen har fått din avbokning och hör av sig om eventuell återbetalning.",
+    "keep_days": 60,
+    "mail_details": false,
+    "fields": [
+      {
+        "id": "fornamn",
+        "type": "text",
+        "label": "Förnamn",
+        "help": "",
+        "placeholder": "",
+        "required": true,
+        "options": [],
+        "dynamic": false
+      },
+      {
+        "id": "efternamn",
+        "type": "text",
+        "label": "Efternamn",
+        "help": "",
+        "placeholder": "",
+        "required": true,
+        "options": [],
+        "dynamic": false
+      },
+      {
+        "id": "faktura",
+        "type": "text",
+        "label": "Fakturanummer",
+        "help": "Står på fakturan och i bokningsbekräftelsen.",
+        "placeholder": "",
+        "required": true,
+        "options": [],
+        "dynamic": false
+      },
+      {
+        "id": "epost",
+        "type": "email",
+        "label": "E-post",
+        "help": "",
+        "placeholder": "",
+        "required": true,
+        "options": [],
+        "dynamic": false
+      },
+      {
+        "id": "telefon",
+        "type": "tel",
+        "label": "Telefon",
+        "help": "",
+        "placeholder": "",
+        "required": true,
+        "options": [],
+        "dynamic": false
+      },
+      {
+        "id": "bank",
+        "type": "text",
+        "label": "Bank",
+        "help": "",
+        "placeholder": "T.ex. Swedbank",
+        "required": false,
+        "options": [],
+        "dynamic": false
+      },
+      {
+        "id": "konto",
+        "type": "text",
+        "label": "Clearing- och kontonummer",
+        "help": "Dit vi betalar tillbaka, om du har rätt till återbetalning.",
+        "placeholder": "T.ex. 8327-9 123 456 789-0",
+        "required": false,
+        "options": [],
+        "dynamic": false
+      },
+      {
+        "id": "intyg",
+        "type": "file",
+        "label": "Läkarintyg",
+        "help": "Om du avbokar på grund av sjukdom eller olycksfall senare än 15 dagar före ankomst. PDF eller foto.",
+        "placeholder": "",
+        "required": false,
+        "options": [],
+        "dynamic": false
+      },
+      {
+        "id": "meddelande",
+        "type": "textarea",
+        "label": "Övrigt",
+        "help": "",
+        "placeholder": "",
+        "required": false,
+        "options": [],
+        "dynamic": false
+      },
+      {
+        "id": "samtycke",
+        "type": "consent",
+        "label": "Jag godkänner att Dragsö Camping använder uppgifterna, och ett bifogat läkarintyg, för att hantera avbokningen.",
+        "help": "Uppgifterna mejlas inte. De finns bara hos receptionen och raderas när ärendet är klart, senast efter 60 dagar.",
+        "placeholder": "",
+        "required": true,
+        "options": [],
+        "dynamic": false
+      }
     ]
-   },
-   {
-    "id": "problem",
-    "type": "select",
-    "label": "Vad har hänt?",
-    "required": true,
-    "options": [
-     "Toalettpapper slut",
-     "Hushållspapper slut",
-     "Behöver städas",
-     "Inget varmvatten",
-     "Inget vatten",
-     "Munstycket är trasigt",
-     "Kortläsarens lampa är svart",
-     "Luckan går inte att öppna",
-     "Fungerar inte",
-     "Något är trasigt",
-     "Annat"
-    ]
-   },
-   {
-    "id": "nummer",
-    "type": "text",
-    "label": "Nummer",
-    "help": "Numret på duschen, toaletten, maskinen, stugan eller platsen, om det finns ett.",
-    "placeholder": "Till exempel dusch 3 eller stuga 34"
-   },
-   {
-    "id": "beskrivning",
-    "type": "textarea",
-    "label": "Beskriv gärna mer"
-   },
-   {
-    "id": "bild",
-    "type": "image",
-    "label": "Bild",
-    "help": "Ta gärna en bild av felet."
-   },
-   {
-    "id": "namn",
-    "type": "text",
-    "label": "Namn"
-   },
-   {
-    "id": "telefon",
-    "type": "tel",
-    "label": "Telefon",
-    "help": "Om vi behöver nå dig."
-   }
-  ]
- }
+  }
 ]

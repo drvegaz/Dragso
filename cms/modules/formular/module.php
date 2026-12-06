@@ -37,7 +37,9 @@ return [
       json_out(['ok' => true, 'forms' => forms_load(), 'base' => $version]);
     }
     if ($action === 'form_entries') {
-      json_out(['entries' => (object)form_entries(), 'keepDays' => (int)config()['form_keep_days']]);
+      // keep: hur många dagar varje formulärs inskick sparas (1.30, keep_days i formuläret, annars keepDays).
+      json_out(['entries' => (object)form_entries(), 'keepDays' => (int)config()['form_keep_days'],
+        'keep' => (object)array_column(array_map(fn($f) => [$f['id'], form_keep_days($f)], forms_load()), 1, 0)]);
     }
     if ($action === 'form_entry') {
       require_write();
@@ -57,15 +59,16 @@ return [
       form_entry_write($e);
       json_out(['ok' => true, 'entry' => $e]);
     }
-    // Bild till ett inskick: api.php?action=form_file&form=…&file=…
+    // Bild eller PDF (1.30) till ett inskick: api.php?action=form_file&form=…&file=…
     if ($action === 'form_file') {
       $form = (string)($_GET['form'] ?? '');
       $file = (string)($_GET['file'] ?? '');
-      if (!preg_match(FORM_ID_PATTERN, $form) || !preg_match('/^\d{8}-\d{6}-[a-f0-9]{6}-\d{1,2}\.jpg$/', $file)
-        || !is_file($path = FORMS_ENTRY_DIR . "/$form/$file")) json_out(['error' => 'Bilden finns inte.'], 404);
-      header('Content-Type: image/jpeg');
+      if (!preg_match(FORM_ID_PATTERN, $form) || !preg_match('/^\d{8}-\d{6}-[a-f0-9]{6}-\d{1,2}\.(jpg|pdf)$/', $file)
+        || !is_file($path = FORMS_ENTRY_DIR . "/$form/$file")) json_out(['error' => 'Filen finns inte.'], 404);
+      header('Content-Type: ' . (str_ends_with($file, '.pdf') ? 'application/pdf' : 'image/jpeg'));
       header('X-Content-Type-Options: nosniff');
-      header('Cache-Control: private, max-age=3600');
+      // Inte i webbläsarens cache: filen kan vara ett läkarintyg som tas bort när ärendet är klart.
+      header('Cache-Control: private, no-store');
       header('Content-Disposition: inline; filename="' . $file . '"');
       readfile($path);
       exit;

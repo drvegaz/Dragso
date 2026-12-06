@@ -22,6 +22,7 @@
 //
 // Uppmärkningen: div.cms-form#form-<id> > (div.success | div.errors > ul) + form > div.field > label + input …
 // Valfria fält får <span class="optional">(frivilligt)</span> i rubriken, och hjälptexter <small class="help">.
+// Kryssrutor (consent, 1.30): div.field.field-consent > label > input[type=checkbox] + text. Filfält (file): PDF eller bild.
 // Robotfällan ligger i div.field.hp – dölj den med CSS (position:absolute;left:-9999px).
 //
 // Webbplatsens sida får inte själv definiera funktioner som finns i cms/lib.php (t.ex. csrf_token, h).
@@ -98,7 +99,7 @@ function cms_form_html(string $id, array $opt = []): string {
     foreach ($result['errors'] as $err) $out .= '<li>' . $e($err) . '</li>';
     $out .= '</ul></div>';
   }
-  $multipart = in_array('image', array_column($form['fields'], 'type'), true);
+  $multipart = (bool)array_intersect(FORM_UPLOAD_TYPES, array_column($form['fields'], 'type'));
   $out .= '<form method="post" action="#form-' . $e($id) . '"' . ($multipart ? ' enctype="multipart/form-data"' : '') . '>'
     . '<input type="hidden" name="cms_form" value="' . $e($id) . '">'
     . '<input type="hidden" name="cms_t" value="' . $e(form_token($id)) . '">'
@@ -112,6 +113,13 @@ function cms_form_html(string $id, array $opt = []): string {
     $desc = $help ? ' aria-describedby="' . $e("$fid-help") . '"' : '';
     $ph = $x['placeholder'] !== '' ? ' placeholder="' . $e($x['placeholder']) . '"' : '';
     $val = $values[$x['id']] ?? '';
+    // Kryssruta (1.30): rutan står i etiketten, före texten.
+    if ($x['type'] === 'consent') {
+      $out .= '<div class="field field-consent"><label for="' . $e($fid) . '"><input type="checkbox" id="' . $e($fid) . '" name="' . $e($x['id']) . '" value="ja"'
+        . ($val !== '' ? ' checked' : '') . ($x['required'] ? ' required' : '') . ($help ? ' aria-describedby="' . $e("$fid-help") . '"' : '') . '> '
+        . $e($x['label']) . ($x['required'] ? '' : ' <span class="optional">(frivilligt)</span>') . '</label>' . $help . '</div>';
+      continue;
+    }
     $out .= '<div class="field field-' . $e($x['type']) . '"><label for="' . $e($fid) . '">' . $e($x['label'])
       . ($x['required'] ? '' : ' <span class="optional">(frivilligt)</span>') . '</label>';
     $name = ' id="' . $e($fid) . '" name="' . $e($x['id']) . '"';
@@ -130,6 +138,9 @@ function cms_form_html(string $id, array $opt = []): string {
         break;
       case 'image':
         $out .= "<input type=\"file\"$name$req$desc accept=\"image/jpeg,image/png,image/webp\">";
+        break;
+      case 'file':
+        $out .= "<input type=\"file\"$name$req$desc accept=\"application/pdf,image/jpeg,image/png,image/webp\">";
         break;
       default:
         $type = ['email' => 'email', 'tel' => 'tel'][$x['type']] ?? 'text';

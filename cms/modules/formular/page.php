@@ -110,10 +110,14 @@
 <script>
 const csrf = <?= json_encode(csrf_token()) ?>;
 const PAGES = <?= json_encode((object)config()['pages'], JSON_UNESCAPED_UNICODE) ?>;
-const TYPES = { text: 'Kort text', textarea: 'Lång text', email: 'E-post', tel: 'Telefon', select: 'Lista med val', image: 'Foto' };
+const TYPES = { text: 'Kort text', textarea: 'Lång text', email: 'E-post', tel: 'Telefon', select: 'Lista med val', image: 'Foto',
+  file: 'Bild eller PDF', consent: 'Kryssruta (t.ex. godkännande)' };
+const UPLOADS = ['image', 'file'];
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const $ = (id) => document.getElementById(id);
-let forms = [], base = '', saved = '', entries = {}, current = 0, inboxForm = '', open = new Set();
+let forms = [], base = '', saved = '', entries = {}, current = 0, inboxForm = '', open = new Set(), keepDays = 0, keep = {};
+// Formulär med känsliga uppgifter (1.30, mail_details: false): "Klar – radera" i stället för Hanterad och Ta bort.
+const sensitive = (id) => forms.find(f => f.id === id)?.mail_details === false;
 
 async function api(action, body, query = '') {
   const r = await fetch('api.php?action=' + action + query, { method: body ? 'POST' : 'GET',
@@ -139,6 +143,7 @@ const when = (iso) => { const d = new Date(iso); return `${d.getDate()} ${MONTHS
 const formTitle = (id) => forms.find(f => f.id === id)?.title || entries[id]?.[0]?.title || id;
 
 function renderInbox() {
+  $('keep').textContent = `Inskick i det här formuläret sparas i ${keep[inboxForm] || keepDays} dagar och tas sedan bort automatiskt.`;
   const ids = [...new Set([...forms.map(f => f.id), ...Object.keys(entries)])];
   if (!ids.includes(inboxForm)) inboxForm = ids.find(id => (entries[id] || []).some(e => e.status === 'ny')) || ids[0] || '';
   $('formChips').innerHTML = ids.map(id => {
@@ -166,14 +171,18 @@ function renderInbox() {
       ${isOpen ? `<div class="body">
         ${e.status === 'skräp' ? `<p class="spam">Sorterat som skräp: ${esc(e.spam || '')}. Det har inte mejlats.</p>` : ''}
         <dl>${e.values.map(v => `<dt>${esc(v.label)}</dt><dd>${val(v)}</dd>`).join('')}</dl>
-        ${e.files.length ? `<div class="imgs">${e.files.map(f => { const u = `api.php?action=form_file&form=${encodeURIComponent(e.form)}&file=${encodeURIComponent(f.file)}`; return `<a href="${u}" target="_blank" rel="noopener"><img src="${u}" alt="${esc(f.label)}"></a>`; }).join('')}</div>` : ''}
+        ${e.files.length ? `<div class="imgs">${e.files.map(f => { const u = `api.php?action=form_file&form=${encodeURIComponent(e.form)}&file=${encodeURIComponent(f.file)}`;
+          return /\.pdf$/.test(f.file) ? `<a class="btn sm" href="${u}" target="_blank" rel="noopener">📄 ${esc(f.label.replace(/:\s*$/, ''))} (PDF)</a>` : `<a href="${u}" target="_blank" rel="noopener"><img src="${u}" alt="${esc(f.label)}"></a>`; }).join('')}</div>` : ''}
         <div class="bar">
           ${e.status === 'skräp'
             ? '<button class="btn sm" type="button" data-act="notspam">Inte skräp – flytta till Nya och mejla</button>'
+            : sensitive(e.form) ? '<button class="btn sm" type="button" data-act="spam">Skräp</button>'
             : `<button class="btn sm" type="button" data-act="status">${e.status === 'ny' ? 'Markera som hanterad' : 'Markera som ny'}</button>
                <button class="btn sm" type="button" data-act="spam">Skräp</button>`}
           ${email ? `<a class="btn sm" href="mailto:${esc(email)}?subject=${encodeURIComponent('Sv: ' + e.title)}">Svara med e-post</a>` : ''}
-          <button class="btn sm del" type="button" data-act="delete" style="margin-left:auto">Ta bort</button>
+          ${sensitive(e.form) && e.status !== 'skräp'
+            ? '<button class="btn sm pri" type="button" data-act="done" style="margin-left:auto" title="Tar bort inskicket och filerna för gott">Klar – radera</button>'
+            : '<button class="btn sm del" type="button" data-act="delete" style="margin-left:auto">Ta bort</button>'}
         </div>
       </div>` : ''}
     </article>`;
@@ -190,8 +199,8 @@ $('entries').onclick = async (ev) => {
     if (b.dataset.act === 'status') Object.assign(e, (await api('form_entry', { form: e.form, id, status: e.status === 'ny' ? 'hanterad' : 'ny' })).entry);
     if (b.dataset.act === 'notspam') { Object.assign(e, (await api('form_entry', { form: e.form, id, status: 'ny' })).entry); $('filter').value = ''; }
     if (b.dataset.act === 'spam') Object.assign(e, (await api('form_entry', { form: e.form, id, status: 'skräp' })).entry);
-    if (b.dataset.act === 'delete') {
-      if (!confirm('Ta bort inskicket? Det går inte att ångra.')) return;
+    if (b.dataset.act === 'delete' || b.dataset.act === 'done') {
+      if (!confirm(b.dataset.act === 'done' ? 'Är ärendet klart? Inskicket och de bifogade filerna raderas för gott.' : 'Ta bort inskicket? Det går inte att ångra.')) return;
       await api('form_entry', { form: e.form, id, delete: true });
       list.splice(list.indexOf(e), 1);
     }
@@ -202,8 +211,7 @@ $('entries').onclick = async (ev) => {
 async function loadInbox() {
   try {
     const d = await api('form_entries');
-    entries = d.entries;
-    $('keep').textContent = `Inskick sparas i ${d.keepDays} dagar och tas sedan bort automatiskt.`;
+    entries = d.entries; keepDays = d.keepDays; keep = d.keep || {};
     renderInbox();
   } catch (e) { $('entries').innerHTML = `<p class="empty">${esc(e.message)}</p>`; }
 }
@@ -235,7 +243,7 @@ function renderPick() {
 }
 
 function fieldCard(x, i, n) {
-  const ph = x.type !== 'image' && !(x.type === 'select' && x.dynamic);
+  const ph = !UPLOADS.includes(x.type) && x.type !== 'consent' && !(x.type === 'select' && x.dynamic);
   return `<section class="card" data-i="${i}">
     <div class="top"><span class="no">${i + 1}.</span>
       <select data-k="type" aria-label="Typ av fält" ${x.dynamic ? 'disabled' : ''}>${Object.entries(TYPES).map(([k, t]) => `<option value="${k}"${k === x.type ? ' selected' : ''}>${t}</option>`).join('')}</select>
@@ -247,14 +255,16 @@ function fieldCard(x, i, n) {
       </div>
     </div>
     <div class="grid">
-      <div><label>Rubrik</label><input type="text" data-k="label" maxlength="120" value="${esc(x.label)}"></div>
+      <div${x.type === 'consent' ? ' class="full"' : ''}><label>${x.type === 'consent' ? 'Text vid rutan' : 'Rubrik'}</label><input type="text" data-k="label" maxlength="120" value="${esc(x.label)}"></div>
       ${ph ? `<div><label>${x.type === 'select' ? 'Text innan man valt' : 'Exempeltext i rutan'}</label><input type="text" data-k="placeholder" maxlength="200" value="${esc(x.placeholder)}"></div>` : '<div></div>'}
       <div class="full"><label>Hjälptext under fältet</label><input type="text" data-k="help" maxlength="300" value="${esc(x.help)}"></div>
       ${x.type === 'select' ? (x.dynamic
         ? '<p class="hint full">Valen i listan hämtas automatiskt från webbplatsen.</p>'
         : `<div class="full"><label>Val (ett per rad)</label><textarea data-k="options" rows="${Math.min(10, x.options.length + 1)}">${esc(x.options.join('\n'))}</textarea></div>`) : ''}
     </div>
-    ${x.id ? `<p class="hint">Kod i ämnesraden: <code>{${esc(x.id)}}</code></p>` : ''}
+    ${x.type === 'file' ? '<p class="hint">Besökaren kan bifoga en PDF (högst 10 MB) eller ett foto.</p>' : ''}
+    ${x.type === 'consent' ? '<p class="hint">En ruta att kryssa i. Med "Måste fyllas i" går formuläret inte att skicka utan att rutan är ikryssad.</p>' : ''}
+    ${x.id && !UPLOADS.includes(x.type) && x.type !== 'consent' ? `<p class="hint">Kod i ämnesraden: <code>{${esc(x.id)}}</code></p>` : ''}
   </section>`;
 }
 
@@ -262,7 +272,7 @@ function renderForm() {
   renderPick();
   const f = forms[current];
   if (!f) { $('form').innerHTML = '<p class="empty">Det finns inga formulär. Skapa ett med "+ Nytt formulär".</p>'; updateBar(); return; }
-  const codes = f.fields.filter(x => x.id && x.type !== 'image').map(x => `<code data-code="${esc(x.id)}" title="Lägg till i ämnesraden">{${esc(x.id)}}</code>`).join(' ');
+  const codes = f.fields.filter(x => x.id && !UPLOADS.includes(x.type) && x.type !== 'consent').map(x => `<code data-code="${esc(x.id)}" title="Lägg till i ämnesraden">{${esc(x.id)}}</code>`).join(' ');
   $('form').innerHTML = `<section class="card" id="settings">
     <div class="top"><span class="no">Inställningar</span>
       <label class="check" style="margin-left:auto"><input type="checkbox" data-s="active"${f.active ? ' checked' : ''}> Tar emot inskick</label></div>
@@ -280,6 +290,10 @@ function renderForm() {
       <div class="full"><label for="sSubj">Ämnesrad i mejlet</label><input id="sSubj" type="text" data-s="subject" maxlength="150" value="${esc(f.subject)}">
         ${codes ? `<p class="hint">Klicka på en kod för att lägga in svaret i ämnesraden: ${codes}</p>` : ''}</div>
       <div class="full"><label for="sOk">Tack-text efter inskick</label><textarea id="sOk" data-s="success" rows="2" maxlength="500">${esc(f.success)}</textarea></div>
+      <div class="full"><label class="check"><input type="checkbox" data-s="mail_details"${f.mail_details !== false ? ' checked' : ''}> Skicka uppgifterna i mejlet</label>
+        <p class="hint">Kryssa ur för känsliga uppgifter, t.ex. kontonummer eller läkarintyg. Då säger mejlet bara att något har kommit in, och uppgifterna finns bara här, bakom inloggningen. Inskicken får knappen "Klar – radera".</p></div>
+      <div><label for="sKeep">Spara inskicken i (dagar)</label><input id="sKeep" type="text" inputmode="numeric" data-s="keep_days" maxlength="4" value="${f.keep_days ? esc(f.keep_days) : ''}" placeholder="${esc(keepDays || '')}">
+        <p class="hint">Tomt = som andra formulär${keepDays ? ` (${keepDays} dagar)` : ''}. Äldre inskick tas bort automatiskt.</p></div>
     </div>
     ${f.id ? `<p class="hint">Formulärets kod: <code>${esc(f.id)}</code></p>` : ''}
   </section>
@@ -295,11 +309,12 @@ $('form').addEventListener('input', (ev) => {
   const f = forms[current], t = ev.target;
   if (t.dataset.s) {
     const k = t.dataset.s;
-    f[k] = k === 'active' ? t.checked : k === 'recipients' ? lines(t.value.replace(/[,;\s]+/g, '\n')) : t.value;
+    f[k] = k === 'active' || k === 'mail_details' ? t.checked : k === 'recipients' ? lines(t.value.replace(/[,;\s]+/g, '\n'))
+      : k === 'keep_days' ? Math.min(3650, parseInt(t.value.replace(/\D/g, ''), 10) || 0) : t.value;
     if (k === 'title') renderPick();
   } else if (t.dataset.k) {
     const x = f.fields[+t.closest('[data-i]').dataset.i], k = t.dataset.k;
-    if (k === 'type') { x.type = t.value; if (x.type === 'select' && !x.options.length) x.options = ['Alternativ 1']; if (x.type !== 'select') x.options = []; renderForm(); return; }
+    if (k === 'type') { x.type = t.value; if (x.type === 'select' && !x.options.length) x.options = ['Alternativ 1']; if (x.type !== 'select') x.options = []; if (x.type === 'consent' || UPLOADS.includes(x.type)) x.placeholder = ''; renderForm(); return; }
     x[k] = k === 'required' ? t.checked : k === 'options' ? lines(t.value) : t.value;
   }
   updateBar();
@@ -318,7 +333,7 @@ $('pick').onchange = () => { current = +$('pick').value; renderForm(); };
 $('addForm').onclick = () => {
   const title = prompt('Vad ska formuläret heta?', 'Kontakt'); if (!title) return;
   forms.push({ id: '', title: title.trim(), active: true, page: '', intro: '', recipients: [], subject: title.trim() + ': {namn}', button: 'Skicka',
-    success: 'Tack! Vi har tagit emot ditt meddelande och hör av oss så snart vi kan.',
+    success: 'Tack! Vi har tagit emot ditt meddelande och hör av oss så snart vi kan.', keep_days: 0, mail_details: true,
     fields: [{ ...newField(), id: 'namn', label: 'Namn', required: true }, { ...newField('email'), id: 'epost', label: 'E-post', required: true },
       { ...newField('textarea'), id: 'meddelande', label: 'Meddelande', required: true }] });
   current = forms.length - 1; renderForm();

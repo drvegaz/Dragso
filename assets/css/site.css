@@ -503,6 +503,12 @@ body { margin: 0; }
 .cms-form textarea { min-height: 140px; resize: vertical; }
 .cms-form input:focus, .cms-form select:focus, .cms-form textarea:focus { outline: 2px solid var(--hav); outline-offset: 1px; border-color: transparent; }
 .cms-form .field.hp { position: absolute; left: -9999px; }
+/* Kryssruta (godkännande) och fil (läkarintyg) i avbokningsformuläret (cms-core 1.30). */
+.cms-form .field-consent, .cms-form .field-file { grid-column: 1 / -1; }
+.cms-form .field-consent label { display: flex; gap: 10px; align-items: flex-start; font-weight: 600; cursor: pointer; }
+.cms-form .field-consent input { width: 20px; height: 20px; flex: none; margin: 2px 0 0; padding: 0; accent-color: var(--falu); }
+.cms-form .field-consent .help { padding-left: 30px; }
+.cms-form input[type=file] { padding: 9px 10px; background: var(--surface); }
 .cms-form button { justify-self: start; border: 0; cursor: pointer; }
 .cms-form .success { background: var(--hav-soft); padding: 16px 18px; border-radius: var(--r); font-weight: 600; }
 .cms-form .errors { background: var(--rod); color: #ffffff; padding: 12px 16px; border-radius: var(--r); }
