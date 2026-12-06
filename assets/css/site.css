@@ -1248,6 +1248,11 @@ html { scroll-behavior: smooth; }
 
 /* Avsnitten på textsidorna är block (cms-core-modulen block, 2026-12-03). Omslaget påverkar inte rutnätet i .sida-main. */
 .sida-avsnitt { display: contents; }
+/* Avsnitt bredvid varandra (dr_rad_fore, Andreas 2026-12-06): 2–3 lika breda spalter, under varandra i mobilen. */
+.avsnitt-rad { display: grid; grid-template-columns: repeat(var(--spalter, 2), minmax(0, 1fr)); gap: 34px clamp(24px, 3vw, 44px); align-items: start; min-width: 0; }
+.avsnitt-rad > .avsnitt { min-width: 0; }
+.avsnitt-rad .avsnitt-bild, .avsnitt-rad .sida-bild { margin-top: 0; }
+@media (max-width: 760px) { .avsnitt-rad { grid-template-columns: minmax(0, 1fr); } }
 .knapp-rad { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
 .avsnitt-tider { max-width: 460px; }
 .avsnitt-tider h3 { font-size: 1rem; margin: 0; }

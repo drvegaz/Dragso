@@ -633,3 +633,9 @@ pekas om. Efteråt: `tools/flyttlista.py --fran-json` (KEEP/QR/ERSATT), `tools/o
   symboler, underlag). api/karta3d.php: utkast och publicera, historik (50, `cms/storage/karta3d-historik.json`), GET ?historik
   och ?version; tillagg tvättas (< > bort, kat aktivitet/service, url bara / eller https), eftersom kortet skriver namnet som
   HTML. Vid bytet: flytta också karta3d-historik.json om den finns.
+- 2026-12-06: 3D-kartans flik i mobilen (Mattias): rullar med sidan upp och glider vid sidhuvudet in i en rund kartknapp
+  före Boka (`.k3d-menyknapp`, scrollstyrt i karta3d.js), tillbaka när man rullar ner. Stilmallen får skriptets versionsnummer.
+- 2026-12-06: cms-core 1.29 (Andreas önskemål): Fetstil i texterna (knappen F Fetstil / Ctrl+B, sparas som **text**,
+  `dr_link_text()` ritar <strong>) och avsnitt bredvid varandra (`bredvid: true`, + på avsnittets högerkant, ⇤ Bredvid / ↓ Under,
+  högst 3; `dr_rad_fore()`/`dr_rad_efter()` i textsida.php och grupper.php, `.avsnitt-rad`). Config `text_bold` och `block_side`
+  i båda config-filerna och i testsidans config.php (config.server.php är nu en kopia av den).

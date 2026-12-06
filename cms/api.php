@@ -37,7 +37,7 @@ try {
     $user = current_user();
     json_out(['user' => $user, 'csrf' => $user ? csrf_token() : null,
       'menu' => $user ? module_menu() : [], 'linkLists' => config()['link_lists'], 'imageLists' => config()['image_lists'], 'pages' => (object)config()['pages'], 'help' => 'cms/hjalp.php',
-      'siteUrl' => config()['site_url'],
+      'siteUrl' => config()['site_url'], 'textBold' => !empty(config()['text_bold']),
       // Modulernas egna inställningar till redigeringsläget, t.ex. block_lists (modulen block).
       ...($user ? array_merge([], ...array_map(fn($m) => isset($m['session']) ? $m['session']() : [], array_values(modules()))) : []),
       'news' => $user ? ['items' => news(), 'seen' => news_seen($user)] : null]);

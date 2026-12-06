@@ -219,6 +219,10 @@ return [
   'block_lists' => array_values(array_map(fn($s) => "pages.$s.sections",
     array_keys(array_diff_key(require dirname(__DIR__, 2) . '/includes/sidor.php', ['omradeskarta' => 1, 'infor-ankomst' => 1]) + ['stallplatser' => 1]))),
 
+  // Fetstil i texterna (**text**, knappen Fetstil) och avsnitt bredvid varandra (cms-core 1.29, Andreas 2026-12-06).
+  'text_bold' => true,
+  'block_side' => true,
+
   // Språk: svenska är huvudspråket. "value" (t.ex. "2,8 km") översätts, så att decimaltecknet blir rätt.
   'language' => 'sv',
   'translate_skip_keys' => ['phone', 'email', 'price', 'address'],

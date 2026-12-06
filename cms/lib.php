@@ -59,6 +59,12 @@ const CONFIG_DEFAULTS = [
   // Bildlistor (gallerier) där redaktören får lägga till, ta bort och flytta bilder, t.ex. 'pages.*.gallery'.
   // Varje bild är { image, imageAlt }. Webbplatsen märker galleriet med data-cms-gallery="<sökväg till listan>".
   'image_lists' => [],
+  // Fetstil i text med länkar (data-cms-links, 1.29): knappen Fetstil och Ctrl+B. Sparas som **text**, och webbplatsen
+  // ritar det själv (t.ex. <strong>). Av som standard, så att webbplatser som inte ritar ** inte får stjärnor i texten.
+  'text_bold' => false,
+  // Modulen block (1.29): avsnitt bredvid varandra. Ett avsnitt med "bredvid": true står i en spalt till höger om
+  // avsnittet före; webbplatsen ritar spalterna själv. Av som standard.
+  'block_side' => false,
   // Hämta förhandsbilder för YouTube-länkar vid publicering (sparas i uploads/cms/youtube/).
   'youtube_thumbs' => false,
   // Webbplatser med flera sidfiler (t.ex. PHP-sidor): ['index.php' => 'Startsida', 'om.php' => 'Om oss'].

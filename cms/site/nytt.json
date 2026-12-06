@@ -1,5 +1,13 @@
 [
   {
+    "version": "1.29",
+    "date": "6 december 2026",
+    "items": [
+      "<strong>Fetstil i texten.</strong> Klicka på en text, markera några ord och tryck <span class=\"ui\">F Fetstil</span> (eller Ctrl+B). Bra till en liten rubrik i texten. Tryck igen för att ta bort fetstilen.",
+      "<strong>Avsnitt bredvid varandra.</strong> Håll musen över ett avsnitt och tryck <span class=\"ui\">+</span> på högerkanten, så hamnar det nya avsnittet bredvid, till exempel text på ena sidan och en bild på den andra. Ett avsnitt som redan finns flyttar du dit med <span class=\"ui\">⇤ Bredvid</span>, och tillbaka med <span class=\"ui\">↓ Under</span>. Högst tre i en rad. I mobilen står de under varandra."
+    ]
+  },
+  {
     "version": "1.28",
     "date": "5 december 2026",
     "items": [

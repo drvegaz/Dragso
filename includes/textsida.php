@@ -136,7 +136,7 @@ $visaFalt = fn(string $k) => isset($c[$k]) && ((string)$c[$k] !== '' || $edit);
       <?php endif; ?>
       <div class="sida-avsnitt"<?= $edit ? ' data-cms-blocks="' . h("$p.sections") . '"' : '' ?>>
       <?php foreach ($sections as $i => $s): $s_ = "$p.sections.$i"; ?>
-      <?php require __DIR__ . '/partials/block.php'; ?>
+      <?= dr_rad_fore($sections, $i) ?><?php require __DIR__ . '/partials/block.php'; ?><?= dr_rad_efter($sections, $i) ?>
       <?php endforeach; ?>
       </div>
       <?php if ($sida === 'sommarprogram') require __DIR__ . '/partials/program.php'; // schemat från Mer → Sommarprogram ?>

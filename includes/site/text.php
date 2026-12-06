@@ -16,6 +16,8 @@ function dr_link_text(string $safe): string {
     return "" . (count($links) - 1) . "";
   }, $safe);
   $back = fn(string $s) => preg_replace_callback('/(\d+)/', fn($m) => $links[(int)$m[1]], $s);
+  // Fetstil (knappen Fetstil i CMS:et, cms-core 1.29, Andreas 2026-12-06): **text** på en rad, t.ex. en liten rubrik i texten.
+  $safe = preg_replace('/\*\*(?=\S)(.*?\S)\*\*/u', '<strong>$1</strong>', $safe);
   if (isset($_GET['edit'])) return $back($safe);
   $safe = preg_replace('/(?<![\w.@\/-])([\w.+-]+@[\w-]+(?:\.[\w-]+)+)(?![\w@])/u', '<a href="mailto:$1">$1</a>', $safe);
   // Inte efter ett kolon eller en siffra (klockslag som 08:00-1700) och minst 8 siffror, annars är det inget nummer.
@@ -118,4 +120,17 @@ function dr_midsommar_text(): string {
   $man = dr_hours_sprak()['man'];
   $de = cms_lang() === 'de';
   return $a->format('j') . ($de ? '.' : '') . '–' . $dag->format('j') . ($de ? '. ' : ' ') . $man[(int)$dag->format('n') - 1] . ' ' . $dag->format('Y');
+}
+
+// Avsnitt bredvid varandra (cms-core 1.29, config block_side, Andreas 2026-12-06): ett avsnitt med "bredvid": true står i
+// en spalt till höger om avsnittet före. Runt varje sådan rad: dr_rad_fore() före avsnittet och dr_rad_efter() efter
+// (textsida.php, grupper.php). Spalterna (2–3) delar bredden lika; i mobilen står de under varandra (site.css, .avsnitt-rad).
+function dr_rad_fore(array $sections, int $i): string {
+  if (!empty($sections[$i]['bredvid']) || empty($sections[$i + 1]['bredvid'])) return '';
+  $n = 1;
+  while (!empty($sections[$i + $n]['bredvid'])) $n++;
+  return '<div class="avsnitt-rad" style="--spalter:' . min($n, 3) . '">';
+}
+function dr_rad_efter(array $sections, int $i): string {
+  return (!empty($sections[$i]['bredvid']) || !empty($sections[$i + 1]['bredvid'])) && empty($sections[$i + 1]['bredvid']) ? '</div>' : '';
 }

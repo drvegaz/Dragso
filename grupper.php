@@ -104,9 +104,9 @@ foreach ((array)dr_get("$p.val") as $vi => $v) if (isset(DR_GRUPPER[$v['id'] ?? 
           // Ett avsnitt med samma rubrik och text som ett tidigare i samma del (t.ex. Aktiviteter på både Konferens och
           // Event) visas bara en gång. I redigeringsläget syns alla.
           $nyckel = mb_strtolower(trim(($s['title'] ?? '') . '|' . ($s['body'] ?? '')));
-          if (!$edit && ($s['body'] ?? '') !== '' && isset($settAvsnitt[$nyckel])) continue;
+          if (!$edit && ($s['body'] ?? '') !== '' && isset($settAvsnitt[$nyckel]) && dr_rad_fore($sections, $i) . dr_rad_efter($sections, $i) === '' && empty($s['bredvid'])) continue;
           $settAvsnitt[$nyckel] = true; ?>
-        <?php require __DIR__ . '/includes/partials/block.php'; ?>
+        <?= dr_rad_fore($sections, $i) ?><?php require __DIR__ . '/includes/partials/block.php'; ?><?= dr_rad_efter($sections, $i) ?>
         <?php endforeach; ?>
         </div>
         <?php if ($rad): ?>

@@ -5,7 +5,7 @@
 //   data-cms-img="sökväg"        <img> får ny src; annars den första <img> inuti, en CSS-variabel
 //                                (data-cms-bgvar="--hero-image") eller background-image
 //   data-cms-alt="sökväg"        alt-texten på bilden
-//   data-cms-links               texten har länkar som [text](mål) (1.24), visas som länkar
+//   data-cms-links               texten har länkar som [text](mål) (1.24), visas som länkar, och **fetstil** (1.29)
 //   data-cms-img-fallback="src"  bilden som visas när fältet är tomt (data-cms-alt-fallback = dess alt-text)
 //   data-cms-gallery="sökväg"    ett galleri: bilderna inuti följer listan efter plats, och en ruta vars plats inte
 //                                längre finns (en bild togs bort) döljs (1.20.2). Nya bilder syns efter publicering.
@@ -34,11 +34,27 @@
     return out;
   }
 
+  // Fetstil (1.29): **text** blir <b>, med länkarna inuti.
+  function boldNodes(line) {
+    const out = [];
+    let last = 0;
+    line.replace(/\*\*(?=\S)(.*?\S)\*\*/g, (m, t, i) => {
+      out.push(...linkNodes(line.slice(last, i)));
+      const b = document.createElement('b');
+      b.append(...linkNodes(t));
+      out.push(b);
+      last = i + m.length;
+      return m;
+    });
+    out.push(...linkNodes(line.slice(last)));
+    return out;
+  }
+
   function setText(el, value) {
     if ('cmsLinks' in el.dataset) {
       // I en egen <div>, eftersom fältet ofta är en flex- eller grid-behållare (då skulle varje länk bli en egen rad).
       const div = document.createElement('div');
-      div.append(...String(value).split('\n').flatMap((line, i) => i ? [document.createElement('br'), ...linkNodes(line)] : linkNodes(line)));
+      div.append(...String(value).split('\n').flatMap((line, i) => i ? [document.createElement('br'), ...boldNodes(line)] : boldNodes(line)));
       el.replaceChildren(div);
     } else if ('cmsMultiline' in el.dataset) {
       el.replaceChildren(...String(value).split('\n').flatMap((line, i) => i ? [document.createElement('br'), line] : [line]));

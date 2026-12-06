@@ -369,7 +369,18 @@
       last = i + m.length;
       return m;
     });
-    return out + escapeHtml(String(text).slice(last));
+    out += escapeHtml(String(text).slice(last));
+    // Fetstil (1.29, config text_bold): **text** på en rad. Länkar får stå inuti.
+    return session.textBold ? out.replace(RICH_BOLD, '<b>$1</b>') : out;
+  }
+  // Fetstil i texten: **text** utan mellanslag närmast stjärnorna, inom en rad (samma regel som webbplatsen ritar).
+  const RICH_BOLD = /\*\*(?=\S)([^\n]*?\S)\*\*/g;
+  // <b> blir **text** rad för rad; mellanslag i kanterna hamnar utanför stjärnorna, och stjärnor inuti tas bort.
+  function boldText(inner) {
+    return inner.replace(/\*\*/g, '').split('\n').map(l => {
+      const m = /^(\s*)(.*?)(\s*)$/.exec(l);
+      return m[2] ? `${m[1]}**${m[2]}**${m[3]}` : l;
+    }).join('\n');
   }
   function richFromHtml(node) {
     let out = '';
@@ -378,6 +389,7 @@
       else if (n.nodeName === 'BR') out += '\n';
       else if (n.nodeName === 'A' && n.dataset.href) out += `[${n.textContent.replace(/[\[\]\n]/g, ' ').trim()}](${n.dataset.href})`;
       else if (/^(DIV|P)$/.test(n.nodeName)) out += (out && !out.endsWith('\n') ? '\n' : '') + richFromHtml(n);
+      else if (session.textBold && /^(B|STRONG)$/.test(n.nodeName)) out += boldText(richFromHtml(n));
       else out += richFromHtml(n);
     });
     return out;
@@ -385,6 +397,18 @@
   // Redigera på plats (1.25), som fälten i Doer: texten blir en skrivruta där den står (tunn ram, texten flyttar sig inte),
   // utan Spara-knapp. Klick utanför, Tab eller Ctrl+Enter sparar, Esc ångrar. Text med länkar (data-cms-links) får knappen
   // Länk under rutan. Används också för flerradig text (data-cms-multiline). Knapptexter ändras i en ruta (startPopoverText).
+  // Fetstil (1.29): markeringen blir <b> (eller tillbaka), som richFromHtml sparar som **text**. Ctrl+B gör samma sak;
+  // där fetstil inte finns stoppas Ctrl+B, så att webbläsaren inte lägger in en <b> som ändå inte sparas.
+  function toggleBold() {
+    document.execCommand('styleWithCSS', false, false);
+    document.execCommand('bold');
+  }
+  function boldKey(e, allowed) {
+    if (!(e.ctrlKey || e.metaKey) || e.key.toLowerCase() !== 'b') return false;
+    e.preventDefault();
+    if (allowed && session.textBold) toggleBold();
+    return true;
+  }
   function startPlaceText(el, links, ev) {
     const path = el.dataset.cms;
     const old = get(path);
@@ -398,6 +422,7 @@
     tools.innerHTML = `
       <div class="cms-place-row">
         ${links ? '<button type="button" class="cms-btn" data-x="link" title="Markera text och tryck här för att göra den till en länk">🔗 Länk</button>' : ''}
+        ${links && session.textBold ? '<button type="button" class="cms-btn" data-x="bold" title="Markera text och tryck här för fetstil, t.ex. en liten rubrik i texten (Ctrl+B). Tryck igen för att ta bort den."><b>F</b> Fetstil</button>' : ''}
         <span class="cms-hint">Klicka utanför för att spara · Esc ångrar</span>
       </div>
       ${links ? `<div class="cms-rich-form" hidden>
@@ -434,6 +459,7 @@
       e.stopPropagation();
       if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); done(true); return; }
       if (e.key === 's' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); done(true); if (dirty()) saveClick(); return; }
+      if (boldKey(e, links)) return;
       if (e.key === 'Enter') { e.preventDefault(); document.execCommand('insertLineBreak'); }
       if (e.key === 'Escape') { e.preventDefault(); done(false); }
     };
@@ -453,6 +479,12 @@
       openForm(a.dataset.href);
     };
     el.addEventListener('click', onChip);
+    const boldBtn = tools.querySelector('[data-x=bold]');
+    if (boldBtn) boldBtn.onclick = () => {
+      const s = getSelection();
+      if (!s.rangeCount || s.isCollapsed || !el.contains(s.anchorNode)) return toast('Markera först texten som ska bli fet.');
+      toggleBold();
+    };
     let sel, url, unlink, err;
     function openForm(target) {
       form.hidden = false;
@@ -665,6 +697,8 @@
     const undo0 = undo.slice(), cur = clone(get(path));
     const orig = foldList(path);
     const next = fn(clone(cur));
+    // Det första avsnittet kan inte stå bredvid något (t.ex. när avsnittet före togs bort eller flyttades).
+    if (Array.isArray(next) && next[0] && next[0].bredvid) { next[0] = { ...next[0] }; delete next[0].bredvid; }
     set(path, next);
     undo.push({ path, old: orig, val: clone(next) });
     saveDraft();
@@ -691,19 +725,48 @@
         d.innerHTML = `<button type="button" data-blk-add="${at}" data-blk-path="${escapeHtml(path)}">+ Lägg till</button>`;
         return d;
       };
-      c.insertBefore(add(0), blocks[0] || null);
+      // Avsnitt bredvid varandra (1.29) står i en rad som webbplatsen ritar: + Lägg till hamnar före och efter raden,
+      // inte mellan spalterna. top(b) = det som står direkt i listan (raden, eller avsnittet självt).
+      const top = (b) => { let n = b; while (n.parentElement && n.parentElement !== c) n = n.parentElement; return n; };
+      const MAX_SIDE = 3;
+      c.insertBefore(add(0), blocks[0] ? top(blocks[0]) : null);
       blocks.forEach((b, n) => {
         const i = +b.dataset.cmsBlock;
+        const list_ = get(path), blk = list_[i] || {};
+        // Hur många avsnitt raden har (avsnittet och de som står bredvid före och efter det).
+        let a0 = i, a1 = i;
+        while (a0 > 0 && (list_[a0] || {}).bredvid) a0--;
+        while ((list_[a1 + 1] || {}).bredvid) a1++;
+        // Skulle raden bli för bred om avsnittet ställdes bredvid avsnittet före?
+        let p0 = i - 1;
+        while (p0 > 0 && (list_[p0] || {}).bredvid) p0--;
+        const sideFull = !blk.bredvid && a1 - p0 + 1 > MAX_SIDE;
         const t = document.createElement('div');
         t.className = 'cms-blk-bar';
         t.innerHTML = `<button type="button" data-blk="up" title="Flytta upp"${n === 0 ? ' disabled' : ''}>↑</button>`
           + `<button type="button" data-blk="down" title="Flytta ner"${n === blocks.length - 1 ? ' disabled' : ''}>↓</button>`
           + ((get(path)[i] || {}).type === 'oppettider' ? `<button type="button" data-blk="tider" title="Vilka öppettider avsnittet visar">🕒 Vilka tider?</button>` : '')
+          + (session.blockSide && i > 0 ? (blk.bredvid
+            ? `<button type="button" data-blk="side" title="Visa avsnittet under avsnittet före i stället för bredvid">↓ Under</button>`
+            : `<button type="button" data-blk="side"${sideFull ? ' disabled title="En rad har högst ' + MAX_SIDE + ' spalter"' : ' title="Visa avsnittet i en spalt bredvid avsnittet före"'}>⇤ Bredvid</button>`) : '')
           + `<button type="button" data-blk="del" title="Ta bort avsnittet">Ta bort</button>`;
         t.dataset.blkPath = path;
         t.dataset.blkI = i;
         b.prepend(t);
-        b.after(add(i + 1));
+        const host = top(b);
+        if (host === b || i === a1) host.after(add(i + 1));
+        // + på högerkanten: lägg till ett avsnitt bredvid (högst MAX_SIDE i en rad).
+        if (session.blockSide && i === a1 && a1 - a0 + 1 < MAX_SIDE) {
+          const s = document.createElement('button');
+          s.type = 'button';
+          s.className = 'cms-blk-side';
+          s.dataset.blkSide = i + 1;
+          s.dataset.blkPath = path;
+          s.title = 'Lägg till ett avsnitt bredvid, t.ex. text på ena sidan och en bild på den andra';
+          s.setAttribute('aria-label', 'Lägg till ett avsnitt bredvid');
+          s.textContent = '+';
+          b.appendChild(s);
+        }
       });
     }
     // Raderna i ett avsnitt (1.27, data-cms-rows="<sökväg>", varje rad data-cms-row="<index>"): ↑ och × på raden,
@@ -751,7 +814,7 @@
   }
 
   function blockClick(e) {
-    const t = e.target.closest('.cms-blk-bar button, .cms-blk-add button, [data-btn-add], [data-cms-buttons] [data-cms-button], .cms-row-bar button, [data-row-add]');
+    const t = e.target.closest('.cms-blk-bar button, .cms-blk-add button, .cms-blk-side, [data-btn-add], [data-cms-buttons] [data-cms-button], .cms-row-bar button, [data-row-add]');
     if (!t) return false;
     e.preventDefault();
     e.stopPropagation();
@@ -761,6 +824,12 @@
       const bar_ = t.closest('.cms-blk-bar'), path = bar_.dataset.blkPath, i = +bar_.dataset.blkI;
       const list = get(path), title = (list[i] && list[i].title) || '';
       if (t.dataset.blk === 'tider') return startHoursChoice(t, path, i), true;
+      if (t.dataset.blk === 'side') {
+        const on = !list[i].bredvid;
+        blockChange(path, l => { const b = { ...l[i] }; if (on) b.bredvid = true; else delete b.bredvid; l[i] = b; return l; },
+          on ? 'Avsnittet står bredvid avsnittet före. I mobilen hamnar de under varandra.' : 'Avsnittet står under avsnittet före.', [path, i]);
+        return true;
+      }
       if (t.dataset.blk === 'del') {
         if (!confirm('Ta bort avsnittet' + (title ? ' "' + title + '"' : '') + '?\n\nDet försvinner från sidan när du publicerar. Ångra tar tillbaka det.')) return true;
         const el = t.closest('[data-cms-block]');
@@ -771,7 +840,8 @@
         const to = t.dataset.blk === 'up' ? i - 1 : i + 1;
         blockChange(path, l => { [l[i], l[to]] = [l[to], l[i]]; return l; }, 'Avsnittet är flyttat.', [path, to]);
       }
-    } else if (t.dataset.blkAdd !== undefined) startAddBlock(t, t.dataset.blkPath, +t.dataset.blkAdd);
+    } else if (t.dataset.blkSide !== undefined) startAddBlock(t, t.dataset.blkPath, +t.dataset.blkSide, null, true);
+    else if (t.dataset.blkAdd !== undefined) startAddBlock(t, t.dataset.blkPath, +t.dataset.blkAdd);
     else if (t.dataset.btnAdd) startButton(t, t.dataset.btnAdd, (get(t.dataset.btnAdd) || []).length);
     else startButton(t, t.closest('[data-cms-buttons]').dataset.cmsButtons, +t.dataset.cmsButton);
     return true;
@@ -839,7 +909,7 @@
   // Ett nytt textavsnitt skrivs direkt på sidan (1.25): ett tomt avsnitt med platshållarna Rubrik och Skriv texten här,
   // där man tryckte + Lägg till. Det ser ut som sidans andra avsnitt (samma element och klasser). Klick utanför lägger till
   // det (sparas som utkast); tomt eller Esc tar bort det igen.
-  function startNewText(anchor, path, at) {
+  function startNewText(anchor, path, at, side) {
     const box = anchor.closest('[data-cms-blocks]');
     const like = box.querySelector('[data-cms-block]');
     const h = box.querySelector('[data-cms-block] h2, [data-cms-block] h3');
@@ -854,10 +924,22 @@
     body.dataset.ph = 'Skriv texten här…';
     for (const f of [title, body]) { f.contentEditable = 'true'; f.spellcheck = true; f.classList.add('cms-new-field'); }
     sec.append(title, body);
-    anchor.closest('.cms-blk-add').after(sec);
+    // Bredvid (1.29): det nya avsnittet står till höger om avsnittet där man tryckte +. Står det inte redan i en rad
+    // med spalter läggs båda i en tillfällig rad, tills webbplatsen ritar om avsnitten.
+    let wrap = null, beside = null;
+    if (side) {
+      beside = anchor.closest('[data-cms-block]');
+      if (beside.parentElement === box) {
+        wrap = document.createElement('div');
+        wrap.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:24px;align-items:start';
+        beside.before(wrap);
+        wrap.append(beside);
+      }
+      beside.after(sec);
+    } else anchor.closest('.cms-blk-add').after(sec);
     const tools = document.createElement('div');
     tools.className = 'cms-place-tools';
-    tools.innerHTML = '<div class="cms-place-row"><span class="cms-hint">Nytt avsnitt · Klicka utanför för att lägga till · Esc tar bort det</span></div>';
+    tools.innerHTML = '<div class="cms-place-row"><span class="cms-hint">Nytt avsnitt · Klicka utanför för att lägga till · Esc tar bort det' + (session.textBold ? ' · Ctrl+B fetstil' : '') + '</span></div>';
     document.body.appendChild(tools);
     const place = () => {
       const r = sec.getBoundingClientRect();
@@ -875,6 +957,7 @@
       e.stopPropagation();
       if (e.key === 'Escape') { e.preventDefault(); done(false); return; }
       if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); done(true); return; }
+      if (boldKey(e, e.target === body)) return;
       if (e.key === 'Enter' && e.target === title) { e.preventDefault(); body.focus(); return; }
       if (e.key === 'Enter') { e.preventDefault(); document.execCommand('insertLineBreak'); }
     };
@@ -899,12 +982,12 @@
       const t = title.textContent.replace(/\s+/g, ' ').trim();
       const txt = clean(richFromHtml(body), true);
       if (!keep || (!t && !txt)) {
-        const gone = () => sec.remove();
+        const gone = () => { sec.remove(); if (wrap) { wrap.before(beside); wrap.remove(); } };
         if (!calm() && sec.animate) sec.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 150 }).finished.then(gone, gone); else gone();
         return;
       }
       for (const f of [title, body]) f.removeAttribute('contenteditable');
-      blockChange(path, l => { l.splice(at, 0, { id: newId(), type: 'text', title: t, body: txt }); return l; },
+      blockChange(path, l => { l.splice(at, 0, { id: newId(), type: 'text', title: t, body: txt, ...(side ? { bredvid: true } : {}) }); return l; },
         'Avsnittet är tillagt. Det syns för besökarna när du publicerar.', [path, at]);
     }
   }
@@ -935,7 +1018,7 @@
     };
   }
 
-  function startAddBlock(anchor, path, at, preset) {
+  function startAddBlock(anchor, path, at, preset, side) {
     const hasHours = (session.menu || []).some(m => m.href === 'cms/page.php?m=oppettider');
     const hogtider = Array.isArray(window.SITE.hogtider) ? window.SITE.hogtider : [];
     const allowed = allowedTypes(path);
@@ -948,14 +1031,14 @@
       ...((session.forms || []).length ? [['formular', '✉️', 'Ett formulär från Formulär']] : []),
       ...(hogtider.length ? [['datum', '📅', 'När en högtid infaller']] : [])].filter(([t]) => allowed.includes(t));
     const box = openPop(anchor, `
-      <label class="cms-l">Lägg till ett avsnitt här</label>
+      <label class="cms-l">${side ? 'Lägg till ett avsnitt bredvid' : 'Lägg till ett avsnitt här'}</label>
       <div class="cms-blk-typer">${types.map(([t, i, d]) => `<button type="button" class="cms-blk-typ" data-t="${t}"><b>${i} ${BLOCK_NAMES[t]}</b><span>${d}</span></button>`).join('')}</div>
       <div class="cms-blk-form" hidden></div>
       <div class="cms-row cms-blk-cancel"><button class="cms-btn" data-x="cancel">Avbryt</button></div>`, 440);
     const form = box.querySelector('.cms-blk-form');
     box.querySelector('[data-x=cancel]').onclick = closePop;
     pop.onClose = closePop;
-    const add = (block, name) => blockChange(path, l => { l.splice(at, 0, { id: newId(), ...block }); return l; },
+    const add = (block, name) => blockChange(path, l => { l.splice(at, 0, { id: newId(), ...block, ...(side ? { bredvid: true } : {}) }); return l; },
       name + ' är tillagt. Det syns för besökarna när du publicerar.', [path, at]);
     const show = (type, img) => {
       box.querySelector('.cms-blk-typer').hidden = true;
@@ -1022,12 +1105,12 @@
         if (href) add({ type, title, links: [{ label, href }] }, 'Knappen');
       };
     };
-    const pickImage = () => openLibrary({ current: '', page: parse(path)[1], onPick: (it) => startAddBlock(anchor, path, at, { type: 'bild', img: it }) });
+    const pickImage = () => openLibrary({ current: '', page: parse(path)[1], onPick: (it) => startAddBlock(anchor, path, at, { type: 'bild', img: it }, side) });
     box.querySelector('.cms-blk-typer').onclick = (e) => {
       const b = e.target.closest('[data-t]');
       if (!b) return;
       if (b.dataset.t === 'bild') pickImage();
-      else if (b.dataset.t === 'text') { closePop(); startNewText(anchor, path, at); }
+      else if (b.dataset.t === 'text') { closePop(); startNewText(anchor, path, at, side); }
       else show(b.dataset.t);
     };
     if (preset) show(preset.type, preset.img);
@@ -2111,6 +2194,10 @@
       .cms-blk-bar button:hover:not(:disabled) { border-color: #2563EB; color: #1D4ED8; }
       .cms-blk-bar button:disabled { opacity: .4; cursor: default; }
       .cms-blk-bar [data-blk=del] { color: #B91C1C; }
+      .cms-blk-side { position: absolute; top: 50%; right: -14px; transform: translate(50%, -50%); z-index: 19; width: 32px; height: 32px; padding: 0; border-radius: 50%; border: 1px dashed #93C5FD; background: #fff; color: #1D4ED8; font: 600 20px/1 system-ui, sans-serif; cursor: pointer; opacity: 0; transition: opacity .15s; }
+      body.cms-on [data-cms-block]:hover > .cms-blk-side, .cms-blk-side:focus-visible { opacity: 1; }
+      @media (hover: none) { .cms-blk-side { opacity: 1; } }
+      .cms-blk-side:hover { background: #EFF6FF; border-style: solid; }
       .cms-blk-add { display: flex; align-items: center; gap: 10px; min-height: 0; }
       .cms-blk-add::before, .cms-blk-add::after { content: ''; flex: 1; border-top: 1px dashed #CBD5E1; }
       .cms-blk-add button, .cms-btn-add { font: 600 13px/1 system-ui, sans-serif; color: #1D4ED8; background: #fff; border: 1px dashed #93C5FD; border-radius: 999px; padding: 7px 14px; cursor: pointer; }
