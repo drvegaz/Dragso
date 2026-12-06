@@ -72,7 +72,7 @@ window.DragsoKarta3D = {
 - Försöker man stänga kartan eller lämna sidan med osparade ändringar kommer en varning.
 - Utan `window.DragsoKarta3D`, till exempel i `demo.html`, fungerar kartan som vanligt utan redigeringsläge.
 
-Gruppernas namn: `restaurang`, `centrala`, `vastra`, `ostra`, `reception`, `minigolf`, `lekplatsen`, `lekostra`, `fotboll`, `jacuzzi`, `torn`, `troll`, `pentre`
+Gruppernas namn: `minigolf`, `lekplatsen`, `lekostra`, `fotboll`, `jacuzzi`, `torn`, `troll`, `bastuflotte`, `uthyrning`, `lekplats2`, `pentre`, `pvastra`, `ptalt`
 
 Träd, husvagnar och tält som hamnar under ett flyttat objekt göms automatiskt.
 
@@ -103,7 +103,9 @@ Längst ner: **Ångra**, **Gör om**, **Ovanifrån** och **Visa original**. Meny
 
 ### Egna modeller
 
-Alla objekt i **Bygg** är ritade direkt i koden, i samma stil som Andreas modell: stugorna (tre storlekar plus stuga fyrbädd, stuga vid infarten, stor stuga vid infarten och stuga Rovfåglarna), receptionen, kiosken, servicehusen, Bodils hus, lekplatserna, minigolfen, dansbanan, bubbelpoolen, trollen, tälten, fordonen, kanoten, parasollet och flaggstången. Inga separata modellfiler behövs. Föremål som sparats med de tidigare modellfilerna (`"t": "m:<id>"`) ritas automatiskt med motsvarande egen modell. Mappen `assets/karta3d/objekt/` används inte längre och kan tas bort.
+Grundkartan har inga av prototypens servicebyggnader längre (receptionen, restaurangen, servicehusen, tömningsplatserna, laddplatsen, bryggan och skärgårdsbåten). Deras symboler står kvar där de stod. Byggnaderna för bad och aktiviteter är utbytta mot de egna modellerna på samma plats och med samma symbol: minigolf, lekplatsen (lekplats med torn), lekplatsen vid Östra stranden (lekplats i trä), jacuzzin (bubbelpool), trollet, fotbollsplanen, utsiktstornet och bastuflotten. Kajakuthyrningen och lekplatsen vid Sandstranden har fått nya byggnader (kajakställ och lekplats i trä). Gruppnamnen för dem i `lagen` är `uthyrning` och `lekplats2`.
+
+Alla objekt i **Bygg** är ritade direkt i koden, i samma stil som Andreas modell: stugorna (tre storlekar plus stuga fyrbädd, stuga vid infarten, stor stuga vid infarten och stuga Rovfåglarna), receptionen, kiosken, servicehusen, Bodils hus, lekplatserna, minigolfen, dansbanan, bubbelpoolen, trollen, tälten, fordonen, kanoten, parasollet och flaggstången. Flera av dem rör sig: bastun, grillkåtan och grillplatsen ryker, gungorna och ringarna gungar, väderkvarnen på minigolfen snurrar, flaggan vajar, bubbelpoolen bubblar, trollen andas och roddbåten och kanoten guppar när de ligger i vattnet. Med inställningen "minska rörelse" i operativsystemet står allt still. Inga separata modellfiler behövs. Föremål som sparats med de tidigare modellfilerna (`"t": "m:<id>"`) ritas automatiskt med motsvarande egen modell. Mappen `assets/karta3d/objekt/` används inte längre och kan tas bort.
 
 ### Kortkommandon
 

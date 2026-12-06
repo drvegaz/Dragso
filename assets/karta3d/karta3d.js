@@ -486,96 +486,6 @@
     const rok = [];
     for (let i = 0; i < 4; i++) { const p = new T.Mesh(new T.SphereGeometry(0.5, 8, 6), new T.MeshStandardMaterial({ color: '#ffffff', transparent: true, opacity: 0.7 })); flotte.add(p); rok.push(p); }
     samla('bastuflotte', 'Bastuflotten', 43, 70.5, ['bastuflotte'], s0, true);
-    // symboler
-    const IKON = {"info": "M3 12 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0|M12 11v6M12 7.5v.5", "mat": "M7 3v8M5 3v4a2 2 0 0 0 4 0V3M7 11v10M16 3c-2 1.5-2.5 4-2.5 7h3V21", "strand": "M4 12a8 8 0 0 1 16 0z|M12 12v9M3 21h18", "paddla": "M4 20 20 4|M3 16c2-1 4 1 5 3s-2 3-4 2-2-4-1-5zM21 8c-2 1-4-1-5-3s2-3 4-2 2 4 1 5z", "bastu": "M12 21c-4 0-6-3-6-6 0-4 4-6 4-10 3 2 4 4 4 6 1-1 2-2 2-3 2 2 2 4 2 7 0 3-2 6-6 6z", "golf": "M7 21V3l10 4-10 4|M4 21h10", "lek": "M4 21 9 4h6l5 17M9 4h6M12 4v10|M10 14h4", "skatt": "M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z|M13 10l4 4M17 10l-4 4", "klipp": "M3 17c3 0 3-2 6-2s3 2 6 2 3-2 6-2|M5 13l4-6 3 4 2-2 4 4", "jacuzzi": "M3 13h18v2a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z|M6.5 8 a1.5 1.5 0 1 0 3 0 a1.5 1.5 0 1 0 -3 0|M11.5 6 a1.5 1.5 0 1 0 3 0 a1.5 1.5 0 1 0 -3 0|M15 9 a1 1 0 1 0 2 0 a1 1 0 1 0 -2 0", "boll": "M3 12 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0|M12 7l4 3-1.5 5h-5L8 10z", "bat": "M3 15h18l-3 5H6z|M12 15V4l6 8h-6", "dusch": "M4 20V8a4 4 0 0 1 8 0|M9 11h6|M10 15v1M13 15v1M16 15v1M11.5 18v1M14.5 18v1", "tomning": "M12 3v10M8 9l4 4 4-4|M4 15v4h16v-4", "ladda": "M13 3 6 13h6l-1 8 7-10h-6z", "parkering": "M4 3h16v18h-16z|M10 17V8h3a2.5 2.5 0 0 1 0 5h-3", "samling": "M3 12 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0|M12 7v10M7 12h10", "stuga": "M3 11 12 4l9 7|M5 10v10h14V10|M10 20v-5h4v5"};
-    const tex = (farg, d) => {
-      const c = document.createElement('canvas'); c.width = 128; c.height = 150; const x = c.getContext('2d');
-      x.fillStyle = 'rgba(1,36,61,.28)'; x.beginPath(); x.ellipse(64, 70, 50, 50, 0, 0, 6.29); x.fill();
-      x.fillStyle = farg; x.beginPath(); x.arc(64, 62, 52, 0, 6.29); x.fill();
-      x.beginPath(); x.moveTo(46, 108); x.lineTo(64, 142); x.lineTo(82, 108); x.fill();
-      x.lineWidth = 7; x.strokeStyle = '#ffffff'; x.beginPath(); x.arc(64, 62, 52, 0, 6.29); x.stroke();
-      x.save(); x.translate(64 - 36, 62 - 36); x.scale(3, 3); x.lineWidth = 2.2; x.lineCap = 'round'; x.lineJoin = 'round'; x.strokeStyle = '#ffffff';
-      d.split('|').forEach((s) => x.stroke(new Path2D(s))); x.restore();
-      const t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; t.anisotropy = 4; return t;
-    };
-    const FARG = { aktivitet: '#0277c4', service: '#01243d' };
-    const sprites = [];
-    this.poi().forEach((p, i) => {
-      const y = H(p.x, p.z);
-      const s = new T.Sprite(new T.SpriteMaterial({ map: tex(FARG[p.kat], IKON[p.ikon]), transparent: true, depthTest: false, sizeAttenuation: false }));
-      s.center.set(0.5, 0.02);
-      const by = Math.max(y, 0.8) + 5;
-      s.position.set(p.x, by, p.z);
-      s.scale.set(0.062 * 128 / 150, 0.062, 1);
-      const pole = new T.Mesh(new T.CylinderGeometry(0.12, 0.12, by - Math.max(y, 0.8), 5), M(FARG[p.kat]));
-      pole.position.set(p.x, (by + Math.max(y, 0.8)) / 2, p.z); sc.add(pole);
-      s.userData = { p, by, i, mal: 0.062, pole, x: p.x, z: p.z };
-      Object.keys(REG).forEach((gid) => { if (REG[gid].poi.indexOf(p.id) >= 0) { s.userData.grupp = gid; s.userData.ox = p.x - REG[gid].cx; s.userData.oz = p.z - REG[gid].cz; } });
-      sc.add(s); sprites.push(s);
-    });
-    this._sprites = sprites;
-    // flyttläge: lägen sparas i webbläsaren och kan kopieras ut
-    this.flyttaPins = (gid) => {
-      const R = REG[gid]; if (!R) return;
-      sprites.forEach((s) => { const u = s.userData; if (u.grupp !== gid) return; const a = R.g.rotation.y, c = Math.cos(a), sn = Math.sin(a);
-        const x = R.g.position.x + u.ox * c + u.oz * sn, z = R.g.position.z - u.ox * sn + u.oz * c, y = Math.max(H(x, z), 0.8);
-        u.x = x; u.z = z; u.by = y + 5; s.position.x = x; s.position.z = z; u.pole.position.set(x, y + 2.5, z); });
-    };
-    this.placera = (gid, x, z, r) => { const R = REG[gid]; if (!R) return; R.g.position.set(x, R.vatten ? 0 : H(x, z) - R.y0, z); R.g.rotation.y = r; this.flyttaPins(gid); };
-    const NYCKEL = 'dragso-karta3d-lagen-v2';
-    this.lagen = () => { const o = {}; Object.keys(REG).forEach((gid) => { const R = REG[gid]; const dx = R.g.position.x - R.cx, dz = R.g.position.z - R.cz, r = R.g.rotation.y; if (Math.abs(dx) > 0.01 || Math.abs(dz) > 0.01 || Math.abs(r) > 0.001) o[gid] = { x: +R.g.position.x.toFixed(2), z: +R.g.position.z.toFixed(2), r: +r.toFixed(3) }; }); return o; };
-    this.spara = () => { if (this.doljNara) this.doljNara(); this.setState({ andrad: Date.now() }); };
-    this.arOsparat = () => Object.keys(REG).some((gid) => { const R = REG[gid], S = R.start || { x: R.cx, z: R.cz, r: 0 }; return Math.abs(R.g.position.x - S.x) > 0.01 || Math.abs(R.g.position.z - S.z) > 0.01 || Math.abs(R.g.rotation.y - S.r) > 0.001; });
-    this.markeraSparat = () => { Object.keys(REG).forEach((gid) => { const R = REG[gid]; R.start = { x: R.g.position.x, z: R.g.position.z, r: R.g.rotation.y }; }); this.setState({ andrad: Date.now() }); };
-    const ringen = new T.Mesh(new T.RingGeometry(1, 1.25, 40), new T.MeshBasicMaterial({ color: '#f0a64a', transparent: true, opacity: 0.9, depthTest: false })); ringen.rotation.x = -Math.PI / 2; ringen.visible = false; ringen.renderOrder = 5; sc.add(ringen);
-    const radie = {}; Object.keys(REG).forEach((gid) => { const b = new T.Box3().setFromObject(REG[gid].g); const sz = new T.Vector3(); b.getSize(sz); radie[gid] = Math.max(2, Math.hypot(sz.x, sz.z) / 2 + 0.6); });
-    this._ringen = ringen; this._radie = radie;
-    // göm träd, husvagnar och tält som hamnar under ett flyttat objekt
-    const oInst = new T.Object3D();
-    this.doljNara = () => {
-      const G = Object.keys(REG).filter((gid) => { const R = REG[gid]; return R.g.visible && (Math.abs(R.g.position.x - R.cx) > 0.05 || Math.abs(R.g.position.z - R.cz) > 0.05 || Math.abs(R.g.rotation.y) > 0.01); }).map((gid) => [REG[gid].g.position.x, REG[gid].g.position.z, radie[gid] * 0.9]);
-      instLista.forEach(({ im, lista }) => { lista.forEach((tr, i) => { const dolj = G.some(([x, z, r]) => Math.hypot(tr[0] - x, tr[1] - z) < r) || (this._dolj && this._dolj(tr[0], tr[1])); oInst.position.set(tr[0], H(tr[0], tr[1]) - 0.1, tr[1]); oInst.scale.setScalar(dolj ? 0.0001 : tr[2]); oInst.rotation.set(0, tr[3] * 6.28, 0); oInst.updateMatrix(); im.setMatrixAt(i, oInst.matrix); }); im.instanceMatrix.needsUpdate = true; });
-    };
-    const BAS_LAGEN = { minigolf: { x: 54.77, z: 128.28, r: 0 }, lekplatsen: { x: 69.88, z: 122.59, r: 2.316 }, lekostra: { x: 192.41, z: 103.79, r: 0 }, baten: { x: 94.09, z: 169.12, r: -4.704 } };
-    // På sajten kommer lägena från sajtens inställningar (props.lagen). Saknas de helt används BAS_LAGEN.
-    const PA_SAJT = !!this.props.paSajt;
-    const L = this.props.lagen;
-    const START = (L && typeof L === 'object') ? L : BAS_LAGEN;
-    Object.keys(REG).forEach((gid) => { const R = REG[gid], v = START[gid]; const ok = v && isFinite(v.x) && isFinite(v.z); R.start = ok ? { x: +v.x, z: +v.z, r: +v.r || 0 } : { x: R.cx, z: R.cz, r: 0 }; if (ok) this.placera(gid, R.start.x, R.start.z, R.start.r); });
-    this.doljNara();
-    // Karlskrona på andra sidan vattnet
-    const stad = new T.Mesh(new T.PlaneGeometry(120, 90), new T.MeshStandardMaterial({ color: '#8fbf6c', roughness: 1 })); stad.rotation.x = -Math.PI / 2; stad.position.set(300, 0.9, 150); stad.receiveShadow = true; sc.add(stad);
-    const husF = ['#c9614a', '#e3d3b4', '#f2efe8', '#b5473a', '#d9b98a', '#9fb3c4'];
-    for (let i = 0; i < 70; i++) { const w = 3 + rnd() * 4, h = 2 + rnd() * 6, d = 3 + rnd() * 4; const b = new T.Mesh(new T.BoxGeometry(w, h, d), M(husF[i % husF.length])); b.position.set(250 + rnd() * 50, 0.9 + h / 2, 115 + rnd() * 60); b.castShadow = true; sc.add(b); }
-    const mast = new T.Mesh(new T.CylinderGeometry(0.3, 0.6, 26, 6), M('#d0d4d8')); mast.position.set(268, 13.9, 128); sc.add(mast);
-    // ===== Redigeringsverktyg: stugor, föremål, områden, linjer, träd och symboler =====
-    // Allt som läggs till sparas som ett "tillägg" (JSON) och ritas ovanpå modellen.
-    const RED = {}; this._red = RED;
-    const tom = () => ({ v: 2, stugor: [], foremal: [], omr: [], linjer: [], trad: { add: [], del: [] }, ikoner: {}, lager: [], bas: {}, poi: { andra: {}, nya: [] }, nrVisa: false, underlag: { dx: 0, dz: 0, s: 1, r: 0 }, gnamn: {}, borttagna: [] });
-    const rensa = (d) => {
-      const t = tom(); if (!d || typeof d !== 'object') return t;
-      Object.keys(t).forEach((k) => { if (d[k] !== undefined) t[k] = d[k]; });
-      if (!t.trad || typeof t.trad !== 'object') t.trad = { add: [], del: [] }; t.trad.add = t.trad.add || []; t.trad.del = t.trad.del || [];
-      t.ikoner = t.ikoner || {}; if (!Array.isArray(t.lager)) t.lager = []; if (!t.bas || typeof t.bas !== 'object') t.bas = {};
-      if (!t.poi || typeof t.poi !== 'object') t.poi = { andra: {}, nya: [] }; t.poi.andra = t.poi.andra || {}; t.poi.nya = Array.isArray(t.poi.nya) ? t.poi.nya : [];
-      if (!t.underlag || typeof t.underlag !== 'object') t.underlag = { dx: 0, dz: 0, s: 1, r: 0 };
-      if (!t.gnamn || typeof t.gnamn !== 'object') t.gnamn = {}; if (!Array.isArray(t.borttagna)) t.borttagna = [];
-      ['stugor', 'foremal', 'omr', 'linjer'].forEach((k) => { if (!Array.isArray(t[k])) t[k] = []; });
-      return t;
-    };
-    const TNYCKEL = 'dragso-karta3d-tillagg-v1';
-    let TL = tom();
-    if (this.props.tillagg && typeof this.props.tillagg === 'object') TL = rensa(this.props.tillagg);
-    else if (!this.props.paSajt) { try { TL = rensa(JSON.parse(window.localStorage.getItem(TNYCKEL) || 'null')); } catch (e) {} }
-    this._tlSparad = JSON.stringify(TL);
-    this.tillagg = () => JSON.parse(JSON.stringify(TL));
-    const arO = this.arOsparat, msp = this.markeraSparat;
-    this.arOsparat = () => arO() || JSON.stringify(TL) !== this._tlSparad;
-    this.markeraSparat = () => { this._tlSparad = JSON.stringify(TL); msp(); try { window.localStorage.removeItem(LNYCKEL); } catch (e) {} };
-    const LNYCKEL = 'dragso-karta3d-osparat';
-    const TG = new T.Group(); sc.add(TG);
-    const PRE = new T.Group(); sc.add(PRE);
-    const hex = (c) => new T.Color(c);
     const MM = {}; const MT = (c) => MM[c] || (MM[c] = new T.MeshStandardMaterial({ color: c, roughness: 0.8, flatShading: true }));
     // ===== Egna ritade modeller (efter Andreas objekt, men byggda från grunden) =====
     const RITAT = (() => {
@@ -622,6 +532,9 @@
       const hjul = (g, x, z, r) => { const w = mk(g, new T.CylinderGeometry(r, r, 0.16, 12), C.svart, x, r, z); w.rotation.x = Math.PI / 2; const nav = mk(g, new T.CylinderGeometry(r * 0.55, r * 0.55, 0.17, 10), '#b7bcc0', x, r, z); nav.rotation.x = Math.PI / 2; };
       const profil = (g, pts, bredd, c, z) => { const s = new T.Shape(); s.moveTo(pts[0][0], pts[0][1]); pts.slice(1).forEach((q) => s.lineTo(q[0], q[1])); const e = new T.ExtrudeGeometry(s, { depth: bredd, bevelEnabled: true, bevelThickness: 0.04, bevelSize: 0.04, bevelSegments: 1 }); e.translate(0, 0, -bredd / 2 + (z || 0)); return mk(g, e, c); };
       const R = {};
+      const anim = (o, t, extra) => { o.userData.anim = Object.assign({ t, fas: Math.random() * 6.28 }, extra || {}); return o; };
+      // rök: några puffar som stiger och tonas bort
+      R.rok = (x, y, z, n, s) => { const p = new T.Group(); p.position.set(x, y, z); for (let i = 0; i < (n || 5); i++) { const m = new T.Mesh(new T.SphereGeometry(0.3 * (s || 1), 7, 5), new T.MeshStandardMaterial({ color: '#f2f2f2', transparent: true, opacity: 0, depthWrite: false, roughness: 1 })); p.add(m); } return anim(p, 'rok', { s: s || 1 }); };
       // ---------- byggnader ----------
       R.reception = () => { const g = new T.Group();
         kropp(g, { w: 3.6, d: 1.9, h: 1.05, tak: C.takOr, x: -0.45 });
@@ -688,7 +601,7 @@
         bana(3.1, -1.8, 2.6, 0.3, '#d7472a'); bana(3.3, 0.6, 2.4, 1.3, '#f2c94c'); bana(-2.6, 2.1, 2.2, -0.2, '#d7472a');
         // väderkvarn
         const vk = new T.Group(); vk.position.set(1.2, 0, -0.3); g.add(vk); cyl(vk, 0.35, 0.5, 1.2, '#7a5536', 0, 0.7, 0, 8); mk(vk, new T.ConeGeometry(0.42, 0.45, 8), '#2e2a26', 0, 1.52, 0);
-        [0, 1, 2, 3].forEach((i) => { const b = box(vk, 0.12, 0.9, 0.02, '#e9e1c8', 0, 1.15, 0.5); b.rotation.z = i * Math.PI / 2 + 0.4; b.geometry.translate(0, 0.45, 0); });
+        { const nav = new T.Group(); nav.position.set(0, 1.15, 0.5); vk.add(nav); [0, 1, 2, 3].forEach((i) => { const b = box(nav, 0.12, 0.9, 0.02, '#e9e1c8', 0, 0, 0); b.geometry.translate(0, 0.45, 0); b.rotation.z = i * Math.PI / 2; }); anim(nav, 'snurra'); }
         // litet hus som hinder och en bro
         kropp(g, { w: 0.9, d: 0.7, h: 0.55, vagg: '#ece3a7', tak: '#c0392b', x: -1.0, z: 0.9, takH: 0.3, ov: 0.08 });
         const bro = new T.Mesh(new T.TorusGeometry(0.45, 0.07, 6, 12, Math.PI), MT('#d7472a')); bro.position.set(2.2, 0.15, 1.6); g.add(bro);
@@ -723,8 +636,8 @@
         box(g, 0.9, 0.35, 0.04, '#b92610', -0.45, 1.15, -0.5); box(g, 0.04, 0.35, 0.9, '#b92610', -0.9, 1.15, -0.05);
         const rk = box(g, 0.45, 0.05, 1.5, '#b8bec2', -0.45, 0.6, 0.95); rk.rotation.x = 0.55; [0.24, -0.24].forEach((x) => { const s = box(g, 0.04, 0.12, 1.5, '#b92610', -0.45 + x, 0.66, 0.95); s.rotation.x = 0.55; });
         // ringar och gunga mellan de högra stolparna
-        [-0.25, 0.15].forEach((z) => { cyl(g, 0.01, 0.01, 0.6, '#555', 0.9, 1.35, z, 4); const r = new T.Mesh(new T.TorusGeometry(0.08, 0.02, 5, 10), MT('#ff7a1a')); r.position.set(0.9, 1.0, z); g.add(r); });
-        box(g, 0.3, 0.05, 0.14, C.svart, 0.45, 0.55, -0.05); [-0.12, 0.12].forEach((x) => cyl(g, 0.008, 0.008, 1.1, '#555', 0.45 + x, 1.1, -0.05, 4));
+        [-0.25, 0.15].forEach((z, i) => { const pv = new T.Group(); pv.position.set(0.9, 1.65, z); g.add(pv); cyl(pv, 0.01, 0.01, 0.6, '#555', 0, -0.3, 0, 4); const rr = new T.Mesh(new T.TorusGeometry(0.08, 0.02, 5, 10), MT('#ff7a1a')); rr.position.set(0, -0.65, 0); pv.add(rr); anim(pv, 'gung', { amp: 0.15, fas: i * 2 }); });
+        { const pv = new T.Group(); pv.position.set(0.45, 1.66, -0.05); g.add(pv); box(pv, 0.3, 0.05, 0.14, C.svart, 0, -1.1, 0); [-0.12, 0.12].forEach((x) => cyl(pv, 0.008, 0.008, 1.1, '#555', x, -0.55, 0, 4)); anim(pv, 'gung'); }
         box(g, 0.9, 0.08, 0.04, lt, 0.45, 1.68, -0.05);
         return g; };
       R.dansbana = () => { const g = new T.Group(); const r = 2.6;
@@ -740,7 +653,9 @@
         [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => box(g, 0.3, 0.06, 0.3, '#f4f4f4', a * (pw / 2 - 0.15), 0.27, b * (pd / 2 - 0.15)));
         for (let i = 0; i <= 5; i++) { const x = -W / 2 + 0.05 + (W - 0.1) * i / 5; box(g, 0.07, 0.6, 0.07, C.tra, x, 0.6, -Dd / 2 + 0.05); }
         box(g, W, 0.05, 0.05, C.tra, 0, 0.88, -Dd / 2 + 0.05); for (let i = 0; i <= 4; i++) box(g, 0.07, 0.6, 0.07, C.tra, -W / 2 + 0.05, 0.6, -Dd / 2 + 0.05 + (Dd - 0.1) * i / 4); box(g, 0.05, 0.05, Dd, C.tra, -W / 2 + 0.05, 0.88, 0);
-        box(g, 0.8, 0.12, 0.35, C.dack, 1.2, 0.06, Dd / 2 + 0.17); return g; };
+        box(g, 0.8, 0.12, 0.35, C.dack, 1.2, 0.06, Dd / 2 + 0.17);
+        const bu = new T.Group(); bu.position.y = 0.24; g.add(bu); for (let i = 0; i < 14; i++) { const b = mk(bu, new T.SphereGeometry(0.05 + (i % 3) * 0.02, 6, 4), '#ffffff', (Math.random() - 0.5) * (pw - 0.5), 0, (Math.random() - 0.5) * (pd - 0.5)); b.castShadow = false; } anim(bu, 'bubbla');
+        return g; };
       R.troll = () => { const g = new T.Group();
         mk(g, new T.DodecahedronGeometry(1.6, 0), '#9aa3a8', 0.3, 0.3, 0.2).scale.set(1.5, 0.4, 1.2);
         const figur = (x, z, s, troja, ry) => { const p = new T.Group(); p.position.set(x, 0.55, z); p.scale.setScalar(s); p.rotation.y = ry; g.add(p);
@@ -752,7 +667,52 @@
           [-1, 1].forEach((a) => { mk(p, new T.SphereGeometry(0.2, 7, 5), '#e3c4a6', a * 0.75, 3.05, 0).scale.set(0.6, 1.2, 0.6); mk(p, new T.SphereGeometry(0.08, 6, 4), C.svart, a * 0.25, 3.25, 0.66); });
           for (let i = 0; i < 9; i++) { const a = i * Math.PI * 2 / 9, h = mk(p, new T.ConeGeometry(0.16, 0.7, 5), '#7a4a2a', Math.cos(a) * 0.4, 3.65, Math.sin(a) * 0.4); h.rotation.set(Math.sin(a) * 0.9, 0, -Math.cos(a) * 0.9); }
           return p; };
-        figur(-0.4, -0.2, 1.25, '#7fa69c', 0.4); figur(1.5, 1.0, 0.65, '#d9a7a0', -0.3); return g; };
+        anim(figur(-0.4, -0.2, 1.25, '#7fa69c', 0.4), 'andas', { s: 1.25 }); anim(figur(1.5, 1.0, 0.65, '#d9a7a0', -0.3), 'andas', { s: 0.65 }); return g; };
+      R.gunga = () => { const g = new T.Group(); const c = '#d9473a';
+        [-1.1, 1.1].forEach((x) => { cyl(g, 0.07, 0.07, 2.4, c, x, 1.1, -0.45).rotation.x = 0.38; cyl(g, 0.07, 0.07, 2.4, c, x, 1.1, 0.45).rotation.x = -0.38; });
+        cyl(g, 0.06, 0.06, 2.4, c, 0, 2.2, 0).rotation.z = Math.PI / 2;
+        [-0.45, 0.45].forEach((x, i) => { const pv = new T.Group(); pv.position.set(x, 2.2, 0); g.add(pv); [-0.2, 0.2].forEach((dx) => cyl(pv, 0.015, 0.015, 1.6, '#444444', dx, -0.8, 0, 4)); box(pv, 0.5, 0.06, 0.25, '#f0b44c', 0, -1.6, 0); anim(pv, 'gung', { fas: i * 1.9 }); });
+        return g; };
+      R.fotboll = () => { const g = new T.Group();
+        box(g, 13, 0.14, 8.4, '#e8dcb5', 0, 0.05, 0); box(g, 12, 0.12, 7.5, '#6fb556', 0, 0.1, 0);
+        for (let i = -5; i <= 5; i += 2) box(g, 1.0, 0.005, 7.5, '#64a84d', i, 0.165, 0);
+        const L = (w, d, x, z) => box(g, w, 0.02, d, '#ffffff', x, 0.17, z);
+        L(11.4, 0.1, 0, -3.45); L(11.4, 0.1, 0, 3.45); L(0.1, 7, -5.65, 0); L(0.1, 7, 5.65, 0); L(0.1, 7, 0, 0);
+        [-1, 1].forEach((s) => { L(0.1, 3.2, s * 4.4, 0); L(1.25, 0.1, s * 5.0, 1.6); L(1.25, 0.1, s * 5.0, -1.6); });
+        const ring = new T.Mesh(new T.TorusGeometry(1.1, 0.05, 4, 28), MT('#ffffff')); ring.rotation.x = Math.PI / 2; ring.position.y = 0.17; g.add(ring);
+        [-1, 1].forEach((s) => { const x = s * 5.75; [-0.95, 0.95].forEach((z) => cyl(g, 0.06, 0.06, 1.1, '#ffffff', x, 0.7, z, 6)); const rb = cyl(g, 0.06, 0.06, 2.0, '#ffffff', x, 1.25, 0, 6); rb.rotation.x = Math.PI / 2;
+          const nat = box(g, 0.6, 1.0, 1.9, '#e9eef1', x + s * 0.32, 0.7, 0); nat.material = new T.MeshStandardMaterial({ color: '#ffffff', transparent: true, opacity: 0.35 }); });
+        const korg = new T.Group(); korg.position.set(7.0, 0, -3.0); g.add(korg); cyl(korg, 0.08, 0.08, 3.0, '#40464d', 0, 1.5, 0, 6); box(korg, 0.07, 0.85, 1.2, '#ffffff', -0.15, 2.85, 0); const kr = new T.Mesh(new T.TorusGeometry(0.24, 0.035, 4, 12), MT('#e8463a')); kr.rotation.x = Math.PI / 2; kr.position.set(-0.43, 2.55, 0); korg.add(kr);
+        mk(g, new T.IcosahedronGeometry(0.14, 1), '#ffffff', 1.2, 0.3, 0.6);
+        return g; };
+      R.utsiktstorn = () => { const g = new T.Group(); const H = 8.5, tr = '#8a6c47';
+        [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => { const ben = box(g, 0.22, H + 0.4, 0.22, tr, a * 1.05, H / 2, b * 1.05); ben.rotation.z = -a * 0.06; ben.rotation.x = b * 0.06; });
+        for (let y = 1.6; y < H; y += 2.2) { const k = 1.05 - y * 0.012 - 0.0; [[0, 1], [0, -1]].forEach(([, b]) => box(g, 2.2, 0.1, 0.1, tr, 0, y, b * k)); [1, -1].forEach((a) => box(g, 0.1, 0.1, 2.2, tr, a * k, y, 0)); }
+        // trappa i sicksack
+        for (let i = 0; i < 4; i++) { const tp = box(g, 0.5, 0.06, 2.4, C.tra, (i % 2 ? 0.45 : -0.45), 1.1 + i * 2.0, 0); tp.rotation.x = (i % 2 ? -1 : 1) * 0.72; }
+        box(g, 2.6, 0.18, 2.6, C.tra, 0, H, 0);
+        [[0, 1.25, 2.6, 0.06], [0, -1.25, 2.6, 0.06]].forEach(([x, z, w, d]) => { box(g, w, 0.06, d, tr, x, H + 0.9, z); box(g, w, 0.06, d, tr, x, H + 0.5, z); }); [1.25, -1.25].forEach((x) => { box(g, 0.06, 0.06, 2.6, tr, x, H + 0.9, 0); box(g, 0.06, 0.06, 2.6, tr, x, H + 0.5, 0); });
+        [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => box(g, 0.12, 1.8, 0.12, tr, a * 1.22, H + 0.9, b * 1.22));
+        mk(g, new T.ConeGeometry(2.1, 1.0, 4), '#55585b', 0, H + 2.3, 0, Math.PI / 4);
+        return g; };
+      R.bastuflotte = () => { const g = new T.Group(); const fl = new T.Group(); g.add(fl);
+        box(fl, 7, 0.25, 4, C.dack, 0, 0.12, 0); for (let i = -3.2; i <= 3.2; i += 0.4) box(fl, 0.03, 0.01, 4, '#c9b07f', i, 0.255, 0);
+        [[-3.2, -1.7], [3.2, -1.7], [-3.2, 1.7], [3.2, 1.7], [0, -1.7], [0, 1.7]].forEach(([x, z]) => cyl(fl, 0.25, 0.25, 0.5, '#5b6064', x, -0.15, z, 10));
+        kropp(fl, { w: 3.0, d: 2.6, h: 1.8, vagg: '#9b6a3e', tak: C.takMork, knut: '#6b4b2e', x: -1.6, y0: 0.25, takH: 0.6, sockel: '#9b6a3e' });
+        fonster(fl, 'x+', 0.5, 1.3, -0.1, 0.4, 0.3, '#6b4b2e'); dorr(fl, 'x+', -0.6, -0.1, 0.5, 1.1, '#6b4b2e');
+        cyl(fl, 0.13, 0.13, 1.0, '#2b2b2b', -2.4, 3.05, 0.6, 6); fl.add(R.rok(-2.4, 3.6, 0.6, 5, 1.3));
+        const tn = cyl(fl, 0.85, 0.85, 0.8, '#6b4b2e', 2.0, 0.65, 0.4, 16); cyl(fl, 0.78, 0.78, 0.02, '#62d3e0', 2.0, 1.04, 0.4, 16);
+        // badstege
+        [-0.25, 0.25].forEach((dz) => { const b = box(fl, 0.05, 1.3, 0.05, '#c7ccd0', 3.55, -0.1, dz); b.rotation.z = 0.25; }); [0, 0.35, 0.7].forEach((y) => box(fl, 0.05, 0.04, 0.5, '#c7ccd0', 3.55 + 0.08 - y * 0.25, -0.5 + y, 0));
+        [1.0, 1.8].forEach((x) => box(fl, 0.5, 0.35, 0.5, '#6b4b2e', x, 0.45, -1.4));
+        anim(fl, 'guppa'); return g; };
+      R.kajakstall = () => { const g = new T.Group(); const tr = '#8a6c47';
+        [-1.2, 1.2].forEach((x) => { box(g, 0.12, 1.5, 0.12, tr, x, 0.75, -0.4); box(g, 0.12, 1.5, 0.12, tr, x, 0.75, 0.4); [0.45, 0.95, 1.45].forEach((y) => box(g, 0.1, 0.08, 1.0, tr, x, y, 0)); });
+        const kajak = (y, c) => { const m = mk(g, new T.SphereGeometry(1, 10, 6), c, 0, y + 0.13, 0); m.scale.set(1.6, 0.14, 0.24); const s = mk(g, new T.CylinderGeometry(0.16, 0.16, 0.05, 10), '#2b2e31', 0.2, y + 0.26, 0); };
+        kajak(0.5, '#e8463a'); kajak(1.0, '#f0b44c'); kajak(1.5, '#2e6ea6');
+        [['#f4f3ef', -0.5], ['#62c3d0', 0.5]].forEach(([c, z]) => { const b = box(g, 0.08, 2.4, 0.55, c, 1.8, 1.15, z); b.rotation.z = -0.12; });
+        box(g, 0.9, 0.7, 0.06, '#f4f3ef', -2.0, 1.1, 0.6); cyl(g, 0.04, 0.04, 1.0, tr, -2.0, 0.5, 0.6, 5); box(g, 0.7, 0.12, 0.07, '#0277c4', -2.0, 1.25, 0.6);
+        return g; };
       // ---------- tält ----------
       const talt = (c, w, d, h) => { const g = new T.Group();
         const dm = mk(g, new T.SphereGeometry(1, 12, 5, 0, Math.PI * 2, 0, Math.PI / 2), c, 0, 0.02, 0, 0, true); dm.scale.set(w / 2, h, d / 2);
@@ -800,6 +760,7 @@
         mk(g, hg, c, 0, 0.02, 0, 0, true);
         [-1, 1].forEach((s) => { const pts = []; for (let i = 0; i <= N; i++) { const t = i / N, f = Math.pow(Math.max(0, 1 - Math.pow(2 * t - 1, 2)), 0.7); pts.push(new T.Vector3((t - 0.5) * L, Dj + 0.02 + Math.pow(2 * t - 1, 6) * 0.1, s * B / 2 * f)); } mk(g, new T.TubeGeometry(new T.CatmullRomCurve3(pts), 24, 0.018, 4, false), '#7a5536'); });
         [-0.45, 0, 0.45].forEach((x) => box(g, 0.08, 0.025, B * 0.92 * Math.pow(1 - Math.pow(2 * x / L, 2), 0.7), C.tra, x, Dj, 0));
+        anim(g, 'guppa');
         const pd = new T.Group(); pd.position.set(0.1, Dj + 0.05, 0); pd.rotation.y = 0.5; g.add(pd); cyl(pd, 0.015, 0.015, 1.1, '#c9a46a', 0, 0, 0, 5).rotation.z = Math.PI / 2; box(pd, 0.25, 0.015, 0.1, '#c9a46a', 0.6, 0, 0);
         return g; };
       R.parasoll = () => { const g = new T.Group(); const r = 0.85, h = 0.32, y = 1.75;
@@ -808,13 +769,112 @@
         cyl(g, 0.04, 0.04, 0.1, C.vit, 0, y + h + 0.03, 0, 6); return g; };
       R.flagga = () => { const g = new T.Group(); const H = 4.6;
         cyl(g, 0.05, 0.08, H, C.vit, 0, H / 2, 0, 8); mk(g, new T.SphereGeometry(0.1, 8, 6), '#f2c230', 0, H + 0.08, 0); cyl(g, 0.25, 0.3, 0.12, C.betong, 0, 0.06, 0, 8);
-        const f = new T.Group(); f.position.set(0.05, H - 0.42, 0); g.add(f); box(f, 1.0, 0.62, 0.02, '#2a6ebb', 0.5, 0, 0); box(f, 1.0, 0.12, 0.03, '#f2c230', 0.5, 0, 0); box(f, 0.12, 0.62, 0.034, '#f2c230', 0.38, 0, 0);
+        const f = new T.Group(); f.position.set(0.05, H - 0.42, 0); g.add(f); anim(f, 'vaj'); box(f, 1.0, 0.62, 0.02, '#2a6ebb', 0.5, 0, 0); box(f, 1.0, 0.12, 0.03, '#f2c230', 0.5, 0, 0); box(f, 0.12, 0.62, 0.034, '#f2c230', 0.38, 0, 0);
         return g; };
       return R;
     })();
-    const RNAMN = { reception: 'Receptionen', kiosk: 'Kiosk', servicehus1: 'Servicehus med altan', servicehusC: 'Servicehus C', bodilshus: 'Bodils hus', fyrbadd: 'Stuga fyrbädd', infartstuga: 'Stuga vid infarten', infartstuga2: 'Stor stuga vid infarten', rovfaglarna: 'Stuga Rovfåglarna', minigolf: 'Minigolf', lekplats: 'Lekplats med torn', lekplats2: 'Lekplats i trä', dansbana: 'Dansbana', bubbelpool: 'Bubbelpool', troll: 'Trollen', talt1: 'Tält, grönt', talt2: 'Tält, turkos', talt3: 'Tält, orange', kanot: 'Kanot' };
+    const RNAMN = { reception: 'Receptionen', kiosk: 'Kiosk', servicehus1: 'Servicehus med altan', servicehusC: 'Servicehus C', bodilshus: 'Bodils hus', fyrbadd: 'Stuga fyrbädd', infartstuga: 'Stuga vid infarten', infartstuga2: 'Stor stuga vid infarten', rovfaglarna: 'Stuga Rovfåglarna', minigolf: 'Minigolf', lekplats: 'Lekplats med torn', lekplats2: 'Lekplats i trä', dansbana: 'Dansbana', bubbelpool: 'Bubbelpool', troll: 'Trollen', talt1: 'Tält, grönt', talt2: 'Tält, turkos', talt3: 'Tält, orange', kanot: 'Kanot', fotboll: 'Fotbollsplan', utsiktstorn: 'Utsiktstorn', bastuflotte: 'Bastuflotte', kajakstall: 'Kajakställ' };
     // äldre föremål från de omgjorda filerna (m:<id>) ritas nu med de egna modellerna
     const MGAMMAL = { servicehus_c: 'servicehusC', bodils_hus: 'bodilshus', bil_gra: 'bil', stuga_fyrbadd: 'fyrbadd', stuga_infart: 'infartstuga', stuga_infart2: 'infartstuga2', stuga_rovfaglarna: 'rovfaglarna' };
+    // ---- prototypens byggnader: service tas bort, bad och aktivitet byts mot de egna modellerna ----
+    ['restaurang', 'centrala', 'vastra', 'ostra', 'reception', 'tomningv', 'tomningo', 'ladda', 'bryggan', 'baten'].forEach((gid) => { if (REG[gid]) { sc.remove(REG[gid].g); delete REG[gid]; } });
+    const BASANIM = [];
+    const BYT = { minigolf: ['minigolf', 0], lekplatsen: ['lekplats', 0.25], lekostra: ['lekplats2', 0.5], jacuzzi: ['bubbelpool', 0], troll: ['troll', -0.6], fotboll: ['fotboll', 0.15], torn: ['utsiktstorn', 0], bastuflotte: ['bastuflotte', 0] };
+    Object.keys(BYT).forEach((gid) => { const R = REG[gid]; if (!R) return; R.g.children.slice().forEach((c) => R.g.remove(c)); const m = RITAT[BYT[gid][0]]({ v: 0 }); m.position.y = R.vatten ? 0.42 : R.y0; m.rotation.y = BYT[gid][1]; R.g.add(m); R.alltidDolj = true; m.traverse((o) => { if (o.userData.anim) BASANIM.push(o); }); });
+    // nya byggnader för platser som saknade en
+    const nyGrupp = (id, namn, cx, cz, poi, typ, ry) => { const g = new T.Group(); g.position.set(cx, 0, cz); const y0 = H(cx, cz), m = RITAT[typ]({ v: 0 }); m.position.y = y0; m.rotation.y = ry || 0; g.add(m); sc.add(g); m.traverse((o) => { if (o.userData.anim) BASANIM.push(o); }); REG[id] = { g, namn, poi, cx, cz, y0, vatten: false, alltidDolj: true }; };
+    nyGrupp('uthyrning', 'Kajak, SUP och trampbåt', 65.5, 93.5, ['uthyrning'], 'kajakstall', 0.6);
+    nyGrupp('lekplats2', 'Lekplats', 62.5, 85.5, ['lekplats2'], 'lekplats2', 0.3);
+    // symboler
+    const IKON = {"info": "M3 12 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0|M12 11v6M12 7.5v.5", "mat": "M7 3v8M5 3v4a2 2 0 0 0 4 0V3M7 11v10M16 3c-2 1.5-2.5 4-2.5 7h3V21", "strand": "M4 12a8 8 0 0 1 16 0z|M12 12v9M3 21h18", "paddla": "M4 20 20 4|M3 16c2-1 4 1 5 3s-2 3-4 2-2-4-1-5zM21 8c-2 1-4-1-5-3s2-3 4-2 2 4 1 5z", "bastu": "M12 21c-4 0-6-3-6-6 0-4 4-6 4-10 3 2 4 4 4 6 1-1 2-2 2-3 2 2 2 4 2 7 0 3-2 6-6 6z", "golf": "M7 21V3l10 4-10 4|M4 21h10", "lek": "M4 21 9 4h6l5 17M9 4h6M12 4v10|M10 14h4", "skatt": "M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z|M13 10l4 4M17 10l-4 4", "klipp": "M3 17c3 0 3-2 6-2s3 2 6 2 3-2 6-2|M5 13l4-6 3 4 2-2 4 4", "jacuzzi": "M3 13h18v2a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z|M6.5 8 a1.5 1.5 0 1 0 3 0 a1.5 1.5 0 1 0 -3 0|M11.5 6 a1.5 1.5 0 1 0 3 0 a1.5 1.5 0 1 0 -3 0|M15 9 a1 1 0 1 0 2 0 a1 1 0 1 0 -2 0", "boll": "M3 12 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0|M12 7l4 3-1.5 5h-5L8 10z", "bat": "M3 15h18l-3 5H6z|M12 15V4l6 8h-6", "dusch": "M4 20V8a4 4 0 0 1 8 0|M9 11h6|M10 15v1M13 15v1M16 15v1M11.5 18v1M14.5 18v1", "tomning": "M12 3v10M8 9l4 4 4-4|M4 15v4h16v-4", "ladda": "M13 3 6 13h6l-1 8 7-10h-6z", "parkering": "M4 3h16v18h-16z|M10 17V8h3a2.5 2.5 0 0 1 0 5h-3", "samling": "M3 12 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0|M12 7v10M7 12h10", "stuga": "M3 11 12 4l9 7|M5 10v10h14V10|M10 20v-5h4v5"};
+    const tex = (farg, d) => {
+      const c = document.createElement('canvas'); c.width = 128; c.height = 150; const x = c.getContext('2d');
+      x.fillStyle = 'rgba(1,36,61,.28)'; x.beginPath(); x.ellipse(64, 70, 50, 50, 0, 0, 6.29); x.fill();
+      x.fillStyle = farg; x.beginPath(); x.arc(64, 62, 52, 0, 6.29); x.fill();
+      x.beginPath(); x.moveTo(46, 108); x.lineTo(64, 142); x.lineTo(82, 108); x.fill();
+      x.lineWidth = 7; x.strokeStyle = '#ffffff'; x.beginPath(); x.arc(64, 62, 52, 0, 6.29); x.stroke();
+      x.save(); x.translate(64 - 36, 62 - 36); x.scale(3, 3); x.lineWidth = 2.2; x.lineCap = 'round'; x.lineJoin = 'round'; x.strokeStyle = '#ffffff';
+      d.split('|').forEach((s) => x.stroke(new Path2D(s))); x.restore();
+      const t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; t.anisotropy = 4; return t;
+    };
+    const FARG = { aktivitet: '#0277c4', service: '#01243d' };
+    const sprites = [];
+    this.poi().forEach((p, i) => {
+      const y = H(p.x, p.z);
+      const s = new T.Sprite(new T.SpriteMaterial({ map: tex(FARG[p.kat], IKON[p.ikon]), transparent: true, depthTest: false, sizeAttenuation: false }));
+      s.center.set(0.5, 0.02);
+      const by = Math.max(y, 0.8) + 5;
+      s.position.set(p.x, by, p.z);
+      s.scale.set(0.062 * 128 / 150, 0.062, 1);
+      const pole = new T.Mesh(new T.CylinderGeometry(0.12, 0.12, by - Math.max(y, 0.8), 5), M(FARG[p.kat]));
+      pole.position.set(p.x, (by + Math.max(y, 0.8)) / 2, p.z); sc.add(pole);
+      s.userData = { p, by, i, mal: 0.062, pole, x: p.x, z: p.z };
+      Object.keys(REG).forEach((gid) => { if (REG[gid].poi.indexOf(p.id) >= 0) { s.userData.grupp = gid; s.userData.ox = p.x - REG[gid].cx; s.userData.oz = p.z - REG[gid].cz; } });
+      sc.add(s); sprites.push(s);
+    });
+    this._sprites = sprites;
+    // flyttläge: lägen sparas i webbläsaren och kan kopieras ut
+    this.flyttaPins = (gid) => {
+      const R = REG[gid]; if (!R) return;
+      sprites.forEach((s) => { const u = s.userData; if (u.grupp !== gid) return; const a = R.g.rotation.y, c = Math.cos(a), sn = Math.sin(a);
+        const x = R.g.position.x + u.ox * c + u.oz * sn, z = R.g.position.z - u.ox * sn + u.oz * c, y = Math.max(H(x, z), 0.8);
+        u.x = x; u.z = z; u.by = y + 5; s.position.x = x; s.position.z = z; u.pole.position.set(x, y + 2.5, z); });
+    };
+    this.placera = (gid, x, z, r) => { const R = REG[gid]; if (!R) return; R.g.position.set(x, R.vatten ? 0 : H(x, z) - R.y0, z); R.g.rotation.y = r; this.flyttaPins(gid); };
+    const NYCKEL = 'dragso-karta3d-lagen-v2';
+    this.lagen = () => { const o = {}; Object.keys(REG).forEach((gid) => { const R = REG[gid]; const dx = R.g.position.x - R.cx, dz = R.g.position.z - R.cz, r = R.g.rotation.y; if (Math.abs(dx) > 0.01 || Math.abs(dz) > 0.01 || Math.abs(r) > 0.001) o[gid] = { x: +R.g.position.x.toFixed(2), z: +R.g.position.z.toFixed(2), r: +r.toFixed(3) }; }); return o; };
+    this.spara = () => { if (this.doljNara) this.doljNara(); this.setState({ andrad: Date.now() }); };
+    this.arOsparat = () => Object.keys(REG).some((gid) => { const R = REG[gid], S = R.start || { x: R.cx, z: R.cz, r: 0 }; return Math.abs(R.g.position.x - S.x) > 0.01 || Math.abs(R.g.position.z - S.z) > 0.01 || Math.abs(R.g.rotation.y - S.r) > 0.001; });
+    this.markeraSparat = () => { Object.keys(REG).forEach((gid) => { const R = REG[gid]; R.start = { x: R.g.position.x, z: R.g.position.z, r: R.g.rotation.y }; }); this.setState({ andrad: Date.now() }); };
+    const ringen = new T.Mesh(new T.RingGeometry(1, 1.25, 40), new T.MeshBasicMaterial({ color: '#f0a64a', transparent: true, opacity: 0.9, depthTest: false })); ringen.rotation.x = -Math.PI / 2; ringen.visible = false; ringen.renderOrder = 5; sc.add(ringen);
+    const radie = {}; Object.keys(REG).forEach((gid) => { const b = new T.Box3().setFromObject(REG[gid].g); const sz = new T.Vector3(); b.getSize(sz); radie[gid] = Math.max(2, Math.hypot(sz.x, sz.z) / 2 + 0.6); });
+    this._ringen = ringen; this._radie = radie;
+    // göm träd, husvagnar och tält som hamnar under ett flyttat objekt
+    const oInst = new T.Object3D();
+    this.doljNara = () => {
+      const G = Object.keys(REG).filter((gid) => { const R = REG[gid]; return R.g.visible && (R.alltidDolj || Math.abs(R.g.position.x - R.cx) > 0.05 || Math.abs(R.g.position.z - R.cz) > 0.05 || Math.abs(R.g.rotation.y) > 0.01); }).map((gid) => [REG[gid].g.position.x, REG[gid].g.position.z, radie[gid] * 0.9]);
+      instLista.forEach(({ im, lista }) => { lista.forEach((tr, i) => { const dolj = G.some(([x, z, r]) => Math.hypot(tr[0] - x, tr[1] - z) < r) || (this._dolj && this._dolj(tr[0], tr[1])); oInst.position.set(tr[0], H(tr[0], tr[1]) - 0.1, tr[1]); oInst.scale.setScalar(dolj ? 0.0001 : tr[2]); oInst.rotation.set(0, tr[3] * 6.28, 0); oInst.updateMatrix(); im.setMatrixAt(i, oInst.matrix); }); im.instanceMatrix.needsUpdate = true; });
+    };
+    const BAS_LAGEN = { minigolf: { x: 54.77, z: 128.28, r: 0 }, lekplatsen: { x: 69.88, z: 122.59, r: 2.316 }, lekostra: { x: 192.41, z: 103.79, r: 0 }, baten: { x: 94.09, z: 169.12, r: -4.704 } };
+    // På sajten kommer lägena från sajtens inställningar (props.lagen). Saknas de helt används BAS_LAGEN.
+    const PA_SAJT = !!this.props.paSajt;
+    const L = this.props.lagen;
+    const START = (L && typeof L === 'object') ? L : BAS_LAGEN;
+    Object.keys(REG).forEach((gid) => { const R = REG[gid], v = START[gid]; const ok = v && isFinite(v.x) && isFinite(v.z); R.start = ok ? { x: +v.x, z: +v.z, r: +v.r || 0 } : { x: R.cx, z: R.cz, r: 0 }; if (ok) this.placera(gid, R.start.x, R.start.z, R.start.r); });
+    this.doljNara();
+    // Karlskrona på andra sidan vattnet
+    const stad = new T.Mesh(new T.PlaneGeometry(120, 90), new T.MeshStandardMaterial({ color: '#8fbf6c', roughness: 1 })); stad.rotation.x = -Math.PI / 2; stad.position.set(300, 0.9, 150); stad.receiveShadow = true; sc.add(stad);
+    const husF = ['#c9614a', '#e3d3b4', '#f2efe8', '#b5473a', '#d9b98a', '#9fb3c4'];
+    for (let i = 0; i < 70; i++) { const w = 3 + rnd() * 4, h = 2 + rnd() * 6, d = 3 + rnd() * 4; const b = new T.Mesh(new T.BoxGeometry(w, h, d), M(husF[i % husF.length])); b.position.set(250 + rnd() * 50, 0.9 + h / 2, 115 + rnd() * 60); b.castShadow = true; sc.add(b); }
+    const mast = new T.Mesh(new T.CylinderGeometry(0.3, 0.6, 26, 6), M('#d0d4d8')); mast.position.set(268, 13.9, 128); sc.add(mast);
+    // ===== Redigeringsverktyg: stugor, föremål, områden, linjer, träd och symboler =====
+    // Allt som läggs till sparas som ett "tillägg" (JSON) och ritas ovanpå modellen.
+    const RED = {}; this._red = RED;
+    const tom = () => ({ v: 2, stugor: [], foremal: [], omr: [], linjer: [], trad: { add: [], del: [] }, ikoner: {}, lager: [], bas: {}, poi: { andra: {}, nya: [] }, nrVisa: false, underlag: { dx: 0, dz: 0, s: 1, r: 0 }, gnamn: {}, borttagna: [] });
+    const rensa = (d) => {
+      const t = tom(); if (!d || typeof d !== 'object') return t;
+      Object.keys(t).forEach((k) => { if (d[k] !== undefined) t[k] = d[k]; });
+      if (!t.trad || typeof t.trad !== 'object') t.trad = { add: [], del: [] }; t.trad.add = t.trad.add || []; t.trad.del = t.trad.del || [];
+      t.ikoner = t.ikoner || {}; if (!Array.isArray(t.lager)) t.lager = []; if (!t.bas || typeof t.bas !== 'object') t.bas = {};
+      if (!t.poi || typeof t.poi !== 'object') t.poi = { andra: {}, nya: [] }; t.poi.andra = t.poi.andra || {}; t.poi.nya = Array.isArray(t.poi.nya) ? t.poi.nya : [];
+      if (!t.underlag || typeof t.underlag !== 'object') t.underlag = { dx: 0, dz: 0, s: 1, r: 0 };
+      if (!t.gnamn || typeof t.gnamn !== 'object') t.gnamn = {}; if (!Array.isArray(t.borttagna)) t.borttagna = [];
+      ['stugor', 'foremal', 'omr', 'linjer'].forEach((k) => { if (!Array.isArray(t[k])) t[k] = []; });
+      return t;
+    };
+    const TNYCKEL = 'dragso-karta3d-tillagg-v1';
+    let TL = tom();
+    if (this.props.tillagg && typeof this.props.tillagg === 'object') TL = rensa(this.props.tillagg);
+    else if (!this.props.paSajt) { try { TL = rensa(JSON.parse(window.localStorage.getItem(TNYCKEL) || 'null')); } catch (e) {} }
+    this._tlSparad = JSON.stringify(TL);
+    this.tillagg = () => JSON.parse(JSON.stringify(TL));
+    const arO = this.arOsparat, msp = this.markeraSparat;
+    this.arOsparat = () => arO() || JSON.stringify(TL) !== this._tlSparad;
+    this.markeraSparat = () => { this._tlSparad = JSON.stringify(TL); msp(); try { window.localStorage.removeItem(LNYCKEL); } catch (e) {} };
+    const LNYCKEL = 'dragso-karta3d-osparat';
+    const TG = new T.Group(); sc.add(TG);
+    const PRE = new T.Group(); sc.add(PRE);
+    const hex = (c) => new T.Color(c);
     const groundY = (x, z) => Math.max(H(x, z), 0.45);
     const inPoly = (x, z, p) => inP(x, z, p);
     const polyArea = (p) => { let a = 0; for (let i = 0, j = p.length - 1; i < p.length; j = i++) a += (p[j][0] + p[i][0]) * (p[j][1] - p[i][1]); return Math.abs(a / 2); };
@@ -843,7 +903,9 @@
     };
     Object.assign(FOREMAL, RNAMN);
     ['reception', 'husbil', 'husvagn', 'kanot', 'kiosk', 'lekplats', 'lekplats2', 'minigolf', 'parasoll', 'bil_gra', 'bodils_hus', 'bubbelpool', 'dansbana', 'flagga', 'stuga_fyrbadd', 'stuga_infart', 'stuga_infart2', 'stuga_rovfaglarna', 'talt1', 'talt2', 'talt3', 'troll', 'servicehus_c', 'servicehus1'].forEach((id) => { FOREMAL['m:' + id] = FOREMAL[MGAMMAL[id] || id]; });
-    const byggForemal = (u) => {
+    const ROKPOS = { bastu: [0.7, 2.95, -0.4, 5, 1], grillkata: [0, 3.65, 0, 5, 1], grill: [0, 0.3, 0, 4, 0.7] };
+    const byggForemal = (u) => { const g = byggForemal0(u); const rp = ROKPOS[u.t]; if (rp) g.add(RITAT.rok(rp[0], rp[1], rp[2], rp[3], rp[4])); if (u.t === 'bat') g.userData.anim = { t: 'guppa', fas: Math.random() * 6.28 }; return g; };
+    const byggForemal0 = (u) => {
       if (u.t && u.t.indexOf('m:') === 0) { const id = u.t.slice(2), k = MGAMMAL[id] || id; return RITAT[k] ? RITAT[k](u) : byggModell(id); }
       if (RITAT[u.t]) return RITAT[u.t](u);
       const g = new T.Group(); const add = (geo, c, x, y, z, ry) => { const m = new T.Mesh(geo, MT(c)); m.position.set(x, y, z); if (ry) m.rotation.y = ry; m.castShadow = true; m.receiveShadow = true; g.add(m); return m; };
@@ -997,14 +1059,27 @@
         if (!m) return; const grp = new T.Group(); grp.add(m); grp.userData.tref = { typ: 'linjer', i }; TG.add(grp); OBJ['linjer:' + i] = grp;
       });
       TL.stugor.forEach((u, i) => { const g = byggStuga(u); if (u.k && u.k !== 1) g.scale.setScalar(u.k); g.position.set(u.x, groundY(u.x, u.z) + (u.y || 0), u.z); g.rotation.y = u.r || 0; g.userData.tref = { typ: 'stugor', i }; TG.add(g); OBJ['stugor:' + i] = g; nrSkylt(g, u, (STUGA[u.s] || STUGA.m)[2] + 1.6); });
-      TL.foremal.forEach((u, i) => { const g = byggForemal(u); if (u.k && u.k !== 1) g.scale.setScalar(u.k); const vat = H(u.x, u.z) < 0.4; g.position.set(u.x, ((u.t === 'bat' || u.t === 'badbrygga') && vat ? 0.25 : groundY(u.x, u.z)) + (u.y || 0), u.z); g.rotation.y = u.r || 0; g.userData.tref = { typ: 'foremal', i }; TG.add(g); OBJ['foremal:' + i] = g; nrSkylt(g, u, 2.6); });
+      TL.foremal.forEach((u, i) => { const g = byggForemal(u); if (u.k && u.k !== 1) g.scale.setScalar(u.k); const vat = H(u.x, u.z) < 0.4; g.position.set(u.x, ((u.t === 'bat' || u.t === 'badbrygga' || u.t === 'kanot' || u.t === 'm:kanot' || u.t === 'bastuflotte') && vat ? 0.25 : groundY(u.x, u.z)) + (u.y || 0), u.z); g.rotation.y = u.r || 0; g.userData.tref = { typ: 'foremal', i }; TG.add(g); OBJ['foremal:' + i] = g; nrSkylt(g, u, 2.6); });
       // träd som lagts till
       const G = tradExtra.filter((t) => t[2] === 'g'), L = tradExtra.filter((t) => t[2] !== 'g');
       const inst = (geo, lista, farger, fast) => { if (!lista.length) return; const im = new T.InstancedMesh(geo, fast ? MT(fast) : new T.MeshStandardMaterial({ roughness: 0.9, flatShading: true }), lista.length); const o = new T.Object3D(), c = new T.Color(); lista.forEach((t, k) => { o.position.set(t[0], groundY(t[0], t[1]) - 0.1, t[1]); o.scale.setScalar(t[3] || 1); o.rotation.y = (t[0] * 3.7 + t[1] * 1.3) % 6.28; o.updateMatrix(); im.setMatrixAt(k, o.matrix); if (farger) { c.set(farger[k % farger.length]); im.setColorAt(k, c); } }); im.castShadow = true; im.receiveShadow = true; TG.add(im); };
       inst(kon, G, ['#2f6b34', '#3a7d3c', '#2a5f30', '#447f3c']); inst(klot, L, ['#4f8f3c', '#5f9f45', '#467f35', '#6aa94e', '#3f7a32']); inst(klot2, L, ['#5f9f45', '#4f8f3c', '#72b055']); inst(stam, tradExtra, null, '#6b4b2e');
+      ANIM.length = 0; BASANIM.forEach((o) => { const a = o.userData.anim; if (a.t === 'guppa' && a.y0 === undefined) a.y0 = o.position.y; ANIM.push(o); }); TG.updateMatrixWorld(true); const wp = new T.Vector3(); TG.traverse((o) => { const a = o.userData.anim; if (!a) return; if (a.t === 'guppa') { a.y0 = o.position.y; o.getWorldPosition(wp); if (H(wp.x, wp.z) >= 0.4) return; } ANIM.push(o); });
       this.doljNara();
     };
-    const STORA = { servicehus: 5.5, servicehusS: 3.6, bastu: 2.8, grillkata: 2.8, husbil: 2.2, husvagn: 2, husvagnF: 2.4, reception: 3.2, kiosk: 3.6, servicehus1: 4.4, servicehusC: 4.4, bodilshus: 3, fyrbadd: 1.8, infartstuga: 2.2, infartstuga2: 2.6, rovfaglarna: 2.6, minigolf: 6.2, lekplats: 3.4, lekplats2: 2.4, dansbana: 3, bubbelpool: 2.8, troll: 2.6, talt1: 1.4, talt2: 1.3, talt3: 1.3 };
+    const ANIM = [];
+    const animera = (t) => {
+      ANIM.forEach((o) => { const a = o.userData.anim, f = a.fas;
+        if (a.t === 'gung') o.rotation.x = Math.sin(t * 1.6 + f) * (a.amp || 0.35);
+        else if (a.t === 'snurra') o.rotation.z = t * 1.3 + f;
+        else if (a.t === 'vaj') { o.rotation.y = Math.sin(t * 2.6 + f) * 0.22; o.scale.x = 0.9 + Math.sin(t * 4.2 + f) * 0.1; }
+        else if (a.t === 'rok') { const n = o.children.length; o.children.forEach((p, i) => { const q = (t * 0.32 + i / n + f) % 1; p.position.set(q * 0.7 * a.s, q * 3.2 * a.s, Math.sin(q * 6 + i) * 0.1); p.scale.setScalar(0.5 + q * 1.6); p.material.opacity = 0.6 * (1 - q) * Math.min(1, q * 6); }); }
+        else if (a.t === 'bubbla') o.children.forEach((p, i) => { p.position.y = Math.abs(Math.sin(t * 2.6 + i * 1.7 + f)) * 0.07; p.scale.setScalar(0.7 + Math.abs(Math.sin(t * 3.1 + i)) * 0.5); });
+        else if (a.t === 'andas') { o.scale.set(a.s, a.s * (1 + Math.sin(t * 1.4 + f) * 0.025), a.s); o.rotation.z = Math.sin(t * 0.7 + f) * 0.03; }
+        else if (a.t === 'guppa') { o.position.y = a.y0 + Math.sin(t * 1.5 + f) * 0.06; o.rotation.z = Math.sin(t * 1.1 + f) * 0.04; }
+      });
+    };
+    const STORA = { servicehus: 5.5, servicehusS: 3.6, bastu: 2.8, grillkata: 2.8, husbil: 2.2, husvagn: 2, husvagnF: 2.4, reception: 3.2, kiosk: 3.6, servicehus1: 4.4, servicehusC: 4.4, bodilshus: 3, fyrbadd: 1.8, infartstuga: 2.2, infartstuga2: 2.6, rovfaglarna: 2.6, minigolf: 6.2, lekplats: 3.4, lekplats2: 2.4, dansbana: 3, bubbelpool: 2.8, troll: 2.6, fotboll: 7, utsiktstorn: 2, kajakstall: 2, bastuflotte: 3.5, talt1: 1.4, talt2: 1.3, talt3: 1.3 };
     Object.keys(STORA).forEach((k) => { if (STORA['m:' + k] === undefined) STORA['m:' + k] = STORA[k]; }); Object.keys(MGAMMAL).forEach((id) => { STORA['m:' + id] = STORA[MGAMMAL[id]]; });
     // döljer modellens träd, husvagnar och tält under områden, raderade träd och nya stugor
     this._dolj = (x, z) => {
@@ -1089,10 +1164,10 @@
     const BYGG = [
       ['Stugor', [['stuga_s', 'Liten stuga'], ['stuga_m', 'Mellanstuga'], ['stuga_l', 'Stor stuga'], ['fyrbadd', 'Stuga fyrbädd'], ['infartstuga', 'Stuga vid infarten'], ['infartstuga2', 'Stor stuga vid infarten'], ['rovfaglarna', 'Stuga Rovfåglarna']]],
       ['Byggnader', [['reception', 'Receptionen'], ['kiosk', 'Kiosk'], ['servicehus1', 'Servicehus med altan'], ['servicehusC', 'Servicehus C'], ['bodilshus', 'Bodils hus'], ['servicehus', 'Servicehus'], ['servicehusS', 'Litet servicehus'], ['bastu', 'Bastu'], ['grillkata', 'Grillkåta'], ['sopor', 'Sopstation']]],
-      ['Lek och aktiviteter', [['lekplats', 'Lekplats med torn'], ['lekplats2', 'Lekplats i trä'], ['minigolf', 'Minigolf'], ['dansbana', 'Dansbana'], ['bubbelpool', 'Bubbelpool'], ['troll', 'Trollen'], ['gunga', 'Gunga']]],
+      ['Lek och aktiviteter', [['lekplats', 'Lekplats med torn'], ['lekplats2', 'Lekplats i trä'], ['minigolf', 'Minigolf'], ['dansbana', 'Dansbana'], ['bubbelpool', 'Bubbelpool'], ['troll', 'Trollen'], ['fotboll', 'Fotbollsplan'], ['utsiktstorn', 'Utsiktstorn'], ['kajakstall', 'Kajakställ'], ['gunga', 'Gunga']]],
       ['Fordon och boende', [['husvagn', 'Husvagn'], ['husvagnF', 'Husvagn med förtält'], ['husbil', 'Husbil'], ['bil', 'Bil'], ['talt1', 'Tält, grönt'], ['talt2', 'Tält, turkos'], ['talt3', 'Tält, orange'], ['bat', 'Roddbåt']]],
       ['Möbler', [['bank', 'Bänk'], ['bord', 'Picknickbord'], ['grill', 'Grillplats'], ['parasoll', 'Parasoll'], ['cykel', 'Cykelställ']]],
-      ['Vatten och övrigt', [['kanot', 'Kanot'], ['badbrygga', 'Badbrygga'], ['flagga', 'Flaggstång'], ['skylt', 'Skylt'], ['symbol', 'Ny symbol']]]
+      ['Vatten och övrigt', [['kanot', 'Kanot'], ['bastuflotte', 'Bastuflotte'], ['badbrygga', 'Badbrygga'], ['flagga', 'Flaggstång'], ['skylt', 'Skylt'], ['symbol', 'Ny symbol']]]
     ];
     const BNAMN = {}; BYGG.forEach(([, l]) => l.forEach(([k, n]) => { BNAMN[k] = n; }));
     // ---- objekt från Andreas modell: läggs in som egna filer (objekt/<id>.json) och syns under Bygg ----
@@ -1236,6 +1311,7 @@
     const hovRing = new T.Mesh(new T.RingGeometry(1, 1.08, 40), new T.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.85, depthTest: false })); hovRing.rotation.x = -Math.PI / 2; hovRing.renderOrder = 6; hovRing.visible = false; sc.add(hovRing);
     let hover = null;
     RED.tick = (t) => {
+      if (!lugn && ANIM.length) animera(t);
       if (musNy) { musNy = false; spokUppdatera(); if (verktyg === 'valj' && !rdrag && musPos) { const h = plock(musPos); hover = h && h.ref.typ !== 'hand' ? h.ref : null; cv.style.cursor = h ? (h.ref.typ === 'hand' ? 'move' : 'pointer') : ''; this._spok = !!h; } else if (verktyg === 'valj') hover = null; }
       const vis = this._flytt ? sel : [];
       while (RINGAR.length < vis.length) { const m = new T.Mesh(new T.RingGeometry(1, 1.18, 40), ringMat); m.rotation.x = -Math.PI / 2; m.renderOrder = 6; sc.add(m); RINGAR.push(m); }

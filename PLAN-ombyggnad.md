@@ -648,3 +648,6 @@ pekas om. Efteråt: `tools/flyttlista.py --fran-json` (KEEP/QR/ERSATT), `tools/o
 - 2026-12-06: Alla 24 objekt från Andreas modell i `assets/karta3d/objekt/` (bl.a. servicehusen, stugorna, tälten, trollet).
 - 2026-12-06: 3D-kartan version 11: alla objekt ritade i koden (stugorna, receptionen, kiosken, servicehusen m.m. direkt
   under Bygg), `assets/karta3d/objekt/` borttagen lokalt och på testsidan. Grundkarta finns inte längre i README. Mobilfliken lagd på igen.
+- 2026-12-06: 3D-kartan version 13: prototypens servicebyggnader borta (symbolerna kvar), bad- och aktivitetsbyggnaderna
+  utbytta mot de egna modellerna, rörliga objekt (rök, gungor, flagga …). Nya grupper i lagen: bastuflotte, uthyrning, lekplats2,
+  pvastra, ptalt (api/karta3d.php tar alla namn). Mobilfliken lagd på igen.
