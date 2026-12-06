@@ -639,3 +639,10 @@ pekas om. Efteråt: `tools/flyttlista.py --fran-json` (KEEP/QR/ERSATT), `tools/o
   `dr_link_text()` ritar <strong>) och avsnitt bredvid varandra (`bredvid: true`, + på avsnittets högerkant, ⇤ Bredvid / ↓ Under,
   högst 3; `dr_rad_fore()`/`dr_rad_efter()` i textsida.php och grupper.php, `.avsnitt-rad`). Config `text_bold` och `block_side`
   i båda config-filerna och i testsidans config.php (config.server.php är nu en kopia av den).
+- 2026-12-06: 3D-kartan version 8 (storlek och namn på objekt, ta bort byggnad för gott, Grundkarta: prototypen / ritad ö
+  tom / höjddata tom, objekt från Andreas modell i `assets/karta3d/objekt/` + index.json). Mobilfliken lagd på igen som patch.
+  api/karta3d.php oförändrad (sparar de nya fälten). Testsidans `cms/storage/karta3d.json` tömd ({}) på Mattias begäran,
+  han bygger upp kartan från grunden; historiken ligger kvar.
+- 2026-12-06: 3D-kartan version 9: 14 objekt från modellen (index.json med namn och storlek, objektfilerna hämtas först när de
+  används eller när en redaktör öppnar Bygg). Mobilfliken lagd på igen (patch från b5fac9c).
+- 2026-12-06: Alla 24 objekt från Andreas modell i `assets/karta3d/objekt/` (bl.a. servicehusen, stugorna, tälten, trollet).

@@ -91,11 +91,27 @@ När en inloggad redaktör trycker på **Redigera kartan** fälls rubriken ihop 
 
 **Markerat** visar det som är valt: vridning, höjd i steg, storlek och färg för stugor, typ för områden och linjer, nummerskylt (till exempel stugnummer), **Duplicera** och **Ta bort**. För byggnader och symboler kan man under **Symbol** byta namn, beskrivning och kategori, och lägga till nya symboler som sedan syns i listan på sajten.
 
+I **Markerat** finns också **Storlek** (− och +, eller tangenterna − och +, från 25 till 400 %) för stugor och föremål, och ett fält **Namn** där man kan döpa om det markerade, till exempel till "Servicehuset Södra". Namnet syns i verktyget. För symbolerna på kartan är det fortfarande symbolens namn under **Text och länk på kortet** som besökarna ser.
+
+En av prototypens byggnader kan tas bort **för gott**: markera den och tryck på **Ta bort för gott …**. Man måste kryssa i att man förstår innan knappen går att trycka på. Byggnaden försvinner från kartan och från **Att placera**, och symbolerna som hör till den blir kvar där de stod, så att de kan flyttas till den nya byggnaden. **Återställ borttagna byggnader** under **Mer** tar tillbaka dem.
+
 **Att placera** visas överst efter **Töm kartan**: alla fasta platser och byggnader med sina ikoner, var och en kan placeras en gång. **Lägg tillbaka allt** återställer dem.
+
+**Grundkarta** väljer vad man bygger på: **Prototypen** (den ritade ön med alla byggnader, träd och stugor), **Ritad ö, tom** (samma ö och vägar utan byggnader och träd) eller **Höjddata, tom** (riktiga höjder och vägar ur kartdatan, med kustlinjen anpassad efter områdeskartan). Vid byte till en tom grundkarta läggs platserna och byggnaderna i **Att placera**. Man kan också välja att ta bort det man själv har lagt till. Bytet går att ångra, och valet sparas i `tillagg.bas.grund` (`"ritad"` eller `"data"`, saknas för prototypen).
 
 **Underlag**: den ritade områdeskartan som genomskinligt lager med reglage för transparens. **Justera läge** flyttar, skalar och vrider underlaget så att det passar marken. Justeringen sparas.
 
 Längst ner: **Ångra**, **Gör om**, **Ovanifrån** och **Visa original**. Menyn **Mer** har **Spara bild**, **Kopiera data**, **Tidigare versioner**, **Visa/Dölj nummer**, **Återställ alla symboler**, **Återställ byggnadernas lägen**, **Kortkommandon** och **Töm kartan**.
+
+### Objekt från modellen
+
+Objekten från Andreas modell ligger som en fil per objekt i `objekt/`, till exempel `objekt/reception.json`. Filen `objekt/index.json` listar vilka som finns, med namn och storlek: `[{ "id": "reception", "namn": "Receptionen", "storlek": [4.93, 2.02, 4.48] }]`. Kartan läser bara listan när den startar. En objektfil hämtas först när objektet står på kartan, eller när en redaktör öppnar **Bygg**, så besökarna laddar bara det som används. Objekten syns under **Bygg → Från modellen**. Där placeras, vrids och flyttas de som alla andra föremål. På kartan sparas de i `tillagg.foremal` med `"t": "m:<id>"`.
+
+Ett nytt objekt behöver alltså ingen ny `karta3d.js`, bara en ny fil och en rad i listan. Prompt till Claude Code:
+
+> Kopiera filerna i mappen `objekt/` från paketet till `assets/karta3d/objekt/`. Skriv över `index.json` och befintliga filer med samma namn. Ändra inget annat.
+
+Med `objekt: false` i `window.DragsoKarta3D` läser kartan inga objekt.
 
 ### Kortkommandon
 
@@ -107,6 +123,7 @@ Längst ner: **Ångra**, **Gör om**, **Ovanifrån** och **Visa original**. Meny
 | Delete, Backspace | Ta bort markerat |
 | Pilar (Shift = större steg) | Flytta markerat |
 | R / Shift+R | Vrid markerat, eller objektet som ska placeras |
+| + / − | Större / mindre |
 | Enter / Esc | Avsluta område eller linje / avbryt |
 | V, B, G, O, L | Byt verktyg (Välj, Bygg, Rad, Område, Linjer) |
 | T | Växla vy ovanifrån |
@@ -126,15 +143,17 @@ Längst ner: **Ångra**, **Gör om**, **Ovanifrån** och **Visa original**. Meny
   "trad":    { "add": [[75.1, 115.3, "g", 1.1]], "del": [[90, 100, 3]] },
   "ikoner":  { "jacuzzi": [114.0, 130.5] },
   "lager":   ["bastuflotte", "g:torn"],
-  "bas":     { "rensa": true },
+  "bas":     { "rensa": true, "grund": "data" },
   "poi":     { "andra": { "jacuzzi": { "namn": "Badtunna", "text": "…", "kat": "bad" } },
                "nya":   [{ "id": "n1", "namn": "Klippbadet norr", "kat": "bad", "x": 60, "z": 95 }] },
   "nrVisa":  true,
-  "underlag": { "dx": 1, "dz": 0, "s": 1.01, "r": 0 }
+  "underlag": { "dx": 1, "dz": 0, "s": 1.01, "r": 0 },
+  "gnamn":   { "reception": "Gamla receptionen" },
+  "borttagna": ["reception"]
 }
 ```
 
-`lager` är platserna i **Att placera** (symbolens id, eller `g:` och gruppens namn). `bas.rensa` döljer grundkartans träd, stugrader och småsaker. `poi.andra` ändrar befintliga symboler, `poi.nya` är nya symboler. Äldre `tillagg` med `"v": 1` läses som vanligt.
+`lager` är platserna i **Att placera** (symbolens id, eller `g:` och gruppens namn). `bas.rensa` döljer grundkartans träd, stugrader och småsaker. `bas.grund` är vald grundkarta. Stugor och föremål kan ha `k` (storlek, 1 = 100 %) och `namn`. `gnamn` är egna namn på prototypens byggnader och `borttagna` är byggnader som tagits bort för gott. `poi.andra` ändrar befintliga symboler, `poi.nya` är nya symboler. Äldre `tillagg` med `"v": 1` läses som vanligt.
 
 Nya och omdöpta symboler syns i listan på sajten. I Claude Design-prototypen är listan statisk.
 
