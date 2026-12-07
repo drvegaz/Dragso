@@ -696,6 +696,9 @@ pekas om. Efteråt: `tools/flyttlista.py --fran-json` (KEEP/QR/ERSATT), `tools/o
   0,2–0,8 s, inga långa skript. Kom ihåg mig läses bara på Upplev (3D-kartan) och kostar där cirka 0,3 s. Påskäggen
   (`hogtidsfest.js`) lyssnar bara på tangenter och ritar inget förrän ordet skrivs. Är det fortfarande segt: pröva
   utan tillägg i webbläsaren (inkognito stänger av dem) och töm cachen.
+- 2026-12-07: Mörkt läge på Uthyrning och Camping (Mattias skärmbild: öppen rad på Uthyrning blev vit med ljus text):
+  fasta ljusa färger i site.css bytta mot variabler (--ink-2, --line-2, --rad-oppen, --ok-bg …) med egna värden i mörkt
+  läge. Ljust läge har exakt samma färger som förut (kontrollerat).
 - 2026-12-07: Beach Loungen (Mattias: "gör allt du föreslår"): (1) Upplev har filtret Äta och dricka (ämne mat) med korten
   Beach Lounge (värde "Sommar", Andreas ändrar), Restaurang Havsviken och Kiosk och butik; korten går till sitt avsnitt på
   Restaurang och butik (`$kortAnkare` i aktiviteter.php). (2) Över dagen: kortet Restaurang och Beach Lounge har foodtruck-
