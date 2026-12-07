@@ -9,7 +9,7 @@ $T = dr_sok_sprak();
 $q = is_string($_GET['q'] ?? null) ? mb_substr(trim($_GET['q']), 0, 80) : '';
 $typ = in_array($_GET['typ'] ?? '', ['fragor', 'stugor', 'sidor'], true) ? $_GET['typ'] : '';
 $antal = max(10, min(80, (int)($_GET['antal'] ?? 20)));
-$r = dr_sok($q, $typ);
+$r = dr_sidsok($q, $typ);
 // Sparas inte när besökaren kommer från sökrutan (den har redan sparat sökningen).
 if ($q !== '' && !isset($_GET['fran']) && !isset($_GET['typ']) && !isset($_GET['antal'])) dr_sok_logga($q, $r['total']);
 $lank = fn(array $extra) => dr_url('sok') . '?' . http_build_query(array_filter(['q' => $q, 'typ' => $typ, 'fran' => 'sidan'] + $extra, fn($v) => $v !== '' && $v !== null));

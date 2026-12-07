@@ -27,7 +27,9 @@ return [
     'kartaAlt' => 'Områdeskarta över Dragsö Camping med alla platser, stugor, servicehus, restaurangen och badplatserna',
     'start' => 'Välj datum och antal gäster och tryck på Visa lediga. Då ser du på kartan vilka platser och stugor som är lediga, och vad vistelsen kostar.',
     'js' => [
-      'locale' => 'sv-SE', 'kr' => '{n} kr', 'soker' => 'Söker…', 'fel' => 'Något gick fel.', 'svarar' => 'Bokningen svarar inte just nu.',
+      'locale' => 'sv-SE', 'kr' => '{n} kr', 'soker' => 'Söker…', 'vantaKarta' => 'Söker lediga platser…', 'vanta4' => 'Bokningssystemet tar lite tid på sig, det brukar ta 5–10 sekunder.',
+      'langre' => 'Det tar längre tid än vanligt.', 'ring' => 'Du kan också ringa receptionen på {telefon}.', 'forsok' => 'Försök igen',
+      'fel' => 'Något gick fel.', 'svarar' => 'Bokningen svarar inte just nu.',
       'datum' => 'Välj datum och antal gäster.', 'ar' => 'Välj ett ankomstdatum inom ett år.', 'natter' => 'Välj mellan 1 och 28 nätter.',
       'natt1' => '1 natt', 'natter_n' => '{n} nätter', 'avLediga' => '{a} av {b} lediga', 'paKartan' => 'Välj bland {n} på kartan', 'valjPlats' => 'Vill du ha en viss plats? Klicka på en prick på kartan.',
       'ledigt' => 'ledigt', 'garInte' => 'Går inte de här datumen', 'fullbokat' => 'Fullbokat', 'lorLor' => 'Sök lördag–lördag',
@@ -65,7 +67,9 @@ return [
     'kartaAlt' => 'Map of Dragsö Camping with all pitches, cabins, service buildings, the restaurant and the beaches',
     'start' => 'Choose your dates and number of guests and press Show available. The map then shows which pitches and cabins are available, and what your stay costs.',
     'js' => [
-      'locale' => 'en-GB', 'kr' => 'SEK {n}', 'soker' => 'Searching…', 'fel' => 'Something went wrong.', 'svarar' => 'The booking system is not responding right now.',
+      'locale' => 'en-GB', 'kr' => 'SEK {n}', 'soker' => 'Searching…', 'vantaKarta' => 'Searching for available pitches…', 'vanta4' => 'The booking system is taking a moment. It usually takes 5–10 seconds.',
+      'langre' => 'This is taking longer than usual.', 'ring' => 'You can also call reception on {telefon}.', 'forsok' => 'Try again',
+      'fel' => 'Something went wrong.', 'svarar' => 'The booking system is not responding right now.',
       'datum' => 'Choose dates and number of guests.', 'ar' => 'Choose an arrival date within a year.', 'natter' => 'Choose between 1 and 28 nights.',
       'natt1' => '1 night', 'natter_n' => '{n} nights', 'avLediga' => '{a} of {b} available', 'paKartan' => 'Choose from {n} on the map', 'valjPlats' => 'Want a particular pitch? Click a dot on the map.',
       'ledigt' => 'available', 'garInte' => 'Not available on these dates', 'fullbokat' => 'Fully booked', 'lorLor' => 'Search Saturday–Saturday',
@@ -112,7 +116,9 @@ return [
     'kartaAlt' => 'Lageplan von Dragsö Camping mit allen Plätzen, Hütten, Servicegebäuden, dem Restaurant und den Badestellen',
     'start' => 'Wähle Daten und Anzahl der Gäste und tippe auf Freie anzeigen. Dann siehst du auf der Karte, welche Plätze und Hütten frei sind und was der Aufenthalt kostet.',
     'js' => [
-      'locale' => 'de-DE', 'kr' => '{n} SEK', 'soker' => 'Suche…', 'fel' => 'Etwas ist schiefgelaufen.', 'svarar' => 'Das Buchungssystem antwortet gerade nicht.',
+      'locale' => 'de-DE', 'kr' => '{n} SEK', 'soker' => 'Suche…', 'vantaKarta' => 'Suche freie Plätze…', 'vanta4' => 'Das Buchungssystem braucht etwas Zeit, meist 5–10 Sekunden.',
+      'langre' => 'Es dauert länger als sonst.', 'ring' => 'Du kannst auch die Rezeption unter {telefon} anrufen.', 'forsok' => 'Erneut versuchen',
+      'fel' => 'Etwas ist schiefgelaufen.', 'svarar' => 'Das Buchungssystem antwortet gerade nicht.',
       'datum' => 'Wähle Daten und Anzahl der Gäste.', 'ar' => 'Wähle ein Anreisedatum innerhalb eines Jahres.', 'natter' => 'Wähle zwischen 1 und 28 Nächten.',
       'natt1' => '1 Nacht', 'natter_n' => '{n} Nächte', 'avLediga' => '{a} von {b} frei', 'paKartan' => 'Aus {n} auf der Karte wählen', 'valjPlats' => 'Möchtest du einen bestimmten Platz? Klicke auf einen Punkt auf der Karte.',
       'ledigt' => 'frei', 'garInte' => 'An diesen Daten nicht möglich', 'fullbokat' => 'Ausgebucht', 'lorLor' => 'Samstag–Samstag suchen',

@@ -11,11 +11,23 @@ $finns = fn(string $page) => in_array($page, dr_pages(), true);
 $S = dr_hours_sprak();
 $inUt = dr_hours_in_ut_grupper();
 $inRad = ($g = dr_hours_grupp('incheckning')) ? "$g.rows.0" : null;   // incheckningstiden
-$timme = (int)date('G');
+$nuTid = new DateTimeImmutable('now', new DateTimeZone('Europe/Stockholm'));
+// Förhandsvisa en annan tid, t.ex. en sommardag: ?nu=2027-07-05T14:17 (bara testsidan och lokalt, aldrig skarpt).
+// Hälsningen, datumet, båtarna och Händer i dag följer den tiden, och en rad överst säger att det är en förhandsvisning
+// (Andreas 2026-12-07 fick en gammal testlänk och trodde att båten gick om 5 minuter).
+$batSkillnad = 0;
+if (!dr_is_live() && preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/', (string)($_GET['nu'] ?? ''))) {
+  $vald = new DateTimeImmutable((string)$_GET['nu'], new DateTimeZone('Europe/Stockholm'));
+  $batSkillnad = $vald->getTimestamp() - $nuTid->getTimestamp();
+  $nuTid = $vald;
+}
+$timme = (int)$nuTid->format('G');
 $halsning = (['sv' => ['God morgon!', 'Hej!', 'God kväll!'], 'en' => ['Good morning!', 'Hello!', 'Good evening!'],
   'de' => ['Guten Morgen!', 'Hallo!', 'Guten Abend!']][cms_lang()] ?? ['Good morning!', 'Hello!', 'Good evening!'])[$timme < 10 ? 0 : ($timme < 18 ? 1 : 2)];
-$dag = $S['dagar'][(int)date('w')] . ' ' . date('j') . (cms_lang() === 'de' ? '. ' : ' ') . $S['man'][(int)date('n') - 1];
-if (cms_lang() === 'en') $dag = $S['dagar'][(int)date('w')] . ' ' . date('j') . ' ' . $S['man'][(int)date('n') - 1];
+$dag = $S['dagar'][(int)$nuTid->format('w')] . ' ' . $nuTid->format('j') . (cms_lang() === 'de' ? '. ' : ' ') . $S['man'][(int)$nuTid->format('n') - 1];
+$forhandRad = isset($vald) ? (['sv' => 'Förhandsvisning: så här ser sidan ut %s kl. %s.', 'en' => 'Preview: this is how the page looks on %s at %s.',
+  'de' => 'Vorschau: So sieht die Seite am %s um %s aus.'][cms_lang()] ?? 'Preview: %s %s') : '';
+$forhandTillbaka = ['sv' => 'Visa som nu', 'en' => 'Show as now', 'de' => 'Jetzt anzeigen'][cms_lang()] ?? 'Show as now';
 
 // Öppet i dag: alla grupper som gäller i dag (säsongen eller de ordinarie), med dagens tid eller "Stängt".
 $H = dr_hours_now();
@@ -25,14 +37,6 @@ $site = dr_site(); $sv = dr_site_sv();
 $bat = (array)dr_get("$p.boat");
 // Nästa båt (includes/batar.php, assets/js/batar.js): visas överst när en båt går i dag eller i morgon.
 require_once __DIR__ . '/includes/batar.php';
-$nuTid = new DateTimeImmutable('now', new DateTimeZone('Europe/Stockholm'));
-// Förhandsvisa en annan tid, t.ex. en sommardag: ?nu=2027-07-05T14:17 (bara testsidan och lokalt, aldrig skarpt).
-$batSkillnad = 0;
-if (!dr_is_live() && preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/', (string)($_GET['nu'] ?? ''))) {
-  $vald = new DateTimeImmutable((string)$_GET['nu'], new DateTimeZone('Europe/Stockholm'));
-  $batSkillnad = $vald->getTimestamp() - $nuTid->getTimestamp();
-  $nuTid = $vald;
-}
 $nastaBat = [bat_nasta(0, $nuTid), bat_nasta(1, $nuTid)];
 $nuOrd = ['sv' => 'nu', 'en' => 'now', 'de' => 'jetzt'][cms_lang()] ?? 'now';
 
@@ -79,6 +83,10 @@ $ikoner = [
 <body>
 <?php require __DIR__ . '/includes/partials/header.php'; ?>
 <main id="innehall" class="paplats">
+  <?php if ($forhandRad !== ''): // bara testsidan: ?nu= ?>
+  <p class="forhand-rad" role="note"><?= h(sprintf($forhandRad, cms_lang() === 'sv' ? mb_strtolower($dag) : $dag, $nuTid->format('H.i'))) ?>
+    <a href="<?= h(strtok((string)($_SERVER['REQUEST_URI'] ?? ''), '?')) ?>"><?= h($forhandTillbaka) ?></a></p>
+  <?php endif; ?>
   <section class="paplats-topp">
     <div class="wrap">
       <div>
@@ -138,7 +146,7 @@ $ikoner = [
         <p class="ankomst-lankar">
           <a href="<?= h(dr_url('hitta-hit')) ?>"<?= dr_attr("$ia.route.title") ?>><?= dr_t("$ia.route.title") ?> →</a>
           <?php foreach ((array)dr_get("$ia.know.items") as $i => $k): $page = (string)($k['page'] ?? ''); if (!$finns($page) || $page === 'pa-plats') continue; ?>
-          <a href="<?= h(dr_url($page)) ?>"><?= isset($k['label']) ? dr_text("$ia.know.items.$i.label") : dr_crumb_name($page) ?> →</a>
+          <a href="<?= h(dr_url($page)) ?>"<?= dr_page_attr("$ia.know.items.$i.page") ?>><?= isset($k['label']) ? dr_text("$ia.know.items.$i.label") : dr_crumb_name($page) ?> →</a>
           <?php endforeach; ?>
         </p>
       </div>
@@ -161,7 +169,7 @@ $ikoner = [
         </div>
         <?php endforeach; ?>
       </div>
-      <?php if ($finns((string)($bat['page'] ?? ''))): ?><a class="nasta-bat-lank" href="<?= h(dr_url((string)$bat['page'])) ?>"<?= dr_attr("$p.boat.label") ?>><?= dr_t("$p.boat.label") ?> →</a><?php endif; ?>
+      <?php if ($finns((string)($bat['page'] ?? ''))): ?><a class="nasta-bat-lank" href="<?= h(dr_url((string)$bat['page'])) ?>"<?= dr_page_attr("$p.boat.page") ?><?= dr_attr("$p.boat.label") ?>><?= dr_t("$p.boat.label") ?> →</a><?php endif; ?>
     </div>
   </section>
   <?php endif; ?>
@@ -225,7 +233,7 @@ $ikoner = [
 
     <nav class="genvagar" aria-label="<?= h(dr_t("$p.title")) ?>">
       <?php foreach ((array)dr_get("$p.shortcuts") as $i => $s): if (!$finns((string)$s['page'])) continue; $s_ = "$p.shortcuts.$i"; ?>
-      <a href="<?= h(dr_url((string)$s['page'])) ?>">
+      <a href="<?= h(dr_url((string)$s['page'])) ?>"<?= dr_page_attr("$s_.page") ?>>
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><?= $ikoner[$s['icon'] ?? ''] ?? $ikoner['fraga'] ?></svg>
         <?= dr_text("$s_.name", 'b') ?><?= dr_text("$s_.text") ?>
       </a>
@@ -246,10 +254,10 @@ $ikoner = [
         <?php else: ?>
         <?= dr_text("$p.boat.offText", 'p') ?>
         <?php endif; ?>
-        <?php if ($finns((string)($bat['page'] ?? ''))): ?><a href="<?= h(dr_url((string)$bat['page'])) ?>"<?= dr_attr("$p.boat.label") ?>><?= dr_t("$p.boat.label") ?></a><?php endif; ?>
+        <?php if ($finns((string)($bat['page'] ?? ''))): ?><a href="<?= h(dr_url((string)$bat['page'])) ?>"<?= dr_page_attr("$p.boat.page") ?><?= dr_attr("$p.boat.label") ?>><?= dr_t("$p.boat.label") ?></a><?php endif; ?>
       </section>
       <?php $rent = (string)dr_get("$p.rent.page"); if ($finns($rent)): ?>
-      <a class="hyr-ruta" href="<?= h(dr_url($rent)) ?>">
+      <a class="hyr-ruta" href="<?= h(dr_url($rent)) ?>"<?= dr_page_attr("$p.rent.page") ?>>
         <?= dr_img("$p.rent.image", '', true, '(max-width: 900px) 100vw, 50vw') ?>
         <span><?= dr_text("$p.rent.title", 'b') ?><?= dr_text("$p.rent.text") ?></span>
       </a>

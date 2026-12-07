@@ -96,7 +96,7 @@ $zoner = (array)dr_get('pages.camping.zones.list');
           $vald = ($s['image'] ?? '') !== '' ? (string)$s['image'] : ($fran ? (string)dr_get($fran) : '');
           if ($vald !== '') $used[] = dr_img_key($vald);
           $href = ($s['page'] ?? '') !== '' ? dr_url((string)$s['page']) : dr_url('boka'); ?>
-        <a class="kort stuga" href="<?= h($href) ?>" data-max="<?= (int)$f['max'] ?>" data-wc="<?= $f['wc'] ? 1 : 0 ?>" data-djur="<?= $f['djur'] ? 1 : 0 ?>">
+        <a class="kort stuga" href="<?= h($href) ?>"<?= dr_page_attr("$s_.page") ?> data-max="<?= (int)$f['max'] ?>" data-wc="<?= $f['wc'] ? 1 : 0 ?>" data-djur="<?= $f['djur'] ? 1 : 0 ?>">
           <span class="stuga-bild">
             <?php if (($s['image'] ?? '') !== ''): ?><?= dr_img("$s_.image", '', true, '(max-width: 700px) 100vw, 400px') ?>
             <?php elseif ($fran): ?><?= dr_img_from("$s_.image", $fran, '', true, '(max-width: 700px) 100vw, 400px') ?><?php endif; ?>

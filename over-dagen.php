@@ -42,7 +42,7 @@ $finns = fn(string $page) => $page !== '' && in_array($page, dr_pages(), true);
         <div class="resvag">
           <p class="resvag-rubrik"><?= dr_text("$r_.name", 'b') ?><?= isset($r['value']) ? dr_text("$r_.value", 'span') : '' ?></p>
           <?= dr_text("$r_.text", 'p') ?>
-          <?php if ($finns((string)($r['page'] ?? ''))): ?><a href="<?= h(dr_url((string)$r['page'])) ?>"<?= dr_attr("$r_.label") ?>><?= dr_t("$r_.label") ?></a><?php endif; ?>
+          <?php if ($finns((string)($r['page'] ?? ''))): ?><a href="<?= h(dr_url((string)$r['page'])) ?>"<?= dr_page_attr("$r_.page") ?><?= dr_attr("$r_.label") ?>><?= dr_t("$r_.label") ?></a><?php endif; ?>
         </div>
         <?php endforeach; ?>
       </div>
@@ -55,7 +55,7 @@ $finns = fn(string $page) => $page !== '' && in_array($page, dr_pages(), true);
       <div class="kort-lista">
         <?php foreach ((array)dr_get("$p.do.items") as $i => $a): $a_ = "$p.do.items.$i"; $page = (string)($a['page'] ?? '');
           $bild = !empty($a['image']) ? "$a_.image" : dr_page_image_path($page); ?>
-        <a class="kort" href="<?= h($finns($page) ? dr_url($page) : '#') ?>">
+        <a class="kort" href="<?= h($finns($page) ? dr_url($page) : '#') ?>"<?= dr_page_attr("$a_.page") ?>>
           <?= $bild === null ? '' : ($bild === "$a_.image" ? dr_img($bild, '', true, '(max-width: 700px) 100vw, 400px') : dr_img_from("$a_.image", $bild, '', true, '(max-width: 700px) 100vw, 400px')) ?>
           <span class="rad"><?= dr_text("$a_.name", 'b') ?><?= isset($a['value']) ? dr_text("$a_.value", 'span', ' class="pris"') : '' ?></span>
           <?= dr_text("$a_.text") ?>
@@ -80,7 +80,7 @@ $finns = fn(string $page) => $page !== '' && in_array($page, dr_pages(), true);
         <?php endforeach; ?>
       </ol>
       <p class="knapprad">
-        <?php if ($finns((string)dr_get("$p.day.page"))): ?><a class="btn btn-boka" href="<?= h(dr_url((string)dr_get("$p.day.page"))) ?>"<?= dr_attr("$p.day.label") ?>><?= dr_t("$p.day.label") ?></a><?php endif; ?>
+        <?php if ($finns((string)dr_get("$p.day.page"))): ?><a class="btn btn-boka" href="<?= h(dr_url((string)dr_get("$p.day.page"))) ?>"<?= dr_page_attr("$p.day.page") ?><?= dr_attr("$p.day.label") ?>><?= dr_t("$p.day.label") ?></a><?php endif; ?>
         <span><?= dr_text("$p.day.note") ?> <?php if ($finns('lediga-platser')): ?><a href="<?= h(dr_url('lediga-platser') . '?ikvall') ?>"<?= dr_attr("$p.day.sub") ?>><?= dr_t("$p.day.sub") ?></a><?php endif; ?></span>
       </p>
     </div>

@@ -109,7 +109,7 @@ function dr_sok_crumb(string $page): string {
 // ---- Sökningen ----
 
 // Svar: ['q', 'fixed' (rättat ord eller null), 'quick', 'answers', 'pages', 'total', 'counts' => [fragor, stugor, sidor]].
-function dr_sok(string $q, string $typ = ''): array {
+function dr_sidsok(string $q, string $typ = ''): array {
   $T = dr_sok_sprak();
   $q = mb_substr(trim(preg_replace('/\s+/u', ' ', $q)), 0, 80);
   $res = ['q' => $q, 'fixed' => null, 'quick' => [], 'answers' => [], 'pages' => [], 'total' => 0, 'counts' => ['fragor' => 0, 'stugor' => 0, 'sidor' => 0]];

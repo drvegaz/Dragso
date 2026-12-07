@@ -59,6 +59,10 @@ const CONFIG_DEFAULTS = [
   // Bildlistor (gallerier) där redaktören får lägga till, ta bort och flytta bilder, t.ex. 'pages.*.gallery'.
   // Varje bild är { image, imageAlt }. Webbplatsen märker galleriet med data-cms-gallery="<sökväg till listan>".
   'image_lists' => [],
+  // Länkmål (1.32): fält (sista nyckeln i sökvägen) som håller namnet på en sida på webbplatsen, t.ex. 'page' i
+  // { name, page }. Webbplatsen märker länken med data-cms-page="<sökväg till fältet>", och redaktören väljer en annan
+  // sida med knappen Länk i redigeringsläget. Bara sidor i 'pages' godkänns. Tomt = av.
+  'page_keys' => [],
   // Fetstil i text med länkar (data-cms-links, 1.29): knappen Fetstil och Ctrl+B. Sparas som **text**, och webbplatsen
   // ritar det själv (t.ex. <strong>). Av som standard, så att webbplatser som inte ritar ** inte får stjärnor i texten.
   'text_bold' => false,
@@ -358,6 +362,10 @@ function validate_change($old, $new, array $path = []): void {
     if (!valid_image_path($new)) throw new InvalidArgumentException("Ogiltig bild vid $where");
     return;
   }
+  if (in_array($key, config()['page_keys'], true)) {
+    if (!is_string($new) || !valid_page($new)) throw new InvalidArgumentException("Ogiltig sida vid $where");
+    return;
+  }
   if (!$isOpen && !in_array($key, config()['editable_keys'], true)) throw new InvalidArgumentException("Fältet $where får inte ändras");
   if (is_int($new)) {
     if ($new < 0 || $new > 10000000) throw new InvalidArgumentException("Orimligt värde vid $where");
@@ -374,6 +382,12 @@ function validate_change($old, $new, array $path = []): void {
 function valid_href(string $h): bool {
   if (preg_match('#^([\w\-]+\.(?:php|html?))(?:\?[\w=&%.\-]*)?(?:\#[\w\-]*)?$#', $h, $m)) return isset(config()['pages'][$m[1]]);
   return (bool)preg_match('#^(\#/[\w\-/]*|\#[\w\-]+|https?://[^\s"<>]+|mailto:[^\s"<>]+|tel:[\d+\- ]+)$#u', $h);
+}
+
+// Ett länkmål (page_keys, 1.32): namnet på en sida i config 'pages' (boende = boende.php), utan filändelse.
+function valid_page(string $v): bool {
+  $p = config()['pages'];
+  return (bool)preg_match('/^[a-z0-9-]+$/', $v) && (isset($p["$v.php"]) || isset($p["$v.html"]) || isset($p[$v]));
 }
 
 const LINKS_MAX = 8;
@@ -393,12 +407,13 @@ function validate_links($list): void {
 }
 
 // srcset för en bild som laddats upp i redigeringsläget (uploads/cms/), med de mindre versionerna som sparades vid
-// uppladdningen (UPLOAD_SIZES i upload.php) och originalet som största steg. Tom sträng för andra bilder, för bilder
-// som laddades upp innan versionerna fanns, och i redigeringsläget (där byts src och då får srcset inte stå kvar).
+// uppladdningen (UPLOAD_SIZES i upload.php) och originalet som största steg. Tom sträng för andra bilder och för bilder
+// som laddades upp innan versionerna fanns. Också i redigeringsläget (1.32.1): byts bilden där tar server-sync.js bort
+// srcset (setImage), så redigeringsläget behöver inte ladda originalen.
 // Exempel: echo '<img src="/' . h($src) . '" srcset="' . h(cms_srcset($src)) . '" sizes="100vw" alt="…">';
 function cms_srcset(string $src): string {
   $src = ltrim($src, '/');
-  if (!preg_match('#^uploads/cms/([^/]+)\.(webp|jpe?g|png)$#i', $src, $m) || isset($_GET['edit'])) return '';
+  if (!preg_match('#^uploads/cms/([^/]+)\.(webp|jpe?g|png)$#i', $src, $m)) return '';
   $set = [];
   foreach ([480, 960, 1600] as $x) if (is_file(UPLOAD_DIR . "/storlek/{$m[1]}-$x.webp")) $set[] = "/uploads/cms/storlek/{$m[1]}-$x.webp {$x}w";
   if (!$set) return '';

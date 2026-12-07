@@ -55,6 +55,12 @@ function dr_attr(string $path, bool $multi = false): string {
   return ' data-cms="' . h($path) . '"' . ($multi ? ' data-cms-multiline' : '');
 }
 
+// Länkmål som redaktören kan byta (cms-core 1.32, page_keys): data-cms-page på länken, knappen 🔗 i redigeringsläget.
+// Tom sträng när fältet är tomt (t.ex. ett kort som går till Boka eller en extern adress).
+function dr_page_attr(string $path): string {
+  return is_string(dr_get($path)) && dr_get($path) !== '' ? ' data-cms-page="' . h($path) . '"' : '';
+}
+
 // Ett element med redigerbar text: dr_text('pages.start.hero.title', 'h1').
 function dr_text(string $path, string $tag = 'span', string $attrs = '', bool $multi = false): string {
   return "<$tag$attrs" . dr_attr($path, $multi) . '>' . dr_t($path, $multi) . "</$tag>";

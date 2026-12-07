@@ -53,7 +53,7 @@ $bild = function (array $a, string $a_, string $sizes) use (&$used): string {
   <section class="wrap upplev-tre" aria-label="<?= h(dr_t("$p.eyebrow")) ?>">
     <?php foreach ((array)dr_get("$p.top.items") as $i => $a): $a_ = "$p.top.items.$i"; $page = (string)($a['page'] ?? '');
       if (!$finns($page)) continue; ?>
-    <a class="upplev-stor" href="<?= h(dr_url($page)) ?>">
+    <a class="upplev-stor" href="<?= h(dr_url($page)) ?>"<?= dr_page_attr("$a_.page") ?>>
       <?= $bild($a, $a_, '(max-width: 900px) 100vw, 33vw') ?>
       <span class="upplev-stor-text">
         <?= dr_text("$a_.tag", 'span', ' class="eyebrow"') ?>
@@ -78,7 +78,7 @@ $bild = function (array $a, string $a_, string $sizes) use (&$used): string {
         $page = (string)($y['page'] ?? ''); $href = (string)($y['href'] ?? '');
         if ($page !== '' && !$finns($page)) continue;
         $extern = $page === '' && $href !== ''; $nu = $pagar($page, $href); ?>
-      <a class="<?= $nu ? 'nu' : '' ?>" href="<?= h($page !== '' ? dr_url($page) : $href) ?>"<?= $extern ? ' target="_blank" rel="noopener"' : '' ?>>
+      <a class="<?= $nu ? 'nu' : '' ?>" href="<?= h($page !== '' ? dr_url($page) : $href) ?>"<?= $extern ? ' target="_blank" rel="noopener"' : '' ?><?= dr_page_attr("$y_.page") ?>>
         <span><?= dr_text("$y_.name", 'b') ?><?= dr_text("$y_.tag", 'span') ?></span><?php if ($nu): ?><em><?= h($nuOrd) ?></em><?php endif; ?><span class="aret-pil" aria-hidden="true"><?= $extern ? '↗' : '→' ?></span>
       </a>
       <?php endforeach; ?>
@@ -100,7 +100,7 @@ $bild = function (array $a, string $a_, string $sizes) use (&$used): string {
         <?php foreach ((array)dr_get("$p.all.items") as $i => $a): $a_ = "$p.all.items.$i"; $page = (string)($a['page'] ?? '');
           if (!$finns($page)) continue;
           $t = array_search($a['topic'] ?? '', array_column($amnen, 'id'), true); ?>
-        <a class="kort upplev-kort" href="<?= h($kortHref($page)) ?>" data-amne="<?= h((string)($a['topic'] ?? '')) ?>">
+        <a class="kort upplev-kort" href="<?= h($kortHref($page)) ?>"<?= dr_page_attr("$a_.page") ?> data-amne="<?= h((string)($a['topic'] ?? '')) ?>">
           <span class="upplev-bild"><?= $bild($a, $a_, '(max-width: 700px) 100vw, 300px') ?>
             <?php if ($t !== false): ?><span class="upplev-amne"><?= dr_t("$p.all.topics.$t.title") ?></span><?php endif; ?></span>
           <span class="rad"><?= dr_text("$a_.name", 'b') ?><?php if (($a['value'] ?? '') !== ''): ?><?= dr_text("$a_.value", 'span', ' class="pris"') ?><?php endif; ?></span>

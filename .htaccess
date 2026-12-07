@@ -1,5 +1,20 @@
 DirectoryIndex index.php
 Options -Indexes
+
+# Komprimering och cache (2026-12-07, Andreas tyckte att sidan var seg). CSS, JS, JSON och SVG skickas komprimerade (sidorna
+# komprimerar PHP själv). Filer i /assets/ med ?v= (dr_asset(): filens tid) sparas i ett år, eftersom adressen byts när filen
+# ändras; bilder, typsnitt och PDF:er i /assets/ utan ?v= en vecka. cms/ och data/ rörs inte (de ska hämtas på nytt).
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/css text/javascript application/javascript application/json image/svg+xml application/manifest+json text/plain
+</IfModule>
+<IfModule mod_headers.c>
+  <If "%{REQUEST_URI} =~ m#^/assets/# && %{QUERY_STRING} =~ /(^|&)v=/">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </If>
+  <ElseIf "%{REQUEST_URI} =~ m#^/assets/.+\.(jpe?g|png|webp|gif|svg|woff2?|pdf)$#">
+    Header set Cache-Control "public, max-age=604800"
+  </ElseIf>
+</IfModule>
 RewriteEngine On
 
 # Dolda filer och mappar (.git, .htaccess m.fl.), utom .well-known (certifikat).

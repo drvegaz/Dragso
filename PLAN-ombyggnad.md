@@ -685,3 +685,49 @@ pekas om. Efteråt: `tools/flyttlista.py --fran-json` (KEEP/QR/ERSATT), `tools/o
 - 2026-12-06: Områdeskartan utan de vita rutorna Trampbåtar och Havskajak (vattnet ifyllt, `tools/arkiv/karta-utan-rutor.py`,
   originalet i git). Kartbilden får ?v= (filens tid) i `dr_karta()`, så att en ny bild syns direkt. Byter Andreas kartbild i
   CMS:et (modulen karta) gäller samma sak för hans bild.
+- 2026-12-07: Andreas: sidan känns seg, men snabb i inkognito. Servern svarar lika fort med och utan kakor (0,15–0,5 s).
+  Hittat och åtgärdat: (1) redigeringsläget laddade bilderna i full storlek (srcset avstängt med ?edit), ca 5 MB per sida
+  i stället för 1; nu samma bildstorlekar som för besökarna (`dr_srcset()`, cms-core 1.32.1 `cms_srcset()`). (2) Äldre fel i
+  cms-core server-sync.js: i redigeringsläget fick bilderna relativ src (assets/img/…), så på sidor med två led
+  (/information/…) syntes de inte alls; nu räknas de från roten och samma bild rörs inte (1.32.1). (3) `.htaccess`:
+  komprimering av CSS/JS/JSON/SVG (site.css 225 → 48 kB) och cache: /assets/ med ?v= ett år, bilder/typsnitt/PDF en vecka.
+  Trolig orsak: i vanliga fönstret är han inloggad och klickar runt i redigeringsläget (?edit följer med länkarna).
+  Efteråt mätt på testsidan, med och utan CMS-kakorna (session + Kom ihåg mig): svar 50–480 ms, sidan klar på
+  0,2–0,8 s, inga långa skript. Kom ihåg mig läses bara på Upplev (3D-kartan) och kostar där cirka 0,3 s. Påskäggen
+  (`hogtidsfest.js`) lyssnar bara på tangenter och ritar inget förrän ordet skrivs. Är det fortfarande segt: pröva
+  utan tillägg i webbläsaren (inkognito stänger av dem) och töm cachen.
+- 2026-12-07: /flytt: alla frågor markerade klara (Mattias), med korta svar där svar saknades (qr, onecom, grupper,
+  tider-mat, pask, forening, farg). Inga nya svar från Andreas sedan 2026-12-05.
+- 2026-12-07: Restaurang och butik: Beach Loungen har en riktig bild (foodtrucken på stranden, bilder från Andreas:
+  `assets/img/sidor/restaurang-butik/beach-lounge.jpg`; `beach-lounge-2.jpg` med sittplatserna bara i bildbiblioteket),
+  bildtexten på sv/en/de (`tools/arkiv/beach-lounge-bild-in.php`, innehåll + översättningar på testsidan).
+- 2026-12-07: På plats med ?nu= (bara testsidan): gul rad överst "Förhandsvisning: så här ser sidan ut fredag 17 juli kl. 15.40"
+  med Visa som nu, och hälsningen och datumet följer den tiden (förut bara båtarna och Händer i dag). Andreas hade en gammal
+  testlänk med ?nu=2026-07-17T15:40 och trodde att båten gick om 5 minuter. Utan ?nu= visas ingen båtruta i december.
+- 2026-12-07: Aktuellt på startsidan (Andreas svar på frågorna om de fasta sidorna: vill kunna lägga upp en nyhet eller
+  annons som bild eller bild med text, inte ta bort något, det fasta får vara fast). `pages.start.aktuellt` = avsnitt
+  (block_lists, båda config-filerna och testsidans config.php), efter dörrarna i index.php; tom = syns inte, i
+  redigeringsläget hjälptext + Lägg till. Kort på datorn med bilden till vänster (CSS `.start-aktuellt`). Den tomma listan
+  lades in på testsidan med `tools/arkiv/aktuellt-in.php` (sv/en/de, json + js). Följer med vid bytet (innehållet flyttas).
+  Fler sidor med Aktuellt om Andreas vill (samma mönster: lista i data, rad i block_lists, partial på sidan).
+- 2026-12-07: Länkmål går att byta (Andreas: lappen på startsidans bild ändrad till Äventyrsminigolf men länken gick
+  fortfarande till Skärgårdstrafiken). cms-core 1.32: `page_keys` i config (Dragsö: `['page']`, också i testsidans
+  config.php) och `data-cms-page` på länken (`dr_page_attr()` i includes/site.php) ger knappen 🔗 Sidnamn i redigeringsläget;
+  servern godkänner bara sidor i `pages`. Märkt: startsidan (dörrar, kort, lapp, prisrader, knappar, Året, grupper), Upplev,
+  Över dagen, På plats, Boende (stugkorten), Uthyrning. Inte märkt: menyn, sidfoten, Vanliga frågor (page = grupp).
+  KVAR: länkarna i "Läs också"-listorna (`pages.*.links`, ca 130) – texten går att ändra men inte adressen. De sparas som
+  sidnamn/`assets/…`, som cms-cores länklistor (valid_href) inte godkänner; kräver att formatet byts eller valid_href vidgas.
+- 2026-12-07: GJORT (punkten nedan): väntan på Lediga platser i `boka-karta.js` (`vanta()`/`sluta()`), CSS under `.sok-snurra`
+  … `.sok-langsam` i site.css, texterna vantaKarta, vanta4, langre, ring, forsok (sv/en/de) och telefonnumret (`telefon`, `tel`
+  i lediga-platser.php). Försök igen + receptionens nummer visas också vid fel. Knappen spärras med aria-disabled (inte disabled,
+  så att fokus stannar) och släpps efter 12 s. `dr_sidsok()` bytt. Provat lokalt med konstgjord fördröjning (dator, mobil
+  mörkt, fel) och skarpt anrop på testsidan.
+- 2026-12-06 kväll, NÄSTA (Mattias tar vid här 2026-12-07): tydligare väntan på Lediga platser (förslag 1, beslutat). En ny
+  sökning mot paxess tar ca 3 s (vinter; gräns 8 s), samma sökning inom 10 min 2 ms. Bygg i `assets/js/boka-karta.js` + site.css
+  (`sok-*`-klasserna är Lediga platser): knappen Visa lediga → "Söker…" med snurra och spärrad; ljus slöja på kartan med
+  "Söker lediga platser…" och löpande stapel, gamla prickar kvar men bleka; pulserande platshållarkort i listan; inget visas de
+  första ~0,5 s (cache); efter 4 s "Bokningssystemet tar lite tid på sig, det brukar ta 5–10 sekunder", efter 12 s "Det tar
+  längre tid än vanligt" + Försök igen + receptionens nummer. Texterna på sv/en/de i `includes/karta-sprak.php` ('soker' finns).
+  Inte stugsidornas kalender (går fort nog). Förslag 2 (förhämtning) och 3 (strömning) väntar.
+  Samtidigt: byt namn på `dr_sok()` i `includes/sidsok.php` till `dr_sidsok()` (krockar med `dr_sok()` i `includes/sok.php`;
+  laddas aldrig på samma sida i dag). Anropen: sok.php, api/sidsok.php.

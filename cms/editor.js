@@ -604,6 +604,7 @@
     rerender();
     blockControls();
     galleryButtons();
+    pageButtons();
     animateBlocks(before);
     if (msg) toast(msg);
     focusBlock(focus, false);
@@ -1464,6 +1465,55 @@
     });
   }
 
+  // ---- Länkmål (data-cms-page, 1.32) ----
+  // En länk vars mål är en sida på webbplatsen och ligger i ett eget fält (t.ex. kortets page). Texten i länken ändras som
+  // vanligt; knappen Länk i hörnet väljer en annan sida. Servern godkänner bara sidor i config 'pages' (page_keys).
+  function pageButtons() {
+    document.querySelectorAll('[data-cms-page]').forEach(el => {
+      const path = el.dataset.cmsPage, v = get(path);
+      if (typeof v !== 'string') return;
+      let b = el.querySelector(':scope > .cms-page-btn');
+      if (!b) {
+        if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
+        b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'cms-page-btn';
+        b.dataset.cmsPageBtn = path;
+        el.prepend(b);
+      }
+      // Länkar som inte är stora kort (text, knappar, lappar): knappen ovanför, så att den inte täcker texten.
+      b.classList.toggle('cms-page-btn-ovan', el.offsetHeight < 140);
+      const namn = pageName(v) || v || 'ingen sida';
+      b.textContent = '🔗 ' + namn;
+      b.title = 'Länken går till ' + namn + '. Klicka för att välja en annan sida.';
+    });
+  }
+  function startPageLink(anchor, path) {
+    const cur = get(path) || '';
+    const finns = cardPages().some(([v]) => v === cur);
+    const box = openPop(anchor, `<label class="cms-l">Länken går till</label>${pageSelect(cur)}
+      ${cur && !finns ? `<p class="cms-hint">Just nu: ${escapeHtml(cur)} (finns inte bland sidorna).</p>` : ''}<p class="cms-err"></p>
+      <div class="cms-row"><span class="cms-grow"></span><button class="cms-btn" data-x="cancel">Avbryt</button><button class="cms-btn cms-pri" data-x="ok">Klar</button></div>`, 340);
+    const sel = box.querySelector('[data-f=page]');
+    sel.focus();
+    box.querySelector('[data-x=cancel]').onclick = closePop;
+    pop.onClose = closePop;
+    const ok = () => {
+      if (!sel.value) { box.querySelector('.cms-err').textContent = 'Välj en sida.'; return sel.focus(); }
+      const v = sel.value;
+      closePop();
+      if (v === cur) return;
+      change(path, cur, v);
+      pageButtons();
+      toast('Länken går nu till ' + (pageName(v) || v) + '.');
+    };
+    box.querySelector('[data-x=ok]').onclick = ok;
+    box.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); ok(); }
+      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closePop(); }
+    });
+  }
+
   function openGallery(path) {
     closePop();
     const old = Array.isArray(get(path)) ? get(path) : [];
@@ -1831,6 +1881,14 @@
       moduleInfo(mod);
       return;
     }
+    const pb = e.target.closest('[data-cms-page-btn]');
+    if (pb) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (editing) finishInline(true);
+      startPageLink(pb, pb.dataset.cmsPageBtn);
+      return;
+    }
     const gal = e.target.closest('[data-cms-gallery-btn]');
     if (gal) {
       e.preventDefault();
@@ -2031,6 +2089,7 @@
     if (Array.isArray(v)) kind = (el && el.matches('[data-cms-gallery]')) || /gallery/i.test(key) ? 'Galleri'
       : (el && el.matches('[data-cms-blocks]')) ? 'Avsnitten' : /^links$/.test(key) && blockStructure(path) ? 'Knappar' : 'Lista';
     else if (el && el.dataset.cmsImg === path) kind = 'Bild';
+    else if (el && el.dataset.cmsPage === path) kind = 'Länk';
     else if (/Alt$/.test(key)) kind = 'Bildbeskrivning';
     else if (/seoTitle$/i.test(key) || (el && el.tagName === 'TITLE')) kind = 'Google-titel';
     else if (el && el.tagName === 'META') kind = 'Google-beskrivning';
@@ -2044,9 +2103,9 @@
     return { kind, where, label: kind + (where ? ' under "' + where + '"' : '') };
   }
   function findField(path) {
-    return [...document.querySelectorAll('[data-cms], [data-cms-alt], [data-cms-img], [data-cms-gallery], [data-cms-addlink], [data-cms-blocks], [data-cms-buttons]')]
+    return [...document.querySelectorAll('[data-cms], [data-cms-alt], [data-cms-img], [data-cms-gallery], [data-cms-addlink], [data-cms-blocks], [data-cms-buttons], [data-cms-page]')]
       .find(e => e.dataset.cms === path || e.dataset.cmsAlt === path || e.dataset.cmsImg === path
-        || e.dataset.cmsGallery === path || e.dataset.cmsAddlink === path || e.dataset.cmsBlocks === path || e.dataset.cmsButtons === path) || null;
+        || e.dataset.cmsGallery === path || e.dataset.cmsAddlink === path || e.dataset.cmsBlocks === path || e.dataset.cmsButtons === path || e.dataset.cmsPage === path) || null;
   }
   function showValue(v) {
     if (v == null || v === '') return '<em>(tom)</em>';
@@ -2321,6 +2380,12 @@
       .cms-gallery-btn { position: absolute; top: 8px; right: 8px; z-index: 5; padding: 8px 14px; border: 0; border-radius: 8px; background: #2563EB; color: #fff;
         font: 600 14px/1.2 system-ui, -apple-system, 'Segoe UI', sans-serif; box-shadow: 0 4px 14px rgba(0,0,0,.25); cursor: pointer; }
       .cms-gallery-btn:hover { background: #1D4ED8; }
+      .cms-page-btn { position: absolute; top: 4px; right: 4px; z-index: 6; max-width: calc(100% - 8px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+        padding: 4px 9px; border: 0; border-radius: 6px; background: #2563EB; color: #fff; font: 600 12px/1.3 system-ui, -apple-system, 'Segoe UI', sans-serif;
+        letter-spacing: 0; text-transform: none; text-align: left; box-shadow: 0 2px 8px rgba(0,0,0,.25); cursor: pointer; }
+      .cms-page-btn:hover { background: #1D4ED8; }
+      .cms-page-btn.cms-page-btn-ovan { top: auto; bottom: 100%; right: 0; margin-bottom: 3px; max-width: none; }
+      body:not(.cms-on) .cms-page-btn { display: none; }
       body:not(.cms-on) .cms-gallery-btn { display: none; }
       [data-cms-gallery]:empty, [data-cms-gallery]:has(> .cms-gallery-btn:only-child) { min-height: 56px; }
       .cms-gal-grid { flex: 1; min-height: 0; overflow: auto; padding: 14px 20px; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; align-content: start; }
@@ -2465,9 +2530,11 @@
     focusFromUrl();
     searchNav();
     galleryButtons();
+    pageButtons();
     blockControls();
     showFlash();
     addEventListener('cms:change', galleryButtons);
+    addEventListener('cms:change', pageButtons);
 
     addEventListener('click', onClick, true);
     addEventListener('keydown', (e) => {

@@ -1,5 +1,21 @@
 [
   {
+    "version": "1.32.1",
+    "date": "7 december 2026",
+    "items": [
+      "<strong>Redigeringsläget laddar snabbare.</strong> Bilderna hämtas i lagom storlek, som för besökarna, i stället för i full storlek. En sida i redigeringsläget hämtar nu ungefär 1 MB i stället för 5 MB."
+    ]
+  },
+  {
+    "version": "1.32",
+    "date": "7 december 2026",
+    "items": [
+      "<strong>Aktuellt på startsidan.</strong> Under de fyra rutorna överst finns nu en plats för nyheter och annonser. Tryck <span class=\"ui\">+ Lägg till</span> och välj till exempel <span class=\"ui\">Bild med text</span>. Det syns för besökarna bara när något ligger där, och du tar bort det med <span class=\"ui\">Ta bort</span> när det är inaktuellt.",
+      "<strong>Byt vart en länk går.</strong> Kort, knappar och lappar som går till en annan sida har en liten blå knapp <span class=\"ui\">🔗 Sidans namn</span>. Klicka på den och välj en annan sida. Texten ändrar du som förut, genom att klicka på den.",
+      "Exempel: lappen på bilden under Över dagen på startsidan. Byter du texten till äventyrsminigolfen, byt också länken."
+    ]
+  },
+  {
     "version": "1.31",
     "date": "6 december 2026",
     "items": [

@@ -498,7 +498,8 @@
                         "label": "Seniorläger"
                     }
                 ]
-            }
+            },
+            "aktuellt": []
         },
         "boende": {
             "title": "Stugor och rum",

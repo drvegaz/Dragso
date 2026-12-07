@@ -20,6 +20,8 @@ require_once __DIR__ . '/includes/platsstorlekar.php';
 $K = dr_karta();   // kartbilden (ändras i CMS:et, modulen karta)
 $js = $T['js'] + ['termer' => $T['termer'], 'sidor' => []];
 foreach (DR_LEDIGA_POOLER as $sida => $pool) $js['sidor'][$sida] = dr_url($sida);
+// Receptionens nummer i väntan och vid fel (boka-karta.js: Försök igen eller ring).
+$js['telefon'] = html_entity_decode(dr_t('contact.phone'), ENT_QUOTES); $js['tel'] = dr_tel((string)dr_get('contact.phone'));
 // Längden (Andreas 2026-12-04: alla som bokar ska först se om ekipaget får plats): platser vars djup är mindre
 // än längden visas inte. Längden är husvagnen/husbilen med drag; bilen står på tvären och tar 2 m till (Andreas
 // 2026-12-04: 8 m husvagn + bil får plats först på en 10 m-plats), rutan "Bil på platsen" är ikryssad från början. Storlekarna från modulen platsstorlekar; saknas de syns inte fältet.

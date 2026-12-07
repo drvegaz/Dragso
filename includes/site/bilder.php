@@ -5,13 +5,13 @@
 const DR_IMG_WIDTHS = [480, 960, 1600];
 
 // srcset för en bild i assets/img, om de mindre versionerna finns, och för bilder som laddats upp i CMS:et
-// (cms_srcset, cms-core 1.18). Originalet är största steget. Tom sträng för andra bilder och i redigeringsläget
-// (där byts src när man väljer en ny bild, och då får srcset inte stå kvar).
+// (cms_srcset, cms-core 1.18). Originalet är största steget. Tom sträng för andra bilder. Också i redigeringsläget
+// (2026-12-07): byts bilden där tar server-sync.js bort srcset, så redigeringsläget behöver inte ladda originalen.
 function dr_srcset(string $src): string {
   static $w = [];
   $src = ltrim($src, '/');
   if (str_starts_with($src, 'uploads/cms/')) return cms_srcset($src);
-  if (!str_starts_with($src, 'assets/img/') || isset($_GET['edit'])) return '';
+  if (!str_starts_with($src, 'assets/img/')) return '';
   $base = dirname(__DIR__, 2);
   $stem = 'assets/storlek/' . preg_replace('/\.[a-z]+$/i', '', substr($src, strlen('assets/img/')));
   $set = [];

@@ -109,7 +109,7 @@ $pil = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="curr
               <a class="btn btn-boka" href="<?= h($mejl((string)($it['name'] ?? ''))) ?>"<?= dr_attr("$i_.knapp") ?>><?= dr_t("$i_.knapp") ?></a>
               <a class="uth-ring" href="<?= h($tel) ?>"><?= dr_t('ui.call') ?> <?= dr_t('contact.phone') ?></a>
               <?php endif; ?>
-              <?php if (!empty($it['sidtext']) && $finns($page)): ?><a class="uth-sida" href="<?= h(dr_url($page)) ?>"<?= dr_attr("$i_.sidtext") ?>><?= dr_t("$i_.sidtext") ?> →</a><?php endif; ?>
+              <?php if (!empty($it['sidtext']) && $finns($page)): ?><a class="uth-sida" href="<?= h(dr_url($page)) ?>"<?= dr_page_attr("$i_.page") ?><?= dr_attr("$i_.sidtext") ?>><?= dr_t("$i_.sidtext") ?> →</a><?php endif; ?>
             </div>
           </div></div></div>
         </div>

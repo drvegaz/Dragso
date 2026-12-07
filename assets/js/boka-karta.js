@@ -98,6 +98,68 @@
   const hinder = (p) => p.price === null || !p.objects.length || objs(p).length ? null : st('forLiten', { n: langd() });
   const forLiten = (p) => !!hinder(p);
 
+  // Väntan på bokningen (Mattias 2026-12-07): en ny sökning tar ca 3 s, högst 8 s (gränsen i includes/sok.php), en sparad
+  // 2 ms. Den första halva sekunden syns inget (så blixtrar inte en sparad sökning till). Sedan: "Söker…" med snurra på
+  // knappen (spärrad), en slöja med löpande stapel över kartan (prickarna kvar men bleka) och platshållarkort i listan.
+  // Efter 4 s en rad om att det brukar ta 5–10 s, efter 12 s Försök igen och receptionens nummer (också vid fel).
+  const knapp = form.querySelector('button[type="submit"]');
+  let vantaT = [], sloja = null, sparrad = false;
+  const ringHtml = () => T.telefon && T.ring ? esc(T.ring).split('{telefon}').join(`<a href="${esc(T.tel || '')}">${esc(T.telefon)}</a>`) : '';
+  const hjalpHtml = (rubrik, fel) => `<div class="sok-langsam${fel ? ' sok-fel' : ''}" role="status"><b>${esc(rubrik)}</b>
+    ${ringHtml() ? `<p>${ringHtml()}</p>` : ''}<button type="button" class="btn btn-ghost sok-igen">${esc(t('forsok'))}</button></div>`;
+  const skelett = '<div class="sok-skelett" aria-hidden="true"><i></i><span><b></b><b></b></span><span><b></b><b></b></span></div>'.repeat(4);
+  const visaSloja = (text, sub = '') => {
+    if (!sloja) {
+      sloja = document.createElement('div');
+      sloja.className = 'sok-sloja';
+      sloja.setAttribute('aria-hidden', 'true');   // listan (aria-live) säger samma sak
+      sloja.innerHTML = '<div class="sok-sloja-ruta"><b></b><small></small><span class="sok-stapel"></span></div>';
+      mapBox.parentElement.appendChild(sloja);
+    }
+    sloja.style.top = mapBox.offsetTop + 'px'; sloja.style.height = mapBox.offsetHeight + 'px';
+    sloja.querySelector('b').textContent = text;
+    const s = sloja.querySelector('small'); s.textContent = sub; s.hidden = !sub;
+    sloja.hidden = false;
+  };
+  const knappTillbaka = () => {
+    sparrad = false;
+    if (!knapp) return;
+    knapp.removeAttribute('aria-disabled');
+    if (knapp.dataset.text !== undefined) { knapp.innerHTML = knapp.dataset.text; delete knapp.dataset.text; knapp.style.minWidth = ''; }
+  };
+  const sluta = () => {
+    vantaT.forEach(clearTimeout); vantaT = [];
+    root.classList.remove('soker');
+    knappTillbaka();
+    if (sloja) sloja.hidden = true;
+  };
+  const vanta = () => {
+    sluta();
+    sparrad = true;
+    knapp?.setAttribute('aria-disabled', 'true');
+    vantaT = [
+      setTimeout(() => {
+        root.classList.add('soker');
+        if (knapp) {
+          knapp.style.minWidth = knapp.offsetWidth + 'px';   // samma bredd, inget hopp
+          knapp.dataset.text = knapp.innerHTML;
+          knapp.innerHTML = `<span class="sok-snurra" aria-hidden="true"></span>${esc(t('soker'))}`;
+        }
+        visaSloja(t('vantaKarta'));
+        list.innerHTML = `<p class="sok-msg sok-vanta-text">${esc(t('soker'))}</p>${skelett}`;
+      }, 500),
+      setTimeout(() => {
+        visaSloja(t('vantaKarta'), t('vanta4'));
+        const p = list.querySelector('.sok-vanta-text'); if (p) p.textContent = t('vanta4');
+      }, 4000),
+      setTimeout(() => {
+        knappTillbaka();   // gästen kan ändra datum och söka igen
+        visaSloja(t('vantaKarta'), t('langre'));
+        list.innerHTML = hjalpHtml(t('langre')) + skelett;
+      }, 12000),
+    ];
+  };
+
   search = async () => {
     const q = new URLSearchParams(new FormData(form));
     if (!q.get('langd') || !fordonTyp()) q.delete('langd');
@@ -107,8 +169,8 @@
     history.replaceState(null, '', '?' + q);
     q.delete('langd'); q.delete('bil'); q.delete('typ');   // bokningen bryr sig inte om dem, de filtreras här   // bokningen bryr sig inte om längden, den filtreras här
     const my = ++seq;
-    list.innerHTML = `<p class="sok-msg">${esc(t('soker'))}</p>`;
-    dots.innerHTML = ''; card.hidden = true;   // valen ligger kvar (t.ex. vid Nästa dag)
+    vanta();
+    card.hidden = true;   // valen ligger kvar (t.ex. vid Nästa dag); prickarna också, bleka, tills svaret kommer
     try {
       const r = await fetch('/api/sok.php?' + q);
       const j = await r.json();
@@ -129,7 +191,13 @@
       render();
       fallIhop();
     } catch (e) {
-      if (my === seq) list.innerHTML = `<p class="sok-msg sok-fel">${esc(e instanceof TypeError ? t('svarar') : e.message)}</p>`;
+      if (my === seq) {
+        dots.innerHTML = '';   // de gamla prickarna gäller inte de nya datumen
+        mapBox.parentElement.querySelectorAll('.sok-tom-karta, .sok-tips-plats').forEach((x) => { x.hidden = true; });
+        list.innerHTML = hjalpHtml(e instanceof TypeError || e instanceof SyntaxError ? t('svarar') : e.message, true);
+      }
+    } finally {
+      if (my === seq) sluta();
     }
   };
 
@@ -295,7 +363,7 @@
     visaTips();
   };
 
-  form.addEventListener('submit', (e) => { e.preventDefault(); if (form.arrival.value && form.departure.value) search(); });
+  form.addEventListener('submit', (e) => { e.preventDefault(); if (!sparrad && form.arrival.value && form.departure.value) search(); });
   // Längden filtrerar det som redan hämtats; ingen ny sökning. Valet står i adressen (?langd=8, ?bil=0 utan bil).
   const nyLangd = () => {
     const u = new URL(location.href);
@@ -389,6 +457,7 @@
     render();
   }));
   list.addEventListener('click', (e) => {
+    if (e.target.closest('.sok-igen')) { search(); return; }
     const lor = e.target.closest('.sok-lor');
     if (lor) {   // närmaste lördag från vald ankomst, en vecka
       let d = parse(form.arrival.value);

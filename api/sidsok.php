@@ -10,7 +10,7 @@ header('Content-Type: application/json; charset=utf-8');
 header('X-Robots-Tag: noindex');
 header('Cache-Control: private, max-age=60');
 $q = is_string($_GET['q'] ?? null) ? $_GET['q'] : '';
-$r = dr_sok($q);
+$r = dr_sidsok($q);
 if (($_GET['spara'] ?? '') === '1') dr_sok_logga($q, $r['total']);
 $T = dr_sok_sprak();
 echo json_encode([

@@ -13,6 +13,11 @@
 //   <meta data-cms="sökväg">     content, t.ex. <meta name="description">
 // Länkar och annat som servern räknar fram (t.ex. tel:-adresser) uppdateras vid nästa sidladdning.
 (() => {
+  // Bildernas sökvägar i site.json (assets/img/x.jpg) räknas från webbplatsens rot, inte från sidan: på /info/sida
+  // blev assets/img/x.jpg annars /info/assets/img/x.jpg, och bilden syntes inte (1.32.1). Roten = där cms/ ligger.
+  const ROOT = ((document.currentScript && document.currentScript.src) || '').replace(/cms\/server-sync\.js(\?.*)?$/, '') || location.origin + '/';
+  const absUrl = (p) => new URL(/^([a-z]+:|\/)/i.test(p) ? p : ROOT + p, location.href).href;
+  const utanFraga = (u) => u.split(/[?#]/)[0];
   const parse = (p) => p.split('.').map(s => /^\d+$/.test(s) ? +s : s);
   const get = (path) => parse(path).reduce((o, k) => (o == null ? undefined : o[k]), window.SITE);
 
@@ -65,11 +70,13 @@
 
   function setImage(el, src, alt) {
     const img = el.tagName === 'IMG' ? el : el.querySelector('img');
-    const url = `url("${String(src).replace(/["\\]/g, '\\$&')}")`;
+    src = absUrl(String(src));
+    const url = `url("${src.replace(/["\\]/g, '\\$&')}")`;
     if (el.dataset.cmsBgvar) el.style.setProperty(el.dataset.cmsBgvar, url);
     else if (img) {
-      // srcset (mindre versioner av den gamla bilden) skulle annars fortsätta visa den gamla bilden.
-      if (img.getAttribute('src') !== src) { img.removeAttribute('srcset'); img.removeAttribute('sizes'); img.src = src; }
+      // srcset (mindre versioner av den gamla bilden) skulle annars fortsätta visa den gamla bilden. Samma bild (också med
+      // ?v= eller utan inledande /) rörs inte, så att srcset och de mindre versionerna står kvar (1.32.1).
+      if (utanFraga(img.src) !== utanFraga(src)) { img.removeAttribute('srcset'); img.removeAttribute('sizes'); img.src = src; }
     }
     else el.style.backgroundImage = url;
     if (img && typeof alt === 'string') img.alt = alt;

@@ -185,6 +185,8 @@ return [
   // Knappar och korta texter som syns på många sidor.
   'open_roots' => ['ui'],
   'link_lists' => ['footer.links'],
+  // Länkmål (cms-core 1.32): sidnamnet i fälten page (kort, knappar, lappar) går att byta med knappen 🔗 (dr_page_attr()).
+  'page_keys' => ['page'],
   'image_lists' => ['pages.*.gallery'],   // gallerierna på stugsidorna och de flyttade sidorna
   // Modulen block (cms-core 1.25): avsnitt som redaktören kan lägga till, flytta och ta bort – på textsidorna
   // (includes/sidor.php), utom Områdeskartan som har en egen sidfil.
@@ -220,8 +222,9 @@ return [
   // Modulen sidor: nya sidor väljer en grupp i sidfoten (footer.groups, samma som tools/arkiv/ombyggnad-in.php la in).
   'sidor_grupper' => 'footer.groups',
   'sidor_upptagna' => ['plats', 'flytt', 'aktiviteter', 'information', 'boka-online', 'boka-karta'],
-  'block_lists' => array_values(array_map(fn($s) => "pages.$s.sections",
+  'block_lists' => array_merge(array_values(array_map(fn($s) => "pages.$s.sections",
     array_keys(array_diff_key(require dirname(__DIR__, 2) . '/includes/sidor.php', ['omradeskarta' => 1, 'infor-ankomst' => 1]) + ['stallplatser' => 1]))),
+    ['pages.start.aktuellt']),   // Aktuellt på startsidan (Andreas 2026-12-07)
 
   // Sök och ersätt (cms-core 1.31, Mattias 2026-12-06). search_skip: sammanslagna sidor (DR_SAMLAD i includes/site/adresser.php)
   // vars innehåll ligger kvar men inte visas. Inte infor-ankomst (På plats visar texterna) och platsstorlekar (rubriken på
