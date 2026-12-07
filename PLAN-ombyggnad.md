@@ -258,7 +258,7 @@ Läs båda innan listan ändras. /flytt visar samma läge (2026-12-05 kväll: 34
 **Vid och efter bytet:** Fas 6 steg 7–9 (WordPress utom räckhåll, omdirigeringar, dragsocamping.com, formulären, Search Console,
 säkerhetskopia).
 
-**Kan vänta till efter bytet:** 106 platsnummer utan läge på kartan (placeras i CMS:et), modul för uthyrningen, egna "Läs också"
+**Kan vänta till efter bytet:** 106 platsnummer utan läge på kartan (placeras i CMS:et), egna "Läs också"
 i CMS:et, Andreas lista med vanliga frågor (fråga 12 är avbockad men listan kan komma).
 
 ## Öppna frågor (Mattias)
@@ -272,7 +272,7 @@ Läget 2026-12-05 kväll (sparat på Mattias begäran):
   plats, Andreas svar på /flytt inlagda, Restaurang och butik med Beach Loungen, QR-koden /hyr (`design/qr/`, skicka till
   Andreas; skanna innan tryck), 3D-kartan version 4 med fliken på Upplev.
 - 3D-kartan: version 5 provad lokalt (besökare, utkast, publicera, historik). Prototypens fem lägen ligger på testsidan.
-- Att bygga sen: modulen för uthyrningen (Idéer till senare). QR-koderna efter sammanslagningarna.
+- Modulen för uthyrningen är byggd (2026-12-07). QR-koderna efter sammanslagningarna.
 - Obesvarat från tidigare: ändringar på stugkortens bilder. ("Utcheckning från": Andreas ändrar själv i Öppettider.)
 - 106 platser saknar läge på kartan (aldrig bokningsbara på nätet, inte heller vid midsommar 2027). Placeras för hand i CMS:et
   (Mer → Områdeskartan → Platsnummer → Saknas på kartan). Fråga Andreas när/om de går att boka.
@@ -330,10 +330,6 @@ pekas om. Efteråt: `tools/flyttlista.py --fran-json` (KEEP/QR/ERSATT), `tools/o
 (~80 → ~45 länkar; `gaddsafari` ligger fortfarande kvar i footer.groups, syns inte men ska bort).
 
 ## Idéer till senare
-
-- **Modul för uthyrningen** (Mattias 2026-12-05: bygg sen): Mer → Uthyrning i CMS:et, som modulen Aktiviteter. Andreas ska kunna
-  lägga till, ta bort och flytta saker att hyra (pages.uthyrning.list.items, id per rad) och välja kategori (paddla/bat/land),
-  bokningstyp (ja/maste/nej), sida och bild. Texter och priser ändras redan i redigeringsläget.
 
 - **Drömplatsen är upptagen** (Mattias 2026-12-04, bara en tanke; tas upp senare). Gästen hittar en viss plats på kartan
   (Lediga platser) men den är inte ledig de datumen. Bokningen ger lediga platser per datumintervall (getAvailablePools) och lediga
@@ -742,3 +738,12 @@ pekas om. Efteråt: `tools/flyttlista.py --fran-json` (KEEP/QR/ERSATT), `tools/o
   Inte stugsidornas kalender (går fort nog). Förslag 2 (förhämtning) och 3 (strömning) väntar.
   Samtidigt: byt namn på `dr_sok()` i `includes/sidsok.php` till `dr_sidsok()` (krockar med `dr_sok()` i `includes/sok.php`;
   laddas aldrig på samma sida i dag). Anropen: sok.php, api/sidsok.php.
+- 2026-12-07: Modulen uthyrning (Mattias: "bygg det"): Mer → Uthyrning, `cms/site/modules/uthyrning/` (som Aktiviteter).
+  Rader i pages.uthyrning.list.items läggs till, tas bort och flyttas; kategori (filtren utom alla), bokaTyp (ja/maste/nej),
+  sida (eller ingen), personer, priser kort/heldag ("–" = saknas), Boka-texten, och under "Priser och mer": om, punkter (en per
+  rad), prisrader, knapptext, sidtext. Listan registrerad som fri lista (`validate_uthyrning`, generösa längder: dagens innehåll
+  klarar den). Knappen "+ Lägg till, ta bort eller flytta saker att hyra" under listan i redigeringsläget. Hjälpen (#uthyrning),
+  Nytt (1.33.1). 'uthyrning' lagd i modules i båda config-filerna lokalt och i testsidans config.php (hämtad, ändrad, kontrollerad).
+  Provat lokalt: flytta, ny rad, prisrad, spara, raden syns på sidan; lokala data återställda.
+  Bilderna gick inte att byta (raderna saknade image/imageAlt): fälten tillagda i testsidans site.json/site.js (hämtad,
+  kontrollerad, uppladdad). Rad utan bild och sida (havskajak) visar i redigeringsläget ikonen som bild (data-cms-img).

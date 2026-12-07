@@ -82,6 +82,9 @@ $pil = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="curr
             <span class="uth-namn">
               <?php if (!empty($it['image'])): ?><?= dr_img("$i_.image", '', true, '72px') ?>
               <?php elseif ($fran): ?><?= dr_img_from("$i_.image", $fran, '', true, '72px') ?>
+              <?php elseif ($edit): // Utan bild och sida: ikonen som bild, så att en bild går att välja i redigeringsläget.
+                $svg = 'data:image/svg+xml,' . rawurlencode('<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="-12 -12 48 48" style="background:#e3eef6;color:#0369a1">' . str_replace(['currentColor', ' aria-hidden="true"'], ['#0369a1', ''], $ikon((string)($it['kat'] ?? ''))) . '</svg>'); ?>
+              <img src="<?= h($svg) ?>" alt="" data-cms-img="<?= h("$i_.image") ?>" data-cms-alt="<?= h("$i_.imageAlt") ?>" data-cms-img-fallback="<?= h($svg) ?>" data-cms-alt-fallback="">
               <?php else: ?><span class="uth-ikon"><?= $ikon((string)($it['kat'] ?? '')) ?></span><?php endif; ?>
               <span><?= dr_text("$i_.name", 'b') ?><?= dr_text("$i_.text", 'span', ' class="uth-text"') ?>
                 <span class="uth-prisrad"><?= dr_t("$i_.kort") !== '–' ? dr_text("$i_.kort") : '' ?><?= dr_t("$i_.kort") !== '–' && dr_t("$i_.heldag") !== '–' ? ' · ' : '' ?><?= dr_t("$i_.heldag") !== '–' ? h(mb_strtolower(dr_t("$p.list.cols.3"))) . ' ' . dr_text("$i_.heldag") : '' ?></span>
@@ -116,6 +119,9 @@ $pil = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="curr
         <?php endforeach; ?>
       </div>
       <?= dr_text("$p.list.note", 'p', ' class="uth-not"') ?>
+      <?php if ($edit): // Modulen uthyrning (Mer → Uthyrning): lägga till, ta bort och flytta rader. ?>
+      <p class="upplev-cms" data-cms-module="uthyrning" data-cms-module-text="Saker att hyra läggs till, tas bort och flyttas under Uthyrning i CMS:et (menyn Mer). Där väljer du också kategori, om det går att förboka, vilken sida raden leder till, prisraderna och Bra att veta. Texterna och bilden ändrar du direkt här på sidan."><span class="btn btn-ljus">+ Lägg till, ta bort eller flytta saker att hyra</span></p>
+      <?php endif; ?>
     </div>
   </section>
 

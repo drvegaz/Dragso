@@ -1,5 +1,12 @@
 [
   {
+    "version": "1.33.1",
+    "date": "7 december 2026",
+    "items": [
+      "<strong>Uthyrning i menyn Mer.</strong> Lägg till, ta bort och flytta det som går att hyra på sidan Uthyrning, och välj kategori, om det går att förboka, vilken sida raden leder till, prisraderna och Bra att veta. Texterna och bilden ändrar du som förut direkt på sidan."
+    ]
+  },
+  {
     "version": "1.33",
     "date": "7 december 2026",
     "items": [

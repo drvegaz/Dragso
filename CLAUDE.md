@@ -54,7 +54,7 @@ den efter varje arbetspass. Den här filen beskriver hur sajten fungerar och reg
 - Synka med `php C:\Web\cms-core\sync.php "C:/Web/Dragsö"`. Ändra aldrig i `cms/` direkt (utom `cms/site/`).
 - Varje uppdatering får en rad under "Nytt i CMS:et" i `cms/site/hjalp.html` och i `cms/site/nytt.json`.
 - Moduler (config `modules`): banners, oppettider (grupper, säsonger, avvikelser), sprak, formular, anvandare, statistik,
-  hogtider, block, sidor, och Dragsös egna i `cms/site/modules/`: karta, program, tidtabeller, platsstorlekar, aktiviteter.
+  hogtider, block, sidor, och Dragsös egna i `cms/site/modules/`: karta, program, tidtabeller, platsstorlekar, aktiviteter, uthyrning.
 - Viktiga funktioner i kärnan: Spara utan att publicera (`cms/storage/utkast.json`), block för textsidornas avsnitt
   (`block_lists`; dolda avsnitt `dold: true` med `block_hide`, sajten hoppar över dem med `dr_avsnitt()`), gallerier (`image_lists`, `data-cms-gallery`), länkar i text (`data-cms-links`, sparas som
   `[text](sidnamn|https://…|mailto:|tel:)`), adresser i två led (`CMS_PAGE`).
