@@ -747,3 +747,28 @@ pekas om. Efteråt: `tools/flyttlista.py --fran-json` (KEEP/QR/ERSATT), `tools/o
   Provat lokalt: flytta, ny rad, prisrad, spara, raden syns på sidan; lokala data återställda.
   Bilderna gick inte att byta (raderna saknade image/imageAlt): fälten tillagda i testsidans site.json/site.js (hämtad,
   kontrollerad, uppladdad). Rad utan bild och sida (havskajak) visar i redigeringsläget ikonen som bild (data-cms-img).
+- 2026-12-07: 3D-kartan version 18 (vägar och stigar inlästa från områdeskartan, stugraden 17–39 följer vägen; Rad kan vrida
+  varje sak; bilar, husbilar, husvagnar och tält i flera modeller och färger, sparas som m/f i tillagg.foremal). Mobilfliken och
+  stilmallens versionsnummer lagda på igen (diff mot v16 som patch). api/karta3d.php oförändrad (tvättar m/f som vanlig text).
+- 2026-12-07: 3D-kartan version 19 (bara karta3d.js och README): grundkartans vägar och stigar läggs första gången in som vanliga
+  linjer (`"g": 1`, `tillagg.vg`) som går att ändra och ta bort; Lås vägar (`tillagg.las`); nya vägar fäster mot befintliga.
+  Mobilfliken lagd på igen. Provat på testsidan, dator och mobil.
+- 2026-12-07: 3D-kartan version 20 (bara karta3d.js och README): Tema Sommar/Vinter/Automatiskt (snö, isigt vatten, snöfall) och
+  Juldekorationer, datum per år, sparas som `tillagg.tema` (api/karta3d.php tvättar som vanligt). Mobilfliken lagd på igen.
+  Provat på testsidan, dator och mobil (utan sparat tema = sommar).
+- 2026-12-07: 3D-kartan version 21 (bara karta3d.js och README): julgranar och snögubbar läggs första gången ut som vanliga
+  föremål (flytta, vrida, skala, ta bort; fler under Bygg → Jul; `tillagg.julp`), syns bara med juldekorationerna på.
+  Mobilfliken lagd på igen. Provat på testsidan, dator och mobil.
+- 2026-12-07: 3D-kartan version 22 (bara karta3d.js och README): tema Höst (färgade lövträd, fallande löv), Halloween
+  (fladdermöss; pumpor och spöken som föremål, Bygg → Halloween), reglaget Mörker; nya fält i `tillagg.tema` (hf, ht, hw, wf,
+  wt, mk). Mobilfliken lagd på igen. Provat på testsidan, dator och mobil.
+- 2026-12-07: 3D-kartan version 23 (bara karta3d.js och README): Mörker för alla teman, Manuellt (`mk`) eller Efter solen vid
+  Dragsö (`ml: "sol"`, mörkast `mx`, standard 85 %), efter besökarens klocka; förhandsvisa klockslag i redigeringsläget.
+  Mobilfliken lagd på igen. Provat på testsidan, dator och mobil.
+- 2026-12-07: 3D-kartan version 24 (bara karta3d.js och README): fönstren i stugor och byggnader tänds när det mörknar.
+  Mobilfliken lagd på igen. Provat på testsidan, dator och mobil.
+- 2026-12-07: 3D-kartan version 25 (bara karta3d.js och README): Påsk (fjärilar; påskris, påskägg och påskharar som föremål,
+  Bygg → Påsk), automatiskt under påskveckan (palmsöndag–annandag påsk, räknas ut per år) eller egna datum; fälten pa, pd, pf,
+  pt i `tillagg.tema`. Mobilfliken lagd på igen. Provat på testsidan, dator och mobil.
+- 2026-12-07: 3D-kartan version 26 (bara karta3d.js och README): tema Vår (blommande lövträd, ljust gräs, fjärilar; datum sf/st,
+  standard 15/3–31/5), Påsk är en kryssruta under Vår. Mobilfliken lagd på igen. Provat på testsidan, dator och mobil.
