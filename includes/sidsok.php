@@ -63,6 +63,9 @@ function dr_sok_index(): array {
     // En sammanslagen sida (DR_SAMLAD) skickar vidare till en annan; sidkartan har då läst den sidans texter.
     if (isset(DR_SAMLAD[$page])) $page = DR_SAMLAD[$page][0];
     if (in_array($page, $hidden, true)) continue;
+    // Dolda avsnitt (cms-core 1.33, "dold": true) syns inte för besökarna och kommer inte med i sökningen.
+    for ($n = 3, $dold = false; $n < count($f['path']) && !$dold; $n++) { $nod = sok_get($site, array_slice($f['path'], 0, $n)); $dold = is_array($nod) && ($nod['dold'] ?? null) === true; }
+    if ($dold) continue;
     $fk = last_key($f['path']);
     $text = trim(preg_replace('/\[([^\]]+)\]\([^)]*\)/u', '$1', str_replace('**', '', $f['text'])));
     if ($text === '' || preg_match('/^[\w.-]+$/', $text) && mb_strlen($text) < 3) continue;

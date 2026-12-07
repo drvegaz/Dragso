@@ -16,6 +16,15 @@ $amnen = (array)dr_get("$p.all.topics");
 // Korten för det som hyrs leder till raden på Uthyrning (Claude Design 2026-12-05). Kajak, kanot, SUP, trampbåt, vattencykel
 // och cykel gör det redan (DR_SAMLAD); motorbåten har kvar sin egen sida men kortet går till raden.
 $kortHref = fn(string $page) => $page === 'motorbat' && $finns('uthyrning') ? dr_url('uthyrning') . '#motorbat' : dr_url($page);
+// Äta och dricka (Mattias 2026-12-07): korten går till sitt avsnitt på Restaurang och butik (avsnittens id). Finns inte
+// avsnittet längre hamnar man överst på sidan.
+$kortAnkare = ['beach-lounge' => 'bkvuftbr', 'restaurang' => 'a2765b04', 'kiosk' => 'a9fc79e5'];
+$ankare = function (array $a) use ($kortAnkare): string {
+  $id = $kortAnkare[$a['id'] ?? ''] ?? null;
+  if ($id === null || ($a['page'] ?? '') !== 'restaurang-butik') return '';
+  foreach ((array)dr_get('pages.restaurang-butik.sections') as $s) if (($s['id'] ?? '') === $id) return '#a-' . $id;
+  return '';
+};
 $aktKnapp = fn() => isset($_GET['edit']) ? '<p class="upplev-cms" data-cms-module="aktiviteter" data-cms-module-text="Kort läggs till, tas bort och flyttas under Aktiviteter i CMS:et (menyn Mer). Där väljer du också vilken sida kortet leder till och under vilket filter det visas. Namn, pris, text och bild ändrar du direkt här på sidan."><span class="btn btn-ljus">+ Lägg till, ta bort eller flytta aktiviteter</span></p>' : '';
 $used = [];
 // Kortets bild: egen, annars sidans första som inte redan visats.
@@ -100,7 +109,7 @@ $bild = function (array $a, string $a_, string $sizes) use (&$used): string {
         <?php foreach ((array)dr_get("$p.all.items") as $i => $a): $a_ = "$p.all.items.$i"; $page = (string)($a['page'] ?? '');
           if (!$finns($page)) continue;
           $t = array_search($a['topic'] ?? '', array_column($amnen, 'id'), true); ?>
-        <a class="kort upplev-kort" href="<?= h($kortHref($page)) ?>"<?= dr_page_attr("$a_.page") ?> data-amne="<?= h((string)($a['topic'] ?? '')) ?>">
+        <a class="kort upplev-kort" href="<?= h($kortHref($page) . $ankare($a)) ?>"<?= dr_page_attr("$a_.page") ?> data-amne="<?= h((string)($a['topic'] ?? '')) ?>">
           <span class="upplev-bild"><?= $bild($a, $a_, '(max-width: 700px) 100vw, 300px') ?>
             <?php if ($t !== false): ?><span class="upplev-amne"><?= dr_t("$p.all.topics.$t.title") ?></span><?php endif; ?></span>
           <span class="rad"><?= dr_text("$a_.name", 'b') ?><?php if (($a['value'] ?? '') !== ''): ?><?= dr_text("$a_.value", 'span', ' class="pris"') ?><?php endif; ?></span>

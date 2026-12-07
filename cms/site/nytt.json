@@ -1,5 +1,13 @@
 [
   {
+    "version": "1.33",
+    "date": "7 december 2026",
+    "items": [
+      "<strong>Dölj ett avsnitt utan att ta bort det.</strong> Tryck <span class=\"ui\">Dölj</span> på ett avsnitt, så ser besökarna det inte, men det ligger kvar blekt i redigeringsläget. Tryck <span class=\"ui\">👁 Visa</span> när det ska synas. Bra för en nyhet du förbereder eller en annons som bara gäller på sommaren. I Aktuellt på startsidan ligger en färdig annons för Beach Loungen som är dold tills den öppnar.",
+      "<strong>Äta och dricka på Upplev.</strong> Ett nytt filter med korten Beach Lounge, Restaurang Havsviken och Kiosk och butik. Korten ändrar du under Aktiviteter i menyn Mer, som de andra."
+    ]
+  },
+  {
     "version": "1.32.1",
     "date": "7 december 2026",
     "items": [

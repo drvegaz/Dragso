@@ -386,13 +386,13 @@
                 "eyebrow": "Över dagen, för alla",
                 "title": "Du behöver inte bo här för att vara här.",
                 "text": "Ta båten eller cykeln ut till ön, spela 18 hål världsarv i miniatyr, hyr en kajak eller avsluta dagen på bastuflotten.",
-                "image": "assets/img/badtunna.jpg",
-                "imageAlt": "Badtunnan på bastuflotten",
+                "image": "assets/img/minigolf.jpg",
+                "imageAlt": "Äventyrsminigolf med modeller av Karlskronas byggnader",
                 "boat": {
-                    "value": "32 kr",
-                    "name": "Skärgårdsbåten från stan",
-                    "text": "Hop-on Hop-off, sommartid",
-                    "page": "skargardstrafiken"
+                    "value": "80kr",
+                    "name": "Äventyrsminigolf",
+                    "text": "av Karlskronas världsarv",
+                    "page": "aventyrsminigolf"
                 },
                 "rows": [
                     {
@@ -499,7 +499,17 @@
                     }
                 ]
             },
-            "aktuellt": []
+            "aktuellt": [
+                {
+                    "id": "beach-lounge",
+                    "type": "bild",
+                    "dold": true,
+                    "title": "Beach Loungen har öppnat",
+                    "body": "Foodtruck, loungeplatser och sommarmusik vid stora badstranden. Välkommen, också om du inte bor på Dragsö.\n\n[Läs mer om Beach Loungen](restaurang-butik)",
+                    "image": "assets/img/sidor/restaurang-butik/beach-lounge.jpg",
+                    "imageAlt": "Beach Loungens foodtruck på stranden, med solsegel och havet i bakgrunden"
+                }
+            ]
         },
         "boende": {
             "title": "Stugor och rum",
@@ -1397,6 +1407,10 @@
                     {
                         "id": "barn",
                         "title": "För barnen"
+                    },
+                    {
+                        "id": "mat",
+                        "title": "Äta och dricka"
                     }
                 ],
                 "items": [
@@ -1559,6 +1573,36 @@
                         "text": "Musikquiz, karaoke, allsång, spökjakt och after beach for kids.",
                         "image": "assets/img/sidor/mer/sapbubblor.jpg",
                         "imageAlt": "Barn som leker med såpbubblor på campingen"
+                    },
+                    {
+                        "id": "beach-lounge",
+                        "page": "restaurang-butik",
+                        "topic": "mat",
+                        "name": "Beach Lounge",
+                        "value": "Sommar",
+                        "text": "Foodtruck, loungeplatser och sommarmusik vid stora badstranden.",
+                        "image": "assets/img/sidor/restaurang-butik/beach-lounge-2.jpg",
+                        "imageAlt": "Sittplatser under solsegel vid Beach Loungens foodtruck"
+                    },
+                    {
+                        "id": "restaurang",
+                        "page": "restaurang-butik",
+                        "topic": "mat",
+                        "name": "Restaurang Havsviken",
+                        "value": "",
+                        "text": "Pizza, burgare, kött och fisk med havsutsikt och stor solterrass.",
+                        "image": "assets/img/sidor/ankomst-pa-dragso/03.jpg",
+                        "imageAlt": "Restaurang Havsvikens röda hus vid badstranden"
+                    },
+                    {
+                        "id": "kiosk",
+                        "page": "restaurang-butik",
+                        "topic": "mat",
+                        "name": "Kiosk och butik",
+                        "value": "",
+                        "text": "Nybakade frallor på morgonen, glass och det du behöver under vistelsen.",
+                        "image": "assets/img/sidor/ankomst-pa-dragso/05.jpg",
+                        "imageAlt": "Kiosken med glass och blå markis"
                     }
                 ],
                 "note": "Inga aktiviteter i den här gruppen än."
@@ -3081,7 +3125,7 @@
             "sections": [
                 {
                     "title": "Cookies och statistik",
-                    "text": "Webbplatsen använder inga cookies för besökare och visar ingen reklam. Vi räknar besöken med en egen, enkel statistik: vilka sidor som besöks, varifrån besökarna kommer (till exempel Google), om det är mobil eller dator och hur många som klickar på Boka. Statistiken sparar inget i din webbläsare, ingen kan följas från en dag till nästa och inget skickas till andra företag. Vi hämtar inte heller typsnitt eller annat från andra företag. Därför frågar vi inte om cookies när du kommer hit.\n\nDitt platsnummer: om du söker din plats eller stuga på sidan På plats sparas numret i din webbläsare, så att du slipper skriva det igen. Det stannar på din telefon eller dator och skickas inte till oss. Du tar bort det med Byt plats eller genom att rensa webbläsarens data.\n\nBara den som loggar in för att redigera webbplatsen får en cookie, som behövs för inloggningen."
+                    "text": "Webbplatsen använder inga cookies för besökare och visar ingen reklam. Vi räknar besöken med en egen, enkel statistik: vilka sidor som besöks, varifrån besökarna kommer (till exempel Google), om det är mobil eller dator och hur många som klickar på Boka. Statistiken sparar inget i din webbläsare, ingen kan följas från en dag till nästa och inget skickas till andra företag. Vi hämtar inte heller typsnitt eller annat från andra företag. Därför frågar vi inte om cookies när du kommer hit.\n\nSökrutan: det du skriver i sökrutan sparas, utan koppling till dig och utan IP-adress, så att vi ser vad besökarna letar efter och vad som saknas på webbplatsen. Sådant som ser ut som en e-postadress eller ett telefonnummer sparas inte.\n\nDitt platsnummer: om du söker din plats eller stuga på sidan På plats sparas numret i din webbläsare, så att du slipper skriva det igen. Det stannar på din telefon eller dator och skickas inte till oss. Du tar bort det med Byt plats eller genom att rensa webbläsarens data.\n\nBara den som loggar in för att redigera webbplatsen får en cookie, som behövs för inloggningen."
                 },
                 {
                     "title": "När du bokar",
@@ -3090,6 +3134,10 @@
                 {
                     "title": "När du hör av dig",
                     "text": "Mejlar eller ringer du oss använder vi uppgifterna för att svara dig och hjälpa dig med din vistelse."
+                },
+                {
+                    "title": "När du avbokar",
+                    "text": "Avbokar du med formuläret under Bokningsregler lämnar du namn, fakturanummer, e-post och telefon, och om du ska få pengar tillbaka även bank och kontonummer. Avbokar du på grund av sjukdom kan du bifoga ett läkarintyg. Det är en hälsouppgift, och vi använder det bara om du godkänner det i formuläret och bara för att pröva återbetalningen.\nUppgifterna skickas inte med e-post. De sparas i vårt webbsystem, där bara receptionen kommer åt dem, och raderas när ärendet är klart, senast efter 60 dagar."
                 },
                 {
                     "title": "Länkar till andra webbplatser",
@@ -3799,8 +3847,8 @@
                     "type": "text",
                     "title": "Havsvikens Beach Lounge – semesterkänsla på hemmaplan!",
                     "body": "Dröm dig bort till Medelhavet utan att lämna Karlskrona. På Havsvikens Beach Lounge väntar en avslappnad atmosfär, sköna loungeplatser, härlig sommarmusik och fantastisk utsikt över havet.\n\nNjut av smakrika burgare, fräscha sallader och goda snacks från vår foodtruck. Slå dig ner i solen, umgås med vänner och låt den härliga semesterkänslan ta över.\n\nHär möts internationell beach club-känsla och den svenska skärgårdens charm. Från lata sommardagar till magiska solnedgångar – en plats där du gärna stannar lite längre.\n\nSol, hav & härliga sommardagar – välkommen till Havsvikens Beach Lounge!",
-                    "imageAlt": "Terrassen vid Beach Loungen, med shuffleboard och utsikt över vattnet",
-                    "image": "assets/img/shuffleboard.jpg"
+                    "imageAlt": "Beach Loungens foodtruck på stranden, med solsegel och havet i bakgrunden",
+                    "image": "assets/img/sidor/restaurang-butik/beach-lounge.jpg"
                 },
                 {
                     "id": "cymmmwzj",
@@ -4151,12 +4199,18 @@
                 {
                     "id": "ae1c2c17",
                     "title": "Vid bokning",
-                    "body": "Vid bokning utfärdas i regel en bokningsbekräftelse som sändes till gästen via e-post, alternativt post om e-post saknas.\nOm ni inte har mottagit bokningsbekräftelsen eller fakturan måste detta meddelas snarast.\nFör att bokningen skall gälla krävs att anmälningsavgift jämte bokningsavgift och eventuellt avbeställningsskydd inbetalats senast 14 dagar efter bokningen gjorts. Anmälningsavgiften är 30% av totalbeloppet dock lägst 500 kronor. Är det totala värdet av bokningen lägre, skall hela beloppet inbetalas.\nSenast 30 dagar innan ankomst skall slutlikvid erläggas för hela bokningen. Bokning närmre än 30 dagar innan ankomst skall betalas till fullo direkt vid bokningstillfället och avbeställningsskydd kan ej läggas till i efterhand. Bokningsavgift tillkommer med 80:- eller 40:- om man bokar via vår online-bokning.\n\nVid avbokning:\nAvbeställningsskyddet gäller per enhet och kostar 250:- eller 200:- om man bokar via vår online-bokning och gäller vid sjukdom/olycksfall fram till dagen innan ankomst senast klockan 13:00. Återbetalning sker mot uppvisande av läkarintyg med avdrag för avbeställningsskydd och expeditionsavgift. Avbokning med avbeställningsskydd återbetalas med avdrag om avbokning sker senast 15 dagar innan ankomst utan krav på läkarintyg (avdrag vid online-bokning 490:- annars 580:-). Vid påbörjad vistelse sker ingen återbetalning. Sker ingen avbeställning och det bokade objektet inte tas i anspråk av gästen har campingplatsen rätt att tillgodoräkna sig den totala inbetalningen för bokningen och objektet kan nyttjas av anläggningen till annan kund. Sent bokat, ej betalt objekt hålles för kunden såvitt annat inte avtalats, till klockan 18.00 tillträdesdagen.\nAvbokning sker skriftligt till receptionen, se [Kontakt](kontakt).\nHar du inget avbeställningsskydd gäller ingen återbetalning."
+                    "body": "Vid bokning utfärdas i regel en bokningsbekräftelse som sändes till gästen via e-post, alternativt post om e-post saknas.\nOm ni inte har mottagit bokningsbekräftelsen eller fakturan måste detta meddelas snarast.\nFör att bokningen skall gälla krävs att anmälningsavgift jämte bokningsavgift och eventuellt avbeställningsskydd inbetalats senast 14 dagar efter bokningen gjorts. Anmälningsavgiften är 30% av totalbeloppet dock lägst 500 kronor. Är det totala värdet av bokningen lägre, skall hela beloppet inbetalas.\nSenast 30 dagar innan ankomst skall slutlikvid erläggas för hela bokningen. Bokning närmre än 30 dagar innan ankomst skall betalas till fullo direkt vid bokningstillfället och avbeställningsskydd kan ej läggas till i efterhand. Bokningsavgift tillkommer med 80:- eller 40:- om man bokar via vår online-bokning.\n\nVid avbokning:\nAvbeställningsskyddet gäller per enhet och kostar 250:- eller 200:- om man bokar via vår online-bokning och gäller vid sjukdom/olycksfall fram till dagen innan ankomst senast klockan 13:00. Återbetalning sker mot uppvisande av läkarintyg med avdrag för avbeställningsskydd och expeditionsavgift. Avbokning med avbeställningsskydd återbetalas med avdrag om avbokning sker senast 15 dagar innan ankomst utan krav på läkarintyg (avdrag vid online-bokning 490:- annars 580:-). Vid påbörjad vistelse sker ingen återbetalning. Sker ingen avbeställning och det bokade objektet inte tas i anspråk av gästen har campingplatsen rätt att tillgodoräkna sig den totala inbetalningen för bokningen och objektet kan nyttjas av anläggningen till annan kund. Sent bokat, ej betalt objekt hålles för kunden såvitt annat inte avtalats, till klockan 18.00 tillträdesdagen.\nAvbokning sker skriftligt med formuläret under Avbokningsregler.\nHar du inget avbeställningsskydd gäller ingen återbetalning."
                 },
                 {
                     "id": "ab8605f0",
                     "title": "Avbokningsregler:",
-                    "body": "Vid avbokning:\nAvbeställningsskydd kostar 250:- eller 200:- om man bokar via vår online-bokning och gäller vid sjukdom/olycksfall fram till dagen innan ankomst. Återbetalning sker mot uppvisande av läkarintyg med avdrag för avbeställningsskydd och expeditionsavgift. Avbokning med avbeställningsskydd återbetalas med avdrag om avbokning sker senast 15 dagar innan ankomst utan krav på läkarintyg (avdrag vid online-bokning 490:- annars 580:-). Vid påbörjad vistelse sker ingen återbetalning.\nHar du inget avbeställningsskydd gäller ingen återbetalning."
+                    "body": "Vid avbokning:\nAvbeställningsskydd kostar 250:- eller 200:- om man bokar via vår online-bokning och gäller vid sjukdom/olycksfall fram till dagen innan ankomst. Återbetalning sker mot uppvisande av läkarintyg med avdrag för avbeställningsskydd och expeditionsavgift. Avbokning med avbeställningsskydd återbetalas med avdrag om avbokning sker senast 15 dagar innan ankomst utan krav på läkarintyg (avdrag vid online-bokning 490:- annars 580:-). Vid påbörjad vistelse sker ingen återbetalning.\nHar du inget avbeställningsskydd gäller ingen återbetalning.\n\nAvboka med formuläret nedan."
+                },
+                {
+                    "id": "avboka",
+                    "type": "formular",
+                    "title": "Avboka din bokning",
+                    "form": "avbokning"
                 },
                 {
                     "id": "a275d8f9",
@@ -5411,12 +5465,23 @@
                 {
                     "id": "ac8cfd92",
                     "title": "",
-                    "body": "Här finns alltid något att göra.\n\nApp eller karta med checkpoints. Ta med kartan på promenaden, cykelturen eller löprundan så aktiverar du både kropp och knopp och kanske upptäcker några nya platser. Vid varje checkpoint finns en kod som du kan registrera på ditt konto, med chans att vinna fina priser. Hittaut samordnas av Svenska Orienteringsförbundet och arrangeras av lokala orienteringsföreningar.\n\nARK56 är ett nätverk av leder i Biosfärområde Blekinge Arkipelag, utsett av UNESCO för sina unika natur- och kulturvärden. Lederna guidar till på cykel, till fots, i kajak eller med båt och möts vid 13 nav där du hittar service och kan byta färdsätt. Appen hjälper dig hitta allt från toaletter och grillplatser till gourmetrestauranger och spa."
+                    "body": "**Här finns alltid något att göra.**\n\nApp eller karta med checkpoints. Ta med kartan på promenaden, cykelturen eller löprundan så aktiverar du både kropp och knopp och kanske upptäcker några nya platser. Vid varje checkpoint finns en kod som du kan registrera på ditt konto, med chans att vinna fina priser. Hittaut samordnas av Svenska Orienteringsförbundet och arrangeras av lokala orienteringsföreningar.\n\nARK56 är ett nätverk av leder i Biosfärområde Blekinge Arkipelag, utsett av UNESCO för sina unika natur- och kulturvärden. Lederna guidar till på cykel, till fots, i kajak eller med båt och möts vid 13 nav där du hittar service och kan byta färdsätt. Appen hjälper dig hitta allt från toaletter och grillplatser till gourmetrestauranger och spa."
                 },
                 {
                     "id": "a8d1614e",
                     "title": "Ta dig runt på cykel",
                     "body": "Det finns väldigt bra cykelleder i Karlskrona och med hjälp av dessa tar du dig enkelt från Dragsö till Karlskrona city. Vi kan även varmt rekommendera en utflykt till Wämöparken som ligger en bit utanför Karlskrona, där hittar ni ett mini-zoo och härliga promenadstigar i parken."
+                },
+                {
+                    "id": "fmecbk8d",
+                    "type": "knappar",
+                    "title": "",
+                    "links": [
+                        {
+                            "label": "Läs allt om att cykla i Karlskrona",
+                            "href": "https://www.karlskrona.se/samhallsplanering-och-trafik/cykla-i-karlskrona/"
+                        }
+                    ]
                 },
                 {
                     "id": "aa0cab71",
@@ -5426,7 +5491,7 @@
                 {
                     "id": "aa637f3d",
                     "title": "Lek- & äventyrsland",
-                    "body": "Karlskrona Sommarland – Barnens gård\n\nVattenland, lekland och massor av djur från svenska bondgårdar. Perfekt utflykt när vädret tillåter.\n\nFunplays\n\nHär kan barnen hoppa, leka, busa, stoja, springa, pyssla, mysa och knasa sig så mycket de vill!\n\nBoda Borg\n\nBoda Borg består av questar, fyllda med nervkittlande utmaningar som du och ditt lag på tre till fem personer ska klara er igenom.\n\nCyberzone\n\nEtt stenkast från Dragsö ligger Cyberzone som erbjuder bowling, lasergame, spel, lekhall m.m.\n\nMuseum"
+                    "body": "[Karlskrona Sommarland](https://barnensgard.se/) – Barnens gård\nVattenland, lekland och massor av djur från svenska bondgårdar. Perfekt utflykt när vädret tillåter.\n\n[Funplays](https://funplays.com/sv/karlskrona)\nHär kan barnen hoppa, leka, busa, stoja, springa, pyssla, mysa och knasa sig så mycket de vill!\n\n[Boda Borg](https://www.bodaborg.se/karlskrona/)\nBoda Borg består av questar, fyllda med nervkittlande utmaningar som du och ditt lag på tre till fem personer ska klara er igenom.\n\n[Cyberzone](https://cyberzone.se/)\nEtt stenkast från Dragsö ligger Cyberzone som erbjuder bowling, lasergame, spel, lekhall m.m."
                 },
                 {
                     "id": "a6f8d8dc",
@@ -5434,9 +5499,31 @@
                     "body": "På Marinmuseum har både stora och små chansen att uppleva den svenska marinens spännande historia. Ett måste när ni besöker Karlskrona!"
                 },
                 {
+                    "id": "rpdwi3xz",
+                    "type": "knappar",
+                    "title": "",
+                    "links": [
+                        {
+                            "label": "Marinmuseum.se",
+                            "href": "https://www.marinmuseum.se/"
+                        }
+                    ]
+                },
+                {
                     "id": "a891081c",
-                    "title": "Porslinsmuseum",
+                    "title": "Bil & Porslinsmuseum",
                     "body": "Ett intressant museum med utställningar som visar den gamla porslinsfabrikens tillverkning under fem decennier."
+                },
+                {
+                    "id": "yl38mkzy",
+                    "type": "knappar",
+                    "title": "",
+                    "links": [
+                        {
+                            "label": "Albinsson&Sjöberg",
+                            "href": "https://www.fabas.se/vara-museer/"
+                        }
+                    ]
                 },
                 {
                     "id": "abc4bb73",
@@ -5444,26 +5531,23 @@
                     "body": "Blekinge museum har spännande utställningar om länets historia, Blekinges kustkultur och Blekingska rötter."
                 },
                 {
-                    "id": "a85d261d",
-                    "title": "Bilmuseum",
-                    "body": "På Albinssson & Sjöbergs bilmuseum finns flera av Bilsports mest populära projektbilar, klassiker kända från tidningen Nostalgia och mycket mer."
+                    "id": "b3m1xlc6",
+                    "type": "knappar",
+                    "title": "",
+                    "links": [
+                        {
+                            "label": "Blekingemuseum.se",
+                            "href": "http://blekingemuseum.se/"
+                        }
+                    ]
                 },
                 {
                     "id": "af2d891a",
                     "title": "Dagsutflykter",
-                    "body": "VISITBLEKINGE\n\nHär finns en mer komplett sida med allt vad Karlskrona och Blekinge har att erbjuda!\n\nWämöparken\n\nBesök Wämöpaken med dess vackra natur. Här finns ett mini-zoo med djur som grisar, getter, kaniner, höns, m.m. På lördagar under sommaren hålls loppis i parken.\n\nAspö\n\nÅk skärgårdsbåt eller vägfärja ut till Aspö. Här är perfekt att cykla runt för att utforska ön. Ta en paus vid en badstrand och varför inte en picknick vid Drottningskärs kastell som uppfördes så tidigt som på 1600-talet.\n\nSkärgårdstrafiken\n\nUnder sommaren kör skärgårdstrafiken flera olika turer varje dag och många av dem stannar vid Dragsös brygga. Köp en Hop-On/Hop-Off-biljett och åk som ni vill mellan öarna. Eller varför inte åka på en rundtur i skärgården!"
+                    "body": "[VISIT KARLSKRONA](https://www.visitkarlskrona.se/sv)\nHär finns en mer komplett sida med allt vad Karlskrona och Blekinge har att erbjuda!\n\n[Wämöparken](https://www.karlskrona.se/kultur-fritid-och-turism/natur-och-friluftsliv/wamoparken/)\nBesök Wämöpaken med dess vackra natur. Här finns ett mini-zoo med djur som grisar, getter, kaniner, höns, m.m. På lördagar under sommaren hålls loppis i parken.\n\n[Aspö](https://www.visitkarlskrona.se/sv/den-spannande-aspo)\nÅk skärgårdsbåt eller vägfärja ut till Aspö. Här är perfekt att cykla runt för att utforska ön. Ta en paus vid en badstrand och varför inte en picknick vid Drottningskärs kastell som uppfördes så tidigt som på 1600-talet.\n\n[Skärgårdstrafiken](https://www.blekingetrafiken.se/reseinformation/skargardstrafik/)\nUnder sommaren kör skärgårdstrafiken flera olika turer varje dag och många av dem stannar vid Dragsös brygga. Köp en Hop-On/Hop-Off-biljett och åk som ni vill mellan öarna. Eller varför inte åka på en rundtur i skärgården!"
                 }
             ],
-            "gallery": [
-                {
-                    "image": "assets/img/sidor/utflyktsmal-i-narheten/02.jpg",
-                    "imageAlt": "Utflyktsmål i närheten, bild 2"
-                },
-                {
-                    "image": "assets/img/sidor/utflyktsmal-i-narheten/05.jpg",
-                    "imageAlt": "Utflyktsmål i närheten, bild 3"
-                }
-            ],
+            "gallery": [],
             "links": [
                 {
                     "label": "Hitta ut i Google Play",
@@ -6768,7 +6852,7 @@
         "pa-plats": {
             "title": "På plats",
             "seoTitle": "På plats – karta, öppettider och wifi på Dragsö Camping",
-            "summary": "För dig som är på Dragsö: hitta din plats, öppettider i dag, wifi, felanmälan, båten till stan och utcheckning.",
+            "summary": "För dig som redan är på Dragsö. Här hittar du all nödvändig information! hitta din plats, öppettider i dag, wifi, felanmälan, båten till stan och utcheckning mm",
             "welcome": "Välkommen till Dragsö.",
             "find": {
                 "title": "Hitta din plats eller stuga",
@@ -6982,7 +7066,9 @@
                     {
                         "page": "restaurang-butik",
                         "name": "Restaurang och Beach Lounge",
-                        "text": "Vid entrén och Killingaviken: Restaurang Havsviken och Beach Loungen med foodtruck. Glass och fika i butiken."
+                        "text": "Vid entrén och Killingaviken: Restaurang Havsviken och Beach Loungen med foodtruck. Glass och fika i butiken.",
+                        "image": "assets/img/sidor/restaurang-butik/beach-lounge.jpg",
+                        "imageAlt": "Beach Loungens foodtruck på stranden, med solsegel och havet i bakgrunden"
                     }
                 ],
                 "note": "Mer att göra: biljardgolf 70 kr, SUP, trampbåt från 350 kr, vattencykel, cykel, sportfiske, shuffleboard och skattjakt.",

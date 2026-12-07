@@ -125,12 +125,25 @@ function dr_midsommar_text(): string {
 // Avsnitt bredvid varandra (cms-core 1.29, config block_side, Andreas 2026-12-06): ett avsnitt med "bredvid": true står i
 // en spalt till höger om avsnittet före. Runt varje sådan rad: dr_rad_fore() före avsnittet och dr_rad_efter() efter
 // (textsida.php, grupper.php). Spalterna (2–3) delar bredden lika; i mobilen står de under varandra (site.css, .avsnitt-rad).
+// $sections får sakna nycklar (dolda avsnitt, dr_avsnitt()): "nästa" är nästa avsnitt som finns kvar.
 function dr_rad_fore(array $sections, int $i): string {
-  if (!empty($sections[$i]['bredvid']) || empty($sections[$i + 1]['bredvid'])) return '';
+  $k = array_keys($sections);
+  $pos = array_search($i, $k, true);
+  if ($pos === false || !empty($sections[$i]['bredvid']) || empty($sections[$k[$pos + 1] ?? -1]['bredvid'])) return '';
   $n = 1;
-  while (!empty($sections[$i + $n]['bredvid'])) $n++;
+  while (!empty($sections[$k[$pos + $n] ?? -1]['bredvid'])) $n++;
   return '<div class="avsnitt-rad" style="--spalter:' . min($n, 3) . '">';
 }
 function dr_rad_efter(array $sections, int $i): string {
-  return (!empty($sections[$i]['bredvid']) || !empty($sections[$i + 1]['bredvid'])) && empty($sections[$i + 1]['bredvid']) ? '</div>' : '';
+  $k = array_keys($sections);
+  $pos = array_search($i, $k, true);
+  $nasta = $pos === false ? [] : ($sections[$k[$pos + 1] ?? -1] ?? []);
+  return (!empty($sections[$i]['bredvid']) || !empty($nasta['bredvid'])) && empty($nasta['bredvid']) ? '</div>' : '';
+}
+
+// Dolda avsnitt (cms-core 1.33, config block_hide): "dold": true = syns bara i redigeringsläget (Andreas förbereder en
+// nyhet, eller en annons som bara gäller på sommaren). Besökarna får listan utan dem; nycklarna behålls, eftersom
+// texterna hämtas med sökvägen (pages.<sida>.sections.<i>).
+function dr_avsnitt(array $sections): array {
+  return isset($_GET['edit']) ? $sections : array_filter($sections, fn($s) => !is_array($s) || empty($s['dold']));
 }

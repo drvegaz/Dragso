@@ -66,7 +66,7 @@ foreach ((array)dr_get("$p.val") as $vi => $v) if (isset(DR_GRUPPER[$v['id'] ?? 
       <?php endif; ?>
       <?php foreach ($delSidor as $sd):
         $c = (array)dr_get("pages.$sd");
-        $sections = (array)($c['sections'] ?? []);
+        $sections = dr_avsnitt((array)($c['sections'] ?? []));
         // En första rad som bara upprepar sidans rubrik visas inte (som på textsidorna).
         $skipDup = function (string $body) use ($c): string {
           if (isset($_GET['edit'])) return $body;

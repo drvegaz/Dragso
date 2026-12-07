@@ -19,6 +19,8 @@
 //   fragor      title, items [{ q, a, topic? }] – frågor och svar; topic = ämnets namn (för en samlad frågesida)
 //   formular    title, form – ett formulär från modulen formular (formulärets namn)
 //   datum       title, hogtid – när en högtid från modulen hogtider infaller (högtidens id)
+// Alla sorter (1.33, config 'block_hide' => true): dold (true) = avsnittet syns bara i redigeringsläget, t.ex. en nyhet
+// som förbereds eller en annons som bara gäller på sommaren. Webbplatsen hoppar över det för besökarna.
 // Alla sorter (1.29, config 'block_side' => true): bredvid (true) = avsnittet står i en spalt till höger om avsnittet före
 // (webbplatsen ritar spalterna; i mobilen under varandra). Inte på det första avsnittet.
 // href i knapparna: en sida på webbplatsen (sidans namn, t.ex. kontakt, eller / för startsidan), #/sida, https://…,
@@ -102,12 +104,13 @@ function validate_blocks($list, ?array $path = null): void {
     $type = $b['type'] ?? 'text';
     if (!is_string($type) || !isset(BLOCK_TYPES[$type])) throw new InvalidArgumentException("Okänd sorts avsnitt i $where");
     if (!in_array($type, $allowed, true)) throw new InvalidArgumentException("Sidans mall har inte den sortens avsnitt ($type) i $where");
-    if (array_diff(array_keys($b), [...BLOCK_TYPES[$type], 'id', 'type', ...(!empty(config()['block_side']) ? ['bredvid'] : [])])) throw new InvalidArgumentException("Felaktiga fält i $where");
+    if (array_diff(array_keys($b), [...BLOCK_TYPES[$type], 'id', 'type', ...(!empty(config()['block_side']) ? ['bredvid'] : []), ...(!empty(config()['block_hide']) ? ['dold'] : [])])) throw new InvalidArgumentException("Felaktiga fält i $where");
     if (isset($b['id'])) {
       if (!is_string($b['id']) || !preg_match('/^[a-z0-9-]{1,20}$/', $b['id']) || isset($ids[$b['id']]))
         throw new InvalidArgumentException("Ogiltigt id i $where");
       $ids[$b['id']] = true;
     }
+    if (isset($b['dold']) && $b['dold'] !== true) throw new InvalidArgumentException("Felaktigt val av dold i $where");
     if (isset($b['bredvid']) && ($b['bredvid'] !== true || $i === 0)) throw new InvalidArgumentException("Felaktigt val av spalt i $where");
     if (!block_text_ok($b['title'] ?? '', 200, false)) throw new InvalidArgumentException("Ogiltig rubrik i $where");
     if (!block_text_ok($b['body'] ?? '', 10000, true)) throw new InvalidArgumentException("Ogiltig text i $where");
@@ -163,5 +166,5 @@ return [
   // Avsnittens texter ändras direkt på sidan, så Sök och ersätt (modulen sok) får ersätta i dem.
   'search_edit' => true,
   'session' => fn() => ['blockLists' => array_values(config()['block_lists'] ?? []),
-    'blockTypes' => array_values(config()['block_types'] ?? array_keys(BLOCK_TYPES)), 'templates' => (object)block_templates(), 'blockSide' => !empty(config()['block_side'])],
+    'blockTypes' => array_values(config()['block_types'] ?? array_keys(BLOCK_TYPES)), 'templates' => (object)block_templates(), 'blockSide' => !empty(config()['block_side']), 'blockHide' => !empty(config()['block_hide'])],
 ];

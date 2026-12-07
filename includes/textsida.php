@@ -25,7 +25,7 @@ $p = "pages.$sida";
 $edit = isset($_GET['edit']);
 $c = (array)dr_get($p);
 $mall = (string)($c['template'] ?? '');
-$sections = (array)($c['sections'] ?? []);
+$sections = dr_avsnitt((array)($c['sections'] ?? []));   // utan dolda avsnitt (utom i redigeringsläget)
 $gallery = array_filter((array)($c['gallery'] ?? []), fn($g) => ($g['image'] ?? '') !== '');
 // Ett formulär bland avsnitten: inskicket tas emot innan sidan ritas (modulen formular).
 if (in_array('formular', array_map(fn($x) => $x['type'] ?? 'text', $sections), true)) {

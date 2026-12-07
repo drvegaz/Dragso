@@ -62,7 +62,8 @@ $timme = (int)date('G');
   <?php // Aktuellt (Andreas 2026-12-07): nyheter och annonser som bild med text, text, knappar eller galleri, efter dörrarna
   // (som ligger över toppbilden). Avsnitt (modulen block, block_lists pages.start.aktuellt, ritas av includes/partials/block.php). Tom = syns
   // inte; i redigeringsläget finns + Lägg till. Det fasta på startsidan ändras inte.
-  $aktuellt = (array)(dr_get("$p.aktuellt") ?? []); $edit = isset($_GET['edit']);
+  // Dolda avsnitt (cms-core 1.33) syns bara i redigeringsläget, t.ex. sommarannonsen för Beach Loungen.
+  $aktuellt = dr_avsnitt((array)(dr_get("$p.aktuellt") ?? [])); $edit = isset($_GET['edit']);
   if ($aktuellt || ($edit && is_array(dr_get("$p.aktuellt")))): ?>
   <section class="start-aktuellt" aria-label="<?= h(['sv' => 'Aktuellt', 'en' => 'News', 'de' => 'Aktuelles'][cms_lang()] ?? 'News') ?>">
     <div class="wrap">

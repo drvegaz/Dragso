@@ -750,7 +750,18 @@
           + (session.blockSide && i > 0 ? (blk.bredvid
             ? `<button type="button" data-blk="side" title="Visa avsnittet under avsnittet före i stället för bredvid">↓ Under</button>`
             : `<button type="button" data-blk="side"${sideFull ? ' disabled title="En rad har högst ' + MAX_SIDE + ' spalter"' : ' title="Visa avsnittet i en spalt bredvid avsnittet före"'}>⇤ Bredvid</button>`) : '')
+          + (session.blockHide ? (blk.dold
+            ? `<button type="button" data-blk="hide" class="cms-blk-visa" title="Visa avsnittet för besökarna igen">👁 Visa</button>`
+            : `<button type="button" data-blk="hide" title="Dölj avsnittet för besökarna. Det ligger kvar här, så att du kan visa det igen.">Dölj</button>`) : '')
           + `<button type="button" data-blk="del" title="Ta bort avsnittet">Ta bort</button>`;
+        // Dolt avsnitt (1.33): blekt, med en lapp, så att det syns att besökarna inte ser det.
+        b.classList.toggle('cms-blk-dold', !!(session.blockHide && blk.dold));
+        if (session.blockHide && blk.dold && !b.querySelector(':scope > .cms-blk-doldlapp')) {
+          const lapp = document.createElement('div');
+          lapp.className = 'cms-blk-doldlapp';
+          lapp.textContent = 'Dolt för besökarna. Tryck 👁 Visa när det ska synas.';
+          b.prepend(lapp);
+        }
         t.dataset.blkPath = path;
         t.dataset.blkI = i;
         b.prepend(t);
@@ -829,6 +840,12 @@
         const on = !list[i].bredvid;
         blockChange(path, l => { const b = { ...l[i] }; if (on) b.bredvid = true; else delete b.bredvid; l[i] = b; return l; },
           on ? 'Avsnittet står bredvid avsnittet före. I mobilen hamnar de under varandra.' : 'Avsnittet står under avsnittet före.', [path, i]);
+        return true;
+      }
+      if (t.dataset.blk === 'hide') {
+        const on = !list[i].dold;
+        blockChange(path, l => { const b = { ...l[i] }; if (on) b.dold = true; else delete b.dold; l[i] = b; return l; },
+          on ? 'Avsnittet är dolt för besökarna när du publicerar. Det ligger kvar här, så att du kan visa det igen.' : 'Avsnittet syns för besökarna när du publicerar.', [path, i]);
         return true;
       }
       if (t.dataset.blk === 'del') {
@@ -2260,6 +2277,9 @@
       .cms-blk-bar button:hover:not(:disabled) { border-color: #2563EB; color: #1D4ED8; }
       .cms-blk-bar button:disabled { opacity: .4; cursor: default; }
       .cms-blk-bar [data-blk=del] { color: #B91C1C; }
+      .cms-blk-bar .cms-blk-visa { background: #FEF3C7; border-color: #F59E0B; }
+      body.cms-on .cms-blk-dold > :not(.cms-blk-bar):not(.cms-blk-doldlapp) { opacity: .45; }
+      .cms-blk-doldlapp { position: absolute; top: -14px; left: 12px; z-index: 19; padding: 5px 10px; border-radius: 6px; background: #FEF3C7; border: 1px dashed #D97706; color: #78350F; font: 600 13px/1.3 system-ui, sans-serif; }
       .cms-sok-list { display: grid; gap: 4px; max-height: 50vh; overflow: auto; }
       .cms-sok-list:empty { display: none; }
       .cms-sok-hit { display: grid; gap: 2px; text-align: left; padding: 8px 10px; border: 1px solid #E5E7EB; border-radius: 8px; background: #fff; cursor: pointer; color: #111827; }

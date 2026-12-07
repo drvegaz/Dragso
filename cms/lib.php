@@ -69,6 +69,7 @@ const CONFIG_DEFAULTS = [
   // Modulen block (1.29): avsnitt bredvid varandra. Ett avsnitt med "bredvid": true står i en spalt till höger om
   // avsnittet före; webbplatsen ritar spalterna själv. Av som standard.
   'block_side' => false,
+  'block_hide' => false,   // 1.33: avsnitt kan döljas för besökarna (dold: true), webbplatsen hoppar över dem
   // Modulen sok (1.31): sökvägar som inte söks (innehåll som ligger kvar i site.json men inte visas), och en text under
   // träffarna om sådant som inte ändras i CMS:et (t.ex. bokningssystemet eller PDF:er).
   'search_skip' => [],

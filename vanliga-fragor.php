@@ -18,7 +18,7 @@ $fragor = [];
 foreach ((array)dr_get("$p.items") as $i => $f) $fragor[] = ["$p.items.$i", (string)($f['page'] ?? ''), (string)($f['topic'] ?? '')];
 foreach ((array)dr_get('pages') as $namn => $sidan) {
   if ($namn === 'vanliga-fragor' || !is_array($sidan) || !in_array((string)$namn, dr_pages(), true)) continue;
-  foreach ((array)($sidan['sections'] ?? []) as $si => $b) if (($b['type'] ?? '') === 'fragor')
+  foreach (dr_avsnitt((array)($sidan['sections'] ?? [])) as $si => $b) if (($b['type'] ?? '') === 'fragor')
     foreach ((array)($b['items'] ?? []) as $fi => $f) $fragor[] = ["pages.$namn.sections.$si.items.$fi", (string)$namn, (string)($f['topic'] ?? '')];
   // De egna sidorna (Camping, På plats …) har frågorna i pages.<sida>.faq (includes/partials/fragor.php, 2026-12-05).
   foreach ((array)($sidan['faq']['items'] ?? []) as $fi => $f) $fragor[] = ["pages.$namn.faq.items.$fi", (string)$namn, (string)($f['topic'] ?? '')];

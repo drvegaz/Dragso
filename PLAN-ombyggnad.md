@@ -696,6 +696,14 @@ pekas om. Efteråt: `tools/flyttlista.py --fran-json` (KEEP/QR/ERSATT), `tools/o
   0,2–0,8 s, inga långa skript. Kom ihåg mig läses bara på Upplev (3D-kartan) och kostar där cirka 0,3 s. Påskäggen
   (`hogtidsfest.js`) lyssnar bara på tangenter och ritar inget förrän ordet skrivs. Är det fortfarande segt: pröva
   utan tillägg i webbläsaren (inkognito stänger av dem) och töm cachen.
+- 2026-12-07: Beach Loungen (Mattias: "gör allt du föreslår"): (1) Upplev har filtret Äta och dricka (ämne mat) med korten
+  Beach Lounge (värde "Sommar", Andreas ändrar), Restaurang Havsviken och Kiosk och butik; korten går till sitt avsnitt på
+  Restaurang och butik (`$kortAnkare` i aktiviteter.php). (2) Över dagen: kortet Restaurang och Beach Lounge har foodtruck-
+  bilden. (3) cms-core 1.33 Dölj/Visa på avsnitt (config `block_hide`, fältet `dold`; `dr_avsnitt()` tar bort dem för
+  besökarna på textsidor, Grupper, Aktuellt, Vanliga frågor och i sökningen). Aktuellt har en dold annons "Beach Loungen
+  har öppnat" som Andreas visar när loungen öppnar. Samtidigt rättat: filtren på Upplev var svenska på /en/ och /de/
+  (översättningarna låg under topics.<nr>, modulen läser topics.@<id>). Innehållet på testsidan med
+  `tools/arkiv/mat-och-beach-lounge-in.php`, `block_hide` i testsidans config.php. Vid bytet följer allt med innehållet.
 - 2026-12-07: /flytt: alla frågor markerade klara (Mattias), med korta svar där svar saknades (qr, onecom, grupper,
   tider-mat, pask, forening, farg). Inga nya svar från Andreas sedan 2026-12-05.
 - 2026-12-07: Restaurang och butik: Beach Loungen har en riktig bild (foodtrucken på stranden, bilder från Andreas:

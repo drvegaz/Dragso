@@ -237,6 +237,7 @@ return [
   // Fetstil i texterna (**text**, knappen Fetstil) och avsnitt bredvid varandra (cms-core 1.29, Andreas 2026-12-06).
   'text_bold' => true,
   'block_side' => true,
+  'block_hide' => true,   // Dölj / Visa på avsnitten (cms-core 1.33): Aktuellt på startsidan m.fl.
 
   // Språk: svenska är huvudspråket. "value" (t.ex. "2,8 km") översätts, så att decimaltecknet blir rätt.
   'language' => 'sv',
