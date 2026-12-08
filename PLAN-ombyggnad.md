@@ -334,6 +334,33 @@ filerna), sidfoten och `includes/sidor.php`, och lägger 301 med ankare i .htacc
 pekas om. Efteråt: `tools/flyttlista.py --fran-json` (KEEP/QR/ERSATT), `tools/omdirigeringar.py`, sitemap. Sidfoten städas
 (~80 → ~45 länkar; `gaddsafari` ligger fortfarande kvar i footer.groups, syns inte men ska bort).
 
+## Serviceappen för felanmälan (beslut Mattias 2026-12-08)
+
+En webbapp för servicepersonalen ovanpå felanmälan (`/felanmalan`, QR-koderna). Skiss som Mattias godkände:
+https://claude.ai/artifact/7uL1NGRrMXMotFS6LErVbJ. Byggd 2026-12-08 som modulen **service** i cms-core 1.35 (Mattias: en
+modul som kan slås på och av, eftersom konceptet ska säljas till andra campingar). På testsidan; följer med vid bytet.
+Städningen ingår inte (vi får inte veta utcheckningar från paxess; fråga leverantören först om det blir aktuellt).
+
+Karta (cms-core 1.36): en liten karta på varje fel och fliken Karta med alla öppna fel. Lägen: servicehusets läge, annars
+stugans/platsens nummer (områdeskartans platser). Servicehusen har ungefärliga lägen i `cms/site/service.json` tills Andreas
+placerat dem i CMS:et (Mer → Serviceappen, sparas i `cms/storage/service/karta.json`).
+
+**Kvar:** Andreas placerar de tio servicehusen, "Du är här" med GPS (kartbilden måste kalibreras mot tre punkter; Mattias:
+senare), notiser i mobilen när appen är stängd (Web Push, nu bara när appen är öppen: ruta, vibration, siffra på ikonen),
+besked till gästen när felet är åtgärdat, engelska för säsongspersonal (om Andreas vill), att Andreas lägger till personalen.
+
+- Adress `/service`, läggs på hemskärmen (ingen App Store). Egen inloggning för personalen med kod på 8 siffror, inte
+  CMS-konton (där får alla göra allt).
+- Felen = inskicken i `cms/storage/formular/felanmalan/`. Lägen: Ny → Jag tar den (namn på felet) → Klar (kommentar, foto).
+  Öppna igen, Släpp.
+- Listan per servicehus med flikarna Nya, Pågår och Klara. Notis i mobilen när ett fel kommer in (Web Push).
+- Samma öppna fel (hus + sak + problem) slås ihop: anmälan läggs till och gästen ser "Vi vet om det och jobbar på det".
+- Personalen lägger in egna fel (samma val som `DR_FEL_UTRUSTNING` och `DR_FEL_PROBLEM` i `felanmalan.php`).
+- Översikt för Andreas: öppna och klara, vanligaste felen per hus, tid från anmälan till klart.
+- Gästen kan få besked när felet är klart om gästen lämnat mejl/telefon (kräver text på integritetssidan).
+- Frågor till Andreas innan bygget: 1) vad är dåligt med städappen, 2) hur många i personalen och egna mobiler eller
+  jobbtelefon, 3) mejl kvar till info@/andreas@ eller bara appen, 4) engelska för säsongspersonal, 5) besked till gästen.
+
 ## Idéer till senare
 
 - **Drömplatsen är upptagen** (Mattias 2026-12-04, bara en tanke; tas upp senare). Gästen hittar en viss plats på kartan
@@ -849,6 +876,19 @@ pekas om. Efteråt: `tools/flyttlista.py --fran-json` (KEEP/QR/ERSATT), `tools/o
   0 fel, inga nya svar på /flytt sedan 2026-12-05.
 - 2026-12-08: cms-core 1.34.1: Banners visar inte längre alla sidfiler under varje banner (Mattias: för mycket text); sidorna
   finns i listan under fältet Länk. Testsidan.
+- 2026-12-08: Serviceappen för felanmälan beslutad (Mattias), skiss gjord som Design-artifact. Byggs efter bytet; se avsnittet
+  Serviceappen. Frågorna till Andreas står där.
+- 2026-12-08: Serviceappen byggd som modulen service i cms-core 1.35 (beslut Mattias: av/på-modul, konceptet ska säljas
+  vidare). Kroken form_submitted/form_note i formulärmodulen, `cms/app.php` för öppna modulsidor, `cms/site/service.json`
+  (utrustningen flyttad dit från felanmalan.php), `/service` i .htaccess och router.php. Provat lokalt med Chrome (två
+  gästanmälningar slås ihop, ta, klar, lägg till, översikt, ljust och mörkt) och på testsidan (inloggningen, manifestet,
+  felanmälans val per servicehus; inga testanmälningar där). Testsidans config.php: 'service' i modules (hämtad, ändrad med
+  PHP, kontrollerad, uppladdad).
+- 2026-12-08: Serviceappen fick karta (cms-core 1.36): liten karta på felet, fliken Karta med prickar (fel på samma ställe
+  blir en prick med antal), zoom; lägen från servicehuset eller stugans/platsens nummer. CMS:et: välj plats, klicka på kartan.
+  Servicehusen ungefär utplacerade runt kartans tre servicehuspunkter (Mattias: Andreas placerar dem sen). Provat lokalt.
+- 2026-12-08: Serviceappens karta som en kartapp (cms-core 1.36.1, Mattias: nyp förstorade hela sidan): dra, nyp, dubbeltryck,
+  scrollhjul, +/−; transform i stället för scroll, prickarna behåller sin storlek. Provat lokalt med pekskärm i Chrome.
 - 2026-12-08: Nya färger och kortare sidfot (Andreas och Mattias ogillade menyns blå; skissen
   https://claude.ai/artifact/NnwUHhJiFZEfRLTfNRoaWv, förslag A + sidfot 1–3). Menyn #035a92 i båda lägena med normal vikt,
   sidfoten #06243b, faktarutorna följer menyn (`--fakta-bg`), theme-color. Sidfoten: kontakt med sociala ikoner, kompakt

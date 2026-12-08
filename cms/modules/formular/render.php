@@ -60,7 +60,8 @@ function cms_form_handle(string $id, array $opt = []): void {
   }
   if ($r['ok']) {
     $path = strtok((string)($_SERVER['REQUEST_URI'] ?? '/'), '?');
-    header('Location: ' . $path . '?skickat=' . rawurlencode($id) . '#form-' . $id, true, 303);
+    $note = ($r['note'] ?? '') !== '' ? '&notis=' . rawurlencode($r['note']) : '';
+    header('Location: ' . $path . '?skickat=' . rawurlencode($id) . $note . '#form-' . $id, true, 303);
     exit;
   }
   $GLOBALS['cms_form_result'][$id] = $r;
@@ -88,7 +89,9 @@ function cms_form_html(string $id, array $opt = []): string {
   $e = fn($s) => htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8');
   $out = '<div class="cms-form" id="form-' . $e($id) . '">';
   if (($_GET['skickat'] ?? '') === $id) {
-    return $out . '<div class="success" role="status">' . nl2br($e($form['success'])) . '</div></div>';
+    $note = form_note_text($form, (string)($_GET['notis'] ?? ''));
+    return $out . '<div class="success" role="status">' . nl2br($e($form['success']))
+      . ($note !== null ? '<br><br>' . nl2br($e($note)) : '') . '</div></div>';
   }
   if (!$form['active']) return $out . '<div class="errors" role="status">Formuläret tar inte emot några inskick just nu.</div></div>';
 

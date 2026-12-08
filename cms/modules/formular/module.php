@@ -21,7 +21,8 @@ return [
       $f = form_get((string)($_POST['cms_form'] ?? ''));
       if (!$f) json_out(['error' => 'Formuläret finns inte.'], 404);
       $r = form_submit($f, $_POST, $_FILES);
-      json_out($r['ok'] ? ['ok' => true, 'message' => $f['success']] : ['errors' => $r['errors'], 'token' => form_token($f['id'])], $r['ok'] ? 200 : 422);
+      $note = $r['ok'] ? form_note_text($f, (string)($r['note'] ?? '')) : null;
+      json_out($r['ok'] ? ['ok' => true, 'message' => $f['success'] . ($note !== null ? "\n\n" . $note : '')] : ['errors' => $r['errors'], 'token' => form_token($f['id'])], $r['ok'] ? 200 : 422);
     }
   },
 

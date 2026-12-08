@@ -195,6 +195,9 @@ RewriteRule ^(?:halloweek)/?$ https://halloweek.se/ [R=301,L]
 # Sitemap (sitemap.php läser sidorna och språken från CMS:et).
 RewriteRule ^sitemap\.xml$ sitemap.php [L]
 
+# Serviceappen för personalen (modulen service i CMS:et): /service.
+RewriteRule ^service/?$ cms/app.php?m=service [QSA,L]
+
 # Språk (modulen sprak i cms-core): /en/ och /en/camping visar index.php och camping.php på engelska.
 # Ett språk som inte visas skickas vidare till huvudspråket av cms/modules/sprak/lang.php.
 RewriteRule ^([a-z]{2})/?$ index.php?lang=$1 [QSA,L]

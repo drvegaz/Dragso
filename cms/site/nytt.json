@@ -1,5 +1,28 @@
 [
   {
+    "version": "1.36.1",
+    "date": "8 december 2026",
+    "items": [
+      "<strong>Kartan i serviceappen fungerar som en kartapp.</strong> Dra med ett finger för att flytta, nyp för att zooma och dubbeltryck för att zooma in. Prickarna behåller sin storlek. Tryck på den lilla kartan på ett fel för att se det på den stora kartan."
+    ]
+  },
+  {
+    "version": "1.36",
+    "date": "8 december 2026",
+    "items": [
+      "<strong>Karta i serviceappen.</strong> Varje fel visas på områdeskartan, och fliken Karta visar alla öppna fel som prickar, så att även ny personal hittar rätt. Fel i en stuga eller på en campingplats hamnar vid numret om gästen har skrivit det.",
+      "Servicehusen har bara ett ungefärligt läge än. Placera dem under <strong>Mer → Serviceappen → Var ligger platserna?</strong>: välj ett hus och klicka på kartan där det ligger."
+    ]
+  },
+  {
+    "version": "1.35",
+    "date": "8 december 2026",
+    "items": [
+      "<strong>Serviceappen för personalen.</strong> Gästernas felanmälningar hamnar i en app i mobilen (dragso.se/service). Personalen ser nya fel per servicehus, trycker <em>Jag tar det</em> och markerar felet som åtgärdat, med kommentar och foto. Samma fel som redan är anmält läggs ihop, och gästen får veta att ni redan vet om det. Personalen kan också lägga in fel de själva ser, och Översikt visar vad som går sönder oftast.",
+      "Lägg till personalen under <strong>Mer → Serviceappen</strong>. Varje person får en egen kod med 8 siffror och loggar in med den en gång."
+    ]
+  },
+  {
     "version": "1.34.1",
     "date": "8 december 2026",
     "items": [

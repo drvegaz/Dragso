@@ -132,6 +132,9 @@ date_default_timezone_set(config()['timezone']);
 // En modul är en mapp med module.php som returnerar en array:
 //   'title' => namn i menyn "Mer" i redigeringsläget (utelämnas om modulen saknar egen sida)
 //   'page'  => PHP-fil med modulens sida, öppnas via cms/page.php?m=<namn>
+//   'app'   => PHP-fil med en öppen sida, öppnas via cms/app.php?m=<namn> utan CMS-inloggning (1.35, t.ex. serviceappen)
+//   'form_submitted' => function (array $form, array $entry): ?string – efter varje inskick i modulen formular (1.35);
+//                   får svara med en notis (ett ord) vars text 'form_note' => function (array $form, string $note): ?string ger
 //   'lists' => [sökvägsmönster => valideringsfunktion] för listor som modulen får skriva fritt i site.json
 //   'public_api' => function (string $action): void – anropas före inloggningskontrollen
 //   'api'   => function (string $action): void – anropas för inloggade. Svara med json_out(), annars return.

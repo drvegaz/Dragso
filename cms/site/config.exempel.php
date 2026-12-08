@@ -19,7 +19,7 @@ return [
   // på servern). mail_from bör vara samma adress som user, annars kan one.com stoppa eller skräpmärka mejlen.
   'smtp' => ['host' => 'send.one.com', 'port' => 587, 'user' => '', 'pass' => ''],
 
-  'modules' => ['banners', 'oppettider', 'sprak', 'formular', 'anvandare', 'statistik', 'karta', 'program', 'tidtabeller', 'platsstorlekar', 'aktiviteter', 'uthyrning', 'utflykter', 'hogtider', 'block', 'sidor', 'sok', 'sokord'],
+  'modules' => ['banners', 'oppettider', 'sprak', 'formular', 'anvandare', 'statistik', 'karta', 'program', 'tidtabeller', 'platsstorlekar', 'aktiviteter', 'uthyrning', 'utflykter', 'hogtider', 'block', 'sidor', 'sok', 'sokord', 'service'],
   // Sidfilerna (sidväljaren i redigeringsläget och grupperna i översättningen).
   'pages' => [
     'index.php' => 'Startsida',

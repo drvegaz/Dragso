@@ -54,7 +54,9 @@ den efter varje arbetspass. Den här filen beskriver hur sajten fungerar och reg
 - Synka med `php C:\Web\cms-core\sync.php "C:/Web/Dragsö"`. Ändra aldrig i `cms/` direkt (utom `cms/site/`).
 - Varje uppdatering får en rad under "Nytt i CMS:et" i `cms/site/hjalp.html` och i `cms/site/nytt.json`.
 - Moduler (config `modules`): banners, oppettider (grupper, säsonger, avvikelser), sprak, formular, anvandare, statistik,
-  hogtider, block, sidor, och Dragsös egna i `cms/site/modules/`: karta, program, tidtabeller, platsstorlekar, aktiviteter, uthyrning, utflykter.
+  hogtider, block, sidor, service, och Dragsös egna i `cms/site/modules/`: karta, program, tidtabeller, platsstorlekar, aktiviteter, uthyrning, utflykter.
+- **Campingkonceptet säljs vidare** till andra campingar (Mattias 2026-12-08): nya campingfunktioner byggs som moduler i
+  cms-core som slås på och av, med webbplatsens egna uppgifter i `cms/site/`, inte som Dragsö-kod.
 - Viktiga funktioner i kärnan: Spara utan att publicera (`cms/storage/utkast.json`), block för textsidornas avsnitt
   (`block_lists`; dolda avsnitt `dold: true` med `block_hide`, sajten hoppar över dem med `dr_avsnitt()`), gallerier (`image_lists`, `data-cms-gallery`), länkar i text (`data-cms-links`, sparas som
   `[text](sidnamn|https://…|mailto:|tel:)`), adresser i två led (`CMS_PAGE`).
@@ -121,9 +123,14 @@ PHP-sidor som ritas på servern, en fil per sida, egna adresser per sida och spr
 
 ### Övrigt
 
+- **Serviceappen** (modulen service i cms-core, 1.35): `/service` (`cms/app.php?m=service`). Personalen tar hand om
+  felanmälningarna i mobilen; samma öppna fel slås ihop och gästen får veta det. Personalen och koderna i CMS:et under
+  Mer → Serviceappen. Inställningarna i `cms/site/service.json` (utrustning per servicehus och problem per sak, som också
+  `felanmalan.php` läser, och kartan: områdeskartans bild och platsnummer via `fran: karta`, servicehusens startlägen), data i
+  `cms/storage/service/` (servicehusens lägen från CMS:et i `karta.json`).
 - **Formulär** (modulen formular, `cms/site/formular-start.json`): Skicka en förfrågan och Felanmälan, mottagare info@ och
   andreas@. Felanmälan (`felanmalan.php`, dold för Google) fyller i plats/vad från QR-koderna (`?plats=v2`, `?vad=dusch`);
-  utrustningen i `DR_FEL_UTRUSTNING`. Formulären är bara på svenska.
+  utrustningen i `cms/site/service.json`. Formulären är bara på svenska.
 - **Öppettider:** modulen oppettider med grupper (`dr_hours_grupper()`), säsonger (`dr_hours_now()`) och avvikelser
   (`dr_hours_exc()`, banner överst).
 - **Sommarprogram** (modulen program): Händer i dag på På plats (`includes/handelser.php`) och schemat. `?nu=…` förhandsvisar.

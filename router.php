@@ -6,6 +6,7 @@ if (preg_match('#^/(includes|cms/(site|storage))/|^/data/site(\.[a-z]{2})?\.json
 if (preg_match('/(^|\.)dragsocamping\.com(:\d+)?$/i', $_SERVER['HTTP_HOST'] ?? '')) { require __DIR__ . '/dragsocamping.php'; return true; }
 if (preg_match('#^/plats/([A-Za-z0-9]{1,6})/?$#', $uri, $m)) { header('Location: /omradeskarta?plats=' . $m[1], true, 302); exit; }
 if ($uri === '/sitemap.xml') { require __DIR__ . '/sitemap.php'; return true; }
+if (preg_match('#^/service/?$#', $uri)) { $_GET['m'] = 'service'; $_SERVER['SCRIPT_NAME'] = '/cms/app.php'; chdir(__DIR__ . '/cms'); require __DIR__ . '/cms/app.php'; return true; }
 if ($uri !== '/' && is_file(__DIR__ . $uri)) return false;
 // Mappar med index.php (t.ex. /cms/) visas som vanligt; utan snedstreck först till /cms/, så att relativa länkar fungerar.
 if ($uri !== '/' && is_file(__DIR__ . rtrim($uri, '/') . '/index.php')) {

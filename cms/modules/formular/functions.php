@@ -332,7 +332,26 @@ function form_submit(array $form, array $post, array $files, array $dynamic = []
 
   $entry['mailed'] = form_mail($form, $entry, $images);
   form_entry_write($entry);
-  return ['ok' => true, 'errors' => [], 'values' => []];
+  // Andra moduler (1.35, t.ex. service) får veta att något kom in. De får svara med en notis (ett ord, a–z och -),
+  // vars text modulen själv ger med 'form_note' – t.ex. "Vi vet redan om felet" när samma fel redan är anmält.
+  $note = '';
+  foreach (modules() as $mod) {
+    if (!isset($mod['form_submitted'])) continue;
+    try { $n = $mod['form_submitted']($form, $entry); } catch (Throwable $e) { error_log('[cms] form_submitted: ' . $e); $n = null; }
+    if (is_string($n) && preg_match('/^[a-z][a-z0-9-]{0,39}$/', $n)) $note = $n;
+  }
+  return ['ok' => true, 'errors' => [], 'values' => [], 'note' => $note];
+}
+
+// Texten till en notis från form_submitted (1.35), eller null. Visas under formulärets vanliga tack-text.
+function form_note_text(array $form, string $note): ?string {
+  if (!preg_match('/^[a-z][a-z0-9-]{0,39}$/', $note)) return null;
+  foreach (modules() as $mod) {
+    if (!isset($mod['form_note'])) continue;
+    $t = $mod['form_note']($form, $note);
+    if (is_string($t) && $t !== '') return $t;
+  }
+  return null;
 }
 
 // Mejlar ett sparat inskick i efterhand (t.ex. när det markerats som "Inte skräp"). Bilderna läses från disken.

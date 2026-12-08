@@ -1,0 +1,205 @@
+{
+    "namn": "Dragsö Service",
+    "adress": "/service",
+    "farg": "#0270b8",
+    "formular": "felanmalan",
+    "falt": {
+        "plats": "plats",
+        "sak": "vad",
+        "problem": "problem",
+        "nummer": "nummer",
+        "text": "beskrivning",
+        "namn": "namn",
+        "telefon": "telefon"
+    },
+    "ikoner": {
+        "180": "/assets/img/ikon-180.png",
+        "192": "/assets/img/ikon-192.png",
+        "512": "/assets/img/ikon-512.png"
+    },
+    "kand": "Vi vet redan om det här felet och jobbar på det.",
+    "kortnamn": {
+        "Östra servicehuset nr 1 (gamla)": "Östra 1",
+        "Östra servicehuset nr 2": "Östra 2",
+        "Östra servicehuset nr 3": "Östra 3",
+        "Östra servicehuset nr 4": "Östra 4",
+        "Centrala servicehuset FC1": "Centrala FC1",
+        "Centrala servicehuset FC2": "Centrala FC2",
+        "Västra servicehuset nr 1": "Västra 1",
+        "Västra servicehuset nr 2": "Västra 2",
+        "Västra servicehuset nr 3": "Västra 3",
+        "Västra servicehuset nr 4": "Västra 4"
+    },
+    "utrustning": {
+        "Östra servicehuset nr 1 (gamla)": [
+            "Toalett",
+            "Dusch",
+            "Handfat",
+            "Bastu"
+        ],
+        "Östra servicehuset nr 2": [
+            "Toalett",
+            "Dusch",
+            "Tvättmaskin",
+            "Torktumlare",
+            "Diskrum",
+            "Kök"
+        ],
+        "Östra servicehuset nr 3": [
+            "Dusch",
+            "Familjedusch"
+        ],
+        "Östra servicehuset nr 4": [
+            "Toalett",
+            "Urinoar"
+        ],
+        "Centrala servicehuset FC1": [
+            "Toalett",
+            "Dusch"
+        ],
+        "Centrala servicehuset FC2": [
+            "Kök",
+            "Diskmaskin",
+            "Ugn"
+        ],
+        "Västra servicehuset nr 1": [
+            "Toalett",
+            "Dusch"
+        ],
+        "Västra servicehuset nr 2": [
+            "Toalett",
+            "Dusch",
+            "Tvättmaskin",
+            "Torktumlare"
+        ],
+        "Västra servicehuset nr 3": [
+            "Toalett",
+            "Tvättmaskin",
+            "Torktumlare"
+        ],
+        "Västra servicehuset nr 4": [
+            "Kök",
+            "Diskmaskin",
+            "Ugn",
+            "Latrin"
+        ]
+    },
+    "problem": {
+        "Toalett": [
+            "Toalettpapper slut",
+            "Behöver städas",
+            "Något är trasigt"
+        ],
+        "Urinoar": [
+            "Behöver städas",
+            "Något är trasigt"
+        ],
+        "Dusch": [
+            "Inget varmvatten",
+            "Munstycket är trasigt",
+            "Kortläsarens lampa är svart",
+            "Behöver städas",
+            "Något är trasigt"
+        ],
+        "Familjedusch": [
+            "Inget varmvatten",
+            "Munstycket är trasigt",
+            "Kortläsarens lampa är svart",
+            "Behöver städas",
+            "Något är trasigt"
+        ],
+        "Handfat": [
+            "Inget vatten",
+            "Behöver städas",
+            "Något är trasigt"
+        ],
+        "Bastu": [
+            "Fungerar inte",
+            "Behöver städas",
+            "Något är trasigt"
+        ],
+        "Tvättmaskin": [
+            "Kortläsarens lampa är svart",
+            "Luckan går inte att öppna",
+            "Behöver städas",
+            "Något är trasigt"
+        ],
+        "Torktumlare": [
+            "Kortläsarens lampa är svart",
+            "Behöver städas",
+            "Något är trasigt"
+        ],
+        "Kök": [
+            "Hushållspapper slut",
+            "Behöver städas",
+            "Något är trasigt"
+        ],
+        "Diskrum": [
+            "Hushållspapper slut",
+            "Behöver städas",
+            "Något är trasigt"
+        ],
+        "Diskmaskin": [
+            "Fungerar inte",
+            "Något är trasigt"
+        ],
+        "Ugn": [
+            "Fungerar inte",
+            "Något är trasigt"
+        ],
+        "Latrin": [
+            "Behöver städas",
+            "Något är trasigt"
+        ],
+        "Kortläsare": [
+            "Kortläsarens lampa är svart",
+            "Fungerar inte"
+        ]
+    },
+    "karta": {
+        "bild": "assets/img/omradeskarta.jpg",
+        "fran": "karta",
+        "platser": {
+            "Östra servicehuset nr 1 (gamla)": {
+                "x": 53.0,
+                "y": 75.5
+            },
+            "Östra servicehuset nr 2": {
+                "x": 55.8,
+                "y": 75.5
+            },
+            "Östra servicehuset nr 3": {
+                "x": 53.0,
+                "y": 77.9
+            },
+            "Östra servicehuset nr 4": {
+                "x": 55.8,
+                "y": 77.9
+            },
+            "Centrala servicehuset FC1": {
+                "x": 34.8,
+                "y": 61.2
+            },
+            "Centrala servicehuset FC2": {
+                "x": 36.6,
+                "y": 62.8
+            },
+            "Västra servicehuset nr 1": {
+                "x": 50.3,
+                "y": 25.4
+            },
+            "Västra servicehuset nr 2": {
+                "x": 53.1,
+                "y": 25.4
+            },
+            "Västra servicehuset nr 3": {
+                "x": 50.3,
+                "y": 27.8
+            },
+            "Västra servicehuset nr 4": {
+                "x": 53.1,
+                "y": 27.8
+            }
+        }
+    }
+}
