@@ -22,28 +22,27 @@ $utmarkelser = [
     <div class="foot-top">
       <div class="foot-kontakt">
         <?= dr_text('contact.name', 'h2', ' class="foot-namn"') ?>
+        <ul class="sociala" aria-label="<?= h($F['folj']) ?>">
+          <li><a href="https://www.facebook.com/Dragsocamping/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1z"/></svg><span>Facebook</span></a></li>
+          <li><a href="https://www.instagram.com/dragsocamping/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0zM21 8.1c-.1-1.5-.4-2.8-1.5-3.9S17.1 2.8 15.6 2.7C14.1 2.6 9.9 2.6 8.4 2.7 6.9 2.8 5.6 3.1 4.5 4.2S3.1 6.6 3 8.1c-.1 1.5-.1 5.7 0 7.2.1 1.5.4 2.8 1.5 3.9s2.4 1.4 3.9 1.5c1.5.1 5.7.1 7.2 0 1.5-.1 2.8-.4 3.9-1.5s1.4-2.4 1.5-3.9c.1-1.5.1-5.7 0-7.2zm-2 9.2a3 3 0 0 1-1.7 1.7c-1.2.5-4 .4-5.3.4s-4.1.1-5.3-.4A3 3 0 0 1 5 17.3c-.5-1.2-.4-4-.4-5.3s-.1-4.1.4-5.3A3 3 0 0 1 6.7 5c1.2-.5 4-.4 5.3-.4s4.1-.1 5.3.4A3 3 0 0 1 19 6.7c.5 1.2.4 4 .4 5.3s.1 4.1-.4 5.3z"/></svg><span>Instagram</span></a></li>
+        </ul>
         <p class="muted"<?= dr_attr('contact.address', true) ?>><?= dr_t('contact.address', true) ?></p>
         <p class="foot-knappar">
           <a class="foot-knapp foot-ring" href="<?= h(dr_tel((string)dr_get('contact.phone'))) ?>"><span class="sr"><?= h($F['ring']) ?> </span><span<?= dr_attr('contact.phone') ?>><?= dr_t('contact.phone') ?></span></a>
           <a class="foot-knapp" href="mailto:<?= dr_t('contact.email') ?>"><span class="sr"><?= h($F['mejla']) ?> </span><span<?= dr_attr('contact.email') ?>><?= dr_t('contact.email') ?></span></a>
         </p>
-        <ul class="sociala" aria-label="<?= h($F['folj']) ?>">
-          <li><a href="https://www.facebook.com/Dragsocamping/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1z"/></svg><span>Facebook</span></a></li>
-          <li><a href="https://www.instagram.com/dragsocamping/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0zM21 8.1c-.1-1.5-.4-2.8-1.5-3.9S17.1 2.8 15.6 2.7C14.1 2.6 9.9 2.6 8.4 2.7 6.9 2.8 5.6 3.1 4.5 4.2S3.1 6.6 3 8.1c-.1 1.5-.1 5.7 0 7.2.1 1.5.4 2.8 1.5 3.9s2.4 1.4 3.9 1.5c1.5.1 5.7.1 7.2 0 1.5-.1 2.8-.4 3.9-1.5s1.4-2.4 1.5-3.9c.1-1.5.1-5.7 0-7.2zm-2 9.2a3 3 0 0 1-1.7 1.7c-1.2.5-4 .4-5.3.4s-4.1.1-5.3-.4A3 3 0 0 1 5 17.3c-.5-1.2-.4-4-.4-5.3s-.1-4.1.4-5.3A3 3 0 0 1 6.7 5c1.2-.5 4-.4 5.3-.4s4.1-.1 5.3.4A3 3 0 0 1 19 6.7c.5 1.2.4 4 .4 5.3s.1 4.1-.4 5.3z"/></svg><span>Instagram</span></a></li>
-        </ul>
       </div>
-      <div class="foot-tider" data-cms-module="oppettider"><?php // öppettiderna ändras under Öppettider i CMS:et ?>
-        <?php $H = dr_hours_now(); $hp = $H['path']; // tiderna som gäller i dag: säsongen eller de ordinarie ?>
-        <?php $forsta = true; foreach (dr_hours_grupper($hp) as $g => $group): // bara grupperna med "Visa i sidfoten" ?>
-        <?= dr_text("$hp.$g.title", 'h2', ' class="foot-rubrik-liten"') ?>
-        <?php if ($forsta && isset($H['titel'])): ?><p class="muted foot-sasong"><?= dr_text($H['titel']) ?> · <?= h($H['period']) ?></p><?php endif; $forsta = false; ?>
-        <?php if (oppet_stangd($group)): ?><p class="muted"><?= dr_hours_stangt("$hp.$g") ?></p><?php continue; endif; ?>
-        <ul class="muted">
-          <?php foreach ($group['rows'] as $r => $row): ?>
-          <li><?= dr_text("$hp.$g.rows.$r.0") ?> <span class="num"<?= dr_attr("$hp.$g.rows.$r.1") ?>><?= dr_t("$hp.$g.rows.$r.1") ?></span></li>
+      <?php // Öppet i dag i kortform (2026-12-08, kortare sidfot): en rad per grupp med "Visa i sidfoten", dagens tid som rutan
+            // Öppet i dag på På plats (samma texter), och länken till alla öppettider på Kontakt. Tiderna ändras under Öppettider. ?>
+      <div class="foot-tider" data-cms-module="oppettider">
+        <?php $fH = dr_hours_now(); $fhp = $fH['path']; $fSite = dr_site(); $fSv = dr_site_sv(); ?>
+        <?= dr_text('pages.pa-plats.hours.title', 'h2', ' class="foot-rubrik-liten"') ?>
+        <ul class="muted foot-idag">
+          <?php foreach (dr_hours_grupper($fhp) as $g => $group): $fStangd = oppet_stangd($group); $fTid = $fStangd ? '' : oppet_idag($fSite, $fSv, time(), (int)$g); ?>
+          <li><?= dr_text("$fhp.$g.title") ?> <span class="num"><?= $fStangd ? dr_hours_stangt("$fhp.$g") : h($fTid !== '' ? $fTid : dr_hours_sprak()['nu_stangt']) ?></span></li>
           <?php endforeach; ?>
         </ul>
-        <?php endforeach; ?>
+        <?php if (in_array('kontakt', dr_pages(), true)): ?><a class="foot-mer" href="<?= h(dr_url('kontakt')) ?>"<?= dr_attr('pages.pa-plats.hours.label') ?>><?= dr_t('pages.pa-plats.hours.label') ?> →</a><?php endif; ?>
         <?php require __DIR__ . '/hours-exc.php'; ?>
       </div>
       <div class="foot-utm">
@@ -56,17 +55,23 @@ $utmarkelser = [
       </div>
     </div>
     <?php // Alla sidor i grupper (footer.groups, tools/arkiv/ombyggnad-in.php). Rader utan label visar sidans titel; sidor som
-          // inte finns hoppas över. I mobilen fälls grupperna ihop (site.js); utan skript är allt utfällt. ?>
+          // inte finns hoppas över. I mobilen fälls grupperna ihop (site.js); utan skript är allt utfällt.
+          // Kortare sidfot (2026-12-08): högst sju rader per grupp, en rad med "mer": true är länken till översikten (Alla
+          // aktiviteter →). De två sista grupperna delar en kolumn när de tillsammans har högst sex rader. ?>
     <nav class="foot-grupper" aria-label="<?= h($F['alla']) ?>">
-      <?php foreach ((array)dr_get('footer.groups') as $g => $grupp): ?>
+      <?php $fGrupper = array_values((array)dr_get('footer.groups')); $fN = count($fGrupper);
+        $fIhop = $fN >= 2 && count((array)($fGrupper[$fN - 1]['items'] ?? [])) + count((array)($fGrupper[$fN - 2]['items'] ?? [])) <= 6; ?>
+      <?php foreach ($fGrupper as $g => $grupp): ?>
+      <?php if ($fIhop && $g === $fN - 2): ?><div class="foot-kolumn"><?php endif; ?>
       <section class="foot-grupp">
         <h2 class="foot-rubrik"><button type="button" aria-expanded="true" aria-controls="fg-<?= $g ?>"><span<?= dr_attr("footer.groups.$g.title") ?>><?= dr_t("footer.groups.$g.title") ?></span></button></h2>
         <ul id="fg-<?= $g ?>">
           <?php foreach ((array)($grupp['items'] ?? []) as $r => $it): $p = (string)($it['page'] ?? ''); if (!in_array($p, dr_pages(), true)) continue; ?>
-          <li><a href="<?= h(dr_url($p)) ?>"><?php if (isset($it['label'])): ?><span<?= dr_attr("footer.groups.$g.items.$r.label") ?>><?= dr_t("footer.groups.$g.items.$r.label") ?></span><?php else: ?><?= dr_t("pages.$p.title") ?><?php endif; ?></a></li>
+          <li<?= !empty($it['mer']) ? ' class="foot-mer-rad"' : '' ?>><a href="<?= h(dr_url($p)) ?>"><?php if (isset($it['label'])): ?><span<?= dr_attr("footer.groups.$g.items.$r.label") ?>><?= dr_t("footer.groups.$g.items.$r.label") ?></span><?php else: ?><?= dr_t("pages.$p.title") ?><?php endif; ?><?= !empty($it['mer']) ? ' →' : '' ?></a></li>
           <?php endforeach; ?>
         </ul>
       </section>
+      <?php if ($fIhop && $g === $fN - 1): ?></div><?php endif; ?>
       <?php endforeach; ?>
     </nav>
     <div class="bottom">

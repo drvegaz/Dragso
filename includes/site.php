@@ -179,6 +179,7 @@ function dr_head(string $titlePath, string $summaryPath, ?string $titleText = nu
   ?>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#035a92"><?php /* mobilens adressfält i menyns färg (2026-12-08) */ ?>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="<?= h(dr_asset('/assets/img/ikon.svg')) ?>" type="image/svg+xml">
 <link rel="apple-touch-icon" href="<?= h(dr_asset('/assets/img/ikon-180.png')) ?>">

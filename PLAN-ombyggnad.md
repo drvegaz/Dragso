@@ -849,3 +849,10 @@ pekas om. Efteråt: `tools/flyttlista.py --fran-json` (KEEP/QR/ERSATT), `tools/o
   0 fel, inga nya svar på /flytt sedan 2026-12-05.
 - 2026-12-08: cms-core 1.34.1: Banners visar inte längre alla sidfiler under varje banner (Mattias: för mycket text); sidorna
   finns i listan under fältet Länk. Testsidan.
+- 2026-12-08: Nya färger och kortare sidfot (Andreas och Mattias ogillade menyns blå; skissen
+  https://claude.ai/artifact/NnwUHhJiFZEfRLTfNRoaWv, förslag A + sidfot 1–3). Menyn #035a92 i båda lägena med normal vikt,
+  sidfoten #06243b, faktarutorna följer menyn (`--fakta-bg`), theme-color. Sidfoten: kontakt med sociala ikoner, kompakt
+  "Öppet i dag" med länk till alla öppettider, utmärkelserna 112 px (64 i mobil), högst sju länkar per grupp: Bo hos oss utan
+  de enskilda stugorna och Obokningsbara platser, Upplev med "Alla aktiviteter →" sist (`mer: true`), På plats utan Städning
+  (sidorna finns kvar). Innehållet ändrat med `tools/arkiv/sidfot-kortare.php` (översättningarna flyttade), kontrollerat och
+  uppladdat. Sidfoten 1006 → 673 px på dator, 1248 → 959 px i mobil. Testsidan; följer med i bytet om inget ändras.
