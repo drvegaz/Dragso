@@ -42,8 +42,8 @@ den efter varje arbetspass. Den här filen beskriver hur sajten fungerar och reg
 - Kräver PHP 8.1+; lokalt och Strato kör PHP 8.5.
 - Ladda upp koden: `powershell -File tools\deploy.ps1 -Mal strato` (förhandsvisning), med `-Skarpt` på riktigt. Bara nya och
   ändrade filer, inget tas bort. Laddar aldrig upp `data/`, `uploads/`, `cms/storage/`, `cms/site/config.php`, `tools/`,
-  `design/`, `*.md`. Målet `onecom` saknar Remote tills bytet (webroten `/customers/3/f/9/dragso.se/httpd.www`, sessionen
-  `dragso.se@ssh.dragso.se`, SFTP utan skal).
+  `design/`, `*.md`. Målet `onecom` (webroten `/customers/3/f/9/dragso.se/httpd.www`, sessionen `dragso.se@ssh.dragso.se`,
+  SFTP utan skal) laddar aldrig upp testsidans filer (flytt, karta-labb, offert). Bytet: `-Mal onecom -Bytet` (Fas 6 steg 5).
 - Kontrollera i webbläsare med Python Playwright (`channel='chrome'` eller `'msedge'`), dator och mobil, ljust och mörkt.
 - Backup av gamla dragso.se (filer + databas, 2026-12-04): `C:\Web\Dragsö-backup\2026-12-04\` (utanför git, innehåller
   wp-config.php med lösenord).
@@ -116,7 +116,8 @@ PHP-sidor som ritas på servern, en fil per sida, egna adresser per sida och spr
 - **Hitta på området** (`/omradeskarta`, för den som är på plats): sökfält (platsnummer eller ord), filter, lista, Zoner.
   `/plats/612` och `?plats=612` visar platsen. Kartan, punkterna och platsnumren ligger i site.json → `karta` (modulen karta,
   `dr_karta()`). Platser som saknas i bokningen placeras för hand (modulen visar dem under Saknas på kartan).
-- `/karta-labb` (animationer, liv på ön) stannar på testsidan och följer inte med vid bytet.
+- `/karta-labb` (animationer, liv på ön) stannar på testsidan och följer inte med vid bytet (404 på skarpa).
+- **3D-kartan** (`assets/karta3d/`, `includes/karta3d.php`, `api/karta3d.php`, fliken på Upplev) följer med vid bytet.
 
 ### Övrigt
 

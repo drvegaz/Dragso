@@ -173,7 +173,8 @@ function dr_head(string $titlePath, string $summaryPath, ?string $titleText = nu
   $summary = $summaryText ?? (string)dr_get($summaryPath);
   $name = (string)dr_get('contact.name');
   $seo = $seoPath !== null && is_string(dr_get($seoPath)) ? trim((string)dr_get($seoPath)) : null;
-  $full = $seo !== null && $seo !== '' ? $seo : (str_contains($title, 'Dragsö') ? $title : "$title – $name");
+  // Sajtens namn efter titeln, utom när titeln redan nämner Dragsö som eget ord ("Dragsöstugan" får namnet, 2026-12-08).
+  $full = $seo !== null && $seo !== '' ? $seo : (preg_match('/(?<!\p{L})Dragsö(?!\p{L})/u', $title) ? $title : "$title – $name");
   $canonical = rtrim(config()['site_url'], '/') . cms_url();
   ?>
 <meta charset="utf-8">

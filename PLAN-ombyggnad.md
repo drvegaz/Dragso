@@ -205,7 +205,7 @@ till one.com i stället för att skripten körs om på gamla innehållet. Alla r
    - `data/` (site*.json, site*.js, languages.*, sidor.json)
    - `cms/storage/`: `i18n/`, `bilder.json`, `nytt.json`, `history/` (CMS:ets versioner) och `users.json` (följer med som den är:
      kontona mattias och andreas, samma lösenord som på testsidan)
-     och `karta3d.json` + `karta3d-historik.json` (3D-kartan, om testet blir kvar)
+     och `karta3d.json` + `karta3d-historik.json` (3D-kartan följer med, inte längre ett test, Mattias 2026-12-08)
    - `uploads/` (bilder Andreas laddat upp i CMS:et)
    - **Inte:** `cms/storage/flytt/`, `sok/`, `lediga/` (cache), `statistik/` (testsidans besök), `formular/` (testinskick),
      `thumbs/`, `login-attempts.json`, `formular-nyckel.txt`, låsfiler.
@@ -214,11 +214,16 @@ till one.com i stället för att skripten körs om på gamla innehållet. Alla r
    modulerna program, tidtabeller, aktiviteter, platsstorlekar, grupper.php, block_lists, image_lists), men `site_url`
    `https://www.dragso.se` (då försvinner noindex och testsidans funktioner av sig själva, `dr_is_live()`), riktig SMTP och
    **utan `mail_redirect`**.
-5. **Kod till one.com:** `tools/deploy.ps1 -Mal onecom` (Remote `/customers/3/f/9/dragso.se/httpd.www`, sessionen
-   `dragso.se@ssh.dragso.se`). deploy.ps1 behöver ändras så att bytet laddar upp kopian från punkt 2–4 i stället för de lokala
-   filerna (`-ForstaGangen` tar i dag lokala data/site.json och cms/storage/i18n/). Förhandsvisa först, fråga Mattias.
-6. **Inte med till skarpa:** `assets/css/teman.css`, `assets/js/teman.js` (flytta den valda färgen till `:root` i site.css först),
-   `karta-labb.php`, `flytt.php`, `api/flytt.php`, `includes/flytt-*`, `flyttlista.html`. Lägg dem i deploy.ps1:s undantag för onecom.
+5. **Kod och innehåll till one.com:** `powershell -File tools\deploy.ps1 -Mal onecom -Bytet` (förhandsvisning), sedan med
+   `-Skarpt` efter Mattias ja. Klart 2026-12-08: skriptet gör punkt 2–4 själv (hämtar testsidan till `C:\Web\Dragsö-bytet\<tid>\`,
+   döljer tyskan i kopian) och laddar upp koden, kopian och `config.server.php` som `cms/site/config.php`. Vägrar om
+   `data/site.json` redan finns på one.com (utom `-SkrivOver`). Provkört 2026-12-08 fram till inloggningen på one.com:
+   **den sparade WinSCP-sessionen `dragso.se@ssh.dragso.se` nekas (lösenordet), Mattias rättar det före bytet.**
+   config.server.php gjord om från testsidans config 2026-12-08 (site_url www.dragso.se, SMTP send.one.com:587 med
+   noreply@dragso.se; **lösenordet fylls i av Mattias**, i filen före uppladdningen eller på servern efteråt).
+   Kolla PHP-versionen hos one.com (8.1+ krävs; Mattias väljer senaste).
+6. **Inte med till skarpa:** `karta-labb.php`, `flytt.php`, `api/flytt.php`, `includes/flytt-*`, `offert.php`, `flyttlista.html`:
+   undantagna i deploy.ps1 för onecom (2026-12-08), och svarar 404 när site_url är www.dragso.se. (teman.css/teman.js redan borta.)
 7. **Gamla WordPress:** flytta koden utom räckhåll från webben, behåll `/wp-content/uploads` som statiska filer (skript avstängda).
    Backup finns i `C:\Web\Dragsö-backup\2026-12-04\`.
 8. **Efter:** `python tools/omdirigeringar.py --bas https://www.dragso.se` (202 gamla adresser), `python tools/dragsocamping.py
@@ -249,11 +254,9 @@ Läs båda innan listan ändras. /flytt visar samma läge (2026-12-05 kväll: 34
 - dragsocamping.com: Andreas pekar om domänen i one.com:s kontrollpanel när bytet är gjort (Mattias 2026-12-05).
 
 **Förberedelser (Claude, när Mattias säger till):**
-- Fas 6 steg 4–6: config.server.php, deploy.ps1 för one.com (kopian från testsidan, undantagen för testsidans filer).
-- Färgen: Dragsöblå är vald, flytta värdena till `:root` i site.css och ta bort `teman.css`/`teman.js`.
-- Kör `tools/flyttlista.py` igen (siffrorna på /flytt är från 2026-12-02: 196 av 201 bilder, 81 av 82 sidor).
-- Småsaker: Dragsöstugans Google-titel saknar sajtens namn; beskrivningen på Städning är för kort (49 tecken), Felanmälan och
-  engelska/tyska Skattjakt lite för långa (171–182).
+- (Klart 2026-12-08: Fas 6 steg 4–6, config.server.php och deploy.ps1 -Bytet; färgen; Dragsöstugans Google-titel.)
+- **Bytesdagen 2026-12-09:** kör `tools/flyttlista.py` först (Mattias: i morgon; siffrorna på /flytt är från 2026-12-02).
+- Småsaker kvar: Felanmälans beskrivning lite lång (171 tecken).
 
 **Vid och efter bytet:** Fas 6 steg 7–9 (WordPress utom räckhåll, omdirigeringar, dragsocamping.com, formulären, Search Console,
 säkerhetskopia).
@@ -833,3 +836,12 @@ pekas om. Efteråt: `tools/flyttlista.py --fran-json` (KEEP/QR/ERSATT), `tools/o
   två klot av ringar och hänglås, efter foto) står i stället för Utsiktstornet, lite inåt land från klippkanten, och finns i
   Bygg → Lek och aktiviteter. Inget utsiktstorn var utplacerat i det sparade innehållet. Provat på testsidan, dator och
   mobil, inga konsolfel; sök "kärlek" hittar det, "utsikt"/"torn" ger inga träffar.
+- 2026-12-08: Inför bytet (Mattias: driftsättning 2026-12-09). config.server.php gjord om från testsidans config (den var från
+  2026-12-06: modules, editable_keys, block_lists skilde, page_keys och block_hide saknades, site_url var testsidans):
+  site_url https://www.dragso.se, SMTP send.one.com:587, noreply@dragso.se, lösenordet tomt. deploy.ps1: `-Bytet` (Fas 6
+  steg 5), onecom-målet ifyllt (sessionen dragso.se@ssh.dragso.se, nekas just nu), testfilerna undantagna för onecom, `*.orig`
+  undantaget. Spärr: flytt.php/api/flytt.php (i flytt-access.php) och karta-labb.php svarar 404 på skarpa (provat lokalt med
+  site_url www: 404 för flytt, api/flytt.php, karta-labb, offert; ingen noindex). Google-titeln: sajtens namn läggs till utom
+  när "Dragsö" står som eget ord (Dragsöstugan fick namnet). 3D-kartan är inte längre ett test (Mattias), kommentarerna ändrade.
+  Kontrollerat: alla PHP-filer utan syntaxfel, inget som kräver nyare PHP än 8.1, omdirigeringarna mot testsidan 206 adresser
+  0 fel, inga nya svar på /flytt sedan 2026-12-05.

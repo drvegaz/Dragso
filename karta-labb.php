@@ -6,6 +6,7 @@
 declare(strict_types=1);
 if (!defined('CMS_PAGE')) define('CMS_PAGE', 'karta-labb');
 require __DIR__ . '/includes/site.php';
+if (dr_is_live()) { http_response_code(404); exit('Sidan finns inte.'); }   // bara testsidan (2026-12-08)
 $p = 'pages.omradeskarta';
 $sprak = require __DIR__ . '/includes/karta-sprak.php';
 $T = $sprak[cms_lang()] ?? $sprak['en'];

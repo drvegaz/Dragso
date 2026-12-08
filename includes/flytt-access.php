@@ -5,6 +5,14 @@
 //   Ny nyckel: python tools/flytt-nyckel.py "Namn"   (skriver ut länken och raden till nycklar.json)
 declare(strict_types=1);
 
+// Spärr (2026-12-08, inför bytet): på den skarpa sajten (site_url https://www.dragso.se) svarar både flytt.php och
+// api/flytt.php 404, också om filerna skulle hamna där av misstag (deploy.ps1 laddar inte upp dem till one.com).
+if (PHP_SAPI !== 'cli') {
+  $flyttCfg = @include __DIR__ . '/../cms/site/config.php';
+  if (is_array($flyttCfg) && rtrim((string)($flyttCfg['site_url'] ?? ''), '/') === 'https://www.dragso.se') { http_response_code(404); exit('Sidan finns inte.'); }
+  unset($flyttCfg);
+}
+
 const FLYTT_DIR = __DIR__ . '/../cms/storage/flytt';
 // Mattias 2026-12-04: sidan behöver inte vara skyddad. Utan nyckel får man se den och svara, och svaret sparas som
 // Andreas. En personlig länk fungerar som förut (då står ditt namn vid svaret). Sätt false för att kräva länken igen.

@@ -1,5 +1,5 @@
 <?php
-// Områdeskartan i 3D (TEST 2026-12-05, se includes/karta3d.php): spara utkast, publicera och tidigare versioner.
+// Områdeskartan i 3D (se includes/karta3d.php): spara utkast, publicera och tidigare versioner.
 //   POST JSON {"lagen": {grupp: {x, z, r, y?}}, "tillagg": {…}, "status": "utkast" | "publicerad"} med rubriken X-CSRF-Token
 //     → {"ok": true, "tid": "…"}. Utkast rör inte det publicerade; publicera ersätter det och tar bort utkastet.
 //   GET ?historik=1 → {"versioner": [{id, tid, status, av}]} (nyast först), GET ?version=<id> → {"lagen", "tillagg"}.
