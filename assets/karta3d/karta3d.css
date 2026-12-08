@@ -274,6 +274,14 @@ html.k3d-las .k3d-flik { visibility: hidden; }
   .k3d-tips { transition: none; }
 }
 
-/* Knappen Platsnummer bland snabbvalen (lokalt tillägg 2026-12-08) */
-.k3d-vyer button[aria-pressed="true"] { background: #035a92; color: #fff; box-shadow: 0 3px 0 #02416b; }
-.k3d-vyer button[aria-pressed="true"]:hover { background: #024a7a; }
+/* Switchen Platsnummer bredvid Översikt (lokalt tillägg 2026-12-08) */
+.k3d-vyer .k3d-pn-knapp { display: inline-flex; align-items: center; gap: 10px; padding: 0 16px 0 12px; }
+.k3d-pn-spar { position: relative; flex: none; width: 36px; height: 22px; border-radius: 999px; background: #b9c9d6; transition: background .15s ease; }
+.k3d-pn-spar::after {
+  content: ''; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%;
+  background: #fff; box-shadow: 0 1px 3px rgba(1, 36, 61, .35); transition: transform .15s ease;
+}
+.k3d-pn-knapp[aria-checked="true"] .k3d-pn-spar { background: #035a92; }
+.k3d-pn-knapp[aria-checked="true"] .k3d-pn-spar::after { transform: translateX(14px); }
+.k3d-pn-knapp:focus-visible { outline: 3px solid var(--k3d-fokus); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .k3d-pn-spar, .k3d-pn-spar::after { transition: none; } }

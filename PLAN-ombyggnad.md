@@ -795,3 +795,7 @@ pekas om. Efteråt: `tools/flyttlista.py --fran-json` (KEEP/QR/ERSATT), `tools/o
   webbläsaren, bara rutan runt platserna (4096 px, 3072 på pekskärm), lagd över marken ovanpå husen men under symbolerna och
   ringen. Ingen bildfil: följer modulen karta. Valet sparas i webbläsaren (`k3d-platsnummer`). Zonfärgerna (`farg`) skickas
   från includes/karta3d.php. Provat lokalt och på testsidan, dator och mobil. Träden kan skymma enstaka nummer.
+- 2026-12-08: 3D-kartan: platsnumren tänds av sig själva när man söker fram en plats eller öppnar en direktlänk till en
+  (Mattias), och ligger kvar tills man trycker på Platsnummer. Sparas inte; det sparade valet ändras bara med knappen.
+- 2026-12-08: 3D-kartan: Platsnummer är en switch (role=switch, aria-checked) och av snabbvalen ligger bara Översikt kvar
+  över kartan (Stranden, Lekplatsen, Bryggan tas bort av det lokala tillägget i karta3d.js) (Mattias). Provat på testsidan.

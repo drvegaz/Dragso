@@ -2787,16 +2787,18 @@
       return { typ: 'plats', nr: a[0], slug: 'plats-' + slug(a[0]), namn: namn, x: a[1], z: a[2], pool: po, nyckel: norm(a[0] + ' ' + namn + ' ' + (PORD[typ] || '') + ' ' + (po.namn || '')) };
     }).filter(Boolean);
   }
-  // knappen Platsnummer bland snabbvalen: lagret av och på, valet sparas i webbläsaren
+  // snabbvalen: bara Översikt ligger kvar över kartan (Mattias 2026-12-08)
+  panel.querySelectorAll('.k3d-vyer [data-vy]:not([data-vy="hem"])').forEach(function (b) { b.remove(); });
+  // switchen Platsnummer bredvid Översikt: lagret av och på, valet sparas i webbläsaren
   var PNKEY = 'k3d-platsnummer', pnPa = false;
   try { pnPa = window.localStorage.getItem(PNKEY) === '1'; } catch (e) {}
   var pnKnapp = null;
   if (PLATSER.length) {
-    pnKnapp = el('button', 'k3d-pn-knapp', { sv: 'Platsnummer', en: 'Pitch numbers', de: 'Platznummern' }[SPRAK]);
-    pnKnapp.type = 'button'; pnKnapp.setAttribute('aria-pressed', pnPa ? 'true' : 'false');
+    pnKnapp = el('button', 'k3d-pn-knapp', '<span class="k3d-pn-spar" aria-hidden="true"></span><span>' + { sv: 'Platsnummer', en: 'Pitch numbers', de: 'Platznummern' }[SPRAK] + '</span>');
+    pnKnapp.type = 'button'; pnKnapp.setAttribute('role', 'switch'); pnKnapp.setAttribute('aria-checked', pnPa ? 'true' : 'false');
     panel.querySelector('.k3d-vyer').appendChild(pnKnapp);
     pnKnapp.addEventListener('click', function (e) {
-      e.stopPropagation(); pnPa = !pnPa; pnKnapp.setAttribute('aria-pressed', pnPa ? 'true' : 'false');
+      e.stopPropagation(); pnPa = !pnPa; pnKnapp.setAttribute('aria-checked', pnPa ? 'true' : 'false');
       try { window.localStorage.setItem(PNKEY, pnPa ? '1' : '0'); } catch (x) {}
       pnVisa();
     });
@@ -2851,7 +2853,7 @@
   function gaTill(r) {
     if (!r) return;
     if (r.typ === 'poi') { if (tillstand.val === r.id) satt({ val: '' }); satt({ val: r.id, kat: 'alla' }); }
-    else { satt({ val: '' }); egenSlug = r.slug; if (komp && r.x != null) { komp._senast = ''; komp.flyg(r.x, r.z, r.typ === 'plats' ? 40 : 55); } if (r.typ === 'plats') { valdPlats = r; rita(); } }
+    else { satt({ val: '' }); egenSlug = r.slug; if (komp && r.x != null) { komp._senast = ''; komp.flyg(r.x, r.z, r.typ === 'plats' ? 40 : 55); } if (r.typ === 'plats') { valdPlats = r; rita(); if (pnKnapp && !pnPa) { pnPa = true; pnKnapp.setAttribute('aria-checked', 'true'); pnVisa(); } } }   // numren tänds vid sökt plats (sparas inte; Mattias 2026-12-08)
     if (komp && r.x != null && komp.markera) komp.markera(r.x, r.z);
     synkaHash();
   }
