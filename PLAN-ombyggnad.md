@@ -829,3 +829,7 @@ pekas om. Efteråt: `tools/flyttlista.py --fran-json` (KEEP/QR/ERSATT), `tools/o
   Frågorna (`details.fraga`) har id av frågans text (`dr_fraga_id()` i `includes/site/text.php`, samma i sökindexet), och
   site.js öppnar en details som adressens # pekar på; är man redan på sidan stängs sökrutan. Kontrollerat: alla 28 frågor i
   testsidans träffar (sv/en) hittar sitt id. Uppladdat till testsidan.
+- 2026-12-08: 3D-kartan version 30 (bara karta3d.js, diff mot v29 som patch; de lokala tilläggen kvar): Kärleksträdet (kedjor,
+  två klot av ringar och hänglås, efter foto) står i stället för Utsiktstornet, lite inåt land från klippkanten, och finns i
+  Bygg → Lek och aktiviteter. Inget utsiktstorn var utplacerat i det sparade innehållet. Provat på testsidan, dator och
+  mobil, inga konsolfel; sök "kärlek" hittar det, "utsikt"/"torn" ger inga träffar.

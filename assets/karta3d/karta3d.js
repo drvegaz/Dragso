@@ -531,7 +531,7 @@
     const tx = 177, tz = 17, ty = H(tx, tz);
     [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => { const ben = new T.Mesh(new T.CylinderGeometry(0.12, 0.12, 9, 5), M('#3a3f45')); ben.position.set(tx + a * 0.9, ty + 4.5, tz + b * 0.9); ben.rotation.z = -a * 0.08; ben.rotation.x = b * 0.08; ben.castShadow = true; sc.add(ben); });
     lada(tx, tz, 2.4, 2.4, 0.8, '#5a6168').position.y = ty + 9.2;
-    samla('torn', 'Utsiktstornet', 177, 17, [], s0);
+    samla('torn', 'Kärleksträdet', 178.4, 19.3, [], s0); // inåt land från klippkanten där tornet stod (177, 17)
     // trollet
     s0 = N0();
     const trY = H(185, 47);
@@ -801,6 +801,25 @@
         const korg = new T.Group(); korg.position.set(7.0, 0, -3.0); g.add(korg); cyl(korg, 0.08, 0.08, 3.0, '#40464d', 0, 1.5, 0, 6); box(korg, 0.07, 0.85, 1.2, '#ffffff', -0.15, 2.85, 0); const kr = new T.Mesh(new T.TorusGeometry(0.24, 0.035, 4, 12), MT('#e8463a')); kr.rotation.x = Math.PI / 2; kr.position.set(-0.43, 2.55, 0); korg.add(kr);
         mk(g, new T.IcosahedronGeometry(0.14, 1), '#ffffff', 1.2, 0.3, 0.6);
         return g; };
+      // kärleksträdet: järnstång av kedjor med två klot av ringar, fullt med hänglås (efter foto från platsen)
+      R.karlekstrad = () => { const g = new T.Group(), JARN = new T.MeshStandardMaterial({ color: '#2b2622', roughness: 0.55, metalness: 0.5 });
+        const hall = mk(g, new T.DodecahedronGeometry(1, 0), '#8c877d', 0, -0.05, 0); hall.scale.set(1.5, 0.2, 1.15); hall.position.y = -0.08; hall.material.flatShading = true; // granithällen
+        box(g, 0.42, 0.04, 0.34, JARN, 0, 0.17, 0);
+        [[0.045, 0], [-0.03, 0.04], [-0.03, -0.04]].forEach(([x, z]) => mk(g, new T.CylinderGeometry(0.035, 0.035, 3.0, 5), JARN, x, 1.68, z)); // tre kedjor bredvid varandra
+        const lasP = []; // var låsen hänger: [x, y, z]
+        const ring = (r, x, y, z, rx, ry, n) => { const t = new T.Mesh(new T.TorusGeometry(r, 0.016, 3, 26), JARN); t.position.set(x, y, z); t.rotation.set(rx, ry, 0); t.castShadow = true; g.add(t); t.updateMatrix();
+          for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2 + (rx + ry) * 0.7, v = new T.Vector3(Math.cos(a) * r, Math.sin(a) * r, 0).applyMatrix4(t.matrix); lasP.push([v.x, v.y - 0.045, v.z]); } };
+        const klot = (y, r) => { [0, Math.PI / 3, Math.PI * 2 / 3].forEach((ry) => ring(r, 0, y, 0, 0, ry, 16)); ring(r, 0, y, 0, Math.PI / 2, 0, 36); ring(r * 0.72, 0, y + r * 0.69, 0, Math.PI / 2, 0, 12); ring(r * 0.72, 0, y - r * 0.69, 0, Math.PI / 2, 0, 12); };
+        klot(1.45, 0.55); klot(2.5, 0.52);
+        ring(0.18, 0, 3.2, 0, 0, 0, 6);
+        for (let i = 0; i < 70; i++) { const y = 0.3 + (i / 70) * 2.9, a = i * 2.4; lasP.push([Math.cos(a) * 0.08, y, Math.sin(a) * 0.08]); } // lås längs kedjorna
+        for (let i = 0; i < 26; i++) { const a = i * 2.4, y = 3.28 + (i % 6) * 0.05; lasP.push([Math.cos(a) * 0.09, y, Math.sin(a) * 0.09]); } // klungan i toppen
+        box(g, 0.34, 0.2, 0.02, '#1c1f24', 0, 1.42, 0.07); // skylten
+        const lasGeo = new T.BoxGeometry(0.06, 0.07, 0.025); lasGeo.translate(0, -0.02, 0);
+        const im = new T.InstancedMesh(lasGeo, new T.MeshStandardMaterial({ roughness: 0.45, metalness: 0.25 }), lasP.length), o = new T.Object3D(), FARG = ['#d4ad52', '#e3c26a', '#bf9440', '#a89a74', '#c9ccd0', '#d4ad52', '#e3c26a', '#e66a98', '#cf4a3c', '#4a7fc6', '#cfa64c', '#b3b8bd'], fc = new T.Color();
+        lasP.forEach(([x, y, z], i) => { o.position.set(x, y, z); o.rotation.set(0, Math.atan2(x, z) + Math.sin(i * 7.1) * 0.5, Math.sin(i * 3.3) * 0.25); o.updateMatrix(); im.setMatrixAt(i, o.matrix); im.setColorAt(i, fc.set(FARG[(i * 7) % FARG.length])); });
+        im.castShadow = true; g.add(im);
+        return g; };
       R.utsiktstorn = () => { const g = new T.Group(); const H = 8.5, tr = '#8a6c47';
         [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => { const ben = box(g, 0.22, H + 0.4, 0.22, tr, a * 1.05, H / 2, b * 1.05); ben.rotation.z = -a * 0.06; ben.rotation.x = b * 0.06; });
         for (let y = 1.6; y < H; y += 2.2) { const k = 1.05 - y * 0.012 - 0.0; [[0, 1], [0, -1]].forEach(([, b]) => box(g, 2.2, 0.1, 0.1, tr, 0, y, b * k)); [1, -1].forEach((a) => box(g, 0.1, 0.1, 2.2, tr, a * k, y, 0)); }
@@ -966,13 +985,13 @@
         return g; };
       return R;
     })();
-    const RNAMN = { reception: 'Receptionen', kiosk: 'Kiosk', servicehus1: 'Servicehus med altan', servicehusC: 'Servicehus C', bodilshus: 'Bodils hus', fyrbadd: 'Stuga fyrbädd', infartstuga: 'Stuga vid infarten', infartstuga2: 'Stor stuga vid infarten', rovfaglarna: 'Stuga Rovfåglarna', minigolf: 'Minigolf', lekplats: 'Lekplats med torn', lekplats2: 'Lekplats i trä', dansbana: 'Dansbana', bubbelpool: 'Bubbelpool', troll: 'Trollen', talt1: 'Tält, grönt', talt2: 'Tält, turkos', talt3: 'Tält, orange', kanot: 'Kanot', talt: 'Tält', fotboll: 'Fotbollsplan', utsiktstorn: 'Utsiktstorn', bastuflotte: 'Bastuflotte', kajakstall: 'Kajakställ', skargardsbat: 'Skärgårdsbåt', beachlounge: 'Beach lounge' };
+    const RNAMN = { reception: 'Receptionen', kiosk: 'Kiosk', servicehus1: 'Servicehus med altan', servicehusC: 'Servicehus C', bodilshus: 'Bodils hus', fyrbadd: 'Stuga fyrbädd', infartstuga: 'Stuga vid infarten', infartstuga2: 'Stor stuga vid infarten', rovfaglarna: 'Stuga Rovfåglarna', minigolf: 'Minigolf', lekplats: 'Lekplats med torn', lekplats2: 'Lekplats i trä', dansbana: 'Dansbana', bubbelpool: 'Bubbelpool', troll: 'Trollen', talt1: 'Tält, grönt', talt2: 'Tält, turkos', talt3: 'Tält, orange', kanot: 'Kanot', talt: 'Tält', fotboll: 'Fotbollsplan', utsiktstorn: 'Utsiktstorn', karlekstrad: 'Kärleksträd', bastuflotte: 'Bastuflotte', kajakstall: 'Kajakställ', skargardsbat: 'Skärgårdsbåt', beachlounge: 'Beach lounge' };
     // äldre föremål från de omgjorda filerna (m:<id>) ritas nu med de egna modellerna
     const MGAMMAL = { servicehus_c: 'servicehusC', bodils_hus: 'bodilshus', bil_gra: 'bil', stuga_fyrbadd: 'fyrbadd', stuga_infart: 'infartstuga', stuga_infart2: 'infartstuga2', stuga_rovfaglarna: 'rovfaglarna' };
     // ---- prototypens byggnader: service tas bort, bad och aktivitet byts mot de egna modellerna ----
     ['restaurang', 'centrala', 'vastra', 'ostra', 'reception', 'tomningv', 'tomningo', 'ladda', 'bryggan', 'pentre', 'pvastra', 'ptalt'].forEach((gid) => { if (REG[gid]) { sc.remove(REG[gid].g); delete REG[gid]; } });
     const BASANIM = [];
-    const BYT = { minigolf: ['minigolf', 0], lekplatsen: ['lekplats', 0.25], lekostra: ['lekplats2', 0.5], jacuzzi: ['bubbelpool', 0], troll: ['troll', -0.6], fotboll: ['fotboll', 0.15], torn: ['utsiktstorn', 0], bastuflotte: ['bastuflotte', 0], baten: ['skargardsbat', Math.PI / 2, 0.15] };
+    const BYT = { minigolf: ['minigolf', 0], lekplatsen: ['lekplats', 0.25], lekostra: ['lekplats2', 0.5], jacuzzi: ['bubbelpool', 0], troll: ['troll', -0.6], fotboll: ['fotboll', 0.15], torn: ['karlekstrad', 0], bastuflotte: ['bastuflotte', 0], baten: ['skargardsbat', Math.PI / 2, 0.15] };
     Object.keys(BYT).forEach((gid) => { const R = REG[gid]; if (!R) return; R.g.children.slice().forEach((c) => R.g.remove(c)); const m = RITAT[BYT[gid][0]]({ v: 0 }); m.position.y = BYT[gid][2] !== undefined ? BYT[gid][2] : R.vatten ? 0.42 : R.y0; m.rotation.y = BYT[gid][1]; R.g.add(m); R.alltidDolj = true; m.traverse((o) => { if (o.userData.anim) BASANIM.push(o); }); });
     // nya byggnader för platser som saknade en
     const nyGrupp = (id, namn, cx, cz, poi, typ, ry, sk) => { const g = new T.Group(); g.position.set(cx, 0, cz); const y0 = H(cx, cz), m = RITAT[typ]({ v: 0 }); m.position.y = y0; m.rotation.y = ry || 0; if (sk) m.scale.setScalar(sk); g.add(m); sc.add(g); m.traverse((o) => { if (o.userData.anim) BASANIM.push(o); }); REG[id] = { g, namn, poi, cx, cz, y0, vatten: false, alltidDolj: true }; };
@@ -1658,7 +1677,7 @@
     const BYGG = [
       ['Stugor', [['stuga_s', 'Liten stuga'], ['stuga_m', 'Mellanstuga'], ['stuga_l', 'Stor stuga'], ['fyrbadd', 'Stuga fyrbädd'], ['infartstuga', 'Stuga vid infarten'], ['infartstuga2', 'Stor stuga vid infarten'], ['rovfaglarna', 'Stuga Rovfåglarna']]],
       ['Byggnader', [['reception', 'Receptionen'], ['kiosk', 'Kiosk'], ['servicehus1', 'Servicehus med altan'], ['servicehusC', 'Servicehus C'], ['bodilshus', 'Bodils hus'], ['servicehus', 'Servicehus'], ['servicehusS', 'Litet servicehus'], ['bastu', 'Bastu'], ['grillkata', 'Grillkåta'], ['sopor', 'Sopstation']]],
-      ['Lek och aktiviteter', [['lekplats', 'Lekplats med torn'], ['lekplats2', 'Lekplats i trä'], ['minigolf', 'Minigolf'], ['dansbana', 'Dansbana'], ['bubbelpool', 'Bubbelpool'], ['troll', 'Trollen'], ['beachlounge', 'Beach lounge'], ['fotboll', 'Fotbollsplan'], ['utsiktstorn', 'Utsiktstorn'], ['kajakstall', 'Kajakställ'], ['gunga', 'Gunga']]],
+      ['Lek och aktiviteter', [['lekplats', 'Lekplats med torn'], ['lekplats2', 'Lekplats i trä'], ['minigolf', 'Minigolf'], ['dansbana', 'Dansbana'], ['bubbelpool', 'Bubbelpool'], ['troll', 'Trollen'], ['beachlounge', 'Beach lounge'], ['fotboll', 'Fotbollsplan'], ['utsiktstorn', 'Utsiktstorn'], ['karlekstrad', 'Kärleksträd'], ['kajakstall', 'Kajakställ'], ['gunga', 'Gunga']]],
       ['Fordon och boende', [['husvagn', 'Husvagn'], ['husvagnF', 'Husvagn med förtält'], ['husbil', 'Husbil'], ['bil', 'Bil'], ['talt', 'Tält'], ['bat', 'Roddbåt']]],
       ['Möbler', [['bank', 'Bänk'], ['bord', 'Picknickbord'], ['grill', 'Grillplats'], ['parasoll', 'Parasoll'], ['cykel', 'Cykelställ']]],
       ['Jul', [['julgran', 'Julgran'], ['snogubbe', 'Snögubbe']]],
