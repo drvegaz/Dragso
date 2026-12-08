@@ -218,7 +218,9 @@ till one.com i stället för att skripten körs om på gamla innehållet. Alla r
    `-Skarpt` efter Mattias ja. Klart 2026-12-08: skriptet gör punkt 2–4 själv (hämtar testsidan till `C:\Web\Dragsö-bytet\<tid>\`,
    döljer tyskan i kopian) och laddar upp koden, kopian och `config.server.php` som `cms/site/config.php`. Vägrar om
    `data/site.json` redan finns på one.com (utom `-SkrivOver`). Provkört 2026-12-08 fram till inloggningen på one.com:
-   **den sparade WinSCP-sessionen `dragso.se@ssh.dragso.se` nekas (lösenordet), Mattias rättar det före bytet.**
+   sessionen `dragso.se@ssh.dragso.se` nekades först; Mattias rättade lösenordet samma kväll. Hela förhandsvisningen kördes
+   då utan fel: kod och innehåll är nya filer på one.com, bara `.htaccess`, `index.php` och `robots.txt` skrivs över (WordPress).
+   Testsidans filer kom inte med.
    config.server.php gjord om från testsidans config 2026-12-08 (site_url www.dragso.se, SMTP send.one.com:587 med
    noreply@dragso.se; **lösenordet fylls i av Mattias**, i filen före uppladdningen eller på servern efteråt).
    Kolla PHP-versionen hos one.com (8.1+ krävs; Mattias väljer senaste).
