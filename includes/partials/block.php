@@ -83,7 +83,7 @@ $rubrik = ($s['title'] ?? '') !== '' || ($edit && $typ !== 'fallbar');
   <?php elseif ($typ === 'fragor'): ?>
   <div class="fragor-block"<?= $rows('items') ?>>
     <?php foreach ((array)($s['items'] ?? []) as $j => $f): ?>
-    <details class="fallbar fraga"<?= $row($j) ?><?= $edit ? ' open' : '' ?>>
+    <details class="fallbar fraga" id="<?= h(dr_fraga_id((string)(dr_get("$s_.items.$j.q") ?? ''))) ?>"<?= $row($j) ?><?= $edit ? ' open' : '' ?>>
       <?= dr_text("$s_.items.$j.q", 'summary') ?>
       <div class="innehall"><?= dr_text("$s_.items.$j.a", 'p', '', true) ?></div>
     </details>

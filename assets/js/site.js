@@ -69,13 +69,26 @@
   });
 })();
 
-// En länk till en hopfälld ruta (<details id="…">, t.ex. /pa-plats#ankomst) öppnar den, också när adressen ändras på sidan.
+// En länk till en hopfälld ruta (<details id="…">, t.ex. /pa-plats#ankomst eller en fråga från sökningen, #fraga-…) öppnar
+// den, också när adressen ändras på sidan.
 (() => {
   const oppna = () => {
     const id = decodeURIComponent(location.hash.slice(1));
     const el = id && document.getElementById(id);
-    if (el && el.tagName === 'DETAILS' && !el.open) { el.open = true; el.scrollIntoView({ block: 'start' }); }
+    if (!el || el.tagName !== 'DETAILS') return;
+    el.open = true;
+    el.scrollIntoView({ block: 'start' });
+    // En fråga från sökningen (#fraga-…) markeras en kort stund, så att man ser vilken det var.
+    if (el.classList.contains('fraga')) { el.classList.remove('fraga-vald'); void el.offsetWidth; el.classList.add('fraga-vald'); }
   };
   oppna();
   window.addEventListener('hashchange', oppna);
+  // Bilder och annat som laddas efteråt kan flytta ned rutan: rulla dit igen när sidan är klar, om besökaren inte har rullat själv.
+  let rullat = false;
+  addEventListener('wheel', () => { rullat = true; }, { once: true, passive: true });
+  addEventListener('touchmove', () => { rullat = true; }, { once: true, passive: true });
+  addEventListener('load', () => {
+    const el = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (el && el.tagName === 'DETAILS' && !rullat) el.scrollIntoView({ block: 'start' });
+  });
 })();

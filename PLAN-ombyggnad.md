@@ -825,3 +825,7 @@ pekas om. Efteråt: `tools/flyttlista.py --fran-json` (KEEP/QR/ERSATT), `tools/o
   provat mot boka.dragso.se: alla stugor och Blå zon). `?alla` ger hela bokningen. Uppladdat till testsidan.
   Mattias: husbilsplatserna (Lila, Blå) och små tältplatser (Orange) fick egna rader; ingressen nämner boendet
   (`tools/arkiv/boka-ingress.php`, sv/en/de, på testsidan).
+- 2026-12-08: Sök på sajten: en fråga i träffarna länkar till just den frågan på sin sida, som öppnas och rullas fram (Mattias).
+  Frågorna (`details.fraga`) har id av frågans text (`dr_fraga_id()` i `includes/site/text.php`, samma i sökindexet), och
+  site.js öppnar en details som adressens # pekar på; är man redan på sidan stängs sökrutan. Kontrollerat: alla 28 frågor i
+  testsidans träffar (sv/en) hittar sitt id. Uppladdat till testsidan.

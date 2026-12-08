@@ -10,7 +10,7 @@ $fqEdit = isset($_GET['edit']);
   <?= dr_text("$fragorPath.title", 'h2', ' id="fragor-rubrik"') ?>
   <div class="fragor-block">
     <?php foreach ($fq['items'] as $j => $_): ?>
-    <details class="fallbar fraga"<?= $fqEdit ? ' open' : '' ?>>
+    <details class="fallbar fraga" id="<?= h(dr_fraga_id((string)($_['q'] ?? ''))) ?>"<?= $fqEdit ? ' open' : '' ?>>
       <?= dr_text("$fragorPath.items.$j.q", 'summary') ?>
       <div class="innehall"><?= dr_text("$fragorPath.items.$j.a", 'p', '', true) ?></div>
     </details>

@@ -49,7 +49,11 @@
       if (e.target === lager || e.target.closest('.sidsok-stang')) { stang(); return; }
       const f = e.target.closest('[data-forslag]');
       if (f) { input.value = f.dataset.forslag; input.focus(); sok(); return; }
-      if (e.target.closest('a')) spara(input.value.trim());
+      const a = e.target.closest('a');
+      if (!a) return;
+      spara(input.value.trim());
+      // En fråga på den här sidan (samma adress, bara #fraga-…): sidan laddas inte om, så rutan stängs här.
+      if (a.pathname === location.pathname && a.hash && !e.ctrlKey && !e.metaKey && !e.shiftKey) stang();
     });
     tom();
     requestAnimationFrame(() => lager.classList.add('synlig'));

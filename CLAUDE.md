@@ -129,7 +129,7 @@ PHP-sidor som ritas på servern, en fil per sida, egna adresser per sida och spr
 - **Tidtabeller** (modulen tidtabeller): Skärgårdstrafiken och Nästa båt (`includes/tidtabeller.php`, `includes/batar.php`).
 - **Sök på sajten:** sökknappen i sidhuvudet (`assets/js/sok.js`), `/sok` (`sok.php`), `api/sidsok.php` och `includes/sidsok.php`
   (index per språk ur det publicerade innehållet, sidkartan avgör vad som syns var). Texter, synonymer och snabbsvarens ord:
-  `includes/sok-sprak.php`. Sökorden i CMS:et under Mer → Sökord. Klasserna heter `sidsok-*` (`sok-*` är Lediga platser).
+  `includes/sok-sprak.php`. Sökorden i CMS:et under Mer → Sökord. En fråga i träffarna länkar till `<sida>#fraga-…` (`dr_fraga_id()`), och site.js öppnar den. Klasserna heter `sidsok-*` (`sok-*` är Lediga platser).
 - **Statistik:** modulen statistik (`stat.js` i `dr_head()`, `data-stat`), beskriven på integritetssidan.
 - **Färger:** Dragsöblå i :root i `site.css` (också mörkt läge), blå meny (#028dea) med vit fet text ≥18,7 px. Färgförslagen
   på testsidan (`teman.css`/`teman.js`, `?tema=`) följer inte med vid bytet.

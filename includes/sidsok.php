@@ -164,8 +164,8 @@ function dr_sok_match(array $idx, string $q, array $T): array {
     $answers[] = $a + ['score' => $score];
   }
   usort($answers, fn($x, $y) => $y['score'] <=> $x['score']);
-  // Adressen och sidans namn bara för de svar som visas.
-  $answers = array_map(fn($a) => $a + ['url' => dr_url($a['page']), 'src' => html_entity_decode(strip_tags(dr_crumb_name($a['page'])), ENT_QUOTES)], array_slice($answers, 0, 12));
+  // Adressen (till frågan på sidan, som öppnas där) och sidans namn bara för de svar som visas.
+  $answers = array_map(fn($a) => $a + ['url' => dr_url($a['page']) . '#' . dr_fraga_id($a['q'], false), 'src' => html_entity_decode(strip_tags(dr_crumb_name($a['page'])), ENT_QUOTES)], array_slice($answers, 0, 12));
   $pages = [];
   foreach ($idx['docs'] as $d) {
     $score = 0;

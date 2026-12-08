@@ -62,7 +62,7 @@ $batNu = bat_idag(date('Y-m-d'));
         <section class="amne" data-amne="<?= h($id) ?>" aria-labelledby="amne-<?= h($id) ?>">
           <?= dr_text("$p.topics.$ai.title", 'h2', ' id="amne-' . h($id) . '"') ?>
           <?php foreach ($fragor as [$f_, $page, $topic]): if ($topic !== $id) continue; ?>
-          <details class="fallbar fraga">
+          <details class="fallbar fraga" id="<?= h(dr_fraga_id((string)(dr_get("$f_.q") ?? ''))) ?>">
             <?= dr_text("$f_.q", 'summary') ?>
             <div class="innehall">
               <?= dr_text("$f_.a", 'p') ?>

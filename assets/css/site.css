@@ -1760,6 +1760,11 @@ body:has(.sok-kort:not([hidden])) .mobilbar { display: none; }
 .amnen .chip { justify-content: flex-start; border-radius: var(--r); width: 100%; }
 .amne + .amne { margin-top: 32px; }
 .amne h2 { font-size: 1.4rem; margin-bottom: 6px; }
+/* En fråga som en träff i sökningen länkar till (#fraga-…, site.js): hamnar under sidhuvudet och lyser upp en kort stund. */
+.fraga { scroll-margin-top: calc(var(--head, 72px) + 16px); }
+.fraga-vald { animation: fraga-vald 2.4s ease-out; border-radius: var(--r-lg); }
+@keyframes fraga-vald { 0%, 40% { box-shadow: 0 0 0 3px var(--blue-text); } 100% { box-shadow: 0 0 0 3px transparent; } }
+@media (prefers-reduced-motion: reduce) { .fraga-vald { animation: none; } }
 .fraga summary { font-family: var(--f-body); font-weight: 700; font-size: 1.08rem; min-height: 56px; }
 .fraga .innehall p { margin: 0; }
 .fraga .innehall a { font-weight: 600; }

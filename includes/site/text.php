@@ -147,3 +147,17 @@ function dr_rad_efter(array $sections, int $i): string {
 function dr_avsnitt(array $sections): array {
   return isset($_GET['edit']) ? $sections : array_filter($sections, fn($s) => !is_array($s) || empty($s['dold']));
 }
+
+// Id för en fråga (<details class="fraga" id="fraga-…">), så att en träff i sökningen kan länka till just den frågan och
+// öppna svaret (site.js öppnar en details som adressens # pekar på). Byggs av frågans text, samma i sökindexet
+// (includes/sidsok.php) som på sidorna. Samma fråga två gånger på en sida får -2, -3 … (länken går till den första).
+function dr_fraga_id(string $q, bool $sida = true): string {
+  static $seen = [];
+  $q = preg_replace('/\[([^\]]+)\]\([^)]*\)/u', '$1', str_replace('**', '', $q));
+  $s = strtr(mb_strtolower(trim($q)), ['å' => 'a', 'ä' => 'a', 'ö' => 'o', 'é' => 'e', 'ü' => 'u', 'ß' => 'ss']);
+  $s = trim((string)preg_replace('/[^a-z0-9]+/', '-', $s), '-');
+  $s = 'fraga-' . (rtrim(substr($s, 0, 60), '-') ?: 'x');
+  if (!$sida) return $s;
+  $seen[$s] = ($seen[$s] ?? 0) + 1;
+  return $seen[$s] > 1 ? "$s-{$seen[$s]}" : $s;
+}
