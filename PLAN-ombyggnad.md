@@ -349,6 +349,16 @@ placerat dem i CMS:et (Mer → Serviceappen, sparas i `cms/storage/service/karta
 senare), notiser i mobilen när appen är stängd (Web Push, nu bara när appen är öppen: ruta, vibration, siffra på ikonen),
 besked till gästen när felet är åtgärdat, engelska för säsongspersonal (om Andreas vill), att Andreas lägger till personalen.
 
+**Arbetsgång som i Trello (Andreas 2026-12-08, tavlan "Dragsö VaktM").** Andreas är nog nöjd med Trello och vill kanske inte
+byta; Mattias bygger det ändå för andra campingar (konceptet säljs vidare), så valen nedan blir inställningar i modulen, inte
+frågor till Andreas. Dragsö: I dag: Att göra (27), Ledning/reception/avdömning (20),
+Inköp (1), Arkiv (816). Ledningen skriver uppdrag, vaktmästarna signerar (/VN) när de är klara, ärenden som kräver beslut
+skickas tillbaka till ledningen, inköp samlas i en lista. Korten har kommentarer, foton och röd etikett för brådskande.
+Det som saknas i serviceappen: uppdrag med fri text och fri plats (stuga 27, Stugsviterna, lastaren) utöver
+servicehus/sak/problem; lägena Till ledningen (med fråga, ledningen beslutar: tillbaka till Att göra eller stäng) och
+Inköp; kommentarer och foton i en tråd per ärende; brådskande; roller (ledning skapar uppdrag och beslutar, vaktmästare
+utför); vyn som listor Att göra / Ledning / Inköp / Klara (Arkiv) med sök. Byggs efter bytet.
+
 - Adress `/service`, läggs på hemskärmen (ingen App Store). Egen inloggning för personalen med kod på 8 siffror, inte
   CMS-konton (där får alla göra allt).
 - Felen = inskicken i `cms/storage/formular/felanmalan/`. Lägen: Ny → Jag tar den (namn på felet) → Klar (kommentar, foto).
@@ -896,3 +906,10 @@ besked till gästen när felet är åtgärdat, engelska för säsongspersonal (o
   de enskilda stugorna och Obokningsbara platser, Upplev med "Alla aktiviteter →" sist (`mer: true`), På plats utan Städning
   (sidorna finns kvar). Innehållet ändrat med `tools/arkiv/sidfot-kortare.php` (översättningarna flyttade), kontrollerat och
   uppladdat. Sidfoten 1006 → 673 px på dator, 1248 → 959 px i mobil. Testsidan; följer med i bytet om inget ändras.
+- 2026-12-08: Serviceappens arbetsgång som i Trello, cms-core 1.37 (Mattias: byggs för andra campingar även om Andreas
+  behåller Trello; Andreas svar: gästanmälningar till både reception och vaktmästare, ledningen = Andreas och David, namnet
+  ska synas på kortet, återkommande uppdrag, prioritet 1–5). Listorna Att göra / Till ledningen / Inköp / Klara med sök,
+  uppdrag med egna ord, prioritet, Ge till, tråd med kommentarer och foton, återkommande uppdrag, roller i CMS:et,
+  inställningen `arbetsgang` i service.json. 75 tester; provat i en kopia (inte Dragsö) som vaktmästare och ledning.
+  **Inte synkat till Dragsö**: synkas efter bytet (Mattias), med raderna i hjalp.html och nytt.json. Listorna Ledning och
+  Inköp ska vara på på Dragsö (Mattias, standardinställningen). cms-core 1.37 pushad (7ceef38).
