@@ -145,7 +145,7 @@ function render() {
         <div><label for="s${i}">Publiceras</label><input id="s${i}" type="datetime-local" data-k="start" value="${toLocal(n.start)}"></div>
         <div><label for="e${i}">Avpubliceras</label><input id="e${i}" type="datetime-local" data-k="end" value="${toLocal(n.end)}"></div>
       </div>
-      <p class="hint">Tomma tider betyder att bannern visas direkt och tills vidare. <?php if ($links): ?>Sidor på webbplatsen: <?= h(implode(', ', array_keys($links))) ?>.<?php endif; ?></p>
+      <p class="hint">Tomma tider betyder att bannern visas direkt och tills vidare.<?php if ($links): ?> Sidorna att länka till finns i listan under fältet Länk.<?php endif; ?></p>
     </section>`;
   }).join('') : '<p class="empty">Inga banners just nu. Tryck <strong>+ Ny banner</strong> för att lägga till en.</p>';
   updateBar();

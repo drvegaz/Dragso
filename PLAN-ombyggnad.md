@@ -847,3 +847,5 @@ pekas om. Efteråt: `tools/flyttlista.py --fran-json` (KEEP/QR/ERSATT), `tools/o
   när "Dragsö" står som eget ord (Dragsöstugan fick namnet). 3D-kartan är inte längre ett test (Mattias), kommentarerna ändrade.
   Kontrollerat: alla PHP-filer utan syntaxfel, inget som kräver nyare PHP än 8.1, omdirigeringarna mot testsidan 206 adresser
   0 fel, inga nya svar på /flytt sedan 2026-12-05.
+- 2026-12-08: cms-core 1.34.1: Banners visar inte längre alla sidfiler under varje banner (Mattias: för mycket text); sidorna
+  finns i listan under fältet Länk. Testsidan.
