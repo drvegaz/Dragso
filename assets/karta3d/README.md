@@ -191,7 +191,7 @@ Prompt till Claude Code:
 - **Prestanda:** three.js (cirka 600 kB) laddas först när någon öppnar kartan, inte när startsidan laddas. Ritningen pausas när kartan stängs.
 - **Tillgänglighet:** panelen är en dialog. Fokus hålls inne i den, Esc stänger kortet och sedan kartan, och fokus går tillbaka till fliken. Listan visar alla platser för den som inte kan använda 3D-vyn.
 - **Minskade rörelser:** den som har valt det i telefonen eller datorn får stillastående bild och ingen glidande panel.
-- **Sol och skuggor:** solen och skuggorna följer besökarens klocka, räknat för Dragsös läge. Solen går aldrig lägre än 10°, och på natten står den kvar där den gick ner. En redaktör kan välja "Fast" under Tema > Sol och skuggor, då står solen still som förut.
+- **Sol och skuggor:** solen och skuggorna följer besökarens klocka, räknat för Dragsös läge. Solen går aldrig lägre än 10°, och på natten står den kvar där den gick ner. En redaktör kan välja "Fast" under Tema > Sol och skuggor, då står solen still som förut. Där finns också reglagen "Visa datum" och "Visa klockan" för att förhandsvisa andra årstider och tider. De sparas inte.
 - **Levande mark, vatten och detaljer:** gräsets variation, vågor mot stranden, glitter i vattnet, stenar och grästuvor räknas fram i koden och lägger inte till några filer. På mobil blir det färre stenar och tuvor och inga molnskuggor.
 - **Utan WebGL:** visas ett meddelande, och listan fungerar ändå.
 - **Länkar i korten** går till sajtens sidor: `/kontakt`, `/information/restaurang-butik`, `/aktiviteter/uthyrning`, `/bastuflotte`, `/aktiviteter/aventyrsminigolf`, `/skattjakt` och `/skargardstrafiken`. Kontrollera att adresserna stämmer.

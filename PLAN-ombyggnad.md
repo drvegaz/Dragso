@@ -779,3 +779,14 @@ pekas om. Efteråt: `tools/flyttlista.py --fran-json` (KEEP/QR/ERSATT), `tools/o
   kortens länkar får /en/ eller /de/ framför på de språken; menyknappens etikett följer språket. Källkoden från Claude Design
   finns i `OneDrive…/Webfiler/dragso-karta-kallkod` (HANDOVER.md). Provat på testsidan, dator, mobil och /en/.
   Sök på "stuga 12" ger inga träffar: bara tillagda stugor med nummer (`n`) söks, och ingen av de 14 har nummer.
+- 2026-12-08: 3D-kartan version 29 (bara karta3d.js och README, diff mot v27 som patch; de lokala tilläggen kvar): badtunnans
+  vatten flimrar inte längre och har lite ånga; snöfall och löv faller i grafikkortet (färre på mobil); julbelysningen ritas
+  med fem anrop i stället för ett per lampa; Tema > Sol och skuggor har "Visa datum" för att förhandsvisa andra dagar (sparas
+  inte); soluppgång och solnedgång räknas noggrannare. Provat på testsidan, dator, mobil och /en/, inga konsolfel.
+- 2026-12-08: 3D-kartan: områdeskartans platsnummer går att söka på (Mattias: lokalt, kortet till Lediga platser, siffror på
+  marken senare). `dr_karta3d_platser()` i includes/karta3d.php skickar platserna från modulen karta (322 st, läget × 2,296 /
+  1,621 = scenens meter, samma bild som underlaget) och platstyperna; `dr_karta_pooler()` flyttad till includes/karta-data.php
+  (används också av omradeskarta.php). Lokalt tillägg i karta3d.js ("platsnummer från områdeskartan"): "612", "stuga 12",
+  "T4", "41a", "fiskebyn" hittar platsen, exakt nummer först; kameran flyger dit, ringen pulserar och kortet visar zon, namn,
+  Visa lediga datum (`/lediga-platser?typ=stuga|rum|talt|husbil`) och Kopiera länk (`#karta=plats-612`). Provat lokalt och på
+  testsidan, dator, mobil och /en/; ringen hamnar på rätt stuga (12, 20, 33).

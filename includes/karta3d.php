@@ -37,7 +37,7 @@ function dr_karta3d_cfg(): array {
     session_write_close();
   }
   $pub = dr_karta3d_publicerat();
-  $cfg = ['redigera' => $user !== null, 'lagen' => (object)$pub['lagen']];
+  $cfg = ['redigera' => $user !== null, 'lagen' => (object)$pub['lagen']] + dr_karta3d_platser();
   if ($pub['tillagg'] !== null) $cfg['tillagg'] = (object)$pub['tillagg'];
   if ($user !== null) {
     $cfg['sparaUrl'] = '/api/karta3d.php';
@@ -46,6 +46,32 @@ function dr_karta3d_cfg(): array {
     if (is_array($u)) $cfg['utkast'] = ['lagen' => (object)($u['lagen'] ?? []), 'tillagg' => (object)($u['tillagg'] ?? []), 'tid' => (string)($u['tid'] ?? '')];
   }
   return $cfg;
+}
+
+// Platsnumren från områdeskartan (modulen karta), så att de går att söka på i 3D-kartan (2026-12-08). 3D-scenen lägger
+// områdeskartans bild på 229,6 × 162,1 m (W0, H0 i karta3d.js), så läget i procent räknas om rakt av. Skript-tillägget
+// i karta3d.js ("platsnummer från områdeskartan") söker, flyger dit och visar ett kort med länk till Lediga platser.
+function dr_karta3d_platser(): array {
+  require_once __DIR__ . '/karta-data.php';
+  $sprak = require __DIR__ . '/karta-sprak.php';
+  $lang = cms_lang();
+  $T = $sprak[$lang] ?? $sprak['en'];
+  $lediga = dr_url('lediga-platser');
+  $pooler = [];
+  foreach (dr_karta_pooler($T) as $id => $p) {
+    $typ = $p['typ'] === 'plats' ? (str_starts_with($id, 'HUSBIL') ? 'husbil' : '') : $p['typ'];
+    $pooler[$id] = ['typ' => $p['typ'], 'zon' => $T['zoner'][$p['zon']] ?? '', 'namn' => in_array($p['typ'], ['stuga', 'rum'], true) ? $p['namn'] : '',
+      'lediga' => $lediga . ($typ !== '' ? '?typ=' . $typ : '')];
+  }
+  $platser = [];
+  foreach (dr_karta()['platser'] as $nr => $p) {
+    if (!isset($pooler[$p['pool']])) continue;
+    $platser[] = [(string)$nr, round($p['x'] * 2.296, 2), round($p['y'] * 1.621, 2), $p['pool']];
+  }
+  $lt = ['sv' => 'Visa lediga datum', 'en' => 'Show available dates', 'de' => 'Freie Termine anzeigen'];
+  return ['platser' => $platser, 'pooler' => $pooler,
+    'platsText' => ['plats' => $T['plats']['plats'], 'talt' => $T['plats']['talt'], 'stuga' => $T['plats']['stuga'], 'rum' => $T['plats']['rum'],
+      'lediga' => $lt[$lang] ?? $lt['en']]];
 }
 
 // Skripttaggarna, före </body>.

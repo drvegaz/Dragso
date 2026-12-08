@@ -35,3 +35,16 @@ function dr_karta(): array {
   return $k = ['bild' => '/' . ltrim($bild, '/') . '?v=' . (int)@filemtime(__DIR__ . '/../' . ltrim($bild, '/')), 'w' => $size[0], 'h' => $size[1], 'punkter' => $ut, 'platser' => $platser,
     'flikar' => $L['flikar'], 'texter' => $L['texter'][$lang] ?? $L['texter']['en']];
 }
+
+// Platsernas typ per bokningskategori (pool): typ (plats, talt, stuga, rum), zon och namn, och för stugor och rum sidan.
+// $T = språkets texter i includes/karta-sprak.php. Används av omradeskarta.php och 3D-kartan (includes/karta3d.php).
+function dr_karta_pooler(array $T): array {
+  require_once __DIR__ . '/lediga.php';
+  $zonPool = ['ELGRÖN' => 'gron', 'ELBLÅ' => 'bla', 'HUSBIL' => 'bla', 'ELLILA' => 'lila', 'HUSBILLI' => 'lila', 'LITENT' => 'orange'];
+  $pooler = [];
+  foreach ($zonPool as $id => $z) $pooler[$id] = ['typ' => 'plats', 'zon' => $z, 'namn' => $T['zoner'][$z]];
+  $pooler['LITENT']['typ'] = 'talt';
+  $pooler['STORTÄLT'] = ['typ' => 'talt', 'zon' => 'lila', 'namn' => $T['plats']['talt']];
+  foreach (DR_LEDIGA_POOLER as $sida => $pool) $pooler[$pool] = ['typ' => $pool === 'VHEM' ? 'rum' : 'stuga', 'zon' => 'falu', 'namn' => dr_t("pages.$sida.title"), 'href' => dr_url($sida)];
+  return $pooler;
+}

@@ -40,12 +40,7 @@ $lager = isset($filter[$_GET['lager'] ?? '']) ? $_GET['lager'] : 'alla';
 $kartaJs = ['punkter' => $punkter, 'texter' => $lt, 'horn' => DR_SOK_KARTA];
 // Hitta din plats: platsernas läge (från början bokningens lediga platser, maj 2027; ändras i CMS:et).
 require_once __DIR__ . '/includes/lediga.php';
-$zonPool = ['ELGRÖN' => 'gron', 'ELBLÅ' => 'bla', 'HUSBIL' => 'bla', 'ELLILA' => 'lila', 'HUSBILLI' => 'lila', 'LITENT' => 'orange'];
-$pooler = [];
-foreach ($zonPool as $id => $z) $pooler[$id] = ['typ' => 'plats', 'zon' => $z, 'namn' => $T['zoner'][$z]];
-$pooler['LITENT']['typ'] = 'talt';
-$pooler['STORTÄLT'] = ['typ' => 'talt', 'zon' => 'lila', 'namn' => $T['plats']['talt']];
-foreach (DR_LEDIGA_POOLER as $sida => $pool) $pooler[$pool] = ['typ' => $pool === 'VHEM' ? 'rum' : 'stuga', 'zon' => 'falu', 'namn' => dr_t("pages.$sida.title"), 'href' => dr_url($sida)];
+$pooler = dr_karta_pooler($T);
 $platsJs = ['platser' => $K['platser'], 'pooler' => $pooler,
   'texter' => $T['plats'] + ['telefon' => (string)dr_get('contact.phone'), 'ingen' => $H['ingen']]];
 // Platsens storlek i svaret (modulen platsstorlekar, 2026-12-04).

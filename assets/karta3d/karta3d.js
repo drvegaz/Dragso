@@ -650,7 +650,7 @@
       const R = {};
       const anim = (o, t, extra) => { o.userData.anim = Object.assign({ t, fas: Math.random() * 6.28 }, extra || {}); return o; };
       // rök: några puffar som stiger och tonas bort
-      R.rok = (x, y, z, n, s) => { const p = new T.Group(); p.position.set(x, y, z); for (let i = 0; i < (n || 5); i++) { const m = new T.Mesh(new T.SphereGeometry(0.3 * (s || 1), 7, 5), new T.MeshStandardMaterial({ color: '#f2f2f2', transparent: true, opacity: 0, depthWrite: false, roughness: 1 })); p.add(m); } return anim(p, 'rok', { s: s || 1 }); };
+      R.rok = (x, y, z, n, s, op) => { const p = new T.Group(); p.position.set(x, y, z); for (let i = 0; i < (n || 5); i++) { const m = new T.Mesh(new T.SphereGeometry(0.3 * (s || 1), 7, 5), new T.MeshStandardMaterial({ color: '#f2f2f2', transparent: true, opacity: 0, depthWrite: false, roughness: 1 })); p.add(m); } return anim(p, 'rok', op ? { s: s || 1, op } : { s: s || 1 }); };
       // ---------- byggnader ----------
       R.reception = () => { const g = new T.Group();
         kropp(g, { w: 3.6, d: 1.9, h: 1.05, tak: C.takOr, x: -0.45 });
@@ -817,7 +817,7 @@
         kropp(fl, { w: 3.0, d: 2.6, h: 1.8, vagg: '#9b6a3e', tak: C.takMork, knut: '#6b4b2e', x: -1.6, y0: 0.25, takH: 0.6, sockel: '#9b6a3e' });
         fonster(fl, 'x+', 0.5, 1.3, -0.1, 0.4, 0.3, '#6b4b2e'); dorr(fl, 'x+', -0.6, -0.1, 0.5, 1.1, '#6b4b2e');
         cyl(fl, 0.13, 0.13, 1.0, '#2b2b2b', -2.4, 3.05, 0.6, 6); fl.add(R.rok(-2.4, 3.6, 0.6, 5, 1.3));
-        const tn = cyl(fl, 0.85, 0.85, 0.8, '#6b4b2e', 2.0, 0.65, 0.4, 16); cyl(fl, 0.78, 0.78, 0.02, '#62d3e0', 2.0, 1.04, 0.4, 16);
+        const tn = cyl(fl, 0.85, 0.85, 0.8, '#6b4b2e', 2.0, 0.65, 0.4, 16); cyl(fl, 0.78, 0.78, 0.02, '#62d3e0', 2.0, 1.07, 0.4, 16); fl.add(R.rok(2.0, 1.15, 0.4, 4, 0.55, 0.28)); // vattnet ovanför locket (låg i samma höjd och flimrade), och lite ånga
         // badstege
         [-0.25, 0.25].forEach((dz) => { const b = box(fl, 0.05, 1.3, 0.05, '#c7ccd0', 3.55, -0.1, dz); b.rotation.z = 0.25; }); [0, 0.35, 0.7].forEach((y) => box(fl, 0.05, 0.04, 0.5, '#c7ccd0', 3.55 + 0.08 - y * 0.25, -0.5 + y, 0));
         [1.0, 1.8].forEach((x) => box(fl, 0.5, 0.35, 0.5, '#6b4b2e', x, 0.45, -1.4));
@@ -1310,7 +1310,7 @@
         if (a.t === 'gung') o.rotation.x = Math.sin(t * 1.6 + f) * (a.amp || 0.35);
         else if (a.t === 'snurra') o.rotation.z = t * 1.3 + f;
         else if (a.t === 'vaj') { o.rotation.y = Math.sin(t * 2.6 + f) * 0.22; o.scale.x = 0.9 + Math.sin(t * 4.2 + f) * 0.1; }
-        else if (a.t === 'rok') { const n = o.children.length; o.children.forEach((p, i) => { const q = (t * 0.32 + i / n + f) % 1; p.position.set(q * 0.7 * a.s, q * 3.2 * a.s, Math.sin(q * 6 + i) * 0.1); p.scale.setScalar(0.5 + q * 1.6); p.material.opacity = 0.6 * (1 - q) * Math.min(1, q * 6); }); }
+        else if (a.t === 'rok') { const n = o.children.length; o.children.forEach((p, i) => { const q = (t * 0.32 + i / n + f) % 1; p.position.set(q * 0.7 * a.s, q * 3.2 * a.s, Math.sin(q * 6 + i) * 0.1); p.scale.setScalar(0.5 + q * 1.6); p.material.opacity = (a.op || 0.6) * (1 - q) * Math.min(1, q * 6); }); }
         else if (a.t === 'bubbla') o.children.forEach((p, i) => { p.position.y = Math.abs(Math.sin(t * 2.6 + i * 1.7 + f)) * 0.07; p.scale.setScalar(0.7 + Math.abs(Math.sin(t * 3.1 + i)) * 0.5); });
         else if (a.t === 'andas') { o.scale.set(a.s, a.s * (1 + Math.sin(t * 1.4 + f) * 0.025), a.s); o.rotation.z = Math.sin(t * 0.7 + f) * 0.03; }
         else if (a.t === 'svava') { o.position.y = 0.9 + Math.sin(t * 1.4 + f) * 0.25; o.rotation.y = Math.sin(t * 0.6 + f) * 0.4; }
@@ -1371,9 +1371,12 @@
     hav.material.customProgramCacheKey = () => 'hav2'; hav.material.needsUpdate = true;
     const hemi = sc.children.find((o) => o.isHemisphereLight);
     // snöfall
-    let snofall = null; const SN = 2600;
+    let snofall = null; const SN = tryck ? 900 : 2600;
     const byggSnofall = () => { const g = new T.BufferGeometry(), a = new Float32Array(SN * 3); for (let i = 0; i < SN; i++) { a[i * 3] = -30 + Math.random() * 280; a[i * 3 + 1] = Math.random() * 60; a[i * 3 + 2] = -10 + Math.random() * 200; } g.setAttribute('position', new T.BufferAttribute(a, 3));
-      snofall = new T.Points(g, new T.PointsMaterial({ color: '#ffffff', size: 0.45, transparent: true, opacity: 0.9, depthWrite: false })); snofall.frustumCulled = false; sc.add(snofall); };
+      const sm = new T.PointsMaterial({ color: '#ffffff', size: 0.45, transparent: true, opacity: 0.9, depthWrite: false }); // flingorna faller i vertex-shadern, så processorn gör inget per bildruta
+      sm.onBeforeCompile = (sh) => { sh.uniforms.uTid = GTID; sh.vertexShader = 'uniform float uTid;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n float sp = 2.0 + fract(sin(position.x * 12.9898 + position.z * 78.233) * 43758.5453) * 1.4;\n transformed.y = mod(position.y - uTid * sp, 60.0);\n transformed.x += sin(uTid * 0.8 + position.z) * 0.6;'); };
+      sm.customProgramCacheKey = () => 'snofall';
+      snofall = new T.Points(g, sm); snofall.frustumCulled = false; sc.add(snofall); };
     // juldekorationer
     const JUL = new T.Group(); sc.add(JUL);
     const LAMPF = ['#ff4a3d', '#ffd23f', '#3fd2ff', '#7dff6a', '#ff8ae0'].map((c) => new T.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: 1, roughness: 0.4 }));
@@ -1382,7 +1385,9 @@
       [[1.6, 2.0, 1.6], [1.25, 1.7, 2.6], [0.85, 1.4, 3.5]].forEach(([r, h, y]) => { const k = new T.Mesh(new T.ConeGeometry(r, h, 8), JULGRON); k.position.y = y; k.castShadow = true; g.add(k); });
       const st = new T.Mesh(new T.CylinderGeometry(0.2, 0.25, 0.8, 6), MT('#6b4b2e')); st.position.y = 0.4; g.add(st);
       const stj = new T.Mesh(new T.OctahedronGeometry(0.32, 0), new T.MeshStandardMaterial({ color: '#ffd23f', emissive: '#ffb400', emissiveIntensity: 0.9 })); stj.position.y = 4.4; g.add(stj);
-      for (let i = 0; i < 46; i++) { const t = i / 46, y = 1.1 + t * 3.0, r = 1.55 * (1 - t * 0.8) + 0.05, a = t * 6.28 * 4.5; const b = new T.Mesh(lampGeo, LAMPF[i % 5]); b.position.set(Math.cos(a) * r, y, Math.sin(a) * r); g.add(b); }
+      { const ims = LAMPF.map((m) => new T.InstancedMesh(lampGeo, m, 10)), nr = [0, 0, 0, 0, 0], lm = new T.Matrix4(); // fem ritanrop i stället för 46
+        for (let i = 0; i < 46; i++) { const t = i / 46, y = 1.1 + t * 3.0, r = 1.55 * (1 - t * 0.8) + 0.05, a = t * 6.28 * 4.5, f = i % 5; lm.makeTranslation(Math.cos(a) * r, y, Math.sin(a) * r); ims[f].setMatrixAt(nr[f]++, lm); }
+        ims.forEach((im, f) => { im.count = nr[f]; im.instanceMatrix.needsUpdate = true; g.add(im); }); }
       [[0.9, 0.5, '#c0392b'], [-0.7, 0.8, '#2e6ea6'], [0.2, -1.0, '#f0b44c']].forEach(([px, pz, c]) => { const p = new T.Mesh(new T.BoxGeometry(0.45, 0.35, 0.45), MT(c)); p.position.set(px, 0.18, pz); g.add(p); const bd = new T.Mesh(new T.BoxGeometry(0.47, 0.08, 0.1), MT('#ffffff')); bd.position.set(px, 0.36, pz); g.add(bd); });
       return g; };
     const snogubbeObj = () => { const g = new T.Group(); const vit = MT('#f6f8fa');
@@ -1391,12 +1396,14 @@
       const ha = new T.Mesh(new T.CylinderGeometry(0.2, 0.22, 0.32, 10), MT('#1f2124')); ha.position.y = 2.18; g.add(ha); const br = new T.Mesh(new T.CylinderGeometry(0.32, 0.32, 0.04, 12), MT('#1f2124')); br.position.y = 2.03; g.add(br);
       const ha2 = new T.Mesh(new T.TorusGeometry(0.3, 0.07, 6, 12), MT('#c0392b')); ha2.rotation.x = Math.PI / 2; ha2.position.y = 1.55; g.add(ha2); return g; };
     const JULHUS = { reception: 1, kiosk: 1, servicehus1: 1, servicehusC: 1, bodilshus: 1, fyrbadd: 1, infartstuga: 1, infartstuga2: 1, rovfaglarna: 1, servicehus: 1, servicehusS: 1, bastu: 1, grillkata: 1 };
-    const ljusslinga = (o) => { const ry = o.rotation.y; o.rotation.y = 0; o.updateMatrixWorld(true); const bb = new T.Box3().setFromObject(o); o.rotation.y = ry; o.updateMatrixWorld(true); if (bb.isEmpty()) return;
-      const g = new T.Group(); g.position.copy(o.position); g.rotation.y = ry; JUL.add(g); const y = bb.min.y + (bb.max.y - bb.min.y) * 0.5 - o.position.y, x0 = bb.min.x - o.position.x - 0.05, x1 = bb.max.x - o.position.x + 0.05, z0 = bb.min.z - o.position.z - 0.05, z1 = bb.max.z - o.position.z + 0.05;
-      let k = 0; [[x0, z1, x1, z1], [x1, z1, x1, z0], [x1, z0, x0, z0], [x0, z0, x0, z1]].forEach(([ax, az, bx, bz]) => { const L = Math.hypot(bx - ax, bz - az), n = Math.max(2, Math.round(L / 0.32)); for (let i = 0; i < n; i++) { const t = i / n, b = new T.Mesh(lampGeo, LAMPF[k++ % 5]); b.position.set(ax + (bx - ax) * t, y - Math.sin(t * Math.PI * Math.max(1, Math.round(L / 1.5))) ** 2 * 0.12, az + (bz - az) * t); g.add(b); } }); };
+    const ljusslinga = (o, ut) => { const ry = o.rotation.y; o.rotation.y = 0; o.updateMatrixWorld(true); const bb = new T.Box3().setFromObject(o); o.rotation.y = ry; o.updateMatrixWorld(true); if (bb.isEmpty()) return;
+      const Mg = new T.Matrix4().compose(o.position, new T.Quaternion().setFromAxisAngle(new T.Vector3(0, 1, 0), ry), new T.Vector3(1, 1, 1)), lm = new T.Matrix4(); const y = bb.min.y + (bb.max.y - bb.min.y) * 0.5 - o.position.y, x0 = bb.min.x - o.position.x - 0.05, x1 = bb.max.x - o.position.x + 0.05, z0 = bb.min.z - o.position.z - 0.05, z1 = bb.max.z - o.position.z + 0.05;
+      let k = 0; [[x0, z1, x1, z1], [x1, z1, x1, z0], [x1, z0, x0, z0], [x0, z0, x0, z1]].forEach(([ax, az, bx, bz]) => { const L = Math.hypot(bx - ax, bz - az), n = Math.max(2, Math.round(L / 0.32)); for (let i = 0; i < n; i++) { const t = i / n; lm.makeTranslation(ax + (bx - ax) * t, y - Math.sin(t * Math.PI * Math.max(1, Math.round(L / 1.5))) ** 2 * 0.12, az + (bz - az) * t); ut[k++ % 5].push(Mg.clone().multiply(lm)); } }); };
     const byggJul = () => {
       JUL.children.slice().forEach((c) => JUL.remove(c));
-      Object.keys(OBJ).forEach((k) => { const [typ, i] = k.split(':'); const u = TL[typ] && TL[typ][+i]; if (!u) return; if (typ === 'stugor' || (typ === 'foremal' && JULHUS[u.t])) ljusslinga(OBJ[k]); });
+      const ut = [[], [], [], [], []]; // en grupp per lampfärg: fem ritanrop i stället för ett per lampa
+      Object.keys(OBJ).forEach((k) => { const [typ, i] = k.split(':'); const u = TL[typ] && TL[typ][+i]; if (!u) return; if (typ === 'stugor' || (typ === 'foremal' && JULHUS[u.t])) ljusslinga(OBJ[k], ut); });
+      ut.forEach((lista, f) => { if (!lista.length) return; const im = new T.InstancedMesh(lampGeo, LAMPF[f], lista.length); lista.forEach((m, i) => im.setMatrixAt(i, m)); im.instanceMatrix.needsUpdate = true; im.userData.snoP = 1; JUL.add(im); });
     };
     const JULT = { julgran: 1, snogubbe: 1 };
     const laggTillJul = () => { if (TL.julp) return; TL.julp = 1; const land = (x, z) => H(x, z) > 0.7, ut = [];
@@ -1464,9 +1471,12 @@
     const fladdermus = () => { const g = new T.Group(); const m = MT('#1b1b22'); const k = new T.Mesh(new T.SphereGeometry(0.22, 6, 5), m); k.scale.set(1, 0.8, 1.4); g.add(k);
       [-1, 1].forEach((s0) => { const w = new T.Mesh(new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute([0, 0, -0.2, s0 * 1.0, 0.1, -0.05, s0 * 0.7, 0, 0.25, 0, 0, -0.2, s0 * 0.7, 0, 0.25, 0, 0, 0.2], 3)), new T.MeshStandardMaterial({ color: '#1b1b22', side: T.DoubleSide })); w.geometry.computeVertexNormals(); g.add(w); g.userData['v' + s0] = w; }); return g; };
     for (let i = 0; i < 14; i++) { const b = fladdermus(); b.userData.f = { cx: 60 + Math.random() * 120, cz: 40 + Math.random() * 100, r: 6 + Math.random() * 14, h: 14 + Math.random() * 10, v: 0.3 + Math.random() * 0.4, fas: Math.random() * 6.28 }; FLADD.add(b); }
-    let lov = null; const LN = 700;
+    let lov = null; const LN = tryck ? 300 : 700;
     const byggLov = () => { const g = new T.BufferGeometry(), a = new Float32Array(LN * 3), c = new Float32Array(LN * 3); const F3 = [[0.85, 0.35, 0.08], [0.93, 0.6, 0.1], [0.7, 0.2, 0.08]]; for (let i = 0; i < LN; i++) { a[i * 3] = -30 + Math.random() * 280; a[i * 3 + 1] = Math.random() * 25; a[i * 3 + 2] = -10 + Math.random() * 200; const f = F3[i % 3]; c.set(f, i * 3); }
-      g.setAttribute('position', new T.BufferAttribute(a, 3)); g.setAttribute('color', new T.BufferAttribute(c, 3)); lov = new T.Points(g, new T.PointsMaterial({ size: 0.5, vertexColors: true, transparent: true, opacity: 0.95, depthWrite: false })); lov.frustumCulled = false; sc.add(lov); };
+      g.setAttribute('position', new T.BufferAttribute(a, 3)); g.setAttribute('color', new T.BufferAttribute(c, 3)); const lm2 = new T.PointsMaterial({ size: 0.5, vertexColors: true, transparent: true, opacity: 0.95, depthWrite: false }); // löven faller i vertex-shadern
+      lm2.onBeforeCompile = (sh) => { sh.uniforms.uTid = GTID; sh.vertexShader = 'uniform float uTid;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n float sp = 1.2 + fract(sin(position.x * 12.9898 + position.z * 78.233) * 43758.5453) * 1.4;\n transformed.y = mod(position.y - uTid * sp, 25.0);\n transformed.x += sin(uTid * 1.3 + position.z) * 1.5;\n transformed.z += cos(uTid * 0.9 + position.x) * 1.2;'); };
+      lm2.customProgramCacheKey = () => 'lovfall';
+      lov = new T.Points(g, lm2); lov.frustumCulled = false; sc.add(lov); };
     const mmdd = (s) => { const m = /^(\d{1,2})-(\d{1,2})$/.exec(s || ''); return m ? +m[1] * 100 + +m[2] : 0; };
     const iPeriod = (fr, ti, d) => { const a = mmdd(fr), b = mmdd(ti), x = (d.getMonth() + 1) * 100 + d.getDate(); if (!a || !b) return false; return a <= b ? x >= a && x <= b : x >= a || x <= b; };
     const TSTD = { lage: 'sommar', jul: false, vf: '12-01', vt: '02-28', jf: '12-01', jt: '01-06', hf: '9-15', ht: '11-30', hw: false, wf: '10-25', wt: '11-02', mk: 0, ml: 'manuell', mx: 85, pa: false, pd: 'pask', pf: '4-1', pt: '4-14', sf: '3-15', st: '5-31', sl: 'klocka' };
@@ -1480,15 +1490,16 @@
       return { h: hojd / rad, az: (az / rad + 360) % 360 }; };
     const solHojd = (d) => solPos(d).h;
     let provTid = null; // förhandsvisning av klockslag i redigeringsläget (timmar), sparas inte
-    const nuTid = () => { const d = new Date(); if (provTid !== null) d.setHours(Math.floor(provTid), Math.round((provTid % 1) * 60), 0, 0); return d; };
+    let provDag = null; // förhandsvisning av datum (dag 1-365), sparas inte
+    const nuTid = () => { const d = new Date(); if (provDag !== null) { d.setMonth(0, provDag); } if (provTid !== null) d.setHours(Math.floor(provTid), Math.round((provTid % 1) * 60), 0, 0); return d; };
     const morkNu = (t) => t.ml === 'sol' ? Math.max(0, Math.min(1, (4 - solHojd(nuTid())) / 14)) * Math.max(0, Math.min(100, +t.mx || 0)) / 100 : Math.max(0, Math.min(100, +t.mk || 0)) / 100;
     // ---- solen följer klockan: norr = scenens +x, öster = +z ----
     const NORR = { x: 1, z: 0 }, OSTER = { x: 0, z: 1 }, SOLGOLV = 10, SOLMITT = new T.Vector3(105, 0, 90);
     const solDag = {}; // soluppgång och solnedgång per dag (minuter efter midnatt, lokal tid)
     const solUppNed = (d) => { const nyck = d.getFullYear() + '-' + d.getMonth() + '-' + d.getDate(); if (solDag[nyck]) return solDag[nyck];
-      const t = new Date(d); let upp = null, ned = null, forr = null;
-      for (let m = 0; m <= 1440; m += 10) { t.setHours(0, m, 0, 0); const hh = solHojd(t); if (forr !== null) { if (forr < 0 && hh >= 0 && upp === null) upp = m; if (forr >= 0 && hh < 0) ned = m; } forr = hh; }
-      return (solDag[nyck] = { upp: upp === null ? 360 : upp, ned: ned === null ? 1080 : ned }); };
+      const t = new Date(d); let upp = null, ned = null, forr = null, max = -90;
+      for (let m = 0; m <= 1440; m += 2) { t.setHours(0, m, 0, 0); const hh = solHojd(t) + 0.833; max = Math.max(max, hh - 0.833); if (forr !== null) { if (forr < 0 && hh >= 0 && upp === null) upp = m; if (forr >= 0 && hh < 0) ned = m - 2; } forr = hh; } // 0,833° = ljusbrytning och solens radie, som i almanackan
+      return (solDag[nyck] = { upp: upp === null ? 360 : upp, ned: ned === null ? 1080 : ned, max }); };
     const solLjus = { lag: 0, styrka: 1 }; let solNyck = '';
     const solLage = () => {
       const t = temaInst(); let az, el;
@@ -1511,7 +1522,7 @@
       solLjus.lag = lag; solLjus.styrka = 1 + lag * 0.15; solLjus.az = az; solLjus.el = el;
       return true; };
     this._solLage = () => Object.assign({}, solLjus, { x: sol.position.x, y: sol.position.y, z: sol.position.z });
-    const temaNu = () => { const t = temaInst(), nu = new Date(), au = t.lage === 'auto'; const vinter = t.lage === 'vinter' || (au && iPeriod(t.vf, t.vt, nu)); const host = !vinter && (t.lage === 'host' || (au && iPeriod(t.hf, t.ht, nu))); const var_ = !vinter && !host && (t.lage === 'var' || (au && iPeriod(t.sf, t.st, nu))); const jul = !!t.jul && (au ? iPeriod(t.jf, t.jt, nu) : t.lage === 'vinter'); const hw = !!t.hw && (au ? iPeriod(t.wf, t.wt, nu) : t.lage === 'host'); const pask = !!t.pa && (au ? (t.pd === 'egna' ? iPeriod(t.pf, t.pt, nu) : iPaskveckan(nu)) : t.lage === 'var'); return { vinter, host, var: var_, jul, hw, pask, mk: morkNu(t) }; };
+    const temaNu = () => { const t = temaInst(), nu = provDag !== null ? nuTid() : new Date(), au = t.lage === 'auto'; const vinter = t.lage === 'vinter' || (au && iPeriod(t.vf, t.vt, nu)); const host = !vinter && (t.lage === 'host' || (au && iPeriod(t.hf, t.ht, nu))); const var_ = !vinter && !host && (t.lage === 'var' || (au && iPeriod(t.sf, t.st, nu))); const jul = !!t.jul && (au ? iPeriod(t.jf, t.jt, nu) : t.lage === 'vinter'); const hw = !!t.hw && (au ? iPeriod(t.wf, t.wt, nu) : t.lage === 'host'); const pask = !!t.pa && (au ? (t.pd === 'egna' ? iPeriod(t.pf, t.pt, nu) : iPaskveckan(nu)) : t.lage === 'var'); return { vinter, host, var: var_, jul, hw, pask, mk: morkNu(t) }; };
     RED.temaNu = temaNu;
     let temaAkt = '';
     const blanda = (a, b, t) => new T.Color(a).lerp(new T.Color(b), t);
@@ -1541,8 +1552,6 @@
     RED.applTema = applTema;
     const temaTick = (t) => {
       if (t - solKoll > 20 && !RED.original) { solKoll = t; const ti = temaInst(); if (ti.ml === 'sol' || ti.sl !== 'fast') { const n = temaNu(); ljus(n.vinter, n.host, n.mk, n.var); } }
-      if (snofall && snofall.visible) { const a = snofall.geometry.attributes.position, arr = a.array; for (let i = 0; i < SN; i++) { const k = i * 3; arr[k + 1] -= 0.06 + (i % 7) * 0.008; arr[k] += Math.sin(t * 0.8 + i) * 0.012; if (arr[k + 1] < 0) arr[k + 1] = 60; } a.needsUpdate = true; }
-      if (lov && lov.visible) { const a = lov.geometry.attributes.position, arr = a.array; for (let i = 0; i < LN; i++) { const k = i * 3; arr[k + 1] -= 0.025 + (i % 5) * 0.006; arr[k] += Math.sin(t * 1.3 + i) * 0.04; arr[k + 2] += Math.cos(t * 0.9 + i * 1.7) * 0.03; if (arr[k + 1] < 0) arr[k + 1] = 25; } a.needsUpdate = true; }
       if (FJARIL.visible) FJARIL.children.forEach((b) => { const f = b.userData.f, a = t * f.v + f.fas; b.position.set(f.cx + Math.cos(a) * f.r + Math.sin(t * 1.9 + f.fas) * 0.8, f.h + Math.sin(t * 2.3 + f.fas) * 0.5, f.cz + Math.sin(a) * f.r); b.rotation.y = -a; const w = Math.sin(t * 18 + f.fas) * 0.9; b.userData['v-1'].rotation.z = -w; b.userData.v1.rotation.z = w; });
       if (FLADD.visible) FLADD.children.forEach((b) => { const f = b.userData.f, a = t * f.v + f.fas; b.position.set(f.cx + Math.cos(a) * f.r, f.h + Math.sin(t * 1.7 + f.fas) * 1.2, f.cz + Math.sin(a) * f.r); b.rotation.y = -a; const w = Math.sin(t * 14 + f.fas) * 0.7; b.userData['v-1'].rotation.z = -w; b.userData.v1.rotation.z = w; });
       if (JUL.visible && !lugn) LAMPF.forEach((m, i) => { m.emissiveIntensity = (0.55 + 0.6 * Math.max(0, Math.sin(t * 2.2 + i * 1.3))) * (0.8 + (RED.mork || 0) * 1.2); });
@@ -2239,7 +2248,9 @@
           if (t.ml === 'sol') tm += reglage('Mörkast', 'data-tmx', 0, 100, 5, t.mx, '<span data-tmxn style="min-width:38px; font-size:12.5px; font-weight:500; color:#5d6268">' + t.mx + ' %</span>') + tips('Solen står ' + Math.abs(Math.round(sh)) + '° ' + (sh < 0 ? 'under' : 'över') + ' horisonten vid ' + kls + ', så kartan är ' + pk + ' % mörk. Mörkast blir det när solen är 10° under horisonten. Besökarna får mörkret efter sin egen klocka.');
           else tm += reglage('Mörker', 'data-tmk', 0, 100, 5, t.mk, '<span data-tmkn style="min-width:38px; font-size:12.5px; font-weight:500; color:#5d6268">' + t.mk + ' %</span>');
           tm += underrub('Sol och skuggor') + rad([['klocka', 'Följer klockan'], ['fast', 'Fast']].map(([k, n]) => knapp(n, 'data-tsl="' + k + '"', (t.sl || 'klocka') === k)).join(''));
-          if (t.ml === 'sol' || t.sl !== 'fast') tm += reglage('Visa klockan', 'data-tpt', 0, 23.75, 0.25, provTid === null ? kl.getHours() + kl.getMinutes() / 60 : provTid, '<span data-tptn style="min-width:42px; font-size:12.5px; font-weight:500; color:#5d6268">' + kls + '</span>') + (provTid !== null ? rad(atg('Tillbaka till nu', 'data-a="tidnu"')) : '') + tips(t.sl !== 'fast' ? 'Skuggorna vandrar med den verkliga solen över Dragsö. Lägre än 10° går solen inte, så skuggorna blir aldrig orimligt långa. På natten står den kvar där den gick ner eller kommer upp. ' + (provTid !== null ? 'Klockslaget är bara en förhandsvisning och sparas inte.' : 'Dra i reglaget för att se andra tider.') : (provTid !== null ? 'Klockslaget är bara en förhandsvisning och sparas inte.' : 'Dra i reglaget för att se mörkret vid andra tider.'));
+          const kd = nuTid(), un = solUppNed(kd), hm = (m) => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'), dagNr = Math.round((new Date(kd.getFullYear(), kd.getMonth(), kd.getDate()) - new Date(kd.getFullYear(), 0, 0)) / 864e5), dagTxt = kd.getDate() + ' ' + ['jan', 'feb', 'mar', 'apr', 'maj', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'][kd.getMonth()];
+          if (t.ml === 'sol' || t.sl !== 'fast') tm += reglage('Visa datum', 'data-tdag', 1, 365, 1, dagNr, '<span data-tdagn style="min-width:46px; font-size:12.5px; font-weight:500; color:#5d6268">' + dagTxt + '</span>') + tips('Den ' + dagTxt + ' går solen upp ' + hm(un.upp) + ' och ner ' + hm(un.ned) + ', och står som högst ' + Math.round(un.max) + '°.');
+          if (t.ml === 'sol' || t.sl !== 'fast') tm += reglage('Visa klockan', 'data-tpt', 0, 23.75, 0.25, provTid === null ? kl.getHours() + kl.getMinutes() / 60 : provTid, '<span data-tptn style="min-width:42px; font-size:12.5px; font-weight:500; color:#5d6268">' + kls + '</span>') + ((provTid !== null || provDag !== null) ? rad(atg('Tillbaka till nu', 'data-a="tidnu"')) : '') + tips(t.sl !== 'fast' ? 'Skuggorna vandrar med den verkliga solen över Dragsö. Lägre än 10° går solen inte, så skuggorna blir aldrig orimligt långa. På natten står den kvar där den gick ner eller kommer upp. ' + ((provTid !== null || provDag !== null) ? 'Datum och klockslag är bara en förhandsvisning och sparas inte.' : 'Dra i reglaget för att se andra tider.') : ((provTid !== null || provDag !== null) ? 'Datum och klockslag är bara en förhandsvisning och sparas inte.' : 'Dra i reglaget för att se mörkret vid andra tider.'));
           else tm += tips('Solen står still i sydväst, som tidigare.'); }
         tm += tips('Visas i dag: ' + (nu.vinter ? 'vinter' : nu.host ? 'höst' : nu.var ? 'vår' : 'sommar') + (nu.jul ? ' med juldekorationer' : '') + (nu.hw ? ' med Halloween' : '') + (nu.pask ? ' med påskpynt' : '') + '.');
         h += rub('TEMA') + ruta(tm);
@@ -2271,7 +2282,7 @@
     // redigera symbolens text utan att rita om panelen för varje tangent
     panel.addEventListener('toggle', (e) => { if (e.target.dataset && e.target.dataset.symdet !== undefined) RED.oppenSym = e.target.open; }, true);
     let textFore = false, mkFore = false;
-    panel.addEventListener('change', (e) => { const dd = e.target.dataset; if (dd.tmk !== undefined || dd.tmx !== undefined) mkFore = false; if (dd.tpt !== undefined) uppdatera(); });
+    panel.addEventListener('change', (e) => { const dd = e.target.dataset; if (dd.tmk !== undefined || dd.tmx !== undefined) mkFore = false; if (dd.tpt !== undefined || dd.tdag !== undefined) uppdatera(); });
     panel.addEventListener('focusin', (e) => { if (e.target.dataset.pf || e.target.dataset.un !== undefined) textFore = false; });
     panel.addEventListener('input', (e) => {
       const d = e.target.dataset;
@@ -2286,6 +2297,7 @@
       if (d.tpa !== undefined) { const v = e.target.checked; andra(() => { TL.tema = Object.assign(temaInst(), { pa: v }); if (v) laggTillPask(); }); return; }
       if (d.thw !== undefined) { const v = e.target.checked; andra(() => { TL.tema = Object.assign(temaInst(), { hw: v }); if (v) laggTillHw(); }); return; }
       if (d.tmx !== undefined) { if (!mkFore) { fore(); mkFore = true; } TL.tema = Object.assign(temaInst(), { mx: +e.target.value }); const sp = panel.querySelector('[data-tmxn]'); if (sp) sp.textContent = e.target.value + ' %'; applTema(); this.spara(); lokalSpara(); return; }
+      if (d.tdag !== undefined) { provDag = +e.target.value; const sp = panel.querySelector('[data-tdagn]'); if (sp) { const kd = nuTid(); sp.textContent = kd.getDate() + ' ' + ['jan', 'feb', 'mar', 'apr', 'maj', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'][kd.getMonth()]; } applTema(); return; }
       if (d.tpt !== undefined) { provTid = +e.target.value; const sp = panel.querySelector('[data-tptn]'); if (sp) sp.textContent = String(Math.floor(provTid)).padStart(2, '0') + ':' + String(Math.round((provTid % 1) * 60)).padStart(2, '0'); applTema(); return; }
       if (d.tmk !== undefined) { if (!mkFore) { fore(); mkFore = true; } TL.tema = Object.assign(temaInst(), { mk: +e.target.value }); const sp = panel.querySelector('[data-tmkn]'); if (sp) sp.textContent = e.target.value + ' %'; applTema(); this.spara(); lokalSpara(); return; }
       if (d.tj !== undefined) { const v = e.target.checked; andra(() => { TL.tema = Object.assign(temaInst(), { jul: v }); if (v) laggTillJul(); }); return; }
@@ -2345,7 +2357,7 @@
       else if (a === 'lokalnej') { lokalErbjud = null; try { window.localStorage.removeItem(LNYCKEL); } catch (er) {} uppdatera(); }
       else if (a === 'tom') { visaTom = !visaTom; uppdatera(); }
       else if (a === 'las') { andra(() => { TL.las = TL.las ? 0 : 1; }); sel = sel.filter((f) => !last(f)); ritaHandtag(); uppdatera(); }
-      else if (a === 'tidnu') { provTid = null; applTema(); uppdatera(); }
+      else if (a === 'tidnu') { provTid = null; provDag = null; applTema(); uppdatera(); }
       else if (a === 'tomnej') { visaTom = false; uppdatera(); }
       else if (a === 'forgott') { visaForGott = sel[0] && sel[0].gid || ''; forGottOk = false; uppdatera(); }
       else if (a === 'forgottnej') { visaForGott = ''; uppdatera(); }
@@ -2359,7 +2371,7 @@
       else atgard(a);
     });
     const setVerktyg = (v) => { verktyg = v; this._verktyg = v; if (v === 'bygg') laddaAlla(); if (v === 'lager' && !lagerVal) lagerVal = TL.lager[0] || ''; punkter = []; RED.musPunkt = null; RED.radAntal = 0; spokBort(); spokGom(); hover = null; ritaPre(); if (v !== 'valj') { sel = []; ritaHandtag(); if (this.state.flyttVal) this.setState({ flyttVal: '', flyttNamn: '' }); } musNy = true; uppdatera(); };
-    RED.visa = (on) => { if (!on && provTid !== null) { provTid = null; applTema(); }
+    RED.visa = (on) => { if (!on && (provTid !== null || provDag !== null)) { provTid = null; provDag = null; applTema(); }
       if (!on) { punkter = []; ritaPre(); sel = []; ritaHandtag(); spokBort(); spokGom(); hover = null; visaHjalp = false; ritaHjalp(); if (ovanifran) vaxlaOvan(); }
       ovUppdatera(); uppdatera();
     };
@@ -2709,6 +2721,7 @@
     listaEl.querySelectorAll('.k3d-grupp').forEach(function (g) { g.hidden = !(tillstand.kat === 'alla' || g.dataset.kat === tillstand.kat); });
     listaEl.querySelectorAll('.k3d-rad').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.id === tillstand.val ? 'true' : 'false'); b.hidden = !!(komp && komp.arDold && komp.arDold(b.dataset.id)); });
     var p = aktuella().find(function (q) { return q.id === tillstand.val; });
+    if (p) valdPlats = null; else if (valdPlats) { platsKort(); return; }
     if (!p) { kortEl.hidden = true; kortEl.innerHTML = ''; return; }
     kortEl.innerHTML =
       '<div class="k3d-kort-topp"><div><p class="k3d-kort-kat" style="color:' + (p.kat === 'aktivitet' ? '#0270b8' : '#035a92') + '">' + KAT[p.kat].toUpperCase() + '</p><h3>' + p.namn + '</h3></div>' +
@@ -2718,7 +2731,7 @@
     kortEl.hidden = false;
   }
   function satt(s) {
-    if (s.val !== undefined) egenSlug = '';
+    if (s.val !== undefined) { egenSlug = ''; valdPlats = null; }
     if (s.kat && s.kat !== tillstand.kat) {
       var p = aktuella().find(function (q) { return q.id === tillstand.val; });
       if (p && s.kat !== 'alla' && p.kat !== s.kat) s.val = '';
@@ -2730,6 +2743,31 @@
   /* ---- sök, direktlänkar, snabbval, norrpil och engångshjälp ---- */
   var sokEl = $('.k3d-sok'), sokLista = $('.k3d-sok-lista'), kompassEl = $('.k3d-kompass'), tipsEl = $('.k3d-tips');
   var egenSlug = '', vantandeSlug = null, sokRes = [], hjalpTimer = null;
+
+  /* ---- platsnummer från områdeskartan (lokalt tillägg 2026-12-08) ----
+     includes/karta3d.php skickar med områdeskartans platser (modulen karta) som [nr, x, z, pool], redan omräknade till
+     scenens meter, och platstyperna (pooler) med zon, namn och adress till Lediga platser. De går att söka på ("612",
+     "stuga 12", "T4"), och en träff flyger dit och visar ett kort. Direktlänk: #karta=plats-612. */
+  var PLATSER = Array.isArray(CFG.platser) ? CFG.platser : [], POOLER = CFG.pooler || {}, PT = CFG.platsText || {}, valdPlats = null;
+  var PORD = { plats: 'plats pitch platz', talt: 'taltplats talt tent pitch zeltplatz zelt', stuga: 'stuga cabin hutte', rum: 'rum room zimmer' };
+  function platsIndex(ext) {
+    var egna = {}; ext.forEach(function (r) { if (r.typ === 'stuga') egna[norm(r.nr)] = 1; });
+    return PLATSER.map(function (a) {
+      var po = POOLER[a[3]] || { typ: 'plats' }, typ = po.typ;
+      if (typ === 'stuga' && egna[norm(a[0])]) return null;   // stugan har redan fått numret i kartan
+      var namn = (PT[typ] || PT.plats || 'Plats') + ' ' + a[0];
+      return { typ: 'plats', nr: a[0], slug: 'plats-' + slug(a[0]), namn: namn, x: a[1], z: a[2], pool: po, nyckel: norm(a[0] + ' ' + namn + ' ' + (PORD[typ] || '') + ' ' + (po.namn || '')) };
+    }).filter(Boolean);
+  }
+  function platsKort() {
+    var r = valdPlats, po = r.pool;
+    kortEl.innerHTML =
+      '<div class="k3d-kort-topp"><div><p class="k3d-kort-kat" style="color:#035a92">' + esc(String(po.zon || '').toUpperCase()) + '</p><h3>' + esc(r.namn) + '</h3></div>' +
+      '<button type="button" class="k3d-kort-stang" aria-label="' + t('stangKort') + '">' + ikon('stang', 18) + '</button></div>' +
+      (po.namn ? '<p class="k3d-kort-text">' + esc(po.namn) + '</p>' : '') +
+      '<div class="k3d-kort-knappar">' + (po.lediga ? '<a class="k3d-kort-lank" href="' + esc(po.lediga) + '">' + esc(PT.lediga || t('lasMer')) + '</a>' : '') + '<button type="button" class="k3d-kort-dela">' + t('dela') + '</button></div>';
+    kortEl.hidden = false;
+  }
   function norm(v) { return String(v).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
   function slug(v) { return norm(v).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); }
   function esc(v) { return String(v).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -2751,12 +2789,12 @@
       if (r.typ === 'stuga') ut.push({ typ: 'stuga', slug: r.slug, namn: t('stuga') + r.nr, x: r.x, z: r.z, nyckel: norm('stuga ' + r.nr + ' cabin ' + r.nr + ' hutte ' + r.nr) });
       else if (r.typ === 'grupp') ut.push({ typ: 'grupp', slug: r.slug, namn: r.namn, x: r.x, z: r.z, nyckel: norm(r.namn) });
     });
-    return ut;
+    return ut.concat(platsIndex(ext));
   }
   function sokTraffar(q) {
     var toks = norm(q).split(/\s+/).filter(Boolean); if (!toks.length) return [];
     var re = toks.map(function (tk) { var e = tk.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); return /^[0-9]+$/.test(tk) ? new RegExp('(^|[^a-z0-9])' + e) : new RegExp(e); });
-    var forst = function (r) { return norm(r.namn).indexOf(toks[0]) === 0 ? 0 : 1; };
+    var sist = toks[toks.length - 1], forst = function (r) { return r.nr != null && norm(r.nr) === sist ? -1 : (norm(r.namn).indexOf(toks[0]) === 0 ? 0 : 1); };   // exakt platsnummer först (lokalt tillägg)
     return sokIndex().filter(function (r) { return re.every(function (x) { return x.test(r.nyckel); }); })
       .sort(function (a, b) { return forst(a) - forst(b) || String(a.namn).localeCompare(String(b.namn), SPRAK, { numeric: true }); }).slice(0, 8);
   }
@@ -2770,7 +2808,7 @@
   function gaTill(r) {
     if (!r) return;
     if (r.typ === 'poi') { if (tillstand.val === r.id) satt({ val: '' }); satt({ val: r.id, kat: 'alla' }); }
-    else { satt({ val: '' }); egenSlug = r.slug; if (komp && r.x != null) { komp._senast = ''; komp.flyg(r.x, r.z, 55); } }
+    else { satt({ val: '' }); egenSlug = r.slug; if (komp && r.x != null) { komp._senast = ''; komp.flyg(r.x, r.z, r.typ === 'plats' ? 40 : 55); } if (r.typ === 'plats') { valdPlats = r; rita(); } }
     if (komp && r.x != null && komp.markera) komp.markera(r.x, r.z);
     synkaHash();
   }
@@ -2800,8 +2838,8 @@
     satt({ val: v, kat: 'alla' });
   });
   kortEl.addEventListener('click', function (e) {
-    var b = e.target.closest('.k3d-kort-dela'); if (!b || !tillstand.val) return;
-    var url = location.origin + location.pathname + location.search + '#karta=' + slug(tillstand.val);
+    var b = e.target.closest('.k3d-kort-dela'), sl = tillstand.val ? slug(tillstand.val) : (valdPlats ? valdPlats.slug : ''); if (!b || !sl) return;
+    var url = location.origin + location.pathname + location.search + '#karta=' + sl;
     var klar = function () { b.textContent = t('delad'); setTimeout(function () { b.textContent = t('dela'); }, 2200); };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(klar, function () { window.prompt(t('dela'), url); }); else window.prompt(t('dela'), url);
   });
