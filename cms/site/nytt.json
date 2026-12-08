@@ -1,5 +1,19 @@
 [
   {
+    "version": "1.34",
+    "date": "8 december 2026",
+    "items": [
+      "<strong>Tydligare fel när något inte går att spara.</strong> Fältet det gäller får en röd ram, och meddelandet säger vilken text det är, att dina ändringar finns kvar och vem du ska höra av dig till. Det står kvar tills du stänger det, så att du hinner ta en skärmbild."
+    ]
+  },
+  {
+    "version": "1.33.2",
+    "date": "8 december 2026",
+    "items": [
+      "<strong>Utflykter i menyn Mer.</strong> Lägg till, ta bort och flytta korten under Utflykter från Dragsö på sidan Hitta hit, och ge dem knappar till utflyktsmålens webbplatser. Namn, text och knapptext ändrar du som förut direkt på sidan."
+    ]
+  },
+  {
     "version": "1.33.1",
     "date": "7 december 2026",
     "items": [

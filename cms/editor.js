@@ -189,7 +189,7 @@
     btn.disabled = true;
     btn.textContent = 'Sparar…';
     try { await saveServer(false); }
-    catch (e) { toast(e.status === 401 ? 'Du har blivit utloggad. Logga in i en ny flik (cms/) och spara igen – dina ändringar finns kvar här.' : 'Kunde inte spara: ' + e.message, true); }
+    catch (e) { saveError(e); }
     finally { saving = false; updateBar(); }
   }
 
@@ -707,7 +707,7 @@
     try { await saveServer(true); }
     catch (e) {
       // Servern godtog inte ändringen (t.ex. en ogiltig adress): ta tillbaka den.
-      if (e.status === 422) { set(path, cur); undo = undo0; saveDraft(); updateBar(); toast('Kunde inte ändra: ' + e.message, true); }
+      if (e.status === 422) { set(path, cur); undo = undo0; saveDraft(); updateBar(); saveError(e, 'Kunde inte ändra'); }
       else toast('Kunde inte spara: ' + e.message + ' Ändringen finns kvar – försök igen med Spara.', true);
       return;
     }
@@ -1994,7 +1994,7 @@
         const v = sel.value;
         if (cur) sel.value = cur;
         // Byter man sida sparas ändringarna först (de publiceras inte), så att de finns kvar på nästa sida (1.25).
-        if (dirty()) { try { await saveServer(true); } catch (e) { toast('Kunde inte spara: ' + e.message, true); return; } }
+        if (dirty()) { try { await saveServer(true); } catch (e) { saveError(e); return; } }
         location.href = url(v.startsWith('cms/') ? v : v + '?edit');
       };
     } else {
@@ -2087,7 +2087,7 @@
         const m = /(?:vid|Fältet) ([\w\-.]+)/.exec(e.message || '');
         const fel = m ? pending().find(c => m[1] === c.path || m[1].startsWith(c.path + '.') || c.path.startsWith(m[1] + '.')) : null;
         showChanges(bar.querySelector('.cms-count'), fel ? { path: fel.path, text: e.message } : { text: e.message });
-        toast('Kunde inte publicera: ' + e.message, true);
+        saveError(e, 'Kunde inte publicera');
       }
     } finally {
       btn.textContent = 'Publicera';
@@ -2194,12 +2194,12 @@
 
   // Det som inte är sparat sparas (publiceras inte) innan man lämnar, så att det finns kvar nästa gång (1.25).
   async function exit() {
-    if (dirty()) { try { await saveServer(true); } catch (e) { if (!confirm('Kunde inte spara: ' + e.message + '\n\nLämna ändå? Ändringarna finns kvar i den här webbläsaren.')) return; } }
+    if (dirty()) { try { await saveServer(true); } catch (e) { if (!confirm('Kunde inte spara: ' + explain(e.message).text + '\n\nLämna ändå? Ändringarna finns kvar i den här webbläsaren.')) return; } }
     location.href = location.pathname + location.hash;
   }
 
   async function logout() {
-    if (dirty()) { try { await saveServer(true); } catch (e) { if (!confirm('Kunde inte spara: ' + e.message + '\n\nLogga ut ändå? Ändringarna finns kvar i den här webbläsaren.')) return; } }
+    if (dirty()) { try { await saveServer(true); } catch (e) { if (!confirm('Kunde inte spara: ' + explain(e.message).text + '\n\nLogga ut ändå? Ändringarna finns kvar i den här webbläsaren.')) return; } }
     try { await api('logout', {}); } catch (e) { toast(e.message, true); return; }
     undo = [];
     location.href = url('cms/index.php');
@@ -2207,14 +2207,65 @@
 
   // ---- Notiser ----
   let toastTimer;
-  function toast(msg, bad) {
+  function toast(msg, bad, detail) {
     let t = document.querySelector('.cms-toast');
     if (!t) { t = document.createElement('div'); t.className = 'cms-toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
     t.textContent = msg;
+    // Fel med en teknisk uppgift (1.34): står kvar tills man stänger det, så att det hinner läsas och fotograferas.
+    if (detail) {
+      const d = document.createElement('small'); d.className = 'cms-toast-detail'; d.textContent = 'Teknisk uppgift: ' + detail; t.appendChild(d);
+      const x = document.createElement('button'); x.type = 'button'; x.className = 'cms-toast-x'; x.setAttribute('aria-label', 'Stäng'); x.textContent = '×';
+      x.onclick = () => { t.classList.remove('cms-show'); document.querySelectorAll('.cms-fel').forEach(el => el.classList.remove('cms-fel')); };
+      t.appendChild(x);
+    }
     t.classList.toggle('cms-bad', !!bad);
     t.classList.add('cms-show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => t.classList.remove('cms-show'), bad ? 7000 : 3500);
+    if (!detail) toastTimer = setTimeout(() => t.classList.remove('cms-show'), bad ? 7000 : 3500);
+  }
+
+  // Ett fel från servern i ord som redaktören förstår (1.34). Servern skriver t.ex. "Fältet pages.camping.zones.list.1.priceTo
+  // får inte ändras": sökvägen pekas ut på sidan (röd ram), och meddelandet säger vilken text det gäller och vem man frågar.
+  // Ger { text, detail }; detail = serverns meddelande, för den som ska rätta felet.
+  function explain(msg) {
+    msg = String(msg || '');
+    const m = /(?:vid|Fältet)\s+([\w@-]+(?:\.[\w@-]+)+)/.exec(msg);
+    if (!m) return { text: msg, detail: '' };
+    const path = m[1];
+    const all = [...document.querySelectorAll('[data-cms], [data-cms-img]')];
+    const el = all.find(e => (e.dataset.cms || e.dataset.cmsImg) === path) || all.find(e => (e.dataset.cms || e.dataset.cmsImg || '').startsWith(path + '.'));
+    let where = '';
+    if (el) {
+      document.querySelectorAll('.cms-fel').forEach(e => e.classList.remove('cms-fel'));
+      el.classList.add('cms-fel');
+      el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      const txt = (el.textContent || el.getAttribute('alt') || '').replace(/\s+/g, ' ').trim();
+      const kort = txt.length > 40 ? txt.slice(0, 38) + '…' : txt;
+      // Raden fältet står i (t.ex. zonens namn bredvid priset) och rubriken ovanför, så att redaktören hittar rätt.
+      const ren = (x) => x.textContent.replace(/\s+/g, ' ').trim().slice(0, 50);
+      let rad = el.parentElement, namn = '';
+      for (let i = 0; rad && i < 4 && !namn; i++, rad = rad.parentElement) {
+        // Ett namn, inte en siffra: helst en rubrik eller fet text (zonens namn bredvid priset).
+        const ok = [...rad.querySelectorAll('[data-cms]')].filter(x => x !== el && !x.contains(el) && !el.contains(x) && /\p{L}/u.test(ren(x)));
+        const n = ok.find(x => /^(B|STRONG|H[2-6]|DT|TH)$/.test(x.tagName)) || ok[0];
+        if (n) namn = ren(n);
+      }
+      const box = el.closest('section, article, .band');
+      const rub = box && box.querySelector('h1, h2, h3');
+      const rubrik = rub && !rub.contains(el) ? ren(rub).replace(/[.:!?]+$/, '') : '';
+      where = (kort ? ` Det gäller ”${kort}”` : ' Det gäller fältet med röd ram') + (namn && namn !== rubrik ? ` (${namn})` : '') + (rubrik ? ` under ${rubrik}` : '') + '.';
+    }
+    const reason = /får inte ändras/.test(msg) ? 'Den här texten går inte att spara från redigeringsläget.'
+      : /Ogiltigt id|Felaktiga fält|Fel typ|Fält saknas|Strukturen har ändrats/.test(msg) ? 'Det finns ett tekniskt fel i sidans innehåll.'
+      : msg.replace(/\s+vid\s+[\w@.-]+\.?$/, '') + '.';
+    const vem = session.contact ? ` Hör av dig till ${session.contact} och skicka gärna en skärmbild.` : ' Skicka gärna en skärmbild till den som sköter webbplatsen.';
+    return { text: reason.replace(/\.\.$/, '.') + where + ' Dina ändringar finns kvar i den här webbläsaren.' + vem, detail: msg };
+  }
+  // "Kunde inte spara: …" med förklaringen ovan.
+  function saveError(e, prefix = 'Kunde inte spara') {
+    if (e && e.status === 401) { toast('Du har blivit utloggad. Logga in i en ny flik (cms/) och spara igen – dina ändringar finns kvar här.', true); return; }
+    const f = explain(e && e.message);
+    toast(prefix + ': ' + f.text, true, f.detail);
   }
 
   const escapeHtml = (s) => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -2428,7 +2479,11 @@
       .cms-toast { position: fixed; left: 50%; bottom: 110px; transform: translate(-50%, 12px); z-index: 2147483002; max-width: min(520px, calc(100vw - 32px)); padding: 10px 16px;
         background: #111827; color: #fff; border-radius: 8px; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; }
       .cms-toast.cms-show { opacity: 1; transform: translate(-50%, 0); }
-      .cms-toast.cms-bad { background: #B91C1C; }`;
+      .cms-toast.cms-bad { background: #B91C1C; }
+      .cms-toast-detail { display: block; margin-top: 6px; font-size: 12px; opacity: .85; word-break: break-all; }
+      .cms-toast-x { position: absolute; top: 4px; right: 6px; width: 28px; height: 28px; border: 0; background: transparent; color: inherit; font-size: 20px; line-height: 1; cursor: pointer; }
+      .cms-toast:has(.cms-toast-x) { padding-right: 36px; pointer-events: auto; }
+      body.cms-on .cms-fel { outline: 3px solid #DC2626 !important; outline-offset: 3px; }`;
     const s = document.createElement('style');
     s.textContent = css;
     document.head.appendChild(s);
@@ -2464,7 +2519,7 @@
   function hitHref(h) { return new URL(h.url, CMS).href + '&focus=' + encodeURIComponent(h.path); }
   async function goToHit(list, i, q) {
     sessionStorage.setItem('cms-sok', JSON.stringify({ q, list, back: CMS + 'page.php?m=sok&q=' + encodeURIComponent(q) }));
-    if (dirty()) { try { await saveServer(true); } catch (e) { toast('Kunde inte spara: ' + e.message, true); return; } }
+    if (dirty()) { try { await saveServer(true); } catch (e) { saveError(e); return; } }
     location.href = hitHref(list[i]);
   }
   function startSearch(anchor) {

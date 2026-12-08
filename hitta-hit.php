@@ -61,10 +61,21 @@ $map = 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode('Drags�
         <?= dr_text("$p.around.eyebrow", 'p', ' class="eyebrow"') ?>
         <?= dr_text("$p.around.title", 'h2') ?>
       </div>
-      <div class="rent">
+      <?php /* Korten läggs till, tas bort, flyttas och får knappar i modulen utflykter (cms/site/modules/utflykter). */ ?>
+      <div class="rent utflykter">
         <?php foreach ((array)dr_get("$p.around.list") as $i => $x): ?>
-        <div class="rent-item"><?= dr_text("$p.around.list.$i.name", 'h3') ?><?= dr_text("$p.around.list.$i.text", 'p') ?></div>
+        <div class="rent-item"><?= dr_text("$p.around.list.$i.name", 'h3') ?><?= dr_text("$p.around.list.$i.text", 'p') ?>
+          <?php if (!empty($x['links'])): ?><div class="utflykt-lankar">
+            <?php foreach ($x['links'] as $j => $l): $href = (string)($l['href'] ?? ''); $ut = (bool)preg_match('#^https?://#', $href);
+              if (preg_match('/^([\w-]+)\.php$/', $href, $m)) $href = dr_url($m[1]); ?>
+            <a class="btn btn-ljus" href="<?= h($href) ?>"<?= $ut ? ' target="_blank" rel="noopener"' : '' ?>><span<?= dr_attr("$p.around.list.$i.links.$j.label") ?>><?= dr_t("$p.around.list.$i.links.$j.label") ?></span><?= $ut ? ' <span aria-hidden="true">↗</span>' : '' ?></a>
+            <?php endforeach; ?>
+          </div><?php endif; ?>
+        </div>
         <?php endforeach; ?>
+        <?php if (isset($_GET['edit'])): ?>
+        <p class="upplev-cms" data-cms-module="utflykter" data-cms-module-text="Utflykter läggs till, tas bort och flyttas under Utflykter i CMS:et (menyn Mer). Där ändrar du också knapparna och deras adresser. Namn, text och knapptext ändrar du direkt här på sidan."><span class="btn btn-ljus">+ Lägg till, ta bort eller flytta utflykter</span></p>
+        <?php endif; ?>
       </div>
     </div>
   </div>

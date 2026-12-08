@@ -2044,6 +2044,11 @@ body:has(.sok-kort:not([hidden])) .mobilbar { display: none; }
 /* Upplev i redigeringsläget: vägen till Mer → Aktiviteter (aktiviteter.php). */
 .upplev-cms { grid-column: 1 / -1; margin: 16px 0 0; }
 
+/* Utflykter på Hitta hit: knapparna till utflyktsmålens webbplatser längst ned i kortet (modulen utflykter). */
+.utflykter .rent-item { grid-template-rows: auto 1fr auto; }
+.utflykt-lankar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.utflykt-lankar .btn { padding: 10px 14px; font-size: 0.95rem; }
+
 /* Boka med ett val (boka.php, $direkt): kort rad i stället för rubrik och kartruta. */
 .boka-direkt { padding-block: 14px 10px; }
 .boka-direkt .crumbs { margin: 0 0 4px; }

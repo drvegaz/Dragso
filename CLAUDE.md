@@ -54,7 +54,7 @@ den efter varje arbetspass. Den här filen beskriver hur sajten fungerar och reg
 - Synka med `php C:\Web\cms-core\sync.php "C:/Web/Dragsö"`. Ändra aldrig i `cms/` direkt (utom `cms/site/`).
 - Varje uppdatering får en rad under "Nytt i CMS:et" i `cms/site/hjalp.html` och i `cms/site/nytt.json`.
 - Moduler (config `modules`): banners, oppettider (grupper, säsonger, avvikelser), sprak, formular, anvandare, statistik,
-  hogtider, block, sidor, och Dragsös egna i `cms/site/modules/`: karta, program, tidtabeller, platsstorlekar, aktiviteter, uthyrning.
+  hogtider, block, sidor, och Dragsös egna i `cms/site/modules/`: karta, program, tidtabeller, platsstorlekar, aktiviteter, uthyrning, utflykter.
 - Viktiga funktioner i kärnan: Spara utan att publicera (`cms/storage/utkast.json`), block för textsidornas avsnitt
   (`block_lists`; dolda avsnitt `dold: true` med `block_hide`, sajten hoppar över dem med `dr_avsnitt()`), gallerier (`image_lists`, `data-cms-gallery`), länkar i text (`data-cms-links`, sparas som
   `[text](sidnamn|https://…|mailto:|tel:)`), adresser i två led (`CMS_PAGE`).
@@ -152,7 +152,8 @@ PHP-sidor som ritas på servern, en fil per sida, egna adresser per sida och spr
   (`FLYTT_OPPEN`); personliga länkar med `python tools/flytt-nyckel.py "Namn"`.
 - `/flyttlista.html` från `python tools/flyttlista.py` (lokal server på 8766; `--fran-json` utan att hämta något):
   gamla sidor jämförda med nya.
-- Kontroller: `python tools/tillganglighet.py`, `python tools/oversattning-kolla.py <data-mapp>`.
+- Kontroller: `python tools/tillganglighet.py`, `python tools/oversattning-kolla.py <data-mapp>`, och efter nya sidor eller
+  fält `php tools/cms-falt-kolla.php [<testsidans site.json>]` (allt klickbart går att spara; nya nycklar i editable_keys).
 
 ## Gamla sajten
 

@@ -19,7 +19,7 @@ return [
   // på servern). mail_from bör vara samma adress som user, annars kan one.com stoppa eller skräpmärka mejlen.
   'smtp' => ['host' => 'send.one.com', 'port' => 587, 'user' => '', 'pass' => ''],
 
-  'modules' => ['banners', 'oppettider', 'sprak', 'formular', 'anvandare', 'statistik', 'karta', 'program', 'tidtabeller', 'platsstorlekar', 'aktiviteter', 'uthyrning', 'hogtider', 'block', 'sidor', 'sok', 'sokord'],
+  'modules' => ['banners', 'oppettider', 'sprak', 'formular', 'anvandare', 'statistik', 'karta', 'program', 'tidtabeller', 'platsstorlekar', 'aktiviteter', 'uthyrning', 'utflykter', 'hogtider', 'block', 'sidor', 'sok', 'sokord'],
   // Sidfilerna (sidväljaren i redigeringsläget och grupperna i översättningen).
   'pages' => [
     'index.php' => 'Startsida',
@@ -179,7 +179,12 @@ return [
 
   // Standardlistan i cms/lib.php plus imageAlt (bildbeskrivningar).
   'editable_keys' => ['title', 'seoTitle', 'eyebrow', 'lead', 'text', 'label', 'intro', 'body', 'list', 'sub', 'note',
-    'q', 'a', 'quote', 'name', 'summary', 'role', 'phone', 'email', 'value', 'price', 'rows', 'tag', 'badge', 'address', 'imageAlt'],
+    'q', 'a', 'quote', 'name', 'summary', 'role', 'phone', 'email', 'value', 'price', 'rows', 'tag', 'badge', 'address', 'imageAlt',
+    // Fält som sidorna gör klickbara men som saknades här (Andreas fick "får inte ändras" på zonpriserna, 2026-12-08):
+    'priceTo', 'range', 'except', 'namn', 'rent', 'heading', 'dates', 'cta', 'short', 'lediga', 'zones', 'sizes', 'season', 'more',
+    'priceLink', 'mapTitle', 'mapText', 'ledigaTitle', 'ledigaText', 'redTag', 'helpTitle', 'helpText', 'vagn', 'bil', 'djup',
+    'pdf', 'searchTitle', 'warnTitle', 'warnText', 'bookTitle', 'bookText', 'other', 'offText', 'nearby', 'welcome', 'network',
+    'alla', 'paddla', 'bat', 'land', 'know', 'meta', 'fraga', 'cols', 'fakta'],
   'image_keys' => ['image'],
   'image_dirs' => ['assets/img', 'uploads'],
   // Knappar och korta texter som syns på många sidor.

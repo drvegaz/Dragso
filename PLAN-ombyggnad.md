@@ -799,3 +799,23 @@ pekas om. Efteråt: `tools/flyttlista.py --fran-json` (KEEP/QR/ERSATT), `tools/o
   (Mattias), och ligger kvar tills man trycker på Platsnummer. Sparas inte; det sparade valet ändras bara med knappen.
 - 2026-12-08: 3D-kartan: Platsnummer är en switch (role=switch, aria-checked) och av snabbvalen ligger bara Översikt kvar
   över kartan (Stranden, Lekplatsen, Bryggan tas bort av det lokala tillägget i karta3d.js) (Mattias). Provat på testsidan.
+- 2026-12-08: Modulen utflykter (Mattias: knappar till utflyktsmålens webbplatser, redigerbart): Mer → Utflykter,
+  `cms/site/modules/utflykter/` (som Uthyrning). Korten i pages.hitta-hit.around.list = {id, name, text, links[{label, href}]},
+  fri lista (`validate_utflykter`, högst 12 kort och 3 knappar). hitta-hit.php ritar knapparna (utanför = ny flik, ↗) och
+  modulknappen i redigeringsläget. Testsidans innehåll: id och knappar (Visit Karlskrona, ark56.se, hittaut.nu/karlskrona,
+  Wämöparken på karlskrona.se), översättningsnycklarna till @id och knapptexten på en/de (`tools/arkiv/utflykter-in.php`,
+  hämtat, kontrollerat oförändrat, uppladdat). 'utflykter' i modules i båda config-filerna lokalt och i testsidans config.php.
+  Hjälpen (#utflykter), Nytt (1.33.2). Provat lokalt (nytt kort, flytta, spara, fel adress stoppas, en/de följer id) och på
+  testsidan (sv/en, dator och mobil, mörkt läge); lokala data återställda.
+- 2026-12-08: Andreas fick "Kunde inte spara: Fältet pages.camping.zones.list.1.priceTo får inte ändras" (cirka 12:27).
+  Orsak: sidorna gjorde 45 fält klickbara vars nyckel saknades i editable_keys (zonernas och tältens pris "till", Camping:s
+  rubriker och texter, toc, säsong, Uthyrning:s filter och kolumner, grupper:s fakta, På plats welcome/wifi m.fl.). Tillagda i
+  båda config-filerna och i testsidans config.php. Två innehållsfel gjorde att inget alls gick att spara på sidorna: frågeavsnittet
+  på Obokningsbara platser hade id "fq-obokningsbara-platser" (block godtar högst 20 tecken, nu "fq-obokningsbara", översättningarna
+  följer med) och Friskvård "Hyra cykel" hade 
+ från importen (`tools/arkiv/rattelser-1208.php`, hämtat, kontrollerat,
+  uppladdat). Ny kontroll `tools/cms-falt-kolla.php` (alla data-cms-fält på alla sidor mot validate_change, och de fria listorna):
+  0 fel mot testsidans innehåll. cms-core 1.34: felmeddelandet pekar ut fältet med röd ram, säger vilken text och rad det gäller,
+  att ändringarna finns kvar och att man ska höra av sig till contact_person; står kvar tills det stängs, med "Teknisk uppgift".
+  Hjälpen och Nytt (1.34). Andreas ändringar på Camping finns troligen kvar i hans webbläsare: öppna Camping i redigeringsläget
+  och tryck Publicera.
