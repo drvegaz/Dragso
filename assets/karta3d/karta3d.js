@@ -16,6 +16,73 @@
   var BAS = CFG.bas || (skript ? skript.src.replace(/[^\/]*$/, '') : '/assets/karta3d/');
   var VER = skript ? (skript.src.match(/\?[^#]*/) || [''])[0] : '';   // samma versionsnummer på stilmallen som på skriptet
 
+  /* ---- språk: svenska (standard), engelska, tyska. Väljs med CFG.sprak eller <html lang>. ---- */
+  var SPRAK = String(CFG.sprak || document.documentElement.lang || 'sv').slice(0, 2).toLowerCase();
+  if (SPRAK !== 'en' && SPRAK !== 'de') SPRAK = 'sv';
+  var TXT = {
+    sv: { flik: 'Områdeskarta 3D', etikett: 'OMRÅDESKARTA', rubrik: 'Hitta på Dragsö', visa: 'Visa', alla: 'Allt', aktivitet: 'Aktiviteter och bad', service: 'Service', lista: 'Lista', stang: 'Stäng kartan', allaPlatser: 'Alla platser', tipsD: 'Dra för att flytta. Högerklicka och dra för att vrida. Scrolla för att zooma.', tipsM: 'Dra för att flytta. Två fingrar vrider och zoomar.', laddar: 'Laddar kartan …', fel: '3D-kartan kunde inte visas på den här enheten. Listan visar alla platser.', duk: '3D-karta över Dragsö. Använd listan för att välja en plats.', zin: 'Zooma in', zut: 'Zooma ut', hem: 'Visa hela ön', sok: 'Sök t.ex. bastu eller stuga 12', sokEtikett: 'Sök på kartan', ingen: 'Inga träffar', vyer: 'Gå till', vOversikt: 'Översikt', vStranden: 'Stranden', vLek: 'Lekplatsen', vBryggan: 'Bryggan', dela: 'Kopiera länk', delad: 'Länken är kopierad', norr: 'Norr', stangKort: 'Stäng', stuga: 'Stuga ', lasMer: 'Läs mer' },
+    en: { flik: 'Area map 3D', etikett: 'AREA MAP', rubrik: 'Find your way around Dragsö', visa: 'Show', alla: 'All', aktivitet: 'Activities and swimming', service: 'Services', lista: 'List', stang: 'Close the map', allaPlatser: 'All places', tipsD: 'Drag to move. Right-click and drag to rotate. Scroll to zoom.', tipsM: 'Drag to move. Use two fingers to rotate and zoom.', laddar: 'Loading the map …', fel: 'The 3D map could not be shown on this device. The list shows all places.', duk: '3D map of Dragsö. Use the list to pick a place.', zin: 'Zoom in', zut: 'Zoom out', hem: 'Show the whole island', sok: 'Search, e.g. sauna or cabin 12', sokEtikett: 'Search the map', ingen: 'No results', vyer: 'Go to', vOversikt: 'Overview', vStranden: 'The beach', vLek: 'Playground', vBryggan: 'The pier', dela: 'Copy link', delad: 'Link copied', norr: 'North', stangKort: 'Close', stuga: 'Cabin ', lasMer: 'Read more' },
+    de: { flik: 'Geländekarte 3D', etikett: 'GELÄNDEKARTE', rubrik: 'Orientierung auf Dragsö', visa: 'Anzeigen', alla: 'Alles', aktivitet: 'Aktivitäten und Baden', service: 'Service', lista: 'Liste', stang: 'Karte schließen', allaPlatser: 'Alle Orte', tipsD: 'Ziehen zum Verschieben. Rechtsklick und ziehen zum Drehen. Scrollen zum Zoomen.', tipsM: 'Ziehen zum Verschieben. Mit zwei Fingern drehen und zoomen.', laddar: 'Karte wird geladen …', fel: 'Die 3D-Karte kann auf diesem Gerät nicht angezeigt werden. Die Liste zeigt alle Orte.', duk: '3D-Karte von Dragsö. Wählen Sie einen Ort in der Liste.', zin: 'Hineinzoomen', zut: 'Herauszoomen', hem: 'Ganze Insel anzeigen', sok: 'Suchen, z. B. Sauna, Hütte 12', sokEtikett: 'Auf der Karte suchen', ingen: 'Keine Treffer', vyer: 'Gehe zu', vOversikt: 'Übersicht', vStranden: 'Strand', vLek: 'Spielplatz', vBryggan: 'Steg', dela: 'Link kopieren', delad: 'Link kopiert', norr: 'Norden', stangKort: 'Schließen', stuga: 'Hütte ', lasMer: 'Mehr erfahren' }
+  };
+  function t(k) { return (TXT[SPRAK] && TXT[SPRAK][k]) || TXT.sv[k] || k; }
+  /* Översättning av platsernas namn och texter. Texter som redaktörer ändrat i verktyget visas som de skrevs. */
+  var TR = {
+    en: {
+      reception: ['Reception', 'Check-in and questions. Monday to Friday 08:00–16:30, closed on weekends.', 'Contact and opening hours'],
+      restaurang: ['Restaurant Havsviken and shop', 'Food with a view of the water, and the shop. Close to the playground and the mini golf.', 'Restaurant and shop'],
+      sandstranden: ['The sandy beach', 'The campsite’s sandy beach with a swimming jetty, halfway between the cabins, the restaurant and the rentals.', ''],
+      uthyrning: ['Kayak, SUP and pedal boat', 'Rented at the beach. A full day can be booked in advance; for a few hours, ask at reception.', 'Rentals and prices'],
+      bastuflotte: ['The sauna raft', 'Wood-fired sauna and hot tub out on the water, for up to 11 people.', 'Sauna raft'],
+      minigolf: ['Adventure mini golf', '18 holes with Karlskrona’s World Heritage in miniature.', 'Adventure mini golf'],
+      lekplatsen: ['The playground', 'In the middle of the campsite, close to the restaurant and the mini golf.', ''],
+      skattjakt: ['The treasure hunt', 'The trail runs through the forest to the troll. Captain Grim’s treasure, from age 5.', 'Treasure hunt'],
+      klippbad: ['The rock swimming spot', 'Smooth rocks on the north side, with evening sun and a view of the archipelago.', ''],
+      ostrastranden: ['The east beach', 'A calmer beach at the far end of the east side, near the tent pitches.', ''],
+      'lekplats-ostra': ['Playground at the east beach', 'By the sandy beach on the east side.', ''],
+      jacuzzi: ['Hot tub', 'Outdoors by the east service building.', ''],
+      fotboll: ['Football pitch', 'With a basketball hoop.', ''],
+      bryggan: ['The pier', 'Boat berths on the south side.', ''],
+      skargardsbaten: ['The archipelago boat', 'Hop-on hop-off to town in summer, SEK 32.', 'Archipelago traffic'],
+      servicev: ['Service building West', 'Toilets, showers, washing machine, tumble dryer and kitchen.', ''],
+      servicec: ['Service building Central', 'Toilets, showers and kitchen.', ''],
+      serviceo: ['Service building East', 'Toilets, showers, sauna, laundry room, dishwashing room and kitchen.', ''],
+      tomningv: ['Motorhome emptying, West', 'Grey and black water.', ''],
+      tomningo: ['Motorhome emptying, East', 'Grey and black water.', ''],
+      ladda: ['EV charging', 'At the Central building, near the Beach Lounge.', ''],
+      pentre: ['Parking at the entrance', 'For arrivals and visitors.', ''],
+      pvastra: ['Parking West', 'Close to the pitches on the west side.', ''],
+      ptalt: ['Tent pitch parking', 'For tent pitches T1–T6 on the east side.', ''],
+      samling: ['Assembly point', 'Everyone goes here in case of fire or other alarm.', '']
+    },
+    de: {
+      reception: ['Rezeption', 'Check-in und Fragen. Montag bis Freitag 08:00–16:30, am Wochenende geschlossen.', 'Kontakt und Öffnungszeiten'],
+      restaurang: ['Restaurant Havsviken und Laden', 'Essen mit Blick aufs Wasser, und der Laden. In der Nähe von Spielplatz und Minigolf.', 'Restaurant und Laden'],
+      sandstranden: ['Sandstrand', 'Der Sandstrand des Campingplatzes mit Badesteg, zwischen den Hütten, dem Restaurant und dem Verleih.', ''],
+      uthyrning: ['Kajak, SUP und Tretboot', 'Verleih am Strand. Ein ganzer Tag kann vorab gebucht werden; für ein paar Stunden fragen Sie an der Rezeption.', 'Verleih und Preise'],
+      bastuflotte: ['Saunafloß', 'Holzbefeuerte Sauna und Badefass auf dem Wasser, für bis zu 11 Personen.', 'Saunafloß'],
+      minigolf: ['Abenteuer-Minigolf', '18 Bahnen mit dem Welterbe von Karlskrona im Miniaturformat.', 'Abenteuer-Minigolf'],
+      lekplatsen: ['Spielplatz', 'Mitten auf dem Platz, nahe Restaurant und Minigolf.', ''],
+      skattjakt: ['Schatzsuche', 'Der Pfad führt durch den Wald zum Troll. Kapitän Grims Schatz, ab 5 Jahren.', 'Schatzsuche'],
+      klippbad: ['Badefelsen', 'Glatte Felsen an der Nordseite, mit Abendsonne und Blick auf die Schären.', ''],
+      ostrastranden: ['Oststrand', 'Ein ruhigerer Strand am Ende der Ostseite, nahe den Zeltplätzen.', ''],
+      'lekplats-ostra': ['Spielplatz am Oststrand', 'Am Sandstrand auf der Ostseite.', ''],
+      jacuzzi: ['Whirlpool', 'Im Freien beim östlichen Servicehaus.', ''],
+      fotboll: ['Fußballplatz', 'Mit Basketballkorb.', ''],
+      bryggan: ['Steg', 'Bootsliegeplätze auf der Südseite.', ''],
+      skargardsbaten: ['Schärenboot', 'Hop-on-Hop-off in die Stadt im Sommer, 32 SEK.', 'Schärenverkehr'],
+      servicev: ['Servicehaus West', 'Toiletten, Duschen, Waschmaschine, Trockner und Küche.', ''],
+      servicec: ['Servicehaus Mitte', 'Toiletten, Duschen und Küche.', ''],
+      serviceo: ['Servicehaus Ost', 'Toiletten, Duschen, Sauna, Waschraum, Spülraum und Küche.', ''],
+      tomningv: ['Wohnmobil-Entsorgung West', 'Grau- und Schwarzwasser.', ''],
+      tomningo: ['Wohnmobil-Entsorgung Ost', 'Grau- und Schwarzwasser.', ''],
+      ladda: ['E-Auto-Ladeplatz', 'Beim Servicehaus Mitte, nahe der Beach Lounge.', ''],
+      pentre: ['Parkplatz am Eingang', 'Für Anreise und Besucher.', ''],
+      pvastra: ['Parkplatz West', 'Nahe den Stellplätzen auf der Westseite.', ''],
+      ptalt: ['Parkplatz Zeltplätze', 'Für die Zeltplätze T1–T6 im Osten.', ''],
+      samling: ['Sammelplatz', 'Hierher gehen alle bei Feuer oder anderem Alarm.', '']
+    }
+  };
+
   // Minimal ersättning för designverktygets komponentbas, så att kartkoden kan delas mellan prototyp och sajt.
   class DCLogic {
     constructor(props) { this.props = props || {}; this.state = {}; }
@@ -31,6 +98,8 @@
   componentWillUnmount() {
     this._stopp = true;
     if (this._ro) this._ro.disconnect();
+    if (this._io) this._io.disconnect();
+    if (this._vis) document.removeEventListener('visibilitychange', this._vis);
     if (this._rend) this._rend.dispose();
   }
   componentDidMount() {
@@ -86,7 +155,9 @@
     try { r = new T.WebGLRenderer({ canvas: cv, antialias: true }); } catch (e) { this.setState({ fel: true }); return; }
     this._rend = r;
     const lugn = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    r.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+    const tryck = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+    const svag = tryck && ((navigator.deviceMemory || 4) <= 4 || (navigator.hardwareConcurrency || 4) <= 4);
+    r.setPixelRatio(Math.min(tryck ? 1.5 : 2, window.devicePixelRatio || 1));
     r.shadowMap.enabled = true;
     r.shadowMap.type = T.PCFSoftShadowMap;
     r.outputEncoding = T.sRGBEncoding;
@@ -110,7 +181,7 @@
     const sol = new T.DirectionalLight('#fff3dc', 0.95);
     sol.position.set(40, 170, 30); sol.target.position.set(115, 0, 85);
     sol.castShadow = true;
-    sol.shadow.mapSize.set(2048, 2048);
+    sol.shadow.mapSize.set(svag ? 1024 : 2048, svag ? 1024 : 2048);
     const sca = sol.shadow.camera; sca.left = -150; sca.right = 150; sca.top = 120; sca.bottom = -120; sca.near = 10; sca.far = 400;
     sol.shadow.bias = -0.0006;
     sc.add(sol); sc.add(sol.target);
@@ -160,9 +231,15 @@
     const hav = new T.Mesh(new T.PlaneGeometry(1800, 1800), new T.MeshStandardMaterial({ color: '#4fb0e4', roughness: 0.3, metalness: 0.1 }));
     hav.rotation.x = -Math.PI / 2; hav.position.y = 0.4; hav.receiveShadow = true; sc.add(hav);
     // terräng
+    // slitage: avstånd till närmaste väg och stig, rastrerat en gång (billigare än att fråga varje hörn mot alla vägar)
+    const slit = new Float32Array(GW * GH).fill(99);
+    { const dS = (px, pz, a, b) => { const dx = b[0] - a[0], dz = b[1] - a[1]; const t = Math.max(0, Math.min(1, ((px - a[0]) * dx + (pz - a[1]) * dz) / (dx * dx + dz * dz + 1e-9))); return Math.hypot(px - a[0] - t * dx, pz - a[1] - t * dz); };
+      const rast = (v, bredd, fakt) => { for (let n = 1; n < v.length; n++) { const a = v[n - 1], b = v[n]; const i1 = Math.max(0, Math.floor(Math.min(a[0], b[0]) - x0 - 3)), i2 = Math.min(GW - 1, Math.ceil(Math.max(a[0], b[0]) - x0 + 3)), j1 = Math.max(0, Math.floor(Math.min(a[1], b[1]) - z0 - 3)), j2 = Math.min(GH - 1, Math.ceil(Math.max(a[1], b[1]) - z0 + 3));
+        for (let j = j1; j <= j2; j++) for (let i = i1; i <= i2; i++) { const e = (dS(x0 + i, z0 + j, a, b) - bredd) * fakt, k = j * GW + i; if (e < slit[k]) slit[k] = e; } } };
+      VAGAR.forEach((v) => rast(v, 0.62, 1)); STIGAR.forEach((v) => rast(v, 0.26, 1.6)); }
     const g = new T.PlaneGeometry(nx, nz, nx, nz); g.rotateX(-Math.PI / 2);
     const pos = g.attributes.position, col = new Float32Array(pos.count * 3);
-    const cSten = new T.Color('#a8a293'), cGron = new T.Color('#93cb6c'), cMork = new T.Color('#6aa64d'), cSand = new T.Color('#ecdcae'), cBotten = new T.Color('#d4c08a'), tmp = new T.Color();
+    const cSlit = new T.Color('#b5a873'), cVat = new T.Color('#cdb784'), cSten = new T.Color('#a8a293'), cGron = new T.Color('#93cb6c'), cMork = new T.Color('#6aa64d'), cSand = new T.Color('#ecdcae'), cBotten = new T.Color('#d4c08a'), tmp = new T.Color();
     for (let i = 0; i < pos.count; i++) {
       const x = pos.getX(i) + x0 + nx / 2, z = pos.getZ(i) + z0 + nz / 2;
       const h = H(x, z);
@@ -171,10 +248,12 @@
       if (h < 0) tmp.copy(cBotten);
       else if (sw > 0.25 && h < 2.5) tmp.copy(cSand);
       else if (H(x + 1.6, z) < 0 || H(x - 1.6, z) < 0 || H(x, z + 1.6) < 0 || H(x, z - 1.6) < 0) tmp.copy(cSten).lerp(cGron, (Math.sin(x * 3.1) * Math.cos(z * 2.7) + 1) * 0.12);
-      else tmp.copy(cGron).lerp(cMork, Math.min(1, kulle(x, z) / 12) * 0.7 + (Math.sin(x * 0.7) * Math.cos(z * 0.6) + 1) * 0.08);
+      else { tmp.copy(cGron).lerp(cMork, Math.min(1, kulle(x, z) / 12) * 0.7 + (Math.sin(x * 0.7) * Math.cos(z * 0.6) + 1) * 0.08); const e = slit[Math.round(z - z0) * GW + Math.round(x - x0)]; if (e < 1.6) tmp.lerp(cSlit, (1 - Math.max(0, e) / 1.6) * 0.5); }
+      if (sw > 0.25 && h >= 0 && h < 0.95) tmp.lerp(cVat, Math.min(1, (0.95 - h) / 0.45) * 0.55);
       col[i * 3] = tmp.r; col[i * 3 + 1] = tmp.g; col[i * 3 + 2] = tmp.b;
     }
     g.setAttribute('color', new T.BufferAttribute(col, 3));
+    const aMork = new Float32Array(pos.count).fill(1); g.setAttribute('aMork', new T.BufferAttribute(aMork, 1)); // mörkare under träd och vid husgrunder, räknas i doljNara
     g.computeVertexNormals();
     const mark = new T.Mesh(g, new T.MeshStandardMaterial({ vertexColors: true, roughness: 1 }));
     mark.receiveShadow = true; sc.add(mark);
@@ -280,6 +359,30 @@
     mkInst(klot, new T.MeshStandardMaterial({ roughness: 0.9, flatShading: true }), lovtrad, ['#4f8f3c', '#5f9f45', '#467f35', '#6aa94e', '#3f7a32']);
     mkInst(klot2, new T.MeshStandardMaterial({ roughness: 0.9, flatShading: true }), lovtrad, ['#5f9f45', '#4f8f3c', '#72b055']);
     mkInst(stam, new T.MeshStandardMaterial({ color: '#6b4b2e', roughness: 1 }), tradP, null);
+    // stenar och grästuvor (eget slumptal, så att träd och tält inte flyttar sig)
+    { let fro = 912367; const slump = () => { fro |= 0; fro = (fro + 0x6D2B79F5) | 0; let q = Math.imul(fro ^ (fro >>> 15), 1 | fro); q = (q + Math.imul(q ^ (q >>> 7), 61 | q)) ^ q; return ((q ^ (q >>> 14)) >>> 0) / 4294967296; };
+      const stenar = [], tuvor = [], maxSten = tryck ? 130 : 260, maxTuva = tryck ? 600 : 1400;
+      for (let n = 0; n < 40000 && (stenar.length < maxSten || tuvor.length < maxTuva); n++) {
+        const x = x0 + 2 + slump() * (nx - 4), z = z0 + 2 + slump() * (nz - 4), k = Math.round(z - z0) * GW + Math.round(x - x0), h = H(x, z), r1 = slump(), r2 = slump();
+        if (h < 0.5 || !inne[k] || strandV(x, z) > 0.05 || upptaget(x, z)) continue;
+        if (stenar.length < maxSten) { const kust = dIn[k] < 3.5, skog = inP(x, z, SKOG); if ((kust ? r1 < 0.5 : r1 < (skog ? 0.05 : 0.015)) && !naraVag(x, z, 1.4) && !iFalt(x, z, 0.5)) { stenar.push([x, z, kust ? 0.6 + r2 * 1.5 : 0.4 + r2 * 0.8, slump()]); continue; } }
+        if (tuvor.length < maxTuva && h > 0.8 && dIn[k] > 1.5 && r1 < 0.55 && slit[k] > 0.5 && !iFalt(x, z, 0.3)) tuvor.push([x, z, 0.7 + r2 * 0.6, slump()]);
+      }
+      const stenGeo = new T.DodecahedronGeometry(1, 0); stenGeo.scale(1, 0.3, 0.72); stenGeo.translate(0, 0.08, 0);
+      const stenIm = mkInst(stenGeo, new T.MeshStandardMaterial({ roughness: 0.95, flatShading: true }), stenar, ['#7a766d', '#858075', '#706d66', '#8c867a', '#7f7a72']); stenIm.castShadow = false;
+      // tuva: fem smala strån i solfjäder, mörkare nertill
+      const tv = [], tc = [];
+      for (let b = 0; b < 5; b++) { const a = b / 5 * Math.PI * 2 + 0.3, lu = 0.12 + (b % 2) * 0.06, hh = 0.42 + (b % 3) * 0.12, cx = Math.cos(a), cz = Math.sin(a);
+        tv.push(-cz * 0.05, 0, cx * 0.05, cz * 0.05, 0, -cx * 0.05, cx * lu, hh, cz * lu); tc.push(0.55, 0.62, 0.55, 0.55, 0.62, 0.55, 1, 1, 1); }
+      const tuvGeo = new T.BufferGeometry(); tuvGeo.setAttribute('position', new T.Float32BufferAttribute(tv, 3)); tuvGeo.setAttribute('color', new T.Float32BufferAttribute(tc, 3)); tuvGeo.computeVertexNormals();
+      const tuvMat = new T.MeshStandardMaterial({ roughness: 1, side: T.DoubleSide, vertexColors: true }); tuvMat.userData.snoP = 1;
+      tuvMat.onBeforeCompile = (sh) => { Object.assign(sh.uniforms, { uTid: GTID, uSno: SNO, uHost: HOST, uVar: VAR });
+        sh.vertexShader = 'uniform float uTid;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n#ifdef USE_INSTANCING\n vec2 ip = vec2(instanceMatrix[3][0], instanceMatrix[3][2]);\n#else\n vec2 ip = vec2(0.0);\n#endif\n float sv = sin(uTid * 1.7 + ip.x * 0.31 + ip.y * 0.23) * 0.5 + sin(uTid * 2.9 + ip.x * 0.7) * 0.25;\n transformed.x += sv * 0.14 * position.y; transformed.z += sv * 0.07 * position.y;');
+        sh.fragmentShader = 'uniform float uSno;\nuniform float uHost;\nuniform float uVar;\n' + sh.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(1.3, 0.95, 0.55), uHost * 0.75);\n diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(0.95, 1.1, 0.85), uVar * 0.5);\n diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.86, 0.9, 0.92), uSno * 0.7);'); };
+      tuvMat.customProgramCacheKey = () => 'tuva';
+      const tuvIm = mkInst(tuvGeo, tuvMat, tuvor, ['#6fa84e', '#7cb457', '#5f9a45', '#88bb5e']); tuvIm.castShadow = false;
+      this._detaljer = { stenar: stenar.length, tuvor: tuvor.length };
+    }
     // husvagnar och tält
     const vagnar = [], talt = [];
     FALT.forEach(([fx, fz, rx, rz, rot, typ]) => {
@@ -925,7 +1028,16 @@
     const oInst = new T.Object3D();
     this.doljNara = () => {
       const G = Object.keys(REG).filter((gid) => { const R = REG[gid]; return R.g.visible && (R.alltidDolj || Math.abs(R.g.position.x - R.cx) > 0.05 || Math.abs(R.g.position.z - R.cz) > 0.05 || Math.abs(R.g.rotation.y) > 0.01); }).map((gid) => [REG[gid].g.position.x, REG[gid].g.position.z, radie[gid] * 0.9]);
-      instLista.forEach(({ im, lista }) => { lista.forEach((tr, i) => { const dolj = G.some(([x, z, r]) => Math.hypot(tr[0] - x, tr[1] - z) < r) || (this._dolj && this._dolj(tr[0], tr[1])); oInst.position.set(tr[0], H(tr[0], tr[1]) - 0.1, tr[1]); oInst.scale.setScalar(dolj ? 0.0001 : tr[2]); oInst.rotation.set(0, tr[3] * 6.28, 0); oInst.updateMatrix(); im.setMatrixAt(i, oInst.matrix); }); im.instanceMatrix.needsUpdate = true; });
+      const synliga = [];
+      instLista.forEach(({ im, lista }) => { lista.forEach((tr, i) => { const dolj = G.some(([x, z, r]) => Math.hypot(tr[0] - x, tr[1] - z) < r) || (this._dolj && this._dolj(tr[0], tr[1])); if (!dolj && lista === tradP) synliga.push(tr); oInst.position.set(tr[0], H(tr[0], tr[1]) - 0.1, tr[1]); oInst.scale.setScalar(dolj ? 0.0001 : tr[2]); oInst.rotation.set(0, tr[3] * 6.28, 0); oInst.updateMatrix(); im.setMatrixAt(i, oInst.matrix); }); im.instanceMatrix.needsUpdate = true; });
+      // mörkare mark under träden och runt husgrunderna
+      aMork.fill(1);
+      const mork = (cx, cz, r0, r1, st) => { const i1 = Math.max(0, Math.floor(cx - x0 - r1)), i2 = Math.min(GW - 1, Math.ceil(cx - x0 + r1)), j1 = Math.max(0, Math.floor(cz - z0 - r1)), j2 = Math.min(GH - 1, Math.ceil(cz - z0 + r1));
+        for (let j = j1; j <= j2; j++) for (let i = i1; i <= i2; i++) { const d = Math.hypot(x0 + i - cx, z0 + j - cz); if (d >= r1) continue; const f = d <= r0 ? 1 : 1 - (d - r0) / (r1 - r0), k = j * GW + i; aMork[k] = Math.min(aMork[k], 1 - st * f * f); } };
+      synliga.forEach((tr) => mork(tr[0], tr[1], 0.8 * tr[2], 2.9 * tr[2], 0.2));
+      Object.keys(REG).forEach((gid) => { const R = REG[gid]; if (!R.g.visible || R.vatten) return; const r = radie[gid] || 3; mork(R.g.position.x, R.g.position.z, r * 0.45, r * 0.95 + 1, 0.16); });
+      try { TL.stugor.forEach((u) => mork(u.x, u.z, 1.2, 3.4, 0.16)); } catch (e) {}
+      mark.geometry.attributes.aMork.needsUpdate = true;
     };
     const BAS_LAGEN = { minigolf: { x: 54.77, z: 128.28, r: 0 }, lekplatsen: { x: 69.88, z: 122.59, r: 2.316 }, lekostra: { x: 192.41, z: 103.79, r: 0 }, baten: { x: 94.09, z: 169.12, r: -4.704 } };
     // På sajten kommer lägena från sajtens inställningar (props.lagen). Saknas de helt används BAS_LAGEN.
@@ -934,11 +1046,6 @@
     const START = (L && typeof L === 'object') ? L : BAS_LAGEN;
     Object.keys(REG).forEach((gid) => { const R = REG[gid], v = START[gid]; const ok = v && isFinite(v.x) && isFinite(v.z); R.start = ok ? { x: +v.x, z: +v.z, r: +v.r || 0, y: +v.y || 0 } : { x: R.cx, z: R.cz, r: 0, y: 0 }; R.hy = R.start.y; if (ok) this.placera(gid, R.start.x, R.start.z, R.start.r); });
     this.doljNara();
-    // Karlskrona på andra sidan vattnet
-    const stad = new T.Mesh(new T.PlaneGeometry(120, 90), new T.MeshStandardMaterial({ color: '#8fbf6c', roughness: 1 })); stad.rotation.x = -Math.PI / 2; stad.position.set(300, 0.9, 150); stad.receiveShadow = true; sc.add(stad);
-    const husF = ['#c9614a', '#e3d3b4', '#f2efe8', '#b5473a', '#d9b98a', '#9fb3c4'];
-    for (let i = 0; i < 70; i++) { const w = 3 + rnd() * 4, h = 2 + rnd() * 6, d = 3 + rnd() * 4; const b = new T.Mesh(new T.BoxGeometry(w, h, d), M(husF[i % husF.length])); b.position.set(250 + rnd() * 50, 0.9 + h / 2, 115 + rnd() * 60); b.castShadow = true; sc.add(b); }
-    const mast = new T.Mesh(new T.CylinderGeometry(0.3, 0.6, 26, 6), M('#d0d4d8')); mast.position.set(268, 13.9, 128); sc.add(mast);
     // ===== Redigeringsverktyg: stugor, föremål, områden, linjer, träd och symboler =====
     // Allt som läggs till sparas som ett "tillägg" (JSON) och ritas ovanpå modellen.
     const RED = {}; this._red = RED;
@@ -1223,6 +1330,45 @@
           ' float snoF = smoothstep(' + lo + ', ' + lo + ' + 0.4, normalize(vSnoN).y) * uSno * ' + k + ';\n diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.93, 0.95, 0.98), snoF);'); };
       m.customProgramCacheKey = () => 'tema' + k + lo + lov + gran; m.needsUpdate = true; };
     hav.material.userData.nosno = 1;
+    // ---- levande mark och vatten: allt räknas i shadern, inga texturer ----
+    const GTID = { value: 0 }, MOLN = { value: (tryck || lugn) ? 0 : 0.13 }, GLIT = { value: 0 };
+    const BRUS = 'float h21(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }\nfloat vn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h21(i), h21(i + vec2(1.0, 0.0)), f.x), mix(h21(i + vec2(0.0, 1.0)), h21(i + vec2(1.0, 1.0)), f.x), f.y); }\n';
+    mark.material.userData.snoP = 1; // egen patch, temat hanteras här
+    mark.material.onBeforeCompile = (sh) => { Object.assign(sh.uniforms, { uSno: SNO, uHost: HOST, uVar: VAR, uTid: GTID, uMoln: MOLN });
+      sh.vertexShader = 'attribute float aMork;\nvarying float vMork;\nvarying vec3 vMP;\nvarying vec3 vNW;\nvarying float vDist;\n' + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n vMP = (modelMatrix * vec4(transformed, 1.0)).xyz; vNW = normalize(mat3(modelMatrix) * objectNormal); vMork = aMork; vDist = -mvPosition.z;');
+      sh.fragmentShader = 'uniform float uSno;\nuniform float uHost;\nuniform float uVar;\nuniform float uTid;\nuniform float uMoln;\nvarying float vMork;\nvarying vec3 vMP;\nvarying vec3 vNW;\nvarying float vDist;\n' + BRUS + sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+ vec3 c = diffuseColor.rgb;
+ float gr = clamp((c.g - max(c.r, c.b)) * 5.0, 0.0, 1.0);
+ float n1 = vn(vMP.xz / 22.0) * 0.65 + vn(vMP.xz / 9.0 + 7.3) * 0.35;
+ float fin = vn(vMP.xz / 1.3) - 0.5;
+ float nara = 1.0 - smoothstep(60.0, 170.0, vDist);
+ c = mix(c, c * mix(vec3(1.1, 1.04, 0.78), vec3(0.82, 1.0, 0.86), n1), gr * 0.9);
+ c *= 1.0 + fin * 0.16 * nara * (0.35 + gr * 0.65);
+ float ny = normalize(vNW).y;
+ c = mix(c, vec3(0.62, 0.6, 0.55) * (0.92 + fin * 0.25), smoothstep(0.8, 0.6, ny) * step(0.6, vMP.y) * 0.8);
+ float hv = vMP.y - 0.4;
+ float vg = 0.1 + 0.07 * sin(uTid * 1.1 + vn(vMP.xz / 6.0) * 6.28 + vMP.x * 0.05);
+ c *= 1.0 - 0.22 * (1.0 - smoothstep(vg, vg + 0.18, hv)) * step(0.0, hv);
+ c = mix(c, vec3(0.95, 0.97, 0.98), smoothstep(0.045, 0.0, abs(hv - vg)) * 0.6 * step(0.0, hv));
+ c *= vMork;
+ c = mix(c, c * vec3(1.18, 0.92, 0.62), gr * uHost * (0.4 + 0.4 * n1));
+ c = mix(c, vec3(0.7, 0.36, 0.08) * (0.85 + fin), smoothstep(0.74, 0.86, vn(vMP.xz / 1.3 + 3.1)) * smoothstep(0.45, 0.7, vn(vMP.xz / 14.0 + 5.0)) * gr * uHost * 0.6);
+ c = mix(c, c * vec3(0.92, 1.08, 0.82), gr * uVar * 0.6);
+ { vec2 q = vMP.xz / 0.7; float hr = h21(floor(q)); float grp = smoothstep(0.55, 0.78, vn(vMP.xz / 12.0 + 11.0));
+   if (hr > 1.0 - 0.3 * grp) { float pr = smoothstep(0.24, 0.12, length(fract(q) - 0.5)); vec3 fc = hr > 0.97 ? vec3(1.0, 0.9, 0.3) : hr > 0.92 ? vec3(1.0, 0.72, 0.84) : vec3(0.97, 0.97, 1.0); c = mix(c, fc, pr * gr * uVar * nara); } }
+ c = mix(c, vec3(0.93, 0.95, 0.98), smoothstep(0.3, 0.7, ny) * uSno * (0.82 + 0.18 * n1));
+ c *= 1.0 - uMoln * smoothstep(0.55, 0.78, vn((vMP.xz + vec2(uTid * 1.6, uTid * 0.7)) / 70.0));
+ diffuseColor.rgb = c;`); };
+    mark.material.customProgramCacheKey = () => 'mark2'; mark.material.needsUpdate = true;
+    hav.material.onBeforeCompile = (sh) => { Object.assign(sh.uniforms, { uTid: GTID, uGlit: GLIT });
+      sh.vertexShader = 'varying vec3 vHP;\nvarying float vHD;\n' + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n vHP = (modelMatrix * vec4(transformed, 1.0)).xyz; vHD = -mvPosition.z;');
+      sh.fragmentShader = 'uniform float uTid;\nuniform float uGlit;\nvarying vec3 vHP;\nvarying float vHD;\n' + BRUS + sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+ float r1 = vn(vHP.xz / 9.0 + vec2(uTid * 0.25, uTid * 0.12)), r2 = vn(vHP.xz / 3.5 - vec2(uTid * 0.18, -uTid * 0.3));
+ diffuseColor.rgb *= 0.95 + (r1 * 0.6 + r2 * 0.4) * 0.1;`).replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+ { vec2 gq = vHP.xz / 1.1; vec2 gc = floor(gq); float ph = h21(gc); float tw = pow(max(0.0, sin(uTid * 2.6 + ph * 40.0)), 24.0);
+   float gl = tw * step(0.9, h21(gc + 19.1)) * smoothstep(0.2, 0.0, length(fract(gq) - 0.5)) * (1.0 - smoothstep(140.0, 320.0, vHD)) * uGlit;
+   totalEmissiveRadiance += vec3(1.0, 0.97, 0.88) * gl * 1.8; }`); };
+    hav.material.customProgramCacheKey = () => 'hav2'; hav.material.needsUpdate = true;
     const hemi = sc.children.find((o) => o.isHemisphereLight);
     // snöfall
     let snofall = null; const SN = 2600;
@@ -1323,28 +1469,61 @@
       g.setAttribute('position', new T.BufferAttribute(a, 3)); g.setAttribute('color', new T.BufferAttribute(c, 3)); lov = new T.Points(g, new T.PointsMaterial({ size: 0.5, vertexColors: true, transparent: true, opacity: 0.95, depthWrite: false })); lov.frustumCulled = false; sc.add(lov); };
     const mmdd = (s) => { const m = /^(\d{1,2})-(\d{1,2})$/.exec(s || ''); return m ? +m[1] * 100 + +m[2] : 0; };
     const iPeriod = (fr, ti, d) => { const a = mmdd(fr), b = mmdd(ti), x = (d.getMonth() + 1) * 100 + d.getDate(); if (!a || !b) return false; return a <= b ? x >= a && x <= b : x >= a || x <= b; };
-    const TSTD = { lage: 'sommar', jul: false, vf: '12-01', vt: '02-28', jf: '12-01', jt: '01-06', hf: '9-15', ht: '11-30', hw: false, wf: '10-25', wt: '11-02', mk: 0, ml: 'manuell', mx: 85, pa: false, pd: 'pask', pf: '4-1', pt: '4-14', sf: '3-15', st: '5-31' };
+    const TSTD = { lage: 'sommar', jul: false, vf: '12-01', vt: '02-28', jf: '12-01', jt: '01-06', hf: '9-15', ht: '11-30', hw: false, wf: '10-25', wt: '11-02', mk: 0, ml: 'manuell', mx: 85, pa: false, pd: 'pask', pf: '4-1', pt: '4-14', sf: '3-15', st: '5-31', sl: 'klocka' };
     const temaInst = () => Object.assign({}, TSTD, TL.tema || {});
-    // solens höjd över horisonten vid Dragsö (grader), enligt NOAA:s förenklade formler
-    const solHojd = (d) => { const rad = Math.PI / 180, lat = 56.16, lon = 15.59; const dag = (Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) - Date.UTC(d.getUTCFullYear(), 0, 0)) / 864e5, h = d.getUTCHours() + d.getUTCMinutes() / 60;
+    // solens höjd och riktning vid Dragsö (grader), enligt NOAA:s förenklade formler. Campingen ligger på 56,1732 N, 15,5675 E.
+    const solPos = (d) => { const rad = Math.PI / 180, lat = 56.1732 * rad, lon = 15.5675; const dag = (Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) - Date.UTC(d.getUTCFullYear(), 0, 0)) / 864e5, h = d.getUTCHours() + d.getUTCMinutes() / 60 + d.getUTCSeconds() / 3600;
       const g = 2 * Math.PI / 365 * (dag - 1 + (h - 12) / 24), decl = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g);
       const eqt = 229.18 * (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g) - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g)), ha = ((h * 60 + eqt + 4 * lon) / 4 - 180) * rad;
-      return Math.asin(Math.max(-1, Math.min(1, Math.sin(lat * rad) * Math.sin(decl) + Math.cos(lat * rad) * Math.cos(decl) * Math.cos(ha)))) / rad; };
+      const hojd = Math.asin(Math.max(-1, Math.min(1, Math.sin(lat) * Math.sin(decl) + Math.cos(lat) * Math.cos(decl) * Math.cos(ha))));
+      const az = Math.atan2(-Math.sin(ha), Math.tan(decl) * Math.cos(lat) - Math.sin(lat) * Math.cos(ha)); // från norr, medurs mot öster
+      return { h: hojd / rad, az: (az / rad + 360) % 360 }; };
+    const solHojd = (d) => solPos(d).h;
     let provTid = null; // förhandsvisning av klockslag i redigeringsläget (timmar), sparas inte
     const nuTid = () => { const d = new Date(); if (provTid !== null) d.setHours(Math.floor(provTid), Math.round((provTid % 1) * 60), 0, 0); return d; };
     const morkNu = (t) => t.ml === 'sol' ? Math.max(0, Math.min(1, (4 - solHojd(nuTid())) / 14)) * Math.max(0, Math.min(100, +t.mx || 0)) / 100 : Math.max(0, Math.min(100, +t.mk || 0)) / 100;
+    // ---- solen följer klockan: norr = scenens +x, öster = +z ----
+    const NORR = { x: 1, z: 0 }, OSTER = { x: 0, z: 1 }, SOLGOLV = 10, SOLMITT = new T.Vector3(105, 0, 90);
+    const solDag = {}; // soluppgång och solnedgång per dag (minuter efter midnatt, lokal tid)
+    const solUppNed = (d) => { const nyck = d.getFullYear() + '-' + d.getMonth() + '-' + d.getDate(); if (solDag[nyck]) return solDag[nyck];
+      const t = new Date(d); let upp = null, ned = null, forr = null;
+      for (let m = 0; m <= 1440; m += 10) { t.setHours(0, m, 0, 0); const hh = solHojd(t); if (forr !== null) { if (forr < 0 && hh >= 0 && upp === null) upp = m; if (forr >= 0 && hh < 0) ned = m; } forr = hh; }
+      return (solDag[nyck] = { upp: upp === null ? 360 : upp, ned: ned === null ? 1080 : ned }); };
+    const solLjus = { lag: 0, styrka: 1 }; let solNyck = '';
+    const solLage = () => {
+      const t = temaInst(); let az, el;
+      if (t.sl === 'fast') { az = 216; el = 61; } else { // fast = samma läge som solen hade innan den följde klockan
+        let d = nuTid(); const p = solPos(d);
+        if (p.h < 0) { const un = solUppNed(d), m = d.getHours() * 60 + d.getMinutes(), mal = new Date(d); const mitt = (un.upp + un.ned) / 2; mal.setHours(0, (m < mitt ? un.upp : un.ned), 0, 0); if (m >= un.upp && m <= un.ned) mal.setTime(d.getTime()); d = mal; }
+        const q = solPos(d); az = q.az; el = Math.max(SOLGOLV, q.h);
+      }
+      const nyck = az.toFixed(1) + '/' + el.toFixed(1); if (nyck === solNyck) return false; solNyck = nyck;
+      const ar = az * Math.PI / 180, er = el * Math.PI / 180, R = 260;
+      const hx = Math.cos(ar) * NORR.x + Math.sin(ar) * OSTER.x, hz = Math.cos(ar) * NORR.z + Math.sin(ar) * OSTER.z;
+      sol.position.set(SOLMITT.x + hx * Math.cos(er) * R, Math.sin(er) * R, SOLMITT.z + hz * Math.cos(er) * R); sol.target.position.copy(SOLMITT); sol.target.updateMatrixWorld();
+      // skuggkameran omsluter hela kartan sedd från solen, så långa skuggor inte klipps
+      sol.updateMatrixWorld(); const cam2 = sol.shadow.camera; cam2.position.copy(sol.position); cam2.lookAt(SOLMITT); cam2.updateMatrixWorld();
+      const inv = cam2.matrixWorldInverse, v = new T.Vector3(); let x1 = 1e9, x2 = -1e9, y1 = 1e9, y2 = -1e9, z1 = 1e9, z2 = -1e9;
+      [-45, 255].forEach((x) => [-15, 195].forEach((z) => [-3, 32].forEach((y) => { v.set(x, y, z).applyMatrix4(inv); x1 = Math.min(x1, v.x); x2 = Math.max(x2, v.x); y1 = Math.min(y1, v.y); y2 = Math.max(y2, v.y); z1 = Math.min(z1, -v.z); z2 = Math.max(z2, -v.z); })));
+      cam2.left = x1; cam2.right = x2; cam2.bottom = y1; cam2.top = y2; cam2.near = Math.max(1, z1 - 5); cam2.far = z2 + 5; cam2.updateProjectionMatrix();
+      const lag = Math.max(0, Math.min(1, (24 - el) / (24 - SOLGOLV))); // 0 = hög sol, 1 = vid golvet
+      sol.shadow.normalBias = 0.04 + lag * 0.12; sol.shadow.bias = -0.0004 - lag * 0.0004;
+      solLjus.lag = lag; solLjus.styrka = 1 + lag * 0.15; solLjus.az = az; solLjus.el = el;
+      return true; };
+    this._solLage = () => Object.assign({}, solLjus, { x: sol.position.x, y: sol.position.y, z: sol.position.z });
     const temaNu = () => { const t = temaInst(), nu = new Date(), au = t.lage === 'auto'; const vinter = t.lage === 'vinter' || (au && iPeriod(t.vf, t.vt, nu)); const host = !vinter && (t.lage === 'host' || (au && iPeriod(t.hf, t.ht, nu))); const var_ = !vinter && !host && (t.lage === 'var' || (au && iPeriod(t.sf, t.st, nu))); const jul = !!t.jul && (au ? iPeriod(t.jf, t.jt, nu) : t.lage === 'vinter'); const hw = !!t.hw && (au ? iPeriod(t.wf, t.wt, nu) : t.lage === 'host'); const pask = !!t.pa && (au ? (t.pd === 'egna' ? iPeriod(t.pf, t.pt, nu) : iPaskveckan(nu)) : t.lage === 'var'); return { vinter, host, var: var_, jul, hw, pask, mk: morkNu(t) }; };
     RED.temaNu = temaNu;
     let temaAkt = '';
     const blanda = (a, b, t) => new T.Color(a).lerp(new T.Color(b), t);
     let ljusAkt = '';
-    const ljus = (vinter, host, m, var_) => { const n = (vinter ? 'v' : host ? 'h' : var_ ? 'r' : 's') + m.toFixed(3); if (n === ljusAkt) return; ljusAkt = n;
+    const ljus = (vinter, host, m, var_) => { solLage(); const n = (vinter ? 'v' : host ? 'h' : var_ ? 'r' : 's') + m.toFixed(3) + '/' + solNyck; if (n === ljusAkt) return; ljusAkt = n;
       const himmel = vinter ? '#dbe6ee' : host ? '#e9dcc4' : var_ ? '#d9f1ff' : '#cdeefc', natt = '#1c2140';
       sc.background.copy(blanda(himmel, natt, m * 0.92)); sc.fog.color.copy(sc.background);
       hav.material.color.copy(blanda(vinter ? '#7fb1cc' : host ? '#4a95c0' : '#4fb0e4', '#1d3550', m * 0.8));
-      if (hemi) { hemi.color.copy(blanda('#ffffff', '#7d86c9', m)); hemi.groundColor.copy(blanda(vinter ? '#b9c7cf' : host ? '#8a7a4f' : '#6f9c4f', '#2a3046', m * 0.6)); hemi.intensity = (vinter ? 0.8 : 0.7) * (1 - m * 0.8); }
-      sol.color.copy(blanda(vinter ? '#eef3ff' : host ? '#ffe2b8' : '#fff3dc', '#9fb0ff', m)); sol.intensity = (vinter ? 0.8 : host ? 0.9 : 0.95) * (1 - m * 0.75);
+      if (hemi) { hemi.color.copy(blanda('#ffffff', '#7d86c9', m)); hemi.groundColor.copy(blanda(vinter ? '#b9c7cf' : host ? '#8a7a4f' : '#6f9c4f', '#2a3046', m * 0.6)); hemi.intensity = (vinter ? 0.8 : 0.7) * (1 + solLjus.lag * 0.3) * (1 - m * 0.8); if (solLjus.lag > 0 && m < 0.5) hemi.color.lerp(new T.Color('#ffe6cc'), solLjus.lag * 0.35 * (1 - m * 2)); }
+      sol.color.copy(blanda(vinter ? '#eef3ff' : host ? '#ffe2b8' : '#fff3dc', vinter ? '#ffc996' : '#ff9e4f', solLjus.lag * 0.85).lerp(new T.Color('#9fb0ff'), m)); sol.intensity = (vinter ? 0.8 : host ? 0.9 : 0.95) * solLjus.styrka * (1 - m * 0.75);
       PUMPGLOD.emissiveIntensity = 0.6 + m * 1.6; RED.mork = m;
+      GLIT.value = (lugn || vinter || host) ? 0 : Math.max(0, Math.min(1, (solLjus.el - 30) / 12)) * Math.max(0, 1 - m * 6) * (var_ ? 0.6 : 1);
       const fl = Math.max(0, Math.min(1, (m - 0.15) / 0.45)); FONLJUS.forEach((mt, i) => { mt.emissiveIntensity = fl * [1.25, 0.95, 0.15][i]; }); };
     const applTema = () => {
       const { vinter, host, var: var_, jul, hw, pask, mk } = RED.original ? { vinter: false, host: false, var: false, jul: false, hw: false, pask: false, mk: 0 } : temaNu();
@@ -1361,7 +1540,7 @@
     let solKoll = 0;
     RED.applTema = applTema;
     const temaTick = (t) => {
-      if (t - solKoll > 20 && !RED.original) { solKoll = t; const ti = temaInst(); if (ti.ml === 'sol') { const n = temaNu(); ljus(n.vinter, n.host, n.mk, n.var); } }
+      if (t - solKoll > 20 && !RED.original) { solKoll = t; const ti = temaInst(); if (ti.ml === 'sol' || ti.sl !== 'fast') { const n = temaNu(); ljus(n.vinter, n.host, n.mk, n.var); } }
       if (snofall && snofall.visible) { const a = snofall.geometry.attributes.position, arr = a.array; for (let i = 0; i < SN; i++) { const k = i * 3; arr[k + 1] -= 0.06 + (i % 7) * 0.008; arr[k] += Math.sin(t * 0.8 + i) * 0.012; if (arr[k + 1] < 0) arr[k + 1] = 60; } a.needsUpdate = true; }
       if (lov && lov.visible) { const a = lov.geometry.attributes.position, arr = a.array; for (let i = 0; i < LN; i++) { const k = i * 3; arr[k + 1] -= 0.025 + (i % 5) * 0.006; arr[k] += Math.sin(t * 1.3 + i) * 0.04; arr[k + 2] += Math.cos(t * 0.9 + i * 1.7) * 0.03; if (arr[k + 1] < 0) arr[k + 1] = 25; } a.needsUpdate = true; }
       if (FJARIL.visible) FJARIL.children.forEach((b) => { const f = b.userData.f, a = t * f.v + f.fas; b.position.set(f.cx + Math.cos(a) * f.r + Math.sin(t * 1.9 + f.fas) * 0.8, f.h + Math.sin(t * 2.3 + f.fas) * 0.5, f.cz + Math.sin(a) * f.r); b.rotation.y = -a; const w = Math.sin(t * 18 + f.fas) * 0.9; b.userData['v-1'].rotation.z = -w; b.userData.v1.rotation.z = w; });
@@ -1402,6 +1581,23 @@
     };
     this.poiAlla = (bas) => { const ut = bas.map((q) => Object.assign({}, q, TL.poi.andra[q.id] || {})); TL.poi.nya.forEach((q) => ut.push(Object.assign({}, q))); return ut; };
     this.poiVersion = () => JSON.stringify(TL.poi) + TL.lager.join(',');
+    // sökindex: platser, numrerade stugor och namngivna byggnader med nuvarande läge (x, z)
+    const slugg = (v) => String(v).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+    this.slugg = slugg;
+    this.sokIndex = () => {
+      const ut = [];
+      this.poi().forEach((q) => { if (TL.lager.indexOf(q.id) >= 0) return; const sp = sprites.find((s) => s.userData.p.id === q.id); const x = sp ? sp.userData.x : q.x, z = sp ? sp.userData.z : q.z; if (isFinite(x) && isFinite(z)) ut.push({ typ: 'poi', id: q.id, slug: slugg(q.id), x, z }); });
+      TL.stugor.forEach((u) => { const nr = String(u.n || '').trim(); if (nr && isFinite(u.x) && isFinite(u.z)) ut.push({ typ: 'stuga', nr, namn: 'Stuga ' + nr, slug: 'stuga-' + slugg(nr), x: u.x, z: u.z }); });
+      Object.keys(REG).forEach((gid) => { const R = REG[gid]; if (R.poi.length || !R.g.visible || TL.borttagna.indexOf(gid) >= 0) return; const namn = TL.gnamn[gid] || R.namn; if (namn) ut.push({ typ: 'grupp', namn, slug: slugg(namn), x: R.g.position.x, z: R.g.position.z }); });
+      return ut;
+    };
+    // pulserande ring som visar var ett sökresultat ligger
+    let markRing = null, markT0 = -1;
+    this.markera = (x, z) => {
+      if (!markRing) { markRing = new T.Mesh(new T.RingGeometry(2.2, 2.9, 40), new T.MeshBasicMaterial({ color: '#ffb02e', transparent: true, depthTest: false, side: T.DoubleSide })); markRing.rotation.x = -Math.PI / 2; markRing.renderOrder = 12; sc.add(markRing); }
+      markRing.position.set(x, Math.max(H(x, z), 0.6) + 0.5, z); markRing.visible = true; markT0 = -1;
+    };
+    this._markTick = (t) => { if (!markRing || !markRing.visible) return; if (markT0 < 0) markT0 = t; const a = t - markT0; if (a > 5) { markRing.visible = false; return; } markRing.scale.setScalar(1 + 0.22 * Math.sin(a * 6)); markRing.material.opacity = Math.min(1, (5 - a) * 0.8); };
     const applIkoner = () => { sprites.forEach((s) => { const id = s.userData.p.id, o = TL.ikoner[id], b = ikonBas[id]; if (!b) return; if (o) { s.userData.grupp = undefined; flyttaIkon(s, o[0], o[1]); } else if (b.grupp) { s.userData.grupp = b.grupp; this.flyttaPins(b.grupp); } else flyttaIkon(s, b.x, b.z); }); };
     // ---- förrådet: platserna (symboler och fasta byggnader) som inte ligger ute på kartan ----
     const ITEMS = this.poi().filter((q) => ikonBas[q.id]).map((q) => { const gid = Object.keys(REG).find((g) => REG[g].poi.indexOf(q.id) >= 0); return { id: q.id, gid }; })
@@ -2040,8 +2236,11 @@
         if (t.lage === 'auto') tm += datum('Höst', 'data-thf', 'data-tht', t.hf, t.ht) + (t.hw ? datum('Halloween', 'data-twf', 'data-twt', t.wf, t.wt) : '') + datum('Vinter', 'data-tvf', 'data-tvt', t.vf, t.vt) + (t.jul ? datum('Juldekorationer', 'data-tjf', 'data-tjt', t.jf, t.jt) : '') + tips('Datumen gäller varje år. Utanför vår, höst och vinter visas sommar.');
         { const sh = solHojd(nuTid()), pk = Math.round(nu.mk * 100), kl = nuTid(), kls = String(kl.getHours()).padStart(2, '0') + ':' + String(kl.getMinutes()).padStart(2, '0');
           tm += underrub('Mörker') + rad([['manuell', 'Manuellt'], ['sol', 'Efter solen']].map(([k, n]) => knapp(n, 'data-tml="' + k + '"', t.ml === k)).join(''));
-          if (t.ml === 'sol') tm += reglage('Mörkast', 'data-tmx', 0, 100, 5, t.mx, '<span data-tmxn style="min-width:38px; font-size:12.5px; font-weight:500; color:#5d6268">' + t.mx + ' %</span>') + reglage('Visa klockan', 'data-tpt', 0, 23.75, 0.25, provTid === null ? kl.getHours() + kl.getMinutes() / 60 : provTid, '<span data-tptn style="min-width:42px; font-size:12.5px; font-weight:500; color:#5d6268">' + kls + '</span>') + (provTid !== null ? rad(atg('Tillbaka till nu', 'data-a="tidnu"')) : '') + tips('Solen står ' + Math.abs(Math.round(sh)) + '° ' + (sh < 0 ? 'under' : 'över') + ' horisonten vid ' + kls + ', så kartan är ' + pk + ' % mörk. Mörkast blir det när solen är 10° under horisonten. ' + (provTid !== null ? 'Klockslaget är bara en förhandsvisning och sparas inte.' : 'Besökarna får mörkret efter sin egen klocka.'));
-          else tm += reglage('Mörker', 'data-tmk', 0, 100, 5, t.mk, '<span data-tmkn style="min-width:38px; font-size:12.5px; font-weight:500; color:#5d6268">' + t.mk + ' %</span>'); }
+          if (t.ml === 'sol') tm += reglage('Mörkast', 'data-tmx', 0, 100, 5, t.mx, '<span data-tmxn style="min-width:38px; font-size:12.5px; font-weight:500; color:#5d6268">' + t.mx + ' %</span>') + tips('Solen står ' + Math.abs(Math.round(sh)) + '° ' + (sh < 0 ? 'under' : 'över') + ' horisonten vid ' + kls + ', så kartan är ' + pk + ' % mörk. Mörkast blir det när solen är 10° under horisonten. Besökarna får mörkret efter sin egen klocka.');
+          else tm += reglage('Mörker', 'data-tmk', 0, 100, 5, t.mk, '<span data-tmkn style="min-width:38px; font-size:12.5px; font-weight:500; color:#5d6268">' + t.mk + ' %</span>');
+          tm += underrub('Sol och skuggor') + rad([['klocka', 'Följer klockan'], ['fast', 'Fast']].map(([k, n]) => knapp(n, 'data-tsl="' + k + '"', (t.sl || 'klocka') === k)).join(''));
+          if (t.ml === 'sol' || t.sl !== 'fast') tm += reglage('Visa klockan', 'data-tpt', 0, 23.75, 0.25, provTid === null ? kl.getHours() + kl.getMinutes() / 60 : provTid, '<span data-tptn style="min-width:42px; font-size:12.5px; font-weight:500; color:#5d6268">' + kls + '</span>') + (provTid !== null ? rad(atg('Tillbaka till nu', 'data-a="tidnu"')) : '') + tips(t.sl !== 'fast' ? 'Skuggorna vandrar med den verkliga solen över Dragsö. Lägre än 10° går solen inte, så skuggorna blir aldrig orimligt långa. På natten står den kvar där den gick ner eller kommer upp. ' + (provTid !== null ? 'Klockslaget är bara en förhandsvisning och sparas inte.' : 'Dra i reglaget för att se andra tider.') : (provTid !== null ? 'Klockslaget är bara en förhandsvisning och sparas inte.' : 'Dra i reglaget för att se mörkret vid andra tider.'));
+          else tm += tips('Solen står still i sydväst, som tidigare.'); }
         tm += tips('Visas i dag: ' + (nu.vinter ? 'vinter' : nu.host ? 'höst' : nu.var ? 'vår' : 'sommar') + (nu.jul ? ' med juldekorationer' : '') + (nu.hw ? ' med Halloween' : '') + (nu.pask ? ' med påskpynt' : '') + '.');
         h += rub('TEMA') + ruta(tm);
       }
@@ -2116,6 +2315,7 @@
       if (d.svm || d.svf) { andra(() => sel.forEach((f) => { const u = f.typ === 'foremal' && TL.foremal[f.i]; const va = u && varAv(u); if (!va) return; u.t = va.k; u.m = d.svm || va.m; u.f = d.svf ? (d.svf === 'blandat' ? fargFor(va.k, 'blandat', Math.floor(Math.random() * 12)) : d.svf) : va.f; })); return; }
       if (d.tpd) { andra(() => { TL.tema = Object.assign(temaInst(), { pd: d.tpd }); }); return; }
       if (d.tml) { andra(() => { TL.tema = Object.assign(temaInst(), { ml: d.tml }); }); return; }
+      if (d.tsl) { andra(() => { TL.tema = Object.assign(temaInst(), { sl: d.tsl }); }); return; }
       if (d.tl) { andra(() => { TL.tema = Object.assign(temaInst(), { lage: d.tl }); }); return; }
       if (d.ov) { andra(() => sel.forEach((f) => { const u = TL[f.typ] && TL[f.typ][f.i]; if (u && u.p && VARIANT[u.t]) u.v = d.ov; })); return; }
       if (d.us || d.uf) { andra(() => sel.forEach((f) => { const u = TL[f.typ] && TL[f.typ][f.i]; if (u && u.s) { if (d.us) u.s = d.us; if (d.uf) u.f = d.uf; } })); return; }
@@ -2206,18 +2406,33 @@
     storlek();
     if (cam.aspect < 0.8) { ctl.target.set(78, 0, 104); cam.position.set(78, 150, 190); }
     if (window.ResizeObserver) { this._ro = new ResizeObserver(storlek); this._ro.observe(wrap); }
+    // spara batteri: rita inte när fliken är dold eller kartan ligger utanför bild; sänk bildfrekvensen i vila
+    const vaka = () => { if (this._vantar && !this._paus && !this._dold && this._loop) { this._vantar = false; this._loop(); } };
+    this._dold = !!document.hidden; this._synlig = true; this._akt = performance.now();
+    this._vis = () => { this._dold = !!document.hidden; if (!this._dold) { this._akt = performance.now(); vaka(); } };
+    document.addEventListener('visibilitychange', this._vis);
+    if (window.IntersectionObserver) { this._io = new IntersectionObserver((es) => { const sy = es.some((e) => e.isIntersecting); if (sy === this._synlig) return; this._synlig = sy; if (sy) { this._akt = performance.now(); vaka(); } }); this._io.observe(cv); }
+    const vak = () => { this._akt = performance.now(); };
+    ['pointerdown', 'pointermove', 'wheel', 'touchstart', 'keydown'].forEach((n) => cv.addEventListener(n, vak, { passive: true }));
+    document.addEventListener('keydown', vak);
+    ctl.addEventListener('change', vak);
     this.synka();
     // loop
     const GRANS = { x1: 15, x2: 210, z1: 12, z2: 158 };
     const klocka = new T.Clock();
     const ease = (t) => t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
-    const loop = () => {
+    let senastRitad = 0;
+    const loop = (ts) => {
       if (this._stopp) return;
-      if (this._paus) { this._vantar = true; return; }
+      if (this._paus || this._dold || !this._synlig) { this._vantar = true; return; }
       requestAnimationFrame(loop);
+      // i vila (ingen rör kartan, inget flyg, inte redigeringsläge): ca 24 bilder per sekund
+      const nuT = ts || performance.now();
+      if (!this._flytt && !this._tween && nuT - this._akt > 2500 && nuT - senastRitad < 38) return;
+      senastRitad = nuT;
       const dt = Math.min(0.05, klocka.getDelta()), t = klocka.elapsedTime;
       if (this._tween) {
-        const tw = this._tween; tw.t = Math.min(1, tw.t + dt / 0.9); const k = ease(tw.t);
+        const tw = this._tween; tw.t = lugn ? 1 : Math.min(1, tw.t + dt / 0.9); const k = ease(tw.t);
         ctl.target.lerpVectors(tw.fT, tw.tT, k); cam.position.lerpVectors(tw.fP, tw.tP, k);
         if (tw.t >= 1) this._tween = null;
       }
@@ -2226,6 +2441,7 @@
         s.scale.set(nx * 128 / 150, nx, 1);
         s.position.y = u.by + (lugn ? 0 : Math.sin(t * 1.3 + u.i) * 0.22);
       });
+      if (!lugn) GTID.value = t;
       if (!lugn) {
         bat.position.y = 0.2 + Math.sin(t * 1.2) * 0.12; bat.rotation.z = Math.sin(t * 0.9) * 0.02;
         flotte.position.y = 0.8 + Math.sin(t * 1.4 + 1) * 0.08;
@@ -2241,7 +2457,9 @@
       } else rok.forEach((p) => { p.visible = false; });
       if (this._flytt && this.state.flyttVal && REG[this.state.flyttVal]) { const g2 = REG[this.state.flyttVal].g, rr = radie[this.state.flyttVal]; ringen.visible = true; ringen.position.set(g2.position.x, Math.max(H(g2.position.x, g2.position.z), 0.6) + 0.25, g2.position.z); ringen.scale.setScalar(rr * (1 + Math.sin(t * 3) * 0.03)); } else ringen.visible = false;
       if (this._red) this._red.tick(t);
+      if (this._markTick) this._markTick(t);
       ctl.update();
+      if (this.onKompass) { const th = ctl.getAzimuthalAngle(), grad = Math.atan2(Math.cos(th), -Math.sin(th)) * 180 / Math.PI; if (this._kg === undefined || Math.abs(grad - this._kg) > 0.4) { this._kg = grad; this.onKompass(grad); } }
       // håll kartan inom ön: flytta tillbaka mittpunkten och kameran lika mycket
       const mx = Math.min(GRANS.x2, Math.max(GRANS.x1, ctl.target.x)), mz = Math.min(GRANS.z2, Math.max(GRANS.z1, ctl.target.z));
       if (mx !== ctl.target.x || mz !== ctl.target.z || ctl.target.y !== 0) {
@@ -2310,7 +2528,7 @@
 
   var POI = [{"id": "reception", "namn": "Receptionen", "kat": "service", "ikon": "info", "text": "Incheckning och frågor. Måndag–fredag 08:00–16:30, stängt helger.", "lank": "Kontakt och öppettider", "url": "/kontakt"}, {"id": "restaurang", "namn": "Restaurang Havsviken och butik", "kat": "service", "ikon": "mat", "text": "Mat med utsikt över vattnet, och butiken. Nära lekplatsen och minigolfen.", "lank": "Restaurang och butik", "url": "/information/restaurang-butik"}, {"id": "sandstranden", "namn": "Sandstranden", "kat": "aktivitet", "ikon": "strand", "text": "Campingens sandstrand med badbrygga, mitt emellan stugorna, restaurangen och uthyrningen.", "lank": "", "url": ""}, {"id": "uthyrning", "namn": "Kajak, SUP och trampbåt", "kat": "aktivitet", "ikon": "paddla", "text": "Hyrs vid stranden. Hel dag kan förbokas, några timmar hyr du i receptionen.", "lank": "Uthyrning och priser", "url": "/aktiviteter/uthyrning"}, {"id": "bastuflotte", "namn": "Bastuflotten", "kat": "aktivitet", "ikon": "bastu", "text": "Vedeldad bastu och badtunna ute på vattnet, för upp till 11 personer.", "lank": "Bastuflotte", "url": "/bastuflotte"}, {"id": "minigolf", "namn": "Äventyrsminigolf", "kat": "aktivitet", "ikon": "golf", "text": "18 hål med Karlskronas världsarv i miniatyr.", "lank": "Äventyrsminigolf", "url": "/aktiviteter/aventyrsminigolf"}, {"id": "lekplatsen", "namn": "Lekplatsen", "kat": "aktivitet", "ikon": "lek", "text": "Mitt på campingen, nära restaurangen och minigolfen.", "lank": "", "url": ""}, {"id": "lekplats2", "namn": "Lekplats", "kat": "aktivitet", "ikon": "lek", "text": "[Kort text om lekplatsen.]", "lank": "", "url": ""}, {"id": "skattjakt", "namn": "Skattjakten", "kat": "aktivitet", "ikon": "skatt", "text": "Spåret går genom skogen till trollet. Kapten Grims skatt från 5 år.", "lank": "Skattjakt", "url": "/skattjakt"}, {"id": "klippbad", "namn": "Klippbadet", "kat": "aktivitet", "ikon": "klipp", "text": "Släta klippor på norra sidan, med kvällssol och utsikt över skärgården.", "lank": "", "url": ""}, {"id": "ostrastranden", "namn": "Östra stranden", "kat": "aktivitet", "ikon": "strand", "text": "Lugnare strand längst bort på Östra, nära tältplatserna.", "lank": "", "url": ""}, {"id": "lekplats-ostra", "namn": "Lekplats vid Östra stranden", "kat": "aktivitet", "ikon": "lek", "text": "Vid sandstranden på Östra. [Kort text om lekplatsen.]", "lank": "", "url": ""}, {"id": "jacuzzi", "namn": "Jacuzzi", "kat": "aktivitet", "ikon": "jacuzzi", "text": "Utomhus vid Östra servicehuset.", "lank": "", "url": ""}, {"id": "fotboll", "namn": "Fotbollsplan", "kat": "aktivitet", "ikon": "boll", "text": "Med basketkorg.", "lank": "", "url": ""}, {"id": "bryggan", "namn": "Bryggan", "kat": "service", "ikon": "bat", "text": "Båtplatser på södra sidan.", "lank": "", "url": ""}, {"id": "skargardsbaten", "namn": "Skärgårdsbåten", "kat": "service", "ikon": "bat", "text": "Hop-on Hop-off till stan på sommaren, 32 kr.", "lank": "Skärgårdstrafiken", "url": "/skargardstrafiken"}, {"id": "servicev", "namn": "Servicehus Västra", "kat": "service", "ikon": "dusch", "text": "Toaletter, duschar, tvättmaskin, torktumlare och kök.", "lank": "", "url": ""}, {"id": "servicec", "namn": "Servicehus Centrala", "kat": "service", "ikon": "dusch", "text": "Toaletter, duschar och kök.", "lank": "", "url": ""}, {"id": "serviceo", "namn": "Servicehus Östra", "kat": "service", "ikon": "dusch", "text": "Toaletter, duschar, bastu, tvättstuga, diskrum och kök.", "lank": "", "url": ""}, {"id": "tomningv", "namn": "Tömning husbil, Västra", "kat": "service", "ikon": "tomning", "text": "Grå- och svartvatten.", "lank": "", "url": ""}, {"id": "tomningo", "namn": "Tömning husbil, Östra", "kat": "service", "ikon": "tomning", "text": "Grå- och svartvatten.", "lank": "", "url": ""}, {"id": "ladda", "namn": "Laddplats elbil", "kat": "service", "ikon": "ladda", "text": "Vid Centrala, nära Beach Lounge.", "lank": "", "url": ""}, {"id": "pentre", "namn": "Parkering vid entrén", "kat": "service", "ikon": "parkering", "text": "För ankomst och besökare.", "lank": "", "url": ""}, {"id": "pvastra", "namn": "Parkering Västra", "kat": "service", "ikon": "parkering", "text": "Nära platserna på västra sidan.", "lank": "", "url": ""}, {"id": "ptalt", "namn": "Parkering tältplatser", "kat": "service", "ikon": "parkering", "text": "För tältplatserna T1–T6 på Östra.", "lank": "", "url": ""}, {"id": "samling", "namn": "Återsamlingsplats", "kat": "service", "ikon": "samling", "text": "Hit går alla vid brand eller annat larm.", "lank": "", "url": ""}];
   var IKON = {"info": "<circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M12 11v6M12 7.5v.5\"></path>", "mat": "<path d=\"M7 3v8M5 3v4a2 2 0 0 0 4 0V3M7 11v10M16 3c-2 1.5-2.5 4-2.5 7h3V21\"></path>", "strand": "<path d=\"M4 12a8 8 0 0 1 16 0z\"></path><path d=\"M12 12v9M3 21h18\"></path>", "paddla": "<path d=\"M4 20 20 4\"></path><path d=\"M3 16c2-1 4 1 5 3s-2 3-4 2-2-4-1-5zM21 8c-2 1-4-1-5-3s2-3 4-2 2 4 1 5z\"></path>", "bastu": "<path d=\"M12 21c-4 0-6-3-6-6 0-4 4-6 4-10 3 2 4 4 4 6 1-1 2-2 2-3 2 2 2 4 2 7 0 3-2 6-6 6z\"></path>", "golf": "<path d=\"M7 21V3l10 4-10 4\"></path><path d=\"M4 21h10\"></path>", "lek": "<path d=\"M4 21 9 4h6l5 17M9 4h6M12 4v10\"></path><path d=\"M10 14h4\"></path>", "skatt": "<path d=\"M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z\"></path><path d=\"M13 10l4 4M17 10l-4 4\"></path>", "klipp": "<path d=\"M3 17c3 0 3-2 6-2s3 2 6 2 3-2 6-2\"></path><path d=\"M5 13l4-6 3 4 2-2 4 4\"></path>", "jacuzzi": "<path d=\"M3 13h18v2a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z\"></path><circle cx=\"8\" cy=\"8\" r=\"1.5\"></circle><circle cx=\"13\" cy=\"6\" r=\"1.5\"></circle><circle cx=\"16\" cy=\"9\" r=\"1\"></circle>", "boll": "<circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M12 7l4 3-1.5 5h-5L8 10z\"></path>", "bat": "<path d=\"M3 15h18l-3 5H6z\"></path><path d=\"M12 15V4l6 8h-6\"></path>", "dusch": "<path d=\"M4 20V8a4 4 0 0 1 8 0\"></path><path d=\"M9 11h6\"></path><path d=\"M10 15v1M13 15v1M16 15v1M11.5 18v1M14.5 18v1\"></path>", "tomning": "<path d=\"M12 3v10M8 9l4 4 4-4\"></path><path d=\"M4 15v4h16v-4\"></path>", "ladda": "<path d=\"M13 3 6 13h6l-1 8 7-10h-6z\"></path>", "parkering": "<rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"3\"></rect><path d=\"M10 17V8h3a2.5 2.5 0 0 1 0 5h-3\"></path>", "samling": "<circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M12 7v10M7 12h10\"></path>", "stuga": "<path d=\"M3 11 12 4l9 7\"></path><path d=\"M5 10v10h14V10\"></path><path d=\"M10 20v-5h4v5\"></path>", "karta": "<path d=\"M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z\"></path><path d=\"M9 3v15M15 6v15\"></path>", "stang": "<path d=\"M6 6l12 12M18 6 6 18\"></path>", "hem": "<path d=\"M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5\"></path>"};
-  var KAT = { aktivitet: 'Aktiviteter och bad', service: 'Service' };
+  var KAT = { aktivitet: t('aktivitet'), service: t('service') };
   var FARG = { aktivitet: '#0277c4', service: '#01243d' };
 
   function ikon(k, s) { return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + IKON[k] + '</svg>'; }
@@ -2323,7 +2541,7 @@
   /* ---- fliken ---- */
   var flik = null;
   if (CFG.flik !== false) {
-    flik = el('button', 'k3d-flik', ikon('karta', 20) + '<span>Områdeskarta 3D</span>');
+    flik = el('button', 'k3d-flik', ikon('karta', 20) + '<span>' + t('flik') + '</span>');
     flik.type = 'button';
     flik.setAttribute('aria-haspopup', 'dialog');
     flik.setAttribute('aria-controls', 'k3d-panel');
@@ -2340,7 +2558,7 @@
     if (!verktyg) return;
     menyKnapp = el('button', 'k3d-menyknapp', ikon('karta', 20));
     menyKnapp.type = 'button';
-    menyKnapp.setAttribute('aria-label', 'Områdeskarta 3D');
+    menyKnapp.setAttribute('aria-label', t('flik'));
     menyKnapp.setAttribute('aria-haspopup', 'dialog');
     menyKnapp.setAttribute('aria-controls', 'k3d-panel');
     verktyg.insertBefore(menyKnapp, verktyg.querySelector('.btn-boka'));
@@ -2408,44 +2626,62 @@
   panel.hidden = true;
   panel.innerHTML =
     '<div class="k3d-topp">' +
-      '<div class="k3d-titel"><p class="k3d-etikett">OMRÅDESKARTA</p><h2 id="k3d-rubrik">Hitta på Dragsö</h2></div>' +
-      '<div class="k3d-chips" role="group" aria-label="Visa"></div>' +
-      '<button type="button" class="k3d-lista-knapp" aria-expanded="false" aria-controls="k3d-lista">Lista</button>' +
-      '<button type="button" class="k3d-stang" aria-label="Stäng kartan">' + ikon('stang', 22) + '</button>' +
+      '<div class="k3d-titel"><p class="k3d-etikett">' + t('etikett') + '</p><h2 id="k3d-rubrik">' + t('rubrik') + '</h2></div>' +
+      '<div class="k3d-chips" role="group" aria-label="' + t('visa') + '"></div>' +
+      '<button type="button" class="k3d-lista-knapp" aria-expanded="false" aria-controls="k3d-lista">' + t('lista') + '</button>' +
+      '<button type="button" class="k3d-stang" aria-label="' + t('stang') + '">' + ikon('stang', 22) + '</button>' +
       (REDIGERA ? '<div class="k3d-redbar"><p class="k3d-redbar-rubrik">REDIGERAR KARTAN</p><p class="k3d-flytt-status" role="status" aria-live="polite"></p><span class="k3d-redbar-luft"></span>' +
         (SPARA_URL ? '<button type="button" data-f="utkast" class="k3d-redbar-utkast" title="Sparas men syns bara för redaktörer">Spara utkast</button><button type="button" data-f="spara" class="k3d-flytt-spara" title="Sparas och syns för alla besökare">Publicera</button>' : '') + '<button type="button" data-f="klar" class="k3d-redbar-klar">Klar</button></div>' : '') +
     '</div>' +
     '<div class="k3d-kropp">' +
-      '<aside class="k3d-lista" id="k3d-lista" aria-label="Alla platser">' +
+      '<aside class="k3d-lista" id="k3d-lista" aria-label="' + t('allaPlatser') + '">' +
+        '<div class="k3d-sok-ruta"><label class="k3d-sok-etikett" for="k3d-sok">' + t('sokEtikett') + '</label><input id="k3d-sok" class="k3d-sok" type="search" autocomplete="off" spellcheck="false" placeholder="' + t('sok') + '" aria-controls="k3d-sok-lista"><ul class="k3d-sok-lista" id="k3d-sok-lista" hidden></ul></div>' +
         (REDIGERA ? '<div class="k3d-red-dock" data-red-dock></div>' : '') +
       '</aside>' +
       '<div class="k3d-karta">' +
-        '<canvas class="k3d-duk" role="img" aria-label="3D-karta över Dragsö. Använd listan för att välja en plats."></canvas>' +
-        '<p class="k3d-tips"><span class="k3d-tips-dator">Dra för att flytta. Högerklicka och dra för att vrida. Scrolla för att zooma.</span><span class="k3d-tips-mobil">Dra för att flytta. Två fingrar vrider och zoomar.</span></p>' +
-        '<div class="k3d-laddar" role="status">Laddar kartan …</div>' +
-        '<div class="k3d-fel" hidden>3D-kartan kunde inte visas på den här enheten. Listan visar alla platser.</div>' +
+        '<canvas class="k3d-duk" role="img" aria-label="' + t('duk') + '"></canvas>' +
+        '<p class="k3d-tips"><span class="k3d-tips-dator">' + t('tipsD') + '</span><span class="k3d-tips-mobil">' + t('tipsM') + '</span></p>' +
+        '<div class="k3d-kompass" role="img" aria-label="' + t('norr') + '" title="' + t('norr') + '"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 11 L26 26 L20 22 L14 26 Z" fill="#c0392b"></path><path d="M20 37 L26 26 L20 22 L14 26 Z" fill="#9aa3a8"></path><text x="20" y="9" text-anchor="middle" font-size="8" font-weight="700" fill="#c0392b" font-family="Figtree, system-ui, sans-serif">N</text></svg></div>' +
+        '<div class="k3d-laddar" role="status">' + t('laddar') + '</div>' +
+        '<div class="k3d-fel" hidden>' + t('fel') + '</div>' +
         '<div class="k3d-verktyg">' +
-          '<button type="button" data-k3d="in" aria-label="Zooma in">+</button>' +
-          '<button type="button" data-k3d="ut" aria-label="Zooma ut">−</button>' +
-          '<button type="button" data-k3d="hem" aria-label="Visa hela ön">' + ikon('hem', 20) + '</button>' +
+          '<button type="button" data-k3d="in" aria-label="' + t('zin') + '">+</button>' +
+          '<button type="button" data-k3d="ut" aria-label="' + t('zut') + '">−</button>' +
+          '<button type="button" data-k3d="hem" aria-label="' + t('hem') + '">' + ikon('hem', 20) + '</button>' +
         '</div>' +
         '<div class="k3d-kort" role="region" aria-live="polite" hidden></div>' +
+        '<div class="k3d-vyer" role="group" aria-label="' + t('vyer') + '">' +
+          '<button type="button" data-vy="hem">' + t('vOversikt') + '</button>' +
+          '<button type="button" data-vy="sandstranden">' + t('vStranden') + '</button>' +
+          '<button type="button" data-vy="lekplatsen">' + t('vLek') + '</button>' +
+          '<button type="button" data-vy="bryggan">' + t('vBryggan') + '</button>' +
+        '</div>' +
         (REDIGERA ? '<button type="button" class="k3d-flytt-knapp" aria-pressed="false">Redigera kartan</button>' +
           '' : '') +
       '</div>' +
     '</div>';
+  if (REDIGERA) panel.classList.add('k3d-ar-redaktor');
   document.body.appendChild(panel);
 
   var $ = function (s) { return panel.querySelector(s); };
   var chipsEl = $('.k3d-chips'), listaEl = $('.k3d-lista'), kortEl = $('.k3d-kort'), duk = $('.k3d-duk');
   var listaKnapp = $('.k3d-lista-knapp');
 
-  [['alla', 'Allt'], ['aktivitet', 'Aktiviteter och bad'], ['service', 'Service']].forEach(function (c) {
+  [['alla', t('alla')], ['aktivitet', t('aktivitet')], ['service', t('service')]].forEach(function (c) {
     var b = el('button', 'k3d-chip', c[1]); b.type = 'button'; b.dataset.kat = c[0]; chipsEl.appendChild(b);
   });
   function aktuella() {
-    if (!komp || !komp.poi) return POI;
-    return komp.poi().map(function (q) { var b = POI.find(function (x) { return x.id === q.id; }) || {}; return Object.assign({}, b, q, { url: q.url ? q.url : (b.url || ''), lank: q.lank || b.lank || 'Läs mer', text: q.text != null ? q.text : (b.text || '') }); });
+    if (!komp || !komp.poi) return POI.map(function (q) { return oversatt(Object.assign({}, q), q); });
+    return komp.poi().map(function (q) { var b = POI.find(function (x) { return x.id === q.id; }) || {}; return oversatt(Object.assign({}, b, q, { url: q.url ? q.url : (b.url || ''), lank: q.lank || b.lank || 'Läs mer', text: q.text != null ? q.text : (b.text || '') }), b); });
+  }
+  function oversatt(q, b) {
+    // Dragsö: sidorna på engelska och tyska ligger under /en/ och /de/ (lokalt tillägg 2026-12-08)
+    if (SPRAK !== 'sv' && /^\/(?!en\/|de\/)/.test(q.url || '')) q.url = '/' + SPRAK + q.url;
+    var tr = TR[SPRAK] && TR[SPRAK][q.id]; if (!tr) return q;
+    if (q.namn === b.namn) q.namn = tr[0];
+    if (q.text === b.text) q.text = tr[1];
+    if ((q.lank === b.lank || q.lank === 'Läs mer') && tr[2]) q.lank = tr[2]; else if (q.lank === 'Läs mer') q.lank = t('lasMer');
+    return q;
   }
   var listVer = '';
   function byggLista() {
@@ -2467,6 +2703,7 @@
   var komp = null, tillstand = { val: '', kat: 'alla' }, oppen = false, senastFokus = null, laddning = null;
 
   function rita() {
+    synkaHash();
     chipsEl.querySelectorAll('.k3d-chip').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.kat === tillstand.kat ? 'true' : 'false'); });
     byggLista();
     listaEl.querySelectorAll('.k3d-grupp').forEach(function (g) { g.hidden = !(tillstand.kat === 'alla' || g.dataset.kat === tillstand.kat); });
@@ -2475,12 +2712,13 @@
     if (!p) { kortEl.hidden = true; kortEl.innerHTML = ''; return; }
     kortEl.innerHTML =
       '<div class="k3d-kort-topp"><div><p class="k3d-kort-kat" style="color:' + (p.kat === 'aktivitet' ? '#0270b8' : '#035a92') + '">' + KAT[p.kat].toUpperCase() + '</p><h3>' + p.namn + '</h3></div>' +
-      '<button type="button" class="k3d-kort-stang" aria-label="Stäng">' + ikon('stang', 18) + '</button></div>' +
+      '<button type="button" class="k3d-kort-stang" aria-label="' + t('stangKort') + '">' + ikon('stang', 18) + '</button></div>' +
       '<p class="k3d-kort-text">' + String(p.text || '').replace(/</g, '&lt;') + '</p>' +
-      (p.url ? '<a class="k3d-kort-lank" href="' + p.url + '">' + p.lank + '</a>' : '');
+      '<div class="k3d-kort-knappar">' + (p.url ? '<a class="k3d-kort-lank" href="' + p.url + '">' + p.lank + '</a>' : '') + '<button type="button" class="k3d-kort-dela">' + t('dela') + '</button></div>';
     kortEl.hidden = false;
   }
   function satt(s) {
+    if (s.val !== undefined) egenSlug = '';
     if (s.kat && s.kat !== tillstand.kat) {
       var p = aktuella().find(function (q) { return q.id === tillstand.val; });
       if (p && s.kat !== 'alla' && p.kat !== s.kat) s.val = '';
@@ -2488,6 +2726,91 @@
     Object.assign(tillstand, s);
     if (komp) komp.setState(Object.assign({}, tillstand)); else rita();
   }
+
+  /* ---- sök, direktlänkar, snabbval, norrpil och engångshjälp ---- */
+  var sokEl = $('.k3d-sok'), sokLista = $('.k3d-sok-lista'), kompassEl = $('.k3d-kompass'), tipsEl = $('.k3d-tips');
+  var egenSlug = '', vantandeSlug = null, sokRes = [], hjalpTimer = null;
+  function norm(v) { return String(v).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+  function slug(v) { return norm(v).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); }
+  function esc(v) { return String(v).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function hashKarta() { var m = /^#karta(?:=([a-z0-9-]+))?$/.exec(location.hash); return m ? (m[1] || '') : null; }
+  function synkaHash() {
+    if (!oppen || vantandeSlug) return;
+    var sl = tillstand.val ? slug(tillstand.val) : egenSlug, h = sl ? '#karta=' + sl : '#karta';
+    if (location.hash !== h) { try { history.replaceState(history.state, '', location.pathname + location.search + h); } catch (e) {} }
+  }
+  function sokIndex() {
+    var ut = [], pos = {}, ext = (komp && komp.sokIndex) ? komp.sokIndex() : [];
+    ext.forEach(function (r) { if (r.typ === 'poi') pos[r.id] = r; });
+    aktuella().forEach(function (p) {
+      var b = POI.find(function (q) { return q.id === p.id; }) || {}, r = pos[p.id];
+      if (komp && !r) return;
+      ut.push({ typ: 'poi', id: p.id, slug: slug(p.id), namn: p.namn, x: r ? r.x : null, z: r ? r.z : null, nyckel: norm(p.namn + ' ' + (b.namn || '') + ' ' + p.id) });
+    });
+    ext.forEach(function (r) {
+      if (r.typ === 'stuga') ut.push({ typ: 'stuga', slug: r.slug, namn: t('stuga') + r.nr, x: r.x, z: r.z, nyckel: norm('stuga ' + r.nr + ' cabin ' + r.nr + ' hutte ' + r.nr) });
+      else if (r.typ === 'grupp') ut.push({ typ: 'grupp', slug: r.slug, namn: r.namn, x: r.x, z: r.z, nyckel: norm(r.namn) });
+    });
+    return ut;
+  }
+  function sokTraffar(q) {
+    var toks = norm(q).split(/\s+/).filter(Boolean); if (!toks.length) return [];
+    var re = toks.map(function (tk) { var e = tk.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); return /^[0-9]+$/.test(tk) ? new RegExp('(^|[^a-z0-9])' + e) : new RegExp(e); });
+    var forst = function (r) { return norm(r.namn).indexOf(toks[0]) === 0 ? 0 : 1; };
+    return sokIndex().filter(function (r) { return re.every(function (x) { return x.test(r.nyckel); }); })
+      .sort(function (a, b) { return forst(a) - forst(b) || String(a.namn).localeCompare(String(b.namn), SPRAK, { numeric: true }); }).slice(0, 8);
+  }
+  function visaSok() {
+    var q = sokEl.value.trim();
+    if (!q) { sokLista.hidden = true; sokLista.innerHTML = ''; sokRes = []; return; }
+    sokRes = sokTraffar(q);
+    sokLista.innerHTML = sokRes.length ? sokRes.map(function (r, i) { return '<li><button type="button" class="k3d-sok-rad" data-i="' + i + '">' + esc(r.namn) + '</button></li>'; }).join('') : '<li class="k3d-sok-ingen">' + t('ingen') + '</li>';
+    sokLista.hidden = false;
+  }
+  function gaTill(r) {
+    if (!r) return;
+    if (r.typ === 'poi') { if (tillstand.val === r.id) satt({ val: '' }); satt({ val: r.id, kat: 'alla' }); }
+    else { satt({ val: '' }); egenSlug = r.slug; if (komp && r.x != null) { komp._senast = ''; komp.flyg(r.x, r.z, 55); } }
+    if (komp && r.x != null && komp.markera) komp.markera(r.x, r.z);
+    synkaHash();
+  }
+  function gaTillSlug(sl) { var r = sokIndex().find(function (q) { return q.slug === sl; }); if (r) gaTill(r); else synkaHash(); }
+  function valSok(i) {
+    var r = sokRes[i]; if (!r) return;
+    gaTill(r); sokEl.value = ''; sokLista.hidden = true; sokLista.innerHTML = ''; sokRes = [];
+    if (window.matchMedia('(max-width: 899px)').matches) { panel.classList.remove('k3d-visa-lista'); listaKnapp.setAttribute('aria-expanded', 'false'); }
+  }
+  sokEl.addEventListener('input', visaSok);
+  sokEl.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); if (!sokRes.length) visaSok(); if (sokRes[0]) valSok(0); }
+    else if (e.key === 'ArrowDown') { var f = sokLista.querySelector('.k3d-sok-rad'); if (f) { e.preventDefault(); f.focus(); } }
+    else if (e.key === 'Escape' && sokEl.value) { e.preventDefault(); e.stopPropagation(); sokEl.value = ''; visaSok(); }
+  });
+  sokLista.addEventListener('click', function (e) { var b = e.target.closest('.k3d-sok-rad'); if (b) valSok(+b.dataset.i); });
+  sokLista.addEventListener('keydown', function (e) {
+    var b = e.target.closest('.k3d-sok-rad'); if (!b) return;
+    var li = b.parentNode, nx = e.key === 'ArrowDown' ? li.nextElementSibling : (e.key === 'ArrowUp' ? li.previousElementSibling : null);
+    if (e.key === 'ArrowUp' && !nx) { e.preventDefault(); sokEl.focus(); return; }
+    if (nx) { e.preventDefault(); var nb = nx.querySelector('button'); if (nb) nb.focus(); }
+  });
+  panel.querySelector('.k3d-vyer').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return; var v = b.dataset.vy;
+    if (v === 'hem') { satt({ val: '' }); if (komp) { komp._senast = ''; komp.hem(); } return; }
+    if (tillstand.val === v) satt({ val: '' });
+    satt({ val: v, kat: 'alla' });
+  });
+  kortEl.addEventListener('click', function (e) {
+    var b = e.target.closest('.k3d-kort-dela'); if (!b || !tillstand.val) return;
+    var url = location.origin + location.pathname + location.search + '#karta=' + slug(tillstand.val);
+    var klar = function () { b.textContent = t('delad'); setTimeout(function () { b.textContent = t('dela'); }, 2200); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(klar, function () { window.prompt(t('dela'), url); }); else window.prompt(t('dela'), url);
+  });
+  // hjälptexten visas första gången, sedan kommer webbläsaren ihåg att den setts
+  var HJALP = 'k3d-hjalp-sedd';
+  function hjalpSedd() { try { return !!window.localStorage.getItem(HJALP); } catch (e) { return false; } }
+  function doljHjalp() { if (tipsEl.hidden) return; clearTimeout(hjalpTimer); tipsEl.classList.add('k3d-tips-borta'); setTimeout(function () { tipsEl.hidden = true; }, 450); try { window.localStorage.setItem(HJALP, '1'); } catch (e) {} }
+  if (hjalpSedd()) tipsEl.hidden = true;
+  duk.addEventListener('pointerdown', doljHjalp); duk.addEventListener('wheel', doljHjalp, { passive: true });
 
   var UTKAST = REDIGERA && CFG.utkast && typeof CFG.utkast === 'object' && (CFG.utkast.lagen || CFG.utkast.tillagg) ? CFG.utkast : null;
   var START = UTKAST ? { lagen: UTKAST.lagen || {}, tillagg: UTKAST.tillagg || {} } : { lagen: (CFG.lagen && typeof CFG.lagen === 'object') ? CFG.lagen : undefined, tillagg: (CFG.tillagg && typeof CFG.tillagg === 'object') ? CFG.tillagg : undefined };
@@ -2504,6 +2827,7 @@
           if (st.fel) { $('.k3d-fel').hidden = false; }
           rita();
         };
+        komp.onKompass = function (grad) { var sv = kompassEl.querySelector('svg'); if (sv) sv.style.transform = 'rotate(' + grad.toFixed(1) + 'deg)'; };
         komp.starta(duk);
         rita();
         $('.k3d-laddar').hidden = true;
@@ -2536,9 +2860,11 @@
       .catch(function () { sparar = false; sparFel = true; sparStatus = 'Kunde inte nå servern. Lägena ligger kvar, försök igen.'; visaStatus(); });
   }
   window.addEventListener('beforeunload', function (e) { if (osparat()) { e.preventDefault(); e.returnValue = ''; } });
-  function oppna(push) {
-    if (oppen) return;
+  function oppna(push, slugArg) {
+    if (oppen) { if (slugArg && komp) gaTillSlug(slugArg); return; }
     oppen = true;
+    vantandeSlug = slugArg || null;
+    if (!tipsEl.hidden) { clearTimeout(hjalpTimer); hjalpTimer = setTimeout(doljHjalp, 14000); }
     senastFokus = document.activeElement;
     panel.hidden = false;
     document.documentElement.classList.add('k3d-las');
@@ -2547,7 +2873,7 @@
     if (menyKnapp) menyKnapp.setAttribute('aria-expanded', 'true');
     if (push !== false && location.hash !== '#karta') history.pushState({ k3d: true }, '', '#karta');
     setTimeout(function () { $('.k3d-stang').focus(); }, 60);
-    starta().then(function () { if (komp) komp.pausa(false); });
+    starta().then(function () { if (komp) komp.pausa(false); var sl = vantandeSlug; vantandeSlug = null; if (sl && komp) gaTillSlug(sl); else synkaHash(); });
     rita();
   }
   function stang(franHistorik) {
@@ -2563,11 +2889,12 @@
     var lugn = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     setTimeout(klar, lugn ? 0 : 480);
     if (!franHistorik && history.state && history.state.k3d) history.back();
+    else if (!franHistorik && hashKarta() !== null) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
     if (senastFokus && senastFokus.focus) senastFokus.focus();
   }
 
   if (flik) flik.addEventListener('click', function () { oppna(); });
-  document.addEventListener('click', function (e) { var t = e.target.closest && e.target.closest('[data-oppna-karta]'); if (t) { e.preventDefault(); oppna(); } });
+  document.addEventListener('click', function (e) { var t = e.target.closest && e.target.closest('[data-oppna-karta]'); if (t) { e.preventDefault(); oppna(true, t.getAttribute('data-oppna-karta') || undefined); } });
   $('.k3d-stang').addEventListener('click', function () { stang(); });
   chipsEl.addEventListener('click', function (e) { var b = e.target.closest('.k3d-chip'); if (b) satt({ kat: b.dataset.kat }); });
   listaEl.addEventListener('click', function (e) {
@@ -2600,8 +2927,8 @@
       if (f === 'spara') sparaLagen('publicerad'); else if (f === 'utkast') sparaLagen('utkast'); else if (f === 'klar') vaxla(false);
     });
   }
-  window.addEventListener('popstate', function () { if (oppen && location.hash !== '#karta') stang(true); else if (!oppen && location.hash === '#karta') oppna(false); });
-  if (location.hash === '#karta') oppna(false);
+  window.addEventListener('popstate', function () { var hk = hashKarta(); if (oppen && hk === null) stang(true); else if (!oppen && hk !== null) oppna(false, hk || undefined); else if (oppen && hk && komp) gaTillSlug(hk); });
+  var h0 = hashKarta(); if (h0 !== null) oppna(false, h0 || undefined);
 
   window.DragsoKarta3D = Object.assign(CFG, { oppna: oppna, stang: stang, open: oppna, close: stang, _komp: function () { return komp; } });
 })();

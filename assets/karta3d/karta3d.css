@@ -221,3 +221,55 @@ html.k3d-las .k3d-flik { visibility: hidden; }
 .k3d-redbar .k3d-redbar-utkast { background: #eef5fb; color: var(--k3d-morkbla); }
 .k3d-redbar .k3d-redbar-utkast:disabled { opacity: .5; cursor: default; }
 @media (max-width: 899px) { .k3d-flytt-knapp { display: none !important; } }
+
+/* ---- Sök, snabbval, norrpil och engångshjälp ---- */
+.k3d-sok-ruta { position: sticky; top: 0; z-index: 2; margin: 0 0 4px; padding: 12px 0 8px; background: #fff; }
+.k3d-sok-etikett { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.k3d-sok {
+  width: 100%; height: 46px; padding: 0 12px; border: 2px solid var(--k3d-linje); border-radius: 10px;
+  background: #f7fbfe; color: var(--k3d-text); font: 500 15px/1 'Figtree', system-ui, sans-serif;
+  -webkit-appearance: none; appearance: none;
+}
+.k3d-sok:focus { outline: 3px solid var(--k3d-fokus); outline-offset: 1px; background: #fff; }
+.k3d-sok-lista { list-style: none; margin: 6px 0 0; padding: 4px; border: 1px solid var(--k3d-linje); border-radius: 10px; background: #fff; box-shadow: 0 8px 24px rgba(1, 36, 61, .14); }
+.k3d-sok-lista[hidden] { display: none; }
+.k3d-sok-rad {
+  display: block; width: 100%; min-height: 44px; padding: 8px 12px; border: 0; border-radius: 8px; background: transparent;
+  color: var(--k3d-text); text-align: left; font: 500 16px/1.3 'Figtree', system-ui, sans-serif; cursor: pointer;
+}
+.k3d-sok-rad:hover, .k3d-sok-rad:focus-visible { background: #e1f0fb; }
+.k3d-sok-ingen { padding: 12px; color: var(--k3d-dampad); font-size: 15px; }
+
+.k3d-vyer { position: absolute; left: 16px; bottom: 20px; z-index: 4; display: flex; flex-wrap: wrap; gap: 6px; max-width: calc(100% - 110px); }
+.k3d-vyer button {
+  min-height: 42px; padding: 0 16px; border: 0; border-radius: 999px; background: #fff; color: var(--k3d-morkbla);
+  font: 700 15px/1 'Figtree', system-ui, sans-serif; cursor: pointer; box-shadow: 0 3px 0 #c9dded;
+}
+.k3d-vyer button:hover { background: #f3f8fc; }
+.k3d-ar-redaktor .k3d-vyer { left: 200px; }
+.k3d-panel.k3d-redigerar .k3d-vyer, .k3d-panel.k3d-redigerar .k3d-sok-ruta { display: none; }
+
+.k3d-kompass { position: absolute; left: 16px; top: 62px; z-index: 3; width: 46px; height: 46px; border-radius: 50%; background: rgba(255, 255, 255, .92); box-shadow: 0 2px 8px rgba(1, 36, 61, .18); pointer-events: none; }
+.k3d-kompass svg { position: absolute; left: 3px; top: 3px; width: 40px; height: 40px; }
+
+.k3d-tips { transition: opacity .4s ease; }
+.k3d-tips[hidden] { display: none; }
+.k3d-tips-borta { opacity: 0; }
+
+.k3d-kort-knappar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
+.k3d-kort-knappar .k3d-kort-lank { margin-top: 0; }
+.k3d-kort-dela {
+  min-height: 44px; padding: 0 16px; border: 0; border-radius: 6px; background: #f3f8fc; color: var(--k3d-morkbla);
+  font: 700 15px/1 'Figtree', system-ui, sans-serif; cursor: pointer;
+}
+.k3d-kort-dela:hover { background: #e1f0fb; }
+
+@media (max-width: 899px) {
+  .k3d-vyer { left: 12px; bottom: 12px; max-width: calc(100% - 24px); }
+  .k3d-ar-redaktor .k3d-vyer { left: 12px; }
+  .k3d-kort:not([hidden]) ~ .k3d-vyer { display: none; }
+  .k3d-kompass { left: 12px; top: 50px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .k3d-tips { transition: none; }
+}

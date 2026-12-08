@@ -772,3 +772,10 @@ pekas om. Efteråt: `tools/flyttlista.py --fran-json` (KEEP/QR/ERSATT), `tools/o
   pt i `tillagg.tema`. Mobilfliken lagd på igen. Provat på testsidan, dator och mobil.
 - 2026-12-07: 3D-kartan version 26 (bara karta3d.js och README): tema Vår (blommande lövträd, ljust gräs, fjärilar; datum sf/st,
   standard 15/3–31/5), Påsk är en kryssruta under Vår. Mobilfliken lagd på igen. Provat på testsidan, dator och mobil.
+- 2026-12-08: 3D-kartan version 27 (karta3d.js, karta3d.css, README; diff mot v26 som patch, mobilfliken och versionsnumret
+  kvar): sök i listan, direktlänkar `#karta=<plats>` och Kopiera länk, snabbval (Översikt, Stranden, Lekplatsen, Bryggan),
+  norrpil, svenska/engelska/tyska efter `<html lang>`, engångshjälp, solen och skuggorna följer klockan (Tema > Sol och
+  skuggor, `sl`), levande mark och vatten, Karlskrona-ön borta, sparar batteri (ritar inte när fliken är dold). Lokalt tillägg:
+  kortens länkar får /en/ eller /de/ framför på de språken; menyknappens etikett följer språket. Källkoden från Claude Design
+  finns i `OneDrive…/Webfiler/dragso-karta-kallkod` (HANDOVER.md). Provat på testsidan, dator, mobil och /en/.
+  Sök på "stuga 12" ger inga träffar: bara tillagda stugor med nummer (`n`) söks, och ingen av de 14 har nummer.
