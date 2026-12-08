@@ -790,3 +790,8 @@ pekas om. Efteråt: `tools/flyttlista.py --fran-json` (KEEP/QR/ERSATT), `tools/o
   "T4", "41a", "fiskebyn" hittar platsen, exakt nummer först; kameran flyger dit, ringen pulserar och kortet visar zon, namn,
   Visa lediga datum (`/lediga-platser?typ=stuga|rum|talt|husbil`) och Kopiera länk (`#karta=plats-612`). Provat lokalt och på
   testsidan, dator, mobil och /en/; ringen hamnar på rätt stuga (12, 20, 33).
+- 2026-12-08: 3D-kartan: knappen Platsnummer bland snabbvalen (Mattias: på knapptryck, bara av/på). Lokalt tillägg i
+  karta3d.js: `komp.platsnummer()` ritar platserna (färgad ring per zon, falurött för stugor, numret i vitt) på en canvas i
+  webbläsaren, bara rutan runt platserna (4096 px, 3072 på pekskärm), lagd över marken ovanpå husen men under symbolerna och
+  ringen. Ingen bildfil: följer modulen karta. Valet sparas i webbläsaren (`k3d-platsnummer`). Zonfärgerna (`farg`) skickas
+  från includes/karta3d.php. Provat lokalt och på testsidan, dator och mobil. Träden kan skymma enstaka nummer.

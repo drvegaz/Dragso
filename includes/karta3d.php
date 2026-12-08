@@ -57,10 +57,12 @@ function dr_karta3d_platser(): array {
   $lang = cms_lang();
   $T = $sprak[$lang] ?? $sprak['en'];
   $lediga = dr_url('lediga-platser');
+  // Zonernas färger som på områdeskartan (--z-* i site.css); stugorna falurött.
+  $farg = ['gron' => '#2f8a47', 'bla' => '#2a6fc4', 'lila' => '#7a4db3', 'orange' => '#d9731f', 'rod' => '#c3352b', 'falu' => '#a8402e'];
   $pooler = [];
   foreach (dr_karta_pooler($T) as $id => $p) {
     $typ = $p['typ'] === 'plats' ? (str_starts_with($id, 'HUSBIL') ? 'husbil' : '') : $p['typ'];
-    $pooler[$id] = ['typ' => $p['typ'], 'zon' => $T['zoner'][$p['zon']] ?? '', 'namn' => in_array($p['typ'], ['stuga', 'rum'], true) ? $p['namn'] : '',
+    $pooler[$id] = ['typ' => $p['typ'], 'zon' => $T['zoner'][$p['zon']] ?? '', 'farg' => $farg[$p['zon']] ?? '#035a92', 'namn' => in_array($p['typ'], ['stuga', 'rum'], true) ? $p['namn'] : '',
       'lediga' => $lediga . ($typ !== '' ? '?typ=' . $typ : '')];
   }
   $platser = [];

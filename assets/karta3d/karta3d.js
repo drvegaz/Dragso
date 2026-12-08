@@ -2079,6 +2079,34 @@
       }
       if (ovMesh) { ovMesh.visible = ovVisa && !!this._flytt; ovMat.opacity = Math.max(0.05, 1 - ovTransp / 100); ovMat.depthTest = !ovOvanpa; ovMat.needsUpdate = true; }
     };
+    // ---- platsnummer från områdeskartan som lager på marken (lokalt tillägg 2026-12-08) ----
+    // Ritas i webbläsaren från platserna som includes/karta3d.php skickar ([nr, x, z, pool], scenens meter), så lagret
+    // följer modulen karta utan någon bildfil. Bara rutan runt platserna, så att siffrorna blir skarpa. Ligger ovanpå
+    // husen (depthTest av) men under symbolerna och ringen.
+    let pnMesh = null;
+    this.platsnummer = (lista, pooler, pa) => {
+      if (pa && !pnMesh && lista.length) {
+        let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9;
+        lista.forEach((a) => { x0 = Math.min(x0, a[1]); x1 = Math.max(x1, a[1]); z0 = Math.min(z0, a[2]); z1 = Math.max(z1, a[2]); });
+        x0 -= 3; x1 += 3; z0 -= 3; z1 += 3;
+        const bw = x1 - x0, bh = z1 - z0, pxm = (tryck ? 3072 : 4096) / Math.max(bw, bh), cv = document.createElement('canvas');
+        cv.width = Math.round(bw * pxm); cv.height = Math.round(bh * pxm);
+        const c = cv.getContext('2d'), r = 0.95 * pxm; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineWidth = Math.max(2, 0.14 * pxm);
+        lista.forEach((a) => {
+          const px = (a[1] - x0) * pxm, py = (a[2] - z0) * pxm, nr = String(a[0]);
+          c.beginPath(); c.arc(px, py, r, 0, Math.PI * 2); c.fillStyle = (pooler[a[3]] || {}).farg || '#035a92'; c.fill(); c.strokeStyle = '#ffffff'; c.stroke();
+          c.fillStyle = '#ffffff'; c.font = '700 ' + Math.round(r * (nr.length > 3 ? 0.6 : nr.length > 2 ? 0.78 : 0.95)) + 'px Figtree, system-ui, sans-serif'; c.fillText(nr, px, py + r * 0.05);
+        });
+        const tx = new T.CanvasTexture(cv); tx.encoding = T.sRGBEncoding; tx.anisotropy = 8;
+        const NX = Math.max(2, Math.round(bw / 1.5)), NZ = Math.max(2, Math.round(bh / 1.5)), g = new T.PlaneGeometry(bw, bh, NX, NZ); g.rotateX(-Math.PI / 2);
+        const ps = g.attributes.position;
+        for (let j = 0, k = 0; j <= NZ; j++) for (let i = 0; i <= NX; i++, k++) { const x = x0 + i / NX * bw, z = z0 + j / NZ * bh; ps.setXYZ(k, x, Math.max(H(x, z), 0.4) + 0.3, z); }
+        ps.needsUpdate = true; g.computeBoundingSphere();
+        pnMesh = new T.Mesh(g, new T.MeshBasicMaterial({ map: tx, transparent: true, depthTest: false, depthWrite: false }));
+        pnMesh.renderOrder = 2; pnMesh.frustumCulled = false; sc.add(pnMesh);
+      }
+      if (pnMesh) pnMesh.visible = !!pa;
+    };
     // ---- versioner (sajten) ----
     const SPARA_URL = this.props.sparaUrl || '';
     const hamtaVersioner = () => { visaVersioner = 'laddar'; uppdatera(); fetch(SPARA_URL + (SPARA_URL.indexOf('?') < 0 ? '?' : '&') + 'historik=1', { credentials: 'same-origin' }).then((x) => x.json()).then((d) => { visaVersioner = (d && Array.isArray(d.versioner)) ? d.versioner : []; uppdatera(); }).catch(() => { visaVersioner = 'fel'; uppdatera(); }); };
@@ -2759,6 +2787,21 @@
       return { typ: 'plats', nr: a[0], slug: 'plats-' + slug(a[0]), namn: namn, x: a[1], z: a[2], pool: po, nyckel: norm(a[0] + ' ' + namn + ' ' + (PORD[typ] || '') + ' ' + (po.namn || '')) };
     }).filter(Boolean);
   }
+  // knappen Platsnummer bland snabbvalen: lagret av och på, valet sparas i webbläsaren
+  var PNKEY = 'k3d-platsnummer', pnPa = false;
+  try { pnPa = window.localStorage.getItem(PNKEY) === '1'; } catch (e) {}
+  var pnKnapp = null;
+  if (PLATSER.length) {
+    pnKnapp = el('button', 'k3d-pn-knapp', { sv: 'Platsnummer', en: 'Pitch numbers', de: 'Platznummern' }[SPRAK]);
+    pnKnapp.type = 'button'; pnKnapp.setAttribute('aria-pressed', pnPa ? 'true' : 'false');
+    panel.querySelector('.k3d-vyer').appendChild(pnKnapp);
+    pnKnapp.addEventListener('click', function (e) {
+      e.stopPropagation(); pnPa = !pnPa; pnKnapp.setAttribute('aria-pressed', pnPa ? 'true' : 'false');
+      try { window.localStorage.setItem(PNKEY, pnPa ? '1' : '0'); } catch (x) {}
+      pnVisa();
+    });
+  }
+  function pnVisa() { if (komp && komp.platsnummer) komp.platsnummer(PLATSER, POOLER, pnPa); }
   function platsKort() {
     var r = valdPlats, po = r.pool;
     kortEl.innerHTML =
@@ -2867,6 +2910,7 @@
         };
         komp.onKompass = function (grad) { var sv = kompassEl.querySelector('svg'); if (sv) sv.style.transform = 'rotate(' + grad.toFixed(1) + 'deg)'; };
         komp.starta(duk);
+        pnVisa();   // platsnummer (lokalt tillägg)
         rita();
         $('.k3d-laddar').hidden = true;
         if (komp.state.fel) $('.k3d-fel').hidden = false;

@@ -273,3 +273,7 @@ html.k3d-las .k3d-flik { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .k3d-tips { transition: none; }
 }
+
+/* Knappen Platsnummer bland snabbvalen (lokalt tillägg 2026-12-08) */
+.k3d-vyer button[aria-pressed="true"] { background: #035a92; color: #fff; box-shadow: 0 3px 0 #02416b; }
+.k3d-vyer button[aria-pressed="true"]:hover { background: #024a7a; }
