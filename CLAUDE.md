@@ -106,7 +106,9 @@ PHP-sidor som ritas på servern, en fil per sida, egna adresser per sida och spr
 ### Bokning och kartor
 
 - **Boka:** `boka.php` bäddar in bokningen (iframe). Alla Boka-knappar går dit via `dr_url('boka')`; `dr_boka_url()` /
-  `dr_booking_src()` skickar med `arrival, departure, adults, children, poolid, poolType`.
+  `dr_booking_src()` skickar med `arrival, departure, adults, children, poolid, poolType`. Utan val (Boka i menyn) är sidan en landningssida
+  med sökrutan `includes/boka-sok.php` (Boendetyp, datum, gäster); `?boende=` blir poolType/poolid via `DR_BOKA_BOENDE` /
+  `dr_boka_boende()`. `?alla` visar hela bokningen.
 - **Lediga platser** (`/lediga-platser`, `boka-karta.js`, `/api/sok.php` → `includes/sok.php`): typ (husvagn, husbil, tält,
   stuga, rum), längd och bil på platsen, datum (`datumval.js`), prickar på kartan, lista med pris, Boka. `?ikvall` söker i
   natt. Ca 32 anrop per ny sökning, sparas 10 min. Koordinaterna följer bokningens karta (`DR_SOK_KARTA`), så en ny kartbild

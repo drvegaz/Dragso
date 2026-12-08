@@ -17,12 +17,32 @@ function dr_boka_val(array $q): array {
   if (isset($q['poolid']) && is_string($q['poolid']) && preg_match('/^[\p{Lu}\d_-]{1,20}$/u', $q['poolid'])) $ut['poolid'] = $q['poolid'];
   return $ut;
 }
+// Boendetypen i sökrutan på sidan Boka (includes/boka-sok.php, Mattias 2026-12-08): ?boende=<val> blir poolType och
+// poolid. Kategorierna är bokningens (loadPools); campingens zoner har en kategori var för husvagn/husbil/tält.
+const DR_BOKA_BOENDE = [
+  'camping' => [0, null], 'lila' => [0, 'ELLILA'], 'lila-husbil' => [0, 'HUSBILLI'], 'bla' => [0, 'ELBLÅ'],
+  'bla-husbil' => [0, 'HUSBIL'], 'gron' => [0, 'ELGRÖN'], 'talt' => [0, 'STORTÄLT'], 'liten-talt' => [0, 'LITENT'],
+  'stugor' => [1, null], 'orlogsbyn' => [1, 'ÖRLOGSBY'], 'stugsviter' => [1, 'STUGSVIT'], 'varldsarvsbyn' => [1, 'SS7'],
+  'fiskebyn' => [1, 'SS6'], 'skargardsbyn-4' => [1, 'CS4'], 'skargardsbyn-3' => [1, 'CS3'], 'strandstugan' => [1, 'CS2'],
+  'dragsostugan' => [1, 'CS16'], 'rum' => [3, 'VHEM'],
+];
+// $q med boende översatt till poolType/poolid (boende tas bort). Okänt eller tomt boende = alla boenden.
+function dr_boka_boende(array $q): array {
+  $b = is_string($q['boende'] ?? null) ? $q['boende'] : '';
+  unset($q['boende']);
+  if (isset(DR_BOKA_BOENDE[$b])) {
+    [$typ, $pool] = DR_BOKA_BOENDE[$b];
+    $q['poolType'] = $typ;
+    if ($pool !== null) $q['poolid'] = $pool; else unset($q['poolid']);
+  }
+  return $q;
+}
 function dr_boka_url(array $q = []): string {
   $v = dr_boka_val($q);
   return dr_url('boka') . ($v ? '?' . http_build_query($v) : '');
 }
 function dr_booking_src(): string {
-  $v = dr_boka_val($_GET);
+  $v = dr_boka_val(dr_boka_boende($_GET));
   return DR_BOOKING_URL . ($v ? '?' . http_build_query($v) : '');
 }
 // Namnet på en överordnad sida i sökvägen överst (Start / Camping / …): menyns korta namn om sidan finns i menyn,

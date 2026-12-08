@@ -819,3 +819,9 @@ pekas om. Efteråt: `tools/flyttlista.py --fran-json` (KEEP/QR/ERSATT), `tools/o
   att ändringarna finns kvar och att man ska höra av sig till contact_person; står kvar tills det stängs, med "Teknisk uppgift".
   Hjälpen och Nytt (1.34). Andreas ändringar på Camping finns troligen kvar i hans webbläsare: öppna Camping i redigeringsläget
   och tryck Publicera.
+- 2026-12-08: Boka i menyn öppnar inte längre bokningens söksida direkt. Sidan Boka är utan val en landningssida (som På
+  Hörnet) med en sökruta: Boendetyp (alla, camping: alla/lila/blå/grön zon/tältplats, stugor: alla eller en stugkategori,
+  rum), datum i ett fält, vuxna och barn. Sökningen öppnar den inbäddade bokningen med valet (`?boende=` → poolType/poolid,
+  provat mot boka.dragso.se: alla stugor och Blå zon). `?alla` ger hela bokningen. Uppladdat till testsidan.
+  Mattias: husbilsplatserna (Lila, Blå) och små tältplatser (Orange) fick egna rader; ingressen nämner boendet
+  (`tools/arkiv/boka-ingress.php`, sv/en/de, på testsidan).

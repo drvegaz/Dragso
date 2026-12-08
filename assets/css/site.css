@@ -1826,8 +1826,15 @@ body:has(.sok-kort:not([hidden])) .mobilbar { display: none; }
 .bo-veta { margin-bottom: 24px; }
 .bo-lankar { margin: 0; }
 .bo-lankar a { font-weight: 600; }
+/* Sökrutan på sidan Boka (includes/boka-sok.php): boendetyp först. */
+.boka-landning { display: grid; gap: 16px; padding-bottom: 8px; }
+.boka-sok { grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1.2fr)) repeat(2, minmax(0, .7fr)) auto; max-width: none;
+  border: 1px solid var(--line); box-shadow: 0 6px 24px rgb(0 0 0 / .06); }
+.boka-alla { margin: 0; }
+.boka-alla a { font-weight: 600; }
 @media (max-width: 900px) {
   .bo-sok { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .boka-sok-typ { grid-column: 1 / -1; }
   .bo-sok .btn { grid-column: 1 / -1; }
   .bo-vagar { grid-template-columns: 1fr; padding-top: 20px; }
   .bo-camping, .bo-husbil { grid-template-columns: 1fr; }

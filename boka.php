@@ -4,11 +4,16 @@ require __DIR__ . '/includes/site.php';
 $p = 'pages.boka';
 // Med ett val i adressen (från Lediga platser eller en stugsida, dr_boka_url()) är sidan kompakt: ingen ingress eller
 // kartruta, och sidan rullar direkt till bokningen så att sökresultatet syns (Mattias 2026-12-04).
-$val = dr_boka_val($_GET);
-$direkt = isset($val['arrival']) || isset($val['poolid']);
-$DT = ['sv' => ['val' => 'Bokningen visar ditt val. Ändra datum eller gäster i sökrutan i bokningen.', 'tillbaka' => '← Tillbaka till lediga platser'],
-  'en' => ['val' => 'The booking shows your selection. Change dates or guests in the booking’s search box.', 'tillbaka' => '← Back to available pitches'],
-  'de' => ['val' => 'Die Buchung zeigt deine Auswahl. Ändere Daten oder Gäste im Suchfeld der Buchung.', 'tillbaka' => '← Zurück zu freien Plätzen']];
+// Utan val (Boka i menyn) är sidan en landningssida med sökrutan (includes/boka-sok.php: boendetyp, datum, gäster) och
+// ingen inbäddad bokning; bokningen visas när man har sökt (Mattias 2026-12-08, som På Hörnet). ?alla = hela bokningen.
+$val = dr_boka_val(dr_boka_boende($_GET));
+$direkt = isset($val['arrival']) || isset($val['poolid']) || isset($val['poolType']) || isset($_GET['alla']);
+$DT = ['sv' => ['val' => 'Bokningen visar ditt val. Ändra datum eller gäster i sökrutan i bokningen.', 'tillbaka' => '← Tillbaka till lediga platser',
+    'alla' => 'Se hela bokningen'],
+  'en' => ['val' => 'The booking shows your selection. Change dates or guests in the booking’s search box.', 'tillbaka' => '← Back to available pitches',
+    'alla' => 'See the whole booking'],
+  'de' => ['val' => 'Die Buchung zeigt deine Auswahl. Ändere Daten oder Gäste im Suchfeld der Buchung.', 'tillbaka' => '← Zurück zu freien Plätzen',
+    'alla' => 'Ganze Buchung ansehen']];
 $DT = $DT[cms_lang()] ?? $DT['en'];
 $tillbaka = isset($val['arrival'], $val['departure']) && in_array('lediga-platser', dr_pages(), true)
   ? dr_url('lediga-platser') . '?' . http_build_query(['arrival' => $val['arrival'], 'departure' => $val['departure'], 'adults' => $val['adults'] ?? 2, 'childs' => $val['children'] ?? 0])
@@ -25,7 +30,7 @@ $tillbaka = isset($val['arrival'], $val['departure']) && in_array('lediga-platse
   <div class="wrap boka-direkt">
     <p class="crumbs"><a href="<?= h(cms_url('')) ?>"><?= dr_t('ui.home') ?></a> / <?= dr_t("$p.title") ?></p>
     <?= dr_text("$p.title", 'h1', ' class="sr"') ?>
-    <p class="boka-val"><?= h($DT['val']) ?><?php if ($tillbaka): ?> <a href="<?= h($tillbaka) ?>"><?= h($DT['tillbaka']) ?></a><?php endif; ?></p>
+    <p class="boka-val"><?= $val ? h($DT['val']) : '' ?><?php if ($tillbaka): ?> <a href="<?= h($tillbaka) ?>"><?= h($DT['tillbaka']) ?></a><?php endif; ?></p>
   </div>
   <?php else: ?>
   <div class="wrap page-head" style="padding-bottom:20px">
@@ -33,8 +38,13 @@ $tillbaka = isset($val['arrival'], $val['departure']) && in_array('lediga-platse
     <?= dr_text("$p.title", 'h1') ?>
     <?= dr_text("$p.lead", 'p', ' class="lead"') ?>
   </div>
-  <div class="wrap"><?php $ctaKompakt = true; require __DIR__ . '/includes/partials/karta-cta.php'; ?></div>
+  <div class="wrap boka-landning">
+    <?php require __DIR__ . '/includes/boka-sok.php'; ?>
+    <p class="boka-alla"><a href="<?= h(dr_url('boka')) ?>?alla" data-stat="Boka alla"><?= h($DT['alla']) ?> →</a></p>
+    <?php $ctaKompakt = true; require __DIR__ . '/includes/partials/karta-cta.php'; ?>
+  </div>
   <?php endif; ?>
+  <?php if ($direkt): ?>
   <div class="wrap booking">
     <!-- Bokningssystemet (paxess TurBo2an), inbäddat som på gamla /boka-online/. Datum, gäster och stuga/kategori från
          Lediga platser och stugsidorna följer med (dr_booking_src()). -->
@@ -57,6 +67,7 @@ $tillbaka = isset($val['arrival'], $val['departure']) && in_array('lediga-platse
     </script>
     <p class="booking-alt"><?= dr_t("$p.fallback.text") ?> <a href="<?= h(dr_booking_src()) ?>" target="_blank" rel="noopener"<?= dr_attr("$p.fallback.label") ?>><?= dr_t("$p.fallback.label") ?></a> ↗</p>
   </div>
+  <?php endif; ?>
   <div class="wrap prose" style="padding-block:24px 72px">
     <?= dr_text("$p.help.title", 'h2') ?>
     <?= dr_text("$p.help.text", 'p') ?>
