@@ -3,8 +3,9 @@
 //
 // Ett ärende ut ur lagret (tider som date('c') i webbplatsens tidszon, tomma id:n som ''):
 //   { id, skapad, andrad, typ: fel|uppdrag, rubrik, plats, sak, problem, nummer, text, kalla: gast|personal, skapad_av,
-//     status, prio, tilldelad, av, tagen, klar, verifierad, verifierad_av, kategori, regel_id }
-// skapad_av, tilldelad, av och verifierad_av är personalens id. Meddelanden sparar dessutom namnet som det var då.
+//     status, prio, tilldelad, av, tagen, klar, verifierad, verifierad_av, kategori, regel_id, inkop_belopp, inkop_attest,
+//     inkop_attest_av, tillbud_nar, tillbud_allvar, tillbud_skada }
+// skapad_av, tilldelad, av, verifierad_av och inkop_attest_av är personalens id. Meddelanden sparar dessutom namnet som det var då.
 // Statusarna: ny, tilldelad, pagar, inkop (väntar på inköp), klar, verifierad.
 declare(strict_types=1);
 require_once __DIR__ . '/db.php';
@@ -15,9 +16,10 @@ const SERVICE_STANGDA = ['klar', 'verifierad'];
 const SERVICE_MEDDELANDE_TYPER = ['intern', 'gast', 'system'];
 // Kolumnerna i service_arenden som ett ärende består av (utom id).
 const SERVICE_ARENDE_FALT = ['skapad', 'andrad', 'typ', 'rubrik', 'plats', 'sak', 'problem', 'nummer', 'text', 'kalla', 'skapad_av',
-  'status', 'prio', 'tilldelad', 'av', 'tagen', 'klar', 'verifierad', 'verifierad_av', 'kategori', 'regel_id'];
-const SERVICE_TID_FALT = ['skapad', 'andrad', 'tagen', 'klar', 'verifierad'];
-const SERVICE_ID_FALT = ['skapad_av', 'tilldelad', 'av', 'verifierad_av'];
+  'status', 'prio', 'tilldelad', 'av', 'tagen', 'klar', 'verifierad', 'verifierad_av', 'kategori', 'regel_id',
+  'inkop_belopp', 'inkop_attest', 'inkop_attest_av', 'tillbud_nar', 'tillbud_allvar', 'tillbud_skada'];
+const SERVICE_TID_FALT = ['skapad', 'andrad', 'tagen', 'klar', 'verifierad', 'tillbud_nar'];
+const SERVICE_ID_FALT = ['skapad_av', 'tilldelad', 'av', 'verifierad_av', 'inkop_attest_av'];
 
 // Text som sparas: alltid giltig UTF-8 (felaktiga byte byts ut), så att en trasig rad aldrig stoppar JSON-svaren.
 function service_db_text($v): string { return mb_scrub((string)$v, 'UTF-8'); }
@@ -35,8 +37,9 @@ function service_db_ut_arende(array $r): array {
   foreach (SERVICE_ARENDE_FALT as $k) $a[$k] = $r[$k] ?? null;
   foreach (SERVICE_TID_FALT as $k) $a[$k] = service_db_iso($a[$k]);
   foreach (SERVICE_ID_FALT as $k) $a[$k] = (string)($a[$k] ?? '');
-  foreach (['rubrik', 'plats', 'sak', 'problem', 'nummer', 'text', 'kategori'] as $k) $a[$k] = (string)($a[$k] ?? '');
-  $a['prio'] = (int)$a['prio'];
+  foreach (['rubrik', 'plats', 'sak', 'problem', 'nummer', 'text', 'kategori', 'inkop_attest'] as $k) $a[$k] = (string)($a[$k] ?? '');
+  foreach (['prio', 'tillbud_allvar', 'tillbud_skada'] as $k) $a[$k] = (int)$a[$k];
+  $a['inkop_belopp'] = $a['inkop_belopp'] === null ? null : (int)$a['inkop_belopp'];
   $a['regel_id'] = $a['regel_id'] === null ? null : (int)$a['regel_id'];
   return $a;
 }
@@ -49,8 +52,9 @@ function service_db_in_arende(array $a): array {
     $v = $a[$k];
     if (in_array($k, SERVICE_TID_FALT, true)) $v = service_db_tid($v === null ? '' : (string)$v);
     elseif (in_array($k, SERVICE_ID_FALT, true) || $k === 'kategori') $v = ($v === null || $v === '') ? null : (string)$v;
-    elseif ($k === 'prio') $v = (int)$v;
-    elseif ($k === 'regel_id') $v = $v === null || $v === '' ? null : (int)$v;
+    elseif (in_array($k, ['prio', 'tillbud_allvar', 'tillbud_skada'], true)) $v = (int)$v;
+    elseif ($k === 'regel_id' || $k === 'inkop_belopp') $v = $v === null || $v === '' ? null : (int)$v;
+    elseif ($k === 'inkop_attest') $v = $v === null || $v === '' ? null : (string)$v;
     else $v = service_db_text($v);
     $r[$k] = $v;
   }

@@ -2,6 +2,7 @@
 // Vyer (adressen efter #): Mina uppgifter (#/), ett ärende med chatt (#/arende/12), Nytt ärende (#/ny) och en rutin
 // med checklistan (#/rutin/3 = dagens körning, #/rutin/3/k40 = en viss körning; 2.1) och Planering för ledningen på
 // datorn (#/planering, 2.3: nyckeltal, tavla per status eller per person, beslut att fatta, dagens rutiner).
+// 2.4: Karta (#/karta), Chatt (#/chatt), Tillbud (#/tillbud, #/tillbud/ny), veckan i Planering och inköp med attest.
 // Uppdatering med polling: listan var 30:e sekund, ett öppet ärende var 5:e sekund (bara det som är nytt, efter=<id>),
 // ingenting när appen ligger i bakgrunden. Inga websockets.
 'use strict';
@@ -14,12 +15,20 @@
     toast: '', fel: '', upptagen: false, kanda: null, ny: { typ: 'fel', jag: true },
     rutin: null, rutinVal: null, hjalp: new Set(), utkast: {}, ko: Promise.resolve(),
     tillbaka: '#/', sok: '', planVy: 'tavla', efter: null,
+    chatt: null, vecka: null, veckaFran: '', zoom: 1, kartSel: null, tb: { allvar: 0, skada: '' },
   };
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const DAGAR = ['Söndag', 'Måndag', 'Tisdag', 'Onsdag', 'Torsdag', 'Fredag', 'Lördag'];
   const MAN = ['jan', 'feb', 'mar', 'apr', 'maj', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'];
   const STATUS = { ny: 'Ny', tilldelad: 'Tilldelad', pagar: 'Pågår', inkop: 'Väntar på inköp', klar: 'Klar', verifierad: 'Verifierad' };
   const OPPNA = ['ny', 'tilldelad', 'pagar', 'inkop'];
+  const STATUS_TB = { ny: 'Ny', tilldelad: 'Tilldelad', pagar: 'Utreds', klar: 'Åtgärdat', verifierad: 'Verifierat' };
+  const ALLVAR = ['', 'Lindrigt', 'Allvarligt', 'Mycket allvarligt'];
+  const ATTEST = { inom: 'Inom attestgränsen', vantar: 'Väntar på godkännande', godkand: 'Godkänt', avslagen: 'Avslaget' };
+  const statusText = (a) => (a.typ === 'tillbud' ? STATUS_TB : STATUS)[a.status] || a.status;
+  const kr = (b) => Number(b).toLocaleString('sv-SE') + ' kr';
+  const bred = () => window.matchMedia('(min-width: 1000px)').matches;
+  const vantarAttest = (a) => a.status === 'inkop' && a.inkop_attest === 'vantar';
   const svg = (d, w = 22, extra = '') => `<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"${extra}>${d}</svg>`;
   const ikon = {
     tillbaka: svg('<path d="M15 18l-6-6 6-6"/>'),
@@ -55,7 +64,7 @@
   const me = () => S.data.me;
   const namn = (id) => id === me().id ? 'Du' : ((S.data.personal.find((p) => p.id === id) || {}).namn || 'någon');
   const kortPlats = (p) => (S.data.val.kortnamn && S.data.val.kortnamn[p]) || p || '';
-  const titel = (a) => a.typ === 'uppdrag' ? a.rubrik : [a.sak + (a.nummer ? ' ' + a.nummer : ''), a.problem].filter(Boolean).join(' – ') || 'Fel';
+  const titel = (a) => a.typ !== 'fel' ? a.rubrik : [a.sak + (a.nummer ? ' ' + a.nummer : ''), a.problem].filter(Boolean).join(' – ') || 'Fel';
   const tid = (iso) => {
     if (!iso) return '';
     const d = new Date(iso), nu = new Date();
@@ -90,11 +99,11 @@
   };
   const mina = (a) => a.tilldelad === me().id || a.av === me().id || (a.status === 'ny' && !a.tilldelad);
   const listan = () => {
-    const oppna = S.data.arenden.filter((a) => OPPNA.includes(a.status));
+    const oppna = S.data.arenden.filter((a) => OPPNA.includes(a.status) && a.typ !== 'tillbud');
     if (S.flik === 'inkop') return oppna.filter((a) => a.status === 'inkop');
     return oppna.filter((a) => a.status !== 'inkop' && (S.visa === 'alla' || mina(a)));
   };
-  const nyttForMig = (a, d) => ['ny', 'tilldelad'].includes(a.status) && (a.tilldelad === d.me.id || !a.tilldelad);
+  const nyttForMig = (a, d) => (a.typ !== 'tillbud' || d.ledning) && ['ny', 'tilldelad'].includes(a.status) && (a.tilldelad === d.me.id || !a.tilldelad);
   // Det som väntar på mig (siffran på ikonen): olästa meddelanden och nya ärenden som är mina eller som vem som helst kan ta.
   const vantar = (d) => d.arenden.filter((a) => OPPNA.includes(a.status) && (a.olasta > 0 || nyttForMig(a, d)));
 
@@ -114,9 +123,9 @@
       S.fel = '';
       if (nytt.length) {
         const a = nytt[0];
-        visaToast((a.antal > 1 ? 'Anmält igen: ' : a.typ === 'uppdrag' ? 'Nytt uppdrag: ' : 'Nytt ärende: ') + titel(a) + (nytt.length > 1 ? ' (och ' + (nytt.length - 1) + ' till)' : ''), 6000);
+        visaToast((a.antal > 1 ? 'Anmält igen: ' : a.typ === 'tillbud' ? 'Nytt tillbud: ' : a.typ === 'uppdrag' ? 'Nytt uppdrag: ' : 'Nytt ärende: ') + titel(a) + (nytt.length > 1 ? ' (och ' + (nytt.length - 1) + ' till)' : ''), 6000);
         if (navigator.vibrate) navigator.vibrate([150, 80, 150]);
-      } else if (!tyst || S.vy === 'lista' || S.vy === 'planering') ritaBevara();
+      } else if (!tyst || ['lista', 'planering', 'karta', 'tillbud'].includes(S.vy)) ritaBevara();
     } catch (e) {
       if (e instanceof InteInloggad) { S.data = null; S.kanda = null; ritaLogin(); return; }
       if (!tyst) { S.fel = e.message; S.data ? rita() : ritaFel(e.message); }
@@ -133,6 +142,7 @@
       S.med = d.arende.meddelanden;
       S.senaste = S.med.length ? S.med[S.med.length - 1].id : 0;
       if (S.efter === 'tilldela' && S.data.ledning && OPPNA.includes(S.ar.status)) S.blad = { typ: 'tilldela' };
+      else if (S.efter === 'avsla' && S.data.ledning && vantarAttest(S.ar)) S.blad = { typ: 'avsla' };
       S.efter = null;
       rita();
       tillBotten();
@@ -167,6 +177,28 @@
     }
   }
 
+  async function laddaChatt() {
+    try {
+      const d = await api('service_chatt');
+      S.chatt = d.chatt;
+      if (S.vy === 'chatt') ritaBevara();
+    } catch (e) {
+      if (e instanceof InteInloggad) { ritaLogin(); return; }
+      if (S.vy === 'chatt') { S.fel = e.message; ritaBevara(); }
+    }
+  }
+
+  async function laddaVecka(fran) {
+    try {
+      const d = await api('service_vecka', { get: fran ? { fran } : {} });
+      S.vecka = d; S.veckaFran = d.fran;
+      if (S.vy === 'planering') ritaBevara();
+    } catch (e) {
+      if (e instanceof InteInloggad) { ritaLogin(); return; }
+      S.fel = e.message; ritaBevara();
+    }
+  }
+
   function markeraLast() {
     if (!S.senaste || S.senaste <= S.lastTill || document.hidden) return;
     S.lastTill = S.senaste;
@@ -196,8 +228,12 @@
     else if (S.vy === 'rutin') app.innerHTML = ritaRutin();
     else if (S.vy === 'ny') app.innerHTML = ritaNy();
     else if (S.vy === 'planering') app.innerHTML = ritaPlanering();
+    else if (S.vy === 'karta') app.innerHTML = ritaKarta();
+    else if (S.vy === 'chatt') app.innerHTML = ritaChatt();
+    else if (S.vy === 'tillbud') app.innerHTML = ritaTillbud();
+    else if (S.vy === 'tillbudny') app.innerHTML = ritaTillbudNy();
     else app.innerHTML = ritaLista();
-    document.body.classList.toggle('bred', S.vy === 'planering');
+    document.body.classList.toggle('bred', S.vy === 'planering' || (S.vy === 'karta' && bred()));
     if (S.toast) app.insertAdjacentHTML('beforeend', `<div class="toast${S.blad ? ' topp' : S.vy === 'arende' || S.vy === 'rutin' ? ' hog' : ''}" role="status">${esc(S.toast)}</div>`);
     if (S.blad) { app.insertAdjacentHTML('beforeend', ritaBlad()); if (S.blad.typ === 'signera') startaSignatur(); }
     const ta = document.getElementById('meddelande');
@@ -208,10 +244,14 @@
     const ak = document.activeElement, id = ak && ak.id, pos = ak && ak.selectionStart, y = window.scrollY;
     const blad = document.getElementById('bladtext');
     const bladText = blad ? blad.value : null;
+    const belopp = document.getElementById('bladbelopp');
+    const bladBelopp = belopp ? belopp.value : null;
     rita();
     window.scrollTo(0, y);
     const nyBlad = document.getElementById('bladtext');
     if (nyBlad && bladText != null) nyBlad.value = bladText;
+    const nyBelopp = document.getElementById('bladbelopp');
+    if (nyBelopp && bladBelopp != null) nyBelopp.value = bladBelopp;
     const el = id && document.getElementById(id);
     if (el) { el.focus(); if (pos != null && el.setSelectionRange) try { el.setSelectionRange(pos, pos); } catch (e) { /* inte ett textfält */ } }
   }
@@ -221,11 +261,13 @@
     const akut = brattom(a);
     const topp = akut
       ? `<span class="akutrad">${a.akut ? 'Akut' : 'Över tidsmålet'}${k != null ? ' · ' + (k >= 0 ? langd(k) + ' kvar' : langd(k) + ' över') : ''}</span>`
-      : `<span class="bricka st-${a.status}">${STATUS[a.status]}</span>`;
-    const kalla = a.kalla === 'gast' ? 'Gäst via QR' : a.typ === 'uppdrag' ? 'Uppdrag' : 'Personal';
+      : vantarAttest(a) ? '<span class="bricka st-attest">Väntar på godkännande</span>'
+      : `<span class="bricka st-${a.status}">${esc(statusText(a))}</span>`;
+    const kalla = a.kalla === 'gast' ? 'Gäst via QR' : a.typ === 'tillbud' ? 'Tillbud' : a.typ === 'uppdrag' ? 'Uppdrag' : 'Personal';
     const meta = (!akut && a.mal && OPPNA.includes(a.status) ? 'Mål: ' + langd(a.mal) : kalla) + (a.olasta ? ` <span class="olast" aria-label="${a.olasta} olästa">${a.olasta}</span>` : '');
     const v = vemHar(a);
-    const sub = [kortPlats(a.plats), a.typ === 'uppdrag' && a.text ? a.text.split('\n')[0].slice(0, 60) : '', a.antal > 1 ? a.antal + ' anmälningar' : ''].filter(Boolean).join(' · ');
+    const sub = [kortPlats(a.plats), a.status === 'inkop' && a.inkop_text ? a.inkop_text.split('\n')[0].slice(0, 60) + (a.inkop_belopp != null ? ' · ' + kr(a.inkop_belopp) : '') : '',
+      a.typ === 'uppdrag' && a.text ? a.text.split('\n')[0].slice(0, 60) : '', a.antal > 1 ? a.antal + ' anmälningar' : ''].filter(Boolean).join(' · ');
     return `<a class="kort${akut ? ' akut' : ''}${OPPNA.includes(a.status) ? '' : ' klar'}" href="#/arende/${a.id}">
       <span class="rad">${topp}<span class="meta">${meta}</span></span>
       <span class="titel">${esc(titel(a))}</span>${sub ? `<span class="sub">${esc(sub)}</span>` : ''}${v ? `<span class="vem${v.jag ? ' jag' : ''}"><span class="ini" aria-hidden="true">${esc(v.ini)}</span>${esc(v.text)}</span>` : ''}</a>`;
@@ -234,9 +276,9 @@
   // Vem som har ärendet, för kortet i listan: den som tagit det, fått det, väntar på inköp eller gjorde det klart.
   function vemHar(a) {
     let id = '', text = '';
-    if (a.status === 'pagar' && a.av) { id = a.av; text = id === me().id ? 'Du har tagit det' : namn(id) + ' har tagit det'; }
+    if (a.status === 'pagar' && a.av) { id = a.av; text = a.typ === 'tillbud' ? (id === me().id ? 'Du utreder' : namn(id) + ' utreder') : id === me().id ? 'Du har tagit det' : namn(id) + ' har tagit det'; }
     else if (a.status === 'tilldelad' && a.tilldelad) { id = a.tilldelad; text = id === me().id ? 'Tilldelat dig' : 'Tilldelat ' + namn(id); }
-    else if (a.status === 'inkop' && (a.av || a.tilldelad)) { id = a.av || a.tilldelad; text = (id === me().id ? 'Du' : namn(id)) + ' väntar på inköp'; }
+    else if (a.status === 'inkop' && (a.av || a.tilldelad)) { id = a.av || a.tilldelad; text = (id === me().id ? 'Du' : namn(id)) + (vantarAttest(a) ? ' väntar på godkännande' : ' väntar på inköp'); }
     else if (!OPPNA.includes(a.status) && a.av) { id = a.av; text = 'Klart av ' + (id === me().id ? 'dig' : namn(id)); }
     if (!id) return null;
     const p = S.data.personal.find((x) => x.id === id);
@@ -262,7 +304,7 @@
 
   function ritaLista() {
     const d = S.data;
-    const oppna = d.arenden.filter((a) => OPPNA.includes(a.status));
+    const oppna = d.arenden.filter((a) => OPPNA.includes(a.status) && a.typ !== 'tillbud');
     const nMina = oppna.filter((a) => a.status !== 'inkop' && mina(a)).length;
     const nAlla = oppna.filter((a) => a.status !== 'inkop').length;
     const nInkop = oppna.filter((a) => a.status === 'inkop').length;
@@ -281,7 +323,7 @@
       const tomt = S.flik === 'inkop' ? 'Inget väntar på inköp.' : S.visa === 'mina' ? 'Du har inga ärenden just nu.' : 'Inga öppna ärenden.';
       innehall = lista.length ? lista.map(kortHtml).join('') : `<p class="tomt">${tomt}</p>`;
       if (S.flik === 'arenden') {
-        const klara = d.arenden.filter((a) => !OPPNA.includes(a.status) && (S.visa === 'alla' || a.av === me().id));
+        const klara = d.arenden.filter((a) => !OPPNA.includes(a.status) && a.typ !== 'tillbud' && (S.visa === 'alla' || a.av === me().id));
         const dagens = minaR.filter((r) => !KLARA_R.includes(r.status));
         if (dagens.length && S.visa === 'mina') innehall += '<h2>Dagens rutiner</h2>' + dagens.slice(0, 4).map(rutinKort).join('');
         if (klara.length) innehall += '<h2>Klara senaste dagarna</h2>' + klara.slice(0, 8).map(kortHtml).join('');
@@ -296,7 +338,7 @@
       ${visaFilter ? `<div class="filter" role="group" aria-label="Vems"><button data-visa="mina" aria-pressed="${S.visa === 'mina'}">Mina · ${fMina}</button><button data-visa="alla" aria-pressed="${S.visa === 'alla'}">${S.flik === 'rutiner' ? 'Alla' : 'Alla öppna'} · ${fAlla}</button></div>` : ''}
       ${S.fel ? `<p class="fel" role="alert">${esc(S.fel)}</p>` : ''}</header>
       <main class="lista">${innehall}<p class="fot">${esc(d.namn)} · <button class="lank" data-a="loggaut">Logga ut</button></p></main>
-      ${ritaNav()}`;
+      ${ritaNav('lista')}`;
   }
 
   // ---- Planering (2.3): ledningens överblick på datorn ----
@@ -312,35 +354,42 @@
     return [titel(a), a.plats, kortPlats(a.plats), a.text, a.nummer, vem, '#' + a.id].join(' ').toLowerCase().includes(q);
   };
   // Det som väntar på ledningen: över tidsmålet eller akut, klart men inte verifierat, rutiner att kontrollsignera.
+  const BESLUT_ORDNING = { attest: 0, tillbud: 1, akut: 2, verifiera: 3, kontroll: 4 };
   function beslut(d) {
     const ut = [];
     for (const a of d.arenden) {
-      if (brattom(a)) {
+      if (a.typ === 'tillbud') {
+        if (a.status === 'ny') ut.push({ typ: 'tillbud', a, etikett: 'Tillbud · ny' + (a.tillbud_allvar ? ' · ' + ALLVAR[a.tillbud_allvar].toLowerCase() : '') });
+        continue;
+      }
+      if (vantarAttest(a)) ut.push({ typ: 'attest', a, etikett: 'Inköp · över attestgränsen' });
+      else if (brattom(a)) {
         const k = kvar(a);
         ut.push({ typ: 'akut', a, etikett: (a.akut ? 'Akut' : 'Eskalerat · över tidsmålet') + (k != null && k < 0 ? ' · ' + langd(k) + ' över' : k != null ? ' · ' + langd(k) + ' kvar' : '') });
       } else if (a.status === 'klar') ut.push({ typ: 'verifiera', a, etikett: 'Klart · väntar på verifiering' });
     }
     for (const r of d.rutiner || []) if (r.kontroll && r.status === 'klar') ut.push({ typ: 'kontroll', r, etikett: 'Rutin · väntar på kontrollsignering' });
-    return ut;
+    return ut.sort((x, y) => BESLUT_ORDNING[x.typ] - BESLUT_ORDNING[y.typ]);
   }
   function planKort(a) {
     const k = kvar(a), akut = brattom(a), v = vemHar(a);
     const topp = akut ? `<span class="pk-akut">${a.akut ? 'Akut' : 'Över tidsmålet'}${k != null ? ' · ' + (k >= 0 ? langd(k) + ' kvar' : langd(k) + ' över') : ''}</span>` : '';
-    const kalla = a.kalla === 'gast' ? 'Gäst via QR' : a.typ === 'uppdrag' ? 'Uppdrag' : 'Personal';
+    const kalla = a.kalla === 'gast' ? 'Gäst via QR' : a.typ === 'tillbud' ? 'Tillbud' : a.typ === 'uppdrag' ? 'Uppdrag' : 'Personal';
     const sub = [kortPlats(a.plats), kalla, a.antal > 1 ? a.antal + ' anmälningar' : '', a.olasta ? a.olasta + ' olästa' : ''].filter(Boolean).join(' · ');
     const nere = v ? `<span class="pk-vem${v.jag ? ' jag' : ''}">${esc(v.text)}${!akut && a.mal && a.status !== 'inkop' ? ' · mål ' + esc(langd(a.mal)) : ''}</span>`
       : a.status === 'ny' && S.data.ledning ? `<button class="pk-tilldela" data-tilldela="${a.id}">Tilldela</button>`
       : !akut && a.mal ? `<span class="pk-vem">Mål ${esc(langd(a.mal))}</span>` : '';
     return `<div class="pkort${akut ? ' akut' : ''}">${topp}<a class="pk-titel" href="#/arende/${a.id}">${esc(titel(a))}</a>
-      <span class="pk-sub">${esc(sub)}</span>${a.status === 'inkop' ? '<span class="bricka st-inkop">Väntar på inköp</span>' : ''}${nere}</div>`;
+      <span class="pk-sub">${esc(sub)}</span>${vantarAttest(a) ? '<span class="bricka st-attest">Väntar på godkännande</span>' : a.status === 'inkop' ? '<span class="bricka st-inkop">Väntar på inköp</span>' : ''}${nere}</div>`;
   }
   function ritaPlanering() {
     const d = S.data;
-    const oppna = d.arenden.filter((a) => OPPNA.includes(a.status));
+    const oppna = d.arenden.filter((a) => OPPNA.includes(a.status) && a.typ !== 'tillbud');
     const synliga = oppna.filter(traff).sort((x, y) => (brattom(y) - brattom(x)) || (x.prio || 9) - (y.prio || 9) || x.id - y.id);
     const rutiner = (d.rutiner || []).filter((r) => !r.behov || r.korning);
     const rKlara = rutiner.filter((r) => KLARA_R.includes(r.status)).length;
     const bes = beslut(d);
+    const nTb = d.arenden.filter((a) => a.typ === 'tillbud' && a.status === 'ny').length;
     const nAkut = oppna.filter(brattom).length;
     let kolumner;
     if (S.planVy === 'personal') {
@@ -357,6 +406,18 @@
         const href = '#/rutin/' + b.r.id + (b.r.korning ? '/k' + b.r.korning.id : '');
         return `<div class="beslut"><p class="be-etikett">${esc(b.etikett)}</p><p class="be-titel">${esc(b.r.namn)}</p>
           <p class="be-sub">${esc(b.r.korning && b.r.korning.klar_namn ? 'Signerad av ' + b.r.korning.klar_namn : '')}</p><div class="be-knappar"><a class="knapp" href="${href}">Kontrollsignera</a></div></div>`;
+      }
+      if (b.typ === 'attest') {
+        const a = b.a, v = vemHar(a);
+        return `<div class="beslut"><p class="be-etikett">${esc(b.etikett)}</p><p class="be-titel">${esc((a.inkop_text || 'Inköp').split('\n')[0])}${a.inkop_belopp != null ? ' · ' + esc(kr(a.inkop_belopp)) : ''}</p>
+          <p class="be-sub"><a href="#/arende/${a.id}">${esc(titel(a))}</a>${v ? ' · ' + esc(v.text) : ''}</p>
+          <div class="be-knappar"><button class="knapp" data-attest="${a.id}">Godkänn</button><button class="knapp ram" data-avsla="${a.id}">Avslå</button></div></div>`;
+      }
+      if (b.typ === 'tillbud') {
+        const a = b.a;
+        return `<div class="beslut tb"><p class="be-etikett">${esc(b.etikett)}</p><p class="be-titel">${esc(a.rubrik)}</p>
+          <p class="be-sub">${esc([kortPlats(a.plats), tid(a.tillbud_nar), a.tillbud_skada ? 'Någon skadades' : ''].filter(Boolean).join(' · '))}</p>
+          <div class="be-knappar"><button class="knapp" data-utred="${a.id}">Utred</button><a class="knapp ram" href="#/arende/${a.id}">Öppna</a></div></div>`;
       }
       const a = b.a, v = vemHar(a);
       const knappar = b.typ === 'verifiera'
@@ -378,12 +439,12 @@
     const sida = (h, t, a, cur) => `<${h ? 'a href="' + h + '"' : 'button data-a="' + a + '"'}${cur ? ' aria-current="page"' : ''}>${t}</${h ? 'a' : 'button'}>`;
     return `<div class="plan">
       <aside class="plansida"><p class="plannamn">${esc(d.namn)}</p>
-        <nav aria-label="Serviceappen">${sida('#/planering', 'Planering', '', true)}${sida('', 'Ärenden', 'till-arenden')}${sida('', 'Rutiner', 'till-rutiner')}${d.inkop ? sida('', 'Inköp', 'till-inkop') : ''}</nav>
+        <nav aria-label="Serviceappen">${sida('#/planering', 'Planering', '', true)}${sida('', 'Ärenden', 'till-arenden')}${sida('', 'Rutiner', 'till-rutiner')}${d.inkop ? sida('', 'Inköp', 'till-inkop') : ''}${d.tillbud ? sida('#/tillbud', 'Tillbud' + (nTb ? ' · ' + nTb : '')) : ''}${sida('#/karta', 'Karta och objekt')}${sida('#/chatt', 'Chatt')}</nav>
         <p class="planvem">${esc(d.me.namn)} · ${esc(d.me.rollNamn)}<br><button class="lank" data-a="loggaut">Logga ut</button></p></aside>
       <div class="planyta">
         <header class="planhuvud"><div><p>${esc(DAGAR[nu.getDay()])} · vecka ${veckonr(nu)}</p><h1>Planering</h1></div>
           <div class="planverktyg"><label class="sr" for="plansok">Sök</label><input id="plansok" type="search" placeholder="Sök ärende, plats eller person" value="${esc(S.sok)}" autocomplete="off">
-            <div class="segment" role="group" aria-label="Visa tavlan"><button data-planvy="tavla" aria-pressed="${S.planVy === 'tavla'}">Status</button><button data-planvy="personal" aria-pressed="${S.planVy === 'personal'}">Personal</button></div>
+            <div class="segment" role="group" aria-label="Visa tavlan"><button data-planvy="tavla" aria-pressed="${S.planVy === 'tavla'}">Status</button><button data-planvy="vecka" aria-pressed="${S.planVy === 'vecka'}">Vecka</button><button data-planvy="personal" aria-pressed="${S.planVy === 'personal'}">Personal</button></div>
             <button class="knapp" data-a="ny">+ Nytt ärende</button></div></header>
         ${S.fel ? `<p class="fel" role="alert">${esc(S.fel)}</p>` : ''}
         <section class="nyckeltal" aria-label="Läget">
@@ -392,19 +453,137 @@
           <div><p>Rutiner i dag</p><b>${rKlara} / ${rutiner.length}</b></div>
           <div><p>Beslut väntar</p><b>${bes.length}</b></div></section>
         <div class="planrad">
-          <div class="tavla" style="--kol:${kolumner.length}">${tavla}</div>
+          ${S.planVy === 'vecka' ? ritaVecka() : `<div class="tavla" style="--kol:${kolumner.length}">${tavla}</div>`}
           <aside class="plankol">
             <section class="pruta"><h2>Beslut att fatta</h2>${besHtml}</section>
             <section class="pruta"><h2>Dagens rutiner</h2>${rutiner.length ? rutiner.map(rutRad).join('') : '<p class="pk-tom">Inga rutiner i dag.</p>'}</section>
           </aside></div>
-        ${S.sok.trim() && !synliga.length ? '<p class="pk-tom">Inga öppna ärenden matchar sökningen.</p>' : ''}
+        ${S.planVy !== 'vecka' && S.sok.trim() && !synliga.length ? '<p class="pk-tom">Inga öppna ärenden matchar sökningen.</p>' : ''}
       </div></div>`;
   }
 
-  function ritaNav() {
-    const b = (a, ik, t, cur) => `<button data-a="${a}"${cur ? ' aria-current="page"' : ''}>${ik}${t}</button>`;
-    return `<nav class="botten" aria-label="Meny"><div>${b('hem', ikon.lista, 'Uppgifter', true)}${b('snart-karta', ikon.karta, 'Karta')}
-      <button class="plus" data-a="ny" aria-label="Nytt ärende">${ikon.plus}</button>${b('snart-chatt', ikon.chatt, 'Chatt')}${b('snart-tillbud', ikon.tillbud, 'Tillbud')}</div></nav>`;
+  // Menyn längst ned (2.4): Uppgifter, Karta, Nytt ärende, Chatt (olästa) och Tillbud (nya, för ledningen).
+  function ritaNav(cur) {
+    const d = S.data;
+    const olasta = d.arenden.filter((a) => a.olasta > 0).length;
+    const nTb = d.ledning ? d.arenden.filter((a) => a.typ === 'tillbud' && a.status === 'ny').length : 0;
+    const b = (h, ik, t, id, n) => `<a href="${h}"${cur === id ? ' aria-current="page"' : ''}>${ik}<span>${t}</span>${n ? `<span class="nprick" aria-label="${n} nya">${n}</span>` : ''}</a>`;
+    return `<nav class="botten" aria-label="Meny"><div>${b('#/', ikon.lista, 'Uppgifter', 'lista')}${b('#/karta', ikon.karta, 'Karta', 'karta')}
+      <button class="plus" data-a="ny" aria-label="Nytt ärende">${ikon.plus}</button>${b('#/chatt', ikon.chatt, 'Chatt', 'chatt', olasta)}${d.tillbud ? b('#/tillbud', ikon.tillbud, 'Tillbud', 'tillbud', nTb) : ''}</div></nav>`;
+  }
+  // Tillbaka till Planering för ledningen på datorn (flikarna har annars menyn längst ned).
+  const tillPlan = () => S.data.ledning && bred() ? `<a class="tillbaka" href="#/planering" aria-label="Tillbaka till Planering">${ikon.tillbaka}</a>` : '';
+
+  // ---- Kartan (2.4): de öppna ärendena på områdeskartan ----
+  function ritaKarta() {
+    const d = S.data, k = d.karta;
+    const oppna = d.arenden.filter((a) => OPPNA.includes(a.status) && (a.typ !== 'tillbud' || d.ledning));
+    const med = oppna.filter((a) => a.lage), utan = oppna.filter((a) => !a.lage);
+    // Ärenden på samma ställe blir en nål med en siffra.
+    const grupper = new Map();
+    for (const a of med) {
+      const nyckel = a.lage.x.toFixed(1) + ',' + a.lage.y.toFixed(1);
+      if (!grupper.has(nyckel)) grupper.set(nyckel, { nyckel, x: a.lage.x, y: a.lage.y, ar: [] });
+      grupper.get(nyckel).ar.push(a);
+    }
+    const g = [...grupper.values()];
+    const sel = g.find((x) => x.nyckel === S.kartSel);
+    const stalle = (x) => kortPlats(x.ar[0].plats) || (x.ar[0].nummer ? 'Nr ' + x.ar[0].nummer : 'Här');
+    const nal = (x) => {
+      const akut = x.ar.some(brattom), tb = x.ar.every((a) => a.typ === 'tillbud');
+      return `<button class="nal${akut ? ' akut' : tb ? ' tb' : ''}${sel === x ? ' vald' : ''}" style="left:${x.x}%;top:${x.y}%" data-pin="${esc(x.nyckel)}"
+        aria-label="${esc(stalle(x) + ': ' + x.ar.length + (x.ar.length > 1 ? ' ärenden' : ' ärende'))}" aria-pressed="${sel === x}"><span>${x.ar.length}</span></button>`;
+    };
+    // Servicehusen m.fl.: en prick, och namnet när kartan är inzoomad (annars hamnar namnen på varandra).
+    const objekt = (d.objekt || []).map((o) => S.zoom >= 2 ? `<span class="objekt" style="left:${o.x}%;top:${o.y}%">${esc(kortPlats(o.namn))}</span>`
+      : `<span class="objektprick" style="left:${o.x}%;top:${o.y}%" title="${esc(o.namn)}"></span>`).join('');
+    const karta = k ? `<div class="kartyta"><div class="kartbild" style="width:${S.zoom * 100}%"><img src="${esc(k.bild)}" alt="Områdeskartan" width="${k.w}" height="${k.h}">${objekt}${g.map(nal).join('')}</div></div>
+      <div class="zoom" role="group" aria-label="Zooma"><button class="rund" data-zoom="-1" aria-label="Zooma ut"${S.zoom <= 1 ? ' disabled' : ''}>−</button><button class="rund" data-zoom="1" aria-label="Zooma in"${S.zoom >= 4 ? ' disabled' : ''}>+</button></div>`
+      : '<p class="tomt">Ingen karta är inlagd än. Den läggs in i CMS:et under Serviceappen.</p>';
+    const valt = sel ? `<section class="kartval"><div class="rad"><h2>${esc(stalle(sel))} · ${sel.ar.length}</h2><button class="lank" data-a="kartstang">Stäng</button></div>${sel.ar.map(kortHtml).join('')}</section>` : '';
+    return `<div class="kartvy"><header class="topp"><div class="rad">${tillPlan()}<div><p>${med.length} av ${oppna.length} öppna ärenden syns på kartan</p><h1>Karta</h1></div></div></header>
+      <main class="lista kartmain"><div class="kartkol">${karta}</div><div class="kartsida">${valt || (k && med.length ? '<p class="info">Tryck på en nål för att se ärendena där.</p>' : '')}
+      ${utan.length ? `<h2>Inte på kartan · ${utan.length}</h2>${utan.map(kortHtml).join('')}` : ''}</div></main>${ritaNav('karta')}</div>`;
+  }
+
+  // ---- Chatten (2.4): ärendena med de senaste meddelandena ----
+  function ritaChatt() {
+    const l = S.chatt;
+    const rad = (c) => {
+      const s = c.senaste, egen = s.avsandare === me().id;
+      const typ = c.typ === 'tillbud' ? 'Tillbud' : s.typ === 'gast' ? 'Till gästen' : '';
+      return `<a class="kort chatt${c.olasta ? ' olast-kort' : ''}" href="#/arende/${c.id}"><span class="rad"><span class="titel">${esc(titel(c))}</span>
+        <span class="meta">${esc(tid(s.tid))}${c.olasta ? ` <span class="olast" aria-label="${c.olasta} olästa">${c.olasta}</span>` : ''}</span></span>
+        <span class="sub">${esc([kortPlats(c.plats), typ, OPPNA.includes(c.status) ? '' : 'Klart'].filter(Boolean).join(' · '))}</span>
+        <span class="senast">${esc((egen ? 'Du' : s.namn || 'Någon') + ': ' + (s.text || 'Foto'))}</span></a>`;
+    };
+    return `<header class="topp"><div class="rad">${tillPlan()}<div><p>Meddelanden i ärendena</p><h1>Chatt</h1></div></div>${S.fel ? `<p class="fel" role="alert">${esc(S.fel)}</p>` : ''}</header>
+      <main class="lista">${l == null ? '<p class="tomt">Laddar …</p>' : l.length ? l.map(rad).join('') : '<p class="tomt">Inga meddelanden än. Det som skrivs i ärendena samlas här.</p>'}</main>${ritaNav('chatt')}`;
+  }
+
+  // ---- Tillbud (2.4): det som nästan gick fel ----
+  function tillbudKort(a) {
+    const v = vemHar(a);
+    return `<a class="kort tbkort${a.tillbud_allvar === 3 && OPPNA.includes(a.status) ? ' akut' : ''}${OPPNA.includes(a.status) ? '' : ' klar'}" href="#/arende/${a.id}">
+      <span class="rad"><span class="bricka st-${a.status}">${esc(statusText(a))}</span><span class="meta">${esc(ALLVAR[a.tillbud_allvar] || '')}${a.olasta ? ` <span class="olast" aria-label="${a.olasta} olästa">${a.olasta}</span>` : ''}</span></span>
+      <span class="titel">${esc(a.rubrik)}</span><span class="sub">${esc([kortPlats(a.plats), tid(a.tillbud_nar), a.tillbud_skada ? 'Någon skadades' : ''].filter(Boolean).join(' · '))}</span>
+      ${v ? `<span class="vem${v.jag ? ' jag' : ''}"><span class="ini" aria-hidden="true">${esc(v.ini)}</span>${esc(v.text)}</span>` : ''}</a>`;
+  }
+  function ritaTillbud() {
+    const alla = S.data.arenden.filter((a) => a.typ === 'tillbud');
+    const oppna = alla.filter((a) => OPPNA.includes(a.status)), klara = alla.filter((a) => !OPPNA.includes(a.status));
+    return `<header class="topp"><div class="rad">${tillPlan()}<div><p>Det som nästan gick fel</p><h1>Tillbud</h1></div></div></header>
+      <main class="lista"><div class="tbintro"><p>Halkade någon nästan, föll något ned eller var något farligt? Rapportera det, så ser ledningen till att det inte händer igen.</p>
+        <a class="knapp" href="#/tillbud/ny">Rapportera tillbud</a></div>
+      <h2>Under utredning · ${oppna.length}</h2>${oppna.length ? oppna.map(tillbudKort).join('') : '<p class="tomt">Inga öppna tillbud.</p>'}
+      ${klara.length ? `<h2>Åtgärdade senaste dagarna</h2>${klara.map(tillbudKort).join('')}` : ''}</main>${ritaNav('tillbud')}`;
+  }
+  function ritaTillbudNy() {
+    const t = S.tb, v = S.data.val;
+    const nu = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 16); };
+    if (!t.nar) t.nar = nu();
+    return `<main class="ny"><div class="rad"><a class="tillbaka" href="#/tillbud" aria-label="Tillbaka till Tillbud">${ikon.tillbaka}</a><h1>Rapportera tillbud</h1></div>
+      <p class="akutinfo">Har någon skadats allvarligt? Ring 112 först.</p>
+      <label class="falt" for="tb-rubrik">Vad hände?</label><input id="tb-rubrik" type="text" data-tb="rubrik" maxlength="120" value="${esc(t.rubrik || '')}" placeholder="t.ex. Halt vid bryggan">
+      <label class="falt" for="tb-plats">Var?</label><input id="tb-plats" type="text" data-tb="plats" maxlength="200" list="tb-platser" value="${esc(t.plats || '')}">
+      <datalist id="tb-platser">${(v.platser || []).map((p) => `<option value="${esc(p)}">`).join('')}</datalist>
+      <label class="falt" for="tb-nar">När?</label><input id="tb-nar" type="datetime-local" data-tb="nar" max="${nu()}" value="${esc(t.nar)}">
+      <p class="falt" id="tb-allvar">Hur allvarligt kunde det ha blivit?</p>
+      <div class="val rad3" role="group" aria-labelledby="tb-allvar">${[1, 2, 3].map((n) => `<button data-allvar="${n}" aria-pressed="${t.allvar === n}">${ALLVAR[n]}</button>`).join('')}</div>
+      <p class="falt" id="tb-skada">Skadades någon?</p>
+      <div class="val rad3" role="group" aria-labelledby="tb-skada"><button data-skada="0" aria-pressed="${t.skada === '0'}">Nej</button><button data-skada="1" aria-pressed="${t.skada === '1'}">Ja</button></div>
+      <label class="falt" for="tb-text">Berätta mer (frivilligt)</label><textarea id="tb-text" data-tb="text" maxlength="1000" placeholder="Vad hände, och vad skulle kunna göras så att det inte händer igen?">${esc(t.text || '')}</textarea>
+      <label class="fotoknapp">${ikon.kamera}<span>${t.foto ? 'Foto valt: ' + esc(t.foto.name) : 'Ta eller välj foto (frivilligt)'}</span><input id="tbfoto" type="file" accept="image/*" class="sr"></label>
+      ${S.fel ? `<p class="fel" role="alert">${esc(S.fel)}</p>` : ''}
+      <div class="knappar" style="margin-top:18px"><button class="knapp" data-a="tbspara"${S.upptagen ? ' disabled' : ''}>Skicka rapporten</button></div>
+      <p class="info" style="margin-top:14px">Ledningen utreder tillbudet och skriver vad som görs. Allvarliga tillbud anmäler ledningen också till Arbetsmiljöverket.</p></main>`;
+  }
+
+  // ---- Veckan i Planering (2.4) ----
+  function ritaVecka() {
+    const v = S.vecka;
+    if (!v) return '<div class="vecka"><p class="pk-tom">Laddar veckan …</p></div>';
+    const RST = { klar: ['klar', 'Klar'], kontrollerad: ['klar', 'Kontrollerad'], pagar: ['pagar', 'Pågår'], missad: ['sen', 'Missad'], sen: ['sen', 'Sen'] };
+    const lank = (a) => `<a class="vk-ar" href="#/arende/${a.id}">${esc(titel(a))}</a>`;
+    const grupp = (rubrik, l, fn, max = 6) => l.length ? `<div class="vk-grupp"><p class="vk-rubrik">${rubrik} · ${l.length}</p>${l.slice(0, max).map(fn).join('')}${l.length > max ? `<p class="vk-mer">och ${l.length - max} till</p>` : ''}</div>` : '';
+    const dag = (x) => {
+      const d = new Date(x.datum + 'T12:00:00');
+      const idag = x.datum === v.idag;
+      const rutin = (r) => {
+        const [cls, txt] = RST[r.status] || ['ej', r.start || (r.status === 'ej' ? 'I dag' : '')];
+        const inne = `<span class="prick ${cls}" aria-hidden="true"></span><span class="pr-namn">${esc(r.namn)}</span><span class="pr-nar ${cls}">${esc(txt)}</span>`;
+        return r.status === 'planerad' ? `<span class="prutin">${inne}</span>` : `<a class="prutin" href="#/rutin/${r.id}${r.korning ? '/k' + r.korning : ''}">${inne}</a>`;
+      };
+      const tomt = !x.rutiner.length && !x.uppdrag.length && !x.in.length && !x.klara.length && !x.tillbud.length;
+      return `<section class="vdag${idag ? ' idag' : ''}${x.datum < v.idag ? ' forbi' : ''}"><h3>${DAGAR[d.getDay()].slice(0, 3)} ${d.getDate()} ${MAN[d.getMonth()]}${idag ? ' · i dag' : ''}</h3>
+        ${grupp('Rutiner', x.rutiner, rutin, 12)}${grupp('Återkommande uppdrag', x.uppdrag, (u) => `<p class="vk-ar">${esc(u.rubrik)}</p>`)}
+        ${grupp('Nya ärenden', x.in, lank)}${grupp('Klara', x.klara, lank)}${grupp('Tillbud', x.tillbud, lank)}${tomt ? '<p class="pk-tom">Inget.</p>' : ''}</section>`;
+    };
+    const f = new Date(v.fran + 'T12:00:00'), t = new Date(v.till + 'T12:00:00');
+    const denna = v.idag >= v.fran && v.idag <= v.till;
+    return `<div class="vecka"><div class="vk-huvud"><h2>Vecka ${v.vecka} · ${f.getDate()} ${MAN[f.getMonth()]} – ${t.getDate()} ${MAN[t.getMonth()]}</h2>
+      <div class="segment" role="group" aria-label="Byt vecka"><button data-vecka="forra" aria-label="Förra veckan">‹</button><button data-vecka="nu" aria-pressed="${denna}">Denna vecka</button><button data-vecka="nasta" aria-label="Nästa vecka">›</button></div></div>
+      <div class="vk-dagar">${v.dagar.map(dag).join('')}</div></div>`;
   }
 
   // Vad man kan göra med ärendet just nu: [huvudknapp, andraknapp, menyval]. Varje val = [steg, text].
@@ -412,6 +591,14 @@
     const jag = me().id, led = S.data.ledning, inkop = S.data.inkop;
     let hv = null, an = null;
     const meny = [];
+    if (a.typ === 'tillbud') {
+      if (!led) return [null, null, []];
+      if (a.status === 'ny' || a.status === 'tilldelad') { hv = ['ta', 'Utred']; an = ['klar', 'Markera åtgärdat']; }
+      else if (a.status === 'pagar') { hv = ['klar', 'Markera åtgärdat']; meny.push(['slapp', 'Släpp']); }
+      else { hv = a.status === 'klar' ? ['verifiera', 'Verifiera'] : null; an = ['oppna', 'Öppna igen']; }
+      if (OPPNA.includes(a.status)) meny.push(['tilldela', 'Ge till …']);
+      return [hv, an, meny];
+    }
     if (a.status === 'ny' || a.status === 'tilldelad') {
       hv = !a.tilldelad || a.tilldelad === jag || led ? ['ta', 'Jag tar det'] : null;
       an = ['klar', 'Markera klar'];
@@ -420,6 +607,9 @@
       hv = a.av === jag ? ['klar', 'Markera klar'] : ['overta', 'Ta över'];
       an = a.av === jag ? (inkop ? ['inkop', 'Begär inköp'] : null) : ['klar', 'Markera klar'];
       if (a.av === jag || led) meny.push(['slapp', 'Släpp ärendet']);
+    } else if (vantarAttest(a)) {
+      hv = led ? ['godkann', 'Godkänn inköpet'] : null;
+      an = led ? ['avsla', 'Avslå'] : ['klar', 'Markera klar'];
     } else if (a.status === 'inkop') {
       hv = ['kopt', 'Köpt'];
       an = ['klar', 'Markera klar'];
@@ -440,18 +630,21 @@
     const [hv, an, meny] = valFor(a);
     const k = kvar(a);
     const oppen = OPPNA.includes(a.status);
-    const kalla = a.kalla === 'gast' ? 'Gäst via QR' : a.typ === 'uppdrag' ? 'Uppdrag från ' + (a.skapad_av ? namn(a.skapad_av) : 'ledningen') : 'Lagt till av ' + (a.skapad_av ? namn(a.skapad_av) : 'personalen');
+    const kalla = a.kalla === 'gast' ? 'Gäst via QR' : a.typ === 'tillbud' ? 'Tillbud från ' + (a.skapad_av ? namn(a.skapad_av) : 'personalen') : a.typ === 'uppdrag' ? 'Uppdrag från ' + (a.skapad_av ? namn(a.skapad_av) : 'ledningen') : 'Lagt till av ' + (a.skapad_av ? namn(a.skapad_av) : 'personalen');
     const chips = [
       a.plats ? `<span>${esc([kortPlats(a.plats), a.typ === 'fel' && a.nummer ? 'nr ' + a.nummer : ''].filter(Boolean).join(' · '))}</span>` : '',
       a.antal > 1 ? `<span>${a.antal} anmälningar</span>` : '',
-      `<span class="bricka st-${a.status}">${STATUS[a.status]}</span>`,
+      vantarAttest(a) ? '<span class="bricka st-attest">Inköpet väntar på godkännande</span>' : `<span class="bricka st-${a.status}">${esc(statusText(a))}</span>`,
+      a.typ === 'tillbud' ? `<span>Kunde ha blivit: ${esc((ALLVAR[a.tillbud_allvar] || '').toLowerCase())}</span><span>${a.tillbud_skada ? 'Någon skadades' : 'Ingen skadades'}</span><span>Hände ${esc(tid(a.tillbud_nar))}</span>` : '',
       a.tilldelad && a.status !== 'pagar' && oppen ? `<span>Till ${a.tilldelad === me().id ? 'dig' : esc(namn(a.tilldelad))}</span>` : '',
-      a.status === 'pagar' && a.av ? `<span>${esc(namn(a.av))} gör det</span>` : '',
+      a.status === 'pagar' && a.av ? `<span>${esc(namn(a.av))} ${a.typ === 'tillbud' ? 'utreder' : 'gör det'}</span>` : '',
       a.prio > 1 ? `<span>Prioritet ${a.prio}</span>` : '',
       oppen && k != null ? `<span${k < 0 ? ' class="bricka st-akut"' : ''}>${k >= 0 ? langd(k) + ' kvar' : langd(k) + ' över tidsmålet'}</span>` : '',
     ].join('');
     const knapp = (v, ram) => v ? `<button class="knapp${ram ? ' ram' : ''}" data-steg="${v[0]}"${S.upptagen ? ' disabled' : ''}>${esc(v[1])}</button>` : '';
-    const givet = !hv && (a.status === 'ny' || a.status === 'tilldelad') ? `<p class="info">Givet till ${esc(namn(a.tilldelad))}.</p>` : '';
+    const givet = a.typ === 'tillbud' ? (!S.data.ledning && oppen ? '<p class="info">Ledningen utreder tillbudet. Du kan skriva här om du vet något mer.</p>' : '')
+      : vantarAttest(a) && !S.data.ledning ? '<p class="info">Inköpet väntar på att ledningen godkänner det.</p>'
+      : !hv && (a.status === 'ny' || a.status === 'tilldelad') ? `<p class="info">Givet till ${esc(namn(a.tilldelad))}.</p>` : '';
     return `<div class="arende"><header class="ahuvud"><div class="rad">${tillbaka}
         <div><p>#${a.id} · ${esc(kalla)} · ${esc(tid(a.skapad))}</p><h1>${esc(titel(a))}</h1></div>
         ${a.akut && oppen ? '<span class="bricka st-akut">AKUT</span>' : ''}</div>
@@ -469,7 +662,7 @@
     const rader = [];
     for (const x of a.anmalningar || []) rader.push({ tid: x.tid, sort: 0, html: `<div class="bubbla"><p class="vem">Gäst${x.namn ? ' · ' + esc(x.namn) : ''} · ${esc(tid(x.tid))}</p>
       <p class="txt">${x.text ? esc(x.text) : 'Anmälde felet.'}</p>${fotonHtml(x.bilder)}</div>` });
-    const kopt = S.med.some((m) => m.handelse === 'kopt');
+    const sistaInkop = ([...S.med].reverse().find((m) => m.handelse === 'inkop') || {}).id;
     for (const m of S.med) {
       const egen = m.avsandare === me().id;
       const vem = egen ? 'Du' : esc(m.avsandare_namn || 'Någon');
@@ -478,8 +671,16 @@
       if (m.typ === 'system') {
         html = `<p class="system">${esc(m.text)}${m.avsandare_namn ? ' · ' + vem : ''} · ${nar}</p>`;
       } else if (m.handelse === 'inkop') {
+        const sista = m.id === sistaInkop;
+        const efter = S.med.find((x) => x.id > m.id && ['kopt', 'avslagen'].includes(x.handelse));
+        const [cls, txt] = efter ? (efter.handelse === 'kopt' ? ['st-klar', 'Köpt'] : ['st-akut', 'Avslaget'])
+          : !sista || a.status !== 'inkop' ? ['', 'Avslutat utan inköp']
+          : a.inkop_attest === 'vantar' ? ['st-attest', 'Väntar på godkännande']
+          : ['st-inkop', a.inkop_attest === 'godkand' ? 'Godkänt · väntar på inköp' : 'Väntar på inköp'];
+        const om = sista ? [a.inkop_belopp != null ? 'ca ' + kr(a.inkop_belopp) : '',
+          a.inkop_attest === 'godkand' && a.inkop_attest_av ? 'Godkänt av ' + namn(a.inkop_attest_av) : a.inkop_attest === 'inom' ? ATTEST.inom : ''].filter(Boolean).join(' · ') : '';
         html = `<div class="bubbla${egen ? ' egen' : ''}"><p class="vem">Inköp · ${vem} · ${nar}</p><p class="txt stor">${esc(m.text)}</p>
-          <span class="bricka ${kopt ? 'st-klar">Köpt' : 'st-inkop">Väntar på inköp'}</span></div>`;
+          ${om ? `<p class="txt dampad">${esc(om)}</p>` : ''}<span class="bricka ${cls}">${esc(txt)}</span></div>`;
       } else if (m.handelse === 'klar') {
         html = `<div class="bubbla klarkort${egen ? ' egen' : ''}"><p class="vem">Markerade klar · ${vem} · ${nar}</p>${m.text ? `<p class="txt">${omn(m.text)}</p>` : ''}${fotonHtml(m.bilagor)}</div>`;
       } else if (m.typ === 'gast') {
@@ -524,13 +725,23 @@
   function ritaBlad() {
     const b = S.blad, a = S.ar;
     let inne = '';
-    if (b.typ === 'klar') {
+    if (b.typ === 'klar' && a && a.typ === 'tillbud') {
+      inne = `<h2>Markera åtgärdat</h2><p>Skriv vad som är gjort, så att det inte händer igen.</p>
+        <label class="falt" for="bladtext">Vad är gjort?</label><textarea id="bladtext" maxlength="1000"></textarea>
+        <label class="fotoknapp">${ikon.kamera}<span>${b.foto ? 'Foto valt: ' + esc(b.foto.name) : 'Ta eller välj foto (frivilligt)'}</span><input id="bladfoto" type="file" accept="image/*" class="sr"></label>`;
+    } else if (b.typ === 'klar') {
       inne = `<h2>Markera klar</h2><p>Skriv gärna vad du gjorde. Ett foto visar att det är åtgärdat.${a.epost ? ` ${a.epost === 1 ? 'Gästen' : 'Gästerna'} får besked med e-post om att det är åtgärdat.` : ''}</p>
         <label class="falt" for="bladtext">Vad gjorde du? (frivilligt)</label><textarea id="bladtext" maxlength="1000"></textarea>
         <label class="fotoknapp">${ikon.kamera}<span>${b.foto ? 'Foto valt: ' + esc(b.foto.name) : 'Ta eller välj foto'}</span><input id="bladfoto" type="file" accept="image/*" class="sr"></label>`;
     } else if (b.typ === 'inkop') {
       inne = `<h2>Begär inköp</h2><p>Ärendet väntar tills någon har köpt det och tryckt Köpt. Sedan går det tillbaka till den som hade det.</p>
-        <label class="falt" for="bladtext">Vad behövs?</label><textarea id="bladtext" maxlength="1000" placeholder="t.ex. Jordfelsbrytare 30 mA, 1 st"></textarea>`;
+        <label class="falt" for="bladtext">Vad behövs?</label><textarea id="bladtext" maxlength="1000" placeholder="t.ex. Jordfelsbrytare 30 mA, 1 st"></textarea>
+        <label class="falt" for="bladbelopp">Ungefär vad kostar det?${S.data.attestgrans && !S.data.ledning ? '' : ' (frivilligt)'}</label>
+        <div class="belopp"><input id="bladbelopp" inputmode="numeric" maxlength="12" autocomplete="off"><span>kr</span></div>
+        ${S.data.attestgrans && !S.data.ledning ? `<p class="info">Upp till ${esc(kr(S.data.attestgrans))} köper du direkt. Kostar det mer godkänner ledningen först.</p>` : ''}`;
+    } else if (b.typ === 'avsla') {
+      inne = `<h2>Avslå inköpet</h2><p>Ärendet går tillbaka till den som hade det.</p>
+        <label class="falt" for="bladtext">Varför? (frivilligt)</label><textarea id="bladtext" maxlength="1000"></textarea>`;
     } else if (b.typ === 'tilldela') {
       inne = `<h2>Ge till</h2><div class="val">${[{ id: '', namn: 'Vem som helst' }, ...S.data.personal].map((p) => `<button data-till="${esc(p.id)}" aria-pressed="${(a.tilldelad || '') === p.id}">${esc(p.id === me().id ? p.namn + ' (du)' : p.namn)}</button>`).join('')}</div>`;
     } else if (b.typ === 'prio') {
@@ -548,7 +759,7 @@
       inne = `<h2>${b.typ === 'oppna' ? 'Öppna igen' : 'Släpp ärendet'}</h2><p>${b.typ === 'oppna' ? 'Ärendet blir nytt igen och vem som helst kan ta det.' : 'Någon annan får ta det.'}</p>
         <label class="falt" for="bladtext">Varför? (frivilligt)</label><textarea id="bladtext" maxlength="1000"></textarea>`;
     }
-    const okText = { klar: 'Markera klar', inkop: 'Skicka', oppna: 'Öppna igen', slapp: 'Släpp', signera: 'Signera', kontroll: 'Kontrollsignera' }[b.typ];
+    const okText = b.typ === 'klar' && a && a.typ === 'tillbud' ? 'Markera åtgärdat' : { klar: 'Markera klar', inkop: 'Skicka', avsla: 'Avslå', oppna: 'Öppna igen', slapp: 'Släpp', signera: 'Signera', kontroll: 'Kontrollsignera' }[b.typ];
     const ok = okText ? `<button class="knapp" data-a="bladok"${S.upptagen ? ' disabled' : ''}>${okText}</button>` : '';
     return `<div class="tackning" data-a="stang"><div class="blad" role="dialog" aria-modal="true" aria-label="${esc(okText || 'Välj')}">${inne}
       ${S.fel ? `<p class="fel" role="alert">${esc(S.fel)}</p>` : ''}
@@ -774,6 +985,9 @@
       S.ar = { ...S.ar, ...d.arende, _hamtad: Date.now() };
       S.blad = null; S.meny = false;
       if (d.besked) visaToast(d.besked === 1 ? 'Gästen har fått besked med e-post.' : `${d.besked} gäster har fått besked med e-post.`);
+      else if (vad === 'godkann') visaToast('Inköpet är godkänt.');
+      else if (vad === 'avsla') visaToast('Inköpet är avslaget.');
+      else if (vad === 'inkop' && d.arende.inkop_attest === 'vantar') visaToast('Inköpet väntar nu på att ledningen godkänner det.');
       await hamtaNytt(true);
       S.upptagen = false;
       ritaBevara();
@@ -834,6 +1048,43 @@
     }
   }
 
+  async function sparaTillbud() {
+    const t = S.tb;
+    if (S.upptagen) return;
+    S.upptagen = true; S.fel = '';
+    ritaBevara();
+    const f = new FormData();
+    f.append('typ', 'tillbud');
+    for (const k of ['rubrik', 'plats', 'nar', 'text']) f.append(k, t[k] || '');
+    f.append('allvar', String(t.allvar || 0));
+    f.append('skada', t.skada || '0');
+    if (t.foto) f.append('foto', t.foto);
+    try {
+      const d = await api('service_ny', { form: f });
+      S.upptagen = false;
+      S.tb = { allvar: 0, skada: '' };
+      await laddaLista(true);
+      S.tillbaka = '#/tillbud';
+      location.hash = '#/arende/' + d.id;
+      visaToast('Tack! Tillbudet är rapporterat till ledningen.');
+    } catch (e) {
+      S.upptagen = false;
+      if (e instanceof InteInloggad) { ritaLogin(); return; }
+      S.fel = e.message;
+      ritaBevara();
+    }
+  }
+
+  // Ett steg direkt från Planering (verifiera, godkänna ett inköp, utreda ett tillbud).
+  function direktSteg(id, vad, klart) {
+    if (S.upptagen) return Promise.resolve(false);
+    S.upptagen = true; S.fel = '';
+    return api('service_steg', { body: { id, vad } })
+      .then(() => { S.upptagen = false; if (klart) visaToast(klart); return laddaLista(true).then(() => true); })
+      .catch((e) => { S.upptagen = false; if (e instanceof InteInloggad) { ritaLogin(); return false; } S.fel = e.message; ritaBevara(); return false; });
+  }
+  const flyttaDag = (iso, dagar) => { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + dagar); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+
   const vaxa = (ta) => { ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight + 2, 140) + 'px'; };
 
   // ---- Händelser ----
@@ -848,12 +1099,20 @@
   });
 
   app.addEventListener('click', (ev) => {
-    const t = ev.target.closest('[data-a],[data-steg],[data-flik],[data-visa],[data-lage],[data-till],[data-prio],[data-nytyp],[data-namn],[data-rbock],[data-rjanej],[data-rarende],[data-hjalp],[data-planvy],[data-tilldela],[data-verifiera]');
+    const t = ev.target.closest('[data-a],[data-steg],[data-flik],[data-visa],[data-lage],[data-till],[data-prio],[data-nytyp],[data-namn],[data-rbock],[data-rjanej],[data-rarende],[data-hjalp],[data-planvy],[data-tilldela],[data-verifiera],[data-attest],[data-avsla],[data-utred],[data-allvar],[data-skada],[data-pin],[data-zoom],[data-vecka]');
     if (!t) { if (S.meny && !ev.target.closest('.meny')) { S.meny = false; ritaBevara(); } return; }
     const a = t.dataset.a;
     if (a === 'stang' && ev.target !== t) return;   // klick inne i bladet
     if (t.dataset.flik) { S.flik = t.dataset.flik; rita(); return; }
-    if (t.dataset.planvy) { S.planVy = t.dataset.planvy; ritaBevara(); return; }
+    if (t.dataset.planvy) { S.planVy = t.dataset.planvy; if (S.planVy === 'vecka') laddaVecka(S.veckaFran); ritaBevara(); return; }
+    if (t.dataset.vecka) { S.vecka = null; laddaVecka(t.dataset.vecka === 'nu' ? '' : flyttaDag(S.veckaFran || idag(), t.dataset.vecka === 'nasta' ? 7 : -7)); ritaBevara(); return; }
+    if (t.dataset.attest) { direktSteg(Number(t.dataset.attest), 'godkann', 'Inköpet är godkänt.'); return; }
+    if (t.dataset.avsla) { S.efter = 'avsla'; location.hash = '#/arende/' + t.dataset.avsla; return; }
+    if (t.dataset.utred) { const id = Number(t.dataset.utred); direktSteg(id, 'ta').then((ok) => { if (ok) location.hash = '#/arende/' + id; }); return; }
+    if (t.dataset.allvar) { S.tb.allvar = Number(t.dataset.allvar); S.fel = ''; ritaBevara(); return; }
+    if (t.dataset.skada) { S.tb.skada = t.dataset.skada; S.fel = ''; ritaBevara(); return; }
+    if (t.dataset.pin) { S.kartSel = S.kartSel === t.dataset.pin ? null : t.dataset.pin; ritaBevara(); return; }
+    if (t.dataset.zoom) { S.zoom = Math.max(1, Math.min(4, S.zoom + Number(t.dataset.zoom))); ritaBevara(); return; }
     if (t.dataset.tilldela) { S.efter = 'tilldela'; location.hash = '#/arende/' + t.dataset.tilldela; return; }
     if (t.dataset.verifiera) {
       if (S.upptagen) return;
@@ -895,7 +1154,7 @@
     if (t.dataset.steg) {
       const v = t.dataset.steg;
       S.meny = false; S.fel = '';
-      if (['klar', 'inkop', 'tilldela', 'prio', 'oppna', 'slapp'].includes(v)) { S.blad = { typ: v }; ritaBevara(); document.getElementById('bladtext')?.focus(); return; }
+      if (['klar', 'inkop', 'avsla', 'tilldela', 'prio', 'oppna', 'slapp'].includes(v)) { S.blad = { typ: v }; ritaBevara(); document.getElementById('bladtext')?.focus(); return; }
       steg(v);
       return;
     }
@@ -905,6 +1164,8 @@
     if (a === 'meny') { S.meny = !S.meny; ritaBevara(); return; }
     if (a === 'skicka') { skicka(); return; }
     if (a === 'spara') { spara(); return; }
+    if (a === 'tbspara') { sparaTillbud(); return; }
+    if (a === 'kartstang') { S.kartSel = null; ritaBevara(); return; }
     if (a === 'tabortfoto') { S.foto = null; ritaBevara(); return; }
     if (a === 'stang' || a === 'stangblad') { S.blad = null; S.fel = ''; ritaBevara(); return; }
     if (a === 'signera') { S.fel = ''; S.blad = { typ: 'signera' }; ritaBevara(); return; }
@@ -933,13 +1194,17 @@
       });
       return;
     }
-    if (a === 'bladok') { steg(S.blad.typ, { text: (document.getElementById('bladtext') || {}).value || '' }, S.blad.foto || null); return; }
+    if (a === 'bladok') {
+      const extra = { text: (document.getElementById('bladtext') || {}).value || '' };
+      if (S.blad.typ === 'inkop') extra.belopp = (document.getElementById('bladbelopp') || {}).value || '';
+      steg(S.blad.typ, extra, S.blad.foto || null);
+      return;
+    }
     if (a === 'olasta') {
       const x = S.data.arenden.find((y) => y.olasta > 0);
       if (x) location.hash = '#/arende/' + x.id; else visaToast('Inga olästa meddelanden.');
       return;
     }
-    if (a && a.startsWith('snart-')) { visaToast({ 'snart-karta': 'Kartan', 'snart-chatt': 'Chattlistan', 'snart-tillbud': 'Tillbudsrapporten' }[a] + ' kommer i en senare version av appen.'); return; }
     if (a === 'loggaut') { api('service_logout', { body: {} }).finally(() => { S.data = null; S.kanda = null; ritaLogin(); }); return; }
     if (a === 'ladda') laddaLista();
   });
@@ -956,12 +1221,14 @@
     }
     if (t.dataset && t.dataset.ny && t.tagName !== 'SELECT') S.ny[t.dataset.ny] = t.type === 'checkbox' ? t.checked : t.value;
     if (t.dataset && t.dataset.rsvar) S.utkast[t.dataset.rsvar] = t.value;
+    if (t.dataset && t.dataset.tb) S.tb[t.dataset.tb] = t.value;
   });
 
   app.addEventListener('change', (ev) => {
     const t = ev.target;
     if (t.id === 'fotoval' && t.files[0]) { S.foto = { fil: t.files[0], url: URL.createObjectURL(t.files[0]) }; ritaBevara(); }
     if (t.id === 'bladfoto' && t.files[0] && S.blad) { S.blad.foto = t.files[0]; ritaBevara(); }
+    if (t.id === 'tbfoto' && t.files[0]) { S.tb.foto = t.files[0]; ritaBevara(); }
     if (t.dataset && t.dataset.rfoto && t.files[0]) { rutinSvar(t.dataset.rfoto, '', t.files[0]); return; }
     if (t.dataset && t.dataset.rsvar) {
       const v = S.rutin && S.rutin.svar[t.dataset.rsvar];
@@ -990,20 +1257,33 @@
     const mr = h.match(/^#\/rutin\/(\d+)(?:\/k(\d+))?$/);
     if (mr) { S.vy = 'rutin'; S.flik = 'rutiner'; window.scrollTo(0, 0); oppnaRutin(Number(mr[1]), mr[2] ? Number(mr[2]) : 0); return; }
     S.sel = null; S.ar = null; S.rutin = null; S.rutinVal = null;
-    S.vy = h === '#/ny' ? 'ny' : h === '#/planering' && S.data.ledning ? 'planering' : 'lista';
-    if (S.vy !== 'ny') S.tillbaka = S.vy === 'planering' ? '#/planering' : '#/';
+    const vyer = { '#/ny': 'ny', '#/karta': 'karta', '#/chatt': 'chatt', '#/tillbud': 'tillbud', '#/tillbud/ny': 'tillbudny' };
+    S.vy = vyer[h] || (h === '#/planering' && S.data.ledning ? 'planering' : 'lista');
+    if ((S.vy === 'tillbud' || S.vy === 'tillbudny') && !S.data.tillbud) S.vy = 'lista';
+    // Tillbaka från ett ärende går till vyn man kom från.
+    if (S.vy === 'planering' || S.vy === 'lista') S.tillbaka = S.vy === 'planering' ? '#/planering' : '#/';
+    else if (S.vy !== 'ny' && S.vy !== 'tillbudny') S.tillbaka = h;
+    if (S.vy === 'chatt') laddaChatt();
+    if (S.vy === 'planering' && S.planVy === 'vecka') laddaVecka(S.veckaFran);
+    if (S.vy === 'karta') S.kartSel = null;
     rita();
     window.scrollTo(0, 0);
   }
   window.addEventListener('hashchange', route);
 
   // ---- Uppdatering ----
-  setInterval(() => { if (!document.hidden && S.data && (S.vy === 'lista' || S.vy === 'planering')) laddaLista(true); }, LISTA_MS);
+  setInterval(() => {
+    if (document.hidden || !S.data) return;
+    if (['lista', 'planering', 'karta', 'tillbud', 'chatt'].includes(S.vy)) laddaLista(true);
+    if (S.vy === 'chatt') laddaChatt();
+    if (S.vy === 'planering' && S.planVy === 'vecka') laddaVecka(S.veckaFran);
+  }, LISTA_MS);
   setInterval(() => { if (!document.hidden && S.data && S.vy === 'arende') hamtaNytt(); }, ARENDE_MS);
   setInterval(() => { if (!document.hidden && S.data && S.vy !== 'ny' && !(S.blad && S.blad.typ === 'signera')) ritaBevara(); }, 60000);   // tiden kvar
   document.addEventListener('visibilitychange', () => {
     if (document.hidden || !S.data) return;
     if (S.vy === 'arende') { hamtaNytt(); markeraLast(); } else if (S.vy !== 'rutin') laddaLista(true);
+    if (S.vy === 'chatt') laddaChatt();
   });
 
   // Första vyn: ledningen på en dator börjar i Planering, alla andra i Mina uppgifter.

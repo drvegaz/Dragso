@@ -273,6 +273,14 @@ function service_db_steg(): array {
       service_db_index('rutin_korningar', 'rutin_korningar_datum', 'datum');
       service_db_index('rutin_svar', 'rutin_svar_steg', 'korning_id, steg', true);
     },
+    // 2.4: inköpets belopp och attest (inom | vantar | godkand | avslagen), och tillbuden (ärenden med typ tillbud):
+    // när det hände, hur allvarligt det kunde ha blivit (1–3) och om någon skadades.
+    3 => function () {
+      foreach (['inkop_belopp {int}', 'inkop_attest {str:10}', 'inkop_attest_av {str:16}', 'tillbud_nar {tid}',
+        'tillbud_allvar {int} NOT NULL DEFAULT 0', 'tillbud_skada {int} NOT NULL DEFAULT 0'] as $kolumn)
+        service_db()->exec(service_db_sql("ALTER TABLE {t:arenden} ADD COLUMN $kolumn"));
+      service_db_index('arenden', 'arenden_typ', 'typ, status');
+    },
   ];
 }
 

@@ -210,5 +210,8 @@
     },
     "besked": {
         "svara_till": "info@dragso.se"
+    },
+    "arbetsgang": {
+        "attestgrans": 1000
     }
 }

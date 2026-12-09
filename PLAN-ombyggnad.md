@@ -1002,3 +1002,11 @@ utför); vyn som listor Att göra / Ledning / Inköp / Klara (Arkiv) med sök. B
   att fatta (över tidsmålet → Tilldela/Öppna, klart → Verifiera, rutiner → Kontrollsignera) och dagens rutiner. Inte byggt
   ur designen: vyn Vecka, Tillbud, Karta och objekt, attest av inköp (finns inte än). Provat i kopian (dator ljust och mörkt,
   mobil, Kim utan Planering). Uppladdat till testsidan, inte committat. Alla fem skärmarna i designen är nu byggda.
+- 2026-12-09: Serviceappen, delarna som hoppades över i designen (cms-core 2.4). Tillbud (`#/tillbud`: personalen
+  rapporterar vad, var, när, hur allvarligt, om någon skadades och foto; ledningen utreder och skriver vad som är gjort;
+  ett ärende med typ tillbud, utanför ärendelistan och statistiken). Karta (`#/karta`: öppna ärenden som nålar på
+  områdeskartan, servicehusen som prickar, namn inzoomat; på datorn "Karta och objekt"). Chatt (`#/chatt`: ärendena med
+  senaste meddelandena, olästa). Inköp med belopp och attestgräns (`arbetsgang.attestgrans`, Dragsö 1 000 kr som förslag):
+  över gränsen godkänner eller avslår ledningen, i ärendet eller direkt i Planering. Planering: vyn Vecka och besluten
+  Inköp och Tillbud. Schemasteg 3 (sex kolumner i arenden) kört på testsidans MariaDB med ett engångsskript (borttaget).
+  Provat i kopian (prova_24 m.fl.). Inte byggt: "Från bokningen" (städ efter utcheckning) och attestgräns per person.

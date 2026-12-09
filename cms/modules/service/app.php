@@ -98,6 +98,9 @@ header('X-Frame-Options: DENY');
 
   nav.botten{position:fixed;left:0;right:0;bottom:0;background:var(--yta);border-top:1px solid var(--linje);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:5}
   nav.botten div{display:flex;justify-content:space-around;align-items:flex-start;width:100%;max-width:680px;height:72px;padding-top:6px}
+  nav.botten a{width:64px;min-height:52px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:var(--dampad);text-decoration:none;position:relative}
+  nav.botten a[aria-current=page]{color:var(--accent);font-weight:600}
+  .nprick{position:absolute;top:-4px;left:calc(50% + 6px);min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--akut);color:#fff;font-size:11px;font-weight:700;line-height:16px;text-align:center}
   nav.botten button{width:64px;min-height:52px;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:var(--dampad);padding:0}
   nav.botten button[aria-current=page]{color:var(--accent);font-weight:600}
   nav.botten .plus{width:56px;height:56px;min-height:56px;margin-top:-22px;border-radius:28px;background:var(--accent);box-shadow:0 4px 12px rgba(0,0,0,.25);justify-content:center}
@@ -286,11 +289,11 @@ header('X-Frame-Options: DENY');
   .blad{background:var(--yta);width:100%;max-width:680px;border-radius:20px 20px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto}
   .blad h2{margin:0 0 4px;font-size:20px}
   .blad p{margin:0 0 12px;color:var(--dampad);font-size:14px}
-  .blad .val{display:flex;flex-direction:column;gap:6px;margin:8px 0}
-  .blad .val button{min-height:48px;text-align:left;padding:0 14px;border:1px solid var(--linje2);border-radius:12px;background:var(--yta);font-size:16px}
-  .blad .val button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);font-weight:600}
+  .blad .val,.ny .val{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+  .blad .val button,.ny .val button{min-height:48px;text-align:left;padding:0 14px;border:1px solid var(--linje2);border-radius:12px;background:var(--yta);font-size:16px}
+  .blad .val button[aria-pressed=true],.ny .val button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);font-weight:600}
   .blad .knappar{margin-top:14px}
-  label.falt{display:block;font-size:14px;font-weight:600;color:var(--dampad);margin:12px 0 6px}
+  label.falt,p.falt{display:block;font-size:14px;font-weight:600;color:var(--dampad);margin:12px 0 6px}
   .blad textarea,.blad select,.blad input[type=text],.ny select,.ny input[type=text],.ny textarea{width:100%;min-height:48px;border:1px solid var(--linje2);border-radius:12px;padding:10px 12px;font-size:16px;background:var(--bg)}
   .blad textarea,.ny textarea{min-height:88px;resize:vertical}
   .kryss{display:flex;align-items:center;gap:10px;min-height:44px;font-size:16px;margin-top:8px}
@@ -312,6 +315,69 @@ header('X-Frame-Options: DENY');
   .meny{position:absolute;right:16px;top:100%;margin-top:-6px;background:var(--yta);border:1px solid var(--linje);border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.18);display:flex;flex-direction:column;min-width:220px;overflow:hidden;z-index:6}
   .meny button{min-height:48px;border:0;background:none;text-align:left;padding:0 16px;font-size:15px;border-top:1px solid var(--linje)}
   .meny button:first-child{border-top:0}
+
+  /* 2.4: inköp med attest, tillbud, karta, chatt och veckan */
+  .st-attest{background:var(--akut-bg);color:var(--akut-text);font-weight:600}
+  .bubbla .txt.dampad{font-size:13px;color:var(--dampad);margin:2px 0 6px}
+  .belopp{display:flex;align-items:center;gap:8px}
+  .belopp input{width:160px;min-height:48px;border:1px solid var(--linje2);border-radius:12px;padding:10px 12px;font-size:16px;background:var(--bg)}
+  .belopp span{color:var(--dampad)}
+  .ny input[type=datetime-local]{width:100%;min-height:48px;border:1px solid var(--linje2);border-radius:12px;padding:10px 12px;font-size:16px;background:var(--bg);color:inherit}
+  .val.rad3{flex-direction:row}
+  .val.rad3 button{flex:1;text-align:center;padding:0 8px;font-size:15px}
+  .akutinfo{margin:0 0 4px;padding:10px 14px;border-radius:12px;background:var(--akut-bg);color:var(--akut-text);font-size:14px;font-weight:600}
+  .tbintro{display:flex;flex-direction:column;gap:12px;align-items:flex-start;background:var(--yta);border:1px solid var(--linje);border-radius:16px;padding:16px}
+  .tbintro p{margin:0;font-size:15px;line-height:1.45}
+  a.knapp{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+  .beslut.tb .be-etikett{color:var(--vantar);font-weight:600}
+  .be-sub a{color:inherit}
+  .kort.chatt .senast{font-size:14px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .kort.chatt .titel{font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+  .kort.chatt.olast-kort .senast{font-weight:600}
+  .kartmain{gap:14px}
+  .kartkol{position:relative}
+  .kartyta{overflow:auto;border-radius:16px;border:1px solid var(--linje);background:var(--yta);max-height:70vh;-webkit-overflow-scrolling:touch}
+  .kartbild{position:relative;min-width:100%}
+  .kartbild img{display:block;width:100%;height:auto}
+  .objekt{position:absolute;transform:translate(-50%,-50%);font-size:11px;font-weight:600;padding:1px 6px;border-radius:6px;background:rgba(255,255,255,.85);color:#1C2320;pointer-events:none;white-space:nowrap}
+  .objektprick{position:absolute;transform:translate(-50%,-50%);width:8px;height:8px;border-radius:50%;background:#fff;border:2px solid #1C2320;pointer-events:none}
+  a.tillbaka{color:var(--ink)}
+  .topp .rad:has(> a.tillbaka){justify-content:flex-start;gap:6px}
+  .nal{position:absolute;transform:translate(-50%,-100%);width:30px;height:38px;border:0;padding:0;background:none;cursor:pointer}
+  .nal::before{content:"";position:absolute;left:3px;top:0;width:24px;height:24px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);transform-origin:center;background:var(--accent);border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35);margin-top:4px}
+  .nal span{position:absolute;left:0;right:0;top:7px;font-size:12px;font-weight:700;color:#fff;text-align:center}
+  .nal.akut::before{background:var(--akut)}
+  .nal.tb::before{background:var(--vantar)}
+  .nal.vald::before{box-shadow:0 0 0 3px var(--ink),0 2px 6px rgba(0,0,0,.35)}
+  .zoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
+  .zoom .rund{font-size:20px;font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+  .zoom .rund:disabled{opacity:.45}
+  .kartsida{display:flex;flex-direction:column;gap:10px}
+  .kartval{display:flex;flex-direction:column;gap:10px}
+  .kartval .rad{display:flex;justify-content:space-between;align-items:center}
+  body.bred .kartvy{max-width:1300px;margin:0 auto}
+  body.bred .kartmain{display:grid;grid-template-columns:minmax(0,2fr) minmax(300px,1fr);align-items:start}
+  body.bred .kartyta{max-height:calc(100vh - 200px)}
+  .vecka{display:flex;flex-direction:column;gap:12px;min-width:0}
+  .vk-huvud{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .vk-huvud h2{margin:0;font-size:18px}
+  .vk-huvud .segment button{flex:none}
+  .vk-dagar{display:grid;grid-template-columns:repeat(7,minmax(150px,1fr));gap:10px;overflow-x:auto;padding-bottom:4px}
+  .vdag{background:var(--yta);border:1px solid var(--linje);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px;min-height:160px}
+  .vdag.idag{border:1.5px solid var(--accent)}
+  .vdag.forbi{opacity:.85}
+  .vdag h3{margin:0;font-size:14px;font-family:var(--text)}
+  .vdag.idag h3{color:var(--accent)}
+  .vk-grupp{display:flex;flex-direction:column;gap:4px}
+  .vk-rubrik{margin:0;font-size:11px;font-weight:600;color:var(--dampad);text-transform:uppercase;letter-spacing:.4px}
+  .vk-ar{margin:0;font-size:13px;color:inherit;text-decoration:none;line-height:1.3}
+  a.vk-ar:hover{text-decoration:underline}
+  .vk-mer{margin:0;font-size:12px;color:var(--dampad)}
+  .vdag .prutin{padding:2px 0;flex-wrap:wrap;gap:2px 8px}
+  .vdag .pr-nar{flex-basis:100%;padding-left:18px}
+  .planrad .vecka{flex:1 1 100%}
+  .planrad .vecka + .plankol{flex-direction:row;flex-wrap:wrap;align-items:flex-start}
+  .planrad .vecka + .plankol .pruta{flex:1 1 340px}
 </style>
 </head>
 <body>

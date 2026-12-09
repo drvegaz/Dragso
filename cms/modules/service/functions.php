@@ -47,7 +47,9 @@ const SERVICE_DEFAULTS = [
   'ikoner' => [],               // hemskärmens ikoner: { "180": "/…png", "192": "/…png", "512": "/…png" }
   // Kartan (1.36): { bild: "assets/…jpg", fran: "karta", platser: { plats: {x, y} } }. null = ingen karta.
   'karta' => null,
-  'arbetsgang' => ['inkop' => true],   // inkop = knappen Begär inköp och fliken Inköp (false = finns inte)
+  // inkop = knappen Begär inköp och fliken Inköp (false = finns inte). attestgrans (2.4) = kronor som personalen får
+  // köpa för utan ledningens godkännande (0 = inget godkännande). tillbud (2.4) = tillbudsrapporten (false = finns inte).
+  'arbetsgang' => ['inkop' => true, 'attestgrans' => 0, 'tillbud' => true],
   'tidsmal' => SERVICE_TIDSMAL,        // minuter från anmälan till klart, per prioritet (1 = akut)
   // Besked till gästen med e-post (2.2): när personalen skriver Till gästen och när ärendet blir klart. epost = false
   // stänger av. svara_till = Reply-To (t.ex. receptionen). {fel}, {sak}, {plats}, {text}, {webbplats} byts ut.
@@ -504,4 +506,60 @@ function service_rutin_allt(int $id, string $datum): ?array {
   $v = service_db_rutin_version($k['version_id'] ?? $r['version_id']);
   return ['rutin' => $r, 'version' => $v ? ['id' => $v['id'], 'nr' => $v['nr']] : null, 'steg' => $v['steg'] ?? [], 'korning' => $k,
     'svar' => $k ? (object)service_db_svar($k['id']) : (object)[]];
+}
+
+// Veckan i Planering (2.4). $fran = en dag i veckan (tom = i dag); veckan börjar på måndagen. Per dag:
+//   rutiner: [{ id, namn, start, status }], status = klar | kontrollerad | pagar | missad | sen | ej (i dag, inte gjord än) | planerad
+//   in: ärenden som kom in den dagen, klara: ärenden som blev klara, uppdrag: återkommande uppdrag som kommer.
+// Tillbuden räknas för sig (tillbud: rapporterade den dagen).
+function service_vecka(string $fran, string $nu): array {
+  $idag = substr($nu, 0, 10);
+  $d = preg_match('/^\d{4}-\d{2}-\d{2}$/', $fran) ? new DateTimeImmutable($fran) : new DateTimeImmutable($idag);
+  $man = $d->modify('-' . ((int)$d->format('N') - 1) . ' days');
+  $datum = array_map(fn($i) => $man->modify("+$i days")->format('Y-m-d'), range(0, 6));
+  $till = $datum[6];
+  $dagar = [];
+  foreach ($datum as $x) $dagar[$x] = ['datum' => $x, 'rutiner' => [], 'in' => [], 'klara' => [], 'tillbud' => [], 'uppdrag' => []];
+
+  $korningar = [];
+  foreach (service_db_korningar($datum[0], $till) as $k) $korningar[$k['rutin_id']][$k['datum']] = $k;
+  foreach (service_db_rutiner() as $r) {
+    if (!$r['version_id']) continue;
+    $skapad = substr((string)($r['skapad'] ?? ''), 0, 10);
+    foreach ($datum as $x) {
+      $k = $korningar[$r['id']][$x] ?? null;
+      if (!$k && (!service_rutin_idag($r, $x) || ($skapad !== '' && $x < $skapad))) continue;
+      if ($k) $st = $k['status'] === 'pagar' && $x < $idag ? 'missad' : $k['status'];
+      elseif ($x < $idag) $st = 'missad';
+      elseif ($x > $idag) $st = 'planerad';
+      else $st = service_rutin_status($r, null, $nu)['sen'] ? 'sen' : 'ej';
+      if ($st === 'pagar' && $x === $idag && service_rutin_status($r, $k, $nu)['sen']) $st = 'sen';
+      $dagar[$x]['rutiner'][] = ['id' => $r['id'], 'namn' => $r['namn'], 'start' => $r['start'], 'status' => $st, 'korning' => $k['id'] ?? null];
+    }
+  }
+  foreach ($dagar as &$dag) usort($dag['rutiner'], fn($a, $b) => [$a['start'] ?: '99', $a['namn']] <=> [$b['start'] ?: '99', $b['namn']]);
+  unset($dag);
+
+  $t = service_db_t('arenden');
+  $a0 = service_db_tid($datum[0] . 'T00:00:00' . substr($nu, 19));
+  $a1 = service_db_tid($man->modify('+7 days')->format('Y-m-d') . 'T00:00:00' . substr($nu, 19));
+  $rader = service_db_rader("SELECT * FROM $t WHERE (skapad >= ? AND skapad < ?) OR (klar >= ? AND klar < ?) ORDER BY skapad", [$a0, $a1, $a0, $a1]);
+  foreach ($rader as $rad) {
+    $a = service_db_ut_arende($rad);
+    $kort = ['id' => $a['id'], 'typ' => $a['typ'], 'rubrik' => $a['rubrik'], 'plats' => $a['plats'], 'sak' => $a['sak'],
+      'problem' => $a['problem'], 'nummer' => $a['nummer'], 'status' => $a['status'], 'prio' => $a['prio']];
+    $s = substr($a['skapad'], 0, 10);
+    if (isset($dagar[$s])) $dagar[$s][$a['typ'] === 'tillbud' ? 'tillbud' : 'in'][] = $kort;
+    $k = substr($a['klar'], 0, 10);
+    if ($a['typ'] !== 'tillbud' && $a['klar'] !== '' && in_array($a['status'], SERVICE_STANGDA, true) && isset($dagar[$k])) $dagar[$k]['klara'][] = $kort;
+  }
+
+  foreach (service_db_regler() as $r) {
+    for ($k = $r['k'], $n = 0; $n < 40; $k++, $n++) {
+      $x = service_period_datum($r['start'], $r['upprepa'], $k);
+      if ($x > $till) break;
+      if ($x >= $datum[0] && $x >= $idag) $dagar[$x]['uppdrag'][] = ['id' => $r['id'], 'rubrik' => $r['rubrik'], 'plats' => $r['plats']];
+    }
+  }
+  return ['fran' => $datum[0], 'till' => $till, 'vecka' => (int)$man->format('W'), 'idag' => $idag, 'dagar' => array_values($dagar)];
 }

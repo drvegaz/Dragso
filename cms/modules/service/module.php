@@ -18,6 +18,13 @@ $service_karta_ut = function (): ?array {
   $k = service_karta();
   return $k ? ['bild' => $k['bild'], 'w' => $k['w'], 'h' => $k['h']] : null;
 };
+// Kartans platser med lägen (servicehusen m.fl.) till appens karta (2.4).
+$service_objekt_ut = function (): array {
+  $k = service_karta();
+  $ut = [];
+  foreach ($k['platser'] ?? [] as $namn => $p) $ut[] = ['namn' => (string)$namn, 'x' => $p['x'], 'y' => $p['y']];
+  return $ut;
+};
 
 return [
   'title' => 'Serviceappen',
@@ -40,7 +47,7 @@ return [
   'form_note' => fn(array $form, string $note): ?string => $note === 'service-kand' ? (string)service_settings()['kand'] : null,
 
   // Appens anrop (cms/api.php?action=service_…). Behörigheten är personalens kaka, inte CMS-inloggningen.
-  'public_api' => function (string $action) use ($service_ut, $service_karta_ut): void {
+  'public_api' => function (string $action) use ($service_ut, $service_karta_ut, $service_objekt_ut): void {
     if (!str_starts_with($action, 'service_')) return;
     service_formular_klar();
     $post = $_SERVER['REQUEST_METHOD'] === 'POST';
@@ -90,14 +97,50 @@ return [
     if ($action === 'service_lista') {
       service_sync();
       $alla = array_map($service_ut, service_db_arenden(['for' => $me['id'], 'klar_efter' => date('c', time() - SERVICE_SHOW_DONE_DAYS * 86400)]));
+      // Vad inköpet gäller (det senaste inköpet på ärendet), till fliken Inköp och ledningens beslut (2.4).
+      $ik = array_map(fn($a) => (int)$a['id'], array_filter($alla, fn($a) => $a['status'] === 'inkop'));
+      if ($ik) {
+        $txt = [];
+        foreach (service_db_rader('SELECT arende_id, text FROM ' . service_db_t('meddelanden') . " WHERE handelse = 'inkop' AND arende_id IN ("
+          . implode(', ', $ik) . ') ORDER BY id') as $r) $txt[(int)$r['arende_id']] = (string)$r['text'];
+        foreach ($alla as &$a) if (isset($txt[$a['id']])) $a['inkop_text'] = $txt[$a['id']];
+        unset($a);
+      }
       $oppna = array_values(array_filter($alla, fn($a) => in_array($a['status'], SERVICE_OPPNA, true)));
       $klara = array_values(array_filter($alla, fn($a) => !in_array($a['status'], SERVICE_OPPNA, true)));
       usort($oppna, 'service_ordning');
       usort($klara, fn($a, $b) => strcmp($b['klar'], $a['klar']));
       json_out(['me' => $me + ['rollNamn' => SERVICE_ROLLER[$me['roll']] ?? $me['roll']], 'ledning' => $ledning, 'namn' => $s['namn'],
         'personal' => array_map(fn($id, $n) => ['id' => (string)$id, 'namn' => $n], array_keys($personal), $personal),
-        'inkop' => !empty($s['arbetsgang']['inkop']), 'nu' => date('c'), 'arenden' => array_merge($oppna, $klara),
-        'val' => service_val(), 'karta' => $service_karta_ut(), 'rutiner' => service_rutiner_idag($me, date('c'))]);
+        'inkop' => !empty($s['arbetsgang']['inkop']), 'attestgrans' => (int)$s['arbetsgang']['attestgrans'],
+        'tillbud' => !empty($s['arbetsgang']['tillbud']), 'nu' => date('c'), 'arenden' => array_merge($oppna, $klara),
+        'val' => service_val(), 'karta' => $service_karta_ut(), 'objekt' => $service_objekt_ut(), 'rutiner' => service_rutiner_idag($me, date('c'))]);
+    }
+
+    // Chatten (2.4): ärendena med de senaste meddelandena från personalen eller till gästen, nyast först.
+    if ($action === 'service_chatt') {
+      $m = service_db_t('meddelanden');
+      $rader = service_db_rader("SELECT x.* FROM $m x JOIN (SELECT arende_id, MAX(id) AS mid FROM $m WHERE typ <> 'system' GROUP BY arende_id) y
+        ON x.id = y.mid ORDER BY x.id DESC LIMIT 60");
+      $ar = [];
+      foreach (service_db_arenden(['for' => $me['id'], 'statusar' => SERVICE_STATUSAR, 'ids' => array_map(fn($r) => (int)$r['arende_id'], $rader) ?: [0]]) as $a) $ar[$a['id']] = $a;
+      $ut = [];
+      foreach ($rader as $r) {
+        $a = $ar[(int)$r['arende_id']] ?? null;
+        if (!$a) continue;
+        $ut[] = ['id' => $a['id'], 'typ' => $a['typ'], 'rubrik' => $a['rubrik'], 'plats' => $a['plats'], 'sak' => $a['sak'], 'problem' => $a['problem'],
+          'nummer' => $a['nummer'], 'status' => $a['status'], 'olasta' => (int)($a['olasta'] ?? 0),
+          'senaste' => ['typ' => (string)$r['typ'], 'text' => mb_substr((string)$r['text'], 0, 140), 'namn' => (string)$r['avsandare_namn'],
+            'avsandare' => (string)($r['avsandare'] ?? ''), 'tid' => service_db_iso((string)$r['skapad'])]];
+      }
+      json_out(['chatt' => $ut, 'nu' => date('c')]);
+    }
+
+    // Veckan i Planering (2.4): per dag rutinerna (gjorda, missade eller planerade), ärendena som kom in och blev klara,
+    // och de återkommande uppdragen som kommer. fran = veckans måndag.
+    if ($action === 'service_vecka') {
+      if (!$ledning) throw new InvalidArgumentException('Det är ledningen som ser veckan.');
+      json_out(service_vecka((string)($_GET['fran'] ?? ''), date('c')));
     }
 
     // En rutin med stegen, dagens körning och svaren (korning = en viss körning, t.ex. gårdagens som inte blev klar).
@@ -175,8 +218,9 @@ return [
       if ($vad === 'inkop' && empty($s['arbetsgang']['inkop'])) throw new InvalidArgumentException('Inköp används inte här.');
       $f = $vad === 'klar' ? $foto() : null;
       try {
-        [$a] = service_db_andra($id, function (array $a) use ($vad, $me, $nu, $in, $ledning, $personal, $f, $id, $nyttFoto) {
-          [$a, $nya] = service_steg($a, $vad, $me, $nu, $in, $ledning, $personal);
+        $grans = (int)$s['arbetsgang']['attestgrans'];
+        [$a] = service_db_andra($id, function (array $a) use ($vad, $me, $nu, $in, $ledning, $personal, $f, $id, $nyttFoto, $grans) {
+          [$a, $nya] = service_steg($a, $vad, $me, $nu, $in, $ledning, $personal, $grans);
           if ($f && $nya) $nya[0]['bilagor'] = [$nyttFoto($id, $f)];
           return [$a, $nya];
         });
@@ -272,6 +316,18 @@ return [
     if ($action === 'service_ny') {
       $t = fn(string $k, int $max) => mb_substr(trim(preg_replace('/[\x00-\x09\x0B-\x1F\x7F]/u', '', (string)($in[$k] ?? ''))), 0, $max);
       $jag = !empty($in['jag']);
+      // Ett tillbud (2.4): vem som helst i personalen rapporterar, med ett foto om det finns.
+      if (($in['typ'] ?? 'fel') === 'tillbud') {
+        if (empty($s['arbetsgang']['tillbud'])) throw new InvalidArgumentException('Tillbudsrapporten används inte här.');
+        $u = service_tillbud_falt($in, $nu);
+        $f = $foto();
+        if ($f && form_image($f, $err) === null) throw new InvalidArgumentException($err ?: 'Fotot kunde inte sparas.');
+        $nyId = service_db_nytt_arende($u + ['typ' => 'tillbud', 'kalla' => 'personal', 'skapad_av' => $me['id'], 'skapad' => $nu, 'status' => 'ny'],
+          [['typ' => 'system', 'handelse' => 'skapat', 'text' => 'Tillbud rapporterat', 'avsandare' => $me['id'], 'avsandare_namn' => $me['namn']]]);
+        if ($f) service_db_meddela($nyId, ['typ' => 'intern', 'text' => '', 'avsandare' => $me['id'], 'avsandare_namn' => $me['namn'],
+          'skapad' => $nu, 'bilagor' => [$nyttFoto($nyId, $f)]]);
+        json_out(['ok' => true, 'id' => $nyId, 'hur' => 'ny']);
+      }
       if (($in['typ'] ?? 'fel') === 'uppdrag') {
         if (!$ledning) throw new InvalidArgumentException('Det är ledningen som skriver uppdrag.');
         $u = service_uppdrag_falt($in, $personal);
