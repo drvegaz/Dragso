@@ -846,6 +846,26 @@ html { scroll-behavior: smooth; }
 .fel-sprak { display: inline-flex; gap: 4px; margin: 4px 0 10px; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
 .fel-sprak button { border: 0; background: none; padding: 5px 12px; border-radius: 999px; font: inherit; font-size: 0.9rem; color: var(--ink); cursor: pointer; }
 .fel-sprak button[aria-pressed="true"] { background: var(--hav); color: #fff; }
+.felanmalan .fel-plats { background: var(--falu); border-color: var(--falu); color: var(--on-falu); padding: 18px 20px; }
+.felanmalan .fel-plats .eyebrow { color: inherit; opacity: .85; }
+.felanmalan .fel-plats b { font-family: var(--rubrik, inherit); font-size: 1.5rem; line-height: 1.2; }
+.felanmalan .fel-plats .link-btn { color: inherit; }
+.fel-dold { display: none !important; }
+.fel-dold-fil { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+.fel-rutor { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 4px; }
+.fel-rutor button { justify-self: stretch; width: 100%; min-height: 88px; padding: 10px 8px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--paper, #fff); color: var(--ink); font: inherit; font-size: 0.95rem; font-weight: 600; line-height: 1.25; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; cursor: pointer; }
+.fel-rutor button:hover { border-color: var(--hav); }
+.fel-rutor button svg { color: var(--hav); }
+.fel-rutor button[aria-pressed="true"] { border: 2px solid var(--hav); background: var(--hav-soft); color: var(--ink); }
+.fel-saknas { margin: 6px 0 0; color: var(--fel-ink); font-weight: 600; }
+.fel-foto { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 52px; padding: 8px 14px; border: 1.5px dashed var(--muted); border-radius: 12px; font-weight: 600; cursor: pointer; }
+.fel-foto:hover { border-color: var(--hav); color: var(--hav); }
+.fel-foto img { width: 56px; height: 56px; object-fit: cover; border-radius: 8px; }
+.felanmalan .cms-form button[type="submit"], .felanmalan .cms-form .btn-boka { width: 100%; min-height: 54px; font-size: 1.05rem; justify-content: center; }
+.fel-akut { margin: 4px 0 0; text-align: center; }
+.fel-akut a { color: var(--varning); font-weight: 700; text-decoration: none; }
+.fel-akut a:hover { text-decoration: underline; }
+@media (min-width: 700px) { .fel-rutor { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); } .felanmalan .cms-form button[type="submit"], .felanmalan .cms-form .btn-boka { width: auto; padding: 0 32px; } .fel-akut { text-align: left; } }
 
 /* Områdeskartan som egen sida: zonerna, rubriken och länkarna under kartan. */
 .karta-text { max-width: 70ch; color: var(--muted); }

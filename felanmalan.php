@@ -55,6 +55,7 @@ $title = $form['title'] ?? 'Felanmälan';
     <p class="fel-tips">Står du i ett servicehus? Skanna QR-koden på väggen, så fylls rätt servicehus i åt dig.</p>
     <?php endif; ?>
     <?= cms_form_html('felanmalan', $opt) ?>
+    <p class="fel-akut"><a href="<?= h(dr_tel((string)dr_get('contact.phone'))) ?>"><span>Akut? Ring receptionen</span> <span class="num"><?= dr_t('contact.phone') ?></span></a></p>
     <script type="application/json" id="felData"><?= json_encode([
       'utrustning' => (object)($dr_service['utrustning'] ?? []),
       'problem' => (object)($dr_service['problem'] ?? []),
@@ -130,6 +131,100 @@ $title = $form['title'] ?? 'Felanmälan';
       if (f && b) {
         f.hidden = true;
         b.addEventListener('click', () => { f.hidden = false; document.getElementById('felPlats').hidden = true; plats.focus(); });
+      }
+
+      // Stora rutor i stället för rullistorna Vad gäller det? och Vad har hänt? (skärm 4 i serviceappens design).
+      // Rullistorna finns kvar, dolda, och det är de som skickas in; rutorna visar deras val och sätter värdet.
+      const ikon = (d) => `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+      const IKONER = {
+        'Toalett': '<path d="M6 4h5v7H6zM4 11h16a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6zM9 17l-1 4h8l-1-4"/>',
+        'Urinoar': '<path d="M7 3h10v9a5 5 0 0 1-10 0zM12 17v4M9 21h6"/>',
+        'Dusch': '<path d="M5 21V8a4 4 0 0 1 8 0M10 8h6M12 12v1M15 12v1M18 12v1M12 16v1M15 16v1M18 16v1"/>',
+        'Familjedusch': '<path d="M5 21V8a4 4 0 0 1 8 0M10 8h6M12 12v1M15 12v1M18 12v1M12 16v1M15 16v1M18 16v1"/>',
+        'Handfat': '<path d="M3 11h18a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5zM12 11V5h4M10 16v5h4v-5"/>',
+        'Bastu': '<path d="M4 20h16M6 20V10l6-5 6 5v10M9 14c1-1 1-2 0-3M12 14c1-1 1-2 0-3M15 14c1-1 1-2 0-3"/>',
+        'Tvättmaskin': '<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="13" r="4.5"/><path d="M8 6.5h.01M11 6.5h3"/>',
+        'Torktumlare': '<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="13" r="4.5"/><path d="M10 12c1.2-1 2.8 1 4 0M8 6.5h.01"/>',
+        'Kök': '<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M16 3c-2 1-3 4-3 7h3v11"/>',
+        'Diskrum': '<path d="M3 10h18v3a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6zM8 10V6M12 10V4M16 10V6"/>',
+        'Diskmaskin': '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 8h16M8 13h8M8 17h8M8 5.5h.01"/>',
+        'Ugn': '<rect x="3" y="4" width="18" height="16" rx="2"/><rect x="6" y="10" width="12" height="7" rx="1"/><path d="M7 7h.01M11 7h.01M15 7h.01"/>',
+        'Latrin': '<path d="M8 3h8l-1 5H9zM6 8h12v10a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3zM10 13h4"/>',
+        'Kortläsare': '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h4"/>',
+        'El': '<path d="M13 2 5 13h6l-1 9 8-11h-6z"/>',
+        'Vatten eller avlopp': '<path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z"/>',
+        'Värme eller kyla': '<path d="M12 14V4a2 2 0 0 0-4 0v10a4 4 0 1 0 4 0zM16 6h4M16 10h4"/>',
+        'Wifi': '<path d="M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0M12 19h.01M2 8.5a15 15 0 0 1 20 0"/>',
+        'Annat': '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/>',
+        'Toalettpapper slut': '<circle cx="9" cy="9" r="5"/><circle cx="9" cy="9" r="1.5"/><path d="M14 9h6v11H9v-6"/>',
+        'Hushållspapper slut': '<circle cx="9" cy="9" r="5"/><circle cx="9" cy="9" r="1.5"/><path d="M14 9h6v11H9v-6"/>',
+        'Behöver städas': '<path d="M14 3 8 13M5 13h10l2 8H3zM8 17v4M12 17v4"/>',
+        'Inget varmvatten': '<path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11zM4 4l16 16"/>',
+        'Inget vatten': '<path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11zM4 4l16 16"/>',
+        'Munstycket är trasigt': '<path d="M5 21V8a4 4 0 0 1 8 0M10 8h6M13 13l5 5M18 13l-5 5"/>',
+        'Kortläsarens lampa är svart': '<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="16" cy="12" r="2" fill="currentColor"/><path d="M7 12h4"/>',
+        'Luckan går inte att öppna': '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+        'Fungerar inte': '<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>',
+        'Något är trasigt': '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>',
+      };
+      const rutor = (sel, vad) => {
+        const falt = sel.closest('.field');
+        const box = document.createElement('div');
+        box.className = 'fel-rutor';
+        box.setAttribute('role', 'group');
+        box.setAttribute('aria-labelledby', sel.id + '-rubrik');
+        const lbl = falt.querySelector('label[for="' + sel.id + '"]');
+        if (lbl) lbl.id = sel.id + '-rubrik';
+        const msg = document.createElement('p');
+        msg.className = 'fel-saknas';
+        msg.setAttribute('role', 'alert');
+        msg.hidden = true;
+        msg.textContent = vad;
+        sel.after(box, msg);
+        sel.classList.add('fel-dold');
+        const rita = () => {
+          box.innerHTML = [...sel.options].filter((o) => o.value).map((o) =>
+            `<button type="button" data-v="${o.value.replace(/"/g, '&quot;')}" aria-pressed="${o.value === sel.value}">${ikon(IKONER[o.value] || IKONER['Annat'])}<span>${o.value.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</span></button>`).join('');
+          if (sel.value) msg.hidden = true;
+        };
+        box.addEventListener('click', (e) => {
+          const k = e.target.closest('button[data-v]');
+          if (!k) return;
+          sel.value = k.dataset.v;
+          sel.dispatchEvent(new Event('change', { bubbles: true }));
+        });
+        sel.addEventListener('invalid', (e) => { e.preventDefault(); msg.hidden = false; felSprak.apply(); box.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+        return { rita, falt };
+      };
+      const rVad = rutor(vad, 'Välj vad det gäller.'), rProb = rutor(prob, 'Välj vad som har hänt.');
+      const ritaRutor = () => {
+        rVad.rita();
+        rProb.rita();
+        rProb.falt.hidden = !vad.value;   // Vad har hänt? visas när man har valt vad det gäller
+        felSprak.apply();
+      };
+      plats.addEventListener('change', ritaRutor);
+      vad.addEventListener('change', () => { ritaRutor(); if (vad.value) rProb.falt.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); });
+      prob.addEventListener('change', ritaRutor);
+      ritaRutor();
+
+      // Fotot: en streckad knapp med en liten förhandsbild i stället för webbläsarens filfält.
+      const bild = document.getElementById('f-felanmalan-bild');
+      if (bild) {
+        const knapp = document.createElement('label');
+        knapp.htmlFor = bild.id;
+        knapp.className = 'fel-foto';
+        knapp.innerHTML = '<img alt="" hidden><span>+ Lägg till foto</span>';
+        bild.classList.add('fel-dold-fil');
+        bild.after(knapp);
+        bild.addEventListener('change', () => {
+          const img = knapp.querySelector('img'), f = bild.files[0];
+          if (img.src) URL.revokeObjectURL(img.src);
+          img.hidden = !f;
+          if (f) img.src = URL.createObjectURL(f);
+          knapp.querySelector('span').textContent = f ? 'Byt foto' : '+ Lägg till foto';
+          felSprak.apply();
+        });
       }
     })();
     </script>

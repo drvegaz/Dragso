@@ -984,3 +984,9 @@ utför); vyn som listor Att göra / Ledning / Inköp / Klara (Arkiv) med sök. B
   till testsidan; schemats steg 2 byggdes i Strato-databasen utan fel. Frivilliga steg räknas i förloppet bara när de är ifyllda (Mattias). Exempelrutinen "Städning servicehus" (Centrala
   servicehuset FC1, varje dag, klar 10:00, kontrollsignering, 12 steg under Dam, Herr, Duschar, Till sist) inlagd på
   testsidan med ett engångsskript som tog bort sig självt. Committat och pushat (cms-core adfe8b6).
+- 2026-12-09: Serviceappen, skärm 4 Gästens felanmälan (bara Dragsö, ingen ny cms-core). `felanmalan.php` har stora rutor
+  med ikoner i stället för rullistorna Vad gäller det? (servicehusets utrustning) och Vad har hänt? (visas när man valt);
+  rullistorna finns kvar dolda och skickas in som förut. "Du står vid" i en blå ruta, "+ Lägg till foto" med förhandsbild,
+  stor Skicka och "Akut? Ring receptionen". Texterna på engelska och tyska i `includes/felanmalan-sprak.php`. Formulärets
+  innehåll på testsidan är inte ändrat. Besked till gästen när det är fixat (designens fält) är inte byggt: väntar på beslut.
+  Uppladdat till testsidan, inte committat.

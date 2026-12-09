@@ -63,6 +63,11 @@ $texter = [
   'Kortläsarens lampa är svart' => ['The card reader light is off', 'Die Lampe am Kartenleser ist aus'],
   'Luckan går inte att öppna' => ['The door will not open', 'Die Tür lässt sich nicht öffnen'],
   'Fungerar inte' => ['Does not work', 'Funktioniert nicht'], 'Något är trasigt' => ['Something is broken', 'Etwas ist kaputt'],
+  // Rutorna, fotot och akut (2026-12-09)
+  'Välj vad det gäller.' => ['Choose what it is about.', 'Wählen Sie, worum es geht.'],
+  'Välj vad som har hänt.' => ['Choose what has happened.', 'Wählen Sie, was passiert ist.'],
+  '+ Lägg till foto' => ['+ Add a photo', '+ Foto hinzufügen'], 'Byt foto' => ['Change photo', 'Foto ändern'],
+  'Akut? Ring receptionen' => ['Urgent? Call reception', 'Dringend? Rufen Sie die Rezeption an'],
 ];
 $out = ['en' => [], 'de' => []];
 foreach ($platser + $texter as $sv => [$en, $de]) { $out['en'][$sv] = $en; $out['de'][$sv] = $de; }
