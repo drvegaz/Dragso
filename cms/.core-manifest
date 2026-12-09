@@ -1,4 +1,4 @@
-# cms-core 2.4.6 – installerat 2026-12-09 21:55 av sync.php. Ändra inte för hand.
+# cms-core 2.5.0 – installerat 2026-12-09 22:45 av sync.php. Ändra inte för hand.
 .htaccess
 api.php
 app.php
@@ -43,6 +43,7 @@ modules/sidor/page.php
 modules/sok/functions.php
 modules/sok/module.php
 modules/sok/page.php
+modules/sprak/editor.php
 modules/sprak/instruktion.txt
 modules/sprak/lang.php
 modules/sprak/module.php

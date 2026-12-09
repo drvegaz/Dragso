@@ -532,14 +532,21 @@ function i18n_field_out(string $key, array $f, ?array $t, string $group): array 
       'sourceChanged' => $s['source'] !== $f['source'], 'memory' => !empty($s['memory'])] : null];
 }
 
+require_once __DIR__ . '/editor.php';
+
 return [
   'title' => 'Språk',
   'page' => __DIR__ . '/page.php',
   'after_save' => function (array $site): void { i18n_publish_all($site); },
+  // Redigeringsläget: huvudspråket och språken, för rutan med översättningar och redigering på översatta sidor (2.5).
+  'session' => fn() => ['i18n' => ['main' => i18n_main(), 'mainName' => I18N_LANGUAGES[i18n_main()],
+    'langs' => array_map(fn($l) => ['code' => $l['code'], 'name' => $l['name'], 'published' => !empty($l['published'])], i18n_languages())]],
   'api' => function (string $action): void {
     if (!str_starts_with($action, 'i18n_')) return;
 
     if ($action === 'i18n_overview') json_out(i18n_overview());
+
+    if ($action === 'i18n_editor_lang') json_out(i18n_editor_lang((string)($_GET['code'] ?? '')));
 
     if ($action === 'i18n_fields') {
       $code = (string)($_GET['code'] ?? '');
@@ -757,6 +764,19 @@ return [
         return ['field' => i18n_field_out($key, $f, $tr[$key] ?? null, ''), 'stats' => i18n_stats($fields, $tr), 'memory' => $memory];
       });
       json_out(['ok' => true] + $field);
+    }
+
+    // Redigeringsläget: översättningarna av ett fält vars text har ändrats på huvudspråket (2.5).
+    if ($action === 'i18n_editor_field') {
+      $texts = array_filter((array)($in['texts'] ?? []), 'is_string');
+      json_out(i18n_editor_field((string)($in['key'] ?? ''), (string)($in['old'] ?? ''), (string)($in['new'] ?? ''), $texts));
+    }
+
+    // Redigeringsläget: Publicera sparar översättningarna (efter huvudspråket).
+    if ($action === 'i18n_editor_save') {
+      $items = $in['items'] ?? null;
+      if (!is_array($items) || !array_is_list($items) || count($items) > 2000) throw new InvalidArgumentException('Felaktiga översättningar.');
+      json_out(['ok' => true] + with_site_lock(fn() => i18n_editor_save($items)));
     }
 
     // "Översätt aldrig" (skip: true) eller "Översätt ändå" (skip: false) för ett fält, på alla språk.

@@ -224,7 +224,10 @@ function draft_load(): ?array {
   if (!is_file(DRAFT_FILE)) return null;
   $raw = (string)file_get_contents(DRAFT_FILE);
   $d = json_decode($raw, true);
-  if (!is_array($d) || !is_array($d['changes'] ?? null) || !$d['changes']) return null;
+  if (!is_array($d) || !is_array($d['changes'] ?? null)) return null;
+  // translations (2.5): översättningar som redaktören har ändrat i redigeringsläget, [{ lang, key, old, text }].
+  $d['translations'] = is_array($d['translations'] ?? null) ? $d['translations'] : [];
+  if (!$d['changes'] && !$d['translations']) return null;
   return $d + ['version' => sha1($raw)];
 }
 

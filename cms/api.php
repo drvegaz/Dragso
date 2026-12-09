@@ -89,7 +89,7 @@ try {
   // Den publicerade versionen och utkastet (sparat men inte publicerat, 1.25), som redigeringsläget lägger ovanpå.
   if ($action === 'load') {
     $d = draft_load();
-    json_out(load_site() + ['draft' => $d ? ['changes' => $d['changes'], 'version' => $d['version'], 'user' => $d['user'] ?? '', 'at' => $d['at'] ?? ''] : null]);
+    json_out(load_site() + ['draft' => $d ? ['changes' => $d['changes'], 'translations' => $d['translations'], 'version' => $d['version'], 'user' => $d['user'] ?? '', 'at' => $d['at'] ?? ''] : null]);
   }
 
   if ($action === 'history') {
@@ -132,11 +132,18 @@ try {
         json_out(['error' => 'Någon annan har sparat ändringar sedan du öppnade sidan. Ladda om sidan; dina ändringar finns kvar i webbläsaren.', 'kind' => 'draft'], 409);
       $changes = $in['changes'] ?? null;
       if (!is_array($changes) || !array_is_list($changes)) throw new InvalidArgumentException('Felaktigt utkast');
-      if (!$changes) { @unlink(DRAFT_FILE); return ['draft' => null]; }
+      // Översättningar ändrade i redigeringsläget (2.5, modulen sprak). Sparas först vid Publicera.
+      $tr = $in['translations'] ?? [];
+      if (!is_array($tr) || !array_is_list($tr) || count($tr) > 2000) throw new InvalidArgumentException('Felaktigt utkast');
+      foreach ($tr as $t) if (!is_array($t) || !is_string($t['lang'] ?? null) || !preg_match('/^[a-z]{2}$/', $t['lang'])
+        || !is_string($t['key'] ?? null) || !preg_match('/^[\w\-@]+(\.[\w\-@]+)*$/', $t['key']) || !is_string($t['text'] ?? null)
+        || mb_strlen($t['text']) > 5000 || !(is_string($t['old'] ?? null) || ($t['old'] ?? null) === null) || count($t) > 4)
+        throw new InvalidArgumentException('Felaktig översättning i utkastet');
+      if (!$changes && !$tr) { @unlink(DRAFT_FILE); return ['draft' => null]; }
       [$site, $lost] = draft_apply($cur['site'], $changes);
       if ($lost) throw new InvalidArgumentException('Fältet ' . $lost[0] . ' har ändrats av någon annan. Ladda om sidan.');
       validate_change($cur['site'], $site);
-      $json = json_encode(['base' => $cur['version'], 'user' => current_user(), 'at' => date('c'), 'changes' => $changes],
+      $json = json_encode(['base' => $cur['version'], 'user' => current_user(), 'at' => date('c'), 'changes' => $changes, 'translations' => $tr],
         JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);
       if (strlen($json) > 8000000) throw new InvalidArgumentException('Utkastet är för stort. Publicera eller ångra något först.');
       atomic_write(DRAFT_FILE, $json);

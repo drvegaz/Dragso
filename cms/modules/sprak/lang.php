@@ -15,8 +15,8 @@
 //
 // Adresserna: webbplatsens .htaccess skickar /en/camping till camping.php?lang=en och /en/ till index.php?lang=en
 // (se README). Sidans namn är filnamnet utan .php, och index.php är startsidan.
-// Ett dolt eller okänt språk skickas vidare till samma sida på huvudspråket, och så gör redigeringsläget (?edit),
-// eftersom texterna alltid redigeras på huvudspråket.
+// Ett dolt eller okänt språk skickas vidare till samma sida på huvudspråket. Redigeringsläget (?edit) fungerar på alla
+// språk som är tillagda (2.5): på ett översatt språk ändras översättningarna, och sidan ritas med de publicerade.
 declare(strict_types=1);
 require_once __DIR__ . '/../../lib.php';
 
@@ -49,7 +49,11 @@ function cms_lang(): string {
   $main = cms_main_lang();
   $want = is_string($_GET['lang'] ?? null) ? $_GET['lang'] : '';
   if ($want === '' || $want === $main) return $lang = $main;
-  if (!in_array($want, array_column(cms_languages_all(), 'code'), true) || isset($_GET['edit'])) {
+  $known = in_array($want, array_column(cms_languages_all(), 'code'), true);
+  // Redigeringsläget på ett översatt språk (2.5): också språk som inte visas än, för den som är inloggad.
+  if (!$known && isset($_GET['edit']) && cms_edit_user() !== null)
+    $known = in_array($want, array_column(json_decode((string)@file_get_contents(STORAGE_DIR . '/i18n/languages.json'), true) ?: [], 'code'), true);
+  if (!$known) {
     $q = $_GET;
     unset($q['lang']);
     header('Location: ' . cms_url(cms_page(), $main) . ($q ? '?' . http_build_query($q) : ''), true, 302);

@@ -1061,3 +1061,12 @@ utför); vyn som listor Att göra / Ledning / Inköp / Klara (Arkiv) med sök. B
   redigeringen), provat i en kopia med Playwright (gamla editorn återskapade felet, nya sparar rätt). Bara den texten var
   drabbad (alla 138 sidor i sitemap genomsökta); rättad i data/site.json och site.js på dragso.se (hämtad, ändrad med PHP,
   kontrollerad oförändrad). Uppladdat till testsidan och dragso.se. Säkerhetskopior: one.coms Backup & Restore (Fas 6 steg 8).
+- 2026-12-09 kväll: **cms-core 2.5.0: översättningarna i redigeringsläget** (Mattias förslag, skissen
+  https://claude.ai/artifact/C88JDDKnjigToX12pEY8Bw godkänd). Ändras en översatt text på svenska kommer en ruta med
+  engelska och tyska när man lämnar fältet (*Ändra på alla språk* / *Senare*). Bara siffror ändrade (pris, tid, år) byts
+  direkt på alla språk med en notis (*Visa språken* / *Bara svenska*); Ångra tar dem också. Redigering direkt på
+  `/en/…?edit` och `/de/…?edit` (*Den här sidan på* i sidväljaren), streckad ram = inte översatt. Översättningarna ligger i
+  utkastet och sparas vid Publicera. Provat i en kopia med Playwright (dator och mobil): sifferbyte, rutan, Publicera
+  (en.json/de.json och site.en.json rätt, källtexten = den publicerade), Ångra, /en/ med bildklick och Publicera.
+  Ångra tar också översättningarna från rutan, och rutan stängs om den svenska ändringen ångras. Uppladdat till testsidan
+  och dragso.se (Mattias ja). Ändrade översättningar visar den gamla texten tills de uppdateras (Mattias: behåll).

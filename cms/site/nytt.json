@@ -1,5 +1,14 @@
 [
   {
+    "version": "2.5.0",
+    "date": "9 december 2026",
+    "items": [
+      "<strong>Ändra texten på alla språk:</strong> när du ändrar en text som är översatt kommer en ruta upp med texten på de andra språken, så att du kan ändra dem också.",
+      "<strong>Bara en siffra ändrad</strong> (pris, tid, år): den byts på alla språk direkt, med knapparna <em>Visa språken</em> och <em>Bara svenska</em>.",
+      "<strong>Redigera på engelska eller tyska:</strong> välj <em>Den här sidan på</em> i sidväljaren och klicka på en text. Streckad ram = inte översatt än."
+    ]
+  },
+  {
     "version": "2.4.6",
     "date": "9 december 2026",
     "items": [

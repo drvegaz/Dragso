@@ -298,7 +298,7 @@ function sok_replace(string $q, array $o, string $repl, array $paths, bool $also
     [$newSite, $lost] = draft_apply($cur['site'], $all);
     if ($lost) throw new InvalidArgumentException('Fältet ' . $lost[0] . ' har ändrats av någon annan. Sök igen.');
     validate_change($cur['site'], $newSite);
-    $json = json_encode(['base' => $cur['version'], 'user' => current_user(), 'at' => date('c'), 'changes' => $all],
+    $json = json_encode(['base' => $cur['version'], 'user' => current_user(), 'at' => date('c'), 'changes' => $all, 'translations' => $d['translations'] ?? []],
       JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);
     if (strlen($json) > 8000000) throw new InvalidArgumentException('Utkastet blir för stort. Publicera först.');
     atomic_write(DRAFT_FILE, $json);
@@ -325,8 +325,8 @@ function sok_undo(array $u): void {
     if (!$d || $d['version'] !== ($u['draft'] ?? '') || !is_int($u['n'] ?? null) || $u['n'] < 1 || $u['n'] > count($d['changes']))
       throw new InvalidArgumentException('Utkastet har ändrats sedan dess, så ersättningen kan inte ångras här. Använd Ångra i redigeringsläget.');
     $left = array_slice($d['changes'], 0, -$u['n']);
-    if (!$left) @unlink(DRAFT_FILE);
-    else atomic_write(DRAFT_FILE, json_encode(['base' => $d['base'], 'user' => current_user(), 'at' => date('c'), 'changes' => $left],
+    if (!$left && !$d['translations']) @unlink(DRAFT_FILE);
+    else atomic_write(DRAFT_FILE, json_encode(['base' => $d['base'], 'user' => current_user(), 'at' => date('c'), 'changes' => $left, 'translations' => $d['translations']],
       JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR));
     $pending = array_values(array_filter(sok_pending_load(), fn($p) => ($p['batch'] ?? '') !== ($u['batch'] ?? '')));
     if ($pending) atomic_write(SOK_PENDING, json_encode($pending, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));

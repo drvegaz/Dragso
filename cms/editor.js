@@ -19,7 +19,9 @@
   // Sidfilen för den här adressen ('pages' i config.php), även när webbplatsen visar sidor utan .php (/rum → rum.php)
   // eller med / på slutet. Startsidan (/) blir index.php eller index.html om den finns i listan.
   const thisFile = () => {
-    const name = decodeURIComponent(location.pathname.replace(/\/+$/, '').split('/').pop());
+    let p = location.pathname.replace(/\/+$/, '');
+    if (trMode && p.endsWith('/' + trMode.code)) p = p.slice(0, -trMode.code.length - 1) + '/';   // /en/ = startsidan
+    const name = decodeURIComponent(p.split('/').pop());
     const files = Object.keys(session.pages || {});
     if (!files.length || files.includes(name)) return name;
     if (name === '') return ['index.php', 'index.html'].find(f => files.includes(f)) || name;
@@ -56,6 +58,8 @@
   // ---- Ändringar, ångra, utkast ----
   function change(path, old, val) {
     if (old === val) return;
+    // På en översatt sida (2.5) är window.SITE språket ovanpå huvudspråket; där ändras bara översättningar (commitTr).
+    if (trMode) return toast('Det här ändras på svenska.', true);
     set(path, val);
     // Kopior: en lista (t.ex. avsnitten) ändras annars i ångra-listan när en text i den ändras efteråt.
     const cp = (v) => v !== null && typeof v === 'object' ? JSON.parse(JSON.stringify(v)) : v;
@@ -95,10 +99,19 @@
     saveDraft();
     rerender();
     updateBar();
+    lastFollow = trFollowUndo();
     if (reload) saveAndReload('Ångrat');
   }
 
   function undoLast() {
+    // På en översatt sida ångras översättningarna, en i taget (2.5).
+    if (trMode) {
+      const x = trStack.pop();
+      if (!x) return;
+      trRestore(x.id, x.prev);
+      trChanged();
+      return toast('Ångrade senaste ändringen');
+    }
     const u = undo.pop();
     if (!u) return;
     set(u.path, u.old);
@@ -107,17 +120,18 @@
     saveDraft();
     rerender();
     updateBar();
+    const also = trFollowUndo();
     if (blockStructure(u.path)) return saveAndReload('Ångrade senaste ändringen');
-    toast('Ångrade senaste ändringen');
+    toast('Ångrade senaste ändringen' + (also.length ? ', också på ' + also.join(' och ') : '') + '.');
   }
 
-  const sig = () => JSON.stringify(pending());
+  const sig = () => JSON.stringify(trEdits.size ? [pending(), trSend()] : pending());
   const dirty = () => sig() !== savedSig;
 
   // Ändringar som inte är sparade på servern ligger också i webbläsaren (localStorage), om fliken stängs.
   function saveDraft() {
     try {
-      if (dirty()) localStorage.setItem(DRAFT_KEY, JSON.stringify({ base: version, draft: draftVer, undo }));
+      if (dirty()) localStorage.setItem(DRAFT_KEY, JSON.stringify({ base: version, draft: draftVer, undo, tr: trList().map(({ lang, key, old, val, path }) => ({ lang, key, old, val, path })) }));
       else localStorage.removeItem(DRAFT_KEY);
     } catch (e) { /* privat läge e.d. – utkast är bara en bekvämlighet */ }
   }
@@ -146,15 +160,21 @@
     undo = [];
     draftVer = d.draft ? d.draft.version : null;
     const lost = d.draft ? replay(d.draft.changes) : [];
+    // Översättningarna i utkastet (2.5).
+    trEdits = new Map(((d.draft && d.draft.translations) || []).map(t => [t.lang + '|' + t.key, { lang: t.lang, key: t.key, old: t.old, val: t.text }]));
+    trStack = [];
+    if (trMode) { svSite = window.SITE; window.SITE = trOverlay(); }
     savedSig = sig();
     return lost;
   }
 
   // Hämta det senaste från servern (någon annan har publicerat eller sparat) och lägg mina ändringar ovanpå.
   async function refresh() {
-    const mine = undo.slice();
+    const mine = undo.slice(), mineTr = [...trEdits];
     applyLoad(await api('load'));
-    const lost = replay(mine);
+    const lost = onSv(() => replay(mine));
+    for (const [id, t] of mineTr) trEdits.set(id, t);
+    if (trMode) window.SITE = trOverlay();
     saveDraft();
     rerender();
     updateBar();
@@ -167,7 +187,7 @@
   async function saveServer(quiet) {
     if (editing) finishInline(true);
     // Hela ångra-listan, i ordning, så att Ångra fungerar steg för steg också efter att sidan laddats om.
-    const send = () => api('draft_save', { base: version, draft: draftVer, changes: pending().length ? undo.map(({ path, old, val }) => ({ path, old, val })) : [] });
+    const send = () => api('draft_save', { base: version, draft: draftVer, changes: pending().length ? undo.map(({ path, old, val }) => ({ path, old, val })) : [], translations: trSend() });
     let r;
     try { r = await send(); }
     catch (e) {
@@ -180,7 +200,7 @@
     savedSig = sig();
     saveDraft();
     updateBar();
-    if (!quiet) toast(pending().length ? 'Sparat. Besökarna ser ändringarna först när du publicerar.' : 'Sparat.');
+    if (!quiet) toast(pending().length || trEdits.size ? 'Sparat. Besökarna ser ändringarna först när du publicerar.' : 'Sparat.');
   }
   async function saveClick() {
     if (saving) return;
@@ -211,19 +231,25 @@
   function restoreDraft() {
     let d = null;
     try { d = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null'); } catch (e) { return; }
-    if (!d || !d.undo || !d.undo.length) return;
+    if (!d) return;
+    const svUndo = !trMode && Array.isArray(d.undo) ? d.undo : [];
+    // Översättningar (2.5) som inte redan ligger i utkastet på servern.
+    const trAdds = (Array.isArray(d.tr) ? d.tr : []).filter(t => t && typeof t.val === 'string' && (trEdits.get(t.lang + '|' + t.key) || {}).val !== t.val);
+    if (!svUndo.length && !trAdds.length) return;
     const drop = () => { try { localStorage.removeItem(DRAFT_KEY); } catch (e) {} };
     // Prova på en kopia: ger de något som inte redan finns (sparat på servern eller publicerat)?
     const site0 = window.SITE, undo0 = undo;
     window.SITE = JSON.parse(JSON.stringify(site0));
     undo = undo0.slice();
-    replay(d.undo);
-    const adds = JSON.stringify(window.SITE) !== JSON.stringify(site0);
+    replay(svUndo);
+    const adds = JSON.stringify(window.SITE) !== JSON.stringify(site0) || trAdds.length > 0;
     window.SITE = site0;
     undo = undo0;
     if (!adds) { drop(); return; }
     if (!confirm('Du har ändringar sedan förra gången som inte är sparade. Vill du fortsätta med dem?\n\n(Avbryt slänger dem.)')) { drop(); return; }
-    const lost = replay(d.undo);
+    const lost = replay(svUndo);
+    for (const t of trAdds) trEdits.set(t.lang + '|' + t.key, { lang: t.lang, key: t.key, old: t.old ?? null, val: t.val, path: t.path });
+    if (trMode) window.SITE = trOverlay();
     saveDraft();
     rerender();
     updateBar();
@@ -306,6 +332,7 @@
   }
 
   function commitValue(path, text, isNum) {
+    if (trMode) return commitTr(path, text);
     const old = get(path);
     if (isNum) {
       const n = parseInt(text.replace(/[^\d]/g, ''), 10);
@@ -314,6 +341,237 @@
     }
     if (!text) return toast('Texten kan inte vara tom – ändringen ångrades.', true);
     change(path, old, text);
+    if (typeof old === 'string' && old !== text && session.i18n && session.i18n.langs.length) offerTranslations(path, old, text);
+  }
+
+  // ---- Översättningar från redigeringsläget (2.5, modulen sprak) ----
+  // trEdits: översättningar som har ändrats men inte publicerats, 'språk|nyckel' → { lang, key, old, val, path?, prev?, via? }.
+  // old = den sparade översättningen när ändringen började (null = ingen). via = { path, val }: följde med en ändring på
+  // huvudspråket (ångras den, ångras översättningen också). De ligger i utkastet (draft_save, translations) och sparas vid
+  // Publicera (i18n_editor_save), efter huvudspråket.
+  // trMode: redigeringsläget på en översatt sida (/en/boende?edit). window.SITE är då huvudspråket med språkets
+  // översättningar ovanpå (det sidan visar), svSite det riktiga huvudspråket, som publiceras.
+  let trEdits = new Map(), trStack = [], trMode = null, svSite = null;
+  const trList = () => [...trEdits.values()].filter(t => t.val !== t.old);
+  const trSend = () => trList().map(({ lang, key, old, val }) => ({ lang, key, old: old ?? null, text: val }));
+  const langName = (code) => ((session.i18n && session.i18n.langs.find(l => l.code === code)) || {}).name || code;
+
+  // Nyckeln i översättningarna: sökvägen, men poster i listor som har ett id skrivs @id (samma som i18n_fields).
+  function i18nKey(path) {
+    let o = svSite || window.SITE;
+    return parse(path).map(k => {
+      const v = o == null ? undefined : o[k];
+      const seg = Array.isArray(o) && v && typeof v === 'object' && typeof v.id === 'string' && /^[\w-]{1,40}$/.test(v.id) ? '@' + v.id : k;
+      o = v;
+      return seg;
+    }).join('.');
+  }
+  // Tillbaka till en sökväg i window.SITE (null om posten inte finns längre).
+  function keyPath(key) {
+    let o = svSite || window.SITE;
+    const out = [];
+    for (const s of key.split('.')) {
+      if (o == null) return null;
+      let k = /^\d+$/.test(s) ? +s : s;
+      if (s[0] === '@' && Array.isArray(o)) { k = o.findIndex(x => x && x.id === s.slice(1)); if (k < 0) return null; }
+      out.push(k);
+      o = o[k];
+    }
+    return typeof o === 'string' ? out.join('.') : null;
+  }
+
+  function setTr(lang, key, saved, val, path, via) {
+    const id = lang + '|' + key;
+    const cur = trEdits.get(id);
+    trStack.push({ id, prev: cur || null });
+    const old = cur ? cur.old : saved;
+    if (val === old) trEdits.delete(id);
+    else trEdits.set(id, { lang, key, old, val, path: path || (cur && cur.path), via });
+    trChanged();
+  }
+  function trRestore(id, prev) {
+    if (prev) trEdits.set(id, prev); else trEdits.delete(id);
+  }
+  function trChanged() {
+    saveDraft();
+    if (trMode) { window.SITE = trOverlay(); rerender(); }
+    updateBar();
+  }
+  // Ångrades en ändring på huvudspråket tas översättningarna som följde med den tillbaka.
+  // Svar: språken som ångrades. Är rutan med översättningarna öppen för en ändring som nu är ångrad stängs den.
+  let lastFollow = [];
+  function trFollowUndo() {
+    const names = [];
+    const gone = (via) => { let v; try { v = get(via.path); } catch (e) { v = undefined; } return v !== via.val; };
+    if (pop && pop.trVia && gone(pop.trVia)) closePop();
+    for (const [id, t] of [...trEdits]) {
+      if (t.via && gone(t.via)) { trRestore(id, t.prev || null); names.push(langName(t.lang)); }
+    }
+    if (names.length) trChanged();
+    return [...new Set(names)];
+  }
+
+  // Texten på huvudspråket har ändrats: finns den översatt? Har bara siffror bytts (pris, tid, år) och går att byta
+  // på alla språk byts de direkt, med en notis. Annars kommer rutan med språken upp.
+  async function offerTranslations(path, old, val) {
+    const key = i18nKey(path);
+    const texts = {};
+    for (const t of trEdits.values()) if (t.key === key) texts[t.lang] = t.val;
+    let d;
+    try { d = await api('i18n_editor_field', { key, old, new: val, texts }); } catch (e) { return; }
+    if (!d.langs.length || get(path) !== val) return;
+    d.val = val;
+    if (d.pure && !d.pairs.length && !d.unsure.length) return;   // bara skrivsättet (1 500 → 1500)
+    const before = d.langs.map(l => [l.code + '|' + key, trEdits.get(l.code + '|' + key) || null]);
+    const undoAll = () => { for (const [id, prev] of before) trRestore(id, prev); trChanged(); };
+    if (d.pure && d.langs.every(l => l.auto && !l.missing.length)) {
+      for (const l of d.langs) {
+        const prev = trEdits.get(l.code + '|' + key) || null;
+        setTr(l.code, key, l.saved, l.auto, path, { path, val });
+        const t = trEdits.get(l.code + '|' + key);
+        if (t) t.prev = prev;
+      }
+      const nums = d.pairs.map(p => p[0] + ' → ' + p[1]).join(', ');
+      toast(`${nums} är ändrat också på ${d.langs.map(l => l.name).join(' och ')}.`, false, '', [
+        ['Visa språken', () => trPanel(path, d, undoAll)],
+        ['Bara svenska', () => { undoAll(); toast('Bara den svenska texten ändrades.'); }]]);
+      return;
+    }
+    // Håller redaktören på med något annat (har börjat skriva i en annan text) visas en notis i stället för rutan.
+    if (editing || pop) { toast('Texten finns på fler språk.', false, '', [['Ändra dem också', () => trPanel(path, d, undoAll)]]); return; }
+    trPanel(path, d, undoAll);
+  }
+
+  function trPanel(path, d, undoAll) {
+    // Ändringen på svenska kan ha ångrats sedan notisen visades.
+    if (get(path) !== d.val) return toast('Den svenska ändringen är ångrad, så det finns inget att översätta.', true);
+    const anchor = findField(path) || bar;
+    const rows = d.langs.map(l => {
+      const cur = trEdits.get(l.code + '|' + d.key);
+      const value = cur ? cur.val : (l.auto || l.text);
+      const notes = [];
+      if (l.auto && !l.missing.length) notes.push('Siffrorna är bytta automatiskt' + (d.pure ? '.' : ' – kontrollera resten av texten.'));
+      if (l.missing.length) notes.push('Hittade inte ' + l.missing.join(', ') + ' i översättningen – ändra själv.');
+      if (!d.pure && !l.auto) notes.push('Mer än siffror har ändrats på svenska – skriv om översättningen.');
+      if (l.stale) notes.push('Översättningen var redan äldre än den svenska texten.');
+      if (!l.published) notes.push('Språket visas inte på webbplatsen än.');
+      return `<div class="cms-tr" data-lang="${escapeHtml(l.code)}">
+        <label class="cms-l">${escapeHtml(l.name)}</label>
+        <textarea class="cms-in" rows="${value.length > 90 || value.includes('\n') ? 4 : 2}"></textarea>
+        ${notes.length ? `<p class="cms-hint">${notes.map(escapeHtml).join(' ')}</p>` : ''}
+      </div>`;
+    }).join('');
+    const box = openPop(anchor, `<label class="cms-l">Samma text på andra språk</label>
+      <p class="cms-hint" style="margin-top:0">Ändra översättningarna också, så att de säger samma sak. De publiceras tillsammans med den svenska texten.</p>
+      ${rows}
+      <div class="cms-row"><button class="cms-btn" data-x="later" title="Översättningarna visas som ändrade under Språk tills någon har sett över dem.">Senare</button><button class="cms-btn cms-pri" data-x="ok">Ändra på alla språk</button></div>`, 460);
+    pop.trVia = { path, val: d.val };
+    const tas = [...box.querySelectorAll('textarea')];
+    let typed = false;
+    tas.forEach((ta, i) => {
+      const l = d.langs[i];
+      const cur = trEdits.get(l.code + '|' + d.key);
+      ta.value = cur ? cur.val : (l.auto || l.text);
+      ta.addEventListener('input', () => { typed = true; });
+      ta.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); ok(); } });
+    });
+    const first = tas.find((ta, i) => !d.langs[i].auto || d.langs[i].missing.length) || tas[0];
+    first.focus();
+    const later = () => { closePop(); undoAll(); toast('Bara den svenska texten ändrades. Översättningarna kan ses över under Språk.'); };
+    function ok() {
+      if (get(path) !== d.val) { closePop(); return toast('Den svenska ändringen är ångrad, så översättningarna ändrades inte.', true); }
+      const multi = d.langs.map((l, i) => clean(tas[i].value, l.text.includes('\n') || tas[i].value.includes('\n')));
+      const empty = multi.findIndex(t => !t);
+      if (empty >= 0) { tas[empty].focus(); return toast('Översättningen kan inte vara tom.', true); }
+      closePop();
+      d.langs.forEach((l, i) => {
+        const cur = trEdits.get(l.code + '|' + d.key);
+        // via: ångras den svenska ändringen ångras översättningen också (prev = som det var före rutan).
+        if ((cur ? cur.val : l.saved) === multi[i]) return;
+        const prev = cur && cur.via && cur.via.val === d.val ? cur.prev || null : cur || null;
+        setTr(l.code, d.key, l.saved, multi[i], path, { path, val: d.val });
+        const t = trEdits.get(l.code + '|' + d.key);
+        if (t) t.prev = prev;
+      });
+      toast('Ändrat på ' + d.langs.map(l => l.name).join(' och ') + '. Publicera när du är klar.');
+    }
+    box.querySelector('[data-x=ok]').onclick = ok;
+    box.querySelector('[data-x=later]').onclick = later;
+    // Klick utanför stänger inte rutan när man har börjat skriva, så att inget försvinner av misstag.
+    pop.onClose = pop.onCancel = () => {
+      if (!typed) { closePop(); return; }
+      box.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'translateX(0)' }], 220);
+    };
+  }
+
+  // ---- Redigering på en översatt sida (2.5) ----
+  // Kör fn med window.SITE = huvudspråket (t.ex. för att lägga utkastets ändringar ovanpå), sedan tillbaka till sidans språk.
+  function onSv(fn) {
+    if (!trMode) return fn();
+    const o = window.SITE;
+    window.SITE = svSite;
+    try { return fn(); } finally { svSite = window.SITE; window.SITE = o; }
+  }
+  function trOverlay() {
+    const s = clone(svSite);
+    const put = (key, text) => {
+      const p = keyPath(key);
+      if (!p) return;
+      const ks = parse(p), last = ks.pop();
+      ks.reduce((o, k) => o[k], s)[last] = text;
+    };
+    for (const [k, f] of Object.entries(trMode.fields)) if (f.text != null) put(k, f.text);
+    for (const t of trEdits.values()) if (t.lang === trMode.code && trMode.fields[t.key]) put(t.key, t.val);
+    return s;
+  }
+  // Fält på sidan som inte är översatta (visar huvudspråket) får en streckad ram.
+  function trMark() {
+    if (!trMode) return;
+    document.querySelectorAll('[data-cms]').forEach(el => {
+      let key;
+      try { key = i18nKey(el.dataset.cms); } catch (e) { return; }
+      const f = trMode.fields[key];
+      const missing = !!f && f.text == null && !trEdits.has(trMode.code + '|' + key);
+      el.classList.toggle('cms-tr-missing', missing);
+      if (missing) el.title = 'Inte översatt än – visar svenska. Klicka för att översätta.';
+      else if (el.title.startsWith('Inte översatt än')) el.removeAttribute('title');
+    });
+  }
+  function commitTr(path, text) {
+    const key = i18nKey(path);
+    const f = trMode.fields[key];
+    if (!f) return;
+    if (!text) return toast('Texten kan inte vara tom – ändringen ångrades.', true);
+    if (text === get(path)) return;
+    setTr(trMode.code, key, f.text, text, path);
+  }
+  // Klick på något som inte är en översättningsbar text på en översatt sida. Svar: true = klicket är hanterat.
+  function trClick(e) {
+    const txt = e.target.closest('[data-cms]');
+    const key = txt && isText(txt.dataset.cms) && typeof get(txt.dataset.cms) === 'string' ? i18nKey(txt.dataset.cms) : null;
+    if (key && trMode.fields[key]) return false;
+    const thing = txt || e.target.closest('[data-cms-img], [data-cms-page-btn], [data-cms-gallery-btn], [data-cms-addlink], [data-cms-blocks], [data-cms-block]');
+    if (!thing) return false;
+    e.preventDefault();
+    e.stopPropagation();
+    toast(key && trMode.skipped.has(key) ? 'Den här texten är likadan på alla språk. Ändra den på svenska.'
+      : 'Här ändras bara texterna på ' + trMode.name + '. Bilder, länkar, siffror och avsnitt ändras på svenska.');
+    return true;
+  }
+  // Adressen till en sida på samma språk som den här (sidfilen boende.php → /en/boende).
+  function trPageUrl(file, code) {
+    const name = file.replace(/\.(php|html)$/, '');
+    return url((code ? code + '/' : '') + (name === 'index' ? '' : name) + '?edit');
+  }
+  // Sidans språk (<html lang>), om det är huvudspråket eller ett tillagt språk; annars ''.
+  function pageLang() {
+    const l = (document.documentElement.lang || '').slice(0, 2).toLowerCase();
+    const i = session.i18n;
+    return l && i && (l === i.main || i.langs.some(x => x.code === l)) ? l : '';
+  }
+  async function startTrMode(code) {
+    const d = await api('i18n_editor_lang&code=' + encodeURIComponent(code));
+    trMode = { code, name: d.name, published: d.published, fields: d.fields, skipped: new Set(d.skipped) };
   }
 
   // ---- Popover för text i knappar (där inline-redigering fungerar dåligt) ----
@@ -1750,7 +2008,8 @@
       for (const k of Object.keys(inputs)) {
         const v = clean(inputs[k].value);
         if (!v) { toast((k === 'title' ? 'Titeln' : 'Beskrivningen') + ' kan inte vara tom – den ändrades inte.', true); continue; }
-        change(fields[k].dataset.cms, get(fields[k].dataset.cms), v);
+        if (trMode) commitTr(fields[k].dataset.cms, v);
+        else change(fields[k].dataset.cms, get(fields[k].dataset.cms), v);
       }
     };
     box.querySelector('[data-x=ok]').onclick = () => done(true);
@@ -1892,7 +2151,7 @@
       if (a) { e.preventDefault(); e.stopPropagation(); followLink(a); }
       return;
     }
-    if (blockClick(e)) return;
+    if (!trMode && blockClick(e)) return;
     // Ett område som en modul äger (data-cms-module="oppettider"), t.ex. öppettiderna: texterna ändras inte här utan på
     // modulens sida, så att de blir rätt överallt. Klick visar var (1.23).
     const mod = e.target.closest('[data-cms-module]');
@@ -1903,6 +2162,8 @@
       moduleInfo(mod);
       return;
     }
+    // På en översatt sida går bara texterna att ändra (2.5).
+    if (trMode && trClick(e)) { if (editing) finishInline(true); return; }
     const pb = e.target.closest('[data-cms-page-btn]');
     if (pb) {
       e.preventDefault();
@@ -1929,7 +2190,7 @@
       return;
     }
     const txt = e.target.closest('[data-cms]');
-    const link = txt && linkLabel(txt.dataset.cms);
+    const link = txt && !trMode && linkLabel(txt.dataset.cms);
     if (link) {
       e.preventDefault();
       e.stopPropagation();
@@ -1969,6 +2230,7 @@
     bar.className = 'cms-bar';
     bar.innerHTML = `
       <span class="cms-dot"></span><strong>Redigeringsläge</strong>
+      ${trMode ? `<span class="cms-trbar" title="Här ändras texterna på ${escapeHtml(trMode.name)}. Allt annat ändras på svenska.">${escapeHtml(trMode.name)}${trMode.published ? '' : ' (visas inte än)'}</span>` : ''}
       <select class="cms-sel" aria-label="Gå till sida"></select>
       <button type="button" class="cms-count" title="Visa ändringarna som inte är publicerade"></button>
       <button class="cms-btn" data-x="undo" title="Ångra (Ctrl+Z)">Ångra</button>
@@ -1981,7 +2243,7 @@
       <button class="cms-btn cms-ghost" data-x="logout" title="Inloggad som ${escapeHtml(user)}">Logga ut</button>
       <button class="cms-news" data-x="news" hidden></button>
       <a class="cms-help-link" href="${escapeHtml(url(session.help))}" target="_blank" rel="noopener">Hjälp</a>
-      <span class="cms-help">Klicka på en text, bild eller länk för att ändra den. Alt+klick följer länkar och knappar.</span>`;
+      <span class="cms-help">${trMode ? `Klicka på en text för att ändra den på ${escapeHtml(trMode.name)}. Streckad ram = inte översatt än.` : "Klicka på en text, bild eller länk för att ändra den."} Alt+klick följer länkar och knappar.</span>`;
     document.body.appendChild(bar);
 
     const sel = bar.querySelector('select');
@@ -1991,7 +2253,11 @@
       sel.innerHTML = '<optgroup label="Sidor">' + files
         .map(f => `<option value="${escapeHtml(f)}">${escapeHtml(session.pages[f])}</option>`).join('') + '</optgroup>' +
         (session.menu.length ? '<optgroup label="Mer">' + session.menu
-          .map(m => `<option value="${escapeHtml(m.href)}">${escapeHtml(m.label)}</option>`).join('') + '</optgroup>' : '');
+          .map(m => `<option value="${escapeHtml(m.href)}">${escapeHtml(m.label)}</option>`).join('') + '</optgroup>' : '') +
+        // Samma sida på ett annat språk, för att ändra översättningarna där (2.5). Bara på sidor som vet sitt språk (<html lang>).
+        (session.i18n && session.i18n.langs.length && pageLang() ? '<optgroup label="Den här sidan på">'
+          + [{ code: session.i18n.main, name: session.i18n.mainName || session.i18n.main }, ...session.i18n.langs].filter(l => l.code !== (trMode ? trMode.code : session.i18n.main))
+            .map(l => `<option value="lang:${escapeHtml(l.code)}">${escapeHtml(l.name)}</option>`).join('') + '</optgroup>' : '');
       const cur = files.includes(thisFile()) ? thisFile() : (thisFile() === '' ? files[0] : null);
       if (cur) sel.value = cur;
       else sel.selectedIndex = -1;
@@ -2000,7 +2266,9 @@
         if (cur) sel.value = cur;
         // Byter man sida sparas ändringarna först (de publiceras inte), så att de finns kvar på nästa sida (1.25).
         if (dirty()) { try { await saveServer(true); } catch (e) { saveError(e); return; } }
-        location.href = url(v.startsWith('cms/') ? v : v + '?edit');
+        const code = trMode ? trMode.code : '';
+        if (v.startsWith('lang:')) { const c = v.slice(5), f = cur || thisFile(); location.href = c === session.i18n.main ? url(f + '?edit') : trPageUrl(f, c); return; }
+        location.href = v.startsWith('cms/') ? url(v) : code ? trPageUrl(v, code) : url(v + '?edit');
       };
     } else {
     const pages = window.SITE.pages || {};
@@ -2021,7 +2289,7 @@
     }
 
     bar.querySelector('[data-x=undo]').onclick = undoLast;
-    bar.querySelector('.cms-count').onclick = (e) => { if (pending().length) showChanges(e.currentTarget); };
+    bar.querySelector('.cms-count').onclick = (e) => { if (pending().length || trList().length) showChanges(e.currentTarget); };
     bar.querySelector('[data-x=history]').onclick = (e) => showHistory(e.currentTarget);
     const sb = bar.querySelector('[data-x=search]');
     if (sb) sb.onclick = (e) => startSearch(e.currentTarget);
@@ -2040,12 +2308,13 @@
 
   function updateBar() {
     if (!bar) return;
-    const n = pending().length;
+    const n = pending().length + trList().length;
     const count = bar.querySelector('.cms-count');
     count.textContent = n ? n + (n === 1 ? ' ändring' : ' ändringar') + ' ej publicerade ▾' : 'Allt är publicerat';
     count.classList.toggle('cms-warn', n > 0);
     count.disabled = !n;
-    bar.querySelector('[data-x=undo]').disabled = !undo.length;
+    bar.querySelector('[data-x=undo]').disabled = trMode ? !trStack.length : !undo.length;
+    if (trMode) trMark();
     bar.querySelector('[data-x=publish]').disabled = !n;
     const save = bar.querySelector('[data-x=save]');
     if (!saving) {
@@ -2063,28 +2332,53 @@
     btn.disabled = true;
     btn.textContent = 'Publicerar…';
     try {
-      let d;
-      try {
-        d = await api('save', { site: window.SITE, base: version, draft: draftVer });
-      } catch (e) {
-        if (e.status !== 409) throw e;
-        // Någon annan har publicerat eller sparat sedan sidan öppnades: hämta det senaste, lägg ändringarna ovanpå och
-        // publicera igen. Fält som någon annan har ändrat tas inte med; då publiceras inget och listan visas.
-        const lost = await refresh();
-        if (lost.length) {
-          showChanges(bar.querySelector('.cms-count'));
-          toast(lostMsg(lost), true);
-          return;
+      // Huvudspråket (på en översatt sida: svSite, det som ligger under översättningarna).
+      const site = () => trMode ? svSite : window.SITE;
+      if (pending().length) {
+        let d;
+        try {
+          d = await api('save', { site: site(), base: version, draft: draftVer });
+        } catch (e) {
+          if (e.status !== 409) throw e;
+          // Någon annan har publicerat eller sparat sedan sidan öppnades: hämta det senaste, lägg ändringarna ovanpå och
+          // publicera igen. Fält som någon annan har ändrat tas inte med; då publiceras inget och listan visas.
+          const lost = await refresh();
+          if (lost.length) {
+            showChanges(bar.querySelector('.cms-count'));
+            toast(lostMsg(lost), true);
+            return;
+          }
+          d = await api('save', { site: site(), base: version, draft: draftVer });
         }
-        d = await api('save', { site: window.SITE, base: version, draft: draftVer });
+        version = d.version;
+        undo = [];
+        draftVer = null;
+      } else if (draftVer) {
+        // Bara översättningar: utkastet på servern (där de låg) tas bort, de sparas strax nedan.
+        const del = () => api('draft_save', { base: version, draft: draftVer, changes: [], translations: [] });
+        try { await del(); } catch (e) { if (e.status !== 409) throw e; await refresh(); await del(); }
+        draftVer = null;
       }
-      version = d.version;
-      undo = [];
-      draftVer = null;
+      // Översättningarna sparas efter huvudspråket, så att de räknas som översättningar av den publicerade texten (2.5).
+      let lostTr = [];
+      if (trList().length) {
+        const r = await api('i18n_editor_save', { items: trSend() });
+        lostTr = r.lost || [];
+        trEdits = new Map();
+        trStack = [];
+      }
+      if (trMode) {
+        const r = await api('i18n_editor_lang&code=' + encodeURIComponent(trMode.code));
+        trMode.fields = r.fields;
+        window.SITE = trOverlay();
+        rerender();
+      }
       savedSig = sig();
       saveDraft();
       closePop();
-      toast('Publicerat! Ändringarna syns nu för besökarna.');
+      if (lostTr.length) toast(lostTr.length + (lostTr.length === 1 ? ' översättning' : ' översättningar') + ' sparades inte, eftersom någon annan har ändrat '
+        + (lostTr.length === 1 ? 'den' : 'dem') + ' under tiden: ' + lostTr.map(t => langName(t.lang)).join(', ') + '. Allt annat är publicerat.', true);
+      else toast('Publicerat! Ändringarna syns nu för besökarna.');
     } catch (e) {
       if (e.status === 401) toast('Du har blivit utloggad. Logga in i en ny flik (cms/) och klicka Publicera igen – dina ändringar finns kvar här.', true);
       else {
@@ -2149,7 +2443,18 @@
   // fel = { path?, text }: publiceringen stoppades; raden för fältet markeras och felet står där (eller överst).
   function showChanges(anchor, fel) {
     const list = pending();
-    if (!list.length) { closePop(); return; }
+    const trs = trList();
+    if (!list.length && !trs.length) { closePop(); return; }
+    // Översättningar (2.5): språket, var på sidan, gammal → ny.
+    const trRows = trs.map(t => {
+      const path = t.path && keyPath(t.key) === t.path ? t.path : keyPath(t.key);
+      const where = path ? describe(path).where : '';
+      return `<div class="cms-crow" data-tr="${escapeHtml(t.lang + '|' + t.key)}" data-path="${escapeHtml(path || '')}">
+        <div class="cms-chead"><strong>${escapeHtml(langName(t.lang))}</strong>${where ? ' <span>under "' + escapeHtml(where) + '"</span>' : ''}</div>
+        <div class="cms-cdiff"><del>${t.old == null ? '<em>(inte översatt)</em>' : showValue(t.old)}</del><span aria-hidden="true">→</span><ins>${showValue(t.val)}</ins></div>
+        <div class="cms-cbtns">${path && findField(path) ? '<button type="button" class="cms-btn" data-c="visa">Visa på sidan</button>' : ''}<button type="button" class="cms-btn" data-c="angra">Ångra</button></div>
+      </div>`;
+    }).join('');
     const rows = list.map(c => {
       const d = describe(c.path);
       const bad = fel && fel.path === c.path;
@@ -2161,16 +2466,24 @@
       </div>`;
     }).join('');
     const top = fel && !fel.path ? `<div class="cms-cfel">${escapeHtml(fel.text)}</div>` : '';
-    const box = openPop(anchor, `<label class="cms-l">Ej publicerade ändringar (${list.length})</label>${top}<div class="cms-clist">${rows}</div>
+    const box = openPop(anchor, `<label class="cms-l">Ej publicerade ändringar (${list.length + trs.length})</label>${top}<div class="cms-clist">${rows}${trRows}</div>
       <p class="cms-cnote">Ångra tar tillbaka det som är publicerat, för just det fältet. Inget av det här syns för besökarna förrän du publicerar.
         ${dirty() ? 'Spara sparar ändringarna utan att publicera dem, så att du eller någon annan kan fortsätta senare.' : 'Ändringarna är sparade.'}</p>`, 440);
     pop.changes = { fel };
     box.onclick = (e) => {
       const b = e.target.closest('[data-c]');
       if (!b) return;
-      const path = b.closest('[data-path]').dataset.path;
+      const row = b.closest('[data-path]');
+      const path = row.dataset.path;
       if (b.dataset.c === 'visa') showOnPage(path);
-      else { const label = describe(path).label; undoPath(path); toast('Ångrade: ' + label); }
+      else if (row.dataset.tr) {
+        const t = trEdits.get(row.dataset.tr);
+        trStack.push({ id: row.dataset.tr, prev: t || null });
+        trEdits.delete(row.dataset.tr);
+        trChanged();
+        toast('Ångrade: ' + langName(t ? t.lang : ''));
+      }
+      else { const label = describe(path).label; lastFollow = []; undoPath(path); toast('Ångrade: ' + label + (lastFollow.length ? ', också på ' + lastFollow.join(' och ') : '')); }
     };
   }
 
@@ -2207,15 +2520,27 @@
     if (dirty()) { try { await saveServer(true); } catch (e) { if (!confirm('Kunde inte spara: ' + explain(e.message).text + '\n\nLogga ut ändå? Ändringarna finns kvar i den här webbläsaren.')) return; } }
     try { await api('logout', {}); } catch (e) { toast(e.message, true); return; }
     undo = [];
+    trEdits = new Map();
     location.href = url('cms/index.php');
   }
 
   // ---- Notiser ----
   let toastTimer;
-  function toast(msg, bad, detail) {
+  // actions = [[knapptext, funktion], …] (2.5): knappar i notisen, som står kvar lite längre.
+  function toast(msg, bad, detail, actions) {
     let t = document.querySelector('.cms-toast');
     if (!t) { t = document.createElement('div'); t.className = 'cms-toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
     t.textContent = msg;
+    if (actions && actions.length) {
+      const row = document.createElement('span'); row.className = 'cms-toast-acts';
+      for (const [label, fn] of actions) {
+        const b = document.createElement('button'); b.type = 'button'; b.textContent = label;
+        b.onclick = (e) => { e.stopPropagation(); t.classList.remove('cms-show'); fn(); };
+        row.appendChild(b);
+      }
+      t.appendChild(row);
+    }
+    t.classList.toggle('cms-has-acts', !!(actions && actions.length));
     // Fel med en teknisk uppgift (1.34): står kvar tills man stänger det, så att det hinner läsas och fotograferas.
     if (detail) {
       const d = document.createElement('small'); d.className = 'cms-toast-detail'; d.textContent = 'Teknisk uppgift: ' + detail; t.appendChild(d);
@@ -2226,7 +2551,7 @@
     t.classList.toggle('cms-bad', !!bad);
     t.classList.add('cms-show');
     clearTimeout(toastTimer);
-    if (!detail) toastTimer = setTimeout(() => t.classList.remove('cms-show'), bad ? 7000 : 3500);
+    if (!detail) toastTimer = setTimeout(() => t.classList.remove('cms-show'), actions && actions.length ? 10000 : bad ? 7000 : 3500);
   }
 
   // Ett fel från servern i ord som redaktören förstår (1.34). Servern skriver t.ex. "Fältet pages.camping.zones.list.1.priceTo
@@ -2488,6 +2813,15 @@
       .cms-toast-detail { display: block; margin-top: 6px; font-size: 12px; opacity: .85; word-break: break-all; }
       .cms-toast-x { position: absolute; top: 4px; right: 6px; width: 28px; height: 28px; border: 0; background: transparent; color: inherit; font-size: 20px; line-height: 1; cursor: pointer; }
       .cms-toast:has(.cms-toast-x) { padding-right: 36px; pointer-events: auto; }
+      .cms-toast.cms-has-acts.cms-show { pointer-events: auto; }
+      .cms-toast-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+      .cms-toast-acts button { font: inherit; font-size: 13px; padding: 5px 12px; border-radius: 6px; border: 1px solid rgba(255,255,255,.45); background: transparent; color: #fff; cursor: pointer; }
+      .cms-toast-acts button:first-child { background: #fff; color: #111827; border-color: #fff; }
+      .cms-tr + .cms-tr { margin-top: 10px; }
+      .cms-tr .cms-hint { margin: 4px 0 0; }
+      .cms-trbar { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; background: #FEF3C7; color: #92400E; font-weight: 600; white-space: nowrap; }
+      .cms-trbar a { color: inherit; font-weight: 400; }
+      body.cms-on .cms-tr-missing { outline: 2px dashed #F59E0B !important; outline-offset: 2px; }
       body.cms-on .cms-fel { outline: 3px solid #DC2626 !important; outline-offset: 3px; }`;
     const s = document.createElement('style');
     s.textContent = css;
@@ -2599,6 +2933,9 @@
     csrf = s.csrf;
     buildLinkPatterns();
     buildGalleryPatterns();
+    // En översatt sida (/en/boende?edit): texterna på det språket ändras (2.5).
+    const lang = pageLang();
+    if (lang && lang !== session.i18n.main) await startTrMode(lang);
     const lostDraft = applyLoad(await api('load'));
     injectStyles();
     document.body.classList.add('cms-on');
@@ -2609,12 +2946,17 @@
       + lostDraft.map(c => describe(c.path).label).join(', ') + '.', true);
     focusFromUrl();
     searchNav();
-    galleryButtons();
-    pageButtons();
-    blockControls();
+    if (trMode) {
+      trMark();
+      addEventListener('cms:change', () => setTimeout(trMark));
+    } else {
+      galleryButtons();
+      pageButtons();
+      blockControls();
+      addEventListener('cms:change', galleryButtons);
+      addEventListener('cms:change', pageButtons);
+    }
     showFlash();
-    addEventListener('cms:change', galleryButtons);
-    addEventListener('cms:change', pageButtons);
 
     addEventListener('click', onClick, true);
     addEventListener('keydown', (e) => {
