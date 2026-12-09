@@ -49,6 +49,41 @@ const SERVICE_DEFAULTS = [
   'karta' => null,
   'arbetsgang' => ['inkop' => true],   // inkop = knappen Begär inköp och fliken Inköp (false = finns inte)
   'tidsmal' => SERVICE_TIDSMAL,        // minuter från anmälan till klart, per prioritet (1 = akut)
+  // Besked till gästen med e-post (2.2): när personalen skriver Till gästen och när ärendet blir klart. epost = false
+  // stänger av. svara_till = Reply-To (t.ex. receptionen). {fel}, {sak}, {plats}, {text}, {webbplats} byts ut.
+  'besked' => [
+    'epost' => true,
+    'svara_till' => '',
+    'klar_amne' => 'Åtgärdat: {fel} / Fixed',
+    'klar_text' => "Hej!
+
+Tack för att du sa till. Det du anmälde är nu åtgärdat:
+{fel}
+
+Hälsningar
+{webbplats}
+
+---
+
+Hello!
+
+Thank you for letting us know. The problem you reported has now been fixed.
+
+Best regards
+{webbplats}",
+    'meddelande_amne' => 'Om din felanmälan: {fel} / About your report',
+    'meddelande_text' => "Hej!
+
+{text}
+
+Hälsningar
+{webbplats}
+
+---
+
+A message about the problem you reported (in Swedish above).",
+    'fot' => 'Du får det här mejlet för att du lämnade din e-post i felanmälan hos {webbplats}. Vi använder den bara för besked om felet. / You get this email because you left your address when reporting a problem.',
+  ],
 ];
 
 function service_settings(): array {
@@ -58,9 +93,40 @@ function service_settings(): array {
   if (!is_array($f)) { error_log('[cms] cms/site/service.json är trasig.'); $f = []; }
   $s = array_merge(SERVICE_DEFAULTS, $f);
   // array_replace, inte array_merge: tidsmal har siffror som nycklar (prioriteten), som array_merge skulle numrera om.
-  foreach (['falt', 'arbetsgang', 'tidsmal'] as $k) $s[$k] = array_replace(SERVICE_DEFAULTS[$k], is_array($f[$k] ?? null) ? $f[$k] : []);
+  foreach (['falt', 'arbetsgang', 'tidsmal', 'besked'] as $k) $s[$k] = array_replace(SERVICE_DEFAULTS[$k], is_array($f[$k] ?? null) ? $f[$k] : []);
   if ($s['namn'] === '') $s['namn'] = config()['site_name'] . ' Service';
   return $s;
+}
+
+// Besked till gästen med e-post (2.2). $typ = 'meddelande' (personalen skrev Till gästen; alla gäster på ärendet med
+// e-post) eller 'klar' (de som inte redan har fått beskedet). $foto = ett foto i meddelandet (filnamn) som bifogas.
+// Skriver en systemrad i ärendet och returnerar hur många som fick mejlet. Ett mejl som inte går iväg stoppar inget.
+function service_besked(string $typ, int $id, string $text = '', string $foto = '', ?string $nu = null): int {
+  $s = service_settings();
+  $b = $s['besked'];
+  if (empty($b['epost'])) return 0;
+  $a = service_db_arende($id);
+  if (!$a) return 0;
+  $till = service_besked_mottagare(service_db_anmalningar($id), $typ === 'klar');
+  if (!$till) return 0;
+  [$amne, $kropp] = service_besked_mejl($typ, $a, $text, $b, (string)config()['site_name']);
+  $bilagor = [];
+  if ($foto !== '' && ($p = service_photo_path($foto)) && filesize($p) < 8 * 1024 * 1024)
+    $bilagor[] = ['name' => 'foto.jpg', 'mime' => 'image/jpeg', 'data' => (string)file_get_contents($p)];
+  $svar = (string)($b['svara_till'] ?? '');
+  $ok = 0;
+  $gjorda = [];
+  foreach ($till as $epost => $anm) {
+    if (send_mail($epost, $amne, $kropp, ['reply_to' => $svar, 'attachments' => $bilagor])) { $ok++; $gjorda = array_merge($gjorda, $anm); }
+  }
+  $nu ??= date('c');
+  if ($typ === 'klar') service_db_besked_markera($gjorda, $nu);
+  $n = count($till);
+  $vad = $typ === 'klar' ? 'Besked om att det är åtgärdat' : 'Meddelandet';
+  $rad = $ok === $n ? "$vad skickades med e-post till " . ($n === 1 ? 'gästen' : "$n gäster") . '.'
+    : ($ok ? "$vad skickades med e-post till $ok av $n gäster." : "$vad gick inte att skicka med e-post.");
+  service_db_meddela($id, ['typ' => 'system', 'handelse' => 'besked', 'text' => $rad, 'skapad' => $nu], false);
+  return $ok;
 }
 
 function service_formular_klar(): void {

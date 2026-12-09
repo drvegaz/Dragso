@@ -98,7 +98,7 @@ $adress = (string)($s['adress'] ?? '') !== '' ? (string)$s['adress'] : 'app.php?
   <div>
     <h1>Serviceappen</h1>
     <p class="lead">Personalen tar hand om gästernas felanmälningar och ledningens uppdrag i mobilen: Mina uppgifter, ärenden
-      med chatt (internt och till gästen), inköp, tidsmål och rutiner med checklistor.</p>
+      med chatt (internt och till gästen, som får besked med e-post), inköp, tidsmål och rutiner med checklistor.</p>
   </div>
 
   <section class="card">

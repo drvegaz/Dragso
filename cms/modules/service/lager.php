@@ -209,6 +209,14 @@ function service_db_anmalningar(int $arende): array {
     service_db_rader('SELECT * FROM ' . service_db_t('anmalningar') . ' WHERE arende_id = ? ORDER BY id', [$arende]));
 }
 
+// Anmälningarna som har fått beskedet om att ärendet är klart (2.2).
+function service_db_besked_markera(array $ids, string $nu): void {
+  $ids = array_values(array_unique(array_filter(array_map('intval', $ids))));
+  if (!$ids) return;
+  service_db_q('UPDATE ' . service_db_t('anmalningar') . ' SET besked_skickat = ? WHERE id IN (' . implode(', ', array_fill(0, count($ids), '?')) . ')',
+    array_merge([service_db_tid($nu)], $ids));
+}
+
 function service_db_anmalan_in(int $arende, array $x): void {
   service_db_in('anmalningar', ['arende_id' => $arende, 'entry' => ($x['entry'] ?? '') === '' ? null : (string)$x['entry'],
     'tid' => service_db_tid(($x['tid'] ?? '') === '' ? null : (string)$x['tid']), 'text' => service_db_text($x['text'] ?? ''),

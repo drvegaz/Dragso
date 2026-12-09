@@ -387,7 +387,8 @@
   function ritaSkriv(a) {
     const gast = (a.anmalningar || []).length > 0;
     if (!gast && S.lage === 'gast') S.lage = 'intern';
-    const hjalp = S.lage === 'gast' ? (a.kontakt ? 'Sparas i ärendet. Utskicket till gästen kommer i en senare version.' : 'Gästen lämnade ingen kontaktuppgift. Sparas i ärendet.') : '';
+    const hjalp = S.lage === 'gast' ? (a.epost ? `Skickas med e-post till ${a.epost === 1 ? 'gästen' : a.epost + ' gäster'} och sparas i ärendet.`
+      : a.kontakt ? 'Gästen lämnade ingen e-post, bara telefon. Sparas i ärendet; ring om det behövs.' : 'Gästen lämnade ingen kontaktuppgift. Sparas i ärendet.') : '';
     const forslag = mentionForslag();
     return `<footer class="skriv">
       ${gast ? `<div class="lagen" role="group" aria-label="Vem ser meddelandet"><button data-lage="intern" aria-pressed="${S.lage === 'intern'}">Intern</button><button class="gastlage" data-lage="gast" aria-pressed="${S.lage === 'gast'}">Till gästen</button>${hjalp ? `<small>${esc(hjalp)}</small>` : ''}</div>` : ''}
@@ -415,7 +416,7 @@
     const b = S.blad, a = S.ar;
     let inne = '';
     if (b.typ === 'klar') {
-      inne = `<h2>Markera klar</h2><p>Skriv gärna vad du gjorde. Ett foto visar att det är åtgärdat.</p>
+      inne = `<h2>Markera klar</h2><p>Skriv gärna vad du gjorde. Ett foto visar att det är åtgärdat.${a.epost ? ` ${a.epost === 1 ? 'Gästen' : 'Gästerna'} får besked med e-post om att det är åtgärdat.` : ''}</p>
         <label class="falt" for="bladtext">Vad gjorde du? (frivilligt)</label><textarea id="bladtext" maxlength="1000"></textarea>
         <label class="fotoknapp">${ikon.kamera}<span>${b.foto ? 'Foto valt: ' + esc(b.foto.name) : 'Ta eller välj foto'}</span><input id="bladfoto" type="file" accept="image/*" class="sr"></label>`;
     } else if (b.typ === 'inkop') {
@@ -663,6 +664,7 @@
       } else d = await api('service_steg', { body: { id: S.sel, vad, ...extra } });
       S.ar = { ...S.ar, ...d.arende, _hamtad: Date.now() };
       S.blad = null; S.meny = false;
+      if (d.besked) visaToast(d.besked === 1 ? 'Gästen har fått besked med e-post.' : `${d.besked} gäster har fått besked med e-post.`);
       await hamtaNytt(true);
       S.upptagen = false;
       ritaBevara();
@@ -685,7 +687,8 @@
     f.append('id', S.sel); f.append('typ', S.lage); f.append('text', text);
     if (S.foto) f.append('foto', S.foto.fil);
     try {
-      await api('service_skicka', { form: f });
+      const d = await api('service_skicka', { form: f });
+      if (d.besked) visaToast(d.besked === 1 ? 'Skickat till gästen med e-post.' : `Skickat till ${d.besked} gäster med e-post.`);
       S.text = ''; S.foto = null;
       await hamtaNytt(true);
       S.upptagen = false;

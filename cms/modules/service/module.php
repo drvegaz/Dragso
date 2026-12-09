@@ -125,7 +125,8 @@ return [
       $a = service_db_arende_allt($id);
       if (!$a) json_out(['error' => 'Ärendet finns inte längre.'], 404);
       $kontakt = (bool)array_filter($a['anmalningar'], fn($x) => $x['telefon'] !== '' || $x['epost'] !== '');
-      json_out(['arende' => $service_ut($a) + ['kontakt' => $kontakt], 'nu' => date('c')]);
+      $epost = !empty($s['besked']['epost']) ? count(service_besked_mottagare($a['anmalningar'])) : 0;
+      json_out(['arende' => $service_ut($a) + ['kontakt' => $kontakt, 'epost' => $epost], 'nu' => date('c')]);
     }
 
     // Det som hänt i ärendet sedan meddelandet efter (polling medan ärendet är öppet).
@@ -158,10 +159,13 @@ return [
       if ($text === '' && !$f) throw new InvalidArgumentException('Skriv något eller välj ett foto.');
       if (!service_db_arende($id)) throw new InvalidArgumentException('Ärendet finns inte längre.');
       if ($typ === 'gast' && !service_db_anmalningar($id)) throw new InvalidArgumentException('Ärendet kom inte från en gäst.');
+      $fil = $f ? $nyttFoto($id, $f) : '';
       $mid = service_db_meddela($id, ['typ' => $typ, 'text' => $text, 'avsandare' => $me['id'], 'avsandare_namn' => $me['namn'],
-        'skapad' => $nu, 'bilagor' => $f ? [$nyttFoto($id, $f)] : []]);
-      service_db_last_satt($me['id'], $id, $mid);
-      json_out(['ok' => true, 'id' => $mid]);
+        'skapad' => $nu, 'bilagor' => $fil !== '' ? [$fil] : []]);
+      // Till gästen (2.2): gästerna som lämnade sin e-post får meddelandet.
+      $besked = $typ === 'gast' ? service_besked('meddelande', $id, $text, $fil, $nu) : 0;
+      service_db_last_satt($me['id'], $id, (int)service_db_varde('SELECT MAX(id) FROM ' . service_db_t('meddelanden') . ' WHERE arende_id = ?', [$id]));
+      json_out(['ok' => true, 'id' => $mid, 'besked' => $besked]);
     }
 
     // Ett steg i ärendet (logik.php, service_steg): ta, overta, slapp, tilldela, prio, inkop, kopt, klar (med foto),
@@ -180,7 +184,9 @@ return [
         if (!service_db_dubblett($e)) throw $e;
         throw new InvalidArgumentException('Samma fel är redan öppet i ett annat ärende.');
       }
-      json_out(['ok' => true, 'arende' => $service_ut($a)]);
+      // Klart (2.2): gästerna som lämnade sin e-post får besked, en gång per anmälan.
+      $besked = $vad === 'klar' && $a['status'] === 'klar' ? service_besked('klar', $id, '', '', $nu) : 0;
+      json_out(['ok' => true, 'arende' => $service_ut($a), 'besked' => $besked]);
     }
 
     // ---- Rutinerna ----

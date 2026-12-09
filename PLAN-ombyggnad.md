@@ -990,3 +990,10 @@ utför); vyn som listor Att göra / Ledning / Inköp / Klara (Arkiv) med sök. B
   stor Skicka och "Akut? Ring receptionen". Texterna på engelska och tyska i `includes/felanmalan-sprak.php`. Formulärets
   innehåll på testsidan är inte ändrat. Besked till gästen när det är fixat (designens fält) är inte byggt: väntar på beslut.
   Uppladdat till testsidan, inte committat.
+- 2026-12-09: Besked till gästen med e-post (cms-core 2.2, beslut Mattias). Gäster som lämnar e-post i felanmälan (nytt fält
+  E-post i `cms/site/formular-start.json`; testsidan har ingen sparad formular.json) får mejl när personalen skriver Till
+  gästen (foto som bilaga) och när ärendet blir klart (en gång per anmälan). Texter på svenska och engelska i `besked`
+  (standard i cms-core); Dragsö har `svara_till: info@dragso.se`. Integritetssidan fick avsnittet "När du anmäler ett fel"
+  (sv, en, de; tyskan AI-utkast) via ett engångsskript på testsidan med CMS:ets lås och sparfunktioner. Provat i kopian med
+  en lokal e-postfångare (inga riktiga mejl): gäst → meddelande → klart → inget nytt besked vid klart igen. Uppladdat till
+  testsidan, inte committat. Namn och telefon ligger kvar som egna fält (Mattias).

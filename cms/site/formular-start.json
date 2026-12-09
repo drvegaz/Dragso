@@ -171,6 +171,12 @@
         "type": "tel",
         "label": "Telefon",
         "help": "Om vi behöver nå dig."
+      },
+      {
+        "id": "epost",
+        "type": "email",
+        "label": "E-post",
+        "help": "Vill du få besked när det är fixat? Skriv din e-post, så mejlar vi när det är åtgärdat. Vi använder den bara till det."
       }
     ]
   },

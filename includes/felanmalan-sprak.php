@@ -44,6 +44,10 @@ $texter = [
   'Namn' => ['Name', 'Name'],
   'Telefon' => ['Phone', 'Telefon'],
   'Om vi behöver nå dig.' => ['In case we need to reach you.', 'Falls wir Sie erreichen müssen.'],
+  'E-post' => ['Email', 'E-Mail'],
+  'Vill du få besked när det är fixat? Skriv din e-post, så mejlar vi när det är åtgärdat. Vi använder den bara till det.'
+    => ['Want to know when it is fixed? Enter your email and we will let you know. We only use it for that.',
+        'Möchten Sie Bescheid bekommen, wenn es behoben ist? Geben Sie Ihre E-Mail-Adresse an, dann schreiben wir Ihnen. Wir verwenden sie nur dafür.'],
   '(frivilligt)' => ['(optional)', '(freiwillig)'],
   'Välj …' => ['Choose …', 'Bitte wählen …'],
   'Skicka felanmälan' => ['Send report', 'Meldung senden'],

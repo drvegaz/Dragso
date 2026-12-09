@@ -123,8 +123,9 @@ PHP-sidor som ritas på servern, en fil per sida, egna adresser per sida och spr
 
 ### Övrigt
 
-- **Serviceappen** (modulen service i cms-core, 2.0): `/service` (`cms/app.php?m=service`). Personalen tar hand om
-  felanmälningarna och uppdragen i mobilen, med chatt per ärende; samma öppna fel slås ihop och gästen får veta det.
+- **Serviceappen** (modulen service i cms-core, 2.2): `/service` (`cms/app.php?m=service`). Personalen tar hand om
+  felanmälningarna och uppdragen i mobilen, med chatt per ärende och rutiner med checklistor; samma öppna fel slås ihop och
+  gästen får veta det. Gäster som lämnar e-post får mejl vid Till gästen och när det är klart (`besked`, svar till info@).
   Ärenden, chatt, personal och inloggningar ligger i databasen `service_db` (config.php; Strato på testsidan, one.com skarpt). Personalen och koderna i CMS:et under
   Mer → Serviceappen. Inställningarna i `cms/site/service.json` (utrustning per servicehus och problem per sak, som också
   `felanmalan.php` läser, och kartan: områdeskartans bild och platsnummer via `fran: karta`, servicehusens startlägen), foton och

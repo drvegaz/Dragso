@@ -41,6 +41,36 @@ function service_fran_inskick(array $entry, array $falt): array {
   ];
 }
 
+// ---- Besked till gästen (2.2) ----
+// Gästen som lämnade sin e-post i felanmälan får ett mejl när personalen skriver Till gästen och när ärendet blir
+// klart. Texterna står i inställningarna (besked); de är på svenska och engelska eftersom vi inte vet gästens språk.
+
+// E-postadresserna att skicka till: giltiga och utan dubbletter. $bara_nya = bara anmälningar som inte har fått
+// beskedet om att det är klart. Returnerar [adress => [anmälningarnas id]].
+function service_besked_mottagare(array $anmalningar, bool $bara_nya = false): array {
+  $ut = [];
+  foreach ($anmalningar as $x) {
+    if ($bara_nya && !empty($x['besked_skickat'])) continue;
+    $e = mb_strtolower(trim((string)($x['epost'] ?? '')));
+    if ($e === '' || !filter_var($e, FILTER_VALIDATE_EMAIL) || preg_match('/[\r\n]/', $e)) continue;
+    $ut[$e][] = (int)($x['id'] ?? 0);
+  }
+  return $ut;
+}
+
+// Mejlet: [ämne, text]. $typ = 'klar' eller 'meddelande'. $b = inställningarna besked, $webbplats = webbplatsens namn.
+function service_besked_mejl(string $typ, array $a, string $text, array $b, string $webbplats): array {
+  $fel = trim(implode(' – ', array_filter([trim((string)($a['sak'] ?? '')), trim((string)($a['problem'] ?? ''))])));
+  $var = trim(implode(', ', array_filter([trim((string)($a['plats'] ?? '')), trim((string)($a['nummer'] ?? ''))])));
+  if ($fel === '') $fel = trim((string)($a['rubrik'] ?? ''));
+  $ers = ['{fel}' => $fel . ($var !== '' ? " ($var)" : ''), '{sak}' => (string)($a['sak'] ?? ''), '{plats}' => (string)($a['plats'] ?? ''),
+    '{text}' => trim($text), '{webbplats}' => $webbplats];
+  $amne = trim(preg_replace('/\s+/', ' ', strtr((string)($b[$typ . '_amne'] ?? ''), $ers)));
+  $kropp = trim(strtr((string)($b[$typ . '_text'] ?? ''), $ers));
+  if (trim((string)($b['fot'] ?? '')) !== '') $kropp .= "\n\n-- \n" . trim(strtr((string)$b['fot'], $ers));
+  return [$amne, $kropp . "\n"];
+}
+
 // ---- Roller ----
 
 // Har personen ledningens rätt? $roller = alla personers roller. Alla har det om ingen har en ledningsroll.
