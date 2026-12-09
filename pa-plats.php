@@ -6,6 +6,7 @@
 // Öppettider (grupperna incheckning och utcheckning, dr_hours_in_ut_grupper()), så att de bara står på ett ställe. "Händer i dag" läser sommarprogrammet (modulen program, 2026-12-04).
 declare(strict_types=1);
 require __DIR__ . '/includes/site.php';
+require __DIR__ . '/includes/karta3d.php'; dr_karta3d_cfg();   // 3D-kartan, fliken som på Upplev (Mattias 2026-12-09)
 $p = 'pages.pa-plats';
 $finns = fn(string $page) => in_array($page, dr_pages(), true);
 $S = dr_hours_sprak();
@@ -298,5 +299,7 @@ $ikoner = [
 <script src="<?= h(dr_asset('/assets/js/min-plats.js')) ?>" defer></script>
 <?php if ($hIdag || $hImorgon): ?><script src="<?= h(dr_asset('/assets/js/handelser.js')) ?>" defer></script><?php endif; ?>
 <script src="<?= h(dr_asset('/assets/js/oppet.js')) ?>" defer></script>
+<?php /* Områdeskartan i 3D, fliken som på Upplev (Mattias 2026-12-09). */ ?>
+<?= dr_karta3d_script() ?>
 </body>
 </html>

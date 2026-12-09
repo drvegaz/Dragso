@@ -1048,4 +1048,7 @@ utför); vyn som listor Att göra / Ledning / Inköp / Klara (Arkiv) med sök. B
   fungerar. Kvar: publicera en gång, formulären, /service, sitemap i Search Console, WordPress-databasen (fråga 5).
 - 2026-12-09 kväll: Felanmälan med foto gav vit sida på dragso.se: odefinierad `$err` i formulärmodulen (bara bildfält) och
   one.com visar PHP-varningar, så omdirigeringen till Tack stoppades. Rättat i cms-core 2.4.4 (synkat, hjalp.html/nytt.json)
-  och `.user.ini` (display_errors Off, log_errors On). Uppladdat till testsidan och dragso.se (Mattias ja). Inte committat.
+  och `.user.ini` (display_errors Off, log_errors On). Uppladdat till testsidan och dragso.se (Mattias ja). Committat och pushat.
+  WordPress-databasen `dragso_se` tar Mattias bort i one.coms kontrollpanel (inte `dragso_seservice`, serviceappens).
+- 2026-12-09 kväll: 3D-kartans flik också på På plats (Mattias): `pa-plats.php` laddar `includes/karta3d.php` som Upplev.
+  Provat lokalt i Edge (dator/mobil, ljust/mörkt, inga konsolfel). Uppladdat till testsidan och dragso.se.

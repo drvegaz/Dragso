@@ -1,5 +1,5 @@
 <?php
-// Områdeskartan i 3D (2026-12-05, assets/karta3d/; inte längre ett test, följer med vid bytet, Mattias 2026-12-08): inställningarna till skriptet. Fliken visas på Upplev (aktiviteter.php).
+// Områdeskartan i 3D (2026-12-05, assets/karta3d/; inte längre ett test, följer med vid bytet, Mattias 2026-12-08): inställningarna till skriptet. Fliken visas på Upplev (aktiviteter.php) och På plats (pa-plats.php).
 //   window.DragsoKarta3D = { redigera, lagen, tillagg, utkast, sparaUrl, csrf }
 // - lagen och tillagg: det publicerade läget som alla ser (objektens lägen {grupp: {x, z, r}} och det som redaktörerna har
 //   byggt: stugor, föremål, områden, linjer, träd, symboler; formatet står i assets/karta3d/README.md).
@@ -8,7 +8,7 @@
 // Lagringen: cms/storage/karta3d.json {lagen, tillagg, av, tid, utkast?: {lagen, tillagg, av, tid}} och historiken i
 // cms/storage/karta3d-historik.json (de senaste 50 sparningarna). api/karta3d.php sparar, publicerar och visar historiken.
 // Äldre fil med bara {lagen, av, tid} läses som publicerad utan tillägg.
-// Ta bort kartan: raderna i aktiviteter.php, den här filen, api/karta3d.php, assets/karta3d/ och cms/storage/karta3d*.json.
+// Ta bort kartan: raderna i aktiviteter.php och pa-plats.php, den här filen, api/karta3d.php, assets/karta3d/ och cms/storage/karta3d*.json.
 
 const DR_KARTA3D_FIL = __DIR__ . '/../cms/storage/karta3d.json';
 const DR_KARTA3D_HISTORIK = __DIR__ . '/../cms/storage/karta3d-historik.json';
