@@ -278,7 +278,7 @@ Läs båda innan listan ändras. /flytt visar samma läge (2026-12-05 kväll: 34
 **Förberedelser (Claude, när Mattias säger till):**
 - (Klart 2026-12-08: Fas 6 steg 4–6, config.server.php och deploy.ps1 -Bytet; färgen; Dragsöstugans Google-titel.)
 - **Bytesdagen 2026-12-09:** kör `tools/flyttlista.py` först (Mattias: i morgon; siffrorna på /flytt är från 2026-12-02).
-- Småsaker kvar: Felanmälans beskrivning lite lång (171 tecken).
+- (Klart 2026-12-09: Felanmälans beskrivning kortad till 107 tecken, introt på sidan oförändrat.)
 
 **Vid och efter bytet:** Fas 6 steg 7–9 (WordPress utom räckhåll, omdirigeringar, dragsocamping.com, formulären, Search Console,
 säkerhetskopia).

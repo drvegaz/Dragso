@@ -31,7 +31,8 @@ $title = $form['title'] ?? 'Felanmälan';
 ?><!doctype html>
 <html lang="<?= h(cms_lang()) ?>">
 <head>
-<?php dr_head('', '', $title, (string)($form['intro'] ?? '')); ?>
+<?php // Kort beskrivning för länkförhandsvisningar (introt på sidan är 171 tecken; sidan syns inte i Google).
+dr_head('', '', $title, 'Något trasigt, slut eller inte städat i servicehuset, stugan eller på platsen? Berätta, så åtgärdar vi det.'); ?>
 </head>
 <body>
 <?php require __DIR__ . '/includes/partials/header.php'; ?>
