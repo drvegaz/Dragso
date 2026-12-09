@@ -1018,3 +1018,6 @@ utför); vyn som listor Att göra / Ledning / Inköp / Klara (Arkiv) med sök. B
 - 2026-12-09: cms-core 2.4.2 (Mattias): Planering med linje mellan nyckeltalen och tavlan och bakgrund på kolumnerna; dra ett
   kort till Tilldelad och släpp på ett namn (Ny = vem som helst; i vyn Personal på personens kolumn). Mus: dra; pekskärm: håll
   kvar 0,35 s. Provat i kopian med mus (prova_drag), inte på riktig pekskärm. Testsidan.
+- 2026-12-09: cms-core 2.4.3 (Mattias): Ångra i rutan efter en dragning i Planering (nytt steg angra, bara ledningen, ger
+  tillbaka status, vem och när; försvinner när man lämnar tavlan). Släpp på Väntar på inköp öppnar ärendet med Begär inköp;
+  Pågår är fortfarande stängd. PHP-testerna och prova_drag i kopian gick igenom. Testsidan.

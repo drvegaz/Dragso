@@ -92,11 +92,12 @@
     }
     return ut;
   };
-  const visaToast = (t, ms = 4000) => {
-    S.toast = t;
+  // En ruta längst ned; angra = vad knappen Ångra gör (2.4.3), annars ingen knapp.
+  const visaToast = (t, ms = 4000, angra = null) => {
+    S.toast = t; S.angra = angra;
     ritaBevara();
     clearTimeout(visaToast.t);
-    visaToast.t = setTimeout(() => { S.toast = ''; ritaBevara(); }, ms);
+    visaToast.t = setTimeout(() => { S.toast = ''; S.angra = null; ritaBevara(); }, ms);
   };
   const mina = (a) => a.tilldelad === me().id || a.av === me().id || (a.status === 'ny' && !a.tilldelad);
   const listan = () => {
@@ -144,6 +145,7 @@
       S.senaste = S.med.length ? S.med[S.med.length - 1].id : 0;
       if (S.efter === 'tilldela' && S.data.ledning && OPPNA.includes(S.ar.status)) S.blad = { typ: 'tilldela' };
       else if (S.efter === 'avsla' && S.data.ledning && vantarAttest(S.ar)) S.blad = { typ: 'avsla' };
+      else if (S.efter === 'inkop' && S.data.inkop && ['ny', 'tilldelad', 'pagar'].includes(S.ar.status)) S.blad = { typ: 'inkop' };
       S.efter = null;
       rita();
       tillBotten();
@@ -235,7 +237,7 @@
     else if (S.vy === 'tillbudny') app.innerHTML = ritaTillbudNy();
     else app.innerHTML = ritaLista();
     document.body.classList.toggle('bred', S.vy === 'planering' || (S.vy === 'karta' && bred()));
-    if (S.toast) app.insertAdjacentHTML('beforeend', `<div class="toast${S.blad ? ' topp' : S.vy === 'arende' || S.vy === 'rutin' ? ' hog' : ''}" role="status">${esc(S.toast)}</div>`);
+    if (S.toast) app.insertAdjacentHTML('beforeend', `<div class="toast${S.blad ? ' topp' : S.vy === 'arende' || S.vy === 'rutin' ? ' hog' : ''}" role="status">${esc(S.toast)}${S.angra ? '<button class="toastknapp" data-a="angra">Ångra</button>' : ''}</div>`);
     if (S.blad) { app.insertAdjacentHTML('beforeend', ritaBlad()); if (S.blad.typ === 'signera') startaSignatur(); }
     const ta = document.getElementById('meddelande');
     if (ta) { ta.value = S.text; vaxa(ta); }
@@ -403,7 +405,8 @@
       kolumner = ['ny', 'tilldelad', 'pagar', ...(d.inkop ? ['inkop'] : [])].map((st) => [STATUS[st], synliga.filter((a) => a.status === st), st]);
     }
     // Medan ett kort dras (2.4.2): Tilldelad visar personalen att släppa på, Ny = vem som helst; i vyn Personal är
-    // varje kolumn en släppyta. Pågår och Väntar på inköp går inte att släppa på.
+    // varje kolumn en släppyta. Väntar på inköp öppnar ärendet med Begär inköp (2.4.3). Pågår går inte att släppa på:
+    // där hamnar ett ärende först när personen själv har tagit det.
     const pkol = ([t, l, nyckel]) => {
       const rubrik = `<h2>${esc(t)} · ${l.length}</h2>`;
       const kort = l.length ? l.map(planKort).join('') : '<p class="pk-tom">Inget här.</p>';
@@ -412,6 +415,8 @@
       if (nyckel === 'tilldelad') return `<section class="pkol mal">${rubrik}<p class="slapptips">Släpp på den som ska ha det</p><div class="namnlista">${d.personal.map((p) =>
         `<div class="slappnamn" data-slapp="${esc(p.id)}"><span class="ini" aria-hidden="true">${esc(p.namn.trim().charAt(0).toUpperCase())}</span>${esc(p.id === me().id ? p.namn + ' (du)' : p.namn)}</div>`).join('')}</div></section>`;
       if (nyckel === 'ny') return `<section class="pkol" data-slapp="">${rubrik}<p class="slapptips">Släpp här: vem som helst kan ta det</p>${kort}</section>`;
+      const dras = d.arenden.find((z) => z.id === S.drag.id);
+      if (nyckel === 'inkop' && d.inkop && dras && dras.status !== 'inkop') return `<section class="pkol" data-slapp="@inkop">${rubrik}<p class="slapptips">Släpp här för att begära inköp</p>${kort}</section>`;
       return `<section class="pkol ejmal">${rubrik}${kort}</section>`;
     };
     const tavla = kolumner.map(pkol).join('');
@@ -1179,6 +1184,7 @@
     if (a === 'skicka') { skicka(); return; }
     if (a === 'spara') { spara(); return; }
     if (a === 'tbspara') { sparaTillbud(); return; }
+    if (a === 'angra' && S.angra) { const f = S.angra; S.angra = null; S.toast = ''; clearTimeout(visaToast.t); f(); return; }
     if (a === 'kartstang') { S.kartSel = null; ritaBevara(); return; }
     if (a === 'tabortfoto') { S.foto = null; ritaBevara(); return; }
     if (a === 'stang' || a === 'stangblad') { S.blad = null; S.fel = ''; ritaBevara(); return; }
@@ -1305,13 +1311,22 @@
   function slapp(id, till) {
     const a = S.data.arenden.find((z) => z.id === id);
     if (!a) { ritaBevara(); return; }
+    if (till === '@inkop') { S.efter = 'inkop'; location.hash = '#/arende/' + id; return; }
+    const fore = { till: a.tilldelad || '', status: a.status, av: a.av || '', tagen: a.tagen || '' };
     const har = a.status === 'ny' ? '' : (a.status === 'pagar' ? a.av || a.tilldelad : a.tilldelad) || '';
     if (har === till && (till !== '' || a.status === 'ny')) { ritaBevara(); return; }
     const person = S.data.personal.find((p) => p.id === till);
     Object.assign(a, { tilldelad: till }, a.status === 'inkop' ? {} : { status: till ? 'tilldelad' : 'ny', av: '' });
     ritaBevara();
-    direktSteg(id, 'tilldela', till ? `${titel(a)} → ${person ? person.namn : 'personen'}` : `${titel(a)}: vem som helst kan ta det.`, { till })
-      .then((ok) => { if (!ok) laddaLista(true); });
+    const text = till ? `${titel(a)} → ${person ? person.namn : 'personen'}` : `${titel(a)}: vem som helst kan ta det.`;
+    direktSteg(id, 'tilldela', '', { till }).then((ok) => {
+      if (!ok) { laddaLista(true); return; }
+      visaToast(text, 7000, () => {
+        Object.assign(a, { tilldelad: fore.till, status: fore.status, av: fore.av, tagen: fore.tagen });
+        ritaBevara();
+        direktSteg(id, 'angra', 'Ångrat.', fore).then((ok2) => { if (!ok2) laddaLista(true); });
+      });
+    });
   }
   app.addEventListener('pointerdown', (ev) => {
     const k = ev.target.closest('[data-kort]');
@@ -1340,6 +1355,7 @@
     const h = location.hash;
     const m = h.match(/^#\/arende\/(\d+)$/);
     S.fel = ''; S.blad = null; S.meny = false;
+    if (S.angra) { S.angra = null; S.toast = ''; clearTimeout(visaToast.t); } // Ångra gäller bara på tavlan där man drog
     if (m) { S.vy = 'arende'; window.scrollTo(0, 0); oppnaArende(Number(m[1])); return; }
     const mr = h.match(/^#\/rutin\/(\d+)(?:\/k(\d+))?$/);
     if (mr) { S.vy = 'rutin'; S.flik = 'rutiner'; window.scrollTo(0, 0); oppnaRutin(Number(mr[1]), mr[2] ? Number(mr[2]) : 0); return; }

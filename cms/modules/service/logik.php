@@ -101,7 +101,7 @@ function service_steg(array $a, string $vad, array $me, string $nu, array $in, b
   $oppen = in_array($st, SERVICE_OPPNA, true);
   $msg = fn(string $handelse, string $t, string $typ = 'system') => ['typ' => $typ, 'handelse' => $handelse, 'text' => $t,
     'avsandare' => $me['id'], 'avsandare_namn' => $me['namn'], 'skapad' => $nu];
-  if (in_array($vad, ['tilldela', 'prio', 'verifiera', 'godkann', 'avsla'], true) && !$ledning) throw new InvalidArgumentException('Det är ledningen som gör det här.');
+  if (in_array($vad, ['tilldela', 'angra', 'prio', 'verifiera', 'godkann', 'avsla'], true) && !$ledning) throw new InvalidArgumentException('Det är ledningen som gör det här.');
   $tillbud = ($a['typ'] ?? '') === 'tillbud';
   if ($tillbud && !$ledning) throw new InvalidArgumentException('Det är ledningen som utreder tillbud.');
   if ($tillbud && in_array($vad, ['inkop', 'kopt', 'godkann', 'avsla'], true)) throw new InvalidArgumentException('Tillbud har inga inköp.');
@@ -135,6 +135,22 @@ function service_steg(array $a, string $vad, array $me, string $nu, array $in, b
       if ($st !== 'inkop') $ny += ['status' => $till === '' ? 'ny' : 'tilldelad', 'av' => '', 'tagen' => ''];
       elseif ($a['av'] !== $till) $ny['av'] = '';
       return [array_merge($a, $ny), [$msg('tilldelad', $till === '' ? 'Vem som helst kan ta det' : 'Gav ärendet till ' . $namn($till))]];
+    case 'angra':
+      // Ledningen ångrar en tilldelning (2.4.3, Ångra efter en dragning i Planering): ärendet får tillbaka vem som hade
+      // det och statusen. in: till, status (ny, tilldelad, pagar, inkop), av, tagen.
+      if (!$oppen) throw new InvalidArgumentException($stangt[$st]);
+      $till = trim((string)($in['till'] ?? ''));
+      $status = (string)($in['status'] ?? '');
+      $av = trim((string)($in['av'] ?? ''));
+      if (!in_array($status, SERVICE_OPPNA, true)) throw new InvalidArgumentException('Okänd status.');
+      foreach ([$till, $av] as $x) if ($x !== '' && !isset($personal[$x])) throw new InvalidArgumentException('Personen finns inte i personalen.');
+      if ($status === 'pagar' && $av === '') throw new InvalidArgumentException('Någon måste göra det som pågår.');
+      if (($status === 'inkop') !== ($st === 'inkop')) throw new InvalidArgumentException('Ärendet har ändrats sedan dess.');
+      $tagen = (string)($in['tagen'] ?? '');
+      $ny = ['status' => $status, 'tilldelad' => $till, 'av' => $status === 'pagar' || $status === 'inkop' ? $av : '',
+        'tagen' => $status === 'pagar' || $status === 'inkop' ? ($tagen !== '' && strtotime($tagen) !== false ? date('c', strtotime($tagen)) : ($a['tagen'] ?: $nu)) : ''];
+      $vem = $status === 'pagar' ? $av : $till;
+      return [array_merge($a, $ny), [$msg('tilldelad', 'Ångrade' . ($vem !== '' ? ': tillbaka till ' . $namn($vem) : ': vem som helst kan ta det'))]];
     case 'prio':
       $prio = (int)($in['prio'] ?? -1);
       if ($prio < 0 || $prio > SERVICE_PRIO_MAX) throw new InvalidArgumentException('Prioriteten är 1–' . SERVICE_PRIO_MAX . ', eller ingen.');

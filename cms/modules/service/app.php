@@ -380,6 +380,8 @@ header('X-Frame-Options: DENY');
   .planrad .vecka + .plankol .pruta{flex:1 1 340px}
   /* 2.4.2: dra kort i Planering */
   .pkort[data-kort]{cursor:grab}
+  .toast:has(.toastknapp){display:flex;align-items:center;gap:16px}
+  .toastknapp{pointer-events:auto;margin-left:auto;flex:none;background:none;border:0;padding:6px 4px;color:inherit;font-weight:700;font-size:15px;text-decoration:underline;cursor:pointer}
   .pk-titel{-webkit-user-drag:none;user-select:none}
   .spoke{position:fixed;left:0;top:0;z-index:50;pointer-events:none;margin:0;box-shadow:0 14px 30px rgba(0,0,0,.28);opacity:.96}
   body.drar,body.drar *{cursor:grabbing!important;user-select:none}
