@@ -230,9 +230,9 @@ header('X-Frame-Options: DENY');
   .nyckeltal b{display:block;margin-top:4px;font:700 30px/1.1 var(--rubrik)}
   .nyckeltal .akut{background:var(--akut-bg);border-color:var(--akut)}
   .nyckeltal .akut p,.nyckeltal .akut b{color:var(--akut-text)}
-  .planrad{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
+  .planrad{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start;border-top:1px solid var(--linje2);padding-top:20px;margin-top:4px}
   .tavla{flex:999 1 600px;min-width:0;display:grid;grid-template-columns:repeat(var(--kol),minmax(190px,1fr));gap:12px;overflow-x:auto;padding-bottom:4px}
-  .pkol{display:flex;flex-direction:column;gap:8px;min-width:0}
+  .pkol{display:flex;flex-direction:column;gap:8px;min-width:0;background:rgba(120,130,125,.09);border-radius:14px;padding:10px;min-height:140px;align-self:stretch}
   .pkol h2{margin:0 4px 2px;font:600 13px/1.3 var(--text);color:var(--dampad);text-transform:uppercase;letter-spacing:.3px}
   .pkort{position:relative;background:var(--yta);border:1px solid var(--linje);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:6px}
   .pkort:hover{border-color:var(--linje2);box-shadow:0 2px 8px rgba(0,0,0,.06)}
@@ -378,6 +378,21 @@ header('X-Frame-Options: DENY');
   .planrad .vecka{flex:1 1 100%}
   .planrad .vecka + .plankol{flex-direction:row;flex-wrap:wrap;align-items:flex-start}
   .planrad .vecka + .plankol .pruta{flex:1 1 340px}
+  /* 2.4.2: dra kort i Planering */
+  .pkort[data-kort]{cursor:grab}
+  .pk-titel{-webkit-user-drag:none;user-select:none}
+  .spoke{position:fixed;left:0;top:0;z-index:50;pointer-events:none;margin:0;box-shadow:0 14px 30px rgba(0,0,0,.28);opacity:.96}
+  body.drar,body.drar *{cursor:grabbing!important;user-select:none}
+  .pkort.dras{opacity:.35}
+  .pkol.ejmal{opacity:.45}
+  .pkol[data-slapp],.pkol.mal{outline:2px dashed var(--linje2);outline-offset:-2px}
+  .pkol[data-slapp].over{outline:2px solid var(--accent);background:var(--klar-bg)}
+  .slapptips{margin:0 4px;font-size:13px;color:var(--dampad)}
+  .namnlista{display:flex;flex-direction:column;gap:6px}
+  .slappnamn{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 12px;border:1.5px dashed var(--linje2);border-radius:12px;background:var(--yta);font-weight:600;font-size:14px}
+  .slappnamn .ini{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--sand);font-size:12px}
+  .slappnamn.over{border-style:solid;border-color:var(--accent);background:var(--klar-bg);color:var(--accent)}
+  .slappnamn.over .ini{background:var(--accent);color:#fff}
 </style>
 </head>
 <body>

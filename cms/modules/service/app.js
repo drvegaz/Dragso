@@ -15,6 +15,7 @@
     toast: '', fel: '', upptagen: false, kanda: null, ny: { typ: 'fel', jag: true },
     rutin: null, rutinVal: null, hjalp: new Set(), utkast: {}, ko: Promise.resolve(),
     tillbaka: '#/', sok: '', planVy: 'tavla', efter: null,
+    drag: null,
     chatt: null, vecka: null, veckaFran: '', zoom: 1, kartSel: null, tb: { allvar: 0, skada: '' },
   };
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -125,7 +126,7 @@
         const a = nytt[0];
         visaToast((a.antal > 1 ? 'Anmält igen: ' : a.typ === 'tillbud' ? 'Nytt tillbud: ' : a.typ === 'uppdrag' ? 'Nytt uppdrag: ' : 'Nytt ärende: ') + titel(a) + (nytt.length > 1 ? ' (och ' + (nytt.length - 1) + ' till)' : ''), 6000);
         if (navigator.vibrate) navigator.vibrate([150, 80, 150]);
-      } else if (!tyst || ['lista', 'planering', 'karta', 'tillbud'].includes(S.vy)) ritaBevara();
+      } else if (!S.drag && (!tyst || ['lista', 'planering', 'karta', 'tillbud'].includes(S.vy))) ritaBevara();
     } catch (e) {
       if (e instanceof InteInloggad) { S.data = null; S.kanda = null; ritaLogin(); return; }
       if (!tyst) { S.fel = e.message; S.data ? rita() : ritaFel(e.message); }
@@ -379,7 +380,8 @@
     const nere = v ? `<span class="pk-vem${v.jag ? ' jag' : ''}">${esc(v.text)}${!akut && a.mal && a.status !== 'inkop' ? ' · mål ' + esc(langd(a.mal)) : ''}</span>`
       : a.status === 'ny' && S.data.ledning ? `<button class="pk-tilldela" data-tilldela="${a.id}">Tilldela</button>`
       : !akut && a.mal ? `<span class="pk-vem">Mål ${esc(langd(a.mal))}</span>` : '';
-    return `<div class="pkort${akut ? ' akut' : ''}">${topp}<a class="pk-titel" href="#/arende/${a.id}">${esc(titel(a))}</a>
+    const dra = S.data.ledning && a.typ !== 'tillbud' && OPPNA.includes(a.status);
+    return `<div class="pkort${akut ? ' akut' : ''}${S.drag && S.drag.id === a.id ? ' dras' : ''}"${dra ? ` data-kort="${a.id}"` : ''}>${topp}<a class="pk-titel" href="#/arende/${a.id}" draggable="false">${esc(titel(a))}</a>
       <span class="pk-sub">${esc(sub)}</span>${vantarAttest(a) ? '<span class="bricka st-attest">Väntar på godkännande</span>' : a.status === 'inkop' ? '<span class="bricka st-inkop">Väntar på inköp</span>' : ''}${nere}</div>`;
   }
   function ritaPlanering() {
@@ -395,12 +397,24 @@
     if (S.planVy === 'personal') {
       const har = (a) => a.status === 'pagar' || a.status === 'inkop' ? (a.av || a.tilldelad) : a.tilldelad;
       kolumner = [['', 'Ingen har det än'], ...d.personal.map((p) => [p.id, p.id === me().id ? p.namn + ' (du)' : p.namn])]
-        .map(([id, t]) => [t, synliga.filter((a) => (har(a) || '') === id)])
-        .filter(([, l], i) => i === 0 || l.length);
+        .map(([id, t]) => [t, synliga.filter((a) => (har(a) || '') === id), 'p:' + id])
+        .filter(([, l], i) => i === 0 || l.length || S.drag);
     } else {
-      kolumner = ['ny', 'tilldelad', 'pagar', ...(d.inkop ? ['inkop'] : [])].map((st) => [STATUS[st], synliga.filter((a) => a.status === st)]);
+      kolumner = ['ny', 'tilldelad', 'pagar', ...(d.inkop ? ['inkop'] : [])].map((st) => [STATUS[st], synliga.filter((a) => a.status === st), st]);
     }
-    const tavla = kolumner.map(([t, l]) => `<section class="pkol"><h2>${esc(t)} · ${l.length}</h2>${l.length ? l.map(planKort).join('') : '<p class="pk-tom">Inget här.</p>'}</section>`).join('');
+    // Medan ett kort dras (2.4.2): Tilldelad visar personalen att släppa på, Ny = vem som helst; i vyn Personal är
+    // varje kolumn en släppyta. Pågår och Väntar på inköp går inte att släppa på.
+    const pkol = ([t, l, nyckel]) => {
+      const rubrik = `<h2>${esc(t)} · ${l.length}</h2>`;
+      const kort = l.length ? l.map(planKort).join('') : '<p class="pk-tom">Inget här.</p>';
+      if (!S.drag) return `<section class="pkol">${rubrik}${kort}</section>`;
+      if (nyckel.startsWith('p:')) return `<section class="pkol" data-slapp="${esc(nyckel.slice(2))}">${rubrik}${kort}</section>`;
+      if (nyckel === 'tilldelad') return `<section class="pkol mal">${rubrik}<p class="slapptips">Släpp på den som ska ha det</p><div class="namnlista">${d.personal.map((p) =>
+        `<div class="slappnamn" data-slapp="${esc(p.id)}"><span class="ini" aria-hidden="true">${esc(p.namn.trim().charAt(0).toUpperCase())}</span>${esc(p.id === me().id ? p.namn + ' (du)' : p.namn)}</div>`).join('')}</div></section>`;
+      if (nyckel === 'ny') return `<section class="pkol" data-slapp="">${rubrik}<p class="slapptips">Släpp här: vem som helst kan ta det</p>${kort}</section>`;
+      return `<section class="pkol ejmal">${rubrik}${kort}</section>`;
+    };
+    const tavla = kolumner.map(pkol).join('');
     const besHtml = bes.length ? bes.map((b) => {
       if (b.typ === 'kontroll') {
         const href = '#/rutin/' + b.r.id + (b.r.korning ? '/k' + b.r.korning.id : '');
@@ -1076,10 +1090,10 @@
   }
 
   // Ett steg direkt från Planering (verifiera, godkänna ett inköp, utreda ett tillbud).
-  function direktSteg(id, vad, klart) {
+  function direktSteg(id, vad, klart, extra = {}) {
     if (S.upptagen) return Promise.resolve(false);
     S.upptagen = true; S.fel = '';
-    return api('service_steg', { body: { id, vad } })
+    return api('service_steg', { body: { id, vad, ...extra } })
       .then(() => { S.upptagen = false; if (klart) visaToast(klart); return laddaLista(true).then(() => true); })
       .catch((e) => { S.upptagen = false; if (e instanceof InteInloggad) { ritaLogin(); return false; } S.fel = e.message; ritaBevara(); return false; });
   }
@@ -1247,6 +1261,79 @@
     if (ev.key === 'Escape' && (S.blad || S.meny)) { S.blad = null; S.meny = false; ritaBevara(); }
   });
 
+  // ---- Dra kort i Planering (2.4.2) ----
+  // Mus: dra mer än 6 px. Pekskärm: håll kvar en tredjedels sekund, sedan dra. Kortet följer pekaren (en kopia utanför
+  // #app, så att den överlever en omritning); släppytan under pekaren markeras. Esc avbryter.
+  let tryck = null;
+  function startaDrag(x, y) {
+    const a = S.data && S.data.arenden.find((z) => z.id === tryck.id);
+    if (!a) { tryck = null; return; }
+    const r = tryck.el.getBoundingClientRect();
+    const spoke = tryck.el.cloneNode(true);
+    spoke.classList.add('spoke');
+    spoke.style.width = r.width + 'px';
+    tryck.dx = tryck.x - r.left; tryck.dy = tryck.y - r.top;
+    document.body.appendChild(spoke);
+    document.body.classList.add('drar');
+    tryck.spoke = spoke;
+    S.drag = { id: a.id };
+    if (navigator.vibrate && tryck.typ !== 'mouse') navigator.vibrate(30);
+    ritaBevara();
+    flyttaSpoke(x, y);
+  }
+  function malVid(x, y) { const e = document.elementFromPoint(x, y); return e ? e.closest('[data-slapp]') : null; }
+  function flyttaSpoke(x, y) {
+    tryck.spoke.style.transform = `translate(${x - tryck.dx}px, ${y - tryck.dy}px) rotate(2deg)`;
+    const mal = malVid(x, y);
+    document.querySelectorAll('.over').forEach((e) => { if (e !== mal) e.classList.remove('over'); });
+    if (mal) mal.classList.add('over');
+  }
+  function slutaDrag(x, y) {
+    const t = tryck;
+    tryck = null;
+    clearTimeout(t.timer);
+    if (!S.drag) return;
+    const mal = x == null ? null : malVid(x, y);
+    t.spoke.remove();
+    document.body.classList.remove('drar');
+    const id = S.drag.id;
+    S.drag = null;
+    S.efterDrag = Date.now();
+    if (mal) slapp(id, mal.dataset.slapp); else ritaBevara();
+  }
+  // Släppt på en person (eller '' = vem som helst): ge ärendet till den. Visas direkt och sparas sedan.
+  function slapp(id, till) {
+    const a = S.data.arenden.find((z) => z.id === id);
+    if (!a) { ritaBevara(); return; }
+    const har = a.status === 'ny' ? '' : (a.status === 'pagar' ? a.av || a.tilldelad : a.tilldelad) || '';
+    if (har === till && (till !== '' || a.status === 'ny')) { ritaBevara(); return; }
+    const person = S.data.personal.find((p) => p.id === till);
+    Object.assign(a, { tilldelad: till }, a.status === 'inkop' ? {} : { status: till ? 'tilldelad' : 'ny', av: '' });
+    ritaBevara();
+    direktSteg(id, 'tilldela', till ? `${titel(a)} → ${person ? person.namn : 'personen'}` : `${titel(a)}: vem som helst kan ta det.`, { till })
+      .then((ok) => { if (!ok) laddaLista(true); });
+  }
+  app.addEventListener('pointerdown', (ev) => {
+    const k = ev.target.closest('[data-kort]');
+    if (!k || ev.button !== 0 || S.vy !== 'planering' || ev.target.closest('button') || S.upptagen) return;
+    tryck = { id: Number(k.dataset.kort), x: ev.clientX, y: ev.clientY, el: k, typ: ev.pointerType };
+    if (ev.pointerType !== 'mouse') tryck.timer = setTimeout(() => { if (tryck && !S.drag) startaDrag(tryck.x, tryck.y); }, 350);
+  });
+  document.addEventListener('pointermove', (ev) => {
+    if (!tryck) return;
+    if (S.drag) { ev.preventDefault(); flyttaSpoke(ev.clientX, ev.clientY); return; }
+    const d = Math.hypot(ev.clientX - tryck.x, ev.clientY - tryck.y);
+    if (tryck.typ === 'mouse') { if (d > 6) startaDrag(ev.clientX, ev.clientY); }
+    else if (d > 10) { clearTimeout(tryck.timer); tryck = null; }   // pekskärmen skrollar i stället
+  });
+  document.addEventListener('pointerup', (ev) => { if (tryck) slutaDrag(ev.clientX, ev.clientY); });
+  document.addEventListener('pointercancel', () => { if (tryck) slutaDrag(null, null); });
+  document.addEventListener('touchmove', (ev) => { if (S.drag) ev.preventDefault(); }, { passive: false });
+  document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && tryck && S.drag) slutaDrag(null, null); });
+  // Klicket som avslutar en dragning öppnar inte ärendet.
+  app.addEventListener('click', (ev) => { if (S.efterDrag && Date.now() - S.efterDrag < 400) { ev.preventDefault(); ev.stopPropagation(); } }, true);
+  app.addEventListener('dragstart', (ev) => { if (ev.target.closest && ev.target.closest('[data-kort]')) ev.preventDefault(); });
+
   // ---- Adresser ----
   function route() {
     if (!S.data) return;
@@ -1279,7 +1366,7 @@
     if (S.vy === 'planering' && S.planVy === 'vecka') laddaVecka(S.veckaFran);
   }, LISTA_MS);
   setInterval(() => { if (!document.hidden && S.data && S.vy === 'arende') hamtaNytt(); }, ARENDE_MS);
-  setInterval(() => { if (!document.hidden && S.data && S.vy !== 'ny' && !(S.blad && S.blad.typ === 'signera')) ritaBevara(); }, 60000);   // tiden kvar
+  setInterval(() => { if (!document.hidden && S.data && S.vy !== 'ny' && !S.drag && !(S.blad && S.blad.typ === 'signera')) ritaBevara(); }, 60000);   // tiden kvar
   document.addEventListener('visibilitychange', () => {
     if (document.hidden || !S.data) return;
     if (S.vy === 'arende') { hamtaNytt(); markeraLast(); } else if (S.vy !== 'rutin') laddaLista(true);

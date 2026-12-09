@@ -236,8 +236,8 @@ till one.com i stället för att skripten körs om på gamla innehållet. Alla r
 10. **Serviceappens databas** (när nästa version är byggd, se avsnittet Serviceappen):
     - Ärendena, personalen och inloggningarna ligger i en databas och inte längre i `cms/storage/service/`. De följer alltså
       inte med när filerna flyttas.
-    - Exportera från testsidans databas på Strato och importera till `dragso_seservice` på one.com (`service_export()` /
-      importen i modulen), eller börja tomt om testsidan bara har provärenden. Fråga Mattias vilket.
+    - **Beslut Mattias 2026-12-09:** one.com börjar tomt; testsidans ärenden, personal och exempelrutin flyttas inte.
+      Testsidans databas får ligga kvar tills bytet och töms då. Andreas lägger in personalen och rutinerna i CMS:et.
     - Fotona i `cms/storage/service/foton/` flyttas som filer.
     - one.coms databasuppgifter finns redan i `config.server.php` (2026-12-09). Nyckeln döps om till `service_db` när modulen
       byggs.
@@ -1013,3 +1013,8 @@ utför); vyn som listor Att göra / Ledning / Inköp / Klara (Arkiv) med sök. B
 - 2026-12-09: cms-core 2.4.1: mejl till andreas@dragso.se om varje nytt tillbud (`arbetsgang.tillbud_epost`), med fälten,
   fotot och länk till tillbudet. Provat i kopian (e-postfångaren), uppladdat till testsidan (där går mejlen till Mattias).
   Rättat ett test i cms-core som använde ett fast klockslag i dag. Attestgränsen 1 000 kr bekräftad av Mattias.
+- 2026-12-09: Bytet skjuts till i kväll eller senare (Mattias). Serviceappens databas: one.com börjar tomt, testsidans töms
+  vid bytet (Fas 6 steg 10). Fråga till paxess om utcheckningar (för städning "Från bokningen") skriven åt Andreas.
+- 2026-12-09: cms-core 2.4.2 (Mattias): Planering med linje mellan nyckeltalen och tavlan och bakgrund på kolumnerna; dra ett
+  kort till Tilldelad och släpp på ett namn (Ny = vem som helst; i vyn Personal på personens kolumn). Mus: dra; pekskärm: håll
+  kvar 0,35 s. Provat i kopian med mus (prova_drag), inte på riktig pekskärm. Testsidan.
