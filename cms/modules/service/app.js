@@ -1,6 +1,7 @@
 // Modulen "service": appen för personalen (2.0). Läses in av app.php. SERVICE = { api, namn }.
 // Vyer (adressen efter #): Mina uppgifter (#/), ett ärende med chatt (#/arende/12), Nytt ärende (#/ny) och en rutin
-// med checklistan (#/rutin/3 = dagens körning, #/rutin/3/k40 = en viss körning; 2.1).
+// med checklistan (#/rutin/3 = dagens körning, #/rutin/3/k40 = en viss körning; 2.1) och Planering för ledningen på
+// datorn (#/planering, 2.3: nyckeltal, tavla per status eller per person, beslut att fatta, dagens rutiner).
 // Uppdatering med polling: listan var 30:e sekund, ett öppet ärende var 5:e sekund (bara det som är nytt, efter=<id>),
 // ingenting när appen ligger i bakgrunden. Inga websockets.
 'use strict';
@@ -12,6 +13,7 @@
     ar: null, med: [], senaste: 0, lastTill: 0, lage: 'intern', text: '', foto: null, meny: false, blad: null,
     toast: '', fel: '', upptagen: false, kanda: null, ny: { typ: 'fel', jag: true },
     rutin: null, rutinVal: null, hjalp: new Set(), utkast: {}, ko: Promise.resolve(),
+    tillbaka: '#/', sok: '', planVy: 'tavla', efter: null,
   };
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const DAGAR = ['Söndag', 'Måndag', 'Tisdag', 'Onsdag', 'Torsdag', 'Fredag', 'Lördag'];
@@ -21,6 +23,7 @@
   const svg = (d, w = 22, extra = '') => `<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"${extra}>${d}</svg>`;
   const ikon = {
     tillbaka: svg('<path d="M15 18l-6-6 6-6"/>'),
+    tavla: svg('<rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="10" rx="1"/><rect x="17" y="4" width="4" height="13" rx="1"/>', 20),
     klocka: svg('<path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21h4"/>', 20),
     mer: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>',
     kamera: svg('<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>', 20),
@@ -113,7 +116,7 @@
         const a = nytt[0];
         visaToast((a.antal > 1 ? 'Anmält igen: ' : a.typ === 'uppdrag' ? 'Nytt uppdrag: ' : 'Nytt ärende: ') + titel(a) + (nytt.length > 1 ? ' (och ' + (nytt.length - 1) + ' till)' : ''), 6000);
         if (navigator.vibrate) navigator.vibrate([150, 80, 150]);
-      } else if (!tyst || S.vy === 'lista') ritaBevara();
+      } else if (!tyst || S.vy === 'lista' || S.vy === 'planering') ritaBevara();
     } catch (e) {
       if (e instanceof InteInloggad) { S.data = null; S.kanda = null; ritaLogin(); return; }
       if (!tyst) { S.fel = e.message; S.data ? rita() : ritaFel(e.message); }
@@ -129,6 +132,8 @@
       S.ar = { ...d.arende, _hamtad: Date.now() };
       S.med = d.arende.meddelanden;
       S.senaste = S.med.length ? S.med[S.med.length - 1].id : 0;
+      if (S.efter === 'tilldela' && S.data.ledning && OPPNA.includes(S.ar.status)) S.blad = { typ: 'tilldela' };
+      S.efter = null;
       rita();
       tillBotten();
       markeraLast();
@@ -190,7 +195,9 @@
     if (S.vy === 'arende') app.innerHTML = ritaArende();
     else if (S.vy === 'rutin') app.innerHTML = ritaRutin();
     else if (S.vy === 'ny') app.innerHTML = ritaNy();
+    else if (S.vy === 'planering') app.innerHTML = ritaPlanering();
     else app.innerHTML = ritaLista();
+    document.body.classList.toggle('bred', S.vy === 'planering');
     if (S.toast) app.insertAdjacentHTML('beforeend', `<div class="toast${S.blad ? ' topp' : S.vy === 'arende' || S.vy === 'rutin' ? ' hog' : ''}" role="status">${esc(S.toast)}</div>`);
     if (S.blad) { app.insertAdjacentHTML('beforeend', ritaBlad()); if (S.blad.typ === 'signera') startaSignatur(); }
     const ta = document.getElementById('meddelande');
@@ -284,12 +291,114 @@
     const visaFilter = S.flik === 'arenden' ? nAlla !== nMina : S.flik === 'rutiner' && rutiner.some((r) => !r.min && !r.behov);
     const [fMina, fAlla] = S.flik === 'rutiner' ? [minaR.length, rutiner.filter((r) => !r.behov).length] : [nMina, nAlla];
     return `<header class="topp"><div class="rad"><div><p>${esc(DAGAR[new Date().getDay()])} · ${esc(d.me.namn)} · ${esc(d.me.rollNamn)}</p><h1>Mina uppgifter</h1></div>
-        <button class="rund" data-a="olasta" aria-label="${olasta ? olasta + ' ärenden med olästa meddelanden' : 'Inga olästa meddelanden'}">${ikon.klocka}${olasta ? `<span class="prick">${olasta}</span>` : ''}</button></div>
+        <div class="toppknappar">${d.ledning ? `<a class="rund" href="#/planering" aria-label="Planering" title="Planering">${ikon.tavla}</a>` : ''}<button class="rund" data-a="olasta" aria-label="${olasta ? olasta + ' ärenden med olästa meddelanden' : 'Inga olästa meddelanden'}">${ikon.klocka}${olasta ? `<span class="prick">${olasta}</span>` : ''}</button></div></div>
       <div class="segment" role="group" aria-label="Visa">${flikar.map(([id, t, n]) => `<button data-flik="${id}" aria-pressed="${S.flik === id}">${t} · ${n}</button>`).join('')}</div>
       ${visaFilter ? `<div class="filter" role="group" aria-label="Vems"><button data-visa="mina" aria-pressed="${S.visa === 'mina'}">Mina · ${fMina}</button><button data-visa="alla" aria-pressed="${S.visa === 'alla'}">${S.flik === 'rutiner' ? 'Alla' : 'Alla öppna'} · ${fAlla}</button></div>` : ''}
       ${S.fel ? `<p class="fel" role="alert">${esc(S.fel)}</p>` : ''}</header>
       <main class="lista">${innehall}<p class="fot">${esc(d.namn)} · <button class="lank" data-a="loggaut">Logga ut</button></p></main>
       ${ritaNav()}`;
+  }
+
+  // ---- Planering (2.3): ledningens överblick på datorn ----
+  const veckonr = (d) => {
+    const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+    t.setUTCDate(t.getUTCDate() + 4 - (t.getUTCDay() || 7));
+    return Math.ceil(((t - Date.UTC(t.getUTCFullYear(), 0, 1)) / 86400000 + 1) / 7);
+  };
+  const traff = (a) => {
+    const q = S.sok.trim().toLowerCase();
+    if (!q) return true;
+    const vem = [a.tilldelad, a.av].filter(Boolean).map(namn).join(' ');
+    return [titel(a), a.plats, kortPlats(a.plats), a.text, a.nummer, vem, '#' + a.id].join(' ').toLowerCase().includes(q);
+  };
+  // Det som väntar på ledningen: över tidsmålet eller akut, klart men inte verifierat, rutiner att kontrollsignera.
+  function beslut(d) {
+    const ut = [];
+    for (const a of d.arenden) {
+      if (brattom(a)) {
+        const k = kvar(a);
+        ut.push({ typ: 'akut', a, etikett: (a.akut ? 'Akut' : 'Eskalerat · över tidsmålet') + (k != null && k < 0 ? ' · ' + langd(k) + ' över' : k != null ? ' · ' + langd(k) + ' kvar' : '') });
+      } else if (a.status === 'klar') ut.push({ typ: 'verifiera', a, etikett: 'Klart · väntar på verifiering' });
+    }
+    for (const r of d.rutiner || []) if (r.kontroll && r.status === 'klar') ut.push({ typ: 'kontroll', r, etikett: 'Rutin · väntar på kontrollsignering' });
+    return ut;
+  }
+  function planKort(a) {
+    const k = kvar(a), akut = brattom(a), v = vemHar(a);
+    const topp = akut ? `<span class="pk-akut">${a.akut ? 'Akut' : 'Över tidsmålet'}${k != null ? ' · ' + (k >= 0 ? langd(k) + ' kvar' : langd(k) + ' över') : ''}</span>` : '';
+    const kalla = a.kalla === 'gast' ? 'Gäst via QR' : a.typ === 'uppdrag' ? 'Uppdrag' : 'Personal';
+    const sub = [kortPlats(a.plats), kalla, a.antal > 1 ? a.antal + ' anmälningar' : '', a.olasta ? a.olasta + ' olästa' : ''].filter(Boolean).join(' · ');
+    const nere = v ? `<span class="pk-vem${v.jag ? ' jag' : ''}">${esc(v.text)}${!akut && a.mal && a.status !== 'inkop' ? ' · mål ' + esc(langd(a.mal)) : ''}</span>`
+      : a.status === 'ny' && S.data.ledning ? `<button class="pk-tilldela" data-tilldela="${a.id}">Tilldela</button>`
+      : !akut && a.mal ? `<span class="pk-vem">Mål ${esc(langd(a.mal))}</span>` : '';
+    return `<div class="pkort${akut ? ' akut' : ''}">${topp}<a class="pk-titel" href="#/arende/${a.id}">${esc(titel(a))}</a>
+      <span class="pk-sub">${esc(sub)}</span>${a.status === 'inkop' ? '<span class="bricka st-inkop">Väntar på inköp</span>' : ''}${nere}</div>`;
+  }
+  function ritaPlanering() {
+    const d = S.data;
+    const oppna = d.arenden.filter((a) => OPPNA.includes(a.status));
+    const synliga = oppna.filter(traff).sort((x, y) => (brattom(y) - brattom(x)) || (x.prio || 9) - (y.prio || 9) || x.id - y.id);
+    const rutiner = (d.rutiner || []).filter((r) => !r.behov || r.korning);
+    const rKlara = rutiner.filter((r) => KLARA_R.includes(r.status)).length;
+    const bes = beslut(d);
+    const nAkut = oppna.filter(brattom).length;
+    let kolumner;
+    if (S.planVy === 'personal') {
+      const har = (a) => a.status === 'pagar' || a.status === 'inkop' ? (a.av || a.tilldelad) : a.tilldelad;
+      kolumner = [['', 'Ingen har det än'], ...d.personal.map((p) => [p.id, p.id === me().id ? p.namn + ' (du)' : p.namn])]
+        .map(([id, t]) => [t, synliga.filter((a) => (har(a) || '') === id)])
+        .filter(([, l], i) => i === 0 || l.length);
+    } else {
+      kolumner = ['ny', 'tilldelad', 'pagar', ...(d.inkop ? ['inkop'] : [])].map((st) => [STATUS[st], synliga.filter((a) => a.status === st)]);
+    }
+    const tavla = kolumner.map(([t, l]) => `<section class="pkol"><h2>${esc(t)} · ${l.length}</h2>${l.length ? l.map(planKort).join('') : '<p class="pk-tom">Inget här.</p>'}</section>`).join('');
+    const besHtml = bes.length ? bes.map((b) => {
+      if (b.typ === 'kontroll') {
+        const href = '#/rutin/' + b.r.id + (b.r.korning ? '/k' + b.r.korning.id : '');
+        return `<div class="beslut"><p class="be-etikett">${esc(b.etikett)}</p><p class="be-titel">${esc(b.r.namn)}</p>
+          <p class="be-sub">${esc(b.r.korning && b.r.korning.klar_namn ? 'Signerad av ' + b.r.korning.klar_namn : '')}</p><div class="be-knappar"><a class="knapp" href="${href}">Kontrollsignera</a></div></div>`;
+      }
+      const a = b.a, v = vemHar(a);
+      const knappar = b.typ === 'verifiera'
+        ? `<button class="knapp" data-verifiera="${a.id}">Verifiera</button><a class="knapp ram" href="#/arende/${a.id}">Öppna</a>`
+        : a.status === 'ny' && !a.tilldelad ? `<button class="knapp" data-tilldela="${a.id}">Tilldela</button><a class="knapp ram" href="#/arende/${a.id}">Öppna</a>`
+        : `<a class="knapp ram" href="#/arende/${a.id}">Öppna</a>`;
+      return `<div class="beslut${b.typ === 'akut' ? ' akut' : ''}"><p class="be-etikett">${esc(b.etikett)}</p><p class="be-titel">${esc(titel(a))}</p>
+        <p class="be-sub">${esc([kortPlats(a.plats), v ? v.text : ''].filter(Boolean).join(' · '))}</p><div class="be-knappar">${knappar}</div></div>`;
+    }).join('') : '<p class="pk-tom">Inget väntar på beslut.</p>';
+    const rutRad = (r) => {
+      const k = r.korning, klar = KLARA_R.includes(r.status);
+      const [cls, txt] = klar ? ['klar', r.status === 'kontrollerad' ? 'Kontrollerad' : 'Klar ' + tid(k.klar)]
+        : r.sen ? ['sen', 'Sen · klar senast ' + r.senast]
+        : r.status === 'pagar' ? ['pagar', k.klara + '/' + k.totalt]
+        : ['ej', r.senast ? 'Klar senast ' + r.senast : r.start ? 'Startar ' + r.start : 'I dag'];
+      return `<a class="prutin" href="#/rutin/${r.id}"><span class="prick ${cls}" aria-hidden="true"></span><span class="pr-namn">${esc(r.namn)}</span><span class="pr-nar ${cls}">${esc(txt)}</span></a>`;
+    };
+    const nu = new Date();
+    const sida = (h, t, a, cur) => `<${h ? 'a href="' + h + '"' : 'button data-a="' + a + '"'}${cur ? ' aria-current="page"' : ''}>${t}</${h ? 'a' : 'button'}>`;
+    return `<div class="plan">
+      <aside class="plansida"><p class="plannamn">${esc(d.namn)}</p>
+        <nav aria-label="Serviceappen">${sida('#/planering', 'Planering', '', true)}${sida('', 'Ärenden', 'till-arenden')}${sida('', 'Rutiner', 'till-rutiner')}${d.inkop ? sida('', 'Inköp', 'till-inkop') : ''}</nav>
+        <p class="planvem">${esc(d.me.namn)} · ${esc(d.me.rollNamn)}<br><button class="lank" data-a="loggaut">Logga ut</button></p></aside>
+      <div class="planyta">
+        <header class="planhuvud"><div><p>${esc(DAGAR[nu.getDay()])} · vecka ${veckonr(nu)}</p><h1>Planering</h1></div>
+          <div class="planverktyg"><label class="sr" for="plansok">Sök</label><input id="plansok" type="search" placeholder="Sök ärende, plats eller person" value="${esc(S.sok)}" autocomplete="off">
+            <div class="segment" role="group" aria-label="Visa tavlan"><button data-planvy="tavla" aria-pressed="${S.planVy === 'tavla'}">Status</button><button data-planvy="personal" aria-pressed="${S.planVy === 'personal'}">Personal</button></div>
+            <button class="knapp" data-a="ny">+ Nytt ärende</button></div></header>
+        ${S.fel ? `<p class="fel" role="alert">${esc(S.fel)}</p>` : ''}
+        <section class="nyckeltal" aria-label="Läget">
+          <div><p>Öppna ärenden</p><b>${oppna.length}</b></div>
+          <div class="${nAkut ? 'akut' : ''}"><p>Akuta / över tidsmål</p><b>${nAkut}</b></div>
+          <div><p>Rutiner i dag</p><b>${rKlara} / ${rutiner.length}</b></div>
+          <div><p>Beslut väntar</p><b>${bes.length}</b></div></section>
+        <div class="planrad">
+          <div class="tavla" style="--kol:${kolumner.length}">${tavla}</div>
+          <aside class="plankol">
+            <section class="pruta"><h2>Beslut att fatta</h2>${besHtml}</section>
+            <section class="pruta"><h2>Dagens rutiner</h2>${rutiner.length ? rutiner.map(rutRad).join('') : '<p class="pk-tom">Inga rutiner i dag.</p>'}</section>
+          </aside></div>
+        ${S.sok.trim() && !synliga.length ? '<p class="pk-tom">Inga öppna ärenden matchar sökningen.</p>' : ''}
+      </div></div>`;
   }
 
   function ritaNav() {
@@ -734,16 +843,26 @@
     try {
       await api('service_login', { body: { kod: document.getElementById('kod').value } });
       await laddaLista();
-      route();
+      start();
     } catch (e) { ritaLogin(e.message); }
   });
 
   app.addEventListener('click', (ev) => {
-    const t = ev.target.closest('[data-a],[data-steg],[data-flik],[data-visa],[data-lage],[data-till],[data-prio],[data-nytyp],[data-namn],[data-rbock],[data-rjanej],[data-rarende],[data-hjalp]');
+    const t = ev.target.closest('[data-a],[data-steg],[data-flik],[data-visa],[data-lage],[data-till],[data-prio],[data-nytyp],[data-namn],[data-rbock],[data-rjanej],[data-rarende],[data-hjalp],[data-planvy],[data-tilldela],[data-verifiera]');
     if (!t) { if (S.meny && !ev.target.closest('.meny')) { S.meny = false; ritaBevara(); } return; }
     const a = t.dataset.a;
     if (a === 'stang' && ev.target !== t) return;   // klick inne i bladet
     if (t.dataset.flik) { S.flik = t.dataset.flik; rita(); return; }
+    if (t.dataset.planvy) { S.planVy = t.dataset.planvy; ritaBevara(); return; }
+    if (t.dataset.tilldela) { S.efter = 'tilldela'; location.hash = '#/arende/' + t.dataset.tilldela; return; }
+    if (t.dataset.verifiera) {
+      if (S.upptagen) return;
+      S.upptagen = true;
+      api('service_steg', { body: { id: Number(t.dataset.verifiera), vad: 'verifiera' } })
+        .then(() => { S.upptagen = false; visaToast('Verifierat.'); return laddaLista(true); })
+        .catch((e) => { S.upptagen = false; if (e instanceof InteInloggad) { ritaLogin(); return; } S.fel = e.message; ritaBevara(); });
+      return;
+    }
     if (t.dataset.rbock) { const v = S.rutin.svar[t.dataset.rbock]; rutinSvar(t.dataset.rbock, v && v.varde !== '' ? '' : '1'); return; }
     if (t.dataset.rjanej) { const id = t.dataset.stegId, v = S.rutin.svar[id]; rutinSvar(id, v && v.varde === t.dataset.rjanej ? '' : t.dataset.rjanej); return; }
     if (t.dataset.hjalp) { const id = t.dataset.hjalp; if (S.hjalp.has(id)) S.hjalp.delete(id); else S.hjalp.add(id); ritaBevara(); return; }
@@ -780,7 +899,8 @@
       steg(v);
       return;
     }
-    if (a === 'hem') { location.hash = '#/'; return; }
+    if (a === 'hem') { location.hash = S.tillbaka; return; }
+    if (a && a.startsWith('till-')) { S.flik = { 'till-arenden': 'arenden', 'till-rutiner': 'rutiner', 'till-inkop': 'inkop' }[a]; S.visa = 'alla'; location.hash = '#/'; return; }
     if (a === 'ny') { S.fel = ''; location.hash = '#/ny'; return; }
     if (a === 'meny') { S.meny = !S.meny; ritaBevara(); return; }
     if (a === 'skicka') { skicka(); return; }
@@ -826,6 +946,7 @@
 
   app.addEventListener('input', (ev) => {
     const t = ev.target;
+    if (t.id === 'plansok') { S.sok = t.value; ritaBevara(); return; }
     if (t.id === 'meddelande') {
       const fore = mentionForslag().map((p) => p.id).join();
       S.text = t.value;
@@ -869,14 +990,15 @@
     const mr = h.match(/^#\/rutin\/(\d+)(?:\/k(\d+))?$/);
     if (mr) { S.vy = 'rutin'; S.flik = 'rutiner'; window.scrollTo(0, 0); oppnaRutin(Number(mr[1]), mr[2] ? Number(mr[2]) : 0); return; }
     S.sel = null; S.ar = null; S.rutin = null; S.rutinVal = null;
-    S.vy = h === '#/ny' ? 'ny' : 'lista';
+    S.vy = h === '#/ny' ? 'ny' : h === '#/planering' && S.data.ledning ? 'planering' : 'lista';
+    if (S.vy !== 'ny') S.tillbaka = S.vy === 'planering' ? '#/planering' : '#/';
     rita();
     window.scrollTo(0, 0);
   }
   window.addEventListener('hashchange', route);
 
   // ---- Uppdatering ----
-  setInterval(() => { if (!document.hidden && S.data && S.vy === 'lista') laddaLista(true); }, LISTA_MS);
+  setInterval(() => { if (!document.hidden && S.data && (S.vy === 'lista' || S.vy === 'planering')) laddaLista(true); }, LISTA_MS);
   setInterval(() => { if (!document.hidden && S.data && S.vy === 'arende') hamtaNytt(); }, ARENDE_MS);
   setInterval(() => { if (!document.hidden && S.data && S.vy !== 'ny' && !(S.blad && S.blad.typ === 'signera')) ritaBevara(); }, 60000);   // tiden kvar
   document.addEventListener('visibilitychange', () => {
@@ -884,5 +1006,11 @@
     if (S.vy === 'arende') { hamtaNytt(); markeraLast(); } else if (S.vy !== 'rutin') laddaLista(true);
   });
 
-  laddaLista().then(() => { if (S.data) route(); });
+  // Första vyn: ledningen på en dator börjar i Planering, alla andra i Mina uppgifter.
+  function start() {
+    if (!S.data) return;
+    if ((!location.hash || location.hash === '#/') && S.data.ledning && window.matchMedia('(min-width: 1000px)').matches) history.replaceState(null, '', '#/planering');
+    route();
+  }
+  laddaLista().then(start);
 })();

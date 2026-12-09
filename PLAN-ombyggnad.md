@@ -997,3 +997,8 @@ utför); vyn som listor Att göra / Ledning / Inköp / Klara (Arkiv) med sök. B
   (sv, en, de; tyskan AI-utkast) via ett engångsskript på testsidan med CMS:ets lås och sparfunktioner. Provat i kopian med
   en lokal e-postfångare (inga riktiga mejl): gäst → meddelande → klart → inget nytt besked vid klart igen. Uppladdat till
   testsidan, inte committat. Namn och telefon ligger kvar som egna fält (Mattias).
+- 2026-12-09: Serviceappen, skärm 5 Planering (cms-core 2.3). `#/planering` för Ledning och Admin, som landar där på en
+  dator (≥ 1000 px); i mobilen via knappen bredvid klockan. Nyckeltal, tavla per status eller per person, sökning, Beslut
+  att fatta (över tidsmålet → Tilldela/Öppna, klart → Verifiera, rutiner → Kontrollsignera) och dagens rutiner. Inte byggt
+  ur designen: vyn Vecka, Tillbud, Karta och objekt, attest av inköp (finns inte än). Provat i kopian (dator ljust och mörkt,
+  mobil, Kim utan Planering). Uppladdat till testsidan, inte committat. Alla fem skärmarna i designen är nu byggda.

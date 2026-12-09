@@ -199,6 +199,88 @@ header('X-Frame-Options: DENY');
   a.knapp{display:flex;align-items:center;justify-content:center;text-decoration:none}
   .signatur{display:block;width:100%;height:180px;background:#fff;border:1px solid var(--linje2);border-radius:12px;touch-action:none;margin:4px 0}
 
+  /* Planering (2.3): ledningens överblick på datorn */
+  .toppknappar{display:flex;gap:8px}
+  a.rund{display:flex;align-items:center;justify-content:center;color:var(--ink);text-decoration:none}
+  body.bred #app{max-width:none}
+  .plan{display:flex;min-height:100vh}
+  .plansida{flex:0 0 220px;background:#1C2320;color:#E8E6DE;padding:24px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
+  .plannamn{margin:0 10px 20px;font:700 18px/1.25 var(--rubrik);color:#fff}
+  .plansida nav{display:flex;flex-direction:column;gap:4px}
+  .plansida nav a,.plansida nav button{display:block;text-align:left;border:0;background:none;color:#C9CEC9;border-radius:10px;padding:11px 12px;font-size:14px;text-decoration:none;cursor:pointer}
+  .plansida nav a:hover,.plansida nav button:hover{background:rgba(255,255,255,.08);color:#fff}
+  .plansida nav [aria-current=page]{background:var(--accent);color:#fff;font-weight:600}
+  .planvem{margin:auto 10px 0;font-size:13px;color:#A9B0AC;line-height:1.6}
+  .planvem .lank{color:#E8E6DE;padding:0;min-height:0}
+  .planyta{flex:1;min-width:0;padding:24px 28px 40px;display:flex;flex-direction:column;gap:20px}
+  .planhuvud{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+  .planhuvud p{margin:0;font-size:13px;color:var(--dampad)}
+  .planhuvud h1{margin:2px 0 0;font:700 30px/1.15 var(--rubrik)}
+  .planverktyg{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .planverktyg input{width:280px;max-width:100%;height:44px;border:1px solid var(--linje2);border-radius:10px;padding:0 14px;font-size:14px;background:var(--yta);color:var(--ink)}
+  .planverktyg .segment{padding:3px}
+  .planverktyg .segment button{min-height:38px;padding:0 14px;font-size:13px}
+  .planverktyg .knapp{flex:none;padding:0 18px;font-size:14px}
+  .nyckeltal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  .nyckeltal div{background:var(--yta);border:1.5px solid transparent;border-radius:14px;padding:16px}
+  .nyckeltal p{margin:0;font-size:13px;color:var(--dampad)}
+  .nyckeltal b{display:block;margin-top:4px;font:700 30px/1.1 var(--rubrik)}
+  .nyckeltal .akut{background:var(--akut-bg);border-color:var(--akut)}
+  .nyckeltal .akut p,.nyckeltal .akut b{color:var(--akut-text)}
+  .planrad{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
+  .tavla{flex:999 1 600px;min-width:0;display:grid;grid-template-columns:repeat(var(--kol),minmax(190px,1fr));gap:12px;overflow-x:auto;padding-bottom:4px}
+  .pkol{display:flex;flex-direction:column;gap:8px;min-width:0}
+  .pkol h2{margin:0 4px 2px;font:600 13px/1.3 var(--text);color:var(--dampad);text-transform:uppercase;letter-spacing:.3px}
+  .pkort{position:relative;background:var(--yta);border:1px solid var(--linje);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:6px}
+  .pkort:hover{border-color:var(--linje2);box-shadow:0 2px 8px rgba(0,0,0,.06)}
+  .pkort.akut{border:1.5px solid var(--akut)}
+  .pk-akut{font-size:11px;font-weight:700;color:var(--akut-text);text-transform:uppercase;letter-spacing:.3px}
+  .pk-titel{font-size:14px;font-weight:600;color:var(--ink);text-decoration:none;line-height:1.3}
+  .pk-titel::after{content:'';position:absolute;inset:0;border-radius:12px}
+  .pk-titel:focus-visible{outline:none}
+  .pk-titel:focus-visible::after{outline:2px solid var(--accent);outline-offset:2px}
+  .pk-sub{font-size:12px;color:var(--dampad)}
+  .pk-vem{font-size:12px;font-weight:600;color:var(--klar)}
+  .pk-vem.jag{color:var(--accent)}
+  .pkort .bricka{align-self:flex-start}
+  .pk-tilldela{position:relative;z-index:1;min-height:32px;border:1px dashed var(--linje2);border-radius:8px;background:var(--yta);font-size:12px;color:var(--ink);cursor:pointer}
+  .pk-tilldela:hover{border-color:var(--accent);color:var(--accent)}
+  .pk-tom{margin:0;padding:10px 4px;font-size:13px;color:var(--dampad)}
+  .plankol{flex:1 1 300px;display:flex;flex-direction:column;gap:12px;min-width:0}
+  .pruta{background:var(--yta);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
+  .pruta h2{margin:0;font:700 15px/1.3 var(--text)}
+  .beslut{display:flex;flex-direction:column;gap:4px;border-bottom:1px solid var(--linje);padding-bottom:12px}
+  .beslut:last-child{border-bottom:0;padding-bottom:0}
+  .beslut p{margin:0}
+  .be-etikett{font-size:12px;color:var(--dampad)}
+  .beslut.akut .be-etikett{color:var(--akut-text);font-weight:600}
+  .be-titel{font-size:14px;font-weight:600}
+  .be-sub{font-size:12px;color:var(--dampad)}
+  .be-knappar{display:flex;gap:8px;margin-top:4px}
+  .be-knappar .knapp{min-height:36px;font-size:13px;border-radius:8px;display:flex;align-items:center;justify-content:center;text-decoration:none}
+  .prutin{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;padding:2px 0}
+  .prutin:hover .pr-namn{text-decoration:underline}
+  .prutin .prick{width:10px;height:10px;border-radius:5px;flex:none}
+  .prick.klar{background:var(--accent)}
+  .prick.pagar{background:#D9A23A}
+  .prick.sen{background:var(--akut)}
+  .prick.ej{border:2px solid var(--linje2)}
+  .pr-namn{flex:1;font-size:13px}
+  .pr-nar{font-size:12px;color:var(--dampad);white-space:nowrap}
+  .pr-nar.sen{color:var(--akut-text);font-weight:600}
+  @media (prefers-color-scheme:dark){.plansida{background:#0E1211}}
+  @media (max-width:900px){
+    .plan{flex-direction:column}
+    .plansida{position:static;height:auto;flex:none;flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:12px 16px}
+    .plannamn{margin:0 8px 0 0;font-size:16px}
+    .plansida nav{flex-direction:row;flex-wrap:wrap}
+    .plansida nav a,.plansida nav button{padding:8px 10px}
+    .planvem{margin:0 0 0 auto}
+    .planyta{padding:16px}
+    .nyckeltal{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .planverktyg input{width:100%}
+  }
+
   /* Blad (dialoger), meny, formulär, inloggning */
   .tackning{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:10;display:flex;align-items:flex-end;justify-content:center}
   .blad{background:var(--yta);width:100%;max-width:680px;border-radius:20px 20px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto}
