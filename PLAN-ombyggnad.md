@@ -366,8 +366,9 @@ placerat dem i CMS:et (Mer → Serviceappen, sparas i `cms/storage/service/karta
 - Ordningen:
   1. Förslaget (klart 2026-12-09).
   2. Databaslagret, migreringen från JSON och testerna.
-  3. Skärmarna, en i taget: först Mina uppgifter och Ärende med chatt (byggda i cms-core 2.0, 2026-12-09, på testsidan).
-  4. Kvar till senare versioner: Karta, Chatt-listan, Tillbud, Rutiner, sök bland klara, att lägga upp återkommande
+  3. Skärmarna, en i taget: först Mina uppgifter och Ärende med chatt (byggda i cms-core 2.0, 2026-12-09, på testsidan),
+     sedan Rutiner med checklista (cms-core 2.1, 2026-12-09, på testsidan).
+  4. Kvar till senare versioner: Karta, Chatt-listan, Tillbud, sök bland klara, att lägga upp återkommande
      uppdrag i appen (de körs ändå), och att meddelanden Till gästen faktiskt skickas.
 
 **Kvar:** Andreas placerar de tio servicehusen, "Du är här" med GPS (kartbilden måste kalibreras mot tre punkter; Mattias:
@@ -973,3 +974,11 @@ utför); vyn som listor Att göra / Ledning / Inköp / Klara (Arkiv) med sök. B
   - Testsidan: koden uppladdad. Vid första anropet flyttades testsidans 4 ärenden, 2 personer och inloggningarna in i
     Strato-databasen; filerna heter nu `*.migrerad`. Kopia av filerna före flytten: scratchpad
     `testsida-service-fore-2.0` (tillfällig). `service.json` fick `typsnitt` (Figtree och Familjen Grotesk).
+- 2026-12-09: Serviceappen, skärm 3 Rutiner (cms-core 2.1). Rutiner byggs i CMS:et under Mer → Serviceappen: schema
+  (dag, veckodagar, dag i månaden, vid behov), säsong, roll/person, foto när klar, kontrollsignering och steg (rubrik, bock,
+  ja/nej, siffra med gränser, foto, fritext) med instruktion (text, bild, video). Ändrade steg = ny version. Appen: fliken
+  Rutiner, Dagens rutiner under Ärenden, checklistan med förlopp, avvikelse → Skapa ärende, signatur med fingret, ledningens
+  kontrollsignering och rapport som PDF (utskrift). CMS-sidan visar missade dagar, genomförda rutiner och länken för QR-kod.
+  Rättat på vägen: aviseringen låg över signaturytan, och man aviserades om ärenden man själv skapat. Tester gröna (alla tre
+  sviterna); provat i kopian med Playwright (admin bygger, Kim gör, Andreas kontrollsignerar, mobil ljust och mörkt). Uppladdat
+  till testsidan; schemats steg 2 byggdes i Strato-databasen utan fel. Inga rutiner inlagda där än. Inte committat.

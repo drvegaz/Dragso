@@ -153,6 +153,52 @@ header('X-Frame-Options: DENY');
   .forslag{display:flex;gap:6px;flex-wrap:wrap}
   .forslag button{min-height:36px;padding:0 12px;border-radius:18px;border:1px solid var(--linje2);background:var(--bg);font-size:14px}
 
+  /* Rutiner (2.1): kortet i listan och checklistan */
+  .kort .antal{font-size:15px;font-weight:700;color:var(--ink)}
+  .stapel{display:block;flex:1;height:8px;border-radius:4px;background:var(--sand);overflow:hidden}
+  .stapel span{display:block;height:8px;background:var(--accent);border-radius:4px;transition:width .2s}
+  .kort .stapel{margin-top:4px}
+  .forlopp{display:flex;align-items:center;gap:10px;font-size:13px}
+  .steglista{flex:1;padding:12px 16px 24px;display:flex;flex-direction:column;gap:8px}
+  .avdelning{margin:10px 0 0;font-size:12px;font-weight:600;color:var(--dampad);letter-spacing:.4px;text-transform:uppercase;font-family:var(--text)}
+  .steg{background:var(--yta);border:1px solid var(--linje);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+  .steg.oppen{border:1.5px solid var(--accent)}
+  .stegrad{display:flex;align-items:center;gap:12px;min-height:28px}
+  .stegtext{flex:1;font-size:15px;line-height:1.35}
+  .stegtext.stark{font-weight:600}
+  .stegtext small{font-weight:400;color:var(--dampad)}
+  .steg.gjort .bock + .stegtext{color:var(--dampad)}
+  .nar{font-size:12px;color:var(--dampad);white-space:nowrap}
+  .bock{width:44px;height:44px;margin:-8px -8px -8px -8px;flex:none;border:0;background:none;display:flex;align-items:center;justify-content:center;padding:0;position:relative}
+  .bock::before{content:'';position:absolute;width:28px;height:28px;border-radius:8px;border:2px solid #9AA19D;box-sizing:border-box}
+  .bock.pa::before{background:var(--accent);border-color:var(--accent)}
+  .bock svg{position:relative}
+  .hjalpknapp{min-height:32px;padding:0 10px;border:0;border-radius:8px;background:var(--klar-bg);color:var(--klar);font-size:13px;font-weight:600;flex:none}
+  .hjalp{display:flex;flex-direction:column;gap:8px}
+  .hjalp img,.hjalp video{width:100%;max-height:320px;object-fit:contain;border-radius:10px;background:var(--sand)}
+  .hjalp p{margin:0;font-size:14px;line-height:1.45;white-space:pre-wrap}
+  .janej{display:flex;gap:8px}
+  .janej button{flex:1;min-height:44px;border:1.5px solid var(--linje2);border-radius:10px;background:var(--yta);font-size:15px;font-weight:600}
+  .janej button[aria-pressed=true]{border-color:var(--accent);background:var(--klar-bg);color:var(--klar)}
+  .janej button.nej[aria-pressed=true]{border-color:var(--akut);background:var(--akut-bg);color:var(--akut-text)}
+  .siffrarad{display:flex;align-items:center;gap:10px}
+  .siffrarad input{width:110px;height:44px;border:1px solid var(--linje2);border-radius:10px;text-align:center;font-size:16px;background:var(--bg)}
+  .siffrarad small{font-size:13px;color:var(--dampad)}
+  .steg textarea{width:100%;min-height:64px;border:1px solid var(--linje2);border-radius:10px;padding:10px 12px;font-size:16px;background:var(--bg);resize:vertical}
+  .fotorad{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .fotorad img{width:72px;height:72px;object-fit:cover;border-radius:10px;display:block}
+  .fotoknapp.streck{margin:0;border:1.5px dashed var(--accent);color:var(--accent);font-weight:600;border-radius:10px}
+  .avvikelse{background:var(--akut-bg);border-radius:10px;padding:10px 12px;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--akut-text)}
+  .avvikelse span{flex:1}
+  .avvikelse button{min-height:36px;padding:0 12px;border:0;border-radius:8px;background:var(--akut);color:#fff;font-size:13px;font-weight:600}
+  .avvikelse .lank{min-height:36px;display:inline-flex;align-items:center;color:var(--akut-text)}
+  .steg input:disabled,.steg textarea:disabled,.steg button:disabled{opacity:.7;cursor:default}
+  .rutinfot{position:sticky;bottom:0;z-index:4;padding:12px 16px calc(14px + env(safe-area-inset-bottom));background:var(--yta);border-top:1px solid var(--linje);display:flex;flex-direction:column;gap:10px}
+  .knapp.stor{width:100%;min-height:52px;border-radius:14px;font-size:16px}
+  .knapp.stor:disabled{background:var(--linje2);color:var(--ink);opacity:1}
+  a.knapp{display:flex;align-items:center;justify-content:center;text-decoration:none}
+  .signatur{display:block;width:100%;height:180px;background:#fff;border:1px solid var(--linje2);border-radius:12px;touch-action:none;margin:4px 0}
+
   /* Blad (dialoger), meny, formulär, inloggning */
   .tackning{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:10;display:flex;align-items:flex-end;justify-content:center}
   .blad{background:var(--yta);width:100%;max-width:680px;border-radius:20px 20px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto}
@@ -179,6 +225,8 @@ header('X-Frame-Options: DENY');
   .login .knapp{width:100%;margin-top:14px;min-height:52px;font-size:17px}
   .toast{position:fixed;left:12px;right:12px;bottom:calc(88px + env(safe-area-inset-bottom));max-width:656px;margin:0 auto;background:var(--ink);color:var(--bg);border-radius:12px;padding:12px 14px;z-index:20;box-shadow:0 6px 20px rgba(0,0,0,.25);font-size:15px}
   .arende ~ .toast,.toast.hog{bottom:calc(150px + env(safe-area-inset-bottom))}
+  .toast{pointer-events:none}
+  .toast.topp{bottom:auto;top:calc(12px + env(safe-area-inset-top))}
   .meny{position:absolute;right:16px;top:100%;margin-top:-6px;background:var(--yta);border:1px solid var(--linje);border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.18);display:flex;flex-direction:column;min-width:220px;overflow:hidden;z-index:6}
   .meny button{min-height:48px;border:0;background:none;text-align:left;padding:0 16px;font-size:15px;border-top:1px solid var(--linje)}
   .meny button:first-child{border-top:0}

@@ -1,5 +1,6 @@
 // Modulen "service": appen för personalen (2.0). Läses in av app.php. SERVICE = { api, namn }.
-// Vyer (adressen efter #): Mina uppgifter (#/), ett ärende med chatt (#/arende/12) och Nytt ärende (#/ny).
+// Vyer (adressen efter #): Mina uppgifter (#/), ett ärende med chatt (#/arende/12), Nytt ärende (#/ny) och en rutin
+// med checklistan (#/rutin/3 = dagens körning, #/rutin/3/k40 = en viss körning; 2.1).
 // Uppdatering med polling: listan var 30:e sekund, ett öppet ärende var 5:e sekund (bara det som är nytt, efter=<id>),
 // ingenting när appen ligger i bakgrunden. Inga websockets.
 'use strict';
@@ -10,6 +11,7 @@
     data: null, hamtad: 0, flik: 'arenden', visa: 'mina', vy: 'lista', sel: null,
     ar: null, med: [], senaste: 0, lastTill: 0, lage: 'intern', text: '', foto: null, meny: false, blad: null,
     toast: '', fel: '', upptagen: false, kanda: null, ny: { typ: 'fel', jag: true },
+    rutin: null, rutinVal: null, hjalp: new Set(), utkast: {}, ko: Promise.resolve(),
   };
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const DAGAR = ['Söndag', 'Måndag', 'Tisdag', 'Onsdag', 'Torsdag', 'Fredag', 'Lördag'];
@@ -65,6 +67,9 @@
   const kvar = (a) => a.kvar == null ? null : a.kvar - Math.floor((Date.now() - (a._hamtad || S.hamtad)) / 60000);
   const brattom = (a) => OPPNA.includes(a.status) && (a.akut || (kvar(a) != null && kvar(a) < 0));
   const bild = (f) => SERVICE.api + '?action=service_bild&f=' + encodeURIComponent(f);
+  const rfil = (f) => SERVICE.api + '?action=service_rutinfil&f=' + encodeURIComponent(f);
+  const KLARA_R = ['klar', 'kontrollerad'];
+  const idag = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
   // @Namn i en text: fetstil när namnet finns i personalen.
   const omn = (txt) => {
     let ut = esc(txt);
@@ -95,7 +100,8 @@
     try {
       const d = await api('service_lista');
       const nyckel = (a) => a.id + ':' + a.antal + ':' + a.status;
-      const nytt = S.kanda ? d.arenden.filter((a) => nyttForMig(a, d) && !S.kanda.has(nyckel(a))) : [];
+      // Det man själv just har skapat (t.ex. ett ärende från en rutin) aviseras inte.
+      const nytt = S.kanda ? d.arenden.filter((a) => nyttForMig(a, d) && !S.kanda.has(nyckel(a)) && !(a.skapad_av === d.me.id && a.antal <= 1)) : [];
       S.kanda = new Set(d.arenden.map(nyckel));
       const antal = vantar(d).length;
       if (navigator.setAppBadge) navigator.setAppBadge(antal).catch(() => {});
@@ -182,10 +188,11 @@
   function rita() {
     if (!S.data) return;
     if (S.vy === 'arende') app.innerHTML = ritaArende();
+    else if (S.vy === 'rutin') app.innerHTML = ritaRutin();
     else if (S.vy === 'ny') app.innerHTML = ritaNy();
     else app.innerHTML = ritaLista();
-    if (S.toast) app.insertAdjacentHTML('beforeend', `<div class="toast${S.vy === 'arende' ? ' hog' : ''}" role="status">${esc(S.toast)}</div>`);
-    if (S.blad) app.insertAdjacentHTML('beforeend', ritaBlad());
+    if (S.toast) app.insertAdjacentHTML('beforeend', `<div class="toast${S.blad ? ' topp' : S.vy === 'arende' || S.vy === 'rutin' ? ' hog' : ''}" role="status">${esc(S.toast)}</div>`);
+    if (S.blad) { app.insertAdjacentHTML('beforeend', ritaBlad()); if (S.blad.typ === 'signera') startaSignatur(); }
     const ta = document.getElementById('meddelande');
     if (ta) { ta.value = S.text; vaxa(ta); }
   }
@@ -229,6 +236,23 @@
     return { text, jag: id === me().id, ini: ((p && p.namn) || '?').trim().charAt(0).toUpperCase() };
   }
 
+  // En rutin i listan: status, förlopp och när den ska vara klar.
+  function rutinKort(r) {
+    const k = r.korning;
+    const klara = k ? k.klara : 0, totalt = k ? k.totalt : r.totalt;
+    const klar = KLARA_R.includes(r.status);
+    const topp = r.sen ? `<span class="akutrad">Sen · klar senast ${esc(r.senast)}</span>`
+      : klar ? `<span class="bricka st-klar">${r.status === 'kontrollerad' ? 'Kontrollerad' : 'Klar ' + esc(tid(k.klar))}</span>`
+      : r.status === 'pagar' ? '<span class="bricka st-pagar">Pågår</span>'
+      : `<span class="bricka">${r.behov ? 'Vid behov' : 'Inte påbörjad'}</span>`;
+    const nar = klar ? (k.klar_namn ? 'Signerad av ' + (k.klar_namn === me().namn ? 'dig' : k.klar_namn) : '') + (r.kontroll && r.status === 'klar' ? ' · väntar på kontroll' : '')
+      : [r.plats, r.senast ? 'klar senast ' + r.senast : r.start ? 'startar ' + r.start : '', !k ? totalt + ' steg' : ''].filter(Boolean).join(' · ');
+    return `<a class="kort rutin${r.sen ? ' akut' : ''}${klar ? ' klar' : ''}" href="#/rutin/${r.id}">
+      <span class="rad">${topp}<span class="meta">${k ? `<b class="antal">${klara}/${totalt}</b>` : ''}${k && k.avvikelser ? ` <span class="bricka st-akut">${k.avvikelser} avvikelse${k.avvikelser > 1 ? 'r' : ''}</span>` : ''}</span></span>
+      <span class="titel">${esc(r.namn)}</span>${nar ? `<span class="sub">${esc(nar)}</span>` : ''}
+      ${k && !klar ? `<span class="stapel" aria-hidden="true"><span style="width:${totalt ? Math.round(klara / totalt * 100) : 0}%"></span></span>` : ''}</a>`;
+  }
+
   function ritaLista() {
     const d = S.data;
     const oppna = d.arenden.filter((a) => OPPNA.includes(a.status));
@@ -238,21 +262,31 @@
     const olasta = d.arenden.filter((a) => a.olasta > 0).length;
     const lista = listan();
     let innehall;
+    const rutiner = d.rutiner || [];
+    const minaR = rutiner.filter((r) => r.min && !r.behov);
+    const nRutiner = minaR.filter((r) => !KLARA_R.includes(r.status)).length;
     if (S.flik === 'rutiner') {
-      innehall = '<p class="tomt">Rutinerna, checklistor som städning och stängning, kommer i en senare version av appen.</p>';
+      const visa = S.visa === 'alla' ? rutiner.filter((r) => !r.behov || r.korning) : rutiner.filter((r) => r.min && (!r.behov || r.korning));
+      const behov = rutiner.filter((r) => r.behov && !r.korning);
+      innehall = visa.length ? visa.map(rutinKort).join('') : `<p class="tomt">${S.visa === 'alla' ? 'Inga rutiner i dag.' : 'Du har inga rutiner i dag.'}</p>`;
+      if (behov.length) innehall += '<h2>Vid behov</h2>' + behov.map(rutinKort).join('');
     } else {
       const tomt = S.flik === 'inkop' ? 'Inget väntar på inköp.' : S.visa === 'mina' ? 'Du har inga ärenden just nu.' : 'Inga öppna ärenden.';
       innehall = lista.length ? lista.map(kortHtml).join('') : `<p class="tomt">${tomt}</p>`;
       if (S.flik === 'arenden') {
         const klara = d.arenden.filter((a) => !OPPNA.includes(a.status) && (S.visa === 'alla' || a.av === me().id));
+        const dagens = minaR.filter((r) => !KLARA_R.includes(r.status));
+        if (dagens.length && S.visa === 'mina') innehall += '<h2>Dagens rutiner</h2>' + dagens.slice(0, 4).map(rutinKort).join('');
         if (klara.length) innehall += '<h2>Klara senaste dagarna</h2>' + klara.slice(0, 8).map(kortHtml).join('');
       }
     }
-    const flikar = [['arenden', 'Ärenden', nMina], ['rutiner', 'Rutiner', 0], ...(d.inkop ? [['inkop', 'Inköp', nInkop]] : [])];
+    const flikar = [['arenden', 'Ärenden', nMina], ['rutiner', 'Rutiner', nRutiner], ...(d.inkop ? [['inkop', 'Inköp', nInkop]] : [])];
+    const visaFilter = S.flik === 'arenden' ? nAlla !== nMina : S.flik === 'rutiner' && rutiner.some((r) => !r.min && !r.behov);
+    const [fMina, fAlla] = S.flik === 'rutiner' ? [minaR.length, rutiner.filter((r) => !r.behov).length] : [nMina, nAlla];
     return `<header class="topp"><div class="rad"><div><p>${esc(DAGAR[new Date().getDay()])} · ${esc(d.me.namn)} · ${esc(d.me.rollNamn)}</p><h1>Mina uppgifter</h1></div>
         <button class="rund" data-a="olasta" aria-label="${olasta ? olasta + ' ärenden med olästa meddelanden' : 'Inga olästa meddelanden'}">${ikon.klocka}${olasta ? `<span class="prick">${olasta}</span>` : ''}</button></div>
       <div class="segment" role="group" aria-label="Visa">${flikar.map(([id, t, n]) => `<button data-flik="${id}" aria-pressed="${S.flik === id}">${t} · ${n}</button>`).join('')}</div>
-      ${S.flik === 'arenden' && nAlla !== nMina ? `<div class="filter" role="group" aria-label="Vems ärenden"><button data-visa="mina" aria-pressed="${S.visa === 'mina'}">Mina · ${nMina}</button><button data-visa="alla" aria-pressed="${S.visa === 'alla'}">Alla öppna · ${nAlla}</button></div>` : ''}
+      ${visaFilter ? `<div class="filter" role="group" aria-label="Vems"><button data-visa="mina" aria-pressed="${S.visa === 'mina'}">Mina · ${fMina}</button><button data-visa="alla" aria-pressed="${S.visa === 'alla'}">${S.flik === 'rutiner' ? 'Alla' : 'Alla öppna'} · ${fAlla}</button></div>` : ''}
       ${S.fel ? `<p class="fel" role="alert">${esc(S.fel)}</p>` : ''}</header>
       <main class="lista">${innehall}<p class="fot">${esc(d.namn)} · <button class="lank" data-a="loggaut">Logga ut</button></p></main>
       ${ritaNav()}`;
@@ -391,11 +425,20 @@
       inne = `<h2>Ge till</h2><div class="val">${[{ id: '', namn: 'Vem som helst' }, ...S.data.personal].map((p) => `<button data-till="${esc(p.id)}" aria-pressed="${(a.tilldelad || '') === p.id}">${esc(p.id === me().id ? p.namn + ' (du)' : p.namn)}</button>`).join('')}</div>`;
     } else if (b.typ === 'prio') {
       inne = `<h2>Prioritet</h2><p>Akut och prioritet 2–3 har tidsmål. Akut och det som är över tidsmålet syns alltid överst.</p><div class="val">${[[1, 'Akut'], [2, 'Prioritet 2'], [3, 'Prioritet 3'], [4, 'Prioritet 4'], [5, 'Prioritet 5'], [0, 'Ingen prioritet']].map(([p, t]) => `<button data-prio="${p}" aria-pressed="${a.prio === p}">${t}</button>`).join('')}</div>`;
+    } else if (b.typ === 'signera') {
+      const r = S.rutin.rutin;
+      inne = `<h2>Signera och slutför</h2><p>Rita din signatur med fingret. ${esc(me().namn)} · ${esc(new Date().toLocaleString('sv-SE', { dateStyle: 'short', timeStyle: 'short' }))}</p>
+        <canvas id="signatur" class="signatur" aria-label="Rita din signatur här"></canvas>
+        <button class="lank" data-a="rensasig">Rita om</button>
+        ${r.slutfoto ? `<label class="fotoknapp">${ikon.kamera}<span>${b.foto ? 'Foto valt: ' + esc(b.foto.name) : 'Ta foto när allt är klart (krävs)'}</span><input id="bladfoto" type="file" accept="image/*" capture="environment" class="sr"></label>` : ''}`;
+    } else if (b.typ === 'kontroll') {
+      inne = `<h2>Kontrollsignera</h2><p>Du intygar att rutinen är gjord och har sett svaren och avvikelserna.</p>
+        <label class="falt" for="bladtext">Kommentar (frivilligt)</label><textarea id="bladtext" maxlength="1000"></textarea>`;
     } else if (b.typ === 'oppna' || b.typ === 'slapp') {
       inne = `<h2>${b.typ === 'oppna' ? 'Öppna igen' : 'Släpp ärendet'}</h2><p>${b.typ === 'oppna' ? 'Ärendet blir nytt igen och vem som helst kan ta det.' : 'Någon annan får ta det.'}</p>
         <label class="falt" for="bladtext">Varför? (frivilligt)</label><textarea id="bladtext" maxlength="1000"></textarea>`;
     }
-    const okText = { klar: 'Markera klar', inkop: 'Skicka', oppna: 'Öppna igen', slapp: 'Släpp' }[b.typ];
+    const okText = { klar: 'Markera klar', inkop: 'Skicka', oppna: 'Öppna igen', slapp: 'Släpp', signera: 'Signera', kontroll: 'Kontrollsignera' }[b.typ];
     const ok = okText ? `<button class="knapp" data-a="bladok"${S.upptagen ? ' disabled' : ''}>${okText}</button>` : '';
     return `<div class="tackning" data-a="stang"><div class="blad" role="dialog" aria-modal="true" aria-label="${esc(okText || 'Välj')}">${inne}
       ${S.fel ? `<p class="fel" role="alert">${esc(S.fel)}</p>` : ''}
@@ -423,6 +466,185 @@
       ${n.typ === 'uppdrag' && d.ledning ? upp : fel}
       ${S.fel ? `<p class="fel" role="alert">${esc(S.fel)}</p>` : ''}
       <div class="knappar" style="margin-top:18px"><button class="knapp" data-a="spara"${S.upptagen ? ' disabled' : ''}>Lägg till</button></div></main>`;
+  }
+
+
+  // ---- Rutinen (checklistan) ----
+  const ikonBock = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
+  // Förloppet räknat i appen (samma regler som servern), så att det följer med direkt när man bockar.
+  function forlopp(steg, svar) {
+    const f = { klara: 0, totalt: 0, kvar: 0 };
+    for (const x of steg) {
+      if (x.typ === 'rubrik') continue;
+      const v = svar[x.id];   // frivilliga steg räknas bara när de är ifyllda
+      if (v && v.varde !== '') { f.klara++; f.totalt++; } else if (!x.frivillig) { f.kvar++; f.totalt++; }
+    }
+    return f;
+  }
+  const gransText = (x) => x.min != null && x.max != null ? `${x.min}–${x.max}` : x.min != null ? `minst ${x.min}` : x.max != null ? `högst ${x.max}` : '';
+
+  function ritaRutin() {
+    const d = S.rutin;
+    const tillbaka = `<button class="tillbaka" data-a="hem" aria-label="Tillbaka till Mina uppgifter">${ikon.tillbaka}</button>`;
+    if (!d) return `<div class="arende"><header class="ahuvud"><div class="rad">${tillbaka}<div><h1>Rutin</h1></div></div></header>
+      <main class="tidslinje">${S.fel ? `<p class="fel" role="alert">${esc(S.fel)}</p>` : '<p class="tomt">Laddar …</p>'}</main></div>`;
+    const r = d.rutin, k = d.korning, svar = d.svar || {};
+    const oppen = !k || k.status === 'pagar';
+    const f = forlopp(d.steg, svar);
+    const datum = k && k.datum !== idag() ? ' · ' + k.datum : '';
+    const ovan = ['Rutin', r.senast ? 'klar senast ' + r.senast : r.start ? 'startar ' + r.start : '', r.plats].filter(Boolean).join(' · ') + datum;
+    let html = '';
+    for (const x of d.steg) {
+      if (x.typ === 'rubrik') { html += `<h2 class="avdelning">${esc(x.text)}</h2>`; continue; }
+      html += stegHtml(x, svar[x.id], oppen);
+    }
+    let fot;
+    if (oppen) {
+      const knapptext = f.kvar ? `Signera och slutför · ${f.kvar} steg kvar` : 'Signera och slutför';
+      fot = `<button class="knapp stor" data-a="signera"${f.kvar || S.upptagen ? ' disabled' : ''}>${knapptext}</button>`;
+    } else {
+      const kontroll = r.kontroll && k.status === 'klar' && S.data.ledning;
+      fot = `<p class="info">Signerad av ${esc(k.klar_namn)} ${esc(tid(k.klar))}${k.status === 'kontrollerad' ? ` · kontrollerad av ${esc(k.kontroll_namn)} ${esc(tid(k.kontroll))}` : r.kontroll ? ' · väntar på kontroll' : ''}</p>
+        <div class="knappar">${kontroll ? '<button class="knapp" data-a="kontroll">Kontrollsignera</button>' : ''}<a class="knapp ram" href="${esc(SERVICE.api + '?action=service_rapport&korning=' + k.id)}" target="_blank" rel="noopener">Rapport (PDF)</a></div>`;
+    }
+    return `<div class="arende rutinvy"><header class="ahuvud"><div class="rad">${tillbaka}<div><p>${esc(ovan)}</p><h1>${esc(r.namn)}</h1></div></div>
+        <div class="forlopp"><span class="stapel" aria-hidden="true"><span style="width:${f.totalt ? Math.round(f.klara / f.totalt * 100) : 0}%"></span></span><b>${f.klara} av ${f.totalt}</b></div>
+        ${S.fel && !S.blad ? `<p class="fel" role="alert">${esc(S.fel)}</p>` : ''}</header>
+      <main class="steglista">${html}${k && k.kontroll_text ? `<div class="beskrivning">Kontroll: ${esc(k.kontroll_text)}</div>` : ''}</main>
+      <footer class="rutinfot">${fot}</footer></div>`;
+  }
+
+  function stegHtml(x, v, oppen) {
+    const varde = v ? v.varde : '';
+    const gjort = varde !== '';
+    const avv = v && v.avvikelse;
+    const dis = oppen ? '' : ' disabled';
+    const hjalpKnapp = x.hjalp ? `<button class="hjalpknapp" data-hjalp="${esc(x.id)}" aria-expanded="${S.hjalp.has(x.id)}">${S.hjalp.has(x.id) ? 'Dölj hjälp' : 'Visa hjälp'}</button>` : '';
+    const vem = gjort && v.av && v.av !== me().id ? `<span class="nar">${esc(v.av_namn)} ${esc(tid(v.tid))}</span>` : gjort && v.tid ? `<span class="nar">${esc(tid(v.tid))}</span>` : '';
+    let kropp = '';
+    if (x.typ === 'bock') {
+      return `<div class="steg${gjort ? ' gjort' : ''}${S.hjalp.has(x.id) ? ' oppen' : ''}"><div class="stegrad">
+        <button class="bock${gjort ? ' pa' : ''}" data-rbock="${esc(x.id)}" aria-pressed="${gjort}" aria-label="${esc(x.text)}"${dis}>${gjort ? ikonBock : ''}</button>
+        <span class="stegtext">${esc(x.text)}${x.frivillig ? ' <small>(frivilligt)</small>' : ''}</span>${vem}${hjalpKnapp}</div>${hjalpHtml(x)}</div>`;
+    }
+    if (x.typ === 'janej') {
+      kropp = `<div class="janej"><button data-rjanej="ja" data-steg-id="${esc(x.id)}" aria-pressed="${varde === 'ja'}"${dis}>Ja</button><button class="nej" data-rjanej="nej" data-steg-id="${esc(x.id)}" aria-pressed="${varde === 'nej'}"${dis}>Nej</button></div>`;
+    } else if (x.typ === 'siffra') {
+      const u = S.utkast[x.id] != null ? S.utkast[x.id] : varde;
+      const g = gransText(x);
+      kropp = `<div class="siffrarad"><label class="sr" for="r-${esc(x.id)}">${esc(x.text)}</label>
+        <input id="r-${esc(x.id)}" class="siffra" data-rsvar="${esc(x.id)}" inputmode="decimal" autocomplete="off" placeholder="${esc(x.enhet || '')}" value="${esc(u)}"${dis}>
+        ${g ? `<small>${esc(g)}${x.enhet ? ' ' + esc(x.enhet) : ''}</small>` : ''}</div>`;
+    } else if (x.typ === 'text') {
+      const u = S.utkast[x.id] != null ? S.utkast[x.id] : varde;
+      kropp = `<label class="sr" for="r-${esc(x.id)}">${esc(x.text)}</label><textarea id="r-${esc(x.id)}" data-rsvar="${esc(x.id)}" rows="2" maxlength="1000"${dis}>${esc(u)}</textarea>`;
+    } else if (x.typ === 'foto') {
+      kropp = `<div class="fotorad">${gjort ? `<a href="${esc(rfil(varde))}" target="_blank" rel="noopener"><img src="${esc(rfil(varde))}" alt="Foto"></a>` : ''}
+        ${oppen ? `<label class="fotoknapp streck">${ikon.kamera}<span>${gjort ? 'Byt foto' : 'Ta foto'}</span><input type="file" accept="image/*" capture="environment" class="sr" data-rfoto="${esc(x.id)}"></label>` : ''}</div>`;
+    }
+    const avvRuta = avv ? `<div class="avvikelse"><span>Avvikelse${x.typ === 'siffra' && gransText(x) ? ' – ska vara ' + esc(gransText(x)) + (x.enhet ? ' ' + esc(x.enhet) : '') : ''}${v.arende_id ? '' : ' – skapa ett ärende?'}</span>
+      ${v.arende_id ? `<a class="lank" href="#/arende/${v.arende_id}">Ärende #${v.arende_id}</a>` : `<button data-rarende="${esc(x.id)}"${S.upptagen ? ' disabled' : ''}>Skapa ärende</button>`}</div>` : '';
+    return `<div class="steg${gjort ? ' gjort' : ''}${S.hjalp.has(x.id) ? ' oppen' : ''}"><div class="stegrad"><span class="stegtext stark">${esc(x.text)}${x.frivillig ? ' <small>(frivilligt)</small>' : ''}</span>${vem}${hjalpKnapp}</div>
+      ${hjalpHtml(x)}${kropp}${avvRuta}</div>`;
+  }
+
+  function hjalpHtml(x) {
+    if (!x.hjalp || !S.hjalp.has(x.id)) return '';
+    const h = x.hjalp;
+    return `<div class="hjalp">${h.bild ? `<img src="${esc(rfil(h.bild))}" alt="Instruktionsbild">` : ''}
+      ${h.video ? `<video src="${esc(rfil(h.video))}" controls playsinline preload="metadata"></video>` : ''}
+      ${h.text ? `<p>${esc(h.text)}</p>` : ''}</div>`;
+  }
+
+  async function oppnaRutin(id, korning) {
+    Object.assign(S, { rutinVal: { id, korning }, rutin: null, blad: null, utkast: {}, hjalp: new Set() });
+    rita();
+    try {
+      const d = await api('service_rutin', { get: korning ? { korning } : { id } });
+      if (!S.rutinVal || S.rutinVal.id !== id) return;
+      S.rutin = d;
+      rita();
+    } catch (e) {
+      if (e instanceof InteInloggad) { ritaLogin(); return; }
+      S.fel = e.message;
+      rita();
+    }
+  }
+
+  // Sparar ett svar. Svaren köas, så att två snabba tryck inte startar körningen två gånger.
+  function rutinSvar(steg, varde, foto) {
+    const d = S.rutin;
+    if (!d) return;
+    const gammal = d.svar[steg];
+    if (!foto) {
+      if (varde === '') delete d.svar[steg];
+      else d.svar[steg] = { ...(gammal || {}), varde, av: me().id, av_namn: me().namn, tid: new Date().toISOString() };
+    }
+    S.fel = '';
+    ritaBevara();
+    S.ko = S.ko.then(async () => {
+      const f = new FormData();
+      f.append('id', d.rutin.id);
+      if (S.rutin && S.rutin.korning) f.append('korning', S.rutin.korning.id);
+      f.append('steg', steg);
+      f.append('varde', varde);
+      if (foto) f.append('foto', foto);
+      try {
+        const ny = await api('service_rutin_svar', { form: f });
+        if (S.rutin && S.rutin.rutin.id === ny.rutin.id) {
+          S.rutin = ny;
+          delete S.utkast[steg];
+          ritaBevara();
+        }
+      } catch (e) {
+        if (e instanceof InteInloggad) { ritaLogin(); return; }
+        if (gammal) d.svar[steg] = gammal; else delete d.svar[steg];
+        S.fel = e.message;
+        ritaBevara();
+      }
+    });
+  }
+
+  async function rutinAtgard(action, extra, foto) {
+    if (S.upptagen || !S.rutin) return null;
+    S.upptagen = true; S.fel = '';
+    ritaBevara();
+    await S.ko;
+    const f = new FormData();
+    f.append('id', S.rutin.rutin.id);
+    if (S.rutin.korning) f.append('korning', S.rutin.korning.id);
+    for (const [k2, v] of Object.entries(extra)) f.append(k2, v);
+    if (foto) f.append('foto', foto);
+    try {
+      const d = await api(action, { form: f });
+      S.upptagen = false;
+      return d;
+    } catch (e) {
+      S.upptagen = false;
+      if (e instanceof InteInloggad) { ritaLogin(); return null; }
+      S.fel = e.message;
+      ritaBevara();
+      return null;
+    }
+  }
+
+  // Signaturen: rita med fingret på en vit yta.
+  function startaSignatur() {
+    const c = document.getElementById('signatur');
+    if (!c) return;
+    const dpr = window.devicePixelRatio || 1;
+    const w = c.clientWidth, h = c.clientHeight;
+    c.width = w * dpr; c.height = h * dpr;
+    const ctx = c.getContext('2d');
+    ctx.scale(dpr, dpr);
+    ctx.lineWidth = 2.5; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#1C2320';
+    let ritar = false;
+    const pos = (e) => { const b = c.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+    c.onpointerdown = (e) => { ritar = true; c.setPointerCapture(e.pointerId); const [x, y] = pos(e); ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 0.1, y + 0.1); ctx.stroke(); S.blad.ritad = true; };
+    c.onpointermove = (e) => { if (!ritar) return; const [x, y] = pos(e); ctx.lineTo(x, y); ctx.stroke(); };
+    c.onpointerup = c.onpointercancel = () => { if (ritar) S.blad.bild = c.toDataURL('image/png'); ritar = false; };
+    // Ritades signaturen innan bladet ritades om (t.ex. ett felmeddelande) läggs den tillbaka.
+    if (S.blad.bild) { const img = new Image(); img.onload = () => ctx.drawImage(img, 0, 0, w, h); img.src = S.blad.bild; }
   }
 
   // ---- Göra ----
@@ -514,11 +736,25 @@
   });
 
   app.addEventListener('click', (ev) => {
-    const t = ev.target.closest('[data-a],[data-steg],[data-flik],[data-visa],[data-lage],[data-till],[data-prio],[data-nytyp],[data-namn]');
+    const t = ev.target.closest('[data-a],[data-steg],[data-flik],[data-visa],[data-lage],[data-till],[data-prio],[data-nytyp],[data-namn],[data-rbock],[data-rjanej],[data-rarende],[data-hjalp]');
     if (!t) { if (S.meny && !ev.target.closest('.meny')) { S.meny = false; ritaBevara(); } return; }
     const a = t.dataset.a;
     if (a === 'stang' && ev.target !== t) return;   // klick inne i bladet
     if (t.dataset.flik) { S.flik = t.dataset.flik; rita(); return; }
+    if (t.dataset.rbock) { const v = S.rutin.svar[t.dataset.rbock]; rutinSvar(t.dataset.rbock, v && v.varde !== '' ? '' : '1'); return; }
+    if (t.dataset.rjanej) { const id = t.dataset.stegId, v = S.rutin.svar[id]; rutinSvar(id, v && v.varde === t.dataset.rjanej ? '' : t.dataset.rjanej); return; }
+    if (t.dataset.hjalp) { const id = t.dataset.hjalp; if (S.hjalp.has(id)) S.hjalp.delete(id); else S.hjalp.add(id); ritaBevara(); return; }
+    if (t.dataset.rarende) {
+      rutinAtgard('service_rutin_arende', { steg: t.dataset.rarende }).then((d) => {
+        if (!d) return;
+        const v = S.rutin.svar[t.dataset.rarende];
+        if (v) v.arende_id = d.id;
+        ritaBevara();
+        visaToast('Ärende #' + d.id + ' skapat. Det finns under Ärenden.');
+        laddaLista(true);
+      });
+      return;
+    }
     if (t.dataset.visa) { S.visa = t.dataset.visa; rita(); return; }
     if (t.dataset.lage) { S.lage = t.dataset.lage; ritaBevara(); document.getElementById('meddelande')?.focus(); return; }
     if (t.dataset.nytyp) { S.ny.typ = t.dataset.nytyp; S.fel = ''; rita(); return; }
@@ -548,6 +784,32 @@
     if (a === 'spara') { spara(); return; }
     if (a === 'tabortfoto') { S.foto = null; ritaBevara(); return; }
     if (a === 'stang' || a === 'stangblad') { S.blad = null; S.fel = ''; ritaBevara(); return; }
+    if (a === 'signera') { S.fel = ''; S.blad = { typ: 'signera' }; ritaBevara(); return; }
+    if (a === 'kontroll') { S.fel = ''; S.blad = { typ: 'kontroll' }; ritaBevara(); document.getElementById('bladtext')?.focus(); return; }
+    if (a === 'rensasig') { delete S.blad.bild; S.blad.ritad = false; ritaBevara(); return; }
+    if (a === 'bladok' && S.blad.typ === 'signera') {
+      if (!S.blad.ritad) { S.fel = 'Rita din signatur först.'; ritaBevara(); return; }
+      if (S.rutin.rutin.slutfoto && !S.blad.foto) { S.fel = 'Ta ett foto när allt är klart.'; ritaBevara(); return; }
+      const sig = document.getElementById('signatur').toDataURL('image/png');
+      rutinAtgard('service_rutin_signera', { signatur: sig }, S.blad.foto || null).then((d) => {
+        if (!d) return;
+        S.rutin = d; S.blad = null;
+        rita();
+        visaToast('Rutinen är signerad. Bra jobbat!');
+        laddaLista(true);
+      });
+      return;
+    }
+    if (a === 'bladok' && S.blad.typ === 'kontroll') {
+      rutinAtgard('service_rutin_kontroll', { text: (document.getElementById('bladtext') || {}).value || '' }).then((d) => {
+        if (!d) return;
+        S.rutin = d; S.blad = null;
+        rita();
+        visaToast('Kontrollsignerad.');
+        laddaLista(true);
+      });
+      return;
+    }
     if (a === 'bladok') { steg(S.blad.typ, { text: (document.getElementById('bladtext') || {}).value || '' }, S.blad.foto || null); return; }
     if (a === 'olasta') {
       const x = S.data.arenden.find((y) => y.olasta > 0);
@@ -569,12 +831,18 @@
       return;
     }
     if (t.dataset && t.dataset.ny && t.tagName !== 'SELECT') S.ny[t.dataset.ny] = t.type === 'checkbox' ? t.checked : t.value;
+    if (t.dataset && t.dataset.rsvar) S.utkast[t.dataset.rsvar] = t.value;
   });
 
   app.addEventListener('change', (ev) => {
     const t = ev.target;
     if (t.id === 'fotoval' && t.files[0]) { S.foto = { fil: t.files[0], url: URL.createObjectURL(t.files[0]) }; ritaBevara(); }
     if (t.id === 'bladfoto' && t.files[0] && S.blad) { S.blad.foto = t.files[0]; ritaBevara(); }
+    if (t.dataset && t.dataset.rfoto && t.files[0]) { rutinSvar(t.dataset.rfoto, '', t.files[0]); return; }
+    if (t.dataset && t.dataset.rsvar) {
+      const v = S.rutin && S.rutin.svar[t.dataset.rsvar];
+      if ((v ? v.varde : '') !== t.value.trim()) rutinSvar(t.dataset.rsvar, t.value.trim()); else delete S.utkast[t.dataset.rsvar];
+    }
     if (t.dataset && t.dataset.ny && t.tagName === 'SELECT') {
       S.ny[t.dataset.ny] = t.value;
       if (t.dataset.ny === 'plats') { S.ny.sak = ''; S.ny.problem = ''; ritaBevara(); }
@@ -584,6 +852,7 @@
 
   app.addEventListener('keydown', (ev) => {
     if (ev.target.id === 'meddelande' && ev.key === 'Enter' && !ev.shiftKey && window.matchMedia('(hover: hover)').matches) { ev.preventDefault(); skicka(); }
+    if (ev.target.classList && ev.target.classList.contains('siffra') && ev.key === 'Enter') ev.target.blur();
     if (ev.key === 'Escape' && (S.blad || S.meny)) { S.blad = null; S.meny = false; ritaBevara(); }
   });
 
@@ -594,7 +863,9 @@
     const m = h.match(/^#\/arende\/(\d+)$/);
     S.fel = ''; S.blad = null; S.meny = false;
     if (m) { S.vy = 'arende'; window.scrollTo(0, 0); oppnaArende(Number(m[1])); return; }
-    S.sel = null; S.ar = null;
+    const mr = h.match(/^#\/rutin\/(\d+)(?:\/k(\d+))?$/);
+    if (mr) { S.vy = 'rutin'; S.flik = 'rutiner'; window.scrollTo(0, 0); oppnaRutin(Number(mr[1]), mr[2] ? Number(mr[2]) : 0); return; }
+    S.sel = null; S.ar = null; S.rutin = null; S.rutinVal = null;
     S.vy = h === '#/ny' ? 'ny' : 'lista';
     rita();
     window.scrollTo(0, 0);
@@ -604,10 +875,10 @@
   // ---- Uppdatering ----
   setInterval(() => { if (!document.hidden && S.data && S.vy === 'lista') laddaLista(true); }, LISTA_MS);
   setInterval(() => { if (!document.hidden && S.data && S.vy === 'arende') hamtaNytt(); }, ARENDE_MS);
-  setInterval(() => { if (!document.hidden && S.data && S.vy !== 'ny') ritaBevara(); }, 60000);   // tiden kvar
+  setInterval(() => { if (!document.hidden && S.data && S.vy !== 'ny' && !(S.blad && S.blad.typ === 'signera')) ritaBevara(); }, 60000);   // tiden kvar
   document.addEventListener('visibilitychange', () => {
     if (document.hidden || !S.data) return;
-    if (S.vy === 'arende') { hamtaNytt(); markeraLast(); } else laddaLista(true);
+    if (S.vy === 'arende') { hamtaNytt(); markeraLast(); } else if (S.vy !== 'rutin') laddaLista(true);
   });
 
   laddaLista().then(() => { if (S.data) route(); });

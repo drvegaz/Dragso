@@ -6,6 +6,8 @@
 //   cms/site/service.json            webbplatsens inställningar (formulär, fält, utrustning per plats, problem per sak)
 //   cms/storage/service/foton/       personalens foton (<ärende>-<n>.jpg)
 //   cms/storage/service/karta.json   platsernas lägen som placerats i CMS:et: { plats: {x, y} }
+//   cms/storage/service/rutiner/     rutinernas filer: instruktioner (h-<slump>.jpg/.mp4/.webm), foton och signaturer
+//                                    från körningarna (k<körning>-<namn>.jpg/.png)
 //   cms/storage/service/*.json       (före 2.0) flyttas in i databasen första gången och döps om till *.migrerad
 //
 // Personalen loggar in i appen med en kod på 8 siffror som CMS:et ger (Serviceappen under Mer). Mobilen förblir
@@ -13,6 +15,7 @@
 declare(strict_types=1);
 require_once __DIR__ . '/lager.php';
 require_once __DIR__ . '/migrera.php';
+require_once __DIR__ . '/rutiner-lager.php';
 
 const SERVICE_DIR = STORAGE_DIR . '/service';
 const SERVICE_PHOTO_DIR = SERVICE_DIR . '/foton';
@@ -25,6 +28,10 @@ const SERVICE_SHOW_DONE_DAYS = 3;  // klara ärenden syns i appen så här läng
 const SERVICE_STAFF_MAX = 50;
 const SERVICE_PHOTOS_TOTAL = 30;   // foton på ett ärende
 const SERVICE_REGLER_MAX = 100;    // återkommande uppdrag
+const SERVICE_RUTIN_DIR = SERVICE_DIR . '/rutiner';
+const SERVICE_RUTIN_KEEP_DAYS = 1100;           // genomförda rutiner sparas i tre år (egenkontroll)
+const SERVICE_RUTIN_VIDEO_MAX = 60 * 1024 * 1024;
+const SERVICE_RUTINER_MAX = 200;
 
 const SERVICE_DEFAULTS = [
   'namn' => '',                 // appens namn, t.ex. "Dragsö Service" (tomt = webbplatsens namn + " Service")
@@ -103,6 +110,7 @@ function service_sync(): array {
   if (service_db_meta('rensad') !== date('Y-m-d')) {
     foreach (service_db_rensa(date('c', time() - SERVICE_KEEP_DAYS * 86400)) as $foto) if (preg_match('/^\d+-\d+\.jpg$/', $foto)) @unlink(SERVICE_PHOTO_DIR . "/$foto");
     service_db_inlogg_stada();
+    foreach (service_db_rutin_rensa(date('Y-m-d', time() - SERVICE_RUTIN_KEEP_DAYS * 86400)) as $f) if (service_rutin_filnamn($f) !== '') @unlink(SERVICE_RUTIN_DIR . "/$f");
     service_db_meta_satt('rensad', date('Y-m-d'));
   }
   return $out;
@@ -328,4 +336,106 @@ function service_map_place(string $plats, ?float $x, ?float $y): void {
     flock($fp, LOCK_UN);
     fclose($fp);
   }
+}
+
+// ---- Rutinerna (2.1) ----
+
+// Sökvägen till en av rutinernas filer, eller null.
+function service_rutin_fil_path(string $f): ?string {
+  if (service_rutin_filnamn($f) === '') return null;
+  $p = SERVICE_RUTIN_DIR . "/$f";
+  return is_file($p) ? $p : null;
+}
+
+function service_rutin_mapp(): void {
+  if (!is_dir(SERVICE_RUTIN_DIR)) mkdir(SERVICE_RUTIN_DIR, 0775, true);
+}
+
+// En instruktionsbild eller -video från admin. Bilder krymps som formulärens. Returnerar filnamnet (h-<slump>.<typ>).
+function service_rutin_spara_hjalp(array $file): string {
+  service_rutin_mapp();
+  $slump = bin2hex(random_bytes(8));
+  $tmp = (string)($file['tmp_name'] ?? '');
+  $mime = $tmp !== '' && is_file($tmp) ? (string)(new finfo(FILEINFO_MIME_TYPE))->file($tmp) : '';
+  if (in_array($mime, ['video/mp4', 'video/webm', 'video/quicktime'], true)) {
+    if (($file['error'] ?? 0) !== UPLOAD_ERR_OK || !is_uploaded_file($tmp)) throw new InvalidArgumentException('Videon kunde inte laddas upp.');
+    if ((int)$file['size'] > SERVICE_RUTIN_VIDEO_MAX) throw new InvalidArgumentException('Videon är för stor (max ' . (SERVICE_RUTIN_VIDEO_MAX >> 20) . ' MB).');
+    $namn = "h-$slump." . ($mime === 'video/webm' ? 'webm' : 'mp4');
+    if (!move_uploaded_file($tmp, SERVICE_RUTIN_DIR . "/$namn")) throw new InvalidArgumentException('Videon kunde inte sparas.');
+    return $namn;
+  }
+  if (in_array((int)($file['error'] ?? 0), [UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE], true)) throw new InvalidArgumentException('Filen är för stor för servern (max ' . ini_get('upload_max_filesize') . ').');
+  $data = form_image($file, $err);
+  if ($data === null) throw new InvalidArgumentException($err ?: 'Bilden kunde inte sparas.');
+  file_put_contents(SERVICE_RUTIN_DIR . "/h-$slump.jpg", $data);
+  return "h-$slump.jpg";
+}
+
+// Ett foto från en körning (ett fotosteg eller fotot när allt är klart). $vad = stegets id eller "slut".
+function service_rutin_spara_foto(int $korning, string $vad, array $file): string {
+  $data = form_image($file, $err);
+  if ($data === null) throw new InvalidArgumentException($err ?: 'Fotot kunde inte sparas.');
+  service_rutin_mapp();
+  $namn = "k$korning-" . preg_replace('/[^a-z0-9]/', '', strtolower($vad)) . bin2hex(random_bytes(2)) . '.jpg';
+  file_put_contents(SERVICE_RUTIN_DIR . "/$namn", $data);
+  return $namn;
+}
+
+// Skickar en av rutinernas filer, med Range (Safari kräver det för att spela video).
+function service_rutin_skicka_fil(string $p): never {
+  $typ = ['jpg' => 'image/jpeg', 'png' => 'image/png', 'mp4' => 'video/mp4', 'webm' => 'video/webm'][pathinfo($p, PATHINFO_EXTENSION)] ?? 'application/octet-stream';
+  $storlek = filesize($p);
+  $fran = 0; $till = $storlek - 1;
+  header("Content-Type: $typ");
+  header('X-Content-Type-Options: nosniff');
+  header('Cache-Control: private, max-age=86400');
+  header('Accept-Ranges: bytes');
+  if (preg_match('/^bytes=(\d*)-(\d*)$/', (string)($_SERVER['HTTP_RANGE'] ?? ''), $m) && ($m[1] !== '' || $m[2] !== '')) {
+    if ($m[1] === '') { $fran = max(0, $storlek - (int)$m[2]); } else { $fran = (int)$m[1]; if ($m[2] !== '') $till = min($till, (int)$m[2]); }
+    if ($fran > $till || $fran >= $storlek) { http_response_code(416); header("Content-Range: bytes */$storlek"); exit; }
+    http_response_code(206);
+    header("Content-Range: bytes $fran-$till/$storlek");
+  }
+  header('Content-Length: ' . ($till - $fran + 1));
+  $f = fopen($p, 'rb');
+  fseek($f, $fran);
+  $kvar = $till - $fran + 1;
+  while ($kvar > 0 && !feof($f)) { $bit = fread($f, min(65536, $kvar)); echo $bit; $kvar -= strlen($bit); }
+  fclose($f);
+  exit;
+}
+
+// Dagens rutiner för appen: de som görs i dag och de som görs vid behov, med körningens förlopp. Varje rad: rutinen,
+// min (given till mig/min roll), totalt (antal steg), korning (eller null), status, sen.
+function service_rutiner_idag(array $me, string $nu): array {
+  $idag = substr($nu, 0, 10);
+  $korningar = [];
+  foreach (service_db_korningar($idag, $idag) as $k) $korningar[$k['rutin_id']] = $k;
+  $ut = [];
+  foreach (service_db_rutiner() as $r) {
+    if (!$r['aktiv'] || !$r['version_id']) continue;
+    $k = $korningar[$r['id']] ?? null;
+    if (!service_rutin_idag($r, $idag) && $r['upprepa'] !== 'behov' && !$k) continue;
+    $v = service_db_rutin_version($k['version_id'] ?? $r['version_id']);
+    $f = service_rutin_forlopp($v['steg'] ?? [], []);
+    $ut[] = ['id' => $r['id'], 'namn' => $r['namn'], 'plats' => $r['plats'], 'start' => $r['start'], 'senast' => $r['senast'],
+      'behov' => $r['upprepa'] === 'behov', 'kontroll' => $r['kontroll'], 'min' => service_rutin_min($r, $me), 'totalt' => $f['totalt'],
+      'korning' => $k ? array_intersect_key($k, array_flip(['id', 'status', 'klara', 'totalt', 'kvar', 'avvikelser', 'klar', 'klar_namn', 'kontroll_namn'])) : null]
+      + service_rutin_status($r, $k, $nu);
+  }
+  // Sena först, sedan de som inte är klara efter starttid, de klara sist.
+  $vikt = fn($x) => [in_array($x['status'], ['klar', 'kontrollerad'], true) ? 1 : 0, $x['behov'] ? 1 : 0, $x['sen'] ? 0 : 1, $x['start'] ?: '99', $x['namn']];
+  usort($ut, fn($a, $b) => $vikt($a) <=> $vikt($b));
+  return $ut;
+}
+
+// En rutin med allt för checklistan: rutinen, stegen (körningens version, annars den nuvarande), körningen och svaren.
+function service_rutin_allt(int $id, string $datum): ?array {
+  $r = service_db_rutin($id);
+  $k = service_db_korning_dag($id, $datum);
+  if (!$r && !$k) return null;
+  if (!$r) $r = service_db_ut_rutin(service_db_rad('SELECT * FROM ' . service_db_t('rutiner') . ' WHERE id = ?', [$id]));
+  $v = service_db_rutin_version($k['version_id'] ?? $r['version_id']);
+  return ['rutin' => $r, 'version' => $v ? ['id' => $v['id'], 'nr' => $v['nr']] : null, 'steg' => $v['steg'] ?? [], 'korning' => $k,
+    'svar' => $k ? (object)service_db_svar($k['id']) : (object)[]];
 }

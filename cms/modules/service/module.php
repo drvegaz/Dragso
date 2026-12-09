@@ -1,7 +1,8 @@
 <?php
 // Modulen "service": serviceappen, där personalen tar hand om gästernas felanmälningar och ledningens uppdrag i mobilen.
 // 1.35 felanmälan, 1.36 karta, 1.37 arbetsgången. 2.0: databas (service_db), nytt gränssnitt (Mina uppgifter, Ärende med
-// chatt), statusarna Ny, Tilldelad, Pågår, Väntar på inköp, Klar och Verifierad, roller och tidsmål.
+// chatt), statusarna Ny, Tilldelad, Pågår, Väntar på inköp, Klar och Verifierad, roller och tidsmål. 2.1: rutiner
+// (checklistor med versioner, signering, kontrollsignering och rapport).
 // Kräver modulen formular (gästernas felanmälningar är inskick i ett formulär). Appen: cms/app.php?m=service
 // (webbplatsen kan ge den en egen adress, t.ex. /service). Personalen och deras koder: CMS:et, Mer → Serviceappen.
 // Inställningarna per webbplats: cms/site/service.json (se SERVICE_DEFAULTS i functions.php).
@@ -96,7 +97,27 @@ return [
       json_out(['me' => $me + ['rollNamn' => SERVICE_ROLLER[$me['roll']] ?? $me['roll']], 'ledning' => $ledning, 'namn' => $s['namn'],
         'personal' => array_map(fn($id, $n) => ['id' => (string)$id, 'namn' => $n], array_keys($personal), $personal),
         'inkop' => !empty($s['arbetsgang']['inkop']), 'nu' => date('c'), 'arenden' => array_merge($oppna, $klara),
-        'val' => service_val(), 'karta' => $service_karta_ut()]);
+        'val' => service_val(), 'karta' => $service_karta_ut(), 'rutiner' => service_rutiner_idag($me, date('c'))]);
+    }
+
+    // En rutin med stegen, dagens körning och svaren (korning = en viss körning, t.ex. gårdagens som inte blev klar).
+    if ($action === 'service_rutin') {
+      $kid = (int)($_GET['korning'] ?? 0);
+      $k = $kid ? service_db_korning($kid) : null;
+      $d = $k ? service_rutin_allt($k['rutin_id'], $k['datum']) : service_rutin_allt($id, date('Y-m-d'));
+      if (!$d) json_out(['error' => 'Rutinen finns inte längre.'], 404);
+      json_out($d + ['nu' => date('c')]);
+    }
+
+    if ($action === 'service_rutinfil') {
+      $p = service_rutin_fil_path((string)($_GET['f'] ?? ''));
+      if (!$p) json_out(['error' => 'Filen finns inte.'], 404);
+      service_rutin_skicka_fil($p);
+    }
+
+    if ($action === 'service_rapport') {
+      require_once __DIR__ . '/rapport.php';
+      service_rutin_rapport((int)($_GET['korning'] ?? 0), "$_SERVER[SCRIPT_NAME]?action=service_rutinfil&f=");
     }
 
     // Ett ärende med anmälningarna och hela tidslinjen.
@@ -162,6 +183,79 @@ return [
       json_out(['ok' => true, 'arende' => $service_ut($a)]);
     }
 
+    // ---- Rutinerna ----
+    // Körningen som svaret gäller: den angivna (om den inte är signerad), annars dagens, som startas om den inte finns.
+    $korningen = function () use ($in, $id, $me): array {
+      $kid = (int)($in['korning'] ?? 0);
+      if ($kid) {
+        $k = service_db_korning($kid);
+        if (!$k) throw new InvalidArgumentException('Rutinen finns inte längre.');
+        return $k;
+      }
+      return service_db_korning_starta($id, date('Y-m-d'), $me);
+    };
+    $stegI = function (array $d, string $sid): array {
+      foreach ($d['steg'] as $x) if ($x['id'] === $sid && $x['typ'] !== 'rubrik') return $x;
+      throw new InvalidArgumentException('Steget finns inte i rutinen.');
+    };
+
+    // Svaret på ett steg (värde, eller foto för ett fotosteg). Tomt värde tar bort svaret.
+    if ($action === 'service_rutin_svar') {
+      $k = $korningen();
+      $d = service_rutin_allt($k['rutin_id'], $k['datum']);
+      $st = $stegI($d, (string)($in['steg'] ?? ''));
+      $f = $foto();
+      if ($st['typ'] === 'foto' && $f) {
+        $namn = service_rutin_spara_foto($k['id'], $st['id'], $f);
+        service_db_svar_satt($k['id'], $st['id'], [$namn, false], $me, $namn);
+      } else {
+        service_db_svar_satt($k['id'], $st['id'], service_rutin_svar($st, $in['varde'] ?? ''), $me);
+      }
+      json_out(['ok' => true] + service_rutin_allt($k['rutin_id'], $k['datum']));
+    }
+
+    // En avvikelse (Nej, en siffra utanför gränserna) blir ett ärende. Finns det redan ett returneras det.
+    if ($action === 'service_rutin_arende') {
+      $k = $korningen();
+      $d = service_rutin_allt($k['rutin_id'], $k['datum']);
+      $st = $stegI($d, (string)($in['steg'] ?? ''));
+      $sv = service_db_svar($k['id'])[$st['id']] ?? null;
+      if (!$sv) throw new InvalidArgumentException('Svara på steget först.');
+      if ($sv['arende_id']) json_out(['ok' => true, 'id' => $sv['arende_id']]);
+      $r = $d['rutin'];
+      $svar = $st['typ'] === 'siffra' ? $sv['varde'] . ($st['enhet'] ? ' ' . $st['enhet'] : '') : ($sv['varde'] === 'nej' ? 'Nej' : $sv['varde']);
+      $nyId = service_db_nytt_arende(['typ' => 'uppdrag', 'kalla' => 'personal', 'skapad_av' => $me['id'], 'skapad' => $nu, 'status' => 'ny',
+        'rubrik' => mb_substr($st['text'], 0, SERVICE_RUBRIK_MAX), 'plats' => $r['plats'],
+        'text' => "Avvikelse i rutinen {$r['namn']} ({$k['datum']}): {$st['text']} – $svar"],
+        [['typ' => 'system', 'handelse' => 'skapat', 'text' => 'Avvikelse i rutinen ' . $r['namn'], 'avsandare' => $me['id'], 'avsandare_namn' => $me['namn']]]);
+      service_db_svar_arende($k['id'], $st['id'], $nyId);
+      json_out(['ok' => true, 'id' => $nyId]);
+    }
+
+    // Signera och slutför: alla obligatoriska steg gjorda, signaturen ritad (PNG) och fotot om rutinen kräver det.
+    if ($action === 'service_rutin_signera') {
+      $k = $korningen();
+      if ($k['status'] !== 'pagar') throw new InvalidArgumentException('Rutinen är redan signerad.');
+      $d = service_rutin_allt($k['rutin_id'], $k['datum']);
+      $f = $foto();
+      $saknas = service_rutin_kan_signera($d['rutin'], $d['steg'], service_db_svar($k['id']), (bool)$f);
+      if ($saknas) throw new InvalidArgumentException($saknas);
+      $png = service_rutin_signatur((string)($in['signatur'] ?? ''));
+      service_rutin_mapp();
+      $sig = "k{$k['id']}-signatur" . bin2hex(random_bytes(2)) . '.png';
+      file_put_contents(SERVICE_RUTIN_DIR . "/$sig", $png);
+      service_db_korning_signera($k['id'], $me, $sig, $f ? service_rutin_spara_foto($k['id'], 'slut', $f) : null);
+      json_out(['ok' => true] + service_rutin_allt($k['rutin_id'], $k['datum']));
+    }
+
+    // Ledningens kontrollsignering av en signerad rutin.
+    if ($action === 'service_rutin_kontroll') {
+      if (!$ledning) throw new InvalidArgumentException('Det är ledningen som kontrollsignerar.');
+      $k = $korningen();
+      service_db_korning_kontroll($k['id'], $me, service_rutin_rent($in['text'] ?? '', SERVICE_RUTIN_SVAR_MAX));
+      json_out(['ok' => true] + service_rutin_allt($k['rutin_id'], $k['datum']));
+    }
+
     // Jag har läst ärendet fram till meddelandet till.
     if ($action === 'service_last') {
       service_db_last_satt($me['id'], $id, (int)($in['till'] ?? 0));
@@ -208,10 +302,56 @@ return [
     if ($action === 'serviceadmin_list') {
       service_sync();
       $ar = service_db_arenden(['klar_efter' => date('c', time() - 30 * 86400)]);
-      json_out($lista() + ['statistik' => service_statistik($ar, date('c'), 30, service_settings()['tidsmal']), 'karta' => $karta()]);
+      $idag = array_filter(service_rutiner_idag(['id' => '', 'roll' => ''], date('c')), fn($r) => !$r['behov'] || $r['korning']);
+      json_out($lista() + ['statistik' => service_statistik($ar, date('c'), 30, service_settings()['tidsmal']) + [
+        'rutinerIdag' => count($idag), 'rutinerKlara' => count(array_filter($idag, fn($r) => in_array($r['status'], ['klar', 'kontrollerad'], true)))],
+        'karta' => $karta()]);
+    }
+
+    // Rutinerna: mallarna med nuvarande steg, de senaste körningarna och dagarna då en rutin inte blev gjord.
+    $rutinlista = function (): array {
+      $idag = date('Y-m-d');
+      $korningar = service_db_korningar(date('Y-m-d', strtotime('-60 days')), $idag);
+      $gjorda = [];
+      foreach ($korningar as $k) $gjorda[$k['rutin_id']][$k['datum']] = $k['status'];
+      $namn = [];
+      $rutiner = array_map(function ($r) use ($gjorda, $idag, &$namn) {
+        $namn[$r['id']] = $r['namn'];
+        $v = service_db_rutin_version($r['version_id']);
+        return $r + ['steg' => $v['steg'] ?? [], 'versionNr' => $v['nr'] ?? 0, 'missade' => service_rutin_missade($r, $gjorda[$r['id']] ?? [], $idag)];
+      }, service_db_rutiner());
+      foreach ($korningar as &$k) $k['namn'] = $namn[$k['rutin_id']] ?? (string)service_db_varde('SELECT namn FROM ' . service_db_t('rutiner') . ' WHERE id = ?', [$k['rutin_id']]);
+      return ['rutiner' => $rutiner, 'korningar' => array_slice($korningar, 0, 100), 'stegtyper' => SERVICE_STEGTYPER, 'upprepa' => SERVICE_RUTIN_UPPREPA,
+        'roller' => SERVICE_ROLLER, 'personal' => service_staff_list(), 'platser' => service_val()['platser']];
+    };
+    if ($action === 'serviceadmin_rutiner') json_out($rutinlista());
+    if ($action === 'serviceadmin_rutinfil') {
+      $p = service_rutin_fil_path((string)($_GET['f'] ?? ''));
+      if (!$p) json_out(['error' => 'Filen finns inte.'], 404);
+      service_rutin_skicka_fil($p);
+    }
+    if ($action === 'serviceadmin_rapport') {
+      require_once __DIR__ . '/rapport.php';
+      service_rutin_rapport((int)($_GET['korning'] ?? 0), "$_SERVER[SCRIPT_NAME]?action=serviceadmin_rutinfil&f=");
     }
     require_write();
+    // En instruktionsbild eller -video (multipart, fältet fil).
+    if ($action === 'serviceadmin_rutin_fil') {
+      if (!is_array($_FILES['fil'] ?? null)) json_out(['error' => 'Välj en fil.'], 400);
+      json_out(['ok' => true, 'fil' => service_rutin_spara_hjalp($_FILES['fil'])]);
+    }
     $in = json_in();
+    if ($action === 'serviceadmin_rutin_spara') {
+      $id = (int)($in['id'] ?? 0);
+      if ($id === 0 && count(service_db_rutiner()) >= SERVICE_RUTINER_MAX) throw new InvalidArgumentException('Det finns redan ' . SERVICE_RUTINER_MAX . ' rutiner.');
+      $r = service_rutin_in($in, SERVICE_ROLLER, service_personal_namn());
+      $id = service_db_rutin_spara($id, $r, service_rutin_steg_in($in['steg'] ?? null), (string)(current_user() ?? ''));
+      json_out(['ok' => true, 'id' => $id] + $rutinlista());
+    }
+    if ($action === 'serviceadmin_rutin_bort') {
+      service_db_rutin_bort((int)($in['id'] ?? 0));
+      json_out(['ok' => true] + $rutinlista());
+    }
     if ($action === 'serviceadmin_add') {
       $r = service_staff_create((string)($in['namn'] ?? ''), (string)($in['roll'] ?? 'personal'));
       json_out(['ok' => true, 'kod' => $r['kod']] + $lista());

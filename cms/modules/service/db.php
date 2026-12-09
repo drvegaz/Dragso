@@ -244,6 +244,35 @@ function service_db_steg(): array {
       service_db_index('bilagor', 'bilagor_meddelande', 'meddelande_id');
       service_db_index('inloggad', 'inloggad_personal', 'personal_id');
     },
+    // 2.1: rutinerna. En rutin (mall) har versioner av stegen (JSON); en körning är rutinen en viss dag och sparar vilken
+    // version som gällde; svaren är en rad per steg. rutiner.version_id = den version som gäller nu.
+    2 => function () {
+      $pdo = service_db();
+      foreach ([
+        'CREATE TABLE IF NOT EXISTS {t:rutiner} (id {id}, namn {str:120} NOT NULL, plats {str:200} NOT NULL DEFAULT \'\',
+          upprepa {str:10} NOT NULL, dagar {str:20} NOT NULL DEFAULT \'\', manadsdag {int} NOT NULL DEFAULT 0,
+          start {str:5} NOT NULL DEFAULT \'\', senast {str:5} NOT NULL DEFAULT \'\', fran {str:5} NOT NULL DEFAULT \'\',
+          till {str:5} NOT NULL DEFAULT \'\', roll {str:20} NOT NULL DEFAULT \'\', person {str:16} NOT NULL DEFAULT \'\',
+          kontroll {int} NOT NULL DEFAULT 0, slutfoto {int} NOT NULL DEFAULT 0, aktiv {int} NOT NULL DEFAULT 1, version_id {ref},
+          skapad {tid}, andrad {tid}, borttagen {tid}){svans}',
+        'CREATE TABLE IF NOT EXISTS {t:rutin_versioner} (id {id}, rutin_id {ref} NOT NULL, nr {int} NOT NULL, steg {text} NOT NULL,
+          skapad {tid}, skapad_av {str:60}, FOREIGN KEY (rutin_id) REFERENCES {t:rutiner} (id) ON DELETE CASCADE){svans}',
+        // status: pagar | klar | kontrollerad. Namnen sparas, så att rapporten stämmer även om personen tas bort.
+        'CREATE TABLE IF NOT EXISTS {t:rutin_korningar} (id {id}, rutin_id {ref} NOT NULL, version_id {ref} NOT NULL,
+          datum {str:10} NOT NULL, status {str:12} NOT NULL, startad {tid}, startad_av {str:16}, klar {tid}, klar_av {str:16},
+          klar_namn {str:60} NOT NULL DEFAULT \'\', signatur {str:100}, slutfoto {str:100}, kontroll {tid}, kontroll_av {str:16},
+          kontroll_namn {str:60} NOT NULL DEFAULT \'\', kontroll_text {text}, andrad {tid},
+          FOREIGN KEY (rutin_id) REFERENCES {t:rutiner} (id) ON DELETE CASCADE,
+          FOREIGN KEY (version_id) REFERENCES {t:rutin_versioner} (id)){svans}',
+        'CREATE TABLE IF NOT EXISTS {t:rutin_svar} (id {id}, korning_id {ref} NOT NULL, steg {str:16} NOT NULL, varde {text},
+          avvikelse {int} NOT NULL DEFAULT 0, foto {str:100}, arende_id {ref}, av {str:16}, av_namn {str:60} NOT NULL DEFAULT \'\',
+          tid {tid}, FOREIGN KEY (korning_id) REFERENCES {t:rutin_korningar} (id) ON DELETE CASCADE){svans}',
+      ] as $sql) $pdo->exec(service_db_sql($sql));
+      service_db_index('rutin_versioner', 'rutin_versioner_rutin', 'rutin_id, nr', true);
+      service_db_index('rutin_korningar', 'rutin_korningar_dag', 'rutin_id, datum', true);
+      service_db_index('rutin_korningar', 'rutin_korningar_datum', 'datum');
+      service_db_index('rutin_svar', 'rutin_svar_steg', 'korning_id, steg', true);
+    },
   ];
 }
 
@@ -284,7 +313,8 @@ function service_db_schema(): void {
 }
 
 // Alla modulens tabeller, i en ordning där en tabell bara pekar på tabeller före den (för export, import och tester).
-const SERVICE_DB_TABELLER = ['meta', 'personal', 'inloggad', 'aterkommande', 'arenden', 'anmalningar', 'meddelanden', 'bilagor', 'last'];
+const SERVICE_DB_TABELLER = ['meta', 'personal', 'inloggad', 'aterkommande', 'arenden', 'anmalningar', 'meddelanden', 'bilagor', 'last',
+  'rutiner', 'rutin_versioner', 'rutin_korningar', 'rutin_svar'];
 
 // Tar bort modulens tabeller (bara tester och verktyg).
 function service_db_ta_bort_allt(): void {

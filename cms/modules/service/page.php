@@ -61,6 +61,35 @@ $adress = (string)($s['adress'] ?? '') !== '' ? (string)$s['adress'] : 'app.php?
   .karta .p.ungefar{border-style:dashed;color:#92400E}
   .karta .p.vald{background:var(--accent);border-color:var(--accent);color:#fff;z-index:2}
   .karta .p::after{content:'';position:absolute;left:50%;bottom:-6px;width:8px;height:8px;margin-left:-4px;background:inherit;border-radius:50%;border:2px solid #1F2937}
+  /* Rutiner (2.1) */
+  .rad{display:flex;gap:8px 12px;flex-wrap:wrap;align-items:end;margin:0 0 12px}
+  .rad>div{flex:1;min-width:160px}
+  .rad>div.smal{flex:0 1 120px;min-width:100px}
+  select.f,input.f{width:100%;height:40px;padding:0 10px;border:1px solid #CFC9BF;font:inherit;background:#fff}
+  textarea.f{width:100%;min-height:70px;padding:8px 10px;border:1px solid #CFC9BF;font:inherit;background:#fff;resize:vertical}
+  .chk{display:inline-flex;gap:6px;align-items:center;font-weight:400;font-size:14px;margin:0 14px 0 0;cursor:pointer}
+  .dagar{display:flex;gap:4px;flex-wrap:wrap}
+  .dagar label{display:inline-flex;align-items:center;gap:4px;border:1px solid #D1D5DB;border-radius:999px;padding:4px 10px;font-weight:400;font-size:14px;cursor:pointer;margin:0}
+  .redigera{border:2px solid var(--accent);padding:16px;margin:12px 0 0;background:#FCFBF9}
+  .redigera h3{margin:0 0 12px;font-size:16px}
+  .stegen{display:grid;gap:8px;margin:8px 0 12px}
+  .stegr{border:1px solid #E4E0D9;background:#fff;padding:10px 12px;display:grid;gap:8px}
+  .stegr.rubrik{background:#F5F3EF}
+  .stegr .topp{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .stegr .topp .nr{font-weight:700;color:#6B7280;min-width:22px}
+  .stegr .topp select{flex:0 0 120px;height:36px;border:1px solid #CFC9BF;font:inherit;font-size:14px;background:#fff}
+  .stegr .topp input[type=text]{flex:1;min-width:180px;height:36px}
+  .stegr details summary{cursor:pointer;font-size:14px;color:#374151}
+  .stegr .instr{display:grid;gap:8px;margin:8px 0 0}
+  .stegr .media{display:flex;gap:12px;flex-wrap:wrap;align-items:center;font-size:14px}
+  .stegr .media img,.stegr .media video{height:80px;max-width:160px;object-fit:cover;border:1px solid #E4E0D9}
+  .stegr .grans{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:14px}
+  .stegr .grans input:not([type=checkbox]){width:90px;height:34px;padding:0 8px;border:1px solid #CFC9BF;font:inherit}
+  .lagg{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px}
+  .bricka{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:1px 8px;background:#F3F4F6;color:#374151}
+  .bricka.rod{background:#FEE2E2;color:#991B1B}
+  .bricka.gron{background:#DCFCE7;color:#166534}
+  .qr{font:13px ui-monospace,Consolas,monospace;word-break:break-all;color:#374151}
 </style>
 </head>
 <body>
@@ -69,7 +98,7 @@ $adress = (string)($s['adress'] ?? '') !== '' ? (string)$s['adress'] : 'app.php?
   <div>
     <h1>Serviceappen</h1>
     <p class="lead">Personalen tar hand om gästernas felanmälningar och ledningens uppdrag i mobilen: Mina uppgifter, ärenden
-      med chatt (internt och till gästen), inköp och tidsmål.</p>
+      med chatt (internt och till gästen), inköp, tidsmål och rutiner med checklistor.</p>
   </div>
 
   <section class="card">
@@ -87,6 +116,24 @@ $adress = (string)($s['adress'] ?? '') !== '' ? (string)$s['adress'] : 'app.php?
     <div class="kartval" id="kartval"></div>
     <p class="msg" id="kartmsg" role="status"></p>
     <div class="karta" id="karta"><div class="yta" id="kartyta"></div></div>
+  </section>
+
+  <section class="card" id="rutinkort">
+    <h2>Rutiner</h2>
+    <p>Checklistor som personalen går igenom i appen, t.ex. städning av servicehusen eller öppning av receptionen. Varje steg kan
+      ha en instruktion med bild eller video. Nej på en ja/nej-fråga eller en siffra utanför gränserna blir en avvikelse som kan bli
+      ett ärende. Personen signerar när allt är gjort, och ledningen kan kontrollsignera. Ändrar du stegen sparas en ny version;
+      det som redan är gjort behåller den version som gällde.</p>
+    <div class="list" id="rutinlista"></div>
+    <p style="margin:12px 0 0"><button type="button" class="btn pri" id="nyrutin">Ny rutin</button></p>
+    <div id="redigera"></div>
+    <p class="msg bad" id="rutinmsg" role="status"></p>
+  </section>
+
+  <section class="card" id="korningkort" hidden>
+    <h2>Genomförda rutiner</h2>
+    <p>De senaste 60 dagarna. Rapporten går att skriva ut eller spara som PDF.</p>
+    <div class="list" id="korninglista"></div>
   </section>
 
   <section class="card">
@@ -192,6 +239,179 @@ kartyta.addEventListener('click', async (ev) => {
   } catch (e) { kartmsg.textContent = e.message; }
 });
 
+// Rutinerna.
+const VECKODAGAR = ['mån', 'tis', 'ons', 'tor', 'fre', 'lör', 'sön'];
+const appAdress = new URL(<?= json_encode($adress) ?>, location.href).href.replace(/#.*$/, '');
+const rutinlista = document.getElementById('rutinlista'), redEl = document.getElementById('redigera'), rutinmsg = document.getElementById('rutinmsg');
+let R = null, red = null;
+const filUrl = (f) => 'api.php?action=serviceadmin_rutinfil&f=' + encodeURIComponent(f);
+const nyttSteg = (typ) => ({ id: '', typ, text: '', frivillig: false, hjalp: {}, min: null, max: null, enhet: '' });
+function schema(r) {
+  let t = r.upprepa === 'vecka' ? r.dagar.split(',').map((d) => VECKODAGAR[d - 1]).join(', ')
+    : r.upprepa === 'manad' ? `den ${r.manadsdag} varje månad` : (R.upprepa[r.upprepa] || '');
+  if (r.upprepa !== 'behov' && r.senast) t += ` · klar ${r.senast}`;
+  if (r.fran) t += ` · ${r.fran} – ${r.till}`;
+  const vem = r.person ? (R.personal.find((p) => p.id === r.person) || {}).namn : r.roll ? R.roller[r.roll] : '';
+  return t + (vem ? ` · ${vem}` : '');
+}
+function ritaRutiner() {
+  rutinlista.innerHTML = R.rutiner.length ? R.rutiner.map((r) => {
+    const steg = r.steg.filter((s) => s.typ !== 'rubrik').length;
+    const miss = r.missade.length ? `<span class="bricka rod" title="${esc(r.missade.join(', '))}">${r.missade.length} ${r.missade.length === 1 ? 'dag' : 'dagar'} inte gjord</span>` : '';
+    return `<div class="row"><div class="who"><strong>${esc(r.namn)}</strong> ${r.aktiv ? '' : '<span class="bricka">avstängd</span>'} ${miss}
+      <div class="meta">${esc(schema(r))}${r.plats ? ' · ' + esc(r.plats) : ''} · ${steg} steg · version ${r.versionNr}</div>
+      <div class="qr">${esc(appAdress + '#/rutin/' + r.id)}</div></div>
+      <div class="tools"><button class="btn sm" data-r="red" data-id="${r.id}">Ändra</button>
+      <button class="btn sm" data-r="kopiera" data-id="${r.id}">Kopiera länken</button></div></div>`;
+  }).join('') : '<p class="empty">Inga rutiner än.</p>';
+  const k = R.korningar;
+  document.getElementById('korningkort').hidden = !k.length;
+  document.getElementById('korninglista').innerHTML = k.map((x) => {
+    const st = { pagar: ['pågår', ''], klar: ['klar', 'gron'], kontrollerad: ['kontrollerad', 'gron'] }[x.status] || [x.status, ''];
+    const avv = x.avvikelser ? ` <span class="bricka rod">${x.avvikelser} ${x.avvikelser === 1 ? 'avvikelse' : 'avvikelser'}</span>` : '';
+    const vem = x.klar_namn ? `signerad av ${x.klar_namn} ${datum(x.klar)}` : `påbörjad ${datum(x.startad)}`;
+    return `<div class="row"><div class="who"><strong>${esc(x.namn)}</strong> <span class="bricka ${st[1]}">${esc(st[0])}</span>${avv}
+      <div class="meta">${esc(x.datum)} · ${esc(vem)}${x.kontroll_namn ? ' · kontrollerad av ' + esc(x.kontroll_namn) : ''}${x.totalt ? ` · ${x.klara} av ${x.totalt} steg` : ''}</div></div>
+      <div class="tools"><a class="btn sm" href="api.php?action=serviceadmin_rapport&korning=${x.id}" target="_blank" rel="noopener">Rapport (PDF)</a></div></div>`;
+  }).join('');
+}
+function ritaRed() {
+  if (!red) { redEl.innerHTML = ''; return; }
+  const v = (k) => esc(red[k] ?? '');
+  const opt = (o, val) => Object.entries(o).map(([k, n]) => `<option value="${esc(k)}"${k === val ? ' selected' : ''}>${esc(n)}</option>`).join('');
+  const dagar = String(red.dagar || '').split(',');
+  redEl.innerHTML = `<div class="redigera"><h3>${red.id ? 'Ändra rutinen' : 'Ny rutin'}</h3>
+    <div class="rad"><div><label for="r-namn">Namn</label><input class="f" id="r-namn" data-f="namn" maxlength="120" value="${v('namn')}" placeholder="t.ex. Städning servicehus 1"></div>
+      <div><label for="r-plats">Plats</label><input class="f" id="r-plats" data-f="plats" maxlength="200" value="${v('plats')}" list="r-platser" placeholder="t.ex. Servicehus 1"></div></div>
+    <datalist id="r-platser">${R.platser.map((p) => `<option value="${esc(p)}">`).join('')}</datalist>
+    <div class="rad"><div><label for="r-upprepa">Hur ofta</label><select class="f" id="r-upprepa" data-f="upprepa">${opt(R.upprepa, red.upprepa)}</select></div>
+      ${red.upprepa === 'vecka' ? `<div style="flex:2"><label>Veckodagar</label><div class="dagar">${VECKODAGAR.map((d, i) => `<label><input type="checkbox" data-dag="${i + 1}"${dagar.includes(String(i + 1)) ? ' checked' : ''}>${d}</label>`).join('')}</div></div>` : ''}
+      ${red.upprepa === 'manad' ? `<div class="smal"><label for="r-md">Dag i månaden</label><input class="f" id="r-md" data-f="manadsdag" type="number" min="1" max="31" value="${v('manadsdag')}"></div>` : ''}
+      ${red.upprepa !== 'behov' ? `<div class="smal"><label for="r-start">Börjar</label><input class="f" id="r-start" data-f="start" type="time" value="${v('start')}"></div>
+      <div class="smal"><label for="r-senast">Klar senast</label><input class="f" id="r-senast" data-f="senast" type="time" value="${v('senast')}"></div>` : ''}</div>
+    <div class="rad"><div class="smal"><label for="r-fran">Säsong från</label><input class="f" id="r-fran" data-f="fran" maxlength="5" placeholder="05-01" value="${v('fran')}"></div>
+      <div class="smal"><label for="r-till">Säsong till</label><input class="f" id="r-till" data-f="till" maxlength="5" placeholder="09-30" value="${v('till')}"></div>
+      <div><label for="r-roll">Görs av roll</label><select class="f" id="r-roll" data-f="roll"><option value="">Alla</option>${opt(R.roller, red.roll)}</select></div>
+      <div><label for="r-person">eller person</label><select class="f" id="r-person" data-f="person"><option value="">Ingen särskild</option>${opt(Object.fromEntries(R.personal.map((p) => [p.id, p.namn])), red.person)}</select></div></div>
+    <p><label class="chk"><input type="checkbox" data-f="slutfoto"${red.slutfoto ? ' checked' : ''}>Foto när den är klar</label>
+      <label class="chk"><input type="checkbox" data-f="kontroll"${red.kontroll ? ' checked' : ''}>Ledningen kontrollsignerar</label>
+      <label class="chk"><input type="checkbox" data-f="aktiv"${red.aktiv ? ' checked' : ''}>Aktiv</label></p>
+    <h3 style="margin-top:16px">Steg</h3>
+    <div class="stegen" id="stegen">${red.steg.map(stegRad).join('')}</div>
+    <div class="lagg">Lägg till: ${Object.entries(R.stegtyper).map(([k, n]) => `<button type="button" class="btn sm" data-ny="${k}">${esc(n)}</button>`).join('')}</div>
+    <p style="margin:16px 0 0;display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn pri" data-r="spara">Spara</button>
+      <button type="button" class="btn" data-r="stang">Avbryt</button>
+      ${red.id ? '<button type="button" class="btn del" data-r="bort" style="margin-left:auto">Ta bort rutinen</button>' : ''}</p></div>`;
+}
+function stegRad(s, i) {
+  const n = red.steg.length;
+  const verktyg = `<button type="button" class="btn sm" data-s="upp" data-i="${i}"${i ? '' : ' disabled'} aria-label="Flytta upp">↑</button>
+    <button type="button" class="btn sm" data-s="ned" data-i="${i}"${i < n - 1 ? '' : ' disabled'} aria-label="Flytta ned">↓</button>
+    <button type="button" class="btn sm del" data-s="bort" data-i="${i}" aria-label="Ta bort steget">✕</button>`;
+  const typ = `<select data-i="${i}" data-k="typ" aria-label="Typ">${Object.entries(R.stegtyper).map(([k, t]) => `<option value="${k}"${k === s.typ ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select>`;
+  const text = `<input type="text" data-i="${i}" data-k="text" maxlength="200" value="${esc(s.text)}" placeholder="${s.typ === 'rubrik' ? 'Rubrik, t.ex. Damtoaletter' : 'Vad ska göras?'}" aria-label="Text">`;
+  if (s.typ === 'rubrik') return `<div class="stegr rubrik"><div class="topp"><span class="nr">§</span>${typ}${text}${verktyg}</div></div>`;
+  const h = s.hjalp || {};
+  const nr = red.steg.slice(0, i + 1).filter((x) => x.typ !== 'rubrik').length;
+  return `<div class="stegr"><div class="topp"><span class="nr">${nr}</span>${typ}${text}${verktyg}</div>
+    <div class="grans"><label class="chk"><input type="checkbox" data-i="${i}" data-k="frivillig"${s.frivillig ? ' checked' : ''}>Frivilligt</label>
+      ${s.typ === 'siffra' ? `Lägst <input data-i="${i}" data-k="min" inputmode="decimal" value="${esc(s.min ?? '')}" aria-label="Lägsta värde">
+      Högst <input data-i="${i}" data-k="max" inputmode="decimal" value="${esc(s.max ?? '')}" aria-label="Högsta värde">
+      Enhet <input data-i="${i}" data-k="enhet" maxlength="12" value="${esc(s.enhet ?? '')}" placeholder="°C" aria-label="Enhet">` : ''}</div>
+    <details${h.text || h.bild || h.video ? ' open' : ''}><summary>Instruktion${h.text || h.bild || h.video ? '' : ' (ingen)'}</summary><div class="instr">
+      <textarea class="f" data-i="${i}" data-k="hjalp.text" maxlength="2000" placeholder="Hur steget görs, vad man ska tänka på" aria-label="Instruktion">${esc(h.text || '')}</textarea>
+      <div class="media">${h.bild ? `<img src="${esc(filUrl(h.bild))}" alt=""><button type="button" class="btn sm del" data-s="utan" data-vad="bild" data-i="${i}">Ta bort bilden</button>`
+        : `<label class="btn sm">Lägg till bild<input type="file" accept="image/*" hidden data-fil="bild" data-i="${i}"></label>`}
+        ${h.video ? `<video src="${esc(filUrl(h.video))}" muted playsinline preload="metadata"></video><button type="button" class="btn sm del" data-s="utan" data-vad="video" data-i="${i}">Ta bort videon</button>`
+        : `<label class="btn sm">Lägg till video<input type="file" accept="video/mp4,video/webm,video/quicktime" hidden data-fil="video" data-i="${i}"></label>`}</div></div></details></div>`;
+}
+function oppnaRed(r) {
+  red = r ? JSON.parse(JSON.stringify(r)) : { id: 0, namn: '', plats: '', upprepa: 'dag', dagar: '', manadsdag: 1, start: '', senast: '', fran: '', till: '',
+    roll: '', person: '', kontroll: false, slutfoto: false, aktiv: true, steg: [nyttSteg('bock')] };
+  red.steg.forEach((s) => { if (s.typ !== 'rubrik') s.hjalp = s.hjalp || {}; });
+  rutinmsg.textContent = '';
+  ritaRed();
+  redEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function satt(i, k, v) {
+  const s = red.steg[i];
+  if (k === 'hjalp.text') s.hjalp.text = v; else s[k] = v;
+}
+rutinlista.addEventListener('click', (ev) => {
+  const b = ev.target.closest('button[data-r]');
+  if (!b) return;
+  const r = R.rutiner.find((x) => x.id === Number(b.dataset.id));
+  if (b.dataset.r === 'red') oppnaRed(r);
+  if (b.dataset.r === 'kopiera') navigator.clipboard.writeText(appAdress + '#/rutin/' + r.id).then(() => { b.textContent = 'Kopierad'; setTimeout(() => { b.textContent = 'Kopiera länken'; }, 1500); });
+});
+document.getElementById('nyrutin').addEventListener('click', () => oppnaRed(null));
+redEl.addEventListener('input', (ev) => {
+  const t = ev.target;
+  if (t.dataset.f && t.type !== 'checkbox' && t.tagName !== 'SELECT') red[t.dataset.f] = t.value;
+  else if (t.dataset.k && t.type !== 'checkbox' && t.tagName !== 'SELECT') satt(Number(t.dataset.i), t.dataset.k, t.value);
+});
+redEl.addEventListener('change', async (ev) => {
+  const t = ev.target;
+  if (t.dataset.f) { red[t.dataset.f] = t.type === 'checkbox' ? t.checked : t.value; if (t.dataset.f === 'upprepa') ritaRed(); return; }
+  if (t.dataset.dag) { red.dagar = [...redEl.querySelectorAll('[data-dag]:checked')].map((x) => x.dataset.dag).join(','); return; }
+  if (t.dataset.k === 'frivillig') { satt(Number(t.dataset.i), 'frivillig', t.checked); return; }
+  if (t.dataset.k === 'typ') {
+    const s = red.steg[Number(t.dataset.i)];
+    s.typ = t.value;
+    if (s.typ !== 'rubrik') s.hjalp = s.hjalp || {};
+    ritaRed();
+    return;
+  }
+  if (t.dataset.fil && t.files[0]) {
+    const i = Number(t.dataset.i), vad = t.dataset.fil;
+    const fd = new FormData();
+    fd.append('fil', t.files[0]);
+    rutinmsg.textContent = vad === 'video' ? 'Laddar upp videon …' : 'Laddar upp bilden …';
+    try {
+      const r = await fetch('api.php?action=serviceadmin_rutin_fil', { method: 'POST', headers: { 'X-CSRF-Token': csrf }, body: fd });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(d.error || 'Filen gick inte att ladda upp.');
+      red.steg[i].hjalp[vad] = d.fil;
+      rutinmsg.textContent = '';
+      ritaRed();
+    } catch (e) { rutinmsg.textContent = e.message; }
+  }
+});
+redEl.addEventListener('click', async (ev) => {
+  const b = ev.target.closest('button');
+  if (!b) return;
+  if (b.dataset.ny) { red.steg.push(nyttSteg(b.dataset.ny)); ritaRed(); const f = redEl.querySelectorAll('.stegr input[type=text]'); f[f.length - 1]?.focus(); return; }
+  if (b.dataset.s) {
+    const i = Number(b.dataset.i), st = red.steg;
+    if (b.dataset.s === 'upp' && i > 0) [st[i - 1], st[i]] = [st[i], st[i - 1]];
+    if (b.dataset.s === 'ned' && i < st.length - 1) [st[i + 1], st[i]] = [st[i], st[i + 1]];
+    if (b.dataset.s === 'bort') { if ((st[i].text || '').trim() && !confirm(`Ta bort steget "${st[i].text}"?`)) return; st.splice(i, 1); }
+    if (b.dataset.s === 'utan') delete st[i].hjalp[b.dataset.vad];
+    ritaRed();
+    return;
+  }
+  if (b.dataset.r === 'stang') { red = null; ritaRed(); rutinmsg.textContent = ''; return; }
+  if (b.dataset.r === 'bort') {
+    if (!confirm(`Ta bort rutinen "${red.namn}"? Det som redan är gjort finns kvar i rapporterna.`)) return;
+    try { R = await api('serviceadmin_rutin_bort', { id: red.id }); red = null; ritaRed(); ritaRutiner(); } catch (e) { rutinmsg.textContent = e.message; }
+    return;
+  }
+  if (b.dataset.r === 'spara') {
+    rutinmsg.textContent = '';
+    const body = { ...red, dagar: String(red.dagar || '').split(',').filter(Boolean).map(Number) };
+    b.disabled = true;
+    try {
+      R = await api('serviceadmin_rutin_spara', body);
+      const r = R.rutiner.find((x) => x.id === R.id);
+      ritaRutiner();
+      red = null;
+      ritaRed();
+      rutinmsg.innerHTML = `<span style="color:#166534">Sparad${r ? ` (version ${r.versionNr})` : ''}.</span>`;
+    } catch (e) { rutinmsg.textContent = e.message; b.disabled = false; }
+  }
+});
+api('serviceadmin_rutiner').then((d) => { R = d; ritaRutiner(); }).catch((e) => { rutinlista.innerHTML = `<p class="empty">${esc(e.message)}</p>`; });
+
 api('serviceadmin_list').then((d) => {
   roller = d.roller;
   document.getElementById('nyroll').innerHTML = rollval('vaktmastare');
@@ -200,7 +420,8 @@ api('serviceadmin_list').then((d) => {
   ritaKarta();
   const s = d.statistik;
   document.getElementById('siffror').innerHTML = `<div><b>${s.ny + s.tilldelad + s.pagar}</b><span>öppna</span></div><div><b>${s.overMal}</b><span>över tidsmålet</span></div>
-    <div><b>${s.inkop}</b><span>väntar på inköp</span></div><div><b>${s.klaraIdag}</b><span>klara i dag</span></div>`;
+    <div><b>${s.inkop}</b><span>väntar på inköp</span></div><div><b>${s.klaraIdag}</b><span>klara i dag</span></div>
+    ${s.rutinerIdag ? `<div><b>${s.rutinerKlara} av ${s.rutinerIdag}</b><span>rutiner klara i dag</span></div>` : ''}`;
 }).catch((e) => { listEl.innerHTML = `<p class="empty">${esc(e.message)}</p>`; });
 </script>
 </body>

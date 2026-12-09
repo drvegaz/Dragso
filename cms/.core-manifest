@@ -1,4 +1,4 @@
-# cms-core 2.0.1 – installerat 2026-12-09 08:42 av sync.php. Ändra inte för hand.
+# cms-core 2.1 – installerat 2026-12-09 09:30 av sync.php. Ändra inte för hand.
 .htaccess
 api.php
 app.php
@@ -35,6 +35,9 @@ modules/service/logik.php
 modules/service/migrera.php
 modules/service/module.php
 modules/service/page.php
+modules/service/rapport.php
+modules/service/rutiner-lager.php
+modules/service/rutiner.php
 modules/sidor/module.php
 modules/sidor/page.php
 modules/sok/functions.php
