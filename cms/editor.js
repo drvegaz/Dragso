@@ -2455,7 +2455,7 @@
         padding: 4px 9px; border: 0; border-radius: 6px; background: #2563EB; color: #fff; font: 600 12px/1.3 system-ui, -apple-system, 'Segoe UI', sans-serif;
         letter-spacing: 0; text-transform: none; text-align: left; box-shadow: 0 2px 8px rgba(0,0,0,.25); cursor: pointer; }
       .cms-page-btn:hover { background: #1D4ED8; }
-      .cms-page-btn.cms-page-btn-ovan { top: auto; bottom: 100%; right: 0; margin-bottom: 3px; max-width: none; }
+      .cms-page-btn.cms-page-btn-ovan { top: auto; bottom: 100%; left: 0; right: auto; margin-bottom: 3px; max-width: none; }
       body:not(.cms-on) .cms-page-btn { display: none; }
       body:not(.cms-on) .cms-gallery-btn { display: none; }
       [data-cms-gallery]:empty, [data-cms-gallery]:has(> .cms-gallery-btn:only-child) { min-height: 56px; }
