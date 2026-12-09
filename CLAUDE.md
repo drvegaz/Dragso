@@ -123,11 +123,12 @@ PHP-sidor som ritas på servern, en fil per sida, egna adresser per sida och spr
 
 ### Övrigt
 
-- **Serviceappen** (modulen service i cms-core, 1.35): `/service` (`cms/app.php?m=service`). Personalen tar hand om
-  felanmälningarna i mobilen; samma öppna fel slås ihop och gästen får veta det. Personalen och koderna i CMS:et under
+- **Serviceappen** (modulen service i cms-core, 2.0): `/service` (`cms/app.php?m=service`). Personalen tar hand om
+  felanmälningarna och uppdragen i mobilen, med chatt per ärende; samma öppna fel slås ihop och gästen får veta det.
+  Ärenden, chatt, personal och inloggningar ligger i databasen `service_db` (config.php; Strato på testsidan, one.com skarpt). Personalen och koderna i CMS:et under
   Mer → Serviceappen. Inställningarna i `cms/site/service.json` (utrustning per servicehus och problem per sak, som också
-  `felanmalan.php` läser, och kartan: områdeskartans bild och platsnummer via `fran: karta`, servicehusens startlägen), data i
-  `cms/storage/service/` (servicehusens lägen från CMS:et i `karta.json`).
+  `felanmalan.php` läser, och kartan: områdeskartans bild och platsnummer via `fran: karta`, servicehusens startlägen), foton och
+  servicehusens lägen (`karta.json`) i `cms/storage/service/`.
 - **Formulär** (modulen formular, `cms/site/formular-start.json`): Skicka en förfrågan och Felanmälan, mottagare info@ och
   andreas@. Felanmälan (`felanmalan.php`, dold för Google) fyller i plats/vad från QR-koderna (`?plats=v2`, `?vad=dusch`);
   utrustningen i `cms/site/service.json`. Formulären är bara på svenska.

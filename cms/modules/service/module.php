@@ -1,15 +1,16 @@
 <?php
-// Modulen "service" (1.35): serviceappen, där personalen tar hand om gästernas felanmälningar i mobilen.
+// Modulen "service": serviceappen, där personalen tar hand om gästernas felanmälningar och ledningens uppdrag i mobilen.
+// 1.35 felanmälan, 1.36 karta, 1.37 arbetsgången. 2.0: databas (service_db), nytt gränssnitt (Mina uppgifter, Ärende med
+// chatt), statusarna Ny, Tilldelad, Pågår, Väntar på inköp, Klar och Verifierad, roller och tidsmål.
 // Kräver modulen formular (gästernas felanmälningar är inskick i ett formulär). Appen: cms/app.php?m=service
 // (webbplatsen kan ge den en egen adress, t.ex. /service). Personalen och deras koder: CMS:et, Mer → Serviceappen.
 // Inställningarna per webbplats: cms/site/service.json (se SERVICE_DEFAULTS i functions.php).
 require_once __DIR__ . '/functions.php';
 
-// Ett ärende i appens form: bara det appen behöver.
-// lage = var felet är på kartan (1.36), eller null.
+// Ett ärende i appens form: lagrets fält, tidsmålet (mal, kvar, akut) och läget på kartan (lage, eller null).
 $service_ut = function (array $a): array {
   $k = service_karta();
-  return $a + ['antal' => max(1, count($a['anmalningar'] ?? [])), 'lage' => $k ? service_lage($a, $k['platser'], $k['nummer']) : null];
+  return $a + service_mal($a, date('c'), service_settings()['tidsmal']) + ['lage' => $k ? service_lage($a, $k['platser'], $k['nummer']) : null];
 };
 // Kartbilden till appen och CMS:et (utan platsnumren, som bara behövs på servern).
 $service_karta_ut = function (): ?array {
@@ -23,9 +24,16 @@ return [
   'app' => __DIR__ . '/app.php',
 
   // En gäst har skickat en felanmälan: gör ett ärende direkt, så att gästen kan få veta om felet redan var anmält.
+  // Är databasen inte inställd eller nere tas anmälan ändå emot (den blir ett ärende vid nästa hämtning).
   'form_submitted' => function (array $form, array $entry): ?string {
     if ($form['id'] !== service_settings()['formular']) return null;
-    $r = service_update(fn(array &$d) => service_sync($d));
+    try {
+      service_klar();
+      $r = service_sync();
+    } catch (Throwable $e) {
+      error_log('[cms] Serviceappen: ' . $e->getMessage());
+      return null;
+    }
     return ($r[$entry['id']][1] ?? '') === 'kand' ? 'service-kand' : null;
   },
   'form_note' => fn(array $form, string $note): ?string => $note === 'service-kand' ? (string)service_settings()['kand'] : null,
@@ -37,6 +45,12 @@ return [
     $post = $_SERVER['REQUEST_METHOD'] === 'POST';
     // Skydd mot förfalskade anrop från andra sajter: de kan inte sätta egna rubriker utan att webbläsaren frågar först.
     if ($post && ($_SERVER['HTTP_X_SERVICE'] ?? '') !== '1') json_out(['error' => 'Ogiltig begäran. Ladda om sidan.'], 403);
+    try {
+      service_klar();
+    } catch (RuntimeException $e) {
+      error_log('[cms] Serviceappen: ' . $e->getMessage());
+      json_out(['error' => service_db_installd() ? 'Serviceappen kommer inte åt sin databas just nu. Försök igen om en stund.' : $e->getMessage()], 503);
+    }
     $in = $post && str_starts_with((string)($_SERVER['CONTENT_TYPE'] ?? ''), 'application/json') ? json_in() : $_POST;
 
     if ($action === 'service_login') {
@@ -60,11 +74,44 @@ return [
 
     $me = service_current();
     if (!$me) json_out(['error' => 'Du är inte inloggad.', 'login' => true], 401);
+    $ledning = service_ledning($me);
+    $personal = service_personal_namn();
+    $s = service_settings();
+    $id = (int)($in['id'] ?? $_GET['id'] ?? 0);
+    $foto = fn() => is_array($_FILES['foto'] ?? null) && ($_FILES['foto']['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE ? $_FILES['foto'] : null;
+    $nyttFoto = function (int $id, array $f): string {
+      $filer = service_arendets_filer($id);
+      if (count($filer) >= SERVICE_PHOTOS_TOTAL) throw new InvalidArgumentException('Ärendet har redan ' . SERVICE_PHOTOS_TOTAL . ' foton.');
+      return service_save_photo($id, $f, service_nasta_foto($filer));
+    };
 
-    if ($action === 'service_list') {
-      $d = service_update(function (array &$d) { service_sync($d); return $d; });
-      json_out(['me' => $me['namn'], 'namn' => service_settings()['namn'], 'arenden' => array_map($service_ut, service_visa($d)),
-        'statistik' => service_statistik($d['arenden'], date('c')), 'val' => service_val(), 'karta' => $service_karta_ut()]);
+    // Mina uppgifter: alla öppna ärenden och de som blev klara de senaste dagarna, med olästa meddelanden för mig.
+    if ($action === 'service_lista') {
+      service_sync();
+      $alla = array_map($service_ut, service_db_arenden(['for' => $me['id'], 'klar_efter' => date('c', time() - SERVICE_SHOW_DONE_DAYS * 86400)]));
+      $oppna = array_values(array_filter($alla, fn($a) => in_array($a['status'], SERVICE_OPPNA, true)));
+      $klara = array_values(array_filter($alla, fn($a) => !in_array($a['status'], SERVICE_OPPNA, true)));
+      usort($oppna, 'service_ordning');
+      usort($klara, fn($a, $b) => strcmp($b['klar'], $a['klar']));
+      json_out(['me' => $me + ['rollNamn' => SERVICE_ROLLER[$me['roll']] ?? $me['roll']], 'ledning' => $ledning, 'namn' => $s['namn'],
+        'personal' => array_map(fn($id, $n) => ['id' => (string)$id, 'namn' => $n], array_keys($personal), $personal),
+        'inkop' => !empty($s['arbetsgang']['inkop']), 'nu' => date('c'), 'arenden' => array_merge($oppna, $klara),
+        'val' => service_val(), 'karta' => $service_karta_ut()]);
+    }
+
+    // Ett ärende med anmälningarna och hela tidslinjen.
+    if ($action === 'service_arende') {
+      $a = service_db_arende_allt($id);
+      if (!$a) json_out(['error' => 'Ärendet finns inte längre.'], 404);
+      $kontakt = (bool)array_filter($a['anmalningar'], fn($x) => $x['telefon'] !== '' || $x['epost'] !== '');
+      json_out(['arende' => $service_ut($a) + ['kontakt' => $kontakt], 'nu' => date('c')]);
+    }
+
+    // Det som hänt i ärendet sedan meddelandet efter (polling medan ärendet är öppet).
+    if ($action === 'service_nytt') {
+      $a = service_db_arende($id);
+      if (!$a) json_out(['error' => 'Ärendet finns inte längre.'], 404);
+      json_out(['arende' => $service_ut($a), 'meddelanden' => service_db_meddelanden($id, (int)($_GET['efter'] ?? 0)), 'nu' => date('c')]);
     }
 
     if ($action === 'service_bild') {
@@ -80,60 +127,100 @@ return [
     if (!$post) json_out(['error' => 'Fel metod'], 405);
     $nu = date('c');
 
-    // Jag tar det, släpp, klar (med kommentar och foto) och öppna igen.
-    if ($action === 'service_andra') {
-      $id = (int)($in['id'] ?? 0);
+    // Ett meddelande i chatten: intern (personalen) eller till gästen, med text och/eller foto.
+    if ($action === 'service_skicka') {
+      $typ = (string)($in['typ'] ?? 'intern');
+      if (!in_array($typ, ['intern', 'gast'], true)) throw new InvalidArgumentException('Okänd typ av meddelande.');
+      $text = trim((string)($in['text'] ?? ''));
+      if (mb_strlen($text) > SERVICE_TEXT_MAX) throw new InvalidArgumentException('Texten är för lång.');
+      $f = $foto();
+      if ($text === '' && !$f) throw new InvalidArgumentException('Skriv något eller välj ett foto.');
+      if (!service_db_arende($id)) throw new InvalidArgumentException('Ärendet finns inte längre.');
+      if ($typ === 'gast' && !service_db_anmalningar($id)) throw new InvalidArgumentException('Ärendet kom inte från en gäst.');
+      $mid = service_db_meddela($id, ['typ' => $typ, 'text' => $text, 'avsandare' => $me['id'], 'avsandare_namn' => $me['namn'],
+        'skapad' => $nu, 'bilagor' => $f ? [$nyttFoto($id, $f)] : []]);
+      service_db_last_satt($me['id'], $id, $mid);
+      json_out(['ok' => true, 'id' => $mid]);
+    }
+
+    // Ett steg i ärendet (logik.php, service_steg): ta, overta, slapp, tilldela, prio, inkop, kopt, klar (med foto),
+    // verifiera, oppna.
+    if ($action === 'service_steg') {
       $vad = (string)($in['vad'] ?? '');
-      $foto = $vad === 'klar' && is_array($_FILES['foto'] ?? null) && ($_FILES['foto']['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE ? $_FILES['foto'] : null;
-      $a = service_update(function (array &$d) use ($id, $vad, $me, $nu, $in, $foto) {
-        foreach ($d['arenden'] as $i => $a) {
-          if ((int)$a['id'] !== $id) continue;
-          $a = service_andra($a, $vad, $me['namn'], $nu, (string)($in['kommentar'] ?? ''));
-          if ($foto && count($a['foton']) < SERVICE_PHOTOS_MAX) $a['foton'][] = service_save_photo($id, $foto, count($a['foton']) + 1);
-          return $d['arenden'][$i] = $a;
-        }
-        throw new InvalidArgumentException('Felet finns inte längre.');
-      });
+      if ($vad === 'inkop' && empty($s['arbetsgang']['inkop'])) throw new InvalidArgumentException('Inköp används inte här.');
+      $f = $vad === 'klar' ? $foto() : null;
+      try {
+        [$a] = service_db_andra($id, function (array $a) use ($vad, $me, $nu, $in, $ledning, $personal, $f, $id, $nyttFoto) {
+          [$a, $nya] = service_steg($a, $vad, $me, $nu, $in, $ledning, $personal);
+          if ($f && $nya) $nya[0]['bilagor'] = [$nyttFoto($id, $f)];
+          return [$a, $nya];
+        });
+      } catch (PDOException $e) {
+        if (!service_db_dubblett($e)) throw $e;
+        throw new InvalidArgumentException('Samma fel är redan öppet i ett annat ärende.');
+      }
       json_out(['ok' => true, 'arende' => $service_ut($a)]);
     }
 
-    // Personalen lägger till ett fel själv. jag = true: personen tar det direkt.
+    // Jag har läst ärendet fram till meddelandet till.
+    if ($action === 'service_last') {
+      service_db_last_satt($me['id'], $id, (int)($in['till'] ?? 0));
+      json_out(['ok' => true]);
+    }
+
+    // Personalen lägger till ett fel (plats, sak, problem; jag = tar det direkt), eller ledningen ett uppdrag.
     if ($action === 'service_ny') {
-      $f = fn(string $k, int $max) => mb_substr(trim(preg_replace('/[\x00-\x09\x0B-\x1F\x7F]/', '', (string)($in[$k] ?? ''))), 0, $max);
-      $ny = ['plats' => $f('plats', 200), 'sak' => $f('sak', 200), 'problem' => $f('problem', 200), 'nummer' => $f('nummer', 30), 'text' => $f('text', SERVICE_TEXT_MAX)];
+      $t = fn(string $k, int $max) => mb_substr(trim(preg_replace('/[\x00-\x09\x0B-\x1F\x7F]/u', '', (string)($in[$k] ?? ''))), 0, $max);
+      $jag = !empty($in['jag']);
+      if (($in['typ'] ?? 'fel') === 'uppdrag') {
+        if (!$ledning) throw new InvalidArgumentException('Det är ledningen som skriver uppdrag.');
+        $u = service_uppdrag_falt($in, $personal);
+        $nyId = service_db_nytt_arende($u + ['typ' => 'uppdrag', 'kalla' => 'personal', 'skapad_av' => $me['id'], 'skapad' => $nu,
+          'status' => $u['tilldelad'] !== '' ? 'tilldelad' : 'ny'],
+          [['typ' => 'system', 'handelse' => 'skapat', 'text' => 'Uppdrag skapat', 'avsandare' => $me['id'], 'avsandare_namn' => $me['namn']]]);
+        json_out(['ok' => true, 'id' => $nyId, 'hur' => 'ny']);
+      }
+      $ny = ['plats' => $t('plats', 200), 'sak' => $t('sak', 200), 'problem' => $t('problem', 200), 'nummer' => $t('nummer', 30), 'text' => $t('text', SERVICE_TEXT_MAX)];
       if ($ny['plats'] === '' || $ny['sak'] === '') throw new InvalidArgumentException('Välj var och vad.');
-      $a = service_update(function (array &$d) use ($ny, $me, $nu, $in) {
-        service_sync($d);
-        [$d['arenden'], $id, $hur] = service_lagg_till($d['arenden'], $ny, $d['seq'] + 1, $nu, 'personal', $me['namn']);
-        if ($hur === 'ny') $d['seq']++;
-        foreach ($d['arenden'] as $i => $a) {
-          if ((int)$a['id'] !== $id) continue;
-          if (!empty($in['jag']) && $a['status'] === 'ny') $d['arenden'][$i] = $a = service_andra($a, 'ta', $me['namn'], $nu);
-          return $a + ['hur' => $hur];
-        }
-      });
-      json_out(['ok' => true, 'arende' => $service_ut($a)]);
+      [$nyId, $hur] = service_db_fel($ny, $nu, 'personal', $me);
+      if ($jag) {
+        $a = service_db_arende($nyId);
+        if (in_array($a['status'], ['ny', 'tilldelad'], true) && ($a['tilldelad'] === '' || $a['tilldelad'] === $me['id'] || $ledning))
+          service_db_andra($nyId, fn(array $a) => service_steg($a, 'ta', $me, $nu, [], $ledning, $personal));
+      }
+      json_out(['ok' => true, 'id' => $nyId, 'hur' => $hur]);
     }
 
     json_out(['error' => 'Okänd åtgärd'], 404);
   },
 
-  // CMS:ets sida (page.php): personalen och deras koder.
+  // CMS:ets sida (page.php): personalen och deras koder, roller och kartan.
   'api' => function (string $action) use ($service_karta_ut): void {
     if (!str_starts_with($action, 'serviceadmin_')) return;
+    try {
+      service_klar();
+    } catch (RuntimeException $e) {
+      json_out(['error' => $e->getMessage()], 503);
+    }
     // Kartan i CMS:et: bilden, platserna att placera och deras lägen (ungefar = startläget från service.json).
     $karta = fn() => ($k = $service_karta_ut()) ? $k + ['platser' => (object)service_karta()['platser'], 'val' => service_val()['platser']] : null;
+    $lista = fn() => ['personal' => service_staff_list(), 'roller' => SERVICE_ROLLER];
     if ($action === 'serviceadmin_list') {
-      $d = service_update(function (array &$d) { service_sync($d); return $d; });
-      json_out(['personal' => service_staff_list(), 'statistik' => service_statistik($d['arenden'], date('c')), 'karta' => $karta()]);
+      service_sync();
+      $ar = service_db_arenden(['klar_efter' => date('c', time() - 30 * 86400)]);
+      json_out($lista() + ['statistik' => service_statistik($ar, date('c'), 30, service_settings()['tidsmal']), 'karta' => $karta()]);
     }
     require_write();
     $in = json_in();
     if ($action === 'serviceadmin_add') {
-      $r = service_staff_create((string)($in['namn'] ?? ''));
-      json_out(['ok' => true, 'kod' => $r['kod'], 'personal' => service_staff_list()]);
+      $r = service_staff_create((string)($in['namn'] ?? ''), (string)($in['roll'] ?? 'personal'));
+      json_out(['ok' => true, 'kod' => $r['kod']] + $lista());
     }
-    if ($action === 'serviceadmin_code') json_out(['ok' => true, 'kod' => service_staff_new_code((string)($in['id'] ?? '')), 'personal' => service_staff_list()]);
+    if ($action === 'serviceadmin_roll') {
+      service_staff_roll((string)($in['id'] ?? ''), (string)($in['roll'] ?? ''));
+      json_out(['ok' => true] + $lista());
+    }
+    if ($action === 'serviceadmin_code') json_out(['ok' => true, 'kod' => service_staff_new_code((string)($in['id'] ?? ''))] + $lista());
     if ($action === 'serviceadmin_karta') {
       $bort = !empty($in['bort']);
       service_map_place((string)($in['plats'] ?? ''), $bort ? null : (float)($in['x'] ?? -1), $bort ? null : (float)($in['y'] ?? -1));
@@ -141,7 +228,7 @@ return [
     }
     if ($action === 'serviceadmin_delete') {
       service_staff_delete((string)($in['id'] ?? ''));
-      json_out(['ok' => true, 'personal' => service_staff_list()]);
+      json_out(['ok' => true] + $lista());
     }
     json_out(['error' => 'Okänd åtgärd'], 404);
   },

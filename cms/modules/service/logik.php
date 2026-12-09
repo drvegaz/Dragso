@@ -1,18 +1,25 @@
 <?php
-// Modulen "service": serviceappens regler, utan lagring (tester: php test/service/test.php).
+// Modulen "service": serviceappens regler, utan lagring (tester: php test/service/test.php). 2.0.
 //
-// Ett ärende är ett fel på en plats (t.ex. "Östra servicehuset nr 3 · Dusch · Munstycket är trasigt"). Gästernas
-// felanmälningar (inskick i modulen formular) blir anmälningar på ärendet; samma fel som redan är öppet läggs till
-// på det i stället för att bli ett nytt. Personalen kan också lägga till fel själva.
+// Ett ärende är ett fel på en plats (typ fel, t.ex. "Östra servicehuset 3 · Dusch · Munstycket är trasigt") eller ett
+// uppdrag med egna ord (typ uppdrag, "Kör och kasta de söndriga grillarna"). Gästernas felanmälningar blir anmälningar
+// på ett fel; samma fel som redan är öppet läggs till på det (lager.php, service_db_fel).
 //
-//   { id, skapad, plats, sak, problem, nummer, text, kalla: gast|personal, skapadAv,
-//     status: ny|pagar|klar, av, tagen, klar, kommentar, foton: [fil],
-//     anmalningar: [{ entry, tid, text, namn, telefon, bilder: [fil] }], logg: [{ tid, vem, vad }] }
-//
-// Tider är ISO 8601 (date('c')). av, skapadAv och vem är personalens namn.
+// Statusarna: ny → tilldelad (någon har fått det) → pagar (någon gör det) → klar → verifierad (ledningen har kollat).
+// inkop = väntar på inköp; när det är köpt går ärendet tillbaka till den som hade det. Ärendets fält: se lager.php.
+// Personalen: { id, namn, roll }. Roller: SERVICE_ROLLER. Ledningen (ledning, admin) ger ärenden till någon, sätter
+// prioritet och verifierar. Har ingen fått en sådan roll får alla göra allt (en liten camping med en eller två personer).
 declare(strict_types=1);
 
 const SERVICE_TEXT_MAX = 1000;
+const SERVICE_RUBRIK_MAX = 120;
+const SERVICE_PRIO_MAX = 5;
+const SERVICE_UPPREPA = ['vecka' => 'Varje vecka', 'manad' => 'Varje månad', 'ar' => 'Varje år'];
+const SERVICE_ROLLER = ['personal' => 'Servicepersonal', 'vaktmastare' => 'Vaktmästare', 'reception' => 'Reception', 'ledning' => 'Ledning', 'admin' => 'Admin'];
+const SERVICE_LEDNINGSROLLER = ['ledning', 'admin'];
+const SERVICE_OPPNA = ['ny', 'tilldelad', 'pagar', 'inkop'];
+// Tidsmål i minuter från anmälan, per prioritet (1 = akut). Webbplatsen kan ändra dem (service.json → tidsmal).
+const SERVICE_TIDSMAL = ['1' => 60, '2' => 240, '3' => 1440];
 
 // Samma fel = samma plats, sak, problem och nummer (t.ex. stugans eller platsens nummer).
 function service_nyckel(array $a): string {
@@ -29,83 +36,197 @@ function service_fran_inskick(array $entry, array $falt): array {
   return [
     'plats' => $g('plats'), 'sak' => $g('sak'), 'problem' => $g('problem'), 'nummer' => $g('nummer'),
     'anmalan' => ['entry' => (string)($entry['id'] ?? ''), 'tid' => (string)($entry['created'] ?? ''), 'text' => $g('text'),
-      'namn' => $g('namn'), 'telefon' => $g('telefon'),
+      'namn' => $g('namn'), 'telefon' => $g('telefon'), 'epost' => $g('epost'),
       'bilder' => array_values(array_map(fn($f) => (string)($f['file'] ?? ''), array_filter($entry['files'] ?? [], 'is_array')))],
   ];
 }
 
-// Lägger till ett fel: på ett öppet ärende med samma nyckel, annars som ett nytt ärende med id $nyttId.
-// $in = { plats, sak, problem, nummer, text?, anmalan? }. Returnerar [ärendena, ärendets id, 'ny' | 'kand'].
-function service_lagg_till(array $arenden, array $in, int $nyttId, string $nu, string $kalla = 'gast', string $vem = ''): array {
-  $key = service_nyckel($in);
-  foreach ($arenden as $i => $a) {
-    if (($a['status'] ?? '') === 'klar' || service_nyckel($a) !== $key) continue;
-    if (isset($in['anmalan'])) $arenden[$i]['anmalningar'][] = $in['anmalan'];
-    elseif (($in['text'] ?? '') !== '') $arenden[$i]['text'] = trim(($a['text'] ?? '') . "\n" . $in['text']);
-    $arenden[$i]['logg'][] = ['tid' => $nu, 'vem' => $vem, 'vad' => $kalla === 'gast' ? 'Anmält igen av en gäst' : 'Anmält igen'];
-    return [$arenden, (int)$a['id'], 'kand'];
-  }
-  $arenden[] = ['id' => $nyttId, 'skapad' => $nu, 'plats' => trim((string)$in['plats']), 'sak' => trim((string)$in['sak']),
-    'problem' => trim((string)$in['problem']), 'nummer' => trim((string)($in['nummer'] ?? '')), 'text' => trim((string)($in['text'] ?? '')),
-    'kalla' => $kalla, 'skapadAv' => $vem, 'status' => 'ny', 'av' => '', 'tagen' => '', 'klar' => '', 'kommentar' => '', 'foton' => [],
-    'anmalningar' => isset($in['anmalan']) ? [$in['anmalan']] : [],
-    'logg' => [['tid' => $nu, 'vem' => $vem, 'vad' => $kalla === 'gast' ? 'Anmält av en gäst' : 'Lagt till']]];
-  return [$arenden, $nyttId, 'ny'];
+// ---- Roller ----
+
+// Har personen ledningens rätt? $roller = alla personers roller. Alla har det om ingen har en ledningsroll.
+function service_ar_ledning(array $person, array $roller): bool {
+  if (in_array($person['roll'] ?? '', SERVICE_LEDNINGSROLLER, true)) return true;
+  return !array_intersect($roller, SERVICE_LEDNINGSROLLER);
 }
 
-// Nytt läge för ett ärende. $vad: ta (jag tar det), slapp (någon annan får ta det), klar, oppna (öppna igen).
-function service_andra(array $a, string $vad, string $vem, string $nu, string $kommentar = ''): array {
-  $st = $a['status'] ?? 'ny';
-  if ($vad === 'ta') {
-    if ($st === 'klar') throw new InvalidArgumentException('Felet är redan åtgärdat.');
-    if ($st === 'pagar' && $a['av'] !== $vem) throw new InvalidArgumentException($a['av'] . ' har redan tagit felet.');
-    $a = array_merge($a, ['status' => 'pagar', 'av' => $vem, 'tagen' => $nu]);
-    $logg = 'Tog felet';
-  } elseif ($vad === 'overta') {
-    if ($st !== 'pagar') throw new InvalidArgumentException('Ingen har tagit felet.');
-    $logg = 'Tog över från ' . $a['av'];
-    $a = array_merge($a, ['av' => $vem, 'tagen' => $nu]);
-  } elseif ($vad === 'slapp') {
-    if ($st !== 'pagar') throw new InvalidArgumentException('Ingen har tagit felet.');
-    $a = array_merge($a, ['status' => 'ny', 'av' => '', 'tagen' => '']);
-    $logg = 'Släppte felet';
-  } elseif ($vad === 'klar') {
-    if ($st === 'klar') throw new InvalidArgumentException('Felet är redan åtgärdat.');
-    $kommentar = trim($kommentar);
-    if (mb_strlen($kommentar) > SERVICE_TEXT_MAX) throw new InvalidArgumentException('Kommentaren är för lång.');
-    $a = array_merge($a, ['status' => 'klar', 'av' => $vem, 'klar' => $nu, 'kommentar' => $kommentar, 'tagen' => $a['tagen'] ?: $nu]);
-    $logg = 'Åtgärdat';
-  } elseif ($vad === 'oppna') {
-    if ($st !== 'klar') throw new InvalidArgumentException('Felet är inte åtgärdat.');
-    $a = array_merge($a, ['status' => 'ny', 'av' => '', 'tagen' => '', 'klar' => '']);
-    $logg = 'Öppnade igen';
-  } else {
-    throw new InvalidArgumentException('Okänd ändring.');
+// ---- Ärendets steg ----
+
+// Ett steg i ärendet. $vad:
+//   ta (jag tar det), overta, slapp (någon annan får ta det), klar (med kommentar), oppna (öppna igen),
+//   inkop (begär inköp, text = vad som behövs), kopt (inköpet är klart), och för ledningen tilldela (till = personens
+//   id, '' = vem som helst), prio (0–5) och verifiera.
+// $me = { id, namn }, $personal = [id => namn] (de som går att ge ärenden till). Returnerar [ärendet, nya meddelanden]
+// (meddelandena som lager.php sparar). Kastar InvalidArgumentException med en text till personalen.
+function service_steg(array $a, string $vad, array $me, string $nu, array $in, bool $ledning, array $personal): array {
+  $st = (string)$a['status'];
+  $text = trim((string)($in['text'] ?? ''));
+  if (mb_strlen($text) > SERVICE_TEXT_MAX) throw new InvalidArgumentException('Texten är för lång.');
+  $namn = fn(string $id) => $id === $me['id'] ? $me['namn'] : (string)($personal[$id] ?? 'någon');
+  $oppen = in_array($st, SERVICE_OPPNA, true);
+  $msg = fn(string $handelse, string $t, string $typ = 'system') => ['typ' => $typ, 'handelse' => $handelse, 'text' => $t,
+    'avsandare' => $me['id'], 'avsandare_namn' => $me['namn'], 'skapad' => $nu];
+  if (in_array($vad, ['tilldela', 'prio', 'verifiera'], true) && !$ledning) throw new InvalidArgumentException('Det är ledningen som gör det här.');
+  $stangt = ['klar' => 'Ärendet är redan klart.', 'verifierad' => 'Ärendet är redan klart.', 'inkop' => 'Ärendet väntar på inköp.'];
+
+  switch ($vad) {
+    case 'ta':
+      if (!in_array($st, ['ny', 'tilldelad'], true)) throw new InvalidArgumentException($st === 'pagar' ? $namn((string)$a['av']) . ' gör redan det här.' : $stangt[$st]);
+      if ($st === 'tilldelad' && $a['tilldelad'] !== $me['id'] && !$ledning) throw new InvalidArgumentException('Ärendet är givet till ' . $namn((string)$a['tilldelad']) . '.');
+      $a = array_merge($a, ['status' => 'pagar', 'av' => $me['id'], 'tilldelad' => $me['id'], 'tagen' => $nu]);
+      return [$a, [$msg('ta', 'Tog ärendet')]];
+    case 'overta':
+      if ($st !== 'pagar') throw new InvalidArgumentException('Ingen gör det här just nu.');
+      if ($a['av'] === $me['id']) throw new InvalidArgumentException('Du gör redan det här.');
+      $fran = $namn((string)$a['av']);
+      $a = array_merge($a, ['av' => $me['id'], 'tilldelad' => $me['id'], 'tagen' => $nu]);
+      return [$a, [$msg('overta', "Tog över från $fran")]];
+    case 'slapp':
+      if ($st !== 'pagar' && $st !== 'tilldelad') throw new InvalidArgumentException('Ärendet är inte ditt.');
+      if ($a['av'] !== $me['id'] && $a['tilldelad'] !== $me['id'] && !$ledning) throw new InvalidArgumentException('Ärendet är inte ditt.');
+      $a = array_merge($a, ['status' => 'ny', 'av' => '', 'tilldelad' => '', 'tagen' => '']);
+      return [$a, [$msg('slapp', 'Släppte ärendet' . ($text !== '' ? ": $text" : ''))]];
+    case 'tilldela':
+      $till = trim((string)($in['till'] ?? ''));
+      if ($till !== '' && !isset($personal[$till])) throw new InvalidArgumentException('Personen finns inte i personalen.');
+      if (!$oppen) throw new InvalidArgumentException($stangt[$st]);
+      if ($till === (string)$a['tilldelad'] && $st !== 'pagar') return [$a, []];
+      $ny = ['tilldelad' => $till];
+      if ($st !== 'inkop') $ny += ['status' => $till === '' ? 'ny' : 'tilldelad', 'av' => '', 'tagen' => ''];
+      elseif ($a['av'] !== $till) $ny['av'] = '';
+      return [array_merge($a, $ny), [$msg('tilldelad', $till === '' ? 'Vem som helst kan ta det' : 'Gav ärendet till ' . $namn($till))]];
+    case 'prio':
+      $prio = (int)($in['prio'] ?? -1);
+      if ($prio < 0 || $prio > SERVICE_PRIO_MAX) throw new InvalidArgumentException('Prioriteten är 1–' . SERVICE_PRIO_MAX . ', eller ingen.');
+      if ($prio === (int)$a['prio']) return [$a, []];
+      return [array_merge($a, ['prio' => $prio]), [$msg('prio', $prio === 1 ? 'Akut' : ($prio ? "Prioritet $prio" : 'Ingen prioritet'))]];
+    case 'inkop':
+      if (!in_array($st, ['ny', 'tilldelad', 'pagar'], true)) throw new InvalidArgumentException($stangt[$st]);
+      if ($text === '') throw new InvalidArgumentException('Skriv vad som behöver köpas.');
+      return [array_merge($a, ['status' => 'inkop']), [$msg('inkop', $text, 'intern')]];
+    case 'kopt':
+      if ($st !== 'inkop') throw new InvalidArgumentException('Ärendet väntar inte på inköp.');
+      $tillbaka = $a['av'] !== '' ? 'pagar' : ($a['tilldelad'] !== '' ? 'tilldelad' : 'ny');
+      return [array_merge($a, ['status' => $tillbaka]), [$msg('kopt', 'Köpt' . ($text !== '' ? ": $text" : ''))]];
+    case 'klar':
+      if (!$oppen) throw new InvalidArgumentException($stangt[$st]);
+      $a = array_merge($a, ['status' => 'klar', 'av' => $me['id'], 'klar' => $nu, 'tagen' => $a['tagen'] ?: $nu]);
+      return [$a, [$msg('klar', $text, 'intern')]];
+    case 'verifiera':
+      if ($st !== 'klar') throw new InvalidArgumentException($st === 'verifierad' ? 'Ärendet är redan verifierat.' : 'Ärendet är inte klart.');
+      return [array_merge($a, ['status' => 'verifierad', 'verifierad' => $nu, 'verifierad_av' => $me['id']]), [$msg('verifierad', 'Verifierade')]];
+    case 'oppna':
+      if ($oppen) throw new InvalidArgumentException('Ärendet är redan öppet.');
+      $a = array_merge($a, ['status' => 'ny', 'av' => '', 'tilldelad' => '', 'tagen' => '', 'klar' => '', 'verifierad' => '', 'verifierad_av' => '']);
+      return [$a, [$msg('oppna', 'Öppnade igen' . ($text !== '' ? ": $text" : ''))]];
   }
-  $a['logg'][] = ['tid' => $nu, 'vem' => $vem, 'vad' => $logg];
-  return $a;
+  throw new InvalidArgumentException('Okänd ändring.');
 }
 
-// Översikten: öppna och klara i dag, snittid från anmälan till klart och de vanligaste felen de senaste $dagar dagarna.
-function service_statistik(array $arenden, string $nu, int $dagar = 30): array {
+// ---- Tidsmål och ordning ----
+
+// Tidsmålet för ärendet: { mal: minuter eller null, kvar: minuter kvar (negativt = över tiden) eller null, akut: bool }.
+// Målet räknas från anmälan och gäller bara öppna ärenden som inte väntar på inköp.
+function service_mal(array $a, string $nu, array $tidsmal = SERVICE_TIDSMAL): array {
+  $mal = $tidsmal[(string)(int)$a['prio']] ?? null;
+  $mal = $mal === null ? null : (int)$mal;
+  $akut = (int)$a['prio'] === 1;
+  if ($mal === null || !in_array($a['status'], ['ny', 'tilldelad', 'pagar'], true)) return ['mal' => $mal, 'kvar' => null, 'akut' => $akut];
+  $gatt = intdiv(strtotime($nu) - strtotime((string)$a['skapad']), 60);
+  return ['mal' => $mal, 'kvar' => $mal - $gatt, 'akut' => $akut];
+}
+
+// Ordningen i listorna: akut och över tidsmålet först, sedan prioritet (1 högst, ingen sist), sedan äldst.
+// $a och $b har fälten från service_mal (akut, kvar).
+function service_ordning(array $a, array $b): int {
+  $fram = fn($x) => !empty($x['akut']) || (isset($x['kvar']) && $x['kvar'] !== null && $x['kvar'] < 0) ? 0 : 1;
+  $p = fn($x) => (int)($x['prio'] ?? 0) ?: 99;
+  return [$fram($a), $p($a), (string)$a['skapad'], (int)$a['id']] <=> [$fram($b), $p($b), (string)$b['skapad'], (int)$b['id']];
+}
+
+// ---- Uppdrag och återkommande ----
+
+// Kontrollerar och städar fälten för ett uppdrag (och ett återkommande uppdrag). $personal = [id => namn].
+function service_uppdrag_falt(array $in, array $personal): array {
+  $t = fn(string $k, int $max) => mb_substr(trim(preg_replace('/[\x00-\x09\x0B-\x1F\x7F]/u', '', (string)($in[$k] ?? ''))), 0, $max);
+  $f = ['rubrik' => $t('rubrik', SERVICE_RUBRIK_MAX), 'plats' => $t('plats', 200), 'text' => $t('text', SERVICE_TEXT_MAX),
+    'prio' => (int)($in['prio'] ?? 0), 'tilldelad' => $t('tilldelad', 16)];
+  if ($f['rubrik'] === '') throw new InvalidArgumentException('Skriv vad som ska göras.');
+  if ($f['prio'] < 0 || $f['prio'] > SERVICE_PRIO_MAX) throw new InvalidArgumentException('Prioriteten är 1–' . SERVICE_PRIO_MAX . '.');
+  if ($f['tilldelad'] !== '' && !isset($personal[$f['tilldelad']])) throw new InvalidArgumentException('Personen finns inte i personalen.');
+  return $f;
+}
+
+// Ett återkommande uppdrag: { id, start: YYYY-MM-DD, upprepa: vecka|manad|ar, k, … }. k = hur många gånger uppdraget
+// har kommit. Nästa gång = start + k perioder. En månad/ett år framåt behåller dagen i månaden, men inte förbi
+// månadens slut (31 jan → 28 feb → 31 mar).
+function service_period_datum(string $start, string $upprepa, int $k): string {
+  $s = new DateTimeImmutable($start);
+  if ($upprepa === 'vecka') return $s->modify('+' . (7 * $k) . ' days')->format('Y-m-d');
+  $m = (int)$s->format('n') - 1 + $k * ($upprepa === 'ar' ? 12 : 1);
+  $y = (int)$s->format('Y') + intdiv($m, 12);
+  $m = $m % 12 + 1;
+  $sista = (int)(new DateTimeImmutable(sprintf('%04d-%02d-01', $y, $m)))->format('t');
+  return sprintf('%04d-%02d-%02d', $y, $m, min((int)$s->format('j'), $sista));
+}
+
+// Ett nytt återkommande uppdrag. $in = uppdragets fält + start och upprepa. Returnerar raden för lager.php.
+function service_regel_ny(array $in, string $vem, string $nu, array $personal): array {
+  $f = service_uppdrag_falt($in, $personal);
+  $start = trim((string)($in['start'] ?? ''));
+  $upprepa = (string)($in['upprepa'] ?? '');
+  if (!isset(SERVICE_UPPREPA[$upprepa])) throw new InvalidArgumentException('Välj hur ofta uppdraget kommer.');
+  if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $start) || !checkdate((int)substr($start, 5, 2), (int)substr($start, 8, 2), (int)substr($start, 0, 4)))
+    throw new InvalidArgumentException('Välj när uppdraget kommer första gången.');
+  return $f + ['start' => $start, 'upprepa' => $upprepa, 'k' => 0, 'skapad_av' => $vem, 'skapad' => $nu];
+}
+
+function service_regel_nasta(array $r): string {
+  return service_period_datum((string)$r['start'], (string)$r['upprepa'], (int)($r['k'] ?? 0));
+}
+
+// Ska det återkommande uppdraget komma nu? Returnerar [nytt k, skapa: bool]. Missade gånger (ingen öppnade appen)
+// blir ett uppdrag, och inget nytt skapas medan förra gångens uppdrag är öppet ($oppet).
+function service_regel_kor(array $r, string $idag, bool $oppet): array {
+  $k = (int)($r['k'] ?? 0);
+  if (service_period_datum($r['start'], $r['upprepa'], $k) > $idag) return [$k, false];
+  while (service_period_datum($r['start'], $r['upprepa'], $k + 1) <= $idag) $k++;
+  return [$k + 1, !$oppet];
+}
+
+// ---- Foton, statistik och kartan ----
+
+// Numret till ärendets nästa foto (<ärende>-<n>.jpg), utifrån ärendets filer.
+function service_nasta_foto(array $filer): int {
+  $n = 0;
+  foreach ($filer as $f) if (preg_match('/^\d+-(\d+)\.jpg$/', (string)$f, $m)) $n = max($n, (int)$m[1]);
+  return $n + 1;
+}
+
+// Översikten: öppna per status, över tidsmålet, klara i dag, snittid från anmälan till klart och de vanligaste felen de
+// senaste $dagar dagarna. $arenden = lagrets ärenden (öppna och klara).
+function service_statistik(array $arenden, string $nu, int $dagar = 30, array $tidsmal = SERVICE_TIDSMAL): array {
   $idag = substr($nu, 0, 10);
   $fran = date('Y-m-d', strtotime($idag) - $dagar * 86400);
-  $out = ['nya' => 0, 'pagar' => 0, 'klaraIdag' => 0, 'snittMinuter' => null, 'klaraPeriod' => 0, 'topp' => [], 'dagar' => $dagar];
+  $out = ['ny' => 0, 'tilldelad' => 0, 'pagar' => 0, 'inkop' => 0, 'overMal' => 0, 'klaraIdag' => 0, 'snittMinuter' => null, 'klaraPeriod' => 0, 'topp' => [], 'dagar' => $dagar];
   $tider = [];
   $antal = [];
   foreach ($arenden as $a) {
-    $st = $a['status'] ?? 'ny';
-    if ($st === 'ny') $out['nya']++;
-    if ($st === 'pagar') $out['pagar']++;
-    if ($st === 'klar' && substr((string)$a['klar'], 0, 10) === $idag) $out['klaraIdag']++;
-    if ($st === 'klar' && substr((string)$a['klar'], 0, 10) >= $fran) {
-      $out['klaraPeriod']++;
-      $t = strtotime((string)$a['klar']) - strtotime((string)$a['skapad']);
-      if ($t >= 0) $tider[] = $t;
+    $st = (string)$a['status'];
+    if (isset($out[$st]) && in_array($st, SERVICE_OPPNA, true)) $out[$st]++;
+    $m = service_mal($a, $nu, $tidsmal);
+    if ($m['kvar'] !== null && $m['kvar'] < 0) $out['overMal']++;
+    $klar = (string)($a['klar'] ?? '');
+    if ($klar !== '' && !in_array($st, SERVICE_OPPNA, true)) {
+      if (substr($klar, 0, 10) === $idag) $out['klaraIdag']++;
+      if (substr($klar, 0, 10) >= $fran) {
+        $out['klaraPeriod']++;
+        $t = strtotime($klar) - strtotime((string)$a['skapad']);
+        if ($t >= 0) $tider[] = $t;
+      }
     }
-    if (substr((string)$a['skapad'], 0, 10) >= $fran) {
+    if ($a['typ'] === 'fel' && substr((string)$a['skapad'], 0, 10) >= $fran) {
       $namn = implode(' · ', array_filter([$a['plats'], $a['sak'], $a['problem']], fn($x) => $x !== ''));
-      $antal[$namn] = ($antal[$namn] ?? 0) + max(1, count($a['anmalningar'] ?? []));
+      $antal[$namn] = ($antal[$namn] ?? 0) + max(1, (int)($a['antal'] ?? 1));
     }
   }
   if ($tider) $out['snittMinuter'] = (int)round(array_sum($tider) / count($tider) / 60);

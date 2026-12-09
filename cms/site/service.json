@@ -161,7 +161,7 @@
         "fran": "karta",
         "platser": {
             "Östra servicehuset nr 1 (gamla)": {
-                "x": 53.0,
+                "x": 53,
                 "y": 75.5
             },
             "Östra servicehuset nr 2": {
@@ -169,7 +169,7 @@
                 "y": 75.5
             },
             "Östra servicehuset nr 3": {
-                "x": 53.0,
+                "x": 53,
                 "y": 77.9
             },
             "Östra servicehuset nr 4": {
@@ -201,5 +201,10 @@
                 "y": 27.8
             }
         }
+    },
+    "typsnitt": {
+        "css": "/assets/fonts/fonts.css",
+        "text": "Figtree",
+        "rubrik": "Familjen Grotesk"
     }
 }

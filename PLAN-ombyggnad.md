@@ -366,7 +366,9 @@ placerat dem i CMS:et (Mer → Serviceappen, sparas i `cms/storage/service/karta
 - Ordningen:
   1. Förslaget (klart 2026-12-09).
   2. Databaslagret, migreringen från JSON och testerna.
-  3. Skärmarna, en i taget: först Mina uppgifter och Ärende med chatt.
+  3. Skärmarna, en i taget: först Mina uppgifter och Ärende med chatt (byggda i cms-core 2.0, 2026-12-09, på testsidan).
+  4. Kvar till senare versioner: Karta, Chatt-listan, Tillbud, Rutiner, sök bland klara, att lägga upp återkommande
+     uppdrag i appen (de körs ändå), och att meddelanden Till gästen faktiskt skickas.
 
 **Kvar:** Andreas placerar de tio servicehusen, "Du är här" med GPS (kartbilden måste kalibreras mot tre punkter; Mattias:
 senare), notiser i mobilen när appen är stängd (Web Push, nu bara när appen är öppen: ruta, vibration, siffra på ikonen),
@@ -957,3 +959,17 @@ utför); vyn som listor Att göra / Ledning / Inköp / Klara (Arkiv) med sök. B
     - `config.server.php` (one.com)
     - den lokala config.php (sqlite, eftersom one.com inte nås härifrån)
     - `config.exempel.php`.
+- 2026-12-09: Serviceappen steg 3: skärmarna Mina uppgifter och Ärende med chatt, cms-core 2.0, synkat och på testsidan
+  samma dag (Mattias: ja; Karta och Översikt får saknas en tid).
+  - Appen läser och skriver nu databasen. Filerna från före 2.0 flyttas in automatiskt första gången.
+  - Nya statusar och steg i `logik.php` (ta, ta över, släpp, ge till, prioritet, inköp, köpt, klar med foto, verifiera,
+    öppna igen), roller (Servicepersonal, Vaktmästare, Reception, Ledning, Admin) och tidsmål per prioritet.
+  - `app.js`/`app.php` omskrivna efter designen i `design/serviceappen/`: Mina uppgifter med akuta kort och olästa,
+    ärendet med tidslinje, interna meddelanden och Till gästen, @namn, foto och bottenblad. Nytt ärende (fel eller uppdrag).
+  - CMS-sidan: roll per person, roll när någon läggs till, statistik (öppna, över tidsmålet, inköp, klara i dag).
+  - Provat i en kopia av sajten lokalt (SQLite): API:et, rollerna och Playwright i mobil ljust/mörkt och dator.
+    Testerna: 75 i `test/service/test.php` och 90 i `test/service/db.php`, alla gröna.
+  - Borta ur appen tills vidare: Karta, Översikt, sök bland klara, att lägga upp återkommande uppdrag.
+  - Testsidan: koden uppladdad. Vid första anropet flyttades testsidans 4 ärenden, 2 personer och inloggningarna in i
+    Strato-databasen; filerna heter nu `*.migrerad`. Kopia av filerna före flytten: scratchpad
+    `testsida-service-fore-2.0` (tillfällig). `service.json` fick `typsnitt` (Figtree och Familjen Grotesk).

@@ -1,12 +1,12 @@
 # Förslag: databas för serviceappen (steg 1 i HANDOVER-serviceappen.md)
 
 Status: förslaget är godkänt med Mattias svar 2026-12-09 (se Beslut nedan). **Steg 2 är byggt 2026-12-09** i cms-core
-(`core/modules/service/db.php`, `lager.php`, `migrera.php`, `test/service/db.php`). Det är ännu inte inkopplat i appen,
-som fortsätter med JSON-filerna tills de nya skärmarna (steg 3) ersätter den. Testerna går igenom mot SQLite lokalt och
+(`core/modules/service/db.php`, `lager.php`, `migrera.php`, `test/service/db.php`). **Steg 3 (skärmarna) är byggt
+2026-12-09** i cms-core 2.0: appen använder databasen och flyttar in JSON-filerna första gången. Testerna går igenom mot SQLite lokalt och
 mot MariaDB 11.8 på Strato. Skrivet 2026-12-09 efter genomläsning av `core/modules/service/` i cms-core 1.37.
 
-Sök och statistik som SQL väntar till steg 3, där skärmarna visar vad som behövs. Tills dess finns
-`service_sok`/`service_statistik` i `logik.php`.
+Statistiken räknas i `service_statistik` i `logik.php` ur ärendena från databasen. Sök bland klara ärenden finns inte
+i 2.0 och kommer med en senare skärm.
 
 ## Beslut (Mattias 2026-12-09)
 

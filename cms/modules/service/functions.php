@@ -1,48 +1,47 @@
 <?php
-// Modulen "service": lagring, personalens inloggning och hämtning av felanmälningar. Reglerna finns i logik.php.
+// Modulen "service": inställningar, databasen, personalens inloggning och hämtning av felanmälningar (2.0).
+// Reglerna finns i logik.php, databasen i db.php och lager.php.
 //
+//   cms/site/config.php → service_db  databasen (se db.php). Utan den säger appen och CMS:et att den inte är inställd.
 //   cms/site/service.json            webbplatsens inställningar (formulär, fält, utrustning per plats, problem per sak)
-//   cms/storage/service/arenden.json ärendena: { seq, arenden: [...] }
-//   cms/storage/service/personal.json personalen: { <id>: { namn, hash, skapad, senast } }
-//   cms/storage/service/inloggad.json inloggade mobiler: { <id>: { vem, hash, expires } } (bara nyckelns hash)
 //   cms/storage/service/foton/       personalens foton (<ärende>-<n>.jpg)
+//   cms/storage/service/karta.json   platsernas lägen som placerats i CMS:et: { plats: {x, y} }
+//   cms/storage/service/*.json       (före 2.0) flyttas in i databasen första gången och döps om till *.migrerad
 //
 // Personalen loggar in i appen med en kod på 8 siffror som CMS:et ger (Serviceappen under Mer). Mobilen förblir
 // inloggad i SERVICE_LOGIN_DAYS dagar. En ny kod eller borttagen person loggar ut alla mobiler för den personen.
 declare(strict_types=1);
-require_once __DIR__ . '/logik.php';
+require_once __DIR__ . '/lager.php';
+require_once __DIR__ . '/migrera.php';
 
 const SERVICE_DIR = STORAGE_DIR . '/service';
-const SERVICE_FILE = SERVICE_DIR . '/arenden.json';
-const SERVICE_STAFF_FILE = SERVICE_DIR . '/personal.json';
-const SERVICE_TOKENS_FILE = SERVICE_DIR . '/inloggad.json';
 const SERVICE_PHOTO_DIR = SERVICE_DIR . '/foton';
 const SERVICE_SETTINGS_FILE = SITE_DIR . '/service.json';
-const SERVICE_MAP_FILE = SERVICE_DIR . '/karta.json';   // platsernas lägen som placerats i CMS:et: { plats: {x, y} }
+const SERVICE_MAP_FILE = SERVICE_DIR . '/karta.json';
 const SERVICE_LOGIN_DAYS = 180;
 const SERVICE_KEEP_DAYS = 400;     // klara ärenden sparas så här länge
 const SERVICE_SYNC_DAYS = 30;      // inskick äldre än så hämtas inte (de är redan ärenden eller gamla)
 const SERVICE_SHOW_DONE_DAYS = 3;  // klara ärenden syns i appen så här länge
 const SERVICE_STAFF_MAX = 50;
-const SERVICE_PHOTOS_MAX = 3;
+const SERVICE_PHOTOS_TOTAL = 30;   // foton på ett ärende
+const SERVICE_REGLER_MAX = 100;    // återkommande uppdrag
 
 const SERVICE_DEFAULTS = [
   'namn' => '',                 // appens namn, t.ex. "Dragsö Service" (tomt = webbplatsens namn + " Service")
   'formular' => 'felanmalan',   // formuläret som gästerna anmäler fel i
   'falt' => ['plats' => 'plats', 'sak' => 'vad', 'problem' => 'problem', 'nummer' => 'nummer', 'text' => 'beskrivning',
-    'namn' => 'namn', 'telefon' => 'telefon'],
+    'namn' => 'namn', 'telefon' => 'telefon', 'epost' => 'epost'],
   'utrustning' => [],           // plats => [saker som finns där]; saknas platsen visas alla saker
   'problem' => [],              // sak => [vad som kan ha hänt]; saknas saken visas alla problem
   'kortnamn' => [],             // plats => kort namn i appens lista, t.ex. "Östra 3"
   'kand' => 'Vi vet redan om det här felet och jobbar på det.',   // till gästen när felet redan är anmält
   'adress' => '',               // appens adress, t.ex. /service (tomt = /cms/app.php?m=service)
-  'farg' => '',                 // färgen i appens sidhuvud (vit text på den); tomt = config accent
+  'farg' => '',                 // appens accentfärg; tomt = config accent
   'ikoner' => [],               // hemskärmens ikoner: { "180": "/…png", "192": "/…png", "512": "/…png" }
-  // Kartan (1.36): { bild: "assets/…jpg", fran: "karta", platser: { plats: {x, y} } }. bild = kartbilden från webbplatsens
-  // rot. fran = (frivilligt) sökväg i data/site.json till { bild, platser: [{nr, x, y}] }, t.ex. webbplatsens egen
-  // områdeskarta: dess bild och platsnummer används då. platser = ungefärliga startlägen (procent av bildens bredd och
-  // höjd) tills någon placerat platsen i CMS:et (Mer → Serviceappen). null = ingen karta.
+  // Kartan (1.36): { bild: "assets/…jpg", fran: "karta", platser: { plats: {x, y} } }. null = ingen karta.
   'karta' => null,
+  'arbetsgang' => ['inkop' => true],   // inkop = knappen Begär inköp och fliken Inköp (false = finns inte)
+  'tidsmal' => SERVICE_TIDSMAL,        // minuter från anmälan till klart, per prioritet (1 = akut)
 ];
 
 function service_settings(): array {
@@ -51,7 +50,8 @@ function service_settings(): array {
   $f = is_file(SERVICE_SETTINGS_FILE) ? json_decode((string)file_get_contents(SERVICE_SETTINGS_FILE), true) : [];
   if (!is_array($f)) { error_log('[cms] cms/site/service.json är trasig.'); $f = []; }
   $s = array_merge(SERVICE_DEFAULTS, $f);
-  $s['falt'] = array_merge(SERVICE_DEFAULTS['falt'], is_array($f['falt'] ?? null) ? $f['falt'] : []);
+  // array_replace, inte array_merge: tidsmal har siffror som nycklar (prioriteten), som array_merge skulle numrera om.
+  foreach (['falt', 'arbetsgang', 'tidsmal'] as $k) $s[$k] = array_replace(SERVICE_DEFAULTS[$k], is_array($f[$k] ?? null) ? $f[$k] : []);
   if ($s['namn'] === '') $s['namn'] = config()['site_name'] . ' Service';
   return $s;
 }
@@ -60,71 +60,71 @@ function service_formular_klar(): void {
   if (!function_exists('form_get')) throw new RuntimeException('Serviceappen kräver modulen formular.');
 }
 
+// Ansluter, bygger tabellerna och flyttar in filerna från före 2.0 (en gång). Kastar RuntimeException med en text som
+// går att visa om databasen inte är inställd eller inte svarar.
+function service_klar(): void {
+  static $klar = false;
+  if ($klar) return;
+  if (!service_db_installd()) throw new RuntimeException('Serviceappens databas är inte inställd. Den som sköter webbplatsen lägger in service_db i cms/site/config.php.');
+  service_db();
+  if ((is_file(SERVICE_DIR . '/arenden.json') || is_file(SERVICE_DIR . '/personal.json')) && service_db_meta('json_migrerad') === null) {
+    $r = service_migrera_json(SERVICE_DIR);
+    if ($r['klar']) error_log('[cms] Serviceappen: ' . $r['arenden'] . ' ärenden och ' . $r['personal'] . ' personer flyttade till databasen.');
+  }
+  $klar = true;
+}
+
 // ---- Ärendena ----
 
-function service_load(): array {
-  $d = is_file(SERVICE_FILE) ? json_decode((string)file_get_contents(SERVICE_FILE), true) : null;
-  return is_array($d) ? $d + ['seq' => 0, 'arenden' => []] : ['seq' => 0, 'arenden' => []];
-}
-
-// Läser, låter $fn ändra (array &$d) och skriver tillbaka, med lås så att två mobiler inte skriver över varandra.
-function service_update(callable $fn) {
-  if (!is_dir(SERVICE_DIR)) mkdir(SERVICE_DIR, 0775, true);
-  $fp = fopen(SERVICE_FILE . '.lock', 'c');
-  flock($fp, LOCK_EX);
-  try {
-    $d = service_load();
-    $r = $fn($d);
-    atomic_write(SERVICE_FILE, json_encode($d, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
-    return $r;
-  } finally {
-    flock($fp, LOCK_UN);
-    fclose($fp);
-  }
-}
-
-// Gör ärenden av nya inskick i formuläret och rensar gamla klara ärenden. Returnerar [inskick => [ärende, 'ny'|'kand']].
-function service_sync(array &$d): array {
+// Gör ärenden av nya inskick i formuläret och av återkommande uppdrag som kommit fram, och rensar gamla klara ärenden
+// en gång om dagen. Returnerar [inskick => [ärendets id, 'ny'|'kand'|'sedd']].
+function service_sync(): array {
   service_formular_klar();
   $s = service_settings();
   $form = (string)$s['formular'];
   $out = [];
   if (preg_match(FORM_ID_PATTERN, $form)) {
-    $sedda = [];
-    foreach ($d['arenden'] as $a) foreach ($a['anmalningar'] ?? [] as $x) $sedda[$x['entry']] = true;
     $limit = date('Ymd', time() - SERVICE_SYNC_DAYS * 86400);
-    $files = glob(FORMS_ENTRY_DIR . "/$form/*.json") ?: [];
-    sort($files);
-    foreach ($files as $f) {
+    $files = [];
+    foreach (glob(FORMS_ENTRY_DIR . "/$form/*.json") ?: [] as $f) {
       $id = basename($f, '.json');
-      if (!preg_match(FORM_ENTRY_PATTERN, $id) || isset($sedda[$id]) || substr($id, 0, 8) < $limit) continue;
+      if (preg_match(FORM_ENTRY_PATTERN, $id) && substr($id, 0, 8) >= $limit) $files[$id] = $f;
+    }
+    ksort($files);
+    $sedda = service_db_sedda(array_keys($files));
+    foreach ($files as $id => $f) {
+      if (isset($sedda[$id])) continue;
       $e = json_decode((string)file_get_contents($f), true);
       if (!is_array($e) || ($e['status'] ?? '') === 'skräp') continue;
-      $in = service_fran_inskick($e, $s['falt']);
-      [$d['arenden'], $aid, $hur] = service_lagg_till($d['arenden'], $in, $d['seq'] + 1, (string)($e['created'] ?? date('c')));
-      if ($hur === 'ny') $d['seq']++;
-      $out[$id] = [$aid, $hur];
+      $out[$id] = service_db_fel(service_fran_inskick($e, $s['falt']), (string)($e['created'] ?? date('c')), 'gast');
     }
   }
-  $grans = date('c', time() - SERVICE_KEEP_DAYS * 86400);
-  $kvar = [];
-  foreach ($d['arenden'] as $a) {
-    if (($a['status'] ?? '') === 'klar' && (string)$a['klar'] < $grans) {
-      foreach ($a['foton'] ?? [] as $foto) if (preg_match('/^\d+-\d+\.jpg$/', $foto)) @unlink(SERVICE_PHOTO_DIR . "/$foto");
-      continue;
-    }
-    $kvar[] = $a;
+  service_regler_kor();
+  if (service_db_meta('rensad') !== date('Y-m-d')) {
+    foreach (service_db_rensa(date('c', time() - SERVICE_KEEP_DAYS * 86400)) as $foto) if (preg_match('/^\d+-\d+\.jpg$/', $foto)) @unlink(SERVICE_PHOTO_DIR . "/$foto");
+    service_db_inlogg_stada();
+    service_db_meta_satt('rensad', date('Y-m-d'));
   }
-  $d['arenden'] = $kvar;
   return $out;
 }
 
-// Det appen visar: alla öppna ärenden och de som blev klara de senaste dagarna, nyast först.
-function service_visa(array $d): array {
-  $grans = date('c', time() - SERVICE_SHOW_DONE_DAYS * 86400);
-  $list = array_values(array_filter($d['arenden'], fn($a) => $a['status'] !== 'klar' || (string)$a['klar'] >= $grans));
-  usort($list, fn($a, $b) => strcmp((string)$b['skapad'], (string)$a['skapad']));
-  return $list;
+// Skapar de återkommande uppdrag som har kommit fram till i dag.
+function service_regler_kor(): void {
+  $idag = date('Y-m-d');
+  foreach (service_db_regler() as $r) {
+    if (service_regel_nasta($r) > $idag) continue;
+    service_db_tx(function () use ($r, $idag) {
+      $oppet = (int)service_db_varde('SELECT COUNT(*) FROM ' . service_db_t('arenden') . ' WHERE regel_id = ? AND status IN (' .
+        implode(', ', array_fill(0, count(SERVICE_OPPNA), '?')) . ')', [$r['id'], ...SERVICE_OPPNA]) > 0;
+      [$k, $skapa] = service_regel_kor($r, $idag, $oppet);
+      service_db_regel_andra($r['id'], ['k' => $k]);
+      if (!$skapa) return;
+      $vem = $r['skapad_av'] !== '' ? service_db_person($r['skapad_av']) : null;
+      service_db_nytt_arende(['typ' => 'uppdrag', 'rubrik' => $r['rubrik'], 'plats' => $r['plats'], 'text' => $r['text'], 'prio' => $r['prio'],
+        'tilldelad' => $r['tilldelad'], 'status' => $r['tilldelad'] !== '' ? 'tilldelad' : 'ny', 'skapad_av' => $r['skapad_av'], 'regel_id' => $r['id'], 'kalla' => 'personal'],
+        [['typ' => 'system', 'handelse' => 'skapat', 'text' => 'Återkommande uppdrag', 'avsandare' => $r['skapad_av'], 'avsandare_namn' => $vem['namn'] ?? '']]);
+    });
+  }
 }
 
 // Valen när personalen lägger till ett fel: formulärets egna val, och utrustningen och problemen från inställningarna.
@@ -149,6 +149,12 @@ function service_save_photo(int $arende, array $file, int $n): string {
   return $name;
 }
 
+// Alla filer på ärendet (meddelandenas bilagor), för att numrera nästa foto och räkna dem.
+function service_arendets_filer(int $arende): array {
+  return array_map(fn($r) => (string)$r['fil'], service_db_rader('SELECT b.fil FROM ' . service_db_t('bilagor') . ' b JOIN ' . service_db_t('meddelanden') .
+    ' m ON m.id = b.meddelande_id WHERE m.arende_id = ?', [$arende]));
+}
+
 // Sökvägen till en bild som appen får visa: personalens foto eller en bild som gästen skickade med felanmälan.
 function service_photo_path(string $file): ?string {
   if (preg_match('/^\d+-\d+\.jpg$/', $file)) $p = SERVICE_PHOTO_DIR . "/$file";
@@ -159,71 +165,66 @@ function service_photo_path(string $file): ?string {
 
 // ---- Personalen ----
 
-function service_staff(): array {
-  $d = is_file(SERVICE_STAFF_FILE) ? json_decode((string)file_get_contents(SERVICE_STAFF_FILE), true) : [];
-  return is_array($d) ? $d : [];
+// [id => namn] för dem som går att ge ärenden till.
+function service_personal_namn(): array {
+  $out = [];
+  foreach (service_db_personal() as $p) $out[$p['id']] = $p['namn'];
+  return $out;
 }
 
-function service_staff_update(callable $fn) {
-  if (!is_dir(SERVICE_DIR)) mkdir(SERVICE_DIR, 0775, true);
-  $fp = fopen(SERVICE_STAFF_FILE . '.lock', 'c');
-  flock($fp, LOCK_EX);
-  try {
-    $all = service_staff();
-    $r = $fn($all);
-    atomic_write(SERVICE_STAFF_FILE, json_encode($all, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
-    return $r;
-  } finally {
-    flock($fp, LOCK_UN);
-    fclose($fp);
-  }
+// Har personen ledningens rätt? Alla har det om ingen har fått en ledningsroll.
+function service_ledning(array $me): bool {
+  return service_ar_ledning($me, array_column(service_db_personal(), 'roll'));
 }
 
 // Listan i CMS:et, utan hashar.
 function service_staff_list(): array {
-  $out = [];
-  foreach (service_staff() as $id => $p) $out[] = ['id' => (string)$id, 'namn' => $p['namn'], 'skapad' => $p['skapad'] ?? '', 'senast' => $p['senast'] ?? ''];
-  usort($out, fn($a, $b) => strcasecmp($a['namn'], $b['namn']));
-  return $out;
+  return array_map(fn($p) => ['id' => $p['id'], 'namn' => $p['namn'], 'roll' => $p['roll'], 'skapad' => $p['skapad'], 'senast' => $p['senast'],
+    'slutdatum' => $p['slutdatum']], service_db_personal());
 }
 
-function service_new_code(array $all): string {
+function service_new_code(): string {
+  $hashar = array_column(service_db_personal(), 'hash');
   do {
     $kod = str_pad((string)random_int(0, 99999999), 8, '0', STR_PAD_LEFT);
     $taken = false;
-    foreach ($all as $p) if (password_verify($kod, $p['hash'])) $taken = true;
+    foreach ($hashar as $h) if ($h !== '' && password_verify($kod, $h)) $taken = true;
   } while ($taken);
   return $kod;
 }
 
 // Ny person. Returnerar ['id', 'kod'] – koden visas bara den här gången.
-function service_staff_create(string $namn): array {
+function service_staff_create(string $namn, string $roll = 'personal'): array {
   $namn = trim(preg_replace('/\s+/u', ' ', $namn));
-  if ($namn === '' || mb_strlen($namn) > 40 || preg_match('/[\x00-\x1F\x7F<>]/', $namn)) throw new InvalidArgumentException('Skriv ett namn (högst 40 tecken).');
-  return service_staff_update(function (array &$all) use ($namn) {
-    if (count($all) >= SERVICE_STAFF_MAX) throw new InvalidArgumentException('Det får finnas högst ' . SERVICE_STAFF_MAX . ' personer.');
-    foreach ($all as $p) if (mb_strtolower($p['namn']) === mb_strtolower($namn)) throw new InvalidArgumentException("$namn finns redan.");
+  if ($namn === '' || mb_strlen($namn) > 40 || preg_match('/[\x00-\x1F\x7F<>@]/', $namn)) throw new InvalidArgumentException('Skriv ett namn (högst 40 tecken, utan @).');
+  if (!isset(SERVICE_ROLLER[$roll])) throw new InvalidArgumentException('Okänd roll.');
+  return service_db_tx(function () use ($namn, $roll) {
+    $alla = service_db_personal();
+    if (count($alla) >= SERVICE_STAFF_MAX) throw new InvalidArgumentException('Det får finnas högst ' . SERVICE_STAFF_MAX . ' personer.');
+    foreach ($alla as $p) if (mb_strtolower($p['namn']) === mb_strtolower($namn)) throw new InvalidArgumentException("$namn finns redan.");
     $id = bin2hex(random_bytes(4));
-    $kod = service_new_code($all);
-    $all[$id] = ['namn' => $namn, 'hash' => password_hash($kod, PASSWORD_DEFAULT), 'skapad' => date('c'), 'senast' => ''];
+    $kod = service_new_code();
+    service_db_person_ny(['id' => $id, 'namn' => $namn, 'hash' => password_hash($kod, PASSWORD_DEFAULT), 'roll' => $roll]);
     return ['id' => $id, 'kod' => $kod];
   });
 }
 
 function service_staff_new_code(string $id): string {
-  $kod = service_staff_update(function (array &$all) use ($id) {
-    if (!isset($all[$id])) throw new InvalidArgumentException('Personen finns inte längre.');
-    $kod = service_new_code($all);
-    $all[$id]['hash'] = password_hash($kod, PASSWORD_DEFAULT);
-    return $kod;
-  });
-  service_tokens_forget($id);
+  if (!service_db_person($id)) throw new InvalidArgumentException('Personen finns inte längre.');
+  $kod = service_new_code();
+  service_db_person_andra($id, ['hash' => password_hash($kod, PASSWORD_DEFAULT)]);
+  service_db_inlogg_bort_for($id);
   return $kod;
 }
 
+function service_staff_roll(string $id, string $roll): void {
+  if (!isset(SERVICE_ROLLER[$roll])) throw new InvalidArgumentException('Okänd roll.');
+  if (!service_db_person($id)) throw new InvalidArgumentException('Personen finns inte längre.');
+  service_db_person_andra($id, ['roll' => $roll]);
+}
+
 function service_staff_delete(string $id): void {
-  service_staff_update(function (array &$all) use ($id) { unset($all[$id]); });
-  service_tokens_forget($id);
+  service_db_person_bort($id);
 }
 
 // ---- Inloggade mobiler ----
@@ -232,32 +233,19 @@ function service_cookie_name(): string {
   return config()['session_name'] . '_service';
 }
 
-function service_tokens_update(callable $fn) {
-  if (!is_dir(SERVICE_DIR)) mkdir(SERVICE_DIR, 0775, true);
-  $fp = fopen(SERVICE_TOKENS_FILE . '.lock', 'c');
-  flock($fp, LOCK_EX);
-  try {
-    $all = is_file(SERVICE_TOKENS_FILE) ? (json_decode((string)file_get_contents(SERVICE_TOKENS_FILE), true) ?: []) : [];
-    $all = array_filter($all, fn($t) => is_array($t) && ($t['expires'] ?? 0) > time());
-    $r = $fn($all);
-    atomic_write(SERVICE_TOKENS_FILE, json_encode($all, JSON_PRETTY_PRINT));
-    return $r;
-  } finally {
-    flock($fp, LOCK_UN);
-    fclose($fp);
-  }
-}
-
 function service_cookie(string $value, int $expires): void {
   $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https';
   setcookie(service_cookie_name(), $value, ['expires' => $expires, 'path' => '/', 'secure' => $https, 'httponly' => true, 'samesite' => 'Lax']);
 }
 
-// Kontrollerar koden. Returnerar personens id, eller null.
+// Kontrollerar koden. Returnerar personens id, eller null. Säsongsanställda kan inte logga in efter sitt slutdatum.
 function service_check_code(string $kod): ?string {
   $kod = preg_replace('/\D/', '', $kod);
   if (strlen($kod) !== 8) return null;
-  foreach (service_staff() as $id => $p) if (password_verify($kod, $p['hash'])) return (string)$id;
+  foreach (service_db_personal() as $p) {
+    if ($p['hash'] === '' || !password_verify($kod, $p['hash'])) continue;
+    return $p['slutdatum'] !== '' && $p['slutdatum'] < date('Y-m-d') ? null : $p['id'];
+  }
   return null;
 }
 
@@ -265,36 +253,30 @@ function service_login(string $id): void {
   $tid = bin2hex(random_bytes(8));
   $key = bin2hex(random_bytes(24));
   $expires = time() + SERVICE_LOGIN_DAYS * 86400;
-  service_tokens_update(function (array &$all) use ($tid, $key, $id, $expires) {
-    $all[$tid] = ['vem' => $id, 'hash' => hash('sha256', $key), 'expires' => $expires];
-  });
-  service_staff_update(function (array &$all) use ($id) { if (isset($all[$id])) $all[$id]['senast'] = date('c'); });
+  service_db_inlogg_ny($tid, $id, hash('sha256', $key), $expires);
+  service_db_person_andra($id, ['senast' => date('c')]);
   service_cookie("$tid.$key", $expires);
 }
 
-// Den inloggade personen ({id, namn}) utifrån kakan, eller null.
+// Den inloggade personen ({id, namn, roll}) utifrån kakan, eller null.
 function service_current(): ?array {
   static $me = false;
   if ($me !== false) return $me;
   $me = null;
   $c = (string)($_COOKIE[service_cookie_name()] ?? '');
-  if (!preg_match('/^([a-f0-9]{16})\.([a-f0-9]{48})$/', $c, $m) || !is_file(SERVICE_TOKENS_FILE)) return null;
-  $all = json_decode((string)file_get_contents(SERVICE_TOKENS_FILE), true) ?: [];
-  $t = $all[$m[1]] ?? null;
-  if (!is_array($t) || ($t['expires'] ?? 0) <= time() || !hash_equals((string)$t['hash'], hash('sha256', $m[2]))) return null;
-  $p = service_staff()[$t['vem']] ?? null;
-  if (!$p) return null;
-  return $me = ['id' => (string)$t['vem'], 'namn' => (string)$p['namn']];
+  if (!preg_match('/^([a-f0-9]{16})\.([a-f0-9]{48})$/', $c, $m) || !service_db_installd()) return null;
+  service_klar();
+  $t = service_db_inlogg($m[1]);
+  if (!$t || !hash_equals($t['hash'], hash('sha256', $m[2]))) return null;
+  $p = service_db_person($t['personal_id']);
+  if (!$p || ($p['slutdatum'] !== '' && $p['slutdatum'] < date('Y-m-d'))) return null;
+  return $me = ['id' => $p['id'], 'namn' => $p['namn'], 'roll' => $p['roll']];
 }
 
 function service_logout(): void {
   $c = (string)($_COOKIE[service_cookie_name()] ?? '');
-  if (preg_match('/^([a-f0-9]{16})\./', $c, $m)) service_tokens_update(function (array &$all) use ($m) { unset($all[$m[1]]); });
+  if (preg_match('/^([a-f0-9]{16})\./', $c, $m) && service_db_installd()) { service_klar(); service_db_inlogg_bort($m[1]); }
   service_cookie('', time() - 3600);
-}
-
-function service_tokens_forget(string $id): void {
-  service_tokens_update(function (array &$all) use ($id) { $all = array_filter($all, fn($t) => $t['vem'] !== $id); });
 }
 
 // ---- Kartan (1.36) ----
