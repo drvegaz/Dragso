@@ -80,6 +80,9 @@ header('X-Frame-Options: DENY');
   .kort .rad{display:flex;justify-content:space-between;align-items:center;gap:8px}
   .kort .titel{margin:0;font-size:17px;font-weight:600;line-height:1.3}
   .kort .sub{margin:0;font-size:14px;color:var(--dampad)}
+  .kort .vem{display:flex;align-items:center;gap:8px;margin-top:2px;font-size:14px;font-weight:500;color:var(--ink)}
+  .kort .vem .ini{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--sand);color:var(--ink)}
+  .kort .vem.jag .ini{background:var(--accent);color:#fff}
   .kort .meta{font-size:12px;color:var(--dampad);display:flex;align-items:center;gap:6px;white-space:nowrap}
   .olast{min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--accent);color:#fff;font-size:12px;font-weight:700;line-height:20px;text-align:center}
   .akutrad{font-size:12px;font-weight:700;color:var(--akut-text);letter-spacing:.4px;text-transform:uppercase}

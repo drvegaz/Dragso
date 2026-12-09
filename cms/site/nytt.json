@@ -1,5 +1,12 @@
 [
   {
+    "version": "2.0.1",
+    "date": "9 december 2026",
+    "items": [
+      "<strong>Vem har ärendet?</strong> Korten i serviceappens lista visar vem som har tagit ärendet, vem det är tilldelat, vem som väntar på inköp och vem som gjorde det klart."
+    ]
+  },
+  {
     "version": "2.0",
     "date": "9 december 2026",
     "items": [

@@ -210,11 +210,23 @@
       : `<span class="bricka st-${a.status}">${STATUS[a.status]}</span>`;
     const kalla = a.kalla === 'gast' ? 'Gäst via QR' : a.typ === 'uppdrag' ? 'Uppdrag' : 'Personal';
     const meta = (!akut && a.mal && OPPNA.includes(a.status) ? 'Mål: ' + langd(a.mal) : kalla) + (a.olasta ? ` <span class="olast" aria-label="${a.olasta} olästa">${a.olasta}</span>` : '');
-    const vem = a.status === 'pagar' && a.av ? namn(a.av) + (a.av === me().id ? ' gör det' : ' gör det') : a.tilldelad && a.tilldelad !== me().id && OPPNA.includes(a.status) ? 'Till ' + namn(a.tilldelad) : '';
-    const sub = [kortPlats(a.plats), a.typ === 'uppdrag' && a.text ? a.text.split('\n')[0].slice(0, 60) : '', a.antal > 1 ? a.antal + ' anmälningar' : '', vem].filter(Boolean).join(' · ');
+    const v = vemHar(a);
+    const sub = [kortPlats(a.plats), a.typ === 'uppdrag' && a.text ? a.text.split('\n')[0].slice(0, 60) : '', a.antal > 1 ? a.antal + ' anmälningar' : ''].filter(Boolean).join(' · ');
     return `<a class="kort${akut ? ' akut' : ''}${OPPNA.includes(a.status) ? '' : ' klar'}" href="#/arende/${a.id}">
       <span class="rad">${topp}<span class="meta">${meta}</span></span>
-      <span class="titel">${esc(titel(a))}</span>${sub ? `<span class="sub">${esc(sub)}</span>` : ''}</a>`;
+      <span class="titel">${esc(titel(a))}</span>${sub ? `<span class="sub">${esc(sub)}</span>` : ''}${v ? `<span class="vem${v.jag ? ' jag' : ''}"><span class="ini" aria-hidden="true">${esc(v.ini)}</span>${esc(v.text)}</span>` : ''}</a>`;
+  }
+
+  // Vem som har ärendet, för kortet i listan: den som tagit det, fått det, väntar på inköp eller gjorde det klart.
+  function vemHar(a) {
+    let id = '', text = '';
+    if (a.status === 'pagar' && a.av) { id = a.av; text = id === me().id ? 'Du har tagit det' : namn(id) + ' har tagit det'; }
+    else if (a.status === 'tilldelad' && a.tilldelad) { id = a.tilldelad; text = id === me().id ? 'Tilldelat dig' : 'Tilldelat ' + namn(id); }
+    else if (a.status === 'inkop' && (a.av || a.tilldelad)) { id = a.av || a.tilldelad; text = (id === me().id ? 'Du' : namn(id)) + ' väntar på inköp'; }
+    else if (!OPPNA.includes(a.status) && a.av) { id = a.av; text = 'Klart av ' + (id === me().id ? 'dig' : namn(id)); }
+    if (!id) return null;
+    const p = S.data.personal.find((x) => x.id === id);
+    return { text, jag: id === me().id, ini: ((p && p.namn) || '?').trim().charAt(0).toUpperCase() };
   }
 
   function ritaLista() {
