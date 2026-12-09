@@ -981,4 +981,6 @@ utför); vyn som listor Att göra / Ledning / Inköp / Klara (Arkiv) med sök. B
   kontrollsignering och rapport som PDF (utskrift). CMS-sidan visar missade dagar, genomförda rutiner och länken för QR-kod.
   Rättat på vägen: aviseringen låg över signaturytan, och man aviserades om ärenden man själv skapat. Tester gröna (alla tre
   sviterna); provat i kopian med Playwright (admin bygger, Kim gör, Andreas kontrollsignerar, mobil ljust och mörkt). Uppladdat
-  till testsidan; schemats steg 2 byggdes i Strato-databasen utan fel. Inga rutiner inlagda där än. Inte committat.
+  till testsidan; schemats steg 2 byggdes i Strato-databasen utan fel. Frivilliga steg räknas i förloppet bara när de är ifyllda (Mattias). Exempelrutinen "Städning servicehus" (Centrala
+  servicehuset FC1, varje dag, klar 10:00, kontrollsignering, 12 steg under Dam, Herr, Duschar, Till sist) inlagd på
+  testsidan med ett engångsskript som tog bort sig självt. Committat och pushat (cms-core adfe8b6).
