@@ -238,6 +238,9 @@ till one.com i stället för att skripten körs om på gamla innehållet. Alla r
 8. **Efter:** `python tools/omdirigeringar.py --bas https://www.dragso.se` (202 gamla adresser), `python tools/dragsocamping.py
    --bas https://www.dragsocamping.com` när domänen pekar om, logga in i CMS:et och publicera en gång, prova formulären (mejl
    till info@ och andreas@), skicka in sitemap.xml i Search Console och adressbyte för dragsocamping.com.
+   **Löst 2026-12-09:** one.coms Backup & Restore ingår i Andreas paket (kontrollpanelen, Filer & säkerhet): automatiska kopior
+   av webbutrymmet och databaserna, upp till två veckor, återställs per datum. Egen kopia bara om det behövs senare (förslaget:
+   databasexport i cms-core + `tools/backup.ps1` med schemalagd körning).
 9. **Säkerhetskopia** av `data/`, `cms/storage/` och `uploads/` på one.com regelbundet (där finns Andreas ändringar efter bytet).
    När serviceappen ligger i databasen ska också databasen `dragso_seservice` säkerhetskopieras (export i one.coms kontrollpanel).
 10. **Serviceappens databas** (när nästa version är byggd, se avsnittet Serviceappen):
@@ -1053,3 +1056,8 @@ utför); vyn som listor Att göra / Ledning / Inköp / Klara (Arkiv) med sök. B
   Sitemap inskickad i Search Console (live-testet godkänt).
 - 2026-12-09 kväll: 3D-kartans flik också på På plats (Mattias): `pa-plats.php` laddar `includes/karta3d.php` som Upplev.
   Provat lokalt i Edge (dator/mobil, ljust/mörkt, inga konsolfel). Uppladdat till testsidan och dragso.se.
+- 2026-12-09 kväll: cms-core 2.4.5 (länkknapparna i rak rad) och 2.4.6: texten i en länk med 🔗-knapp sparade knappens text
+  med (startsidans Företagsboende blev "🔗 Företagsboende🔗 Företagsboende"). Rättat i editorn (knappen lyfts ut under
+  redigeringen), provat i en kopia med Playwright (gamla editorn återskapade felet, nya sparar rätt). Bara den texten var
+  drabbad (alla 138 sidor i sitemap genomsökta); rättad i data/site.json och site.js på dragso.se (hämtad, ändrad med PHP,
+  kontrollerad oförändrad). Uppladdat till testsidan och dragso.se. Säkerhetskopior: one.coms Backup & Restore (Fas 6 steg 8).

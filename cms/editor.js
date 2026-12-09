@@ -235,12 +235,16 @@
   function startInline(el, ev) {
     const path = el.dataset.cms;
     const span = el.querySelector('.sc-interp') || el;
+    // Länkknappen (data-cms-page) ligger i samma element som texten; den lyfts ut medan texten redigeras, annars sparades
+    // "🔗 Sidnamn" med i texten (2.4.6). Den sätts tillbaka i finishInline.
+    const badge = span.querySelector(':scope > .cms-page-btn');
+    if (badge) badge.remove();
     const value = get(path);
     const isNum = typeof value === 'number';
     const nodes = [...span.childNodes];
     const orig = span.textContent;
     if (isNum && nodes[0]) nodes[0].nodeValue = String(value);
-    editing = { el, span, path, nodes, orig, isNum, last: span.textContent, link: el.closest('a') };
+    editing = { el, span, path, nodes, orig, isNum, badge, last: span.textContent, link: el.closest('a') };
     if (editing.link) editing.link.setAttribute('draggable', 'false');
     el.classList.add('cms-editing');
     span.contentEditable = 'plaintext-only';
@@ -283,7 +287,7 @@
   function finishInline(keep) {
     if (!editing) return;
     if (editing.place) return editing.finish(keep);
-    const { el, span, path, nodes, orig, isNum, link } = editing;
+    const { el, span, path, nodes, orig, isNum, link, badge } = editing;
     const text = (span.isConnected ? span.textContent : editing.last).replace(/\s+/g, ' ').trim();
     editing = null;
     span.removeEventListener('keydown', onKey);
@@ -296,6 +300,7 @@
     // Lämna tillbaka exakt de DOM-noder React äger, så att React själv kan rita det nya värdet.
     span.replaceChildren(...nodes);
     if (nodes[0]) nodes[0].nodeValue = orig;
+    if (badge) span.prepend(badge);
     getSelection().removeAllRanges();
     if (keep) commitValue(path, text, isNum);
   }

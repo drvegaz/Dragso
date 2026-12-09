@@ -1,5 +1,12 @@
 [
   {
+    "version": "2.4.6",
+    "date": "9 december 2026",
+    "items": [
+      "<strong>Rättat:</strong> när du ändrade texten i en länk med 🔗-knapp sparades knappens text (\"🔗 Sidnamn\") med."
+    ]
+  },
+  {
     "version": "2.4.5",
     "date": "9 december 2026",
     "items": [
