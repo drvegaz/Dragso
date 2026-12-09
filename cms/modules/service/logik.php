@@ -217,6 +217,23 @@ function service_tillbud_falt(array $in, string $nu): array {
   return $f;
 }
 
+// Mejlet till ledningen om ett nytt tillbud (2.4.1): [ämne, text]. $a = tillbudet, $vem = den som rapporterade,
+// $lank = tillbudet i appen.
+function service_tillbud_mejl(array $a, string $vem, string $webbplats, string $lank): array {
+  $nar = (string)($a['tillbud_nar'] ?? '');
+  $rader = ['Ett nytt tillbud är rapporterat i serviceappen.', '',
+    'Vad hände: ' . $a['rubrik'],
+    'Var: ' . (($a['plats'] ?? '') !== '' ? $a['plats'] : '(inte angivet)'),
+    'När: ' . ($nar !== '' ? date('Y-m-d H:i', strtotime($nar)) : '(inte angivet)'),
+    'Kunde ha blivit: ' . (SERVICE_ALLVAR[(int)($a['tillbud_allvar'] ?? 0)] ?? '(inte angivet)'),
+    'Skadades någon: ' . (!empty($a['tillbud_skada']) ? 'Ja' : 'Nej'),
+    'Rapporterat av: ' . ($vem !== '' ? $vem : 'personalen')];
+  if (trim((string)($a['text'] ?? '')) !== '') array_push($rader, '', trim((string)$a['text']));
+  array_push($rader, '', 'Utred tillbudet i appen:', $lank, '', '-- ', $webbplats);
+  $amne = 'Nytt tillbud: ' . preg_replace('/\s+/u', ' ', (string)$a['rubrik']) . (!empty($a['tillbud_skada']) ? ' (någon skadades)' : '');
+  return [$amne, implode("\n", $rader) . "\n"];
+}
+
 // ---- Uppdrag och återkommande ----
 
 // Kontrollerar och städar fälten för ett uppdrag (och ett återkommande uppdrag). $personal = [id => namn].

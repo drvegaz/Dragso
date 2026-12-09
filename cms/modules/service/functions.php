@@ -49,7 +49,8 @@ const SERVICE_DEFAULTS = [
   'karta' => null,
   // inkop = knappen Begär inköp och fliken Inköp (false = finns inte). attestgrans (2.4) = kronor som personalen får
   // köpa för utan ledningens godkännande (0 = inget godkännande). tillbud (2.4) = tillbudsrapporten (false = finns inte).
-  'arbetsgang' => ['inkop' => true, 'attestgrans' => 0, 'tillbud' => true],
+  // tillbud_epost (2.4.1) = adresser (komma mellan) som får mejl om varje nytt tillbud; tomt = inget mejl.
+  'arbetsgang' => ['inkop' => true, 'attestgrans' => 0, 'tillbud' => true, 'tillbud_epost' => ''],
   'tidsmal' => SERVICE_TIDSMAL,        // minuter från anmälan till klart, per prioritet (1 = akut)
   // Besked till gästen med e-post (2.2): när personalen skriver Till gästen och när ärendet blir klart. epost = false
   // stänger av. svara_till = Reply-To (t.ex. receptionen). {fel}, {sak}, {plats}, {text}, {webbplats} byts ut.
@@ -128,6 +129,26 @@ function service_besked(string $typ, int $id, string $text = '', string $foto = 
   $rad = $ok === $n ? "$vad skickades med e-post till " . ($n === 1 ? 'gästen' : "$n gäster") . '.'
     : ($ok ? "$vad skickades med e-post till $ok av $n gäster." : "$vad gick inte att skicka med e-post.");
   service_db_meddela($id, ['typ' => 'system', 'handelse' => 'besked', 'text' => $rad, 'skapad' => $nu], false);
+  return $ok;
+}
+
+// Mejl till ledningen om ett nytt tillbud (2.4.1), med fotot som bilaga. Tidslinjen får en rad. Returnerar antal skickade.
+function service_tillbud_meddela(int $id, array $me, string $foto = ''): int {
+  $s = service_settings();
+  $till = [];
+  foreach (preg_split('/[,;\s]+/', (string)($s['arbetsgang']['tillbud_epost'] ?? ''), -1, PREG_SPLIT_NO_EMPTY) as $e)
+    if (filter_var($e, FILTER_VALIDATE_EMAIL)) $till[mb_strtolower($e)] = true;
+  $a = service_db_arende($id);
+  if (!$till || !$a) return 0;
+  $lank = rtrim((string)config()['site_url'], '/') . ($s['adress'] ?: '/cms/app.php?m=service') . '#/arende/' . $id;
+  [$amne, $kropp] = service_tillbud_mejl($a, (string)($me['namn'] ?? ''), (string)config()['site_name'], $lank);
+  $bilagor = [];
+  if ($foto !== '' && ($p = service_photo_path($foto)) && filesize($p) < 8 * 1024 * 1024)
+    $bilagor[] = ['name' => 'foto.jpg', 'mime' => 'image/jpeg', 'data' => (string)file_get_contents($p)];
+  $ok = 0;
+  foreach (array_keys($till) as $e) if (send_mail($e, $amne, $kropp, ['attachments' => $bilagor])) $ok++;
+  service_db_meddela($id, ['typ' => 'system', 'handelse' => 'besked', 'skapad' => date('c'),
+    'text' => $ok ? 'Ledningen fick besked med e-post.' : 'Mejlet till ledningen gick inte att skicka.'], false);
   return $ok;
 }
 

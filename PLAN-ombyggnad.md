@@ -1010,3 +1010,6 @@ utför); vyn som listor Att göra / Ledning / Inköp / Klara (Arkiv) med sök. B
   över gränsen godkänner eller avslår ledningen, i ärendet eller direkt i Planering. Planering: vyn Vecka och besluten
   Inköp och Tillbud. Schemasteg 3 (sex kolumner i arenden) kört på testsidans MariaDB med ett engångsskript (borttaget).
   Provat i kopian (prova_24 m.fl.). Inte byggt: "Från bokningen" (städ efter utcheckning) och attestgräns per person.
+- 2026-12-09: cms-core 2.4.1: mejl till andreas@dragso.se om varje nytt tillbud (`arbetsgang.tillbud_epost`), med fälten,
+  fotot och länk till tillbudet. Provat i kopian (e-postfångaren), uppladdat till testsidan (där går mejlen till Mattias).
+  Rättat ett test i cms-core som använde ett fast klockslag i dag. Attestgränsen 1 000 kr bekräftad av Mattias.

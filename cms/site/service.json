@@ -212,6 +212,7 @@
         "svara_till": "info@dragso.se"
     },
     "arbetsgang": {
-        "attestgrans": 1000
+        "attestgrans": 1000,
+        "tillbud_epost": "andreas@dragso.se"
     }
 }

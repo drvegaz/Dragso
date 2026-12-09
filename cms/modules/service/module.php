@@ -324,8 +324,10 @@ return [
         if ($f && form_image($f, $err) === null) throw new InvalidArgumentException($err ?: 'Fotot kunde inte sparas.');
         $nyId = service_db_nytt_arende($u + ['typ' => 'tillbud', 'kalla' => 'personal', 'skapad_av' => $me['id'], 'skapad' => $nu, 'status' => 'ny'],
           [['typ' => 'system', 'handelse' => 'skapat', 'text' => 'Tillbud rapporterat', 'avsandare' => $me['id'], 'avsandare_namn' => $me['namn']]]);
-        if ($f) service_db_meddela($nyId, ['typ' => 'intern', 'text' => '', 'avsandare' => $me['id'], 'avsandare_namn' => $me['namn'],
-          'skapad' => $nu, 'bilagor' => [$nyttFoto($nyId, $f)]]);
+        $fil = $f ? $nyttFoto($nyId, $f) : '';
+        if ($fil !== '') service_db_meddela($nyId, ['typ' => 'intern', 'text' => '', 'avsandare' => $me['id'], 'avsandare_namn' => $me['namn'],
+          'skapad' => $nu, 'bilagor' => [$fil]]);
+        service_tillbud_meddela($nyId, $me, $fil);
         json_out(['ok' => true, 'id' => $nyId, 'hur' => 'ny']);
       }
       if (($in['typ'] ?? 'fel') === 'uppdrag') {
