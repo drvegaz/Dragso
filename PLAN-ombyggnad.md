@@ -232,6 +232,16 @@ till one.com i stället för att skripten körs om på gamla innehållet. Alla r
    --bas https://www.dragsocamping.com` när domänen pekar om, logga in i CMS:et och publicera en gång, prova formulären (mejl
    till info@ och andreas@), skicka in sitemap.xml i Search Console och adressbyte för dragsocamping.com.
 9. **Säkerhetskopia** av `data/`, `cms/storage/` och `uploads/` på one.com regelbundet (där finns Andreas ändringar efter bytet).
+   När serviceappen ligger i databasen ska också databasen `dragso_seservice` säkerhetskopieras (export i one.coms kontrollpanel).
+10. **Serviceappens databas** (när nästa version är byggd, se avsnittet Serviceappen):
+    - Ärendena, personalen och inloggningarna ligger i en databas och inte längre i `cms/storage/service/`. De följer alltså
+      inte med när filerna flyttas.
+    - Exportera från testsidans databas på Strato och importera till `dragso_seservice` på one.com (`service_export()` /
+      importen i modulen), eller börja tomt om testsidan bara har provärenden. Fråga Mattias vilket.
+    - Fotona i `cms/storage/service/foton/` flyttas som filer.
+    - one.coms databasuppgifter finns redan i `config.server.php` (2026-12-09). Nyckeln döps om till `service_db` när modulen
+      byggs.
+    - Anslutningen från one.com provad 2026-12-09: MariaDB 10.11.20, och one.com kör PHP 8.2.36.
 
 ## Kvar före bytet (läget 2026-12-05)
 
@@ -344,6 +354,19 @@ Städningen ingår inte (vi får inte veta utcheckningar från paxess; fråga le
 Karta (cms-core 1.36): en liten karta på varje fel och fliken Karta med alla öppna fel. Lägen: servicehusets läge, annars
 stugans/platsens nummer (områdeskartans platser). Servicehusen har ungefärliga lägen i `cms/site/service.json` tills Andreas
 placerat dem i CMS:et (Mer → Serviceappen, sparas i `cms/storage/service/karta.json`).
+
+**Nästa version (beslut Mattias 2026-12-09):** överlämningen `HANDOVER-serviceappen.md`, spec och design i
+`design/serviceappen/`, och databasförslaget `FORSLAG-service-databas.md`.
+- Byggs utifrån Dragsö men som modulen `service` i cms-core, så att fler campingar kan använda den.
+- Modulen utgår från en databas (MySQL/MariaDB; de flesta webbhotell har en) och har ingen reserv med JSON-filer.
+  Databaserna: one.com `dragso_seservice` (skarpt) och Strato (testsidan). SQLite används bara lokalt och i testerna.
+- Personalen och inloggningarna flyttar också till databasen.
+- Statusarna följer den nya designen (Ny, Tilldelad, Pågår, Väntar på inköp, Klar, Verifierad). "Till ledningen" som
+  status försvinner.
+- Ordningen:
+  1. Förslaget (klart 2026-12-09).
+  2. Databaslagret, migreringen från JSON och testerna.
+  3. Skärmarna, en i taget: först Mina uppgifter och Ärende med chatt.
 
 **Kvar:** Andreas placerar de tio servicehusen, "Du är här" med GPS (kartbilden måste kalibreras mot tre punkter; Mattias:
 senare), notiser i mobilen när appen är stängd (Web Push, nu bara när appen är öppen: ruta, vibration, siffra på ikonen),
@@ -913,3 +936,24 @@ utför); vyn som listor Att göra / Ledning / Inköp / Klara (Arkiv) med sök. B
   inställningen `arbetsgang` i service.json. 75 tester; provat i en kopia (inte Dragsö) som vaktmästare och ledning.
   **Inte synkat till Dragsö**: synkas efter bytet (Mattias), med raderna i hjalp.html och nytt.json. Listorna Ledning och
   Inköp ska vara på på Dragsö (Mattias, standardinställningen). cms-core 1.37 pushad (7ceef38).
+- 2026-12-09: Databaser för serviceappens nästa version.
+  - Strato har inte SQLite (bara mysql och pgsql), så Mattias skapade en MariaDB där.
+  - Uppgifterna ligger som `'db'` i testsidans config.php. Anslutningen provad från servern: MariaDB 11.8.10.
+  - one.com: databasen `dragso_seservice` provad från servern: MariaDB 10.11.20. one.com kör **PHP 8.2.36**, men lokalt och
+    Strato kör 8.5, så inga funktioner som kräver 8.3 eller senare.
+  - Uppgifterna ligger i `config.server.php`. `config.exempel.php` har fått raden utan värden.
+  - Provskripten låg några sekunder på respektive server och togs bort.
+  - Databasförslaget skrivet (`FORSLAG-service-databas.md`) och beslutat: databas krävs, personalen flyttar in, den nya
+    designens statusar.
+  - `pdo_sqlite` påslaget i den lokala php.ini.
+  - Fas 6 fick steg 10 (serviceappens databas vid bytet).
+- 2026-12-09: Serviceappen steg 2: databaslagret i cms-core.
+  - Nya filer: `core/modules/service/db.php`, `lager.php` och `migrera.php`, och testerna i `test/service/db.php` (88 st).
+  - Testerna går igenom mot SQLite lokalt och mot MariaDB 11.8 på Strato. På Strato kördes ett tillfälligt test som läste
+    serverns egen config, använde prefixet svctest_ och togs bort efteråt.
+  - Inte inkopplat i appen än: den kör JSON tills steg 3. Inte synkat till Dragsö och ingen ny version av cms-core.
+  - `'db'` döpt om till `service_db`:
+    - testsidans config.php (hämtad, ändrad med PHP, kontrollerad, uppladdad)
+    - `config.server.php` (one.com)
+    - den lokala config.php (sqlite, eftersom one.com inte nås härifrån)
+    - `config.exempel.php`.

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planering – desktop</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#1C2320;background:#F4F3EE}
+a{color:#2F6B4F}a:hover{color:#1F4A36}
+button,input{font-family:inherit}
+</style>
+</head>
+<body>
+<div style="min-height:920px;display:flex;flex-wrap:wrap;background:#F4F3EE">
+  <aside style="flex:1 1 220px;max-width:240px;background:#1C2320;color:#E8E6DE;padding:24px 14px;box-sizing:border-box;display:flex;flex-direction:column;gap:4px">
+    <p style="margin:0 10px 20px;font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700;color:#fff">[Campingens namn]</p>
+    <a href="#" style="text-decoration:none;color:#fff;background:#2F6B4F;border-radius:10px;padding:11px 12px;font-size:14px;font-weight:600">Planering</a>
+    <a href="#" style="text-decoration:none;color:#C9CEC9;border-radius:10px;padding:11px 12px;font-size:14px">Ärenden</a>
+    <a href="#" style="text-decoration:none;color:#C9CEC9;border-radius:10px;padding:11px 12px;font-size:14px">Rutiner</a>
+    <a href="#" style="text-decoration:none;color:#C9CEC9;border-radius:10px;padding:11px 12px;font-size:14px">Inköp</a>
+    <a href="#" style="text-decoration:none;color:#C9CEC9;border-radius:10px;padding:11px 12px;font-size:14px">Tillbud</a>
+    <a href="#" style="text-decoration:none;color:#C9CEC9;border-radius:10px;padding:11px 12px;font-size:14px">Karta och objekt</a>
+    <a href="#" style="text-decoration:none;color:#C9CEC9;border-radius:10px;padding:11px 12px;font-size:14px">Personal</a>
+    <a href="#" style="text-decoration:none;color:#C9CEC9;border-radius:10px;padding:11px 12px;font-size:14px;margin-top:16px">Inställningar</a>
+  </aside>
+
+  <div style="flex:999 1 560px;min-width:0;padding:24px 28px;box-sizing:border-box;display:flex;flex-direction:column;gap:20px">
+    <header style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between">
+      <div>
+        <p style="margin:0;font-size:13px;color:#5B635F">Onsdag · vecka 50</p>
+        <h1 style="margin:2px 0 0;font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:700">Planering</h1>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <label for="sok" style="position:absolute;left:-9999px">Sök</label>
+        <input id="sok" placeholder="Sök ärende, plats eller objekt" style="width:280px;height:44px;border:1px solid #D9D7CE;border-radius:10px;padding:0 14px;font-size:14px;background:#fff;box-sizing:border-box">
+        <div style="display:flex;background:#E8E6DE;border-radius:10px;padding:3px">
+          <button style="height:38px;padding:0 14px;border:0;border-radius:8px;background:#fff;font-size:13px;font-weight:600">Tavla</button>
+          <button style="height:38px;padding:0 14px;border:0;border-radius:8px;background:transparent;font-size:13px;color:#5B635F">Vecka</button>
+          <button style="height:38px;padding:0 14px;border:0;border-radius:8px;background:transparent;font-size:13px;color:#5B635F">Personal</button>
+        </div>
+        <button style="height:44px;padding:0 18px;border:0;border-radius:10px;background:#2F6B4F;color:#fff;font-size:14px;font-weight:600">+ Nytt ärende</button>
+      </div>
+    </header>
+
+    <section style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px">
+      <div style="background:#fff;border-radius:14px;padding:16px"><p style="margin:0;font-size:13px;color:#5B635F">Öppna ärenden</p><p style="margin:4px 0 0;font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:700">[12]</p></div>
+      <div style="background:#FFF4EE;border:1.5px solid #C2410C;border-radius:14px;padding:16px"><p style="margin:0;font-size:13px;color:#9A330A">Akuta / över tidsmål</p><p style="margin:4px 0 0;font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:700;color:#9A330A">[2]</p></div>
+      <div style="background:#fff;border-radius:14px;padding:16px"><p style="margin:0;font-size:13px;color:#5B635F">Rutiner idag</p><p style="margin:4px 0 0;font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:700">[3 / 9]</p></div>
+      <div style="background:#fff;border-radius:14px;padding:16px"><p style="margin:0;font-size:13px;color:#5B635F">Beslut väntar</p><p style="margin:4px 0 0;font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:700">[3]</p></div>
+    </section>
+
+    <div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+      <section style="flex:999 1 600px;min-width:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px">
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <h2 style="margin:0 4px 2px;font-size:13px;font-weight:600;color:#5B635F">NY · 2</h2>
+          <div style="background:#fff;border-left:0;border:1.5px solid #C2410C;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:6px">
+            <span style="font-size:11px;font-weight:700;color:#9A330A">AKUT</span>
+            <p style="margin:0;font-size:14px;font-weight:600">Vattenläcka dusch</p>
+            <p style="margin:0;font-size:12px;color:#5B635F">Servicehus A · Gäst via QR</p>
+            <button style="height:32px;border:1px dashed #9AA19D;border-radius:8px;background:#fff;font-size:12px;color:#3B4440">Tilldela</button>
+          </div>
+          <div style="background:#fff;border:1px solid #E2E0D8;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:6px">
+            <p style="margin:0;font-size:14px;font-weight:600">Lampa trasig vid lekplats</p>
+            <p style="margin:0;font-size:12px;color:#5B635F">Lekplats · Reception</p>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <h2 style="margin:0 4px 2px;font-size:13px;font-weight:600;color:#5B635F">TILLDELAD · 3</h2>
+          <div style="background:#fff;border:1px solid #E2E0D8;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:6px">
+            <p style="margin:0;font-size:14px;font-weight:600">Toapapper slut</p>
+            <p style="margin:0;font-size:12px;color:#5B635F">Servicehus B · 3 anmälningar</p>
+            <p style="margin:0;font-size:12px;font-weight:600;color:#1F4A36">Vaktmästare · mål 1 h</p>
+          </div>
+          <div style="background:#fff;border:1px solid #E2E0D8;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:6px">
+            <p style="margin:0;font-size:14px;font-weight:600">Städ efter utcheckning</p>
+            <p style="margin:0;font-size:12px;color:#5B635F">Stuga 7 · Från bokningen</p>
+            <p style="margin:0;font-size:12px;font-weight:600;color:#1F4A36">Städ · före 15:00</p>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <h2 style="margin:0 4px 2px;font-size:13px;font-weight:600;color:#5B635F">PÅGÅR · 1</h2>
+          <div style="background:#fff;border:1.5px solid #C2410C;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:6px">
+            <span style="font-size:11px;font-weight:700;color:#9A330A">AKUT · 12 MIN KVAR</span>
+            <p style="margin:0;font-size:14px;font-weight:600">Elskåp ur funktion</p>
+            <p style="margin:0;font-size:12px;color:#5B635F">Plats 14 · 4 meddelanden</p>
+            <p style="margin:0;font-size:12px;font-weight:600;color:#1F4A36">Vaktmästare</p>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <h2 style="margin:0 4px 2px;font-size:13px;font-weight:600;color:#5B635F">VÄNTAR PÅ INKÖP · 1</h2>
+          <div style="background:#fff;border:1px solid #E2E0D8;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:6px">
+            <p style="margin:0;font-size:14px;font-weight:600">Grind går inte att stänga</p>
+            <p style="margin:0;font-size:12px;color:#5B635F">Infart norr</p>
+            <span style="align-self:flex-start;font-size:11px;font-weight:600;color:#8A5A00;background:#FBEFD5;padding:3px 7px;border-radius:6px">Gångjärn beställt</span>
+          </div>
+        </div>
+      </section>
+
+      <aside style="flex:1 1 300px;display:flex;flex-direction:column;gap:12px">
+        <div style="background:#fff;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px">
+          <h2 style="margin:0;font-size:15px;font-weight:700">Beslut att fatta</h2>
+          <div style="display:flex;flex-direction:column;gap:8px;border-bottom:1px solid #EEECE5;padding-bottom:12px">
+            <p style="margin:0;font-size:12px;color:#5B635F">Inköp · över attestgräns</p>
+            <p style="margin:0;font-size:14px;font-weight:600">Ny poolpump · [BELOPP] kr</p>
+            <div style="display:flex;gap:8px">
+              <button style="flex:1;height:36px;border:0;border-radius:8px;background:#2F6B4F;color:#fff;font-size:13px;font-weight:600">Godkänn</button>
+              <button style="flex:1;height:36px;border:1px solid #D9D7CE;border-radius:8px;background:#fff;font-size:13px">Avslå</button>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:4px;border-bottom:1px solid #EEECE5;padding-bottom:12px">
+            <p style="margin:0;font-size:12px;color:#9A330A;font-weight:600">Tillbud · ny</p>
+            <p style="margin:0;font-size:14px;font-weight:600">Halt vid bryggan</p>
+            <a href="#" style="font-size:13px;font-weight:600">Utred</a>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:4px">
+            <p style="margin:0;font-size:12px;color:#5B635F">Eskalerat · över tidsmål</p>
+            <p style="margin:0;font-size:14px;font-weight:600">Wifi nere område D</p>
+            <a href="#" style="font-size:13px;font-weight:600">Prioritera</a>
+          </div>
+        </div>
+        <div style="background:#fff;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px">
+          <h2 style="margin:0;font-size:15px;font-weight:700">Dagens rutiner</h2>
+          <div style="display:flex;align-items:center;gap:10px"><span style="width:10px;height:10px;border-radius:5px;background:#2F6B4F"></span><span style="flex:1;font-size:13px">Öppning reception</span><span style="font-size:12px;color:#5B635F">Klar 07:52</span></div>
+          <div style="display:flex;align-items:center;gap:10px"><span style="width:10px;height:10px;border-radius:5px;background:#D9A23A"></span><span style="flex:1;font-size:13px">Städning servicehus B</span><span style="font-size:12px;color:#5B635F">6/14</span></div>
+          <div style="display:flex;align-items:center;gap:10px"><span style="width:10px;height:10px;border-radius:5px;background:#C2410C"></span><span style="flex:1;font-size:13px">Kontroll pool</span><span style="font-size:12px;color:#9A330A;font-weight:600">Missad 09:00</span></div>
+          <div style="display:flex;align-items:center;gap:10px"><span style="width:10px;height:10px;border-radius:5px;border:2px solid #C9C6BB;box-sizing:border-box"></span><span style="flex:1;font-size:13px">Stängning reception</span><span style="font-size:12px;color:#5B635F">22:00</span></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+</body>
+</html>

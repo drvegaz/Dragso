@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gäst – rapportera ett fel</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#1C2320}
+a{color:#2F6B4F}a:hover{color:#1F4A36}
+button,input,textarea{font-family:inherit}
+</style>
+</head>
+<body>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#fff;display:flex;flex-direction:column;overflow:hidden">
+  <header style="background:#2F6B4F;color:#fff;padding:28px 20px 22px;display:flex;flex-direction:column;gap:14px">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <span style="font-size:14px;font-weight:600;letter-spacing:.3px">[CAMPINGENS LOGGA]</span>
+      <div style="display:flex;gap:4px">
+        <button style="height:32px;padding:0 9px;border:0;border-radius:8px;background:#fff;color:#1F4A36;font-size:12px;font-weight:700">SV</button>
+        <button style="height:32px;padding:0 9px;border:1px solid #7FAA94;border-radius:8px;background:transparent;color:#fff;font-size:12px">EN</button>
+        <button style="height:32px;padding:0 9px;border:1px solid #7FAA94;border-radius:8px;background:transparent;color:#fff;font-size:12px">DE</button>
+        <button style="height:32px;padding:0 9px;border:1px solid #7FAA94;border-radius:8px;background:transparent;color:#fff;font-size:12px">DA</button>
+        <button style="height:32px;padding:0 9px;border:1px solid #7FAA94;border-radius:8px;background:transparent;color:#fff;font-size:12px">NL</button>
+      </div>
+    </div>
+    <div>
+      <p style="margin:0;font-size:13px;color:#CFE3D7">Du står vid</p>
+      <h1 style="margin:2px 0 0;font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:700">Servicehus B</h1>
+    </div>
+  </header>
+
+  <main style="flex:1;overflow:hidden;padding:20px;display:flex;flex-direction:column;gap:14px">
+    <h2 style="margin:0;font-size:17px;font-weight:600">Vad behöver vi fixa?</h2>
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+      <button style="height:84px;border:2px solid #2F6B4F;border-radius:14px;background:#E3EFE8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:600;color:#1F4A36">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>Toapapper slut</button>
+      <button style="height:84px;border:1px solid #D9D7CE;border-radius:14px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:500;color:#1C2320">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z"/></svg>Tvål / handsprit</button>
+      <button style="height:84px;border:1px solid #D9D7CE;border-radius:14px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:500;color:#1C2320">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20h16M6 20V9l6-5 6 5v11"/></svg>Behöver städas</button>
+      <button style="height:84px;border:1px solid #D9D7CE;border-radius:14px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:500;color:#1C2320">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>Något är trasigt</button>
+    </div>
+
+    <label for="desc" style="font-size:14px;font-weight:600">Vill du berätta mer? <span style="font-weight:400;color:#5B635F">(valfritt)</span></label>
+    <textarea id="desc" placeholder="T.ex. vilken toalett" style="height:72px;border:1px solid #D9D7CE;border-radius:12px;padding:12px;font-size:15px;resize:none;box-sizing:border-box"></textarea>
+
+    <button style="height:48px;border:1.5px dashed #9AA19D;border-radius:12px;background:#fff;font-size:14px;font-weight:600;color:#3B4440">+ Lägg till foto</button>
+
+    <label for="phone" style="font-size:14px;font-weight:600">Vill du få besked när det är fixat?</label>
+    <input id="phone" placeholder="Mobilnummer eller e-post" style="height:48px;border:1px solid #D9D7CE;border-radius:12px;padding:0 14px;font-size:15px;box-sizing:border-box">
+  </main>
+
+  <footer style="padding:12px 20px 24px;display:flex;flex-direction:column;gap:10px">
+    <button style="height:54px;border:0;border-radius:14px;background:#2F6B4F;color:#fff;font-size:16px;font-weight:600">Skicka</button>
+    <a href="#" style="text-align:center;font-size:13px;color:#9A330A;font-weight:600;text-decoration:none">Akut? Ring receptionen [TELEFON]</a>
+  </footer>
+</div>
+</body>
+</html>
