@@ -31,8 +31,8 @@ den efter varje arbetspass. Den här filen beskriver hur sajten fungerar och reg
   eller inbäddningar. Integritetssidan lovar det. Lägg inte till något sådant utan att ändra den sidan.
 - **Bokningens API** (paxess TurBo2an, boka.dragso.se) får användas: leverantören gav OK 2026-12-01 och Andreas bekräftade att
   det gäller Dragsö (2026-12-02). Svaren sparas på servern (`cms/storage/lediga/`, `cms/storage/sok/`) så att anropen blir få.
-- Tyskan är ett AI-utkast. Den syns på testsidan men **ska vara dold vid bytet** (published: false i
-  `cms/storage/i18n/languages.json`) tills Andreas sagt ja och texten är granskad.
+- Tyskan är ett AI-utkast som ingen som kan språket har granskat. Den doldes vid bytet men slogs på på dragso.se
+  samma kväll (Mattias 2026-12-09). Dölj den i CMS:et (Mer → Språk) om Andreas eller granskningen säger nej.
 - Gäddsafarin finns inte längre och husbåten är såld; lägg inte tillbaka dem.
 
 ## Köra och ladda upp

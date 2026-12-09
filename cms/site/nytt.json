@@ -1,5 +1,12 @@
 [
   {
+    "version": "2.4.4",
+    "date": "9 december 2026",
+    "items": [
+      "<strong>Rättat:</strong> formulär med bild (till exempel Felanmälan med foto) kunde ge en vit sida i stället för Tack."
+    ]
+  },
+  {
     "version": "2.4.3",
     "date": "9 december 2026",
     "items": [

@@ -255,7 +255,9 @@ function form_submit(array $form, array $post, array $files, array $dynamic = []
         if ($x['required']) $errors[] = $x['type'] === 'file' ? "Bifoga en fil i \"$q\"." : "Bifoga en bild i \"$q\".";
         continue;
       }
-      // 'file' (1.30): en PDF sparas som den är, en bild krymps som i 'image'.
+      // 'file' (1.30): en PDF sparas som den är, en bild krymps som i 'image'. $err nollställs först: för 'image'
+      // anropas aldrig form_pdf(), och en odefinierad $err gav en varning som stoppade omdirigeringen efter inskicket (2.4.4).
+      $err = null;
       $pdf = $x['type'] === 'file' ? form_pdf($file, $err) : null;
       if ($pdf !== null) { $images[] = ['label' => $label, 'data' => $pdf, 'ext' => 'pdf']; continue; }
       if ($err) { $errors[] = "\"$q\": $err"; continue; }

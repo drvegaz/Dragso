@@ -1,4 +1,4 @@
-﻿# Laddar upp Dragsö-sajten med WinSCP. (-Bytet är inte provkört mot one.com än – läs förhandsvisningen noga.)
+﻿# Laddar upp Dragsö-sajten med WinSCP. (-Bytet provkört som förhandsvisning mot one.com 2026-12-08 – läs den noga.)
 #
 #   powershell -File tools\deploy.ps1                         förhandsvisning mot Strato (ändrar ingenting)
 #   powershell -File tools\deploy.ps1 -Skarpt                 laddar upp på riktigt

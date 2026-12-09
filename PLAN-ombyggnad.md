@@ -226,8 +226,15 @@ till one.com i stället för att skripten körs om på gamla innehållet. Alla r
    Kolla PHP-versionen hos one.com (8.1+ krävs; Mattias väljer senaste).
 6. **Inte med till skarpa:** `karta-labb.php`, `flytt.php`, `api/flytt.php`, `includes/flytt-*`, `offert.php`, `flyttlista.html`:
    undantagna i deploy.ps1 för onecom (2026-12-08), och svarar 404 när site_url är www.dragso.se. (teman.css/teman.js redan borta.)
-7. **Gamla WordPress:** flytta koden utom räckhåll från webben, behåll `/wp-content/uploads` som statiska filer (skript avstängda).
-   Backup finns i `C:\Web\Dragsö-backup\2026-12-04\`.
+   **Search Console (2026-12-09):** Mattias har bara behörighet från en annan ägare, och den ägarens verifiering kan sitta i
+   WordPress. Därför ligger `googleed06f624d30181b0.html` (Mattias egen HTML-fil) i rotmappen och följer med i steg 5. Direkt
+   efter uppladdningen, **före steg 7**: Mattias trycker Verifiera i Search Console (Inställningar → Verifiering av äganderätt).
+   Filen får aldrig tas bort. Andra `google*.html` i one.coms webrot sparas också vid rensningen.
+7. **Gamla WordPress:** Mattias har egen backup (2026-12-09), så allt WordPress på one.com rensas (`wp-admin/`, `wp-includes/`,
+   `wp-content/` med uppladdningarna, ca 4 GB, `wp-*.php`, `xmlrpc.php`, `readme.html`, `license.txt`), efter steg 5 så att sajten
+   aldrig står tom. Spara `.well-known/` och `google*.html`. Nya sajten länkar inte till `/wp-content/`; PDF-reglerna i .htaccess
+   fungerar utan filerna. Lista webroten först (bara mappnamn). Backup finns också i `C:\Web\Dragsö-backup\2026-12-04\`.
+   `tools/flyttlista.py` behöver inte köras före: den läser sparade sidor i `tools/.flytt-cache/` (2026-12-02) utan `--fresh`.
 8. **Efter:** `python tools/omdirigeringar.py --bas https://www.dragso.se` (202 gamla adresser), `python tools/dragsocamping.py
    --bas https://www.dragsocamping.com` när domänen pekar om, logga in i CMS:et och publicera en gång, prova formulären (mejl
    till info@ och andreas@), skicka in sitemap.xml i Search Console och adressbyte för dragsocamping.com.
@@ -1021,3 +1028,24 @@ utför); vyn som listor Att göra / Ledning / Inköp / Klara (Arkiv) med sök. B
 - 2026-12-09: cms-core 2.4.3 (Mattias): Ångra i rutan efter en dragning i Planering (nytt steg angra, bara ledningen, ger
   tillbaka status, vem och när; försvinner när man lämnar tavlan). Släpp på Väntar på inköp öppnar ärendet med Begär inköp;
   Pågår är fortfarande stängd. PHP-testerna och prova_drag i kopian gick igenom. Testsidan.
+- 2026-12-09 kväll: Bytet förberett. one.coms webrot listad: vanlig WordPress plus `google6c9ba413e5bc49e7.html` (den andra
+  ägarens verifiering i Search Console, sparas vid rensningen). Mattias egen verifieringsfil `googleed06f624d30181b0.html` ligger
+  i rotmappen. Förhandsvisningen `deploy.ps1 -Mal onecom -Bytet` utan fel: bara `.htaccess`, `index.php` och `robots.txt` skrivs
+  över, tyskan dold i kopian (sv, en). Testsidan har inga utkast (`utkast.json` saknas) och inga placerade servicehus
+  (`service/karta.json` saknas). users.json: mattias, andreas, tilde. one.com uppgraderat till PHP 8.5 (Mattias), samma som lokalt
+  och Strato. Väntar på Mattias ja till `-Skarpt`.
+- 2026-12-09 kväll: **Bytet gjort** (Mattias ja): `deploy.ps1 -Mal onecom -Bytet -Skarpt -Ja`, kopian i
+  `C:\Web\Dragsö-bytet\2026-12-09_2028\`. www.dragso.se visar nya sajten utan noindex, sv + en (de → 302 till svenska),
+  sitemap.xml 92 adresser, robots.txt rätt, data/ och cms/storage/ ger 403, /flytt 404, /service svarar, båda google*.html 200.
+  `omdirigeringar.py --bas https://www.dragso.se`: 206 adresser, 0 fel. Kvar: Mattias Verifiera i Search Console, publicera en
+  gång i CMS:et, formulären, sedan rensa WordPress (steg 7) och sitemap i Search Console.
+- 2026-12-09 kväll: **Tyskan påslagen på dragso.se** (Mattias, före verifieringen i Search Console, trots att texten är ett
+  AI-utkast som inte granskats). `published: true` för de i `cms/storage/i18n/languages.json` och de i `data/languages.*`,
+  hämtade, ändrade med PHP, kontrollerade oförändrade, uppladdade. `site.de.*` från testsidan låg redan på servern.
+- 2026-12-09 kväll: Mattias verifierad ägare i Search Console (HTML-fil). WordPress rensat ur webroten (lösa filer borttagna,
+  mapparna wp-admin/wp-includes/wp-content/.tmb tas bort i bakgrunden; flytt till httpd.private gick inte, annat filsystem).
+  Kontot mattias på dragso.se fick e-post mattias.lama@gmail.com i users.json; Glömt lösenord fungerade, så SMTP från one.com
+  fungerar. Kvar: publicera en gång, formulären, /service, sitemap i Search Console, WordPress-databasen (fråga 5).
+- 2026-12-09 kväll: Felanmälan med foto gav vit sida på dragso.se: odefinierad `$err` i formulärmodulen (bara bildfält) och
+  one.com visar PHP-varningar, så omdirigeringen till Tack stoppades. Rättat i cms-core 2.4.4 (synkat, hjalp.html/nytt.json)
+  och `.user.ini` (display_errors Off, log_errors On). Uppladdat till testsidan och dragso.se (Mattias ja). Inte committat.
