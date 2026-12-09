@@ -1043,7 +1043,7 @@ utför); vyn som listor Att göra / Ledning / Inköp / Klara (Arkiv) med sök. B
   AI-utkast som inte granskats). `published: true` för de i `cms/storage/i18n/languages.json` och de i `data/languages.*`,
   hämtade, ändrade med PHP, kontrollerade oförändrade, uppladdade. `site.de.*` från testsidan låg redan på servern.
 - 2026-12-09 kväll: Mattias verifierad ägare i Search Console (HTML-fil). WordPress rensat ur webroten (lösa filer borttagna,
-  mapparna wp-admin/wp-includes/wp-content/.tmb tas bort i bakgrunden; flytt till httpd.private gick inte, annat filsystem).
+  mapparna wp-admin/wp-includes/wp-content/.tmb borttagna samma kväll; flytt till httpd.private gick inte, annat filsystem).
   Kontot mattias på dragso.se fick e-post mattias.lama@gmail.com i users.json; Glömt lösenord fungerade, så SMTP från one.com
   fungerar. Kvar: publicera en gång, formulären, /service, sitemap i Search Console, WordPress-databasen (fråga 5).
 - 2026-12-09 kväll: Felanmälan med foto gav vit sida på dragso.se: odefinierad `$err` i formulärmodulen (bara bildfält) och
