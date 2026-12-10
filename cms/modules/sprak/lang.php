@@ -53,6 +53,12 @@ function cms_lang(): string {
   // Redigeringsläget på ett översatt språk (2.5): också språk som inte visas än, för den som är inloggad.
   if (!$known && isset($_GET['edit']) && cms_edit_user() !== null)
     $known = in_array($want, array_column(json_decode((string)@file_get_contents(STORAGE_DIR . '/i18n/languages.json'), true) ?: [], 'code'), true);
+  // /du, /sb: två bokstäver som inte är ett språk men en spårlänk (modulen statistik, 2.5.1) går till l.php.
+  if (!$known && cms_page() === '' && isset(modules()['statistik']) && stat_find_link(strtolower($want)) !== null) {
+    $_GET['s'] = $want;
+    require __DIR__ . '/../../l.php';
+    exit;
+  }
   if (!$known) {
     $q = $_GET;
     unset($q['lang']);

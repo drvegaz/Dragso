@@ -1083,3 +1083,10 @@ utför); vyn som listor Att göra / Ledning / Inköp / Klara (Arkiv) med sök. B
 - 2026-12-10: Andreas: Betala bara för utländska gäster (länken skickas i fakturan), inte på svenska. `DR_UTAN_HUVUDSPRAK`
   (includes/site.php): /betala → 301 /en/betala (utom ?edit), ingen sv i sitemap/hreflang (`dr_hreflang()`)/sökningen.
   Knapp på kontaktsidan bara en/de: Pay your booking / Buchung bezahlen → /en|de/betala. På testsidan och dragso.se (Mattias ja).
+- 2026-12-10: Språkbugg: på /en/betala ledde SV tillbaka till engelska; nu svenska startsidan (header.php). Skarpt (Mattias ja).
+  /uh → Uthyrning (tolkades som språk). Skarpt (Mattias ja). Gamla Pretty Links (45 st, backupen) jämförda: 24 fungerar via
+  .htaccess utan räkning, 19 ger 404 (broschyr a–l 2025, s, Freedomtravel, frisk, NH m.fl.): frågat Andreas vilka som ska leva.
+  **cms-core 2.5.1:** spårlänkar 1–40 tecken (språkkoderna spärrade), stora/små bokstäver lika, två bokstäver lämnas från
+  språkregeln till l.php (cms_lang), require_once i l.php; test/statistik/lankar.php. De 24 kortlänkarna flyttade från .htaccess
+  till spårlänkar (`tools/sparlankar-in.php`, behåller Andreas egna: test, pay, bezahlen, scr); F01–F04 → /fo1–4.
+  mall.php-regeln {0,59} + NC. På testsidan, klicken räknas. Skarpt samma dag (Mattias ja): lankar.json först (24 nya + Andreas 4 = 28, hash kollad), sedan koden; alla länkar provade på dragso.se.

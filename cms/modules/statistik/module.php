@@ -13,7 +13,8 @@
 // storage/statistik/dag.json har dagens slumpvärde och koder (bara för att räkna unika besökare) och skrivs över nästa dag.
 //
 // Spårlänkar: storage/statistik/lankar.json, [{ slug, target, name }]. https://webbplatsen/<slug> → cms/l.php?s=<slug>
-// (en RewriteRule i webbplatsens .htaccess), som räknar klicket och skickar vidare.
+// (en RewriteRule i webbplatsens .htaccess), som räknar klicket och skickar vidare. Namn med två bokstäver fångas ofta av
+// webbplatsens språkregel (/du → index.php?lang=du); då lämnar modulen sprak dem till l.php (cms_lang()).
 
 const STAT_DIR = STORAGE_DIR . '/statistik';
 const STAT_LINKS = STAT_DIR . '/lankar.json';
@@ -117,10 +118,23 @@ function stat_link_click(string $slug): void {
   stat_update(function (array &$d) use ($slug) { stat_bump($d['l'], $slug); });
 }
 
-// Namn som inte går att använda för en länk: sidor, filer och mappar i webbplatsens rot och språkkoder (två bokstäver).
+// Namn på spårlänkar: 1–40 tecken, små bokstäver a–z, siffror och bindestreck (2.5.1: också korta som /c och /du, som
+// QR-koder och trycksaker ofta har). Adressen tas emot oavsett stora och små bokstäver (/FO1 = /fo1).
+const STAT_SLUG_RE = '/^[a-z0-9][a-z0-9-]{0,39}$/';
+
+// Språkkoderna som webbplatsen har eller kan visa (huvudspråket, de som visas och de som översätts): de går inte att
+// använda som spårlänk, eftersom /en är engelska startsidan.
+function stat_lang_codes(): array {
+  $codes = [(string)(config()['language'] ?? '')];
+  foreach ([ROOT . '/data/languages.json', STORAGE_DIR . '/i18n/languages.json'] as $f)
+    foreach ((is_file($f) ? json_decode((string)file_get_contents($f), true) : null) ?: [] as $l) $codes[] = (string)($l['code'] ?? '');
+  return array_values(array_filter(array_unique($codes)));
+}
+
+// Namn som inte går att använda för en länk: sidor, filer och mappar i webbplatsens rot och språkkoderna.
 // Sidorna i site.json räknas också, eftersom en webbplats kan visa dem på egna adresser (/priser).
 function stat_slug_taken(string $slug): bool {
-  if (strlen($slug) <= 2) return true;
+  if (in_array($slug, stat_lang_codes(), true)) return true;
   if (file_exists(ROOT . "/$slug") || is_file(ROOT . "/$slug.php") || is_file(ROOT . "/$slug.html")) return true;
   foreach (array_keys(config()['pages']) as $f) if (preg_replace('/\.(php|html?)$/', '', $f) === $slug) return true;
   if (isset((load_site()['site']['pages'] ?? [])[$slug])) return true;
@@ -138,8 +152,8 @@ function stat_validate_links($list): array {
     $slug = strtolower(trim((string)($l['slug'] ?? '')));
     $target = trim((string)($l['target'] ?? ''));
     $name = trim((string)($l['name'] ?? ''));
-    if (!preg_match('/^[a-z0-9][a-z0-9-]{2,39}$/', $slug))
-      throw new InvalidArgumentException("Adressen i $where får bara ha små bokstäver a–z, siffror och bindestreck (3–40 tecken).");
+    if (!preg_match(STAT_SLUG_RE, $slug))
+      throw new InvalidArgumentException("Adressen i $where får bara ha bokstäver a–z, siffror och bindestreck (1–40 tecken).");
     if (isset($seen[$slug])) throw new InvalidArgumentException("Adressen /$slug finns två gånger.");
     if (stat_slug_taken($slug)) throw new InvalidArgumentException("Adressen /$slug används redan av webbplatsen. Välj en annan.");
     $seen[$slug] = true;

@@ -2,11 +2,11 @@
 // Spårlänkar (modulen statistik): https://webbplatsen/<namn> → cms/l.php?s=<namn>, via en RewriteRule i webbplatsens
 // .htaccess. Räknar klicket och skickar vidare dit länken går. Okända namn ger 404.
 declare(strict_types=1);
-require __DIR__ . '/lib.php';
+require_once __DIR__ . '/lib.php';   // require_once: modulen sprak lämnar /du hit efter att lib.php redan lästs in (2.5.1)
 header('X-Robots-Tag: noindex');
 header('Cache-Control: no-store');
 $slug = strtolower((string)($_GET['s'] ?? ''));
-$link = isset(modules()['statistik']) && preg_match('/^[a-z0-9][a-z0-9-]{2,39}$/', $slug) ? stat_find_link($slug) : null;
+$link = isset(modules()['statistik']) && preg_match(STAT_SLUG_RE, $slug) ? stat_find_link($slug) : null;
 if (!$link) {
   http_response_code(404);
   // Webbplatsens egen 404-sida om den finns, annars en enkel.

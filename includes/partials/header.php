@@ -2,6 +2,11 @@
 // Sidhuvudet: banners, logga, meny, språkväljare och Boka. $current = sidans namn ('' = startsidan).
 $current ??= cms_page();
 $langs = cms_languages();
+// Sidor som inte finns på svenska (DR_UTAN_HUVUDSPRAK, t.ex. Betala): svenska i språkväljaren går till startsidan, annars
+// skickar sidan tillbaka till engelska och det går inte att byta till svenska (Andreas 2026-12-10).
+if (in_array(basename((string)($_SERVER['SCRIPT_NAME'] ?? ''), '.php'), DR_UTAN_HUVUDSPRAK, true))
+  foreach ($langs as &$l) if ($l['code'] === cms_main_lang()) $l['url'] = cms_url('', $l['code']);
+unset($l);
 ?>
 <a class="skip" href="#innehall"><?= dr_t('ui.skip') ?></a>
 <?php foreach (dr_notices() as $i => $n): ?>

@@ -1,5 +1,14 @@
 [
   {
+    "version": "2.5.1",
+    "date": "10 december 2026",
+    "items": [
+      "<strong>Korta spårlänkar:</strong> en spårlänk kan nu heta en eller två bokstäver, som /c och /du, precis som på QR-koderna och i broschyrerna.",
+      "<strong>Stora och små bokstäver</strong> räknas som samma: /FO1 och /fo1 går till samma ställe och räknas på samma länk.",
+      "<strong>QR-kodernas korta länkar</strong> (felanmälan, ankomst, review och de andra) ligger nu som spårlänkar under Mer → Statistik, så att du ser hur många som klickar och själv kan ändra vart de går."
+    ]
+  },
+  {
     "version": "2.5.0",
     "date": "9 december 2026",
     "items": [
