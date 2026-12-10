@@ -11,9 +11,10 @@ $pages = array_diff(array_map(fn($f) => $f === 'index.php' ? '' : basename($f, '
 echo "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\" xmlns:xhtml=\"http://www.w3.org/1999/xhtml\">\n";
 foreach ($pages as $page) {
   $path = dr_sidor()[$page]['path'] ?? $page;   // flyttade sidor har kvar sin gamla adress
-  foreach ($langs as $l) {
+  $sl = in_array($page, DR_UTAN_HUVUDSPRAK, true) ? array_values(array_filter($langs, fn($l) => $l['code'] !== cms_main_lang())) : $langs;
+  foreach ($sl as $l) {
     echo '  <url><loc>' . h($base . cms_url($path, $l['code'])) . "</loc>\n";
-    if (count($langs) > 1) foreach ($langs as $a)
+    if (count($sl) > 1) foreach ($sl as $a)
       echo '    <xhtml:link rel="alternate" hreflang="' . h($a['code']) . '" href="' . h($base . cms_url($path, $a['code'])) . "\"/>\n";
     echo "  </url>\n";
   }

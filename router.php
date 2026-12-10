@@ -4,6 +4,9 @@
 $uri = urldecode((string)parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH));
 if (preg_match('#^/(includes|cms/(site|storage))/|^/data/site(\.[a-z]{2})?\.json$|^/router\.php$#', $uri)) { http_response_code(403); exit('Förbjudet.'); }
 if (preg_match('/(^|\.)dragsocamping\.com(:\d+)?$/i', $_SERVER['HTTP_HOST'] ?? '')) { require __DIR__ . '/dragsocamping.php'; return true; }
+// Skyddsnät som i .htaccess: gamla dragsocamping-namn under /en/ (vidarebefordran med sökvägen kvar).
+if (preg_match('#^/en/(.+?)/?$#i', $uri, $m)) { require_once __DIR__ . '/includes/dragsocamping-karta.php'; $g = strtolower($m[1]);
+  if (isset(DR_DRAGSOCAMPING[$g]) && DR_DRAGSOCAMPING[$g] !== $g && !is_file(__DIR__ . "/$g.php")) { $_GET['gammal'] = $g; require __DIR__ . '/dragsocamping.php'; return true; } }
 if (preg_match('#^/plats/([A-Za-z0-9]{1,6})/?$#', $uri, $m)) { header('Location: /omradeskarta?plats=' . $m[1], true, 302); exit; }
 if ($uri === '/sitemap.xml') { require __DIR__ . '/sitemap.php'; return true; }
 if (preg_match('#^/service/?$#', $uri)) { $_GET['m'] = 'service'; $_SERVER['SCRIPT_NAME'] = '/cms/app.php'; chdir(__DIR__ . '/cms'); require __DIR__ . '/cms/app.php'; return true; }

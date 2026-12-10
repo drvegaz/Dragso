@@ -198,6 +198,10 @@ RewriteRule ^sitemap\.xml$ sitemap.php [L]
 # Serviceappen för personalen (modulen service i CMS:et): /service.
 RewriteRule ^service/?$ cms/app.php?m=service [QSA,L]
 
+# Skyddsnät: om dragsocamping.com vidarebefordras till dragso.se/en med sökvägen kvar (/en/naval-cabins), går de gamla
+# namnen till rätt engelsk sida via dragsocamping.php. Listan = nycklarna i DR_DRAGSOCAMPING som inte är nya sidnamn.
+RewriteRule ^en/(social\-instagram|exempelsida|footer|cabins|naval\-cabins|cabin\-suite|stugsviterteman|luxus\-cabin|exclusive\-cabin|standard|three\-bed\-cabin|tvabaddsstugan|dragsocabin|houseboat|vandrarhem|cabins/priser\-stugorrum|cabins/business\-accommodations|sofabed|camping/prices\-camping|camping/for\-eftersasong|camping/midsummer|camping/booking\-agreements|pitch\-sizes|unbookable\-places|area\-map|book\-online|payment|cancellation|arrival|activities|activities/rental|activities/pit\-pat\-table\-golf|activities/adventure\-minigolf|activities/sauna\-spa\-raft|activities/sportfishing|activities\-nearby|single\-kayak|canoe|bike|water\-bike|pedal\-boat|motor\-boat|conference|information/regulations|information/restaurang\-butik|information/oppettider|contact|accessability|sustainability|sustainability\-2|cleaning)/?$ dragsocamping.php?gammal=$1 [NC,QSA,L]
+
 # Språk (modulen sprak i cms-core): /en/ och /en/camping visar index.php och camping.php på engelska.
 # Ett språk som inte visas skickas vidare till huvudspråket av cms/modules/sprak/lang.php.
 RewriteRule ^([a-z]{2})/?$ index.php?lang=$1 [QSA,L]

@@ -43,6 +43,11 @@ if ($withForm) {
       <?= dr_text("$p.form.title", 'h2') ?>
       <p class="lead"><?= dr_t("$p.form.text") ?> <a href="mailto:<?= dr_t('contact.email') ?>"><?= dr_t('contact.email') ?></a></p>
       <?php endif; ?>
+      <?php // Betala bokningen hos Flywire, bara på engelska och tyska (Andreas 2026-12-10, sidan betala, DR_UTAN_HUVUDSPRAK).
+      $betala = ['en' => 'Pay your booking', 'de' => 'Buchung bezahlen'][cms_lang()] ?? '';
+      if ($betala !== '' && in_array('betala', dr_pages(), true)): ?>
+      <p class="kontakt-betala"><a class="btn btn-boka" href="<?= h(cms_url('betala')) ?>"><?= h($betala) ?> →</a></p>
+      <?php endif; ?>
     </div>
   </div>
 

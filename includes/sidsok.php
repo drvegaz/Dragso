@@ -48,7 +48,7 @@ function dr_sok_index(): array {
   $m = is_file($mapFile) ? json_decode((string)file_get_contents($mapFile), true) : null;
   if (is_array($m['map'] ?? null)) $map = $m['map'];
   $files = config()['pages'];
-  $hidden = array_merge(DR_HIDDEN_PAGES, DR_SOK_UTAN);
+  $hidden = array_merge(DR_HIDDEN_PAGES, DR_SOK_UTAN, $lang === cms_main_lang() ? DR_UTAN_HUVUDSPRAK : []);
   $stugor = [];
   foreach ((array)($site['pages']['boende']['groups'] ?? []) as $g) foreach ((array)($g['items'] ?? []) as $it) if (!empty($it['page'])) $stugor[] = $it['page'];
 

@@ -1070,3 +1070,16 @@ utför); vyn som listor Att göra / Ledning / Inköp / Klara (Arkiv) med sök. B
   (en.json/de.json och site.en.json rätt, källtexten = den publicerade), Ångra, /en/ med bildklick och Publicera.
   Ångra tar också översättningarna från rutan, och rutan stängs om den svenska ändringen ångras. Uppladdat till testsidan
   och dragso.se (Mattias ja). Ändrade översättningar visar den gamla texten tills de uppdateras (Mattias: behåll).
+- 2026-12-10: Andreas har vidarebefordrat dragsocamping.com till dragso.se/en (one.com, upp till 90 min). Skyddsnät om
+  sökvägen följer med: `/en/<gammalt namn>` (t.ex. /en/naval-cabins) → rätt sida via dragsocamping.php (regel i .htaccess
+  och router.php, listan flyttad till `includes/dragsocamping-karta.php`). På testsidan och dragso.se (Mattias ja).
+  Mattias ber Andreas peka domänen på dragso.se-webbplatsen i stället, så att dragsocamping.php tar hand om alla adresser.
+- 2026-12-10: dragsocamping.com: Andreas ändrade från ram till vanlig vidarebefordran (308 till https://www.dragso.se/en, utan
+  sökvägen). Mattias: räcker så. **Betala faktura** (`betala.php`, /en/betala): ersätter dragsocamping.com/payment, där
+  Flywires formulär var inbäddat. Nu en knapp till Flywires egen betalsida (`payment.flywire.com/pay/payment?destination=…`,
+  koden från gamla sidan, provad: visar "Dragsö Camping & Stugby receives kr"), inget externt laddas. Checkout v2 (Andreas
+  länk) kräver API-session och skript, inte använt. Innehållet `pages.betala` (sv/en/de, AI-utkast) med `tools/betala-in.php`;
+  sidan i `pages`/`page_content` i config. /payment → betala i `includes/dragsocamping-karta.php`. På testsidan och dragso.se (Mattias ja). one.com:s PHP skriver kartans decimaltal med 17 siffror, lokalt kortare: samma värden.
+- 2026-12-10: Andreas: Betala bara för utländska gäster (länken skickas i fakturan), inte på svenska. `DR_UTAN_HUVUDSPRAK`
+  (includes/site.php): /betala → 301 /en/betala (utom ?edit), ingen sv i sitemap/hreflang (`dr_hreflang()`)/sökningen.
+  Knapp på kontaktsidan bara en/de: Pay your booking / Buchung bezahlen → /en|de/betala. På testsidan och dragso.se (Mattias ja).

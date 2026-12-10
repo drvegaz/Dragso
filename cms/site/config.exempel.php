@@ -100,6 +100,7 @@ return [
     'platsstorlekar.php' => 'Platsstorlekar',
     'fototavling.php' => 'Fototävling',
     'integritet.php' => 'Integritet och cookies',
+    'betala.php' => 'Betala faktura',
   ],
   // Vilken del av site.json som hör till vilken sida (grupperna i översättningen).
   'page_content' => [
@@ -177,6 +178,7 @@ return [
     'platsstorlekar.php' => 'pages.platsstorlekar',
     'fototavling.php' => 'pages.fototavling',
     'integritet.php' => 'pages.integritet',
+    'betala.php' => 'pages.betala',
   ],
 
   // Standardlistan i cms/lib.php plus imageAlt (bildbeskrivningar).

@@ -115,6 +115,9 @@ function dr_asset(string $path): string {
 }
 
 // Sidor som inte ska synas i Google eller i sitemap (t.ex. felanmälan, som man når via QR-koder).
+// Sidor som bara finns på de andra språken (Andreas 2026-12-10: Betala faktura är bara för utländska gäster). Den svenska
+// adressen skickas till engelska (sidfilen), och sidan står inte på svenska i sitemap, hreflang eller sökningen.
+const DR_UTAN_HUVUDSPRAK = ['betala'];
 const DR_HIDDEN_PAGES = ['felanmalan', 'karta-labb', 'baddsoffa', 'sok'];   // sok: sökresultaten (Mattias 2026-12-06)   // baddsoffa: bara via QR-koden icj1 i stugorna (2026-12-05)
 
 // Fakta om campingen till Google (schema.org, JSON-LD) på startsidan: namn, adress, telefon, läge, stjärnor och
@@ -168,6 +171,15 @@ function dr_jsonld(): string {
 // utan egen text i innehållet (t.ex. felanmälan, där texten finns i formuläret) skickar med texterna direkt.
 // $seoPath (t.ex. "pages.kajak.seoTitle"): egen Google-titel. Finns fältet blir titeln och beskrivningen redigerbara
 // med knappen Google i redigeringsläget (cms-core 1.12).
+// cms_hreflang() utan huvudspråket för sidorna i DR_UTAN_HUVUDSPRAK (x-default blir engelska).
+function dr_hreflang(): string {
+  $out = cms_hreflang();
+  if (!in_array(basename((string)($_SERVER['SCRIPT_NAME'] ?? ''), '.php'), DR_UTAN_HUVUDSPRAK, true)) return $out;
+  $base = rtrim(config()['site_url'], '/');
+  $out = preg_replace('#<link rel="alternate" hreflang="' . preg_quote(cms_main_lang(), '#') . '"[^>]*>\n#', '', $out);
+  return preg_replace('#(hreflang="x-default" href=")[^"]*#', '$1' . h($base . cms_url(null, 'en')), $out);
+}
+
 function dr_head(string $titlePath, string $summaryPath, ?string $titleText = null, ?string $summaryText = null, ?string $seoPath = null): void {
   $title = $titleText ?? (string)dr_get($titlePath);
   $summary = $summaryText ?? (string)dr_get($summaryPath);
@@ -189,7 +201,7 @@ function dr_head(string $titlePath, string $summaryPath, ?string $titleText = nu
 <?php endif; ?>
 <meta name="description" content="<?= h($summary) ?>"<?= $seo !== null ? dr_attr($summaryPath) : '' ?>>
 <link rel="canonical" href="<?= h($canonical) ?>">
-<?= cms_hreflang() ?>
+<?= dr_hreflang() ?>
 <meta property="og:title" content="<?= h($full) ?>">
 <meta property="og:description" content="<?= h($summary) ?>">
 <meta property="og:image" content="<?= h(rtrim(config()['site_url'], '/') . '/assets/img/hero-on.jpg') ?>">
