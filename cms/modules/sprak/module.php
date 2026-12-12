@@ -90,6 +90,15 @@ function i18n_fields(array $site): array {
     $out[implode('.', $keyPath)] = ['path' => implode('.', $path), 'source' => $node];
   };
   $walk($site, [], []);
+  // Texter som modulerna har utanför site.json (2.8, t.ex. formulären): 'translate_fields' => fn() => [nyckel => ['source',
+  // 'group' => ['id', 'title', 'url']]]. De publiceras inte i data/site.<kod>.json; modulen läser själv de godkända
+  // översättningarna ur cms/storage/i18n/<kod>.json.
+  foreach (modules() as $mod) {
+    if (!isset($mod['translate_fields'])) continue;
+    foreach ($mod['translate_fields']() as $k => $f)
+      if (is_string($f['source'] ?? null) && trim($f['source']) !== '' && !isset($out[$k]))
+        $out[$k] = ['path' => $k, 'source' => $f['source'], 'virtual' => true, 'group' => $f['group'] ?? null];
+  }
   return $out;
 }
 
@@ -237,7 +246,11 @@ function i18n_groups(array $fields, array $site): array {
   $groups = [];
   $of = [];
   foreach ($fields as $k => $f) {
-    if ($files && $prefixes) {
+    if (!empty($f['group']['id'])) {
+      // En moduls egna texter (2.8) i en egen grupp.
+      $id = 'mod:' . $f['group']['id'];
+      $g = ['title' => (string)$f['group']['title'], 'url' => (string)($f['group']['url'] ?? edit_url()), 'hash' => ''];
+    } elseif ($files && $prefixes) {
       $file = '';
       foreach ($prefixes as $pf => $prefix) if (isset($files[$pf]) && str_starts_with($f['path'] . '.', $prefix . '.')) { $file = $pf; break; }
       $id = $file;
@@ -288,7 +301,7 @@ function i18n_publish_all(array $site): void {
     $out = $site;
     $active = i18n_active($fields);   // undantagna fält visas alltid på huvudspråket
     foreach ($tr as $k => $t) {
-      if (($t['status'] ?? '') === 'approved' && isset($active[$k])) i18n_set($out, $active[$k]['path'], (string)$t['text']);
+      if (($t['status'] ?? '') === 'approved' && isset($active[$k]) && empty($active[$k]['virtual'])) i18n_set($out, $active[$k]['path'], (string)$t['text']);
     }
     atomic_write(ROOT . "/data/site.$code.json", encode_site($out));
     atomic_write(ROOT . "/data/site.$code.js", site_js($out, 'window.SITE_LANG = ' . json_encode($code) . ";\n"));

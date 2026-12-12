@@ -1089,4 +1089,16 @@ utför); vyn som listor Att göra / Ledning / Inköp / Klara (Arkiv) med sök. B
   **cms-core 2.5.1:** spårlänkar 1–40 tecken (språkkoderna spärrade), stora/små bokstäver lika, två bokstäver lämnas från
   språkregeln till l.php (cms_lang), require_once i l.php; test/statistik/lankar.php. De 24 kortlänkarna flyttade från .htaccess
   till spårlänkar (`tools/sparlankar-in.php`, behåller Andreas egna: test, pay, bezahlen, scr); F01–F04 → /fo1–4.
-  mall.php-regeln {0,59} + NC. På testsidan, klicken räknas. Skarpt samma dag (Mattias ja): lankar.json först (24 nya + Andreas 4 = 28, hash kollad), sedan koden; alla länkar provade på dragso.se.
+  mall.php-regeln {0,59} + NC. På testsidan, klicken räknas. Skarpt samma dag (Mattias ja): lankar.json först (24 nya + Andreas 4 = 28, hash kollad), sedan koden; alla länkar provade på dragso.se. /d → www.dragsosportfishing.se (Andreas, spårlänk på dragso.se, 29 totalt); övriga döda gamla länkar får vara enligt Andreas.
+- 2026-12-12: Andreas: ikonen syns inte i Google. Kontrollerat: favicon.ico (16/32/48), ikon.svg, apple-touch och manifest
+  finns, svarar 200 för Googlebot, robots.txt stänger bara /cms/; Google hämtar ikonen separat, tar dagar–veckor.
+  Andreas: kontaktformuläret saknades på engelska/tyska (var medvetet: formulären gick inte att översätta).
+  **cms-core 2.8.0: formulären på alla språk.** Modulen formular lämnar sina texter till Språk via ny krok
+  `translate_fields` i sprak (nycklar `formular.@<form>.…`, `formular.ui.*`, grupper "Formulär: …", publiceras inte i
+  site.<kod>.json utan läses ur i18n/<kod>.json). Listvalens värden, inskicket och mejlet på svenska; mejlet säger språket.
+  `form_main_language_only` i config (Dragsö: felanmalan, som översätter sig själv i webbläsaren). kontakt.php visar
+  förfrågan på alla språk (felanmälningsrutan bara sv). Avbokningen (block på Bokningsregler) blir också översatt.
+  Översättningar en/de (AI-utkast, 63 per språk) med `tools/formular-oversattning-in.php`. Test: cms-core
+  test/formular/sprak.php. På testsidan (i18n hash kollad, config.php +3 rader). Skarpt samma dag (Mattias ja): skriptet
+  mot dragso.se:s egna en/de.json (ingen formular.json där, 63 nya per språk, hash kollad före uppladdning), raden i dragso.se:s
+  config.php, sedan koden (16 filer). Provat: /kontakt, /en/kontakt, /de/kontakt, avbokningen på /en, felanmälan, /cms/.

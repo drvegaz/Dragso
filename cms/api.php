@@ -15,6 +15,7 @@ try {
 
   if ($action === 'login') {
     if ($_SERVER['REQUEST_METHOD'] !== 'POST') json_out(['error' => 'Fel metod'], 405);
+    maintenance_stop();
     if (login_attempts() >= 5) json_out(['error' => 'För många försök. Vänta 15 minuter och försök igen.'], 429);
     $in = json_in();
     $user = find_user((string)($in['user'] ?? ''));
@@ -53,6 +54,7 @@ try {
 
   if ($action === 'reset') {
     if ($_SERVER['REQUEST_METHOD'] !== 'POST') json_out(['error' => 'Fel metod'], 405);
+    maintenance_stop();
     if (login_attempts(null, 'reset') >= 5) json_out(['error' => 'För många försök. Vänta 15 minuter och försök igen.'], 429);
     $in = json_in();
     $user = user_for_reset((string)($in['token'] ?? ''));
@@ -75,9 +77,9 @@ try {
     json_out(['ok' => true]);
   }
 
-  // Utloggning ska fungera även för den som ännu inte bytt sitt första lösenord.
+  // Utloggning ska fungera även för den som ännu inte bytt sitt första lösenord, och under en uppdatering (2.7).
   if ($action === 'logout') {
-    if (pending_user() ?? current_user()) require_write();
+    if (pending_user() ?? current_user()) require_csrf();
     remember_forget();
     $_SESSION = [];
     session_destroy();

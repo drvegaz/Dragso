@@ -57,6 +57,9 @@ $logo = $c['logo'] ? '<img src="../' . h($c['logo']) . '" alt="' . h($c['site_na
 <form id="login" data-view="login" hidden>
   <?= $logo ?>
   <h1>Redigera webbplatsen</h1>
+<?php if (maintenance_active()): // 2.7: en ny version laddas upp just nu ?>
+  <p class="err" role="status" style="margin:0 0 12px">En uppdatering av CMS:et pågår just nu. Vänta en minut och ladda om sidan.</p>
+<?php endif ?>
   <label for="u">Användarnamn eller e-post</label>
   <input id="u" name="user" autocomplete="username" required>
   <label for="p">Lösenord</label>

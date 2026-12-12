@@ -11,6 +11,10 @@
 //   keep_days     hur många dagar inskicken sparas (0 = config form_keep_days). Rensas när någon skickar in eller öppnar Inkommet.
 //   mail_details  false = mejlet säger bara att något har kommit in (ämnesraden och en länk), utan fält och bilagor.
 // Fälttyperna 'file' (bild eller PDF) och 'consent' (kryssruta, t.ex. godkännande av hur uppgifterna används).
+//
+// Flera språk (2.8, med modulen sprak): formulärens texter och de fasta texterna (FORM_UI) översätts under Mer → Språk,
+// nycklarna formular.@<formulär>.… och formular.ui.<namn>. Besökaren ser formuläret på sidans språk, men listvalens
+// värden, inskicket och mejlet är på huvudspråket, så att den som tar emot kan läsa det. Mejlet säger vilket språk.
 declare(strict_types=1);
 
 const FORMS_FILE = STORAGE_DIR . '/formular.json';
@@ -48,6 +52,135 @@ const FORM_DEFAULTS = ['id' => '', 'title' => '', 'active' => true, 'page' => ''
   'button' => 'Skicka', 'success' => 'Tack! Vi har tagit emot ditt meddelande.', 'keep_days' => 0, 'mail_details' => true, 'fields' => []];
 const FORM_FIELD_DEFAULTS = ['id' => '', 'type' => 'text', 'label' => '', 'help' => '', 'placeholder' => '',
   'required' => false, 'options' => [], 'dynamic' => false];
+
+// Fasta texter till besökaren. {fält} = fältets rubrik, {max} = en siffra. Översätts som formular.ui.<namn> (2.8).
+const FORM_UI = [
+  'optional' => '(frivilligt)',
+  'choose' => 'Välj …',
+  'honeypot' => 'Lämna tomt',
+  'inactive' => 'Formuläret tar inte emot några inskick just nu.',
+  'failed' => 'Något gick fel när formuläret skulle skickas. Försök igen, eller kontakta oss på annat sätt.',
+  'offline' => 'Kunde inte skicka formuläret. Kontrollera anslutningen och försök igen.',
+  'token_bad' => 'Formuläret kunde inte kontrolleras. Ladda om sidan och försök igen.',
+  'token_fast' => 'Formuläret skickades för snabbt. Vänta någon sekund och försök igen.',
+  'token_old' => 'Sidan har varit öppen länge. Kontrollera uppgifterna och skicka igen.',
+  'required' => 'Fyll i "{fält}".',
+  'choose_option' => 'Välj ett alternativ i "{fält}".',
+  'consent' => 'Kryssa i "{fält}".',
+  'attach_file' => 'Bifoga en fil i "{fält}".',
+  'attach_image' => 'Bifoga en bild i "{fält}".',
+  'bad_chars' => '"{fält}" innehåller otillåtna tecken.',
+  'too_long' => '"{fält}" får vara högst {max} tecken.',
+  'email' => 'Ange en giltig e-postadress.',
+  'tel' => 'Ange ett giltigt telefonnummer.',
+  'too_many' => 'Det har kommit många inskick från din anslutning. Vänta en kvart och försök igen.',
+  'file_failed' => 'Filen kunde inte laddas upp. Försök igen.',
+  'file_big' => 'Filen är för stor (max {max} MB).',
+  'pdf_big' => 'PDF:en är för stor (max {max} MB).',
+  'file_unreadable' => 'Filen är varken en PDF eller en bild som går att läsa (JPG, PNG eller WEBP).',
+  'image_failed' => 'Bilden kunde inte laddas upp. Försök igen.',
+  'image_big' => 'Bilden är för stor (max {max} MB).',
+  'image_unreadable' => 'Filen är inte en bild som går att läsa (JPG, PNG eller WEBP).',
+  'image_pixels' => 'Bilden har för hög upplösning. Prova att ta en skärmbild av den och skicka den i stället.',
+];
+
+// ---- Språk (2.8) ----
+
+// Språket som formulären visas och svarar på. Sätts av render.php (sidans språk) och public_api (?lang=). Ett språk
+// som inte visas på webbplatsen (data/languages.json) blir huvudspråket.
+function form_lang(?string $set = null): string {
+  static $lang = null;
+  $main = (string)config()['language'];
+  if ($set !== null) {
+    $codes = array_column(json_decode((string)@file_get_contents(ROOT . '/data/languages.json'), true) ?: [], 'code');
+    $lang = preg_match('/^[a-z]{2}$/', $set) && in_array($set, $codes, true) ? $set : $main;
+  }
+  return $lang ?? $main;
+}
+
+// Formulär som bara visas på huvudspråket (config form_main_language_only).
+function form_main_language_only(array $f): bool {
+  return in_array($f['id'], (array)(config()['form_main_language_only'] ?? []), true);
+}
+
+// Språkets namn (data/languages.json), t.ex. "English".
+function form_lang_name(string $code): string {
+  foreach (json_decode((string)@file_get_contents(ROOT . '/data/languages.json'), true) ?: [] as $l)
+    if (($l['code'] ?? '') === $code) return (string)$l['name'];
+  return $code;
+}
+
+// De godkända översättningarna på ett språk: [nyckel => ['text', 'source']]. Fält som redaktören har valt att aldrig
+// översätta hoppas över. $set = översättningar att använda i stället för filen (för test).
+function form_translations(string $lang, ?array $set = null): array {
+  static $cache = [];
+  if ($set !== null) return $cache[$lang] = $set;
+  if (isset($cache[$lang])) return $cache[$lang];
+  if ($lang === (string)config()['language'] || !preg_match('/^[a-z]{2}$/', $lang)) return $cache[$lang] = [];
+  $tr = json_decode((string)@file_get_contents(STORAGE_DIR . "/i18n/$lang.json"), true) ?: [];
+  $skip = json_decode((string)@file_get_contents(STORAGE_DIR . '/i18n/oversatt-aldrig.json'), true) ?: [];
+  $out = [];
+  foreach ($tr as $k => $t)
+    if (is_string($k) && str_starts_with($k, 'formular.') && is_array($t) && ($t['status'] ?? '') === 'approved'
+      && is_string($t['text'] ?? null) && ($skip[$k]['skip'] ?? false) !== true)
+      $out[$k] = ['text' => $t['text'], 'source' => (string)($t['source'] ?? '')];
+  return $cache[$lang] = $out;
+}
+
+// En fast text (FORM_UI) på formulärens språk, med {fält} och {max} ifyllda.
+function form_ui(string $key, array $vars = []): string {
+  $t = form_translations(form_lang())["formular.ui.$key"]['text'] ?? FORM_UI[$key] ?? $key;
+  return strtr($t, array_combine(array_map(fn($k) => '{' . $k . '}', array_keys($vars)), array_map('strval', $vars)) ?: []);
+}
+
+// Nycklarna för ett formulärs texter: [nyckel => text på huvudspråket]. Listval adresseras med index (som listor utan
+// id i site.json); språkmodulen flyttar översättningen när ett val byter plats.
+function form_text_keys(array $f): array {
+  $base = 'formular.@' . $f['id'];
+  $out = [];
+  foreach (['title', 'intro', 'button', 'success'] as $k) $out["$base.$k"] = $f[$k];
+  foreach ($f['fields'] as $x) {
+    $fb = "$base.fields.@{$x['id']}";
+    foreach (['label', 'help', 'placeholder'] as $k) $out["$fb.$k"] = $x[$k];
+    if (!$x['dynamic']) foreach ($x['options'] as $n => $o) $out["$fb.options.$n"] = $o;
+  }
+  return array_filter($out, fn($v) => is_string($v) && trim($v) !== '');
+}
+
+// Till språkmodulen ('translate_fields'): formulären som visas på en sida, och de fasta texterna.
+function form_translate_fields(): array {
+  $out = [];
+  $pages = config()['pages'];
+  foreach (forms_load() as $f) {
+    if (!$f['active'] || ($pages && $f['page'] === '') || form_main_language_only($f)) continue;
+    $g = ['id' => 'formular-' . $f['id'], 'title' => 'Formulär: ' . $f['title'], 'url' => edit_url($f['page'])];
+    foreach (form_text_keys($f) as $k => $v) $out[$k] = ['source' => $v, 'group' => $g];
+  }
+  if ($out) {
+    $g = ['id' => 'formular-ui', 'title' => 'Formulär: knappar och felmeddelanden', 'url' => edit_url()];
+    foreach (FORM_UI as $k => $v) if ($k !== 'honeypot') $out["formular.ui.$k"] = ['source' => $v, 'group' => $g];
+  }
+  return $out;
+}
+
+// Formuläret på formulärens språk, för besökaren. Listvalen får optionLabels [värde => text på språket]; värdet är
+// valet på huvudspråket. Ett listval visas översatt bara om översättningen gjordes av samma text (annars kan ett val som
+// bytt plats visa fel text). Övriga texter visar den senast godkända översättningen, som på sidorna.
+function form_localize(array $f): array {
+  $tr = form_translations(form_lang());
+  $base = 'formular.@' . $f['id'];
+  foreach (['title', 'intro', 'button', 'success'] as $k) if ($f[$k] !== '' && isset($tr["$base.$k"])) $f[$k] = $tr["$base.$k"]['text'];
+  foreach ($f['fields'] as &$x) {
+    $fb = "$base.fields.@{$x['id']}";
+    foreach (['label', 'help', 'placeholder'] as $k) if ($x[$k] !== '' && isset($tr["$fb.$k"])) $x[$k] = $tr["$fb.$k"]['text'];
+    $x['optionLabels'] = [];
+    foreach ($x['options'] as $n => $o) {
+      $t = $tr["$fb.options.$n"] ?? null;
+      $x['optionLabels'][$o] = $t && !$x['dynamic'] && $t['source'] === $o ? $t['text'] : $o;
+    }
+  }
+  return $f;
+}
 
 // ---- Formulären ----
 
@@ -152,9 +285,14 @@ function forms_version(array $list): string {
 }
 
 // Det besökarens webbläsare får veta om ett formulär (inte mottagare eller ämnesrad).
+// På formulärens språk (2.8): listvalens texter i optionLabels (samma ordning som options), och de fasta texterna i ui.
 function form_public(array $f): array {
+  $f = form_localize($f);
+  $ui = [];
+  foreach (['optional', 'choose', 'honeypot', 'failed', 'offline'] as $k) $ui[$k] = form_ui($k);
   return ['id' => $f['id'], 'title' => $f['title'], 'intro' => $f['intro'], 'button' => $f['button'], 'success' => $f['success'],
-    'fields' => array_map(fn($x) => array_diff_key($x, ['dynamic' => 1]), $f['fields'])];
+    'lang' => form_lang(), 'ui' => $ui,
+    'fields' => array_map(fn($x) => ['optionLabels' => array_values($x['optionLabels'])] + array_diff_key($x, ['dynamic' => 1, 'optionLabels' => 1]), $f['fields'])];
 }
 
 // ---- Tidsstämpel: stoppar robotar som skickar direkt, utan cookie ----
@@ -179,10 +317,10 @@ function form_token(string $id): string {
 function form_token_error(string $id, string $token): ?string {
   [$t, $sig] = array_pad(explode('.', $token, 2), 2, '');
   if (!ctype_digit($t) || !hash_equals(substr(hash_hmac('sha256', "$id|$t", form_secret()), 0, 32), $sig))
-    return 'Formuläret kunde inte kontrolleras. Ladda om sidan och försök igen.';
+    return form_ui('token_bad');
   $age = time() - (int)$t;
-  if ($age < 3) return 'Formuläret skickades för snabbt. Vänta någon sekund och försök igen.';
-  if ($age > 2 * 86400) return 'Sidan har varit öppen länge. Kontrollera uppgifterna och skicka igen.';
+  if ($age < 3) return form_ui('token_fast');
+  if ($age > 2 * 86400) return form_ui('token_old');
   return null;
 }
 
@@ -236,8 +374,10 @@ function form_submit(array $form, array $post, array $files, array $dynamic = []
   $values = [];
   foreach ($form['fields'] as $x) if (!in_array($x['type'], FORM_UPLOAD_TYPES, true)) $values[$x['id']] = is_string($post[$x['id']] ?? null) ? $post[$x['id']] : '';
   $fail = fn(array $errors) => ['ok' => false, 'errors' => $errors, 'values' => $values];
+  // Rubrikerna i felmeddelandena på besökarens språk (2.8). Inskicket sparas med huvudspråkets rubriker.
+  $shown = array_column(form_localize($form)['fields'], 'label', 'id');
 
-  if (!$form['active']) return $fail(['Formuläret tar inte emot några inskick just nu.']);
+  if (!$form['active']) return $fail([form_ui('inactive')]);
   // Robot: låtsas att allt gick bra.
   if (trim((string)($post[FORM_HONEYPOT] ?? '')) !== '') return ['ok' => true, 'errors' => [], 'values' => []];
   if ($e = form_token_error($form['id'], (string)($post['cms_t'] ?? ''))) return $fail([$e]);
@@ -248,11 +388,11 @@ function form_submit(array $form, array $post, array $files, array $dynamic = []
   foreach ($form['fields'] as $x) {
     $label = $x['label'];
     // Rubriken inom citattecken i felmeddelandena, eftersom den ofta är en fråga ("Vad gäller det?").
-    $q = rtrim($label, ' :');
+    $q = rtrim($shown[$x['id']] ?? $label, ' :');
     if (in_array($x['type'], FORM_UPLOAD_TYPES, true)) {
       $file = $files[$x['id']] ?? null;
       if (!is_array($file) || ($file['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_NO_FILE || ($file['name'] ?? '') === '') {
-        if ($x['required']) $errors[] = $x['type'] === 'file' ? "Bifoga en fil i \"$q\"." : "Bifoga en bild i \"$q\".";
+        if ($x['required']) $errors[] = form_ui($x['type'] === 'file' ? 'attach_file' : 'attach_image', ['fält' => $q]);
         continue;
       }
       // 'file' (1.30): en PDF sparas som den är, en bild krymps som i 'image'. $err nollställs först: för 'image'
@@ -262,7 +402,7 @@ function form_submit(array $form, array $post, array $files, array $dynamic = []
       if ($pdf !== null) { $images[] = ['label' => $label, 'data' => $pdf, 'ext' => 'pdf']; continue; }
       if ($err) { $errors[] = "\"$q\": $err"; continue; }
       $img = form_image($file, $err);
-      if ($err) { $errors[] = "\"$q\": " . ($x['type'] === 'file' ? 'Filen är varken en PDF eller en bild som går att läsa (JPG, PNG eller WEBP).' : $err); continue; }
+      if ($err) { $errors[] = "\"$q\": " . ($x['type'] === 'file' ? form_ui('file_unreadable') : $err); continue; }
       $images[] = ['label' => $label, 'data' => $img, 'ext' => 'jpg'];
       continue;
     }
@@ -270,13 +410,13 @@ function form_submit(array $form, array $post, array $files, array $dynamic = []
     if ($x['type'] === 'consent') {
       $on = ($values[$x['id']] ?? '') !== '';
       $values[$x['id']] = $on ? FORM_CONSENT_YES : '';
-      if (!$on && $x['required']) { $errors[] = "Kryssa i \"$q\"."; continue; }
+      if (!$on && $x['required']) { $errors[] = form_ui('consent', ['fält' => $q]); continue; }
       $rows[] = [$x, $on ? FORM_CONSENT_YES : ''];
       continue;
     }
     if (!mb_check_encoding($values[$x['id']], 'UTF-8')) {
       $values[$x['id']] = '';
-      $errors[] = "\"$q\" innehåller otillåtna tecken.";
+      $errors[] = form_ui('bad_chars', ['fält' => $q]);
       continue;
     }
     $v = str_replace("\r\n", "\n", trim($values[$x['id']]));
@@ -286,27 +426,27 @@ function form_submit(array $form, array $post, array $files, array $dynamic = []
       $opts = form_options($x, $dynamic);
       if (!array_key_exists($v, $opts)) {
         if ($v === '' && !$x['required']) { $rows[] = [$x, '']; continue; }
-        $errors[] = "Välj ett alternativ i \"$q\".";
+        $errors[] = form_ui('choose_option', ['fält' => $q]);
         continue;
       }
       $rows[] = [$x, $opts[$v]];
       continue;
     }
     if ($v === '') {
-      if ($x['required']) $errors[] = "Fyll i \"$q\".";
+      if ($x['required']) $errors[] = form_ui('required', ['fält' => $q]);
       $rows[] = [$x, ''];
       continue;
     }
     $max = FORM_TEXT_MAX[$x['type']];
-    if (mb_strlen($v) > $max) { $errors[] = "\"$q\" får vara högst $max tecken."; continue; }
-    if (preg_match('/[\x00-\x09\x0B-\x1F\x7F]/', $v)) { $errors[] = "\"$q\" innehåller otillåtna tecken."; continue; }
-    if ($x['type'] === 'email' && !filter_var($v, FILTER_VALIDATE_EMAIL)) { $errors[] = 'Ange en giltig e-postadress.'; continue; }
-    if ($x['type'] === 'tel' && !preg_match('/^[0-9+\-() ]{5,30}$/', $v)) { $errors[] = 'Ange ett giltigt telefonnummer.'; continue; }
+    if (mb_strlen($v) > $max) { $errors[] = form_ui('too_long', ['fält' => $q, 'max' => $max]); continue; }
+    if (preg_match('/[\x00-\x09\x0B-\x1F\x7F]/', $v)) { $errors[] = form_ui('bad_chars', ['fält' => $q]); continue; }
+    if ($x['type'] === 'email' && !filter_var($v, FILTER_VALIDATE_EMAIL)) { $errors[] = form_ui('email'); continue; }
+    if ($x['type'] === 'tel' && !preg_match('/^[0-9+\-() ]{5,30}$/', $v)) { $errors[] = form_ui('tel'); continue; }
     $rows[] = [$x, $v];
   }
   if ($errors) return $fail($errors);
   if (login_attempts(null, 'form') >= FORM_SUBMITS_MAX)
-    return $fail(['Det har kommit många inskick från din anslutning. Vänta en kvart och försök igen.']);
+    return $fail([form_ui('too_many')]);
   login_attempts(true, 'form');
 
   // Spara först, så att inget går förlorat om mejlet inte kommer fram.
@@ -316,6 +456,7 @@ function form_submit(array $form, array $post, array $files, array $dynamic = []
   $entry = ['id' => $id, 'form' => $form['id'], 'title' => $form['title'], 'created' => date('c'), 'status' => 'ny',
     'values' => array_map(fn($r) => ['id' => $r[0]['id'], 'label' => $r[0]['label'], 'type' => $r[0]['type'], 'value' => $r[1]], $rows),
     'files' => [], 'mailed' => false];
+  if (form_lang() !== (string)config()['language']) $entry['lang'] = form_lang();
   foreach ($images as $n => $img) {
     $file = "$id-" . ($n + 1) . '.' . ($img['ext'] ?? 'jpg');
     file_put_contents("$dir/$file", $img['data']);
@@ -379,6 +520,9 @@ function form_mail(array $form, array $entry, array $images): bool {
   $subject = preg_replace_callback('/\{([a-z][a-z0-9_]*)\}/', fn($m) => preg_replace('/\s+/u', ' ', $by[$m[1]] ?? ''), $form['subject']);
   $subject = mb_substr(trim(preg_replace('/\(\s*\)|\s{2,}/u', ' ', $subject)), 0, 200);
   $lines = ["Nytt inskick från formuläret \"{$form['title']}\" på webbplatsen.", ''];
+  // Skickat från en sida på ett annat språk (2.8): svara gärna på det språket.
+  if (is_string($entry['lang'] ?? null) && $entry['lang'] !== (string)config()['language'])
+    array_splice($lines, 1, 0, ['Skickat på ' . form_lang_name($entry['lang']) . ' (' . $entry['lang'] . '). Svara gärna på samma språk.']);
   $url = rtrim(config()['site_url'], '/');
   if (!$form['mail_details']) {
     // Känsliga uppgifter (1.30): bara att något har kommit in. Fälten och filerna finns i CMS:et, bakom inloggning.
@@ -415,11 +559,11 @@ function form_pdf(array $file, ?string &$err): ?string {
   $err = null;
   $code = $file['error'] ?? UPLOAD_ERR_NO_FILE;
   $tmp = (string)($file['tmp_name'] ?? '');
-  if ($code === UPLOAD_ERR_INI_SIZE || $code === UPLOAD_ERR_FORM_SIZE) { $err = 'Filen är för stor (max ' . (FORM_PDF_MAX >> 20) . ' MB).'; return null; }
-  if ($code !== UPLOAD_ERR_OK || !is_uploaded_file($tmp)) { $err = 'Filen kunde inte laddas upp. Försök igen.'; return null; }
+  if ($code === UPLOAD_ERR_INI_SIZE || $code === UPLOAD_ERR_FORM_SIZE) { $err = form_ui('file_big', ['max' => FORM_PDF_MAX >> 20]); return null; }
+  if ($code !== UPLOAD_ERR_OK || !is_uploaded_file($tmp)) { $err = form_ui('file_failed'); return null; }
   $head = (string)@file_get_contents($tmp, false, null, 0, 5);
   if ($head !== '%PDF-' || (new finfo(FILEINFO_MIME_TYPE))->file($tmp) !== 'application/pdf') return null;
-  if (filesize($tmp) > FORM_PDF_MAX) { $err = 'PDF:en är för stor (max ' . (FORM_PDF_MAX >> 20) . ' MB).'; return null; }
+  if (filesize($tmp) > FORM_PDF_MAX) { $err = form_ui('pdf_big', ['max' => FORM_PDF_MAX >> 20]); return null; }
   return (string)file_get_contents($tmp);
 }
 
@@ -428,15 +572,15 @@ function form_image(array $file, ?string &$err): ?string {
   $err = null;
   $code = $file['error'] ?? UPLOAD_ERR_NO_FILE;
   if ($code === UPLOAD_ERR_INI_SIZE || $code === UPLOAD_ERR_FORM_SIZE || ($file['size'] ?? 0) > FORM_IMAGE_MAX) {
-    $err = 'Bilden är för stor (max ' . (FORM_IMAGE_MAX >> 20) . ' MB).';
+    $err = form_ui('image_big', ['max' => FORM_IMAGE_MAX >> 20]);
     return null;
   }
   $tmp = (string)($file['tmp_name'] ?? '');
-  if ($code !== UPLOAD_ERR_OK || !is_uploaded_file($tmp)) { $err = 'Bilden kunde inte laddas upp. Försök igen.'; return null; }
+  if ($code !== UPLOAD_ERR_OK || !is_uploaded_file($tmp)) { $err = form_ui('image_failed'); return null; }
   $mime = (new finfo(FILEINFO_MIME_TYPE))->file($tmp);
   $size = @getimagesize($tmp);
-  if (!$size) { $err = 'Filen är inte en bild som går att läsa (JPG, PNG eller WEBP).'; return null; }
-  if ($size[0] * $size[1] > FORM_IMAGE_PIXELS) { $err = 'Bilden har för hög upplösning. Prova att ta en skärmbild av den och skicka den i stället.'; return null; }
+  if (!$size) { $err = form_ui('image_unreadable'); return null; }
+  if ($size[0] * $size[1] > FORM_IMAGE_PIXELS) { $err = form_ui('image_pixels'); return null; }
   // En mobilbild på 12–48 megapixlar behöver mycket minne när den packas upp.
   $mem = (string)ini_get('memory_limit');
   $bytes = (int)$mem * (['k' => 1 << 10, 'm' => 1 << 20, 'g' => 1 << 30][strtolower(substr($mem, -1))] ?? 1);
@@ -447,7 +591,7 @@ function form_image(array $file, ?string &$err): ?string {
     'image/webp' => @imagecreatefromwebp($tmp),
     default => false,
   };
-  if (!$src) { $err = 'Filen är inte en bild som går att läsa (JPG, PNG eller WEBP).'; return null; }
+  if (!$src) { $err = form_ui('image_unreadable'); return null; }
   // Mobilbilder ligger ofta på sidan med en EXIF-uppgift om hur de ska vändas.
   if ($mime === 'image/jpeg' && function_exists('exif_read_data')) {
     $o = (int)(@exif_read_data($tmp)['Orientation'] ?? 1);

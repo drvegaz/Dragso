@@ -77,6 +77,7 @@
   <div>
     <h1>Formulär</h1>
     <p class="lead">Se vad besökarna har skickat in och ändra formulären: fält, texter, val och vem som får mejlen.</p>
+    <?php if (isset(modules()['sprak'])): ?><p class="hint">Formulären visas på alla språk som webbplatsen har. Texterna översätts under <a href="page.php?m=sprak">Språk</a> (grupperna som börjar med "Formulär"). Inskicken och mejlen är alltid på svenska, och mejlet säger vilket språk besökaren skrev på.</p><?php endif; ?>
   </div>
   <div class="tabs" role="tablist">
     <button type="button" role="tab" id="tabIn" aria-selected="true">Inkommet</button>

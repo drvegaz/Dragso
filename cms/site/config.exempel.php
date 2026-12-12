@@ -23,6 +23,9 @@ return [
 
   'modules' => ['banners', 'oppettider', 'sprak', 'formular', 'anvandare', 'statistik', 'karta', 'program', 'tidtabeller', 'platsstorlekar', 'aktiviteter', 'uthyrning', 'utflykter', 'hogtider', 'block', 'sidor', 'sok', 'sokord', 'service'],
   // Sidfilerna (sidväljaren i redigeringsläget och grupperna i översättningen).
+  // Felanmälan översätter sig själv i webbläsaren (felanmalan.php), så den visas bara på svenska och finns inte under
+  // Språk. Förfrågan på kontaktsidan översätts där (cms-core 2.8, Mattias 2026-12-12).
+  'form_main_language_only' => ['felanmalan'],
   'pages' => [
     'index.php' => 'Startsida',
     'boende.php' => 'Boende',

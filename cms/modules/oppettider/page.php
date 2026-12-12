@@ -2,6 +2,8 @@
 // Modulen "oppettider": ordinarie öppettider, säsonger och avvikande öppettider (site.json → hours, hoursSeasons,
 // hoursExceptions).
 // Sparas och publiceras direkt. Körs via cms/page.php, som redan har kontrollerat inloggningen.
+// hours_extras = false i config (2.6): inga säsonger och inga val per grupp, för webbplatser som inte ritar dem.
+$extras = (bool)config()['hours_extras'];
 ?><!DOCTYPE html>
 <html lang="sv">
 <head>
@@ -73,17 +75,28 @@
 <main>
   <div>
     <h1>Öppettider</h1>
+<?php if ($extras): ?>
     <p class="lead">Ordinarie öppettider, säsonger och avvikelser, till exempel helgdagar och lov. Ändringarna syns på webbplatsen så fort du sparar.</p>
   </div>
   <h2>Ordinarie öppettider</h2>
   <p class="lead" style="margin:0">Gäller när ingen säsong gäller. Varje grupp är en kolumn, till exempel Receptionen, Restaurangen eller Bastuflotten. Stängt just nu: gruppen visar en text (t.ex. Öppnar igen i maj) i stället för tiderna, som ligger kvar tills du öppnar igen.</p>
+<?php else: ?>
+    <p class="lead">Ordinarie öppettider och avvikelser, till exempel helgdagar och lov. Ändringarna syns på webbplatsen så fort du sparar.</p>
+  </div>
+  <h2>Ordinarie öppettider</h2>
+  <p class="lead" style="margin:0">Varje grupp är en kolumn med en rubrik och sina tider.</p>
+<?php endif ?>
   <div class="groups" id="groups" data-s="-1"><p class="empty">Hämtar…</p></div>
   <div><button class="btn" type="button" id="addGroup">+ Ny grupp</button></div>
 
+<?php if ($extras): ?>
   <h2>Säsonger</h2>
   <p class="lead" style="margin:0">Under en säsong visas dess tider i stället för de ordinarie. Datumen gäller varje år, och en säsong kan gå över nyår. Gäller flera säsonger samma dag används den som står först.</p>
   <div id="seasons"><p class="empty">Hämtar…</p></div>
   <div><button class="btn" type="button" id="addSeason">+ Ny säsong</button></div>
+<?php else: ?>
+  <div id="seasons" hidden></div><button id="addSeason" type="button" hidden></button>
+<?php endif ?>
 
   <h2>Avvikande öppettider</h2>
   <p class="lead" style="margin:0">Avvikelserna visas vid öppettiderna den vecka (måndag–söndag) som dagarna infaller, så länge de är publicerade. Kryssa i <em>Visa som banner</em> för att också visa dem överst på alla sidor.</p>
@@ -97,6 +110,7 @@
 </div></div>
 <script>
 const csrf = <?= json_encode(csrf_token()) ?>;
+const EXTRAS = <?= json_encode($extras) ?>;
 const MAX = 20, GROUPS_MAX = 8, ROWS_MAX = 10, DAYS_MAX = 21, SEASONS_MAX = 8;
 const MONTHS = ['januari', 'februari', 'mars', 'april', 'maj', 'juni', 'juli', 'augusti', 'september', 'oktober', 'november', 'december'];
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -172,11 +186,11 @@ function groupsHtml(gs, s) {
   return gs.map((g, i) => `<section class="card${g.stangt ? ' closed' : ''}" data-g="${i}">
     <label for="gt${s}_${i}">Rubrik</label>
     <input id="gt${s}_${i}" type="text" data-k="title" maxlength="80" value="${esc(g.title)}" placeholder="Receptionen" style="margin:0 0 12px">
-    <div class="gopts">
+    ${EXTRAS ? `<div class="gopts">
       <label class="check"><input type="checkbox" data-k="sidfot" ${g.sidfot === false ? '' : 'checked'}> Visa i sidfoten och på startsidan</label>
       <label class="check"><input type="checkbox" data-k="stangt" ${g.stangt ? 'checked' : ''}> Stängt just nu</label>
       ${g.stangt ? `<input type="text" data-k="stangtText" maxlength="120" value="${esc(g.stangtText || '')}" placeholder="Öppnar igen i maj" aria-label="Text när det är stängt (kan vara tom)">` : ''}
-    </div>
+    </div>` : ''}
     <div class="rows">
       <div class="r head"><span>Dag eller vad</span><span>Tid</span><span></span></div>
       ${g.rows.map((r, n) => `<div class="r" data-r="${n}">

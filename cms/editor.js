@@ -50,9 +50,31 @@
     if (form) opts.body = form;
     else if (body) { opts.headers['Content-Type'] = 'application/json'; opts.body = JSON.stringify(body); }
     const r = await fetch(API + '?action=' + action, opts);
+    checkVersion(r.headers.get('X-CMS-Version'));
     const d = await r.json().catch(() => ({ error: 'Oväntat svar från servern.' }));
     if (!r.ok) { const e = new Error(d.error || 'Något gick fel.'); e.status = r.status; e.kind = d.kind; throw e; }
     return d;
+  }
+
+  // Ny version av CMS:et medan sidan är öppen (2.7): servern skickar sin version med varje svar. Första svaret är den här
+  // sidans version; ändras den har någon laddat upp en ny version, och då kan den här editor.js inte längre lita på
+  // servern. En ruta som står kvar ber redaktören ladda om. Osparade ändringar ligger i webbläsaren (saveDraft) och
+  // erbjuds igen efter omladdningen.
+  let coreVersion = null, versionShown = false;
+  function checkVersion(v) {
+    if (!v) return;
+    if (coreVersion === null) { coreVersion = v; return; }
+    if (v === coreVersion || versionShown || !document.body) return;
+    versionShown = true;
+    const box = document.createElement('div');
+    box.className = 'cms-ny-version';
+    box.setAttribute('role', 'alert');
+    box.innerHTML = '<span>CMS:et har uppdaterats medan du redigerade. Ladda om sidan innan du fortsätter – dina ändringar finns kvar.</span>';
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'cms-btn cms-pri'; b.textContent = 'Ladda om';
+    b.onclick = () => { saveDraft(); location.reload(); };
+    box.appendChild(b);
+    document.body.appendChild(box);
   }
 
   // ---- Ändringar, ångra, utkast ----
@@ -2559,6 +2581,8 @@
   // Ger { text, detail }; detail = serverns meddelande, för den som ska rätta felet.
   function explain(msg) {
     msg = String(msg || '');
+    // Uppdatering pågår (2.7): serverns text räcker, inget fält är fel.
+    if (/^En uppdatering av CMS:et pågår/.test(msg)) return { text: msg, detail: '' };
     const m = /(?:vid|Fältet)\s+([\w@-]+(?:\.[\w@-]+)+)/.exec(msg);
     if (!m) return { text: msg, detail: '' };
     const path = m[1];
@@ -2594,6 +2618,7 @@
   // "Kunde inte spara: …" med förklaringen ovan.
   function saveError(e, prefix = 'Kunde inte spara') {
     if (e && e.status === 401) { toast('Du har blivit utloggad. Logga in i en ny flik (cms/) och spara igen – dina ändringar finns kvar här.', true); return; }
+    if (e && e.kind === 'underhall') { toast(e.message, true); return; }
     const f = explain(e && e.message);
     toast(prefix + ': ' + f.text, true, f.detail);
   }
@@ -2602,6 +2627,8 @@
 
   function injectStyles() {
     const css = `
+      .cms-ny-version { position: fixed; top: 12px; left: 50%; transform: translateX(-50%); z-index: 2147483647; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; max-width: min(640px, calc(100vw - 24px)); padding: 12px 16px; background: #FEF3C7; color: #78350F; border: 1px solid #F59E0B; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.18); font: 600 14px/1.4 system-ui, -apple-system, 'Segoe UI', sans-serif; }
+      .cms-ny-version span { flex: 1; min-width: 200px; }
       body.cms-on [data-cms]:not([data-cms^="-"]), body.cms-on [data-cms-img]:not([data-cms-img^="-"]) { pointer-events: auto !important; }
       body.cms-on [data-cms]:not([data-cms^="-"]):hover { outline: 2px dashed #2563EB; outline-offset: 2px; cursor: text; }
       body.cms-on [data-cms-img]:not([data-cms-img^="-"]):hover { outline: 3px solid #2563EB; outline-offset: -3px; cursor: pointer; }
@@ -2946,6 +2973,8 @@
       + lostDraft.map(c => describe(c.path).label).join(', ') + '.', true);
     focusFromUrl();
     searchNav();
+    // Kommer redaktören tillbaka till fliken efter en stund: fråga servern, så att en ny version märks direkt (2.7).
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') api('session').catch(() => {}); });
     if (trMode) {
       trMark();
       addEventListener('cms:change', () => setTimeout(trMark));

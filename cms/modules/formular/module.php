@@ -6,14 +6,21 @@ require_once __DIR__ . '/functions.php';
 return [
   'title' => 'Formulär',
   'page' => __DIR__ . '/page.php',
+  // Formulärens texter översätts under Mer → Språk (2.8, modulen sprak).
+  'translate_fields' => 'form_translate_fields',
   // Formulären till redigeringsläget (1.27): valet i avsnittet Formulär (modulen block).
   'session' => fn() => ['forms' => array_values(array_map(fn($f) => ['id' => $f['id'], 'title' => $f['title']], forms_load()))],
 
   // Statiska sidor (form.js) hämtar formuläret och skickar in det här. PHP-sidor använder render.php.
+  // Språket (2.8): ?lang= när formuläret hämtas, fältet cms_lang när det skickas in.
   'public_api' => function (string $action): void {
+    if ($action === 'form' || $action === 'form_submit') {
+      $f = form_get((string)($_GET['id'] ?? $_POST['cms_form'] ?? ''));
+      form_lang($f && form_main_language_only($f) ? '' : (string)($_REQUEST['lang'] ?? $_POST['cms_lang'] ?? ''));
+    }
     if ($action === 'form') {
       $f = form_get((string)($_GET['id'] ?? ''));
-      if (!$f || !$f['active']) json_out(['error' => 'Formuläret finns inte.'], 404);
+      if (!$f || !$f['active']) json_out(['error' => form_ui('inactive')], 404);
       json_out(['form' => form_public($f), 'token' => form_token($f['id'])]);
     }
     if ($action === 'form_submit') {
@@ -22,7 +29,7 @@ return [
       if (!$f) json_out(['error' => 'Formuläret finns inte.'], 404);
       $r = form_submit($f, $_POST, $_FILES);
       $note = $r['ok'] ? form_note_text($f, (string)($r['note'] ?? '')) : null;
-      json_out($r['ok'] ? ['ok' => true, 'message' => $f['success'] . ($note !== null ? "\n\n" . $note : '')] : ['errors' => $r['errors'], 'token' => form_token($f['id'])], $r['ok'] ? 200 : 422);
+      json_out($r['ok'] ? ['ok' => true, 'message' => form_localize($f)['success'] . ($note !== null ? "\n\n" . $note : '')] : ['errors' => $r['errors'], 'token' => form_token($f['id'])], $r['ok'] ? 200 : 422);
     }
   },
 

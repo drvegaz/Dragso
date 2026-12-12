@@ -82,8 +82,15 @@ const CONFIG_DEFAULTS = [
   // Modulen banners: färger att välja mellan, t.ex. ['red' => ['label' => 'Röd', 'bg' => '#dc2626', 'fg' => '#fff']].
   // Den första är standard. Webbplatsen ritar färgen själv utifrån nyckeln (notices[].color). Tom = inget färgval.
   'banner_colors' => [],
+  // Modulen oppettider (2.6): säsonger och valen per grupp (Visa i sidfoten, Stängt just nu) på öppettidssidan. false för
+  // webbplatser som bara ritar hours och hoursExceptions, så att redaktören inte väljer något som inte syns på sidan.
+  // Säsonger som redan finns i site.json ligger kvar orörda.
+  'hours_extras' => true,
   // Modulen formular: hur många dagar inskick sparas innan de rensas bort automatiskt.
   'form_keep_days' => 365,
+  // Modulen formular (2.8): formulär som bara visas på huvudspråket och inte översätts under Språk, t.ex. ett som
+  // sidan själv översätter i webbläsaren. Formulär-id:n, t.ex. ['felanmalan'].
+  'form_main_language_only' => [],
   // Modulen sprak: huvudspråket (det som skrivs i redigeringsläget). Ändras inte när sajten väl är igång.
   'language' => 'sv',
   // Modulen sprak: redigerbara fält som inte översätts (sista nyckeln i sökvägen). Tal och bilder översätts aldrig.
@@ -853,10 +860,42 @@ function csrf_token(): string {
   return $_SESSION['csrf'];
 }
 
-// Anrop som ändrar något måste vara POST med giltig CSRF-token.
+// Anrop som ändrar något måste vara POST med giltig CSRF-token, och stoppas medan en uppdatering pågår (2.7).
 function require_write(): void {
+  maintenance_stop();
+  require_csrf();
+}
+
+function require_csrf(): void {
   if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !hash_equals(csrf_token(), $_SERVER['HTTP_X_CSRF_TOKEN'] ?? ''))
     json_out(['error' => 'Ogiltig begäran. Ladda om sidan.'], 403);
+}
+
+// ---- Version och underhåll (2.7) ----
+// Kärnans version läses ur cms/.core-manifest, där sync.php skriver den på första raden. Den skickas med varje svar från
+// API:t (X-CMS-Version), så att ett redigeringsläge som öppnades före en uppdatering ser att sidan behöver laddas om.
+function core_version(): string {
+  static $v = null;
+  if ($v === null) $v = preg_match('/^# cms-core (\S+)/', (string)@file_get_contents(CMS_DIR . '/.core-manifest', false, null, 0, 200), $m) ? $m[1] : '';
+  return $v;
+}
+
+// Underhållsläge: cms/.underhall finns medan en ny version laddas upp. Uppladdningsskriptet lägger dit filen först och tar
+// bort den sist (se README). Under tiden stoppas inloggning och allt som sparar, med ett meddelande; besökarna märker
+// inget. Filen slutar gälla MAINTENANCE_MINUTES efter att den skrevs (mtime), så att en avbruten uppladdning inte
+// låser CMS:et.
+const MAINTENANCE_FILE = CMS_DIR . '/.underhall';
+const MAINTENANCE_MINUTES = 10;
+const MAINTENANCE_TEXT = 'En uppdatering av CMS:et pågår just nu. Försök igen om en minut – dina ändringar finns kvar i webbläsaren.';
+
+function maintenance_active(?int $now = null): bool {
+  clearstatcache(true, MAINTENANCE_FILE);
+  $t = @filemtime(MAINTENANCE_FILE);
+  return $t !== false && ($now ?? time()) - $t < MAINTENANCE_MINUTES * 60;
+}
+
+function maintenance_stop(): void {
+  if (maintenance_active()) json_out(['error' => MAINTENANCE_TEXT, 'kind' => 'underhall'], 503);
 }
 
 function json_in(): array {
@@ -867,6 +906,7 @@ function json_out(array $data, int $status = 200): never {
   http_response_code($status);
   header('Content-Type: application/json; charset=utf-8');
   header('Cache-Control: no-store');
+  if (($v = core_version()) !== '') header('X-CMS-Version: ' . $v);
   echo json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
   exit;
 }

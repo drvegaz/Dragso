@@ -2,12 +2,11 @@
 declare(strict_types=1);
 require __DIR__ . '/includes/site.php';
 $p = 'pages.kontakt';
-// Formuläret (modulen formular) finns bara på huvudspråket – formulärets texter går inte att översätta än.
-$withForm = cms_lang() === cms_main_lang();
-if ($withForm) {
-  require __DIR__ . '/cms/modules/formular/render.php';
-  cms_forms_handle();
-}
+// Förfrågan (modulen formular) visas på alla språk, översatt under Mer → Språk (cms-core 2.8). Felanmälan har sin egen
+// sida med egna översättningar (felanmalan.php), så rutan som länkar dit visas bara på svenska.
+require __DIR__ . '/cms/modules/formular/render.php';
+cms_forms_handle();
+$withFel = cms_lang() === cms_main_lang();
 ?><!doctype html>
 <html lang="<?= h(cms_lang()) ?>">
 <head>
@@ -35,7 +34,8 @@ if ($withForm) {
     </aside>
 
     <div class="form-wrap" id="forfragan">
-      <?php if ($withForm && ($form = form_get('bokningsforfragan')) && $form['page'] === 'kontakt.php'): ?>
+      <?php if (($form = form_get('bokningsforfragan')) && $form['page'] === 'kontakt.php'): ?>
+      <?php cms_forms_lang($form); $form = form_localize($form); ?>
       <h2><?= h($form['title']) ?></h2>
       <?php if ($form['intro'] !== ''): ?><p class="lead"><?= nl2br(h($form['intro'])) ?></p><?php endif; ?>
       <?= cms_form_html('bokningsforfragan', ['button_class' => 'btn btn-boka']) ?>
@@ -51,7 +51,7 @@ if ($withForm) {
     </div>
   </div>
 
-  <?php if ($withForm && ($fel = form_get('felanmalan')) && $fel['page'] === 'kontakt.php'): ?>
+  <?php if ($withFel && ($fel = form_get('felanmalan')) && $fel['page'] === 'kontakt.php'): ?>
   <div class="band band-alt" id="felanmalan">
     <div class="wrap form-wrap">
       <h2><?= h($fel['title']) ?></h2>
@@ -59,7 +59,7 @@ if ($withForm) {
       <?= cms_form_html('felanmalan', ['button_class' => 'btn btn-boka', 'cms_path' => '/cms/']) ?>
     </div>
   </div>
-  <?php elseif ($withForm && $fel && $fel['active'] && $fel['page'] === 'felanmalan.php'): ?>
+  <?php elseif ($withFel && $fel && $fel['active'] && $fel['page'] === 'felanmalan.php'): ?>
   <div class="band band-alt" id="felanmalan">
     <div class="wrap form-wrap">
       <h2><?= h($fel['title']) ?></h2>
